@@ -73,3 +73,8 @@ See [acceptance matrix and baseline](../s3-final-acceptance-prep/README.zh-TW.md
 ## Formal acceptance plan
 
 See [31-requirement matrix and USD 1.00 budget gate](../s3-final-acceptance-prep/FORMAL.zh-TW.md). CAT is the reserved holdout. Apple is the normal debt case; C is pending because the current R3 parser misses Apple's financing rows. KO approvals and deferred R3 follow-up stay separate. No release tag before acceptance.
+
+
+## Formal acceptance outcome
+
+Apple FY2025 original XBRL R3 verified, partial with +USD 467M. Formal acceptance blocked by CAT filing parser and KO FY2024 evidence used for FY2025. Budget ledger corrected with a metered SDK client and conservative carry-in. [Results](../s3-final-acceptance-prep/RESULTS.zh-TW.md).

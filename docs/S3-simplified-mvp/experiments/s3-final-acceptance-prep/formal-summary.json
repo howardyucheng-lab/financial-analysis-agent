@@ -1,0 +1,1597 @@
+{
+  "stages": {
+    "apple-fy2025": {
+      "rows": {
+        "Q_DEBT_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0000320193-25-000079-f-192",
+                  "0000320193-25-000079-f-196",
+                  "0000320193-25-000079-f-191",
+                  "0000320193-25-000079-f-195"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "llm_evaluation": {
+                "status": "partial",
+                "evidence_ids": [
+                  "0000320193-25-000079-f-192",
+                  "0000320193-25-000079-f-196",
+                  "0000320193-25-000079-f-191",
+                  "0000320193-25-000079-f-195",
+                  "debt-mdna-issuance",
+                  "debt-mdna-repayment"
+                ],
+                "reason": "Preliminary residual USD 467000000. Carrying-value adjustments and financing scope require reconciliation."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "status": "partial",
+              "reason": "Preliminary residual USD 467000000. Carrying-value adjustments and financing scope require reconciliation.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": {
+            "status": "partial",
+            "residual_usd": "467000000",
+            "issuance_usd": 4481000000,
+            "repayment_usd": 10932000000,
+            "evidence": [
+              {
+                "id": "debt-mdna-issuance",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-337",
+                "text": "Proceeds from issuance of term debt, net: 4481000000 USD, year ended 2025-09-27."
+              },
+              {
+                "id": "debt-mdna-repayment",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-340",
+                "text": "Repayments of term debt: -10932000000 USD, year ended 2025-09-27."
+              }
+            ],
+            "reason": "Preliminary residual USD 467000000. Carrying-value adjustments and financing scope require reconciliation."
+          },
+          "usage": {
+            "mini": {
+              "input_tokens": 2011,
+              "output_tokens": 750,
+              "total_tokens": 2761,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        }
+      },
+      "signal_counts": {
+        "triggered": 3,
+        "not_triggered": 3,
+        "unavailable": 7
+      },
+      "report": true
+    },
+    "apple-normal-debt": {
+      "rows": {
+        "Q_DEBT_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0000320193-26-000026-f-192",
+                  "0000320193-26-000026-f-196",
+                  "0000320193-26-000026-f-191",
+                  "0000320193-26-000026-f-195"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "Verified carrying balances or same-scope financing evidence are unavailable."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "status": "unsupported",
+              "reason": "Verified carrying balances or same-scope financing evidence are unavailable.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1947,
+              "output_tokens": 543,
+              "total_tokens": 2490,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        }
+      },
+      "signal_counts": {
+        "triggered": 0,
+        "not_triggered": 6,
+        "unavailable": 7
+      },
+      "report": true
+    },
+    "cat-holdout": {
+      "rows": {},
+      "signal_counts": null,
+      "report": true
+    },
+    "ko-e2e": {
+      "rows": {
+        "Q_OCF_003": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-t0027-r004",
+                  "0001628280-26-010047-t0027-r006",
+                  "0001628280-26-010047-t0027-r007",
+                  "0001628280-26-010047-t0027-r008",
+                  "0001628280-26-010047-t0027-r009",
+                  "0001628280-26-010047-t0027-r010",
+                  "0001628280-26-010047-t0027-r011",
+                  "0001628280-26-010047-t0027-r012",
+                  "0001628280-26-010047-t0027-r013",
+                  "0001628280-26-010047-t0027-r014",
+                  "0001628280-26-010047-t0027-r015"
+                ],
+                "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-t0027-r004",
+                  "0001628280-26-010047-t0027-r006",
+                  "0001628280-26-010047-t0027-r007",
+                  "0001628280-26-010047-t0027-r008",
+                  "0001628280-26-010047-t0027-r009",
+                  "0001628280-26-010047-t0027-r010",
+                  "0001628280-26-010047-t0027-r011",
+                  "0001628280-26-010047-t0027-r012",
+                  "0001628280-26-010047-t0027-r013",
+                  "0001628280-26-010047-t0027-r014",
+                  "0001628280-26-010047-t0027-r015"
+                ],
+                "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {}
+        }
+      },
+      "signal_counts": {
+        "triggered": 1,
+        "not_triggered": 11,
+        "unavailable": 1
+      },
+      "report": true
+    },
+    "ko-fixed": {
+      "rows": {
+        "Q_AR_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify the two period-end accounts receivable balances and their change.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-217",
+                  "0001628280-26-010047-f-216"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in accounts receivable during the period.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in accounts receivable during the period."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in accounts receivable during the period.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in accounts receivable during the period.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 2080,
+              "output_tokens": 746,
+              "total_tokens": 2826,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "sol": {
+              "input_tokens": 1649,
+              "output_tokens": 320,
+              "total_tokens": 1969,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0,
+                "cache_creation": 1646
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 76
+              }
+            }
+          }
+        },
+        "Q_CA_002": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify the two period-end total current assets balances and their change.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-225",
+                  "0001628280-26-010047-f-224"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+              "llm_evaluation": {
+                "status": "partial",
+                "evidence_ids": [
+                  "0001628280-26-010047-live-p0946"
+                ],
+                "reason": "Only a partial management explanation is provided: it identifies one driver of the increase in prepaid expenses and other current assets in 2024, but not a full explanation of the change in total current assets during the period. The evidence retrieved so far is insufficient to fully confirm this requirement."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+              "status": "partial",
+              "reason": "Only a partial management explanation is provided: it identifies one driver of the increase in prepaid expenses and other current assets in 2024, but not a full explanation of the change in total current assets during the period. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Total current assets increased from $25.997 billion at December 31, 2024 to $31.044 billion at December 31, 2025, a reported increase of $5.047 billion, or 19.4%.",
+              "evidence_ids": [
+                "0001628280-26-010047-f-225",
+                "0001628280-26-010047-f-224"
+              ]
+            },
+            {
+              "kind": "reported",
+              "claim": "Management partially explained the 2025 change in current assets by noting that the increase in prepaid expenses and other current assets and other noncurrent assets in 2024 was primarily due to the IRS Tax Litigation Deposit; this is only a partial explanation and does not fully account for the change in total current assets.",
+              "evidence_ids": [
+                "0001628280-26-010047-live-p0946"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1711,
+              "output_tokens": 577,
+              "total_tokens": 2288,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "final": {
+              "input_tokens": 2576,
+              "output_tokens": 261,
+              "total_tokens": 2837,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_CL_002": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify the two period-end total current liabilities balances and their change.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-251",
+                  "0001628280-26-010047-f-250"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+              "llm_evaluation": {
+                "status": "partial",
+                "evidence_ids": [
+                  "0001628280-26-010047-live-p0947"
+                ],
+                "reason": "Management directly explains a decrease in one current-liability component (accounts payable and accrued expenses), but not the overall change in total current liabilities. The evidence retrieved so far is insufficient to fully confirm this requirement."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+              "status": "partial",
+              "reason": "Management directly explains a decrease in one current-liability component (accounts payable and accrued expenses), but not the overall change in total current liabilities. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Management explained that the decrease in accounts payable and accrued expenses in fiscal 2025 was primarily due to the payment of the contingent consideration liability in conjunction with the 2020 fairlife acquisition.",
+              "evidence_ids": [
+                "0001628280-26-010047-live-p0947"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1879,
+              "output_tokens": 635,
+              "total_tokens": 2514,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "final": {
+              "input_tokens": 2564,
+              "output_tokens": 117,
+              "total_tokens": 2681,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_DEBT_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "Both approved, verified debt components are required for each period."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-live-p0511",
+                  "0001628280-26-010047-live-p0510",
+                  "0001628280-26-010047-live-p0726",
+                  "0001628280-26-010047-live-p0512"
+                ],
+                "reason": "The passages identify current-period long-term debt repayments and issuances with periods and amounts; 2025 long-term debt repayments were $835 million and 2025 long-term debt issuances were $673 million, while 2024 had long-term debt repayments/extinguishment of $485 million and issuances of $8,752 million."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "Verified carrying balances or same-scope financing evidence are unavailable."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+              "status": "unsupported",
+              "reason": "Both approved, verified debt components are required for each period.",
+              "python_issues": [],
+              "category": "data_unavailable"
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "status": "unsupported",
+              "reason": "Verified carrying balances or same-scope financing evidence are unavailable.",
+              "python_issues": [],
+              "category": "data_unavailable"
+            }
+          ],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Management indicated that in fiscal 2025 the company repaid $835 million of long-term debt and issued $673 million of long-term debt, net of related discounts and issuance costs.",
+              "evidence_ids": [
+                "0001628280-26-010047-live-p0511",
+                "0001628280-26-010047-live-p0510"
+              ]
+            },
+            {
+              "kind": "reported",
+              "claim": "Management indicated that in fiscal 2024 the company extinguished prior to maturity $485 million of long-term debt and recorded a $22 million gain in interest expense, and also issued $8,752 million of long-term debt, net of related discounts and issuance costs.",
+              "evidence_ids": [
+                "0001628280-26-010047-live-p0726",
+                "0001628280-26-010047-live-p0512"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1914,
+              "output_tokens": 1114,
+              "total_tokens": 3028,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "final": {
+              "input_tokens": 3291,
+              "output_tokens": 259,
+              "total_tokens": 3550,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_INT_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify interest expense values for both periods and calculate the dollar and year-over-year percentage change, using the approved statement concept and original consolidated income statement citations.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-144",
+                  "0001628280-26-010047-f-143"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management explanation of the interest expense change and retain its stated drivers.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-live-p0467"
+                ],
+                "reason": "Management directly explains the year-over-year change in reported interest expense."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Management said interest expense decreased in fiscal year 2025 versus fiscal year 2024 by $2 million, and attributed the decrease primarily to lower average short-term debt balances compared with the prior year.",
+              "evidence_ids": [
+                "0001628280-26-010047-live-p0467"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 2519,
+              "output_tokens": 554,
+              "total_tokens": 3073,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "sol": {
+              "input_tokens": 2057,
+              "output_tokens": 181,
+              "total_tokens": 2238,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0,
+                "cache_creation": 2054
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "final": {
+              "input_tokens": 2555,
+              "output_tokens": 81,
+              "total_tokens": 2636,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_NET_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify net income values for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-165",
+                  "0001628280-26-010047-f-164"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1868,
+              "output_tokens": 650,
+              "total_tokens": 2518,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_NPM_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify net margin values and change for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-165",
+                  "0001628280-26-010047-f-164",
+                  "0001628280-26-010047-f-123",
+                  "0001628280-26-010047-f-122"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1914,
+              "output_tokens": 614,
+              "total_tokens": 2528,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_OPI_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify operating income values for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-138",
+                  "0001628280-26-010047-f-137"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-live-p0458",
+                  "0001628280-26-010047-live-p0462",
+                  "0001628280-26-010047-live-p0463",
+                  "0001628280-26-010047-live-p0461",
+                  "0001628280-26-010047-live-p0465"
+                ],
+                "reason": "Passage 3 independently answers the consolidated question for 2025 versus 2024. The segment and Corporate passages cover the same years but explain changes at their own reporting scopes."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Management said consolidated operating income increased in fiscal year 2025 versus 2024, primarily driven by lower other operating charges from the prior-year remeasurement of the contingent consideration liability related to the fairlife acquisition, concentrate sales volume growth of 1%, and favorable pricing initiatives, partially offset by higher commodity costs and an unfavorable foreign currency exchange rate impact.",
+              "evidence_ids": [
+                "0001628280-26-010047-live-p0458"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 2102,
+              "output_tokens": 667,
+              "total_tokens": 2769,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "sol": {
+              "input_tokens": 1637,
+              "output_tokens": 980,
+              "total_tokens": 2617,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0,
+                "cache_creation": 1634
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 52
+              }
+            },
+            "final": {
+              "input_tokens": 4953,
+              "output_tokens": 111,
+              "total_tokens": 5064,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        }
+      },
+      "signal_counts": {
+        "triggered": 1,
+        "not_triggered": 11,
+        "unavailable": 1
+      },
+      "report": true
+    },
+    "nvda-e2e": {
+      "rows": {},
+      "signal_counts": {
+        "triggered": 3,
+        "not_triggered": 7,
+        "unavailable": 3
+      },
+      "report": false
+    },
+    "nvda-e2e-metered": {
+      "rows": {
+        "Q_CA_002": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify the two period-end total current assets balances and their change.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001045810-26-000021-f-152",
+                  "0001045810-26-000021-f-151"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1975,
+              "output_tokens": 550,
+              "total_tokens": 2525,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_CL_002": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify the two period-end total current liabilities balances and their change.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001045810-26-000021-f-176",
+                  "0001045810-26-000021-f-175"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current liabilities during the period."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current liabilities during the period.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1871,
+              "output_tokens": 548,
+              "total_tokens": 2419,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_INV_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end inventory balances for both reporting dates.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001045810-26-000021-t0023-r008"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 2164,
+              "output_tokens": 732,
+              "total_tokens": 2896,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_OPM_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify operating margin values and change for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001045810-26-000021-t0021-r004",
+                  "0001045810-26-000021-t0021-r011"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1982,
+              "output_tokens": 933,
+              "total_tokens": 2915,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_REV_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify comparable consolidated revenue values for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001045810-26-000021-t0021-r004"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+              "llm_evaluation": {
+                "status": "partial",
+                "evidence_ids": [
+                  "0001045810-26-000021-live-p0395",
+                  "0001045810-26-000021-live-p0694"
+                ],
+                "reason": "The passages disclose that revenue increased 65% and identify one material driver for the U.S. revenue increase, but they do not provide a fuller consolidated revenue bridge with offsets. The evidence retrieved so far is insufficient to fully confirm this requirement."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+              "status": "partial",
+              "reason": "The passages disclose that revenue increased 65% and identify one material driver for the U.S. revenue increase, but they do not provide a fuller consolidated revenue bridge with offsets. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Management said fiscal year 2026 revenue was $215.9 billion, up 65% from a year ago.",
+              "evidence_ids": [
+                "0001045810-26-000021-live-p0395"
+              ]
+            },
+            {
+              "kind": "reported",
+              "claim": "Management explained that the increase in revenue to the United States in fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+              "evidence_ids": [
+                "0001045810-26-000021-live-p0694"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1654,
+              "output_tokens": 700,
+              "total_tokens": 2354,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "final": {
+              "input_tokens": 2625,
+              "output_tokens": 160,
+              "total_tokens": 2785,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        }
+      },
+      "signal_counts": {
+        "triggered": 3,
+        "not_triggered": 7,
+        "unavailable": 3
+      },
+      "report": true
+    }
+  },
+  "observed_requirements": {
+    "Q_DEBT_001": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "Q_OCF_003": [
+      "R1",
+      "R2"
+    ],
+    "Q_AR_001": [
+      "R1",
+      "R2"
+    ],
+    "Q_CA_002": [
+      "R1",
+      "R2"
+    ],
+    "Q_CL_002": [
+      "R1",
+      "R2"
+    ],
+    "Q_INT_001": [
+      "R1",
+      "R2"
+    ],
+    "Q_NET_001": [
+      "R1",
+      "R2"
+    ],
+    "Q_NPM_001": [
+      "R1",
+      "R2"
+    ],
+    "Q_OPI_001": [
+      "R1",
+      "R2"
+    ],
+    "Q_INV_001": [
+      "R1",
+      "R2"
+    ],
+    "Q_OPM_001": [
+      "R1",
+      "R2"
+    ],
+    "Q_REV_001": [
+      "R1",
+      "R2"
+    ]
+  },
+  "ledger": [
+    {
+      "id": 1,
+      "stage": "carry-in",
+      "model": "interrupted-run",
+      "reserved": 200000000,
+      "charged": null,
+      "status": "unknown_usage",
+      "usage": null
+    },
+    {
+      "id": 2,
+      "stage": "apple-fy2025",
+      "model": "text-embedding-3-small",
+      "reserved": 1476020,
+      "charged": 212320,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 10616, \"total_tokens\": 10616}"
+    },
+    {
+      "id": 3,
+      "stage": "apple-fy2025",
+      "model": "text-embedding-3-small",
+      "reserved": 1378900,
+      "charged": 208840,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 10442, \"total_tokens\": 10442}"
+    },
+    {
+      "id": 4,
+      "stage": "apple-fy2025",
+      "model": "text-embedding-3-small",
+      "reserved": 936400,
+      "charged": 138100,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 6905, \"total_tokens\": 6905}"
+    },
+    {
+      "id": 5,
+      "stage": "apple-fy2025",
+      "model": "text-embedding-3-small",
+      "reserved": 484080,
+      "charged": 60100,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 3005, \"total_tokens\": 3005}"
+    },
+    {
+      "id": 6,
+      "stage": "apple-fy2025",
+      "model": "text-embedding-3-small",
+      "reserved": 87260,
+      "charged": 740,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 37, \"total_tokens\": 37}"
+    },
+    {
+      "id": 7,
+      "stage": "apple-fy2025",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 21474000,
+      "charged": 4883250,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 2011, \"completion_tokens\": 750, \"total_tokens\": 2761, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 8,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 1384040,
+      "charged": 210120,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 10506, \"total_tokens\": 10506}"
+    },
+    {
+      "id": 9,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 1308960,
+      "charged": 182020,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 9101, \"total_tokens\": 9101}"
+    },
+    {
+      "id": 10,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 1701600,
+      "charged": 259280,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 12964, \"total_tokens\": 12964}"
+    },
+    {
+      "id": 11,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 1113280,
+      "charged": 162640,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 8132, \"total_tokens\": 8132}"
+    },
+    {
+      "id": 12,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 1181200,
+      "charged": 171140,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 8557, \"total_tokens\": 8557}"
+    },
+    {
+      "id": 13,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 717600,
+      "charged": 109460,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 5473, \"total_tokens\": 5473}"
+    },
+    {
+      "id": 14,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 87300,
+      "charged": 720,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 36, \"total_tokens\": 36}"
+    },
+    {
+      "id": 15,
+      "stage": "nvda-e2e-metered",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 21898500,
+      "charged": 5685000,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1982, \"completion_tokens\": 933, \"total_tokens\": 2915, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 16,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 87340,
+      "charged": 720,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 36, \"total_tokens\": 36}"
+    },
+    {
+      "id": 17,
+      "stage": "nvda-e2e-metered",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 22725000,
+      "charged": 4917000,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 2164, \"completion_tokens\": 732, \"total_tokens\": 2896, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 18,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 87120,
+      "charged": 700,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 35, \"total_tokens\": 35}"
+    },
+    {
+      "id": 19,
+      "stage": "nvda-e2e-metered",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 20495250,
+      "charged": 4390500,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1654, \"completion_tokens\": 700, \"total_tokens\": 2354, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 20,
+      "stage": "nvda-e2e-metered",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 23169000,
+      "charged": 2688750,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 2625, \"completion_tokens\": 160, \"total_tokens\": 2785, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 21,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 87260,
+      "charged": 720,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 36, \"total_tokens\": 36}"
+    },
+    {
+      "id": 22,
+      "stage": "nvda-e2e-metered",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 21814500,
+      "charged": 3956250,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1975, \"completion_tokens\": 550, \"total_tokens\": 2525, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 23,
+      "stage": "nvda-e2e-metered",
+      "model": "text-embedding-3-small",
+      "reserved": 87360,
+      "charged": 720,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 36, \"total_tokens\": 36}"
+    },
+    {
+      "id": 24,
+      "stage": "nvda-e2e-metered",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 21262500,
+      "charged": 3869250,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1871, \"completion_tokens\": 548, \"total_tokens\": 2419, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    }
+  ],
+  "committed_usd": 0.23210834,
+  "remaining_usd": 0.76789166,
+  "post_repair_settled_usd": 0.03210834
+}

@@ -93,9 +93,9 @@ def main():
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     ledger=Ledger(args.ledger)
-    original=httpx.Client.send
-    def send(client,request,**kwargs):
-        return gated_send(original,ledger,args.stage,client,request,**kwargs)
+    class MeteredClient(httpx.Client):
+        def send(self,request,**kwargs):
+            return gated_send(httpx.Client.send,ledger,args.stage,self,request,**kwargs)
     def child(command,**kwargs):
         expected=root/"scripts/run_s3_mvp.py"
         if Path(command[1]).resolve()!=expected:
@@ -107,12 +107,17 @@ def main():
     sys.argv=[str(entry),*args.args]
     sys.path.insert(0,str(entry.parent))
     try:
-        with patch.object(httpx.Client,"send",send):
-            if args.target=="one-click":
-                with patch.object(subprocess,"run",child):
-                    runpy.run_path(str(entry),run_name="__main__")
-            else:
+        if args.target=="one-click":
+            with patch.object(subprocess,"run",child):
                 runpy.run_path(str(entry),run_name="__main__")
+        else:
+            main=runpy.run_path(str(entry))["main"]
+            scope=main.__globals__
+            sdk,chat=scope["OpenAI"],scope["ChatOpenAI"]
+            with MeteredClient(timeout=90,follow_redirects=False) as transport:
+                scope["OpenAI"]=lambda **kw:sdk(http_client=transport,**kw)
+                scope["ChatOpenAI"]=lambda **kw:chat(http_client=transport,**kw)
+                main()
     except BudgetStop as exc:
         raise SystemExit(str(exc)) from None
 
