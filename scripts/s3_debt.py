@@ -1,5 +1,6 @@
 """Source-bound discovery and reconciliation for the long-term debt question."""
 import re
+from copy import deepcopy
 from decimal import Decimal
 from urllib.parse import quote
 
@@ -131,6 +132,51 @@ def approved_labels(records, mappings, company, period_map, issues):
         issues.append({"name":"long_term_debt","category":"multiple_candidate_conflict","reason":"Approved finance lease scopes differ."})
         return []
     return approved
+
+def structured_financing(html, company, facts, end, adapter):
+    """Verify long-term-only financing rows against statement and same-filing XBRL."""
+    filing=company["filing"]
+    soup=BeautifulSoup(html,"html.parser")
+    statements,_=adapter.find_statements(soup)
+    if "flow" not in statements:
+        return []
+    contexts=adapter.read_contexts(soup,company["cik"])
+    units={u.get("id") for u in soup.find_all("xbrli:unit")
+           if [adapter.normalized(x).lower() for x in u.find_all("xbrli:measure")]==["iso4217:usd"]}
+    gaap=facts.get("facts",{}).get("us-gaap",{})
+    results=[]
+    for kind,concept in (("issuance","ProceedsFromIssuanceOfLongTermDebt"),("repayment","RepaymentsOfLongTermDebt")):
+        hits=[]
+        for row in adapter.table_rows(statements["flow"][1]):
+            for tag in adapter.amount_facts(row):
+                if adapter.concept(tag)==concept and contexts.get(tag.get("contextref"),(None,None))[1]==end:
+                    hits.append((row,tag))
+        if len(hits)!=1:
+            return []
+        row,tag=hits[0]
+        if not tag.get("id"):
+            return []
+        checked_row=deepcopy(row)
+        checked_gaap=gaap
+        if kind=="repayment":
+            # XBRL repayment normally reports a positive magnitude; the statement shows an outflow.
+            clone=checked_row.find(id=tag["id"])
+            if clone.get("sign") is None:
+                clone["sign"]="-"
+                entries=gaap.get(concept,{}).get("units",{}).get("USD",[])
+                checked_gaap={concept:{"units":{"USD":[{**entry,"val":-entry["val"]} for entry in entries]}}}
+        values,_=adapter.verify_row(checked_row,{concept},contexts,units,[end],False,None,
+            checked_gaap,filing["accession"],filing["filing_date"],filing["source_url"])
+        if not values:
+            return []
+        fact=values[end]
+        amount=Decimal(fact["usd"])
+        if (kind=="issuance" and amount<0) or (kind=="repayment" and amount>0):
+            return []
+        results.append({"kind":kind,"value":int(abs(amount)),"period":end,"source_url":fact["citation"],
+            "text":adapter.normalized(row.find(["td","th"]))+f": {amount} USD, year ended {end}.",
+            "period_start":fact["period_start"],"concept":concept})
+    return results if len({x["period_start"] for x in results})==1 else []
 
 def financing(html, fy, url):
     soup=BeautifulSoup(html,"html.parser")

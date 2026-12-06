@@ -8,7 +8,7 @@ import sys
 import time
 from dataclasses import asdict, replace
 from datetime import date
-from s3_debt import DEBT_MAPPING, discover_labels, approved_labels, financing, calculate
+from s3_debt import DEBT_MAPPING, discover_labels, approved_labels, financing, structured_financing, calculate
 from fiscal_metadata import cover, resolve, select_prior
 from s3_reconciliation import reconciliation, validate_facts
 from s3_concept_discovery import process as process_concept_candidates, approved_missing_facts
@@ -423,7 +423,8 @@ def main():
             (out/f"{args.ticker}.html").read_bytes(),args.cik,selected_facts,structured,
             company["filing"]["source_url"],facts_data,legacy_mappings)
         selected_facts.extend(approved_labels(label_candidates,mappings,company,period_map,label_issues))
-        company["debt_financing"]=financing(html,period_map[args.current]["fiscal_year"],company["filing"]["source_url"])
+        company["debt_financing"]=(structured_financing(html,company,facts_data,args.current,structured)
+            or financing(html,period_map[args.current]["fiscal_year"],company["filing"]["source_url"]))
         original_mismatches.extend(label_issues)
         discovered.extend(label_candidates)
         for issue in original_mismatches:
