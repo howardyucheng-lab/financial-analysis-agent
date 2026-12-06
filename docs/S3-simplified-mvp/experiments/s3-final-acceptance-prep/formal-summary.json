@@ -213,9 +213,113 @@
       },
       "report": true
     },
+    "cat-fixed-recheck": {
+      "rows": {
+        "Q_OCF_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify operating cash flow values for both periods.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0000018230-26-000008-t0051-r024"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0000018230-26-000008-live-p0342",
+                  "0000018230-26-000008-live-p0323"
+                ],
+                "reason": "Passages 1 and 2 directly explain the change in operating cash flow and identify the stated drivers and offsets."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Management said operating cash flow for fiscal 2025 decreased by $296 million versus fiscal 2024, primarily due to lower profit before taxes adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+              "evidence_ids": [
+                "0000018230-26-000008-live-p0323"
+              ]
+            },
+            {
+              "kind": "reported",
+              "claim": "Management also said operating cash flow was supported by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits, while lower profit before taxes adjusted for non-cash items was the primary driver of the decline in fiscal 2025 versus fiscal 2024.",
+              "evidence_ids": [
+                "0000018230-26-000008-live-p0323"
+              ]
+            },
+            {
+              "kind": "reported",
+              "claim": "In a separate discussion, management described operating cash flow as increasing in fiscal 2025 versus fiscal 2024 due primarily to lower working capital requirements and lower cash taxes paid, partially offset by lower profit before taxes adjusted for non-cash items; within working capital, customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by inventories and receivables.",
+              "evidence_ids": [
+                "0000018230-26-000008-live-p0342"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 2038,
+              "output_tokens": 807,
+              "total_tokens": 2845,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "final": {
+              "input_tokens": 2831,
+              "output_tokens": 282,
+              "total_tokens": 3113,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        }
+      },
+      "signal_counts": null,
+      "report": true
+    },
     "cat-holdout": {
       "rows": {},
       "signal_counts": null,
+      "report": true
+    },
+    "cat-holdout-recheck": {
+      "rows": {},
+      "signal_counts": {
+        "triggered": 0,
+        "not_triggered": 2,
+        "unavailable": 11
+      },
       "report": true
     },
     "ko-e2e": {
@@ -968,6 +1072,203 @@
       },
       "report": true
     },
+    "ko-period-recheck": {
+      "rows": {
+        "Q_CA_002": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify the two period-end total current assets balances and their change.",
+              "llm_evaluation": {
+                "status": "supported",
+                "evidence_ids": [
+                  "0001628280-26-010047-f-225",
+                  "0001628280-26-010047-f-224"
+                ],
+                "reason": "Verified original financial rows."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+              "status": "unsupported",
+              "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            }
+          ],
+          "claims": [],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1711,
+              "output_tokens": 729,
+              "total_tokens": 2440,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        },
+        "Q_DEBT_001": {
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "Both approved, verified debt components are required for each period."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "llm_evaluation": {
+                "status": "partial",
+                "evidence_ids": [
+                  "0001628280-26-010047-live-p0510",
+                  "0001628280-26-010047-live-p0511"
+                ],
+                "reason": "Separate passages establish the two signed amounts for 2025, each in millions of dollars. Neither passage alone answers both parts. A reconciliation of the overall change in debt is not required. The evidence retrieved so far is insufficient to fully confirm this requirement."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "llm_evaluation": {
+                "status": "unsupported",
+                "evidence_ids": [],
+                "reason": "Verified carrying balances or same-scope financing evidence are unavailable."
+              },
+              "python_validation": {
+                "valid": true,
+                "issues": []
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+              "status": "unsupported",
+              "reason": "Both approved, verified debt components are required for each period.",
+              "python_issues": [],
+              "category": "data_unavailable"
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+              "status": "partial",
+              "reason": "Separate passages establish the two signed amounts for 2025, each in millions of dollars. Neither passage alone answers both parts. A reconciliation of the overall change in debt is not required. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+              "python_issues": [],
+              "category": "evidence_insufficient"
+            },
+            {
+              "requirement_id": "R3",
+              "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+              "status": "unsupported",
+              "reason": "Verified carrying balances or same-scope financing evidence are unavailable.",
+              "python_issues": [],
+              "category": "data_unavailable"
+            }
+          ],
+          "claims": [
+            {
+              "kind": "reported",
+              "claim": "Management explained that in fiscal 2025 long-term debt financing included $673 million of long-term debt issuances, net of related discounts and issuance costs, and $835 million of long-term debt payments.",
+              "evidence_ids": [
+                "0001628280-26-010047-live-p0510",
+                "0001628280-26-010047-live-p0511"
+              ]
+            }
+          ],
+          "debt_reconciliation": null,
+          "usage": {
+            "mini": {
+              "input_tokens": 1914,
+              "output_tokens": 1174,
+              "total_tokens": 3088,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            },
+            "sol": {
+              "input_tokens": 1486,
+              "output_tokens": 470,
+              "total_tokens": 1956,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0,
+                "cache_creation": 1483
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 85
+              }
+            },
+            "final": {
+              "input_tokens": 2667,
+              "output_tokens": 186,
+              "total_tokens": 2853,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        }
+      },
+      "signal_counts": {
+        "triggered": 1,
+        "not_triggered": 9,
+        "unavailable": 3
+      },
+      "report": true
+    },
     "nvda-e2e": {
       "rows": {},
       "signal_counts": {
@@ -1328,6 +1629,10 @@
       "R2",
       "R3"
     ],
+    "Q_OCF_001": [
+      "R1",
+      "R2"
+    ],
     "Q_OCF_003": [
       "R1",
       "R2"
@@ -1589,9 +1894,225 @@
       "charged": 3869250,
       "status": "settled",
       "usage": "{\"prompt_tokens\": 1871, \"completion_tokens\": 548, \"total_tokens\": 2419, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 25,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 2296960,
+      "charged": 559000,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 27950, \"total_tokens\": 27950}"
+    },
+    {
+      "id": 26,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 2160120,
+      "charged": 328660,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 16433, \"total_tokens\": 16433}"
+    },
+    {
+      "id": 27,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1746420,
+      "charged": 269360,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 13468, \"total_tokens\": 13468}"
+    },
+    {
+      "id": 28,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1582960,
+      "charged": 254540,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 12727, \"total_tokens\": 12727}"
+    },
+    {
+      "id": 29,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1585540,
+      "charged": 248260,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 12413, \"total_tokens\": 12413}"
+    },
+    {
+      "id": 30,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1450060,
+      "charged": 228680,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 11434, \"total_tokens\": 11434}"
+    },
+    {
+      "id": 31,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1045620,
+      "charged": 151980,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 7599, \"total_tokens\": 7599}"
+    },
+    {
+      "id": 32,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1040660,
+      "charged": 152040,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 7602, \"total_tokens\": 7602}"
+    },
+    {
+      "id": 33,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 87260,
+      "charged": 720,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 36, \"total_tokens\": 36}"
+    },
+    {
+      "id": 34,
+      "stage": "ko-period-recheck",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 20493000,
+      "charged": 4563750,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1711, \"completion_tokens\": 729, \"total_tokens\": 2440, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 35,
+      "stage": "ko-period-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 87260,
+      "charged": 740,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 37, \"total_tokens\": 37}"
+    },
+    {
+      "id": 36,
+      "stage": "ko-period-recheck",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 21449250,
+      "charged": 6718500,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1914, \"completion_tokens\": 1174, \"total_tokens\": 3088, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 37,
+      "stage": "ko-period-recheck",
+      "model": "gpt-6.2-sol",
+      "reserved": 107900000,
+      "charged": 12130000,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1486, \"completion_tokens\": 470, \"total_tokens\": 1956, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"cache_write_tokens\": 1483, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 85, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 38,
+      "stage": "ko-period-recheck",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 24059250,
+      "charged": 2837250,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 2667, \"completion_tokens\": 186, \"total_tokens\": 2853, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 39,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1358320,
+      "charged": 195980,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 9799, \"total_tokens\": 9799}"
+    },
+    {
+      "id": 40,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1524800,
+      "charged": 226200,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 11310, \"total_tokens\": 11310}"
+    },
+    {
+      "id": 41,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1347200,
+      "charged": 207020,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 10351, \"total_tokens\": 10351}"
+    },
+    {
+      "id": 42,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1284480,
+      "charged": 191440,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 9572, \"total_tokens\": 9572}"
+    },
+    {
+      "id": 43,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1101280,
+      "charged": 161740,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 8087, \"total_tokens\": 8087}"
+    },
+    {
+      "id": 44,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 1148100,
+      "charged": 167640,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 8382, \"total_tokens\": 8382}"
+    },
+    {
+      "id": 45,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 285740,
+      "charged": 30280,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 1514, \"total_tokens\": 1514}"
+    },
+    {
+      "id": 46,
+      "stage": "cat-fixed-recheck",
+      "model": "text-embedding-3-small",
+      "reserved": 87360,
+      "charged": 740,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 37, \"total_tokens\": 37}"
+    },
+    {
+      "id": 47,
+      "stage": "cat-fixed-recheck",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 21879000,
+      "charged": 5160000,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 2038, \"completion_tokens\": 807, \"total_tokens\": 2845, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
+    },
+    {
+      "id": 48,
+      "stage": "cat-fixed-recheck",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "reserved": 24040500,
+      "charged": 3392250,
+      "status": "settled",
+      "usage": "{\"prompt_tokens\": 2831, \"completion_tokens\": 282, \"total_tokens\": 3113, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}"
     }
   ],
-  "committed_usd": 0.23210834,
-  "remaining_usd": 0.76789166,
-  "post_repair_settled_usd": 0.03210834
+  "committed_usd": 0.27028511,
+  "remaining_usd": 0.72971489,
+  "post_repair_settled_usd": 0.07028511
 }

@@ -78,3 +78,6 @@ See [31-requirement matrix and USD 1.00 budget gate](../s3-final-acceptance-prep
 ## Formal acceptance outcome
 
 Apple FY2025 original XBRL R3 verified, partial with +USD 467M. Formal acceptance blocked by CAT filing parser and KO FY2024 evidence used for FY2025. Budget ledger corrected with a metered SDK client and conservative carry-in. [Results](../s3-final-acceptance-prep/RESULTS.zh-TW.md).
+
+
+BC-42 and BC-43 passed targeted replay and live rechecks. BC-44 blocks release: the CAT OCF answer mixes consolidated and Machinery, Power & Energy scopes. See the updated acceptance results.

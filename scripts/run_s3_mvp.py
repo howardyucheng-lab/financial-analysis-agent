@@ -148,6 +148,18 @@ def cause_links(result,links,n):
                                  "reason":p["reason"],"limitation":l["limitation"] or p["limitation"]})
     return accepted
 
+def prior_only_disclosure(text, fiscal_metadata):
+    prior=fiscal_metadata["prior"]
+    target=fiscal_metadata["target"]
+    if prior.get("status")!="verified" or target.get("status")!="verified":
+        return False
+    def mentions(period):
+        year=period["fiscal_year"]
+        return bool(re.search(rf"\b(?:FY\s*|fiscal(?:\s+year)?\s+|(?:in|during|ended|for)\s+){year}\b",
+                              text,re.I) or period["period_end"] in text)
+    return mentions(prior) and not mentions(target)
+
+
 def run_question(qid,question,company,docs,vectors,client,args,rec):
     if qid == "Q_OCF_003":
         reqs=[
@@ -241,9 +253,17 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
                 status,reason=sol["status"],sol["reason"]
                 links=[{**l,"limitation":"Scope: "+l["basis"]} for l in sol["claims"] if l["period_matches"]]
             status,allowed=router.objective(status,links,candidates)
+            excluded=[]
             for l in allowed:
                 source=candidates[l["index"]-1]
+                if prior_only_disclosure(l["quote"],args.fiscal_metadata):
+                    excluded.append(source["id"])
+                    continue
                 causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(l)
+            if excluded:
+                rec["prior_period_excluded_evidence"]=excluded
+                status="partial" if causes else "unresolved"
+                reason="Prior-period-only disclosures were excluded from this requirement."
         except Exception as err:
             rec["evaluation_error"]=f"{type(err).__name__}: {str(err)[:250]}"
             status="unresolved"

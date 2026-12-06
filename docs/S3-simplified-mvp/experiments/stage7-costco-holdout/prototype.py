@@ -187,10 +187,18 @@ def prepare_parser_html(html, statement_indices):
                 value = normalized(cell)
                 match = re.fullmatch(r"(?:(?:fiscal )?years? ended|as of)?\s*([A-Za-z]+ \d{1,2}),?", value, re.I)
                 if match:
-                    month_day = match[1]
+                    try:
+                        datetime.strptime(f"{match[1]}, 2000", "%B %d, %Y")
+                    except ValueError:
+                        month_day = None
+                    else:
+                        month_day = match[1]
                 elif month_day and re.fullmatch(r"\d{4}", value) and not cell.find("ix:nonfraction"):
                     header = f"{month_day}, {value}"
-                    datetime.strptime(header, "%B %d, %Y")
+                    try:
+                        datetime.strptime(header, "%B %d, %Y")
+                    except ValueError:
+                        continue
                     cell.clear()
                     cell.append(header)
                     adaptations.append({"table": index, "printed_year": value, "parser_header": header})

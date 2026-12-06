@@ -236,3 +236,10 @@ CAT FY2025 原始 SEC 文件成功下載。合併報表擷取將表頭組成 STA
 ### BC-43｜KO 流動資產答案混用年度原因【驗收阻擋】
 
 Q_CA_002 引用 p0946 的 FY2024 稅務押金敘述來說明 FY2025 變動。原表數值雖一致，原因與比較期間不一致；需做跨年引用驗證，保留 FY2025 原因缺口，並以本次保存輸出回歸。[驗收結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
+
+
+- **BC-42／43 定向重驗**：CAT 表頭解析與零選題報告通過；KO 財務數值保留，排除只明示 FY2024 的歸因，R2 缺口與 FY2025 長債來源保留。詳見 [重驗結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)。
+
+### BC-44｜CAT 合併與部門 OCF 變動混用【驗收阻擋】
+
+CAT 固定題 Q_OCF_001 使用 p0323 的合併現金流下降敘述，同時使用 p0342（原位於 Machinery, Power & Energy）作為當期 OCF 上升解釋。Python 合併現金流正確，生成結果混用範圍且互相矛盾。需保留段落所屬範圍或驗證與題目一致，才可讓兩種證據各自支持正確的主張。此次只記錄新阻擋。 [重驗結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
