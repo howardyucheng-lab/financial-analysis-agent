@@ -1,0 +1,264 @@
+"""Run the Stage 6C S3 MVP on a fresh SEC filing; the existing S3 scripts remain rollback entry points."""
+import argparse
+import ast
+import importlib.util
+import json
+import re
+import sys
+import time
+from datetime import date
+from pathlib import Path
+from textwrap import wrap
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+import numpy as np
+from bs4 import BeautifulSoup
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+from openai import OpenAI
+from financial_analysis_agent.agent.evidence import EvidenceAnswer, check_citation_ids, deduplicate_ranked, rank_passages
+from financial_analysis_agent.agent.experiments.s3_requirements import validate_and_register_requirements
+from financial_analysis_agent.agent.experiments.s3_summary import build_final_summary
+
+ROOT = Path(__file__).resolve().parents[1]
+# A staged copy in the workspace can use the project sources without changing production.
+if not (ROOT / "docs/S3-simplified-mvp").is_dir():
+    ROOT = Path.home() / "Desktop/financial-analysis-agent"
+EX = ROOT / "docs/S3-simplified-mvp/experiments"
+sys.path.insert(0,str(ROOT/"scripts"))
+from run_investigation import EVIDENCE_PROMPT
+
+def module(name, path):
+    spec=importlib.util.spec_from_file_location(name,path)
+    loaded=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(loaded)
+    return loaded
+
+structured=module("s3_verified_rows",EX/"stage7-costco-holdout/prototype.py")
+adapter=module("s3_numeric_assembly",EX/"s3-stage6c-integration/stage6c_adapter.py")
+router=module("s3_b2_rules",EX/"stage6c-router-holdout/frozen.py")
+span=module("s3_evaluator_schema",EX/"stage6c-model-ab/run.py")
+semantic=module("s3_semantic_review",EX/"stage6c-semantic-review/run.py")
+
+def literal(path, name):
+    tree=ast.parse(path.read_text(encoding="utf8"))
+    return next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
+                and any(isinstance(t,ast.Name) and t.id==name for t in n.targets))
+
+FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+literal(EX/"stage6c-final-output-refinement/run.py","rules")
+MINI="gpt-5.4-mini-2026-03-17"
+SOL="gpt-6.2-sol"
+EMBED="text-embedding-3-small"
+
+def dump(path,data):
+    path.write_text(json.dumps(data,indent=2,ensure_ascii=False,default=str)+"\n",encoding="utf8")
+
+def schema(n):
+    slots=span.create_model("IndexedReviews",__config__=span.ConfigDict(extra="forbid"),
+                            **{f"p{i}":(span.PassageReview,...) for i in range(1,n+1)})
+    return span.create_model("BasisRecognition",__config__=span.ConfigDict(extra="forbid"),
+        passages=(slots,...),requirement_evaluations=(list[span.RequirementEvaluation],...),links=(list[span.Link],...))
+
+def invoke(model,effort,budget,output,prompt,payload,record):
+    start=time.perf_counter()
+    chat=ChatOpenAI(model=model,reasoning_effort=effort,max_tokens=budget,max_retries=0,timeout=90,use_responses_api=False)
+    try:
+        response=chat.with_structured_output(output,method="json_schema",strict=True,include_raw=True).invoke(
+            [("system",prompt),("human",json.dumps(payload,ensure_ascii=False))])
+        raw=response["raw"]
+        record.update(raw=raw.content,metadata=raw.response_metadata,usage=raw.usage_metadata)
+        if response["parsed"] is None:
+            raise ValueError(str(response["parsing_error"]))
+        json.loads(raw.content,object_pairs_hook=span.unique_object)
+        return response["parsed"].model_dump()
+    finally:
+        record["seconds"]=time.perf_counter()-start
+
+def fetch(args,out):
+    import os
+    contact=os.getenv("SEC_USER_AGENT") or os.getenv("EDGAR_USER_AGENT")
+    if not contact:
+        raise ValueError("SEC_USER_AGENT is required")
+    filings=f"https://www.sec.gov/Archives/edgar/data/{args.cik}/{args.accession.replace('-','')}/{args.stem}.htm"
+    stats={}
+    sources={"html":filings,"json":f"https://data.sec.gov/api/xbrl/companyfacts/CIK{args.cik:010d}.json"}
+    for ext,url in sources.items():
+        start=time.perf_counter()
+        item=stats[ext]={"url":url}
+        try:
+            with urlopen(Request(url,headers={"User-Agent":contact}),timeout=40) as response:
+                data=response.read()
+                item.update(status=response.status,bytes=len(data))
+            (out/f"{args.ticker}.{ext}").write_bytes(data)
+        except (HTTPError,OSError) as error:
+            item["error"]=str(error)
+            if ext=="html":
+                raise
+        finally:
+            item["seconds"]=time.perf_counter()-start
+            dump(out/"download.json",stats)
+    return filings
+
+def paragraphs(html,filing):
+    tree=BeautifulSoup(html,"html.parser")
+    out=[]
+    for node in tree.find_all(["p","div"]):
+        if node.find_parent(["table","ix:header","ix:hidden","script","style"]) or node.find(["p","div","table"]):
+            continue
+        text=" ".join(node.get_text().split())
+        for part in wrap(text,1800,break_on_hyphens=False) if len(text.split())>=7 else []:
+            out.append({"id":f"{filing['accession']}-live-p{len(out)+1:04d}","text":part,**filing})
+    return out
+
+def embed(client,texts,record):
+    start=time.perf_counter()
+    vectors=[]
+    record.update(calls=0,tokens=0)
+    for i in range(0,len(texts),128):
+        response=client.embeddings.create(model=EMBED,input=texts[i:i+128])
+        record["calls"]+=1
+        record["tokens"]+=response.usage.total_tokens
+        vectors.extend(r.embedding for r in sorted(response.data,key=lambda d:d.index))
+    record["seconds"]=time.perf_counter()-start
+    return np.asarray(vectors,dtype=np.float32)
+
+def cause_links(result,links,n):
+    if result["status"] not in {"supported","partial"}:
+        return []
+    if len(set(result["evidence_indices"]))!=len(result["evidence_indices"]) or any(not 1<=i<=n for i in result["evidence_indices"]):
+        raise ValueError("Invalid Mini citation indices")
+    accepted=[]
+    for l in links:
+        i=l["evidence_index"]
+        if i in result["evidence_indices"] and l["role"] in {"direct","partial"}:
+            p=result["passages"][f"p{i}"]
+            if p["relevance"]=="highly_relevant":
+                accepted.append({"index":i,"quote":l["source_quote"],"support":l["role"],
+                                 "reason":p["reason"],"limitation":l["limitation"] or p["limitation"]})
+    return accepted
+
+def run_question(qid,question,company,docs,vectors,client,args,rec):
+    reqs=question["required_evidence"]
+    r2,=[r for r in reqs if r["requirement_id"]=="R2"]
+    start=time.perf_counter()
+    rows,r1_gaps=adapter.adapt(company,qid)
+    r1_status=company["requirements"][qid]["R1"]["status"]
+    numeric=adapter.numeric_summary(rows,[r["evidence_id"] for r in rows],r1_gaps,
+                                    company["requirements"][qid]["R1"]["derived_margin"])
+    rec["r1_seconds"]=time.perf_counter()-start
+    query=embed(client,[question["question"]],rec.setdefault("query_embedding",{}))[0]
+    start=time.perf_counter()
+    ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=15)
+    candidates=[r["passage"] for r in ranked]
+    rec.update(retrieval_seconds=time.perf_counter()-start,candidates=candidates,structured_rows=rows)
+    descriptions=r2["description"]
+    links=[]; causes={}; reason=descriptions
+    status="unresolved"
+    if qid in {"Q_CA_001","Q_CL_001"} and rows and r1_status=="Pass":
+        status="supported"
+        reason="Original consolidated balance-sheet rows and reporting date verified."
+    elif qid not in {"Q_CA_001","Q_CL_001"}:
+        inputs={"question":question["question"],"required_evidence":[r2],"passages":[{"index":i,"section":s.get("section",""),"text":s["text"]} for i,s in enumerate(candidates,1)]}
+        rec["mini_input"]=inputs
+        try:
+            mini=invoke(MINI,"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
+            rec["mini"]["parsed"]=mini
+            m,=[r for r in mini["requirement_evaluations"] if r["requirement_id"]=="R2"]
+            status=m["status"]; reason=m["reason"]
+            filtered=[l for l in mini["links"] if l["requirement_id"]=="R2"]
+            rec["routing"]=router.flags(descriptions,m,filtered)
+            links=cause_links({**m,"passages":mini["passages"]},filtered,len(candidates))
+            if rec["routing"]["T2"] or rec["routing"]["T3"]:
+                payload={"requirement":descriptions,"passages":inputs["passages"],"mini":m}
+                rec["sol_input"]=payload
+                sol=invoke(SOL,"medium",5200,semantic.Review,semantic.prompt,payload,rec.setdefault("sol",{}))
+                rec["sol"]["parsed"]=sol
+                status,reason=sol["status"],sol["reason"]
+                links=[{**l,"limitation":"Scope: "+l["basis"]} for l in sol["claims"] if l["period_matches"]]
+            status,allowed=router.objective(status,links,candidates)
+            for l in allowed:
+                source=candidates[l["index"]-1]
+                causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(l)
+        except Exception as err:
+            rec["evaluation_error"]=f"{type(err).__name__}: {str(err)[:250]}"
+            status="unresolved"
+            causes={}
+    r1_ids=[r["evidence_id"] for r in rows]
+    numerical_sources=[{"id":r["evidence_id"],"source_url":r["source_url"],"text":r["label"]+" | "+
+                         " | ".join(f"{d}: {v['usd']} USD" for d,v in r["values"].items())} for r in rows]
+    r2_ids=r1_ids if status=="supported" and qid in {"Q_CA_001","Q_CL_001"} else list(causes)
+    body=[{"id":eid,"source_url":item["source_url"],"text":"\n".join(s["quote"] for s in item["spans"]),
+           "authorized_scope":item["spans"]} for eid,item in causes.items()]
+    evidence=numerical_sources+body
+    registry=validate_and_register_requirements(reqs,[
+      {"requirement_id":"R1","status":"supported" if r1_status=="Pass" else "partial" if rows else "unsupported",
+       "evidence_ids":r1_ids,"reason":"; ".join(r1_gaps) or "Verified original financial rows."},
+      {"requirement_id":"R2","status":status if status in {"supported","partial"} else "unsupported",
+       "evidence_ids":r2_ids,"reason":reason if status in {"supported","partial"} else "The specified explanation remains unconfirmed. "+descriptions}],
+       {x["id"] for x in evidence})
+    rec.update(registry=registry,financial_metrics=numeric["items"],evidence=evidence,claims=[])
+    rec["information_gaps"]=registry["unconfirmed"]
+    if not causes:
+        return
+    timing={"prior":{"period_end":args.prior,"fiscal_year":args.prior_fy},"target":{"period_end":args.current,"fiscal_year":args.fy}}
+    payload={"question":question["question"],"financial_context":numeric["items"],"evidence":evidence,
+             "comparison_period":timing,"question_sufficiency":registry,
+             "evidence_authorization":{"R1":r1_ids,"R2":{"state":status,"spans":causes,
+               "scope_rule":"Summarize saved assessment only; never extend a cited span beyond its recorded reason, scope, or limitation."}}}
+    rec["final_input"]=payload
+    output=invoke(MINI,"none",2600,EvidenceAnswer,FINAL,payload,rec.setdefault("final",{}))
+    parsed=EvidenceAnswer.model_validate(output)
+    metrics={m["metric_id"]:m["evidence_ids"] for m in numeric["items"]}
+    for claim in parsed.claims:
+        claim.evidence_ids=list(dict.fromkeys(x for i in claim.evidence_ids for x in metrics.get(i,[i])))
+    check_citation_ids(parsed,evidence)
+    rec["claims"]=parsed.model_dump()["claims"]
+    rec["open_questions"]=parsed.open_questions
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for key in ("ticker","accession","stem","filed","current","prior"):
+        parser.add_argument("--"+key,required=True)
+    for key in ("cik","fy","prior-fy"):
+        parser.add_argument("--"+key,type=int,required=True)
+    parser.add_argument("--questions",nargs="+",choices=sorted(structured.QUESTIONS),default=list(structured.QUESTIONS))
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    if not (re.fullmatch("[A-Z0-9.-]+",args.ticker) and args.ticker not in {".",".."} and
+            re.fullmatch("[0-9]{10}-[0-9]{2}-[0-9]{6}",args.accession) and re.fullmatch("[a-z0-9-]+",args.stem)):
+        parser.error("Invalid SEC identifiers")
+    if not date.fromisoformat(args.prior)<date.fromisoformat(args.current)<=date.fromisoformat(args.filed):
+        parser.error("Invalid reporting periods")
+    load_dotenv(ROOT/".env")
+    out=args.output
+    out.mkdir(parents=True,exist_ok=False)
+    dump(out/"settings.json",vars(args))
+    fetch(args,out)
+    start=time.perf_counter()
+    spec=(args.cik,args.accession,args.stem,args.filed,args.current,args.prior)
+    company=structured.run_company(out,args.ticker,spec)
+    company["requirements"]=structured.evaluate(company)
+    dump(out/"structured.json",company)
+    info={"structured_seconds":time.perf_counter()-start}
+    dump(out/"run.json",info)
+    docs=paragraphs((out/f"{args.ticker}.html").read_text(encoding="utf-8-sig"),company["filing"])
+    bank=json.loads((EX.parent/"question-bank-s3-draft.json").read_text(encoding="utf8"))["questions"]
+    client=OpenAI(timeout=60,max_retries=0)
+    vectors=embed(client,[d["text"] for d in docs],info.setdefault("filing_embeddings",{}))
+    info["passages"]=len(docs)
+    dump(out/"run.json",info)
+    had_error=False
+    for qid in args.questions:
+        r={}
+        try:
+            run_question(qid,bank[qid],company,docs,vectors,client,args,r)
+            r["status"]="partial_execution" if "evaluation_error" in r else "completed"
+        except Exception as err:
+            r.update(status="error",error=f"{type(err).__name__}: {err}")
+        had_error |= r["status"]!="completed"
+        dump(out/(qid+".json"),r)
+        print(qid,r["status"],r.get("error",r.get("evaluation_error","")),flush=True)
+    if had_error:
+        raise SystemExit(1)
+if __name__=="__main__": main()

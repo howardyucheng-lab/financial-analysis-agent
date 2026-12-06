@@ -1,0 +1,92 @@
+"""Render S3 structured outputs to one Markdown report."""
+import json
+from pathlib import Path
+from datetime import datetime, timezone
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf8"))
+
+def generate(folder):
+    settings=read(folder/"settings.json")
+    filing=read(folder/"structured.json")["filing"]
+    meta=read(folder/"fiscal-metadata.json")
+    selection=read(folder/"selection.json")
+    screen=read(folder/"screening.json") if (folder/"screening.json").exists() else None
+    lines=[f"# Financial analysis — {settings['ticker']}", "", 
+           f"- Filing: [{filing['accession']}]({filing['source_url']})",
+           f"- Filing date: {filing['filing_date']}",
+           f"- Periods: {meta['prior']['period_end']} (FY {meta['prior']['fiscal_year']}, {meta['prior']['status']}) → {meta['target']['period_end']} (FY {meta['target']['fiscal_year']}, {meta['target']['status']})",
+           "- This is a human-review aid. Figures and interpretations require analyst review.", ""]
+    if screen:
+        s=screen["screening"]
+        lines+=["## Financial signals","",
+                "Signal screening uses Company Facts selected from the same filing and exact period ends. Some facts have not been independently matched to rendered statement cells.", ""]
+        for x in s["signals"]:
+            lines.append(f"- **{x['name']}** — {x['status']}")
+            if x.get("values"): lines.append(f"  Calculation details: {x['values']}")
+            if x.get("rule"): lines.append(f"  Screening rule: {x['rule']}")
+            if x.get("reason"):lines.append(f"  {x['reason']}")
+            if x.get("missing"):lines.append(f"  Missing: {x['missing']}")
+            if x["status"]=="triggered":
+                for source in x.get("sources",[]):
+                    lines.append(f"  - {source['name']}: {source['value']} {source['unit']} | {source['period_end']} | [Company Facts]({source['source_url']})")
+        lines+=[""]
+    else:
+        lines+=["Fixed-question mode.", ""]
+    lines+=["## Investigation questions",""]
+    qmap={q["question_id"]:q for q in selection.get("questions",[]) if isinstance(q,dict)}
+    files=sorted(folder.glob("Q_*.json"))
+    if not files:
+        lines+=["No investigation questions were selected.",""]
+    total_input=total_output=0
+    total_cost=0.0
+    for f in files:
+        d=read(f);q=qmap.get(f.stem,{})
+        lines += [f"### {f.stem} — {q.get('question',d.get('question',f.stem))}","",
+                  f"- Execution: {d.get('status','unknown')}",
+                  f"- Triggered by: {', '.join(q.get('signal_ids',[])) or 'fixed mode'}"]
+        if d.get("error"):lines.append(f"- Error: {d['error']}")
+        if d.get("evaluation_error"):lines.append(f"- Evaluation failure: {d['evaluation_error']}")
+        if d.get("candidate_evidence_pending_review"):
+            lines.append("- Candidate passages require analyst review; they are not confirmed as answering this question.")
+            for eid, candidate in d["candidate_evidence_pending_review"].items():
+                lines.append(f"  - [{eid}]({candidate['source_url']})")
+                for span in candidate["spans"]:
+                    lines.append(f"    - Excerpt: {span['quote']} | Limitation: {span.get('limitation','')}")
+        for m in d.get("financial_metrics",[]):
+            links=" ".join(f"[source]({u})" for u in m.get("source_urls",[]))
+            lines.append(f"- {m['label']}: {m['value']} {m['unit']} | {m['period']} | {links}")
+        for item in d.get("registry",{}).get("requirements",[]):
+            ev=item["llm_evaluation"]
+            lines.append(f"- {item['requirement_id']}: **{ev['status']}** — {ev['reason']}")
+        for claim in d.get("claims",[]):
+            lines.append(f"- Finding: {claim['claim']}")
+            for eid in claim["evidence_ids"]:
+                s=next((x for x in d.get("evidence",[]) if x["id"]==eid),None)
+                if s:
+                    lines.append(f"  - [{eid}]({s.get('source_url','')}) — {s.get('text','')}")
+                    for span in s.get("authorized_scope",[]):
+                        lines.append(f"    - Support: {span.get('support')}; limitation: {span.get('limitation','')}")
+        for gap in d.get("information_gaps",[]):
+            lines.append(f"- **Unconfirmed**: {gap.get('reason',gap)}")
+        for stage in ("mini","sol","final"):
+            usage=d.get(stage,{}).get("usage",{})
+            if not usage:continue
+            i,o=usage.get("input_tokens",0),usage.get("output_tokens",0)
+            detail=usage.get("input_token_details",{})
+            cached=detail.get("cache_read",0);write=detail.get("cache_creation",0)
+            ip,op,cp,wp=(2,10,.1,2.5) if stage=="sol" else (.75,4.5,.075,.75)
+            total_input+=i;total_output+=o
+            total_cost+=((i-cached-write)*ip+cached*cp+write*wp+o*op)/1e6
+        lines.append("")
+    run=read(folder/"run.json") if (folder/"run.json").exists() else {}
+    emb=run.get("filing_embeddings",{}).get("tokens",0)
+    for f in files:
+        emb+=read(f).get("query_embedding",{}).get("tokens",0)
+    total_cost+=emb*.02/1e6
+    lines += ["## Execution and limits","",
+              f"- Estimated API cost: USD {total_cost:.6f}. Model input/output: {total_input}/{total_output} tokens; embedding: {emb} tokens. Estimate uses configured standard rates, not billing data.",
+              "- Unavailable facts and unsupported question interfaces remain visible as gaps.",
+              "- Passage relevance and citation identity do not independently prove semantic support.",
+              "- SEC fiscal metadata and filing links are recorded in fiscal-metadata.json.", ""]
+    (folder/"report.md").write_text("\n".join(lines),encoding="utf8")

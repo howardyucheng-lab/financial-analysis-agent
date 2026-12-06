@@ -1,0 +1,64 @@
+{
+  "case_id": "sbux_2025_profitability_01",
+  "status": "draft_reference_not_automated_evaluation",
+  "purpose": "Evaluate a first general-mode investigation; keep this reference separate from the agent input.",
+  "company": "Starbucks Corporation",
+  "ticker": "SBUX",
+  "previous_year": 2024,
+  "current_year": 2025,
+  "filed_on_or_before": "2025-11-14",
+  "question": "What evidence helps explain revenue growth alongside lower operating profitability?",
+  "financial_reference": {
+    "revenue_growth_approx": 0.0279,
+    "operating_margin_change_approx": -0.0705,
+    "net_margin_change_approx": -0.0540,
+    "rounding_note": "Values are rounded references, not exact-equality test targets."
+  },
+  "source": {
+    "document": "Starbucks 2025 Form 10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+    "accession": "0000829224-25-000114"
+  },
+  "reference_evidence": [
+    {
+      "id": "revenue_context",
+      "section": "MD&A - Results of Operations, Revenues",
+      "printed_page": 29,
+      "locator_phrases": ["Total net revenues increased", "decline in comparable store sales"],
+      "summary": "Revenue growth included new company-operated stores, partly offset by lower comparable-store sales.",
+      "evidence_type": "management_explanation",
+      "limitation": "Total revenue growth alone does not establish improved comparable-store performance."
+    },
+    {
+      "id": "store_operating_expenses",
+      "section": "MD&A - Results of Operations, Operating Expenses",
+      "printed_page": 30,
+      "locator_phrases": ["Store operating expenses as a percentage", "additional labor"],
+      "summary": "Store operating expenses increased relative to revenue; management identified deleverage, labor and marketing among the drivers.",
+      "evidence_type": "management_explanation",
+      "limitation": "The explanation is company-reported and does not alone account for every component of the margin change."
+    },
+    {
+      "id": "restructuring_impairments",
+      "section": "MD&A - Results of Operations, Operating Expenses",
+      "printed_page": 30,
+      "locator_phrases": ["Restructuring and impairments", "$892 million"],
+      "summary": "The filing reports 892 million dollars in restructuring and impairment charges and links them largely to store closures and support-organization simplification.",
+      "evidence_type": "reported_financial_amount_and_management_explanation",
+      "limitation": "The charge is one part of the reported operating-margin decline; do not assign the entire decline to it."
+    }
+  ],
+  "evaluation_questions": [
+    "Are material figures and periods correct?",
+    "Are cited passages relevant and traceable to the correct filing and location?",
+    "Does the report distinguish reported facts, management explanations and agent inference?",
+    "Does the report avoid claiming one factor explains the entire change?",
+    "If evidence is unavailable, does the report state the gap rather than invent an explanation?"
+  ],
+  "scope_limitations": [
+    "One company and one investigation do not establish general reliability.",
+    "Alternative relevant passages may also be acceptable and require reviewer judgment.",
+    "Printed page numbers are filing pagination, not necessarily PDF viewer page numbers.",
+    "No retrieval evaluation, metrics, or Agent implementation is provided by this fixture."
+  ]
+}

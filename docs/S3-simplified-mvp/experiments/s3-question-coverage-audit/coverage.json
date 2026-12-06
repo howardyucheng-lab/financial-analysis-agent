@@ -1,0 +1,432 @@
+{
+  "classification_rule": "fully implemented requires mapped financial inputs, all fixed requirements, usable output and validation; partial denotes a functioning path with missing requirements, verification or scope; not implemented means no usable path",
+  "counts": {
+    "triggerable_questions": 15,
+    "partially_implemented": 15,
+    "fully_implemented": 0,
+    "not_implemented": 0,
+    "financial_mapping_available": 15
+  },
+  "questions": [
+    {
+      "question_id": "Q_REV_001",
+      "signals": [
+        "revenue_profit_divergence",
+        "receivables_outgrow_revenue",
+        "inventory_outgrows_revenue"
+      ],
+      "question": "How did management explain the change in revenue during the period?",
+      "r1_accounts": "revenue",
+      "calculation": "two annual revenues; revenue YoY",
+      "r2_target": "consolidated revenue drivers and offsets",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+        }
+      ],
+      "mapping": "existing Stage 6C structured adapter",
+      "execution": "partially_implemented",
+      "execution_reason": "mapped R1 and R2 path, semantic and missing-data limitations remain",
+      "fixed_mode": true,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_INV_001",
+      "signals": [
+        "inventory_outgrows_revenue"
+      ],
+      "question": "How did management explain the change in inventory balances during the period?",
+      "r1_accounts": "inventory",
+      "calculation": "two ending balances; inventory YoY",
+      "r2_target": "ending inventory balance movement",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "mapping": "existing Stage 6C structured adapter",
+      "execution": "partially_implemented",
+      "execution_reason": "mapped R1 and R2 path, semantic and missing-data limitations remain",
+      "fixed_mode": true,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_AR_001",
+      "signals": [
+        "receivables_outgrow_revenue"
+      ],
+      "question": "How did management explain the change in receivables during the period?",
+      "r1_accounts": "accounts_receivable",
+      "calculation": "two ending receivables balances; change",
+      "r2_target": "receivables balance movement",
+      "bank_requirements": null,
+      "mapping": "R1 mapped; Coca-Cola offline verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 mapped and offline verified; R2 and cross-company validation remain",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "signals": [
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence",
+        "cash_flow_debt_deterioration"
+      ],
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "r1_accounts": "operating_cash_flow",
+      "calculation": "two annual OCF values; OCF YoY",
+      "r2_target": "OCF movement drivers and offsets",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+        }
+      ],
+      "mapping": "existing Stage 6C structured adapter",
+      "execution": "partially_implemented",
+      "execution_reason": "mapped R1 and R2 path, semantic and missing-data limitations remain",
+      "fixed_mode": true,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_OCF_003",
+      "signals": [
+        "weak_cash_conversion",
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence"
+      ],
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "r1_accounts": "net_income, operating_cash_flow, reconciliation items",
+      "calculation": "annual net income and OCF; cash flow statement reconciliation rows",
+      "r2_target": "reconciliation between net income and OCF",
+      "bank_requirements": null,
+      "mapping": "Cash flow reconciliation mapped, cross-company validation pending",
+      "execution": "partially_implemented",
+      "execution_reason": "KO annual consolidated cash-flow reconciliation verified; other formats pending",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_OPM_001",
+      "signals": [
+        "operating_margin_deterioration"
+      ],
+      "question": "How did management explain the change in operating margin during the period?",
+      "r1_accounts": "operating_income, revenue",
+      "calculation": "two annual values; operating margin and percentage-point change",
+      "r2_target": "consolidated operating margin drivers",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating margin values and change for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+        }
+      ],
+      "mapping": "existing Stage 6C structured adapter",
+      "execution": "partially_implemented",
+      "execution_reason": "mapped R1 and R2 path, semantic and missing-data limitations remain",
+      "fixed_mode": true,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_OPI_001",
+      "signals": [
+        "interest_coverage_deterioration",
+        "revenue_profit_divergence (conditional)"
+      ],
+      "question": "How did management explain the change in operating income during the period?",
+      "r1_accounts": "operating_income",
+      "calculation": "two annual operating income values and change",
+      "r2_target": "consolidated operating income drivers",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating income values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers."
+        }
+      ],
+      "mapping": "R1 mapped; Coca-Cola offline verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 mapped and offline verified; R2 and cross-company validation remain",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "signals": [
+        "net_margin_deterioration"
+      ],
+      "question": "How did management explain the change in net margin during the period?",
+      "r1_accounts": "net_income, revenue",
+      "calculation": "two annual values; net margin and percentage-point change",
+      "r2_target": "net margin or compatible inputs",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net margin values and change for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."
+        }
+      ],
+      "mapping": "R1 mapped; Coca-Cola offline verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 mapped and offline verified; R2 and cross-company validation remain",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_NET_001",
+      "signals": [
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence",
+        "revenue_profit_divergence (conditional)"
+      ],
+      "question": "How did management explain the change in net income during the period?",
+      "r1_accounts": "net_income",
+      "calculation": "two annual net income values and change",
+      "r2_target": "consolidated net income drivers",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope."
+        }
+      ],
+      "mapping": "R1 mapped; Coca-Cola offline verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 mapped and offline verified; R2 and cross-company validation remain",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_CA_001",
+      "signals": [
+        "low_current_ratio"
+      ],
+      "question": "What were the main components of current assets at the reporting date?",
+      "r1_accounts": "current_assets components",
+      "calculation": "current asset components, total and reporting date",
+      "r2_target": "consolidated balance sheet and date",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "mapping": "existing Stage 6C structured adapter",
+      "execution": "partially_implemented",
+      "execution_reason": "mapped R1 and R2 path, semantic and missing-data limitations remain",
+      "fixed_mode": true,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_CA_002",
+      "signals": [
+        "current_ratio_deterioration"
+      ],
+      "question": "How did management explain the change in current assets during the period?",
+      "r1_accounts": "current_assets",
+      "calculation": "two total current asset balances and change",
+      "r2_target": "current asset movement",
+      "bank_requirements": null,
+      "mapping": "R1 mapped; Coca-Cola offline verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 mapped and offline verified; R2 and cross-company validation remain",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_CL_001",
+      "signals": [
+        "low_current_ratio"
+      ],
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "r1_accounts": "current_liabilities components",
+      "calculation": "current liability components, total and reporting date",
+      "r2_target": "consolidated balance sheet and date",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "mapping": "existing Stage 6C structured adapter",
+      "execution": "partially_implemented",
+      "execution_reason": "mapped R1 and R2 path, semantic and missing-data limitations remain",
+      "fixed_mode": true,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_CL_002",
+      "signals": [
+        "current_ratio_deterioration"
+      ],
+      "question": "How did management explain the change in current liabilities during the period?",
+      "r1_accounts": "current_liabilities",
+      "calculation": "two total current liability balances and change",
+      "r2_target": "current liability movement",
+      "bank_requirements": null,
+      "mapping": "R1 mapped; Coca-Cola offline verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 mapped and offline verified; R2 and cross-company validation remain",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_INT_001",
+      "signals": [
+        "interest_coverage_deterioration"
+      ],
+      "question": "How did management explain the change in interest expense during the period?",
+      "r1_accounts": "interest_expense",
+      "calculation": "two annual interest expense values and change",
+      "r2_target": "interest expense drivers",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify interest expense values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of the interest expense change and retain its stated drivers."
+        }
+      ],
+      "mapping": "R1 mapped; Coca-Cola approved-concept offline verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 offline verified using source-approved concept; R2 still requires management explanation review",
+      "fixed_mode": false,
+      "formal_complete": false
+    },
+    {
+      "question_id": "Q_DEBT_001",
+      "signals": [
+        "cash_flow_debt_deterioration"
+      ],
+      "question": "How did management explain the change in long-term debt during the period?",
+      "r1_accounts": "current_long_term_debt, noncurrent_long_term_debt",
+      "calculation": "two total long-term debt carrying balances; issuance, repayment and reconciliation",
+      "r2_target": "long-term debt movements and reconciliation",
+      "bank_requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs."
+        },
+        {
+          "requirement_id": "R3",
+          "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved."
+        }
+      ],
+      "mapping": "R1 mapped; KO candidates pending human approval; offline simulated approval verified",
+      "execution": "partially_implemented",
+      "execution_reason": "R1 and R3 deterministic; R2 existing RAG; partial reconciliation and scope verification remain",
+      "fixed_mode": false,
+      "formal_complete": false
+    }
+  ],
+  "not_triggered_by_confirmed_signal_map": [
+    "Q_INV_002",
+    "Q_OCF_002"
+  ],
+  "special_signal": "low_interest_coverage yields financial observation and no question",
+  "coca_cola": {
+    "accession": "0001628280-26-010047",
+    "question": "Q_OCF_003",
+    "cash_flow_statement": {
+      "consolidated_income": {
+        "concept": "us-gaap:ProfitLoss",
+        "value_usd": 13137000000,
+        "anchor": "f-284"
+      },
+      "screening_net_income": {
+        "concept": "us-gaap:NetIncomeLoss",
+        "value_usd": 13107000000,
+        "anchor": "f-164",
+        "scope": "attributable to Coca-Cola shareowners"
+      },
+      "ocf": {
+        "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "value_usd": 7408000000
+      }
+    },
+    "debt": {
+      "configured": [
+        "us-gaap:LongTermDebtCurrent",
+        "us-gaap:LongTermDebtNoncurrent"
+      ],
+      "observed": [
+        {
+          "concept": "us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent",
+          "label": "Current maturities of long-term debt",
+          "2025": 1822000000,
+          "2024": 648000000,
+          "anchor": "f-244"
+        },
+        {
+          "concept": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "label": "Long-term debt",
+          "2025": 42119000000,
+          "2024": 42375000000,
+          "anchor": "f-252"
+        }
+      ],
+      "mapping_status": "missing configured concepts; alternative concepts observed but not validated as generally interchangeable"
+    }
+  },
+  "acceptance_baseline": {
+    "mapped": 15,
+    "requirements": 31,
+    "bank_requirements": 29,
+    "runtime_only_requirements": [
+      "Q_OCF_003/R1",
+      "Q_OCF_003/R2"
+    ],
+    "acceptance": "pending",
+    "matrix": "../s3-final-acceptance-prep/README.zh-TW.md",
+    "offline_tests": {
+      "xfailed": 0,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 145
+    },
+    "requirements_matrix": "../s3-final-acceptance-prep/requirements-matrix.json",
+    "formal_plan": "../s3-final-acceptance-prep/FORMAL.zh-TW.md"
+  }
+}

@@ -1,0 +1,434 @@
+"""Run the Stage 6C S3 MVP on a fresh SEC filing; the existing S3 scripts remain rollback entry points."""
+import argparse
+import ast
+import importlib.util
+import json
+import re
+import sys
+import time
+from dataclasses import asdict, replace
+from datetime import date
+from fiscal_metadata import cover, resolve, select_prior
+from s3_reconciliation import reconciliation, validate_facts
+from s3_r1_mapping import INPUTS as SIX_R1_INPUTS, build as build_six_r1
+from s3_delivery_report import generate as generate_report
+from pathlib import Path
+from textwrap import wrap
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+import numpy as np
+from bs4 import BeautifulSoup
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+from openai import OpenAI
+from financial_analysis_agent.agent.evidence import EvidenceAnswer, check_citation_ids, deduplicate_ranked, rank_passages
+from financial_analysis_agent.agent.experiments.s3_requirements import validate_and_register_requirements
+from financial_analysis_agent.agent.experiments.s3_summary import build_final_summary
+from financial_analysis_agent.agent.experiments.s3_question_selection import build_s3_question_selection
+from financial_analysis_agent.ingestion.sec import SecCompanyFactsClient
+from financial_analysis_agent.tools.signal_details import screen_with_details
+
+ROOT = Path(__file__).resolve().parents[1]
+# A staged copy in the workspace can use the project sources without changing production.
+if not (ROOT / "docs/S3-simplified-mvp").is_dir():
+    ROOT = Path.home() / "Desktop/financial-analysis-agent"
+EX = ROOT / "docs/S3-simplified-mvp/experiments"
+sys.path.insert(0,str(ROOT/"scripts"))
+from run_investigation import EVIDENCE_PROMPT
+
+def module(name, path):
+    spec=importlib.util.spec_from_file_location(name,path)
+    loaded=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(loaded)
+    return loaded
+
+structured=module("s3_verified_rows",EX/"stage7-costco-holdout/prototype.py")
+adapter=module("s3_numeric_assembly",EX/"s3-stage6c-integration/stage6c_adapter.py")
+router=module("s3_b2_rules",EX/"stage6c-router-holdout/frozen.py")
+span=module("s3_evaluator_schema",EX/"stage6c-model-ab/run.py")
+semantic=module("s3_semantic_review",EX/"stage6c-semantic-review/run.py")
+
+def literal(path, name):
+    tree=ast.parse(path.read_text(encoding="utf8"))
+    return next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
+                and any(isinstance(t,ast.Name) and t.id==name for t in n.targets))
+
+FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+literal(EX/"stage6c-final-output-refinement/run.py","rules")
+MINI="gpt-5.4-mini-2026-03-17"
+SOL="gpt-6.2-sol"
+EMBED="text-embedding-3-small"
+
+def dump(path,data):
+    path.write_text(json.dumps(data,indent=2,ensure_ascii=False,default=str)+"\n",encoding="utf8")
+
+def schema(n):
+    slots=span.create_model("IndexedReviews",__config__=span.ConfigDict(extra="forbid"),
+                            **{f"p{i}":(span.PassageReview,...) for i in range(1,n+1)})
+    return span.create_model("BasisRecognition",__config__=span.ConfigDict(extra="forbid"),
+        passages=(slots,...),requirement_evaluations=(list[span.RequirementEvaluation],...),links=(list[span.Link],...))
+
+def invoke(model,effort,budget,output,prompt,payload,record):
+    start=time.perf_counter()
+    chat=ChatOpenAI(model=model,reasoning_effort=effort,max_tokens=budget,max_retries=0,timeout=90,use_responses_api=False)
+    try:
+        response=chat.with_structured_output(output,method="json_schema",strict=True,include_raw=True).invoke(
+            [("system",prompt),("human",json.dumps(payload,ensure_ascii=False))])
+        raw=response["raw"]
+        record.update(raw=raw.content,metadata=raw.response_metadata,usage=raw.usage_metadata)
+        if response["parsed"] is None:
+            raise ValueError(str(response["parsing_error"]))
+        json.loads(raw.content,object_pairs_hook=span.unique_object)
+        return response["parsed"].model_dump()
+    finally:
+        record["seconds"]=time.perf_counter()-start
+
+def fetch(args,out):
+    import os
+    contact=os.getenv("SEC_USER_AGENT") or os.getenv("EDGAR_USER_AGENT")
+    if not contact:
+        raise ValueError("SEC_USER_AGENT is required")
+    filings=f"https://www.sec.gov/Archives/edgar/data/{args.cik}/{args.accession.replace('-','')}/{args.stem}.htm"
+    stats={}
+    sources={"html":filings,"json":f"https://data.sec.gov/api/xbrl/companyfacts/CIK{args.cik:010d}.json"}
+    for ext,url in sources.items():
+        start=time.perf_counter()
+        item=stats[ext]={"url":url}
+        try:
+            with urlopen(Request(url,headers={"User-Agent":contact}),timeout=40) as response:
+                data=response.read()
+                item.update(status=response.status,bytes=len(data))
+            (out/f"{args.ticker}.{ext}").write_bytes(data)
+        except (HTTPError,OSError) as error:
+            item["error"]=str(error)
+            if ext=="html":
+                raise
+        finally:
+            item["seconds"]=time.perf_counter()-start
+            dump(out/"download.json",stats)
+    return filings
+
+def paragraphs(html,filing):
+    tree=BeautifulSoup(html,"html.parser")
+    out=[]
+    for node in tree.find_all(["p","div"]):
+        if node.find_parent(["table","ix:header","ix:hidden","script","style"]) or node.find(["p","div","table"]):
+            continue
+        text=" ".join(node.get_text().split())
+        for part in wrap(text,1800,break_on_hyphens=False) if len(text.split())>=7 else []:
+            out.append({"id":f"{filing['accession']}-live-p{len(out)+1:04d}","text":part,**filing})
+    return out
+
+def embed(client,texts,record):
+    start=time.perf_counter()
+    vectors=[]
+    record.update(calls=0,tokens=0)
+    for i in range(0,len(texts),128):
+        response=client.embeddings.create(model=EMBED,input=texts[i:i+128])
+        record["calls"]+=1
+        record["tokens"]+=response.usage.total_tokens
+        vectors.extend(r.embedding for r in sorted(response.data,key=lambda d:d.index))
+    record["seconds"]=time.perf_counter()-start
+    return np.asarray(vectors,dtype=np.float32)
+
+def cause_links(result,links,n):
+    if result["status"] not in {"supported","partial"}:
+        return []
+    if len(set(result["evidence_indices"]))!=len(result["evidence_indices"]) or any(not 1<=i<=n for i in result["evidence_indices"]):
+        raise ValueError("Invalid Mini citation indices")
+    accepted=[]
+    for l in links:
+        i=l["evidence_index"]
+        if i in result["evidence_indices"] and l["role"] in {"direct","partial"}:
+            p=result["passages"][f"p{i}"]
+            if p["relevance"]=="highly_relevant":
+                accepted.append({"index":i,"quote":l["source_quote"],"support":l["role"],
+                                 "reason":p["reason"],"limitation":l["limitation"] or p["limitation"]})
+    return accepted
+
+def run_question(qid,question,company,docs,vectors,client,args,rec):
+    if qid == "Q_OCF_003":
+        reqs=[
+            {"requirement_id":"R1","description":"Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period."},
+            {"requirement_id":"R2","description":"Identify the original statement's reconciliation items and reconcile them to operating cash flow."}]
+        data=company["cash_flow_reconciliation"]
+        rows=data.get("rows",[]) if data["status"]=="verified" else []
+        sources=[{"id":r["evidence_id"],"text":r["label"]+": "+r["value"]+" USD",
+                  "source_url":r["source_url"]} for r in rows]
+        evaluations=[{"requirement_id":q["requirement_id"],"status":"supported" if rows else "not_evaluated",
+                      "evidence_ids":[r["evidence_id"] for r in rows],
+                      "reason":data["reason"]} for q in reqs]
+        registry=validate_and_register_requirements(reqs,evaluations,{r["id"] for r in sources})
+        for item in registry["unconfirmed"]:
+            item["category"]="data_unavailable"
+        metrics=[{"kind":"financial_metric","metric_id":r["evidence_id"],"label":r["label"],
+                  "value":r["value"],"unit":r["unit"],"period":r["period_end"],"period_start":r["period_start"],
+                  "accounting_basis":"consolidated cash flow reconciliation","evidence_ids":[r["evidence_id"]],
+                  "source_urls":[r["source_url"]]} for r in rows]
+        rec.update(registry=registry,financial_metrics=metrics,evidence=sources,claims=[],
+                   information_gaps=registry["unconfirmed"],reconciliation=data)
+        return
+    reqs=question.get("required_evidence") or [
+        {"requirement_id":"R1","description":"Verify the financial inputs needed for this question."},
+        {"requirement_id":"R2","description":question["question"]}]
+    r2,=[r for r in reqs if r["requirement_id"]=="R2"]
+    start=time.perf_counter()
+    mapped=None
+    has_mapping=qid in company["requirements"] or qid in SIX_R1_INPUTS
+    if qid in SIX_R1_INPUTS:
+        mapped=build_six_r1(qid,company.get("validated_facts",[]),[args.prior,args.current])
+        rows=[]
+        r1_gaps=[] if mapped["status"]=="verified" else [mapped["reason"]]
+        r1_status="Pass" if mapped["status"]=="verified" else "Unresolved"
+        derived=None
+    elif qid in company["requirements"]:
+        rows,r1_gaps=adapter.adapt(company,qid)
+        r1_status=company["requirements"][qid]["R1"]["status"]
+        derived=company["requirements"][qid]["R1"]["derived_margin"]
+    else:
+        rows=[]
+        r1_gaps=["Verified financial inputs for this question are not yet mapped."]
+        r1_status="Unresolved"
+        derived=None
+    numeric=({"items":mapped["metrics"]} if mapped is not None else
+             adapter.numeric_summary(rows,[r["evidence_id"] for r in rows],r1_gaps,derived))
+    rec["r1_seconds"]=time.perf_counter()-start
+    fy_info=args.fiscal_metadata["target"]
+    query_text=question["question"]
+    if fy_info["status"] == "verified":
+        query_text += f" FY{fy_info['fiscal_year']}"
+    prior_info=args.fiscal_metadata["prior"]
+    if prior_info["status"] == "verified":
+        query_text += f" FY{prior_info['fiscal_year']}"
+    query_text += f" periods ending {args.current} and {args.prior}"
+    rec["retrieval_query"]=query_text
+    rec["fiscal_metadata"]=args.fiscal_metadata
+    query=embed(client,[query_text],rec.setdefault("query_embedding",{}))[0]
+    start=time.perf_counter()
+    ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=15)
+    candidates=[r["passage"] for r in ranked]
+    rec.update(retrieval_seconds=time.perf_counter()-start,candidates=candidates,structured_rows=rows)
+    descriptions=r2["description"]
+    links=[]; causes={}; reason=descriptions
+    status="unresolved"
+    if qid in {"Q_CA_001","Q_CL_001"} and rows and r1_status=="Pass":
+        status="supported"
+        reason="Original consolidated balance-sheet rows and reporting date verified."
+    elif qid not in {"Q_CA_001","Q_CL_001"}:
+        inputs={"question":question["question"],"required_evidence":[r2],"passages":[{"index":i,"section":s.get("section",""),"text":s["text"]} for i,s in enumerate(candidates,1)]}
+        rec["mini_input"]=inputs
+        try:
+            mini=invoke(MINI,"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
+            rec["mini"]["parsed"]=mini
+            m,=[r for r in mini["requirement_evaluations"] if r["requirement_id"]=="R2"]
+            status=m["status"]; reason=m["reason"]
+            filtered=[l for l in mini["links"] if l["requirement_id"]=="R2"]
+            rec["routing"]=router.flags(descriptions,m,filtered)
+            links=cause_links({**m,"passages":mini["passages"]},filtered,len(candidates))
+            if rec["routing"]["T2"] or rec["routing"]["T3"]:
+                payload={"requirement":descriptions,"passages":inputs["passages"],"mini":m}
+                rec["sol_input"]=payload
+                sol=invoke(SOL,"medium",5200,semantic.Review,semantic.prompt,payload,rec.setdefault("sol",{}))
+                rec["sol"]["parsed"]=sol
+                status,reason=sol["status"],sol["reason"]
+                links=[{**l,"limitation":"Scope: "+l["basis"]} for l in sol["claims"] if l["period_matches"]]
+            status,allowed=router.objective(status,links,candidates)
+            for l in allowed:
+                source=candidates[l["index"]-1]
+                causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(l)
+        except Exception as err:
+            rec["evaluation_error"]=f"{type(err).__name__}: {str(err)[:250]}"
+            status="unresolved"
+            causes={}
+    if not has_mapping and causes:
+        rec["candidate_evidence_pending_review"]=causes
+        causes={}
+        status="unresolved"
+        reason="This question's verified financial inputs and evidence requirements are not yet mapped."
+    r1_ids=[r["id"] for r in mapped["evidence"]] if mapped is not None else [r["evidence_id"] for r in rows]
+    numerical_sources=(mapped["evidence"] if mapped is not None else
+        [{"id":r["evidence_id"],"source_url":r["source_url"],"text":r["label"]+" | "+
+          " | ".join(f"{d}: {v['usd']} USD" for d,v in r["values"].items())} for r in rows])
+    r2_ids=r1_ids if status=="supported" and qid in {"Q_CA_001","Q_CL_001"} else list(causes)
+    body=[{"id":eid,"source_url":item["source_url"],"text":"\n".join(s["quote"] for s in item["spans"]),
+           "authorized_scope":item["spans"]} for eid,item in causes.items()]
+    evidence=numerical_sources+body
+    if "evaluation_error" in rec:
+        gap_reason = "The evidence evaluation failed; the requirement remains unconfirmed. " + descriptions
+    else:
+        gap_reason = "The evidence retrieved so far is insufficient to confirm this requirement. " + descriptions
+    if status == "partial":
+        reason = reason + " The evidence retrieved so far is insufficient to fully confirm this requirement."
+    evaluations=[
+      {"requirement_id":"R1","status":"supported" if r1_status=="Pass" else "partial" if r1_ids else "unsupported",
+       "evidence_ids":r1_ids,"reason":"; ".join(r1_gaps) or "Verified original financial rows."},
+      {"requirement_id":"R2","status":status if status in {"supported","partial"} else "unsupported",
+       "evidence_ids":r2_ids,"reason":reason if status in {"supported","partial"} else gap_reason}]
+    for req in reqs:
+        if req["requirement_id"] not in {"R1","R2"}:
+            evaluations.append({"requirement_id":req["requirement_id"],"status":"not_evaluated",
+                                "evidence_ids":[],"reason":"This requirement is not yet implemented."})
+    registry=validate_and_register_requirements(reqs,evaluations,{x["id"] for x in evidence})
+    for item in registry["unconfirmed"]:
+        rid=item["requirement_id"]
+        if rid not in {"R1","R2"} or (rid=="R1" and not has_mapping):
+            item["category"]="not_implemented"
+        elif "evaluation_error" in rec:
+            item["category"]="evaluation_error"
+        elif not has_mapping:
+            item["category"]="not_implemented"
+        elif rid=="R1":
+            item["category"]="data_unavailable"
+        else:
+            item["category"]="evidence_insufficient"
+    rec.update(registry=registry,financial_metrics=numeric["items"],evidence=evidence,claims=[])
+    rec["information_gaps"]=registry["unconfirmed"]
+    if not causes:
+        return
+    timing=args.fiscal_metadata
+    payload={"question":question["question"],"financial_context":numeric["items"],"evidence":evidence,
+             "comparison_period":timing,"question_sufficiency":registry,
+             "evidence_authorization":{"R1":r1_ids,"R2":{"state":status,"spans":causes,
+               "scope_rule":"Summarize saved assessment only; never extend a cited span beyond its recorded reason, scope, or limitation."}}}
+    rec["final_input"]=payload
+    output=invoke(MINI,"none",2600,EvidenceAnswer,FINAL,payload,rec.setdefault("final",{}))
+    parsed=EvidenceAnswer.model_validate(output)
+    metrics={m["metric_id"]:m["evidence_ids"] for m in numeric["items"]}
+    for claim in parsed.claims:
+        claim.evidence_ids=list(dict.fromkeys(x for i in claim.evidence_ids for x in metrics.get(i,[i])))
+    check_citation_ids(parsed,evidence)
+    rec["claims"]=parsed.model_dump()["claims"]
+    rec["open_questions"]=parsed.open_questions
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for key in ("ticker","accession","stem","filed","current","prior"):
+        parser.add_argument("--"+key,required=True)
+    parser.add_argument("--cik",type=int,required=True)
+    for key in ("fy","prior-fy"):
+        parser.add_argument("--"+key,type=int)
+    parser.add_argument("--questions",nargs="+",choices=sorted(set(structured.QUESTIONS)|set(SIX_R1_INPUTS)))
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    if not (re.fullmatch("[A-Z0-9.-]+",args.ticker) and args.ticker not in {".",".."} and
+            re.fullmatch("[0-9]{10}-[0-9]{2}-[0-9]{6}",args.accession) and re.fullmatch("[a-z0-9-]+",args.stem)):
+        parser.error("Invalid SEC identifiers")
+    if not date.fromisoformat(args.prior)<date.fromisoformat(args.current)<=date.fromisoformat(args.filed):
+        parser.error("Invalid reporting periods")
+    load_dotenv(ROOT/".env")
+    out=args.output
+    out.mkdir(parents=True,exist_ok=False)
+    dump(out/"settings.json",vars(args))
+    fetch(args,out)
+    start=time.perf_counter()
+    spec=(args.cik,args.accession,args.stem,args.filed,args.current,args.prior)
+    company=structured.run_company(out,args.ticker,spec)
+    company["requirements"]=structured.evaluate(company)
+    company["cash_flow_reconciliation"]=reconciliation((out/f"{args.ticker}.html").read_bytes(),
+        company["filing"],args.current,args.cik,structured)
+    import os
+    current_url=company["filing"]["source_url"]
+    try:
+        current_meta=cover((out/f"{args.ticker}.html").read_bytes(),current_url)
+    except ValueError as error:
+        current_meta=None
+        current_issue=str(error)
+    previous=None
+    prior_issue=None
+    try:
+        agent=os.getenv("SEC_USER_AGENT") or os.getenv("EDGAR_USER_AGENT")
+        req=Request(f"https://data.sec.gov/submissions/CIK{args.cik:010d}.json",headers={"User-Agent":agent})
+        with urlopen(req,timeout=40) as response:
+            submissions=json.load(response)
+        if int(submissions["cik"]) != args.cik:
+            raise ValueError("SEC submissions CIK mismatch")
+        candidates=select_prior(submissions,args.prior,args.filed)
+        if not candidates:
+            raise ValueError("No previous annual filing in SEC recent submissions")
+        candidate=candidates[0]
+        prior_url=f"https://www.sec.gov/Archives/edgar/data/{args.cik}/{candidate['accessionNumber'].replace('-','')}/{candidate['primaryDocument']}"
+        with urlopen(Request(prior_url,headers={"User-Agent":agent}),timeout=40) as response:
+            prior_html=response.read()
+        previous=cover(prior_html,prior_url)
+        (out/f"{args.ticker}-prior-10k.html").write_bytes(prior_html)
+    except (ValueError, OSError, KeyError) as error:
+        prior_issue=str(error)
+    args.fiscal_metadata=resolve(current_meta,previous,args.current,args.prior,args.fy,args.prior_fy)
+    args.fiscal_metadata["target"]["issue"]=None if current_meta else current_issue
+    args.fiscal_metadata["prior"]["issue"]=prior_issue
+    for row in company["rows"]:
+        if row["status"] == "Verified":
+            for end, fact in row["values"].items():
+                for label in ("target","prior"):
+                    if end == args.fiscal_metadata[label]["period_end"]:
+                        starts=args.fiscal_metadata[label].setdefault("verified_period_starts",[])
+                        if fact["period_start"] and fact["period_start"] not in starts:
+                            starts.append(fact["period_start"])
+    dump(out/"fiscal-metadata.json",args.fiscal_metadata)
+    dump(out/"structured.json",company)
+    selection=None
+    automatic=args.questions is None
+    if automatic or any(q in SIX_R1_INPUTS for q in args.questions):
+        years=(int(args.prior[:4]),int(args.current[:4]))
+        if years[0] >= years[1]:
+            raise ValueError("Screening requires distinct period-end calendar years")
+        facts_path=out/f"{args.ticker}.json"
+        if not facts_path.exists():
+            raise ValueError("Company Facts unavailable for signal screening")
+        facts_data=json.loads(facts_path.read_text(encoding="utf8"))
+        listings={"0":{"ticker":args.ticker,"cik_str":args.cik,"title":facts_data.get("entityName",args.ticker)}}
+        client_facts=SecCompanyFactsClient(user_agent=agent,
+            fetch_json=lambda url,ua:listings if "company_tickers" in url else facts_data)
+        imported=client_facts.annual_facts_partial(args.ticker,years,filed_on_or_before=args.filed)
+        period_map={args.prior:args.fiscal_metadata["prior"],args.current:args.fiscal_metadata["target"]}
+        if any(m["status"]!="verified" for m in period_map.values()):
+            raise ValueError("Signal screening requires verified fiscal year labels")
+        selected_facts=[]
+        exclusions=[]
+        for fact in imported.facts:
+            if fact.period_end not in period_map or fact.accession!=args.accession:
+                exclusions.append(asdict(fact))
+                continue
+            selected_facts.append(replace(fact,fiscal_year=period_map[fact.period_end]["fiscal_year"]))
+        selected_facts, original_mismatches=validate_facts((out/f"{args.ticker}.html").read_bytes(),
+                                                           args.cik,selected_facts,structured,company["filing"]["source_url"])
+        company["validated_facts"]=[asdict(f) for f in selected_facts]
+        dump(out/"structured.json",company)
+        prior_fy=period_map[args.prior]["fiscal_year"]
+        current_fy=period_map[args.current]["fiscal_year"]
+        screening=screen_with_details(selected_facts,args.ticker,prior_fy,current_fy)
+        question_bank=json.loads((EX.parent/"question-bank-s3-draft.json").read_text(encoding="utf8"))
+        selection=build_s3_question_selection(screening,question_bank) if automatic else None
+        dump(out/"screening.json",{"screening":screening,"selection":selection,"selected_facts":[asdict(f) for f in selected_facts],
+             "source":"SEC Company Facts selected for the same 10-K, dates and matched to original consolidated iXBRL",
+             "excluded_facts":exclusions,"original_mismatches":original_mismatches,
+             "missing":[asdict(m) for m in imported.missing]})
+        if automatic:
+            args.questions=[q["question_id"] for q in selection["questions"]]
+    dump(out/"selection.json",selection if selection is not None else {"mode":"fixed","questions":args.questions})
+    info={"structured_seconds":time.perf_counter()-start}
+    dump(out/"run.json",info)
+    if not args.questions:
+        generate_report(out)
+        return
+    docs=paragraphs((out/f"{args.ticker}.html").read_text(encoding="utf-8-sig"),company["filing"])
+    bank=json.loads((EX.parent/"question-bank-s3-draft.json").read_text(encoding="utf8"))["questions"]
+    client=OpenAI(timeout=60,max_retries=0)
+    vectors=embed(client,[d["text"] for d in docs],info.setdefault("filing_embeddings",{}))
+    info["passages"]=len(docs)
+    dump(out/"run.json",info)
+    had_error=False
+    for qid in args.questions:
+        r={}
+        try:
+            run_question(qid,bank[qid],company,docs,vectors,client,args,r)
+            r["status"]="partial_execution" if "evaluation_error" in r else "completed"
+        except Exception as err:
+            r.update(status="error",error=f"{type(err).__name__}: {err}")
+        had_error |= r["status"]!="completed"
+        dump(out/(qid+".json"),r)
+        print(qid,r["status"],r.get("error",r.get("evaluation_error","")),flush=True)
+    generate_report(out)
+    if had_error:
+        raise SystemExit(1)
+if __name__=="__main__": main()
