@@ -6,6 +6,40 @@ from datetime import datetime, timezone
 def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
+SCOPE_REVIEW_REASONS={
+    "different_financial_scope":"The source scope differs from the investigation target.",
+    "unconfirmed_financial_scope":"The source scope could not be confirmed for the investigation target.",
+    "conflicting_ocf_direction":"The evidence contains conflicting operating cash flow directions.",
+}
+
+def append_unapproved_scope_evidence(lines,record):
+    """Show rejected spans for review without changing authorization or answers."""
+    denied=[r for r in record.get("scope_authorization",[]) if r.get("role") is None]
+    if not denied:
+        return
+    lines.append("- **Not authorized — candidates for human review:** These excerpts must not be treated as supported findings.")
+    seen=set()
+    for row in denied:
+        eid=row.get("id") or "(unknown evidence ID)"
+        excerpt=row.get("quote") or ""
+        reason=row.get("reason") or "unspecified"
+        key=(eid,excerpt,reason,row.get("source_url"),tuple(row.get("section_path") or []))
+        if key in seen:
+            continue
+        seen.add(key)
+        source=row.get("source_url") or ""
+        ref=f"[{eid}]({source})" if source else f"{eid} (source unavailable)"
+        path=" → ".join(str(x) for x in (row.get("section_path") or [])) or "unavailable"
+        candidates=[x for x in record.get("candidates",[]) if x.get("id")==eid]
+        passage=candidates[0].get("text","") if len(candidates)==1 else ""
+        lines.append(f"  - {ref} | Section: {path}")
+        lines.append(f"    - Rejection: {reason} — {SCOPE_REVIEW_REASONS.get(reason,'Further review is required.')}")
+        lines.append(f"    - Unapproved excerpt: {excerpt or '(unavailable)'}")
+        if passage and passage!=excerpt:
+            lines.append(f"    - Retrieved passage: {passage}")
+        elif not passage:
+            lines.append("    - Full retrieved passage: unavailable or ambiguous in the saved candidates.")
+
 def generate(folder):
     settings=read(folder/"settings.json")
     filing=read(folder/"structured.json")["filing"]
@@ -37,6 +71,8 @@ def generate(folder):
             lines.append(f"- **Data diagnostic — data_unavailable**: {issue.get('name')} | FY {issue.get('fiscal_year')} | {issue.get('concept')} | {issue.get('reason')}")
         for issue in screen.get("original_mismatches",[]):
             lines.append(f"- **Data diagnostic — {issue.get('category','data_unavailable')}**: {issue.get('name')} | {issue.get('period_end')} | {issue.get('reason','Candidate review required')}")
+            for row in issue.get("source_rows",[]):
+                lines.append(f"  - Original statement label: {row.get('label') or '(unavailable)'} | [source]({row.get('source_url','')})")
         review_path=folder/"pending_concept_mappings.json"
         if review_path.exists():
             for item in read(review_path):
@@ -61,6 +97,7 @@ def generate(folder):
                   f"- Triggered by: {', '.join(q.get('signal_ids',[])) or 'fixed mode'}"]
         if d.get("error"):lines.append(f"- Error: {d['error']}")
         if d.get("evaluation_error"):lines.append(f"- Evaluation failure: {d['evaluation_error']}")
+        append_unapproved_scope_evidence(lines,d)
         if d.get("candidate_evidence_pending_review"):
             lines.append("- Candidate passages require analyst review; they are not confirmed as answering this question.")
             for eid, candidate in d["candidate_evidence_pending_review"].items():

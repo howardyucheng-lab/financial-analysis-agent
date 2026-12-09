@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsdreZ0RdRvTnr3h0YhKgZ26yEhn9",
+  "object": "chat.completion",
+  "created": 1796691658,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Describes operating margin decline, not net margin.\",\"limitation\":\"Operating margin only; does not address net margin or its inputs.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a fiscal years header.\",\"limitation\":\"No margin discussion.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow investing activity, unrelated to margin.\",\"limitation\":\"No margin discussion.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statements table of contents entry.\",\"limitation\":\"No substantive margin evidence.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting header, not a margin explanation.\",\"limitation\":\"No margin discussion.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains operating margin contraction for a segment, but not net margin.\",\"limitation\":\"Operating margin only; insufficient for net margin requirement.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue headline only.\",\"limitation\":\"Does not address net margin.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Impairment charges disclosure, not margin explanation by itself.\",\"limitation\":\"No direct net margin discussion.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Comprehensive income statement heading.\",\"limitation\":\"No margin explanation.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue driver discussion, not margin.\",\"limitation\":\"No net margin or margin input discussion.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only.\",\"limitation\":\"No substantive content.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives operating income, operating margin, and the factors causing the margin contraction; closest substantive explanation of margin change in the period.\",\"limitation\":\"Addresses operating margin rather than net margin.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow statement heading.\",\"limitation\":\"No margin discussion.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense ratio discussion, not net margin.\",\"limitation\":\"Operating expense ratios only.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue overview only.\",\"limitation\":\"No margin discussion.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[12],\"reason\":\"The passages discuss operating margin and related drivers, but none specifically address net margin or its calculation inputs.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).\",\"limitation\":\"Useful margin explanation, but it is operating margin rather than net margin.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2709,
+    "completion_tokens": 683,
+    "total_tokens": 3392,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

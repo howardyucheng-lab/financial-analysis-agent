@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsqQQUngEopQTdqeGSdeOjPp3cRqx",
+  "object": "chat.completion",
+  "created": 1796739942,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Discusses operating margin change, but not net margin and gives no calculation inputs for net margin.\",\"limitation\":\"Operating margin only.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Just a date header with no margin discussion.\",\"limitation\":\"No substantive content.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow investing activity, unrelated to net margin.\",\"limitation\":\"No margin basis.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Exhibit listing, no discussion of margin.\",\"limitation\":\"No substantive content.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting note header only; no margin explanation.\",\"limitation\":\"No substantive content.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains a segment operating margin change, but not net margin for the period.\",\"limitation\":\"Segment operating margin only.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Net revenues change, but no margin or margin inputs explanation.\",\"limitation\":\"No margin basis.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Impairment charges note, unrelated to net margin change explanation in the period.\",\"limitation\":\"No margin discussion.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Exhibit listing, no margin discussion.\",\"limitation\":\"No substantive content.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue change by segment, not margin or net margin inputs.\",\"limitation\":\"No margin basis.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only.\",\"limitation\":\"No substantive content.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly addresses consolidated operating income and operating margin change with causes, which are the closest available calculation inputs, though not net margin specifically.\",\"limitation\":\"Operating margin, not net margin.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow statement exhibit listing, no margin discussion.\",\"limitation\":\"No substantive content.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Explains store operating expense percentage changes, a margin-related operating input, but not net margin.\",\"limitation\":\"Operating expense ratio only.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue growth discussion only, no margin explanation.\",\"limitation\":\"No margin basis.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[12],\"reason\":\"The passages provide operating margin and related operating drivers, but no evidence specifically addresses net margin or its calculation inputs.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).\",\"limitation\":\"Addresses operating margin, not net margin.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2709,
+    "completion_tokens": 719,
+    "total_tokens": 3428,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

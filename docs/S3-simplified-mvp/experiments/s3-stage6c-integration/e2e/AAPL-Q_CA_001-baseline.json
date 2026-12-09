@@ -1,0 +1,450 @@
+{
+  "selected": [
+    "0000320193-25-000079-t0025-r010",
+    "0000320193-25-000079-p0482",
+    "0000320193-25-000079-t0025-r011",
+    "0000320193-25-000079-p0483",
+    "0000320193-25-000079-p0447",
+    "0000320193-25-000079-p0448",
+    "0000320193-25-000079-t0025-r023",
+    "0000320193-25-000079-p0494",
+    "0000320193-25-000079-p0332",
+    "0000320193-25-000079-p0505",
+    "0000320193-25-000079-t0025-r005",
+    "0000320193-25-000079-p0450",
+    "0000320193-25-000079-p0451",
+    "0000320193-25-000079-p0454",
+    "0000320193-25-000079-p0425"
+  ],
+  "r1_verified_rows_retained": [
+    "0000320193-25-000079-t0025-r005",
+    "0000320193-25-000079-t0025-r010",
+    "0000320193-25-000079-t0025-r011"
+  ],
+  "r1_verified_rows_missing": [
+    "0000320193-25-000079-t0025-r006",
+    "0000320193-25-000079-t0025-r007",
+    "0000320193-25-000079-t0025-r008",
+    "0000320193-25-000079-t0025-r009"
+  ],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current asset line items and values at the reporting date.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r010",
+            "0000320193-25-000079-t0025-r011",
+            "0000320193-25-000079-t0025-r005"
+          ],
+          "reason": "Shows some current asset line items and the total current assets, but not the full component list."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r011",
+            "0000320193-25-000079-t0025-r005",
+            "0000320193-25-000079-p0448"
+          ],
+          "reason": "The date matches 2025-09-27 and the passages are from company financial statement notes, but the consolidated balance sheet is not explicitly stated in the relevant line items."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current asset line items and values at the reporting date.",
+        "status": "partial",
+        "reason": "Shows some current asset line items and the total current assets, but not the full component list.",
+        "python_issues": []
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "status": "partial",
+        "reason": "The date matches 2025-09-27 and the passages are from company financial statement notes, but the consolidated balance sheet is not explicitly stated in the relevant line items.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 3.226211400004104,
+  "diagnostics": {
+    "payload": {
+      "question": "What were the main components of current assets at the reporting date?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Other current assets | 2025-09-27: 14585000000 USD"
+        },
+        {
+          "index": 2,
+          "text": "Other Non-Current Assets"
+        },
+        {
+          "index": 3,
+          "text": "Total current assets | 2025-09-27: 147957000000 USD"
+        },
+        {
+          "index": 4,
+          "text": "Other Current Liabilities"
+        },
+        {
+          "index": 5,
+          "text": "Cash, Cash Equivalents and Marketable Securities"
+        },
+        {
+          "index": 6,
+          "text": "The following tables show the Company’s cash, cash equivalents and marketable securities by significant investment category as of September 27, 2025 and September 28, 2024 (in millions):"
+        },
+        {
+          "index": 7,
+          "text": "Other current liabilities | 2025-09-27: 66387000000 USD"
+        },
+        {
+          "index": 8,
+          "text": "As of September 27, 2025 and September 28, 2024, the significant components of the Company’s deferred tax assets and liabilities were as follows (in millions):"
+        },
+        {
+          "index": 9,
+          "text": "The Company believes its balances of cash, cash equivalents and marketable securities, which totaled $132.4 billion as of September 27, 2025, along with cash generated by ongoing operations and continued access to debt markets, will be sufficient to satisfy its cash requirements and capital return program over the next 12 months and beyond."
+        },
+        {
+          "index": 10,
+          "text": "The following table shows ROU assets and lease liabilities, and the associated financial statement line items, as of September 27, 2025 and September 28, 2024 (in millions):"
+        },
+        {
+          "index": 11,
+          "text": "Cash and cash equivalents | 2025-09-27: 35934000000 USD"
+        },
+        {
+          "index": 12,
+          "text": "(2)As of September 28, 2024, cash and cash equivalents included $2.6 billion held in escrow and restricted from general use. These restricted cash and cash equivalents were designated to settle the Company’s obligation related to the State Aid Decision (refer to Note 7, “Income Taxes”)."
+        },
+        {
+          "index": 13,
+          "text": "(3)As of September 28, 2024, current marketable securities included $13.2 billion held in escrow and restricted from general use. These restricted marketable securities were designated to settle the Company’s obligation related to the State Aid Decision (refer to Note 7, “Income Taxes”)."
+        },
+        {
+          "index": 14,
+          "text": "The Company’s investments in marketable debt securities have been classified and accounted for as available-for-sale. The Company classifies marketable debt securities as either current or non-current based on each instrument’s underlying maturity."
+        },
+        {
+          "index": 15,
+          "text": "The Company presents derivative assets and liabilities at their gross fair values in the Consolidated Balance Sheets."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000320193-25-000079-t0025-r010",
+      "2": "0000320193-25-000079-p0482",
+      "3": "0000320193-25-000079-t0025-r011",
+      "4": "0000320193-25-000079-p0483",
+      "5": "0000320193-25-000079-p0447",
+      "6": "0000320193-25-000079-p0448",
+      "7": "0000320193-25-000079-t0025-r023",
+      "8": "0000320193-25-000079-p0494",
+      "9": "0000320193-25-000079-p0332",
+      "10": "0000320193-25-000079-p0505",
+      "11": "0000320193-25-000079-t0025-r005",
+      "12": "0000320193-25-000079-p0450",
+      "13": "0000320193-25-000079-p0451",
+      "14": "0000320193-25-000079-p0454",
+      "15": "0000320193-25-000079-p0425"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1263,
+      "output_tokens": 645,
+      "total_tokens": 1908,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 645,
+        "prompt_tokens": 1263,
+        "total_tokens": 1908,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWBAmIiyS68pGJ5ydoKq4H7t0NJ",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Current asset line item with value at the reporting date.\",\"limitation\":\"Only one component; not the full current assets breakdown.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Non-current assets, not current assets.\",\"limitation\":\"No current asset information.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives total current assets at the reporting date.\",\"limitation\":\"Total only; does not list components.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Current liabilities, not assets.\",\"limitation\":\"No asset data.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Refers to cash and cash equivalents and marketable securities, which are current asset components.\",\"limitation\":\"No values or reporting date in the passage.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Provides context for cash, cash equivalents and marketable securities at the relevant date.\",\"limitation\":\"Narrative only; no line-item values.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Current liabilities, not assets.\",\"limitation\":\"No asset data.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Deferred tax assets/liabilities detail, not current assets components.\",\"limitation\":\"Not a current assets breakdown.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Mentions cash, cash equivalents and marketable securities total at the reporting date.\",\"limitation\":\"Not a balance sheet line-item breakdown and no explicit consolidated balance sheet reference.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Lease-related assets/liabilities, not the requested current assets components.\",\"limitation\":\"Not a current assets schedule.\"},\"p11\":{\"relevance\":\"highly_relevant\",\"reason\":\"Current asset line item with value at the reporting date.\",\"limitation\":\"Only one component; not the full current assets breakdown.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Prior-period restricted cash note, not current assets at the reporting date.\",\"limitation\":\"Not the requested date or statement context.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Prior-period restricted marketable securities note, not current assets at the reporting date.\",\"limitation\":\"Not the requested date or statement context.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Explains classification of marketable debt securities as current or non-current.\",\"limitation\":\"No current-period amounts.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Derivative assets/liabilities note, not current assets components.\",\"limitation\":\"No current asset breakdown.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"partial\",\"evidence_indices\":[1,3,11],\"reason\":\"Shows some current asset line items and the total current assets, but not the full component list.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[3,11,6],\"reason\":\"The date matches 2025-09-27 and the passages are from company financial statement notes, but the consolidated balance sheet is not explicitly stated in the relevant line items.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Current asset line item with value at the reporting date.",
+          "limitation": "Only one component; not the full current assets breakdown."
+        },
+        "p2": {
+          "relevance": "irrelevant",
+          "reason": "Non-current assets, not current assets.",
+          "limitation": "No current asset information."
+        },
+        "p3": {
+          "relevance": "highly_relevant",
+          "reason": "Gives total current assets at the reporting date.",
+          "limitation": "Total only; does not list components."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "Current liabilities, not assets.",
+          "limitation": "No asset data."
+        },
+        "p5": {
+          "relevance": "context",
+          "reason": "Refers to cash and cash equivalents and marketable securities, which are current asset components.",
+          "limitation": "No values or reporting date in the passage."
+        },
+        "p6": {
+          "relevance": "context",
+          "reason": "Provides context for cash, cash equivalents and marketable securities at the relevant date.",
+          "limitation": "Narrative only; no line-item values."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Current liabilities, not assets.",
+          "limitation": "No asset data."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Deferred tax assets/liabilities detail, not current assets components.",
+          "limitation": "Not a current assets breakdown."
+        },
+        "p9": {
+          "relevance": "context",
+          "reason": "Mentions cash, cash equivalents and marketable securities total at the reporting date.",
+          "limitation": "Not a balance sheet line-item breakdown and no explicit consolidated balance sheet reference."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Lease-related assets/liabilities, not the requested current assets components.",
+          "limitation": "Not a current assets schedule."
+        },
+        "p11": {
+          "relevance": "highly_relevant",
+          "reason": "Current asset line item with value at the reporting date.",
+          "limitation": "Only one component; not the full current assets breakdown."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Prior-period restricted cash note, not current assets at the reporting date.",
+          "limitation": "Not the requested date or statement context."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Prior-period restricted marketable securities note, not current assets at the reporting date.",
+          "limitation": "Not the requested date or statement context."
+        },
+        "p14": {
+          "relevance": "context",
+          "reason": "Explains classification of marketable debt securities as current or non-current.",
+          "limitation": "No current-period amounts."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Derivative assets/liabilities note, not current assets components.",
+          "limitation": "No current asset breakdown."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "evidence_indices": [
+            1,
+            3,
+            11
+          ],
+          "reason": "Shows some current asset line items and the total current assets, but not the full component list."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            3,
+            11,
+            6
+          ],
+          "reason": "The date matches 2025-09-27 and the passages are from company financial statement notes, but the consolidated balance sheet is not explicitly stated in the relevant line items."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r010",
+          "relevance": "highly_relevant",
+          "reason": "Current asset line item with value at the reporting date.",
+          "limitation": "Only one component; not the full current assets breakdown."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0482",
+          "relevance": "irrelevant",
+          "reason": "Non-current assets, not current assets.",
+          "limitation": "No current asset information."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r011",
+          "relevance": "highly_relevant",
+          "reason": "Gives total current assets at the reporting date.",
+          "limitation": "Total only; does not list components."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0483",
+          "relevance": "irrelevant",
+          "reason": "Current liabilities, not assets.",
+          "limitation": "No asset data."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0447",
+          "relevance": "context",
+          "reason": "Refers to cash and cash equivalents and marketable securities, which are current asset components.",
+          "limitation": "No values or reporting date in the passage."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0448",
+          "relevance": "context",
+          "reason": "Provides context for cash, cash equivalents and marketable securities at the relevant date.",
+          "limitation": "Narrative only; no line-item values."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r023",
+          "relevance": "irrelevant",
+          "reason": "Current liabilities, not assets.",
+          "limitation": "No asset data."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0494",
+          "relevance": "irrelevant",
+          "reason": "Deferred tax assets/liabilities detail, not current assets components.",
+          "limitation": "Not a current assets breakdown."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0332",
+          "relevance": "context",
+          "reason": "Mentions cash, cash equivalents and marketable securities total at the reporting date.",
+          "limitation": "Not a balance sheet line-item breakdown and no explicit consolidated balance sheet reference."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0505",
+          "relevance": "irrelevant",
+          "reason": "Lease-related assets/liabilities, not the requested current assets components.",
+          "limitation": "Not a current assets schedule."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r005",
+          "relevance": "highly_relevant",
+          "reason": "Current asset line item with value at the reporting date.",
+          "limitation": "Only one component; not the full current assets breakdown."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0450",
+          "relevance": "irrelevant",
+          "reason": "Prior-period restricted cash note, not current assets at the reporting date.",
+          "limitation": "Not the requested date or statement context."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0451",
+          "relevance": "irrelevant",
+          "reason": "Prior-period restricted marketable securities note, not current assets at the reporting date.",
+          "limitation": "Not the requested date or statement context."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0454",
+          "relevance": "context",
+          "reason": "Explains classification of marketable debt securities as current or non-current.",
+          "limitation": "No current-period amounts."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0425",
+          "relevance": "irrelevant",
+          "reason": "Derivative assets/liabilities note, not current assets components.",
+          "limitation": "No current asset breakdown."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "reason": "Shows some current asset line items and the total current assets, but not the full component list.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r010",
+            "0000320193-25-000079-t0025-r011",
+            "0000320193-25-000079-t0025-r005"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "reason": "The date matches 2025-09-27 and the passages are from company financial statement notes, but the consolidated balance sheet is not explicitly stated in the relevant line items.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r011",
+            "0000320193-25-000079-t0025-r005",
+            "0000320193-25-000079-p0448"
+          ]
+        }
+      ]
+    }
+  }
+}

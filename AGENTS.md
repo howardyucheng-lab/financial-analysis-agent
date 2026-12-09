@@ -8,6 +8,8 @@
 
 ## 2. 開發合作方式
 
+- Codex 與 Claude 共用本文件及 [S3 目前交接](docs/S3-simplified-mvp/S3-HANDOFF.zh-TW.md)。接手前核對工作樹與任務分工，保留他人既有變更。若同時實作，先劃分檔案或使用獨立 worktree。
+
 - 稱呼使用者為「專案開發者」；對話與開發說明以繁體中文為主。
 - 重要新概念先說明用途、輸入、輸出與預期結果，優先使用英文 Notebook 建立可觀察的實驗；Reflect 附參考解釋。
 - 核心 Agent 架構與程式開發應保留專案開發者的參與；明確授權 AI 實作時，依任務範圍執行。
@@ -47,6 +49,11 @@ S1、S2、S3 是不同 RAG 策略或實驗路線的識別碼，不代表正式�
 - 標註案例所屬策略並保留原始情境；不因其他策略改進而變更歸屬。跨策略問題可互相引用，避免重複紀錄及狀態不一致。
 
 ## 7. 測試與結果回報
+
+- S3 正式一鍵入口派送至 compiled Company Graph。公司與題目狀態見 scripts/s3_workflow/state.py，條件路由集中在 routing.py，節點接法見 company.py 與 question.py。財務與證據行為調整優先定位 run_s3_mvp.py 的共用階段；直接 CLI 作為循序回歸基線。節點對照及圖檔見 [LangGraph 工作流程](docs/S3-simplified-mvp/experiments/langgraph-modular-integration/README.zh-TW.md)。
+
+- S3 的 E2E、回歸驗收及檢索比較報告正文須包含 Evaluation Scorecard。列出財務數值正確率、訊號覆蓋與判定正確率、自動選題數、Strict／Inclusive Recall@K、Precision@K、Hit Rate@K、MRR@K、證據分類正確率、Requirement 狀態分布、敘事回答覆蓋、Final Answer 觸發次數、主張與引用正確率、錯誤授權數，以及各階段 API 次數、Token、成本與延遲。檢索報告另列逐題命中、漏檢、排名及來源，區分未索引、排名漏檢、分類及授權拒絕。
+- 每項指標須註明分子、分母、範圍、統計口徑及評估依據。適用時列出宏平均與微平均，並分開客觀原表題和敘事題。Ground Truth 仍待覆核時標示 provisional。缺少適用的正例、模型輸出或可信分母時保留該欄並標示 N/A 及原因。正文呈現主要數據，逐筆原文與明細可連至保存產物。
 
 - 測試前定義預期行為及驗收標準；區分離線模擬、真實 API 測試與多案例 Evaluation。
 - 回報實際結果、已驗證項目與未解限制。Graph 成功執行不等於財務分析或引用正確；單次成功不代表跨公司或全面可靠。

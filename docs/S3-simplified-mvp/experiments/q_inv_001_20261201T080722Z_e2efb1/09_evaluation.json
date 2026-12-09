@@ -1,0 +1,177 @@
+{
+  "question_id": "Q_INV_001",
+  "initial_retrieval_count": 15,
+  "initial_status_model_judgment": "partial",
+  "initial_selected_ids": [
+    "0000829224-25-000114-p0487"
+  ],
+  "followup_executed": true,
+  "final_selected_ids": [
+    "0000829224-25-000114-p0487",
+    "0000829224-25-000114-p0759",
+    "0000829224-25-000114-p0493"
+  ],
+  "negative_control": "passed_structure_only",
+  "usage": [
+    {
+      "stage": "02_initial",
+      "kind": "embedding",
+      "prompt_tokens": 13,
+      "total_tokens": 13
+    },
+    {
+      "stage": "03_initial_review",
+      "kind": "llm",
+      "input_tokens": 2552,
+      "output_tokens": 376,
+      "total_tokens": 2928,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "03_initial_review_missing_1",
+      "kind": "llm",
+      "input_tokens": 493,
+      "output_tokens": 239,
+      "total_tokens": 732,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "03_initial_review_missing_2",
+      "kind": "llm",
+      "input_tokens": 1291,
+      "output_tokens": 212,
+      "total_tokens": 1503,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "03_initial_review_missing_3",
+      "kind": "llm",
+      "input_tokens": 279,
+      "output_tokens": 63,
+      "total_tokens": 342,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "03_initial_review_choice",
+      "kind": "llm",
+      "input_tokens": 963,
+      "output_tokens": 121,
+      "total_tokens": 1084,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "04_initial_answer",
+      "kind": "llm",
+      "input_tokens": 724,
+      "output_tokens": 77,
+      "total_tokens": 801,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "05_followup",
+      "kind": "embedding",
+      "prompt_tokens": 42,
+      "total_tokens": 42
+    },
+    {
+      "stage": "06_final_review",
+      "kind": "llm",
+      "input_tokens": 1205,
+      "output_tokens": 310,
+      "total_tokens": 1515,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "07_final_answer",
+      "kind": "llm",
+      "input_tokens": 1033,
+      "output_tokens": 60,
+      "total_tokens": 1093,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "stage": "08_negative_control",
+      "kind": "llm",
+      "input_tokens": 690,
+      "output_tokens": 60,
+      "total_tokens": 750,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "human_review": "pending",
+  "source_scope": {
+    "ticker": "SBUX",
+    "accession": "0000829224-25-000114",
+    "filing_date": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+  },
+  "limitations": [
+    "Model classifications and qualitative support are not independently verified.",
+    "FY2024/FY2025 facts were read from a previously saved log, not freshly rechecked against SEC.",
+    "No full-filing human review or cross-company evaluation.",
+    "Cash-flow inventory adjustments are not the balance-sheet inventory change."
+  ]
+}

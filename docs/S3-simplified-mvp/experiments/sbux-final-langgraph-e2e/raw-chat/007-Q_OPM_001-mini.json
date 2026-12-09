@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsqQD3VQddBYqDOA31f9ENzSpQRPU",
+  "object": "chat.completion",
+  "created": 1796739929,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"States the overall operating margin decline, but does not explain drivers.\",\"limitation\":\"No specific cause basis points.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives a segment operating margin change and explicit drivers with basis-point scope, but not consolidated.\",\"limitation\":\"Segment-level, not consolidated.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains consolidated operating margin contraction with drivers and basis points.\",\"limitation\":\"Matches the requested consolidated scope.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Heading only.\",\"limitation\":\"No substantive content.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Administrative financial statement note context, not operating margin explanation.\",\"limitation\":\"No margin driver discussion.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains corporate operating loss increase, which may relate to consolidated results but is not an operating margin explanation.\",\"limitation\":\"Not stated as operating margin driver.\"},\"p7\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides segment operating margin contraction and drivers with basis points.\",\"limitation\":\"Segment-level, not consolidated.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Explains store expense percentage increase and drivers, but not operating margin.\",\"limitation\":\"Different metric.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow explanation unrelated to operating margin.\",\"limitation\":\"Different financial measure.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Date header only.\",\"limitation\":\"No substantive content.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Exhibits heading only.\",\"limitation\":\"No substantive content.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Impairment charge disclosure, not operating margin explanation.\",\"limitation\":\"No margin driver discussion.\"},\"p13\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides segment operating margin contraction and drivers with basis points.\",\"limitation\":\"Segment-level, not consolidated.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Exhibits heading only.\",\"limitation\":\"No substantive content.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Reference to prior-year discussion, not current-period margin explanation.\",\"limitation\":\"No operating margin drivers.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[3],\"reason\":\"Passage 3 directly explains consolidated operating margin contraction with basis-point drivers.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":3,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).\",\"limitation\":\"Consolidated basis-point explanation only; does not include any offset beyond the stated drivers.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2686,
+    "completion_tokens": 650,
+    "total_tokens": 3336,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,612 @@
+{
+  "case": "walmart_working_capital",
+  "fictional": false,
+  "full_input": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates."
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "id": "0000104169-25-000021-p0443",
+        "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+      }
+    ],
+    "verified_python_metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r008:2025-01-31",
+        "label": "Inventories",
+        "value": "56435000000",
+        "period": "2025-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r008:2024-01-31",
+        "label": "Inventories",
+        "value": "54892000000",
+        "period": "2024-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r008:yoy",
+        "label": "Inventories YoY",
+        "value": "2.810974276761641040588792538",
+        "unit": "%",
+        "period": [
+          "2024-01-31",
+          "2025-01-31"
+        ],
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182",
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "id": "0000104169-25-000021-p0443",
+    "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases.",
+    "ticker": "WMT",
+    "accession": "0000104169-25-000021",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+    "filing_date": "2025-03-14"
+  },
+  "A": {
+    "raw_evaluation": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates.",
+        "evidence_ids": [
+          "0000104169-25-000021-p0443"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "partial",
+        "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.",
+        "evidence_ids": [
+          "0000104169-25-000021-p0443"
+        ]
+      }
+    ],
+    "diagnostic": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+          }
+        ],
+        "verified_python_metrics": [
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000104169-25-000021-t0052-r008:2025-01-31",
+            "label": "Inventories",
+            "value": "56435000000",
+            "period": "2025-01-31",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000104169-25-000021-t0052-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000104169-25-000021-t0052-r008:2024-01-31",
+            "label": "Inventories",
+            "value": "54892000000",
+            "period": "2024-01-31",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000104169-25-000021-t0052-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000104169-25-000021-t0052-r008:yoy",
+            "label": "Inventories YoY",
+            "value": "2.810974276761641040588792538",
+            "unit": "%",
+            "period": [
+              "2024-01-31",
+              "2025-01-31"
+            ],
+            "evidence_ids": [
+              "0000104169-25-000021-t0052-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182",
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+            ]
+          }
+        ]
+      },
+      "id_by_index": {
+        "1": "0000104169-25-000021-p0443"
+      },
+      "configured_max_output_tokens": 2600,
+      "finish_reason": "stop",
+      "status": null,
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 1069,
+        "output_tokens": 171,
+        "total_tokens": 1240,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 171,
+          "prompt_tokens": 1069,
+          "total_tokens": 1240,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er1troml0zWalWVpMFA3n0ykLVXf2",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Contains management discussion mentioning increased inventories and gives both reporting dates, aligning with the period-end inventory balances in scope.\",\"limitation\":\"Does not state the inventory balance amounts directly, only a qualitative explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[1],\"reason\":\"Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.\"}]}",
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "Contains management discussion mentioning increased inventories and gives both reporting dates, aligning with the period-end inventory balances in scope.",
+            "limitation": "Does not state the inventory balance amounts directly, only a qualitative explanation."
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "supported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "partial",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts."
+          }
+        ]
+      },
+      "parsing_error": null,
+      "missing_indices": [],
+      "unexpected_indices": [],
+      "mapped": {
+        "passages": [
+          {
+            "evidence_id": "0000104169-25-000021-p0443",
+            "relevance": "highly_relevant",
+            "reason": "Contains management discussion mentioning increased inventories and gives both reporting dates, aligning with the period-end inventory balances in scope.",
+            "limitation": "Does not state the inventory balance amounts directly, only a qualitative explanation."
+          }
+        ],
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "supported",
+            "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates.",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ]
+          },
+          {
+            "requirement_id": "R2",
+            "status": "partial",
+            "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ]
+          }
+        ]
+      }
+    },
+    "keyword_guard_result": "incompatible_cash_flow_or_working_capital",
+    "seconds": 2.903361100004986,
+    "usage": {
+      "input_tokens": 1069,
+      "output_tokens": 171,
+      "total_tokens": 1240,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  },
+  "B": {
+    "response": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+          }
+        ],
+        "verified_python_metrics": [
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000104169-25-000021-t0052-r008:2025-01-31",
+            "label": "Inventories",
+            "value": "56435000000",
+            "period": "2025-01-31",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000104169-25-000021-t0052-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000104169-25-000021-t0052-r008:2024-01-31",
+            "label": "Inventories",
+            "value": "54892000000",
+            "period": "2024-01-31",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000104169-25-000021-t0052-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000104169-25-000021-t0052-r008:yoy",
+            "label": "Inventories YoY",
+            "value": "2.810974276761641040588792538",
+            "unit": "%",
+            "period": [
+              "2024-01-31",
+              "2025-01-31"
+            ],
+            "evidence_ids": [
+              "0000104169-25-000021-t0052-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182",
+              "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+            ]
+          }
+        ]
+      },
+      "id_by_index": {
+        "1": "0000104169-25-000021-p0443"
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"The passage discusses working capital and explicitly mentions increased inventories as part of the explanation for the change in working capital deficit, but it does not state period-end inventory balances.\",\"limitation\":\"No explicit inventory balance amounts or direct ending inventory disclosure is provided in the passage.\",\"claims\":[{\"target_account\":\"working capital deficit\",\"period\":\"2025-01-31\",\"accounting_basis\":\"working_capital\",\"explicit_claim\":true,\"source_quote\":\"Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively.\",\"support_level\":\"supported\",\"limitations\":[\"Defines working capital deficit in terms of current assets less current liabilities.\",\"Provides two period-end amounts but does not isolate inventory balances.\"]},{\"target_account\":\"working capital deficit\",\"period\":\"2025-01-31\",\"accounting_basis\":\"working_capital\",\"explicit_claim\":true,\"source_quote\":\"The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.\",\"support_level\":\"supported\",\"limitations\":[\"Explains the change in working capital deficit, not the change in ending inventory alone.\",\"Mentions inventories only as a partial offset factor in a broader working capital discussion.\"]}]}},\n\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"unsupported\",\"evidence_indices\":[1],\"reason\":\"The passage does not provide period-end inventory balances for either reporting date; it only mentions increased inventories as a factor in working capital changes. Verified metrics outside the passage show inventory balances, but the requested evidence must come from the supplied passage.\"},{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[1],\"reason\":\"The passage does not directly explain the change in total ending inventory with matching period and accounting scope. It discusses working capital deficit and notes inventories as one offsetting factor, but it is not a direct disclosure of inventory balance change.\"}]}",
+      "metadata": {
+        "token_usage": {
+          "completion_tokens": 452,
+          "prompt_tokens": 1306,
+          "total_tokens": 1758,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er1tshEAGOgBhiaTdRA8fWQYEs4H3",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "usage": {
+        "input_tokens": 1306,
+        "output_tokens": 452,
+        "total_tokens": 1758,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "parse_error": null,
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "The passage discusses working capital and explicitly mentions increased inventories as part of the explanation for the change in working capital deficit, but it does not state period-end inventory balances.",
+            "limitation": "No explicit inventory balance amounts or direct ending inventory disclosure is provided in the passage.",
+            "claims": [
+              {
+                "target_account": "working capital deficit",
+                "period": "2025-01-31",
+                "accounting_basis": "working_capital",
+                "explicit_claim": true,
+                "source_quote": "Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively.",
+                "support_level": "supported",
+                "limitations": [
+                  "Defines working capital deficit in terms of current assets less current liabilities.",
+                  "Provides two period-end amounts but does not isolate inventory balances."
+                ]
+              },
+              {
+                "target_account": "working capital deficit",
+                "period": "2025-01-31",
+                "accounting_basis": "working_capital",
+                "explicit_claim": true,
+                "source_quote": "The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+                "support_level": "supported",
+                "limitations": [
+                  "Explains the change in working capital deficit, not the change in ending inventory alone.",
+                  "Mentions inventories only as a partial offset factor in a broader working capital discussion."
+                ]
+              }
+            ]
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "unsupported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "The passage does not provide period-end inventory balances for either reporting date; it only mentions increased inventories as a factor in working capital changes. Verified metrics outside the passage show inventory balances, but the requested evidence must come from the supplied passage."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "unsupported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "The passage does not directly explain the change in total ending inventory with matching period and accounting scope. It discusses working capital deficit and notes inventories as one offsetting factor, but it is not a direct disclosure of inventory balance change."
+          }
+        ]
+      },
+      "claims": [
+        {
+          "evidence_id": "0000104169-25-000021-p0443",
+          "target_account": "working capital deficit",
+          "period": "2025-01-31",
+          "accounting_basis": "working_capital",
+          "explicit_claim": true,
+          "source_quote": "Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively.",
+          "support_level": "supported",
+          "limitations": [
+            "Defines working capital deficit in terms of current assets less current liabilities.",
+            "Provides two period-end amounts but does not isolate inventory balances."
+          ]
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0443",
+          "target_account": "working capital deficit",
+          "period": "2025-01-31",
+          "accounting_basis": "working_capital",
+          "explicit_claim": true,
+          "source_quote": "The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+          "support_level": "supported",
+          "limitations": [
+            "Explains the change in working capital deficit, not the change in ending inventory alone.",
+            "Mentions inventories only as a partial offset factor in a broader working capital discussion."
+          ]
+        }
+      ]
+    },
+    "seconds": 2.2254081999417394,
+    "usage": {
+      "input_tokens": 1306,
+      "output_tokens": 452,
+      "total_tokens": 1758,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "validations": [
+      {
+        "status": "unresolved",
+        "issues": [
+          "account_mismatch",
+          "accounting_basis_mismatch"
+        ],
+        "semantic_reviewed": false,
+        "evidence_id": "0000104169-25-000021-p0443",
+        "limitations": [
+          "Defines working capital deficit in terms of current assets less current liabilities.",
+          "Provides two period-end amounts but does not isolate inventory balances."
+        ]
+      },
+      {
+        "status": "unresolved",
+        "issues": [
+          "account_mismatch",
+          "accounting_basis_mismatch"
+        ],
+        "semantic_reviewed": false,
+        "evidence_id": "0000104169-25-000021-p0443",
+        "limitations": [
+          "Explains the change in working capital deficit, not the change in ending inventory alone.",
+          "Mentions inventories only as a partial offset factor in a broader working capital discussion."
+        ]
+      }
+    ],
+    "aggregation": {
+      "status": "unresolved",
+      "evidence_ids": [],
+      "review_required": true
+    },
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ],
+            "reason": "The passage does not provide period-end inventory balances for either reporting date; it only mentions increased inventories as a factor in working capital changes. Verified metrics outside the passage show inventory balances, but the requested evidence must come from the supplied passage."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ],
+            "reason": "The passage does not directly explain the change in total ending inventory with matching period and accounting scope. It discusses working capital deficit and notes inventories as one offsetting factor, but it is not a direct disclosure of inventory balance change."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [
+        {
+          "requirement_id": "R2",
+          "status": "unresolved",
+          "reason": "Claim validation requires independent source and semantic review."
+        }
+      ],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "status": "unsupported",
+          "reason": "The passage does not provide period-end inventory balances for either reporting date; it only mentions increased inventories as a factor in working capital changes. Verified metrics outside the passage show inventory balances, but the requested evidence must come from the supplied passage.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "The passage does not directly explain the change in total ending inventory with matching period and accounting scope. It discusses working capital deficit and notes inventories as one offsetting factor, but it is not a direct disclosure of inventory balance change.",
+          "python_issues": []
+        },
+        {
+          "type": "python_constraint",
+          "requirement_id": "R2",
+          "status": "unresolved",
+          "reason": "Claim validation requires independent source and semantic review."
+        }
+      ],
+      "validation_issues": []
+    }
+  }
+}

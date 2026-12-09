@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esds08tz3xuPp9OidCeFidkeODix4",
+  "object": "chat.completion",
+  "created": 1796691680,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target_basis\": \"consolidated_operating_income\",\n  \"status\": \"partial\",\n  \"claims\": [\n    {\n      \"index\": 7,\n      \"basis\": \"consolidated_operating_income\",\n      \"quote\": \"Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).\",\n      \"period_matches\": true,\n      \"support\": \"partial\",\n      \"reason\": \"This reports the consolidated operating income decline. Management explicitly attributes the listed drivers to the operating margin contraction, not to the dollar decline in operating income.\"\n    },\n    {\n      \"index\": 2,\n      \"basis\": \"international_segment_operating_margin\",\n      \"quote\": \"Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"These drivers explain International segment margin contraction, not the consolidated operating income decline.\"\n    },\n    {\n      \"index\": 5,\n      \"basis\": \"corporate_and_other_operating_loss\",\n      \"quote\": \"Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The severance explanation applies to the increase in Corporate and Other operating loss, not to the consolidated operating income decline.\"\n    },\n    {\n      \"index\": 13,\n      \"basis\": \"north_america_segment_operating_margin\",\n      \"quote\": \"Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"These drivers and their quantified effects apply to North America segment margin, not to the consolidated operating income decline.\"\n    }\n  ],\n  \"reason\": \"The filing reports the fiscal 2025 versus fiscal 2024 change in consolidated operating income, but the cited consolidated explanation addresses operating margin. The segment and Corporate and Other explanations are separately scoped and do not establish the cause of the consolidated dollar decline.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2273,
+    "completion_tokens": 887,
+    "total_tokens": 3160,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2270,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 205,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,296 @@
+{
+  "cases": [
+    {
+      "name": "MSFT-REV",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "mini": "supported",
+      "mini_authorized": [
+        {
+          "index": 1,
+          "quote": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising.",
+          "support": "direct"
+        },
+        {
+          "index": 2,
+          "quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+          "support": "partial"
+        }
+      ],
+      "reference": "supported",
+      "mini_seconds": 4.605663599912077,
+      "sol": "unresolved",
+      "sol_authorized": [],
+      "usd": 0.007374,
+      "seconds": 10.679397200001404,
+      "error": null
+    },
+    {
+      "name": "MSFT-REV-segment-only",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "mini": "unresolved",
+      "mini_authorized": [],
+      "reference": "partial",
+      "mini_seconds": 3.6495048999786377,
+      "sol": "unresolved",
+      "sol_authorized": [],
+      "usd": 0.005154,
+      "seconds": 7.515388999832794,
+      "error": null
+    },
+    {
+      "name": "MSFT-OCF",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "mini": "supported",
+      "mini_authorized": [
+        {
+          "index": 1,
+          "quote": "Cash from operations increased $17.6 billion to $136.2 billion for fiscal year 2025, primarily due to an increase in cash received from customers, offset in part by an increase in cash paid to suppliers and employees and cash used to pay income taxes.",
+          "support": "direct"
+        }
+      ],
+      "reference": "supported",
+      "mini_seconds": 3.409464100142941,
+      "sol": "supported",
+      "sol_authorized": [
+        {
+          "index": 1,
+          "basis": "operating_cash_flow",
+          "quote": "Cash from operations increased $17.6 billion to $136.2 billion for fiscal year 2025, primarily due to an increase in cash received from customers, offset in part by an increase in cash paid to suppliers and employees and cash used to pay income taxes.",
+          "period_matches": true,
+          "support": "direct",
+          "reason": "The passage states the FY2025 operating cash flow increase, identifies higher customer receipts as the primary driver, and names higher payments to suppliers and employees and higher income tax payments as partial offsets."
+        }
+      ],
+      "usd": 0.003412,
+      "seconds": 4.637936499901116,
+      "error": null
+    },
+    {
+      "name": "MSFT-INV-cashflow",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "mini": "unresolved",
+      "mini_authorized": [],
+      "reference": "unresolved",
+      "mini_seconds": 3.2735470000188798,
+      "sol": "unresolved",
+      "sol_authorized": [],
+      "usd": 0.00227,
+      "seconds": 4.0894637000747025,
+      "error": null
+    },
+    {
+      "name": "MSFT-OPM-income-only",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": true
+      },
+      "mini": "partial",
+      "mini_authorized": [
+        {
+          "index": 1,
+          "quote": "Operating income increased $19.1 billion or 17% with growth across each of our segments.",
+          "support": "partial"
+        },
+        {
+          "index": 2,
+          "quote": "Cost of revenue increased $13.7 billion or 19% driven by growth in Microsoft Cloud.",
+          "support": "partial"
+        }
+      ],
+      "reference": "unresolved",
+      "mini_seconds": 2.696944599971175,
+      "sol": "unresolved",
+      "sol_authorized": [],
+      "usd": 0.002204,
+      "seconds": 3.2395541998557746,
+      "error": null
+    }
+  ],
+  "strategies": {
+    "A0": {
+      "recall": [
+        0,
+        2
+      ],
+      "precision": [
+        0,
+        0
+      ],
+      "rate": [
+        0,
+        5
+      ],
+      "accuracy": [
+        3,
+        5
+      ],
+      "false_acceptance": [
+        0,
+        3
+      ],
+      "increment_usd": 0,
+      "mean_added_seconds": 0.0
+    },
+    "A1": {
+      "recall": [
+        0,
+        2
+      ],
+      "precision": [
+        0,
+        0
+      ],
+      "rate": [
+        0,
+        5
+      ],
+      "accuracy": [
+        3,
+        5
+      ],
+      "false_acceptance": [
+        0,
+        3
+      ],
+      "increment_usd": 0,
+      "mean_added_seconds": 0.0
+    },
+    "A2": {
+      "recall": [
+        0,
+        2
+      ],
+      "precision": [
+        0,
+        0
+      ],
+      "rate": [
+        0,
+        5
+      ],
+      "accuracy": [
+        3,
+        5
+      ],
+      "false_acceptance": [
+        0,
+        3
+      ],
+      "increment_usd": 0,
+      "mean_added_seconds": 0.0
+    },
+    "A3": {
+      "recall": [
+        1,
+        2
+      ],
+      "precision": [
+        1,
+        1
+      ],
+      "rate": [
+        1,
+        5
+      ],
+      "accuracy": [
+        4,
+        5
+      ],
+      "false_acceptance": [
+        0,
+        3
+      ],
+      "increment_usd": 0.002204,
+      "mean_added_seconds": 0.647910839971155
+    },
+    "B1": {
+      "recall": [
+        1,
+        2
+      ],
+      "precision": [
+        1,
+        1
+      ],
+      "rate": [
+        1,
+        5
+      ],
+      "accuracy": [
+        4,
+        5
+      ],
+      "false_acceptance": [
+        0,
+        3
+      ],
+      "increment_usd": 0.002204,
+      "mean_added_seconds": 0.647910839971155
+    },
+    "B2": {
+      "recall": [
+        1,
+        2
+      ],
+      "precision": [
+        1,
+        1
+      ],
+      "rate": [
+        1,
+        5
+      ],
+      "accuracy": [
+        4,
+        5
+      ],
+      "false_acceptance": [
+        0,
+        3
+      ],
+      "increment_usd": 0.002204,
+      "mean_added_seconds": 0.647910839971155
+    },
+    "C0": {
+      "recall": [
+        2,
+        2
+      ],
+      "precision": [
+        2,
+        5
+      ],
+      "rate": [
+        5,
+        5
+      ],
+      "accuracy": [
+        3,
+        5
+      ],
+      "false_acceptance": [
+        0,
+        3
+      ],
+      "increment_usd": 0.020414,
+      "mean_added_seconds": 6.032348119933158
+    }
+  }
+}

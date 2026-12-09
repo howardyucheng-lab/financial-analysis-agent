@@ -1,0 +1,443 @@
+{
+  "selected": [
+    "0000320193-25-000079-p0483",
+    "0000320193-25-000079-t0025-r023",
+    "0000320193-25-000079-t0025-r027",
+    "0000320193-25-000079-t0025-r010",
+    "0000320193-25-000079-p0494",
+    "0000320193-25-000079-p0515",
+    "0000320193-25-000079-p0507",
+    "0000320193-25-000079-p0001-part01",
+    "0000320193-25-000079-p0493",
+    "0000320193-25-000079-p0482",
+    "0000320193-25-000079-p0470",
+    "0000320193-25-000079-p0505",
+    "0000320193-25-000079-p0335",
+    "0000320193-25-000079-p0333",
+    "0000320193-25-000079-p0342"
+  ],
+  "r1_verified_rows_retained": [
+    "0000320193-25-000079-t0025-r023",
+    "0000320193-25-000079-t0025-r027"
+  ],
+  "r1_verified_rows_missing": [
+    "0000320193-25-000079-t0025-r022",
+    "0000320193-25-000079-t0025-r024",
+    "0000320193-25-000079-t0025-r025",
+    "0000320193-25-000079-t0025-r026"
+  ],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current liability line items and values at the reporting date.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r023",
+            "0000320193-25-000079-t0025-r027"
+          ],
+          "reason": "The passages identify at least one current liability line item and the total current liabilities, but not the full set of current liability components."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r023",
+            "0000320193-25-000079-t0025-r027"
+          ],
+          "reason": "The evidence gives the reporting date 2025-09-27, but it does not explicitly say these figures are from the consolidated balance sheet."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current liability line items and values at the reporting date.",
+        "status": "partial",
+        "reason": "The passages identify at least one current liability line item and the total current liabilities, but not the full set of current liability components.",
+        "python_issues": []
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "status": "partial",
+        "reason": "The evidence gives the reporting date 2025-09-27, but it does not explicitly say these figures are from the consolidated balance sheet.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 3.542567800031975,
+  "diagnostics": {
+    "payload": {
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Other Current Liabilities"
+        },
+        {
+          "index": 2,
+          "text": "Other current liabilities | 2025-09-27: 66387000000 USD"
+        },
+        {
+          "index": 3,
+          "text": "Total current liabilities | 2025-09-27: 165631000000 USD"
+        },
+        {
+          "index": 4,
+          "text": "Other current assets | 2025-09-27: 14585000000 USD"
+        },
+        {
+          "index": 5,
+          "text": "As of September 27, 2025 and September 28, 2024, the significant components of the Company’s deferred tax assets and liabilities were as follows (in millions):"
+        },
+        {
+          "index": 6,
+          "text": "The Company has outstanding Notes, which are senior unsecured obligations with interest payable in arrears. The following table provides a summary of the Company’s term debt as of September 27, 2025 and September 28, 2024:"
+        },
+        {
+          "index": 7,
+          "text": "Lease liability maturities as of September 27, 2025, are as follows (in millions):"
+        },
+        {
+          "index": 8,
+          "text": "false2025FY0000320193P1YP1YP1YP1Yhttp://fasb.org/us-gaap/2025#LongTermDebtNoncurrenthttp://fasb.org/us-gaap/2025#LongTermDebtNoncurrenthttp://fasb.org/us-gaap/2025#OtherAssetsNoncurrenthttp://fasb.org/us-gaap/2025#OtherAssetsNoncurrenthttp://fasb.org/us-gaap/2025#PropertyPlantAndEquipmentNethttp://fasb.org/us-gaap/2025#PropertyPlantAndEquipmentNethttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrentiso4217:USDxbrli:sharesiso4217:USDxbrli:sharesxbrli:pureaapl:Customeraapl:Vendoraapl:Subsidiary00003201932024-09-292025-09-270000320193us-gaap:CommonStockMember2024-09-292025-09-270000320193aapl:A0.000Notesdue2025Member2024-09-292025-09-270000320193aapl:A1.625NotesDue2026Member2024-09-292025-09-270000320193aapl:A2.000NotesDue2027Member2024-09-292025-09-270000320193aapl:A1.375NotesDue2029Member2024-09-292025-09-270000320193aapl:A3.050NotesDue2029Member2024-09-292025-09-270000320193aapl:A0.500Notesdue2031Member2024-09-292025-09-270000320193aapl:A3.600NotesDue2042Member2024-09-292025-09-2700003201932025-03-2800003201932025-10-170000320193us-gaap:ProductMember2024-09-292025-09-270000320193us-gaap:ProductMember2023-10-012024-09-280000320193us-gaap:ProductMember2022-09-252023-09-300000320193us-gaap:ServiceMember2024-09-292025-09-270000320193us-gaap:ServiceMember2023-10-012024-09-280000320193us-gaap:ServiceMember2022-09-252023-09-3000003201932023-10-012024-09-2800003201932022-09-252023-09-3000003201932025-09-270000"
+        },
+        {
+          "index": 9,
+          "text": "Deferred Tax Assets and Liabilities"
+        },
+        {
+          "index": 10,
+          "text": "Other Non-Current Assets"
+        },
+        {
+          "index": 11,
+          "text": "As of September 27, 2025 and September 28, 2024, the carrying amount of the Company’s current and non-current term debt subject to fair value hedges was $12.6 billion and $13.5 billion, respectively."
+        },
+        {
+          "index": 12,
+          "text": "The following table shows ROU assets and lease liabilities, and the associated financial statement line items, as of September 27, 2025 and September 28, 2024 (in millions):"
+        },
+        {
+          "index": 13,
+          "text": "As of September 27, 2025, the Company had outstanding fixed-rate notes with varying maturities for an aggregate principal amount of $91.3 billion (collectively the “Notes”), with $12.4 billion payable within 12 months. Future interest payments associated with the Notes total $37.0 billion, with $2.6 billion payable within 12 months."
+        },
+        {
+          "index": 14,
+          "text": "The Company’s material cash requirements include the following contractual obligations:"
+        },
+        {
+          "index": 15,
+          "text": "The Company’s other purchase obligations primarily consist of noncancelable obligations to acquire capital assets, including assets related to product manufacturing, and noncancelable obligations related to supplier arrangements, licensed intellectual property and content, and distribution rights. As of September 27, 2025, the Company had other purchase obligations of $14.8 billion, with $7.0 billion payable within 12 months."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000320193-25-000079-p0483",
+      "2": "0000320193-25-000079-t0025-r023",
+      "3": "0000320193-25-000079-t0025-r027",
+      "4": "0000320193-25-000079-t0025-r010",
+      "5": "0000320193-25-000079-p0494",
+      "6": "0000320193-25-000079-p0515",
+      "7": "0000320193-25-000079-p0507",
+      "8": "0000320193-25-000079-p0001-part01",
+      "9": "0000320193-25-000079-p0493",
+      "10": "0000320193-25-000079-p0482",
+      "11": "0000320193-25-000079-p0470",
+      "12": "0000320193-25-000079-p0505",
+      "13": "0000320193-25-000079-p0335",
+      "14": "0000320193-25-000079-p0333",
+      "15": "0000320193-25-000079-p0342"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1913,
+      "output_tokens": 684,
+      "total_tokens": 2597,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 684,
+        "prompt_tokens": 1913,
+        "total_tokens": 2597,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWB9ByWeIw3jf6weDzCdauoKb54",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Title fragment naming a current liability category, but no value or date by itself.\",\"limitation\":\"Does not provide an amount or filing context.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives a current liability line item and value at the reporting date.\",\"limitation\":\"Only one line item; does not show the full current liabilities breakdown.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"States total current liabilities at the reporting date.\",\"limitation\":\"Does not identify the component line items.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Refers to current assets, not liabilities.\",\"limitation\":\"Wrong account class for the question.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"About deferred tax assets and liabilities, not current liabilities.\",\"limitation\":\"Different disclosure note.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses term debt, which is not the current liabilities breakdown asked for.\",\"limitation\":\"Debt detail without clear current liability line item values.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Lease liability maturities are a debt/lease note, not the main current liabilities line items.\",\"limitation\":\"No direct current liabilities balance sheet presentation.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Garbled XBRL data with no clear current liability line item presentation usable here.\",\"limitation\":\"Not readable as a supported disclosure excerpt.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only, with no current liabilities information.\",\"limitation\":\"No amounts or balance sheet context.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading for non-current assets, unrelated to current liabilities.\",\"limitation\":\"Wrong account class.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"About term debt fair value hedges, not current liabilities.\",\"limitation\":\"Does not answer the current liabilities composition.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Lease assets and liabilities note, but not the current liabilities line items requested.\",\"limitation\":\"No breakdown of current liabilities at the balance sheet date.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Mentions amount payable within 12 months for notes, which may relate to current portion of debt, but it is not a direct current liabilities line-item presentation.\",\"limitation\":\"Not clearly the balance sheet current liabilities note or full component list.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Contractual obligations disclosure, not current liabilities at the reporting date.\",\"limitation\":\"Different accounting scope.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Purchase obligations are commitments, not current liabilities line items.\",\"limitation\":\"Not a current liabilities balance sheet disclosure.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"partial\",\"evidence_indices\":[2,3],\"reason\":\"The passages identify at least one current liability line item and the total current liabilities, but not the full set of current liability components.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[2,3],\"reason\":\"The evidence gives the reporting date 2025-09-27, but it does not explicitly say these figures are from the consolidated balance sheet.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "context",
+          "reason": "Title fragment naming a current liability category, but no value or date by itself.",
+          "limitation": "Does not provide an amount or filing context."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "Gives a current liability line item and value at the reporting date.",
+          "limitation": "Only one line item; does not show the full current liabilities breakdown."
+        },
+        "p3": {
+          "relevance": "highly_relevant",
+          "reason": "States total current liabilities at the reporting date.",
+          "limitation": "Does not identify the component line items."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "Refers to current assets, not liabilities.",
+          "limitation": "Wrong account class for the question."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "About deferred tax assets and liabilities, not current liabilities.",
+          "limitation": "Different disclosure note."
+        },
+        "p6": {
+          "relevance": "irrelevant",
+          "reason": "Discusses term debt, which is not the current liabilities breakdown asked for.",
+          "limitation": "Debt detail without clear current liability line item values."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Lease liability maturities are a debt/lease note, not the main current liabilities line items.",
+          "limitation": "No direct current liabilities balance sheet presentation."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Garbled XBRL data with no clear current liability line item presentation usable here.",
+          "limitation": "Not readable as a supported disclosure excerpt."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Section heading only, with no current liabilities information.",
+          "limitation": "No amounts or balance sheet context."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Section heading for non-current assets, unrelated to current liabilities.",
+          "limitation": "Wrong account class."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "About term debt fair value hedges, not current liabilities.",
+          "limitation": "Does not answer the current liabilities composition."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Lease assets and liabilities note, but not the current liabilities line items requested.",
+          "limitation": "No breakdown of current liabilities at the balance sheet date."
+        },
+        "p13": {
+          "relevance": "context",
+          "reason": "Mentions amount payable within 12 months for notes, which may relate to current portion of debt, but it is not a direct current liabilities line-item presentation.",
+          "limitation": "Not clearly the balance sheet current liabilities note or full component list."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Contractual obligations disclosure, not current liabilities at the reporting date.",
+          "limitation": "Different accounting scope."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Purchase obligations are commitments, not current liabilities line items.",
+          "limitation": "Not a current liabilities balance sheet disclosure."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "evidence_indices": [
+            2,
+            3
+          ],
+          "reason": "The passages identify at least one current liability line item and the total current liabilities, but not the full set of current liability components."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            2,
+            3
+          ],
+          "reason": "The evidence gives the reporting date 2025-09-27, but it does not explicitly say these figures are from the consolidated balance sheet."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000320193-25-000079-p0483",
+          "relevance": "context",
+          "reason": "Title fragment naming a current liability category, but no value or date by itself.",
+          "limitation": "Does not provide an amount or filing context."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r023",
+          "relevance": "highly_relevant",
+          "reason": "Gives a current liability line item and value at the reporting date.",
+          "limitation": "Only one line item; does not show the full current liabilities breakdown."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r027",
+          "relevance": "highly_relevant",
+          "reason": "States total current liabilities at the reporting date.",
+          "limitation": "Does not identify the component line items."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r010",
+          "relevance": "irrelevant",
+          "reason": "Refers to current assets, not liabilities.",
+          "limitation": "Wrong account class for the question."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0494",
+          "relevance": "irrelevant",
+          "reason": "About deferred tax assets and liabilities, not current liabilities.",
+          "limitation": "Different disclosure note."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0515",
+          "relevance": "irrelevant",
+          "reason": "Discusses term debt, which is not the current liabilities breakdown asked for.",
+          "limitation": "Debt detail without clear current liability line item values."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0507",
+          "relevance": "irrelevant",
+          "reason": "Lease liability maturities are a debt/lease note, not the main current liabilities line items.",
+          "limitation": "No direct current liabilities balance sheet presentation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0001-part01",
+          "relevance": "irrelevant",
+          "reason": "Garbled XBRL data with no clear current liability line item presentation usable here.",
+          "limitation": "Not readable as a supported disclosure excerpt."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0493",
+          "relevance": "irrelevant",
+          "reason": "Section heading only, with no current liabilities information.",
+          "limitation": "No amounts or balance sheet context."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0482",
+          "relevance": "irrelevant",
+          "reason": "Section heading for non-current assets, unrelated to current liabilities.",
+          "limitation": "Wrong account class."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0470",
+          "relevance": "irrelevant",
+          "reason": "About term debt fair value hedges, not current liabilities.",
+          "limitation": "Does not answer the current liabilities composition."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0505",
+          "relevance": "irrelevant",
+          "reason": "Lease assets and liabilities note, but not the current liabilities line items requested.",
+          "limitation": "No breakdown of current liabilities at the balance sheet date."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0335",
+          "relevance": "context",
+          "reason": "Mentions amount payable within 12 months for notes, which may relate to current portion of debt, but it is not a direct current liabilities line-item presentation.",
+          "limitation": "Not clearly the balance sheet current liabilities note or full component list."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0333",
+          "relevance": "irrelevant",
+          "reason": "Contractual obligations disclosure, not current liabilities at the reporting date.",
+          "limitation": "Different accounting scope."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0342",
+          "relevance": "irrelevant",
+          "reason": "Purchase obligations are commitments, not current liabilities line items.",
+          "limitation": "Not a current liabilities balance sheet disclosure."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "reason": "The passages identify at least one current liability line item and the total current liabilities, but not the full set of current liability components.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r023",
+            "0000320193-25-000079-t0025-r027"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "reason": "The evidence gives the reporting date 2025-09-27, but it does not explicitly say these figures are from the consolidated balance sheet.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r023",
+            "0000320193-25-000079-t0025-r027"
+          ]
+        }
+      ]
+    }
+  }
+}

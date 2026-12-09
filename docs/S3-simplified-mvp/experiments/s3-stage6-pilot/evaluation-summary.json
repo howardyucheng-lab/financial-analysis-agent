@@ -1,0 +1,431 @@
+{
+  "Q_OCF_001": {
+    "status": "completed",
+    "evaluations": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "Passage 1 gives operating cash flow for both periods; passage 2 repeats the comparison in narrative form.",
+        "evidence_ids": [
+          "0000829224-25-000114-t0026-r024",
+          "0000829224-25-000114-p0487"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "reason": "Passage 2 states management’s explanation: lower net earnings and higher inventories, partly offset by higher loss on disposal/impairment/amortization and accounts payable.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0487"
+        ]
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0026-r024",
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "Passage 1 gives operating cash flow for both periods; passage 2 repeats the comparison in narrative form."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "Passage 2 states management’s explanation: lower net earnings and higher inventories, partly offset by higher loss on disposal/impairment/amortization and accounts payable."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "seconds": 4.120588300051168
+  },
+  "Q_REV_001": {
+    "status": "completed",
+    "evaluations": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "Passage 13 provides total net revenues for fiscal 2025 and fiscal 2024.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0398"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "reason": "Passage 2 explains the consolidated revenue increase with main drivers and offset.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0407"
+        ]
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0398"
+            ],
+            "reason": "Passage 13 provides total net revenues for fiscal 2025 and fiscal 2024."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0407"
+            ],
+            "reason": "Passage 2 explains the consolidated revenue increase with main drivers and offset."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "seconds": 3.3618767999578267
+  },
+  "Q_OPM_001": {
+    "status": "completed",
+    "evaluations": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "Passage 3 provides fiscal 2025 and 2024 operating margin values and passage 1 states the 710 basis-point decrease.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0399",
+          "0000829224-25-000114-p0420"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "reason": "Passage 3 gives management's consolidated explanation of the operating margin contraction, with drivers stated in basis points.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0399"
+        ]
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating margin values and change for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0399",
+              "0000829224-25-000114-p0420"
+            ],
+            "reason": "Passage 3 provides fiscal 2025 and 2024 operating margin values and passage 1 states the 710 basis-point decrease."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0399"
+            ],
+            "reason": "Passage 3 gives management's consolidated explanation of the operating margin contraction, with drivers stated in basis points."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "seconds": 3.2398999999277294
+  },
+  "Q_INV_001": {
+    "status": "completed",
+    "evaluations": [
+      {
+        "requirement_id": "R1",
+        "status": "partial",
+        "reason": "Passage 2 gives inventory-related period-end figures for reserves on both reporting dates, and passage 12 confirms the balance sheet dates, but no total ending inventory balances are provided.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0648",
+          "0000829224-25-000114-p1026"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "partial",
+        "reason": "Passage 7 explains the increase in inventories was primarily driven by green and roasted coffee and elevated coffee prices, but it is a cash flow explanation rather than a direct disclosure of total ending inventory balances; passage 2 is reserve-only and passage 12 only fixes the dates.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0487",
+          "0000829224-25-000114-p0648",
+          "0000829224-25-000114-p1026"
+        ]
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000829224-25-000114-p0648",
+              "0000829224-25-000114-p1026"
+            ],
+            "reason": "Passage 2 gives inventory-related period-end figures for reserves on both reporting dates, and passage 12 confirms the balance sheet dates, but no total ending inventory balances are provided."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487",
+              "0000829224-25-000114-p0648",
+              "0000829224-25-000114-p1026"
+            ],
+            "reason": "Passage 7 explains the increase in inventories was primarily driven by green and roasted coffee and elevated coffee prices, but it is a cash flow explanation rather than a direct disclosure of total ending inventory balances; passage 2 is reserve-only and passage 12 only fixes the dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "status": "partial",
+          "reason": "Passage 2 gives inventory-related period-end figures for reserves on both reporting dates, and passage 12 confirms the balance sheet dates, but no total ending inventory balances are provided.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "partial",
+          "reason": "Passage 7 explains the increase in inventories was primarily driven by green and roasted coffee and elevated coffee prices, but it is a cash flow explanation rather than a direct disclosure of total ending inventory balances; passage 2 is reserve-only and passage 12 only fixes the dates.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "seconds": 3.156843400094658
+  },
+  "Q_CA_001": {
+    "status": "completed",
+    "evaluations": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "The passages identify the main current asset line items and their values, plus total current assets.",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r005",
+          "0000829224-25-000114-t0025-r006",
+          "0000829224-25-000114-t0025-r007",
+          "0000829224-25-000114-t0025-r008",
+          "0000829224-25-000114-t0025-r009",
+          "0000829224-25-000114-t0025-r010"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "reason": "The evidence is explicitly from the consolidated balance sheets and gives the reporting date of 2025-09-28.",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r005",
+          "0000829224-25-000114-t0025-r006",
+          "0000829224-25-000114-t0025-r007",
+          "0000829224-25-000114-t0025-r008",
+          "0000829224-25-000114-t0025-r009",
+          "0000829224-25-000114-t0025-r010"
+        ]
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r005",
+              "0000829224-25-000114-t0025-r006",
+              "0000829224-25-000114-t0025-r007",
+              "0000829224-25-000114-t0025-r008",
+              "0000829224-25-000114-t0025-r009",
+              "0000829224-25-000114-t0025-r010"
+            ],
+            "reason": "The passages identify the main current asset line items and their values, plus total current assets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r005",
+              "0000829224-25-000114-t0025-r006",
+              "0000829224-25-000114-t0025-r007",
+              "0000829224-25-000114-t0025-r008",
+              "0000829224-25-000114-t0025-r009",
+              "0000829224-25-000114-t0025-r010"
+            ],
+            "reason": "The evidence is explicitly from the consolidated balance sheets and gives the reporting date of 2025-09-28."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "seconds": 2.8234385999385267
+  },
+  "Q_CL_001": {
+    "status": "completed",
+    "evaluations": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "Passages 1-7 identify the current liability line items and their 2025-09-28 values, including the total current liabilities.",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r022",
+          "0000829224-25-000114-t0025-r023",
+          "0000829224-25-000114-t0025-r024",
+          "0000829224-25-000114-t0025-r026",
+          "0000829224-25-000114-t0025-r027",
+          "0000829224-25-000114-t0025-r029",
+          "0000829224-25-000114-t0025-r030"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "reason": "The evidence is explicitly from the consolidated balance sheets and uses the reporting date 2025-09-28.",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r022",
+          "0000829224-25-000114-t0025-r023",
+          "0000829224-25-000114-t0025-r024",
+          "0000829224-25-000114-t0025-r026",
+          "0000829224-25-000114-t0025-r027",
+          "0000829224-25-000114-t0025-r029",
+          "0000829224-25-000114-t0025-r030"
+        ]
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r022",
+              "0000829224-25-000114-t0025-r023",
+              "0000829224-25-000114-t0025-r024",
+              "0000829224-25-000114-t0025-r026",
+              "0000829224-25-000114-t0025-r027",
+              "0000829224-25-000114-t0025-r029",
+              "0000829224-25-000114-t0025-r030"
+            ],
+            "reason": "Passages 1-7 identify the current liability line items and their 2025-09-28 values, including the total current liabilities."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r022",
+              "0000829224-25-000114-t0025-r023",
+              "0000829224-25-000114-t0025-r024",
+              "0000829224-25-000114-t0025-r026",
+              "0000829224-25-000114-t0025-r027",
+              "0000829224-25-000114-t0025-r029",
+              "0000829224-25-000114-t0025-r030"
+            ],
+            "reason": "The evidence is explicitly from the consolidated balance sheets and uses the reporting date 2025-09-28."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "seconds": 3.6061128999572247
+  }
+}

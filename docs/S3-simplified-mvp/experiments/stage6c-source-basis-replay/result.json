@@ -1,0 +1,245 @@
+{
+  "verified_numeric_rows": [
+    {
+      "ticker": "WMT",
+      "original_label": "Inventories",
+      "basis": "ending_inventory",
+      "row": {
+        "metric": "inventory",
+        "evidence_id": "0000104169-25-000021-t0052-r008",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 52,
+        "row_number": 8,
+        "label": "Inventories",
+        "status": "Verified",
+        "values": {
+          "2025-01-31": {
+            "usd": "56435000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:InventoryNet",
+            "period_start": null,
+            "period_end": "2025-01-31",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "56,435",
+            "api_values": [
+              "56435000000"
+            ],
+            "context_id": "c-16",
+            "citation": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+          },
+          "2024-01-31": {
+            "usd": "54892000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:InventoryNet",
+            "period_start": null,
+            "period_end": "2024-01-31",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "54,892",
+            "api_values": [
+              "54892000000"
+            ],
+            "context_id": "c-17",
+            "citation": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      }
+    },
+    {
+      "ticker": "COST",
+      "original_label": "Merchandise inventories",
+      "basis": "ending_inventory",
+      "row": {
+        "metric": "inventory",
+        "evidence_id": "0000909832-25-000101-t0029-r008",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 29,
+        "row_number": 8,
+        "label": "Merchandise inventories",
+        "status": "Verified",
+        "values": {
+          "2025-08-31": {
+            "usd": "18116000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:InventoryNet",
+            "period_start": null,
+            "period_end": "2025-08-31",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "18,116",
+            "api_values": [
+              "18116000000"
+            ],
+            "context_id": "c-12",
+            "citation": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm#f-111"
+          },
+          "2024-09-01": {
+            "usd": "18647000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:InventoryNet",
+            "period_start": null,
+            "period_end": "2024-09-01",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "18,647",
+            "api_values": [
+              "18647000000"
+            ],
+            "context_id": "c-13",
+            "citation": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm#f-112"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      }
+    }
+  ],
+  "reviewed_links": [
+    {
+      "case": "walmart_working_capital",
+      "input_artifact": "walmart_working_capital.json",
+      "source": {
+        "id": "0000104169-25-000021-p0443",
+        "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases.",
+        "ticker": "WMT",
+        "accession": "0000104169-25-000021",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+        "filing_date": "2025-03-14"
+      },
+      "saved_model_link": {
+        "requirement_id": "R2",
+        "role": "partial",
+        "source_quote": "partially offset by increased inventories and receivables related to higher sales growth",
+        "limitation": "Grouped with receivables and framed as an offset to working capital deficit, not a standalone explanation of ending inventory balance.",
+        "evidence_id": "0000104169-25-000021-p0443"
+      },
+      "provisional_source_review": {
+        "evidence_id": "0000104169-25-000021-p0443",
+        "source_quote": "partially offset by increased inventories and receivables related to higher sales growth",
+        "basis": "grouped_balance_sheet_driver",
+        "period_matches": true,
+        "maximum_support": "partial",
+        "reason": "Inventories and receivables are grouped and linked to sales growth, partly offsetting the deficit increase. No separate attribution."
+      },
+      "result": {
+        "status": "partial",
+        "gap_open": true,
+        "supporting_ids": [
+          "0000104169-25-000021-p0443"
+        ],
+        "reason": "Inventories and receivables are grouped and linked to sales growth, partly offsetting the deficit increase. No separate attribution."
+      }
+    },
+    {
+      "case": "starbucks_cash_flow",
+      "input_artifact": "starbucks_cash_flow.json",
+      "source": {
+        "ticker": "SBUX",
+        "filing_date": "2025-11-14",
+        "accession": "0000829224-25-000114",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "id": "0000829224-25-000114-p0487",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+      },
+      "saved_model_link": {
+        "requirement_id": "R2",
+        "role": "partial",
+        "source_quote": "a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices",
+        "limitation": "Cash-flow reconciliation wording; not an explicit balance-sheet ending inventory explanation.",
+        "evidence_id": "0000829224-25-000114-p0487"
+      },
+      "provisional_source_review": {
+        "evidence_id": "0000829224-25-000114-p0487",
+        "source_quote": "a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices",
+        "basis": "operating_cash_flow_movement",
+        "period_matches": true,
+        "maximum_support": "none",
+        "reason": "Inventory movement explains operating cash flow, not the ending inventory balance."
+      },
+      "result": {
+        "status": "incompatible",
+        "gap_open": true,
+        "supporting_ids": [],
+        "reason": "Inventory movement explains operating cash flow, not the ending inventory balance."
+      }
+    },
+    {
+      "case": "starbucks_policy",
+      "input_artifact": "starbucks_policy.json",
+      "source": {
+        "ticker": "SBUX",
+        "filing_date": "2025-11-14",
+        "accession": "0000829224-25-000114",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "id": "0000829224-25-000114-p0648",
+        "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+      },
+      "saved_model_link": {
+        "requirement_id": "R2",
+        "role": "context",
+        "source_quote": "We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts.",
+        "limitation": "This is a policy statement about reserves, not a disclosure explaining the change in ending inventory balances.",
+        "evidence_id": "0000829224-25-000114-p0648"
+      },
+      "provisional_source_review": {
+        "evidence_id": "0000829224-25-000114-p0648",
+        "source_quote": "We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts.",
+        "basis": "inventory_policy",
+        "period_matches": true,
+        "maximum_support": "none",
+        "reason": "The disclosure describes measurement and reserves, not a period-specific driver."
+      },
+      "result": {
+        "status": "context",
+        "gap_open": true,
+        "supporting_ids": [],
+        "reason": "The disclosure describes measurement and reserves, not a period-specific driver."
+      }
+    },
+    {
+      "case": "starbucks_policy",
+      "input_artifact": "starbucks_policy.json",
+      "source": {
+        "ticker": "SBUX",
+        "filing_date": "2025-11-14",
+        "accession": "0000829224-25-000114",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "id": "0000829224-25-000114-p0648",
+        "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+      },
+      "saved_model_link": {
+        "requirement_id": "R2",
+        "role": "context",
+        "source_quote": "As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "limitation": "This gives reserve amounts at two dates but does not state why ending inventory changed.",
+        "evidence_id": "0000829224-25-000114-p0648"
+      },
+      "provisional_source_review": {
+        "evidence_id": "0000829224-25-000114-p0648",
+        "source_quote": "As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "basis": "inventory_policy",
+        "period_matches": true,
+        "maximum_support": "none",
+        "reason": "The disclosure describes measurement and reserves, not a period-specific driver."
+      },
+      "result": {
+        "status": "context",
+        "gap_open": true,
+        "supporting_ids": [],
+        "reason": "The disclosure describes measurement and reserves, not a period-specific driver."
+      }
+    }
+  ],
+  "new_model_calls": 0,
+  "review_type": "Source-adjudicated fixture replay, not automated semantic validation"
+}

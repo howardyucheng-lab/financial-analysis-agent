@@ -1,0 +1,1692 @@
+{
+  "cases": {
+    "AAPL-Q_CA_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000320193-25-000079-t0025-r005",
+          "0000320193-25-000079-t0025-r006",
+          "0000320193-25-000079-t0025-r007",
+          "0000320193-25-000079-t0025-r008",
+          "0000320193-25-000079-t0025-r009",
+          "0000320193-25-000079-t0025-r010",
+          "0000320193-25-000079-t0025-r011"
+        ],
+        "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+      },
+      "detail": {
+        "status": "supported",
+        "issues": [],
+        "citations": [
+          {
+            "id": "0000320193-25-000079-t0025-r005",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-159",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "3.5934E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r006",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-161",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "1.8763E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r007",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-163",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "3.9777E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r008",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-165",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "3.3180E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r009",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-167",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "5.718E+9"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r010",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-169",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "1.4585E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r011",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-171",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "1.47957E+11"
+          }
+        ],
+        "evidence_ids": [
+          "0000320193-25-000079-t0025-r005",
+          "0000320193-25-000079-t0025-r006",
+          "0000320193-25-000079-t0025-r007",
+          "0000320193-25-000079-t0025-r008",
+          "0000320193-25-000079-t0025-r009",
+          "0000320193-25-000079-t0025-r010",
+          "0000320193-25-000079-t0025-r011"
+        ]
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current asset line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0025-r005",
+                "0000320193-25-000079-t0025-r006",
+                "0000320193-25-000079-t0025-r007",
+                "0000320193-25-000079-t0025-r008",
+                "0000320193-25-000079-t0025-r009",
+                "0000320193-25-000079-t0025-r010",
+                "0000320193-25-000079-t0025-r011"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0025-r005",
+                "0000320193-25-000079-t0025-r006",
+                "0000320193-25-000079-t0025-r007",
+                "0000320193-25-000079-t0025-r008",
+                "0000320193-25-000079-t0025-r009",
+                "0000320193-25-000079-t0025-r010",
+                "0000320193-25-000079-t0025-r011"
+              ],
+              "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "AAPL-Q_CL_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000320193-25-000079-t0025-r022",
+          "0000320193-25-000079-t0025-r023",
+          "0000320193-25-000079-t0025-r024",
+          "0000320193-25-000079-t0025-r025",
+          "0000320193-25-000079-t0025-r026",
+          "0000320193-25-000079-t0025-r027"
+        ],
+        "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+      },
+      "detail": {
+        "status": "supported",
+        "issues": [],
+        "citations": [
+          {
+            "id": "0000320193-25-000079-t0025-r022",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-183",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "6.9860E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r023",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-185",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "6.6387E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r024",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-187",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "9.055E+9"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r025",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-189",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "7.979E+9"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r026",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-191",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.2350E+10"
+          },
+          {
+            "id": "0000320193-25-000079-t0025-r027",
+            "date": "2025-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-193",
+            "context": "c-20",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.65631E+11"
+          }
+        ],
+        "evidence_ids": [
+          "0000320193-25-000079-t0025-r022",
+          "0000320193-25-000079-t0025-r023",
+          "0000320193-25-000079-t0025-r024",
+          "0000320193-25-000079-t0025-r025",
+          "0000320193-25-000079-t0025-r026",
+          "0000320193-25-000079-t0025-r027"
+        ]
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current liability line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0025-r022",
+                "0000320193-25-000079-t0025-r023",
+                "0000320193-25-000079-t0025-r024",
+                "0000320193-25-000079-t0025-r025",
+                "0000320193-25-000079-t0025-r026",
+                "0000320193-25-000079-t0025-r027"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0025-r022",
+                "0000320193-25-000079-t0025-r023",
+                "0000320193-25-000079-t0025-r024",
+                "0000320193-25-000079-t0025-r025",
+                "0000320193-25-000079-t0025-r026",
+                "0000320193-25-000079-t0025-r027"
+              ],
+              "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "AAPL-Q_INV_001": {
+      "raw_model_r2": "partial",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0025-r009"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "prior_reference": "unsupported"
+    },
+    "AAPL-Q_OCF_001": {
+      "raw_model_r2": "unsupported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of operating cash flow change, including stated drivers and offsets."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of operating cash flow change, including stated drivers and offsets."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating cash flow values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0027-r019"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of operating cash flow change, including stated drivers and offsets."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "status": "unsupported",
+            "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "prior_reference": "unsupported"
+    },
+    "AAPL-Q_OPM_001": {
+      "raw_model_r2": "unsupported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating margin values and change for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0023-r007",
+                "0000320193-25-000079-t0023-r020"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "status": "unsupported",
+            "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "prior_reference": "unsupported"
+    },
+    "AAPL-Q_REV_001": {
+      "raw_model_r2": "partial",
+      "before_r2": {
+        "status": "partial",
+        "evidence_ids": [
+          "0000320193-25-000079-p0287"
+        ],
+        "reason": "One passage gives a direct driver and offset for a net sales increase; another gives broader factors that may affect net sales, but not a full consolidated revenue explanation."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_ids": [
+          "0000320193-25-000079-p0287"
+        ],
+        "reason": "One passage gives a direct driver and offset for a net sales increase; another gives broader factors that may affect net sales, but not a full consolidated revenue explanation."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify comparable consolidated revenue values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000320193-25-000079-t0023-r007"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "llm_evaluation": {
+              "status": "partial",
+              "evidence_ids": [
+                "0000320193-25-000079-p0287"
+              ],
+              "reason": "One passage gives a direct driver and offset for a net sales increase; another gives broader factors that may affect net sales, but not a full consolidated revenue explanation."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "partial",
+            "reason": "One passage gives a direct driver and offset for a net sales increase; another gives broader factors that may affect net sales, but not a full consolidated revenue explanation.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "prior_reference": "partial"
+    },
+    "SBUX-Q_CA_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r005",
+          "0000829224-25-000114-t0025-r006",
+          "0000829224-25-000114-t0025-r007",
+          "0000829224-25-000114-t0025-r008",
+          "0000829224-25-000114-t0025-r009",
+          "0000829224-25-000114-t0025-r010"
+        ],
+        "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+      },
+      "detail": {
+        "status": "supported",
+        "issues": [],
+        "citations": [
+          {
+            "id": "0000829224-25-000114-t0025-r005",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-171",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "3.2198E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r006",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-173",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "2.472E+8"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r007",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-175",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "1.2775E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r008",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "2.1856E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r009",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-179",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "4.522E+8"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r010",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-181",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "7.3823E+9"
+          }
+        ],
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r005",
+          "0000829224-25-000114-t0025-r006",
+          "0000829224-25-000114-t0025-r007",
+          "0000829224-25-000114-t0025-r008",
+          "0000829224-25-000114-t0025-r009",
+          "0000829224-25-000114-t0025-r010"
+        ]
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current asset line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r005",
+                "0000829224-25-000114-t0025-r006",
+                "0000829224-25-000114-t0025-r007",
+                "0000829224-25-000114-t0025-r008",
+                "0000829224-25-000114-t0025-r009",
+                "0000829224-25-000114-t0025-r010"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r005",
+                "0000829224-25-000114-t0025-r006",
+                "0000829224-25-000114-t0025-r007",
+                "0000829224-25-000114-t0025-r008",
+                "0000829224-25-000114-t0025-r009",
+                "0000829224-25-000114-t0025-r010"
+              ],
+              "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "SBUX-Q_CL_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r022",
+          "0000829224-25-000114-t0025-r023",
+          "0000829224-25-000114-t0025-r024",
+          "0000829224-25-000114-t0025-r026",
+          "0000829224-25-000114-t0025-r027",
+          "0000829224-25-000114-t0025-r029",
+          "0000829224-25-000114-t0025-r030"
+        ],
+        "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+      },
+      "detail": {
+        "status": "supported",
+        "issues": [],
+        "citations": [
+          {
+            "id": "0000829224-25-000114-t0025-r022",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-201",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.8528E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r023",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-203",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "2.3597E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r024",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-205",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.0939E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r026",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-207",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.5645E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r027",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-209",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.8406E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r029",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.4989E+9"
+          },
+          {
+            "id": "0000829224-25-000114-t0025-r030",
+            "date": "2025-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-213",
+            "context": "c-33",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.02104E+10"
+          }
+        ],
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r022",
+          "0000829224-25-000114-t0025-r023",
+          "0000829224-25-000114-t0025-r024",
+          "0000829224-25-000114-t0025-r026",
+          "0000829224-25-000114-t0025-r027",
+          "0000829224-25-000114-t0025-r029",
+          "0000829224-25-000114-t0025-r030"
+        ]
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current liability line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r022",
+                "0000829224-25-000114-t0025-r023",
+                "0000829224-25-000114-t0025-r024",
+                "0000829224-25-000114-t0025-r026",
+                "0000829224-25-000114-t0025-r027",
+                "0000829224-25-000114-t0025-r029",
+                "0000829224-25-000114-t0025-r030"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r022",
+                "0000829224-25-000114-t0025-r023",
+                "0000829224-25-000114-t0025-r024",
+                "0000829224-25-000114-t0025-r026",
+                "0000829224-25-000114-t0025-r027",
+                "0000829224-25-000114-t0025-r029",
+                "0000829224-25-000114-t0025-r030"
+              ],
+              "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "SBUX-Q_INV_001": {
+      "raw_model_r2": "partial",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "prior_reference": "unsupported"
+    },
+    "SBUX-Q_OCF_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "supported",
+        "evidence_ids": [
+          "0000829224-25-000114-p0487"
+        ],
+        "reason": "Management attributes the change to lower net earnings and higher inventories, partially offset by loss on disposal/impairment/accelerated amortization and accounts payable."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000829224-25-000114-p0487"
+        ],
+        "reason": "Management attributes the change to lower net earnings and higher inventories, partially offset by loss on disposal/impairment/accelerated amortization and accounts payable."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating cash flow values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0026-r024"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0487"
+              ],
+              "reason": "Management attributes the change to lower net earnings and higher inventories, partially offset by loss on disposal/impairment/accelerated amortization and accounts payable."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "SBUX-Q_OPM_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000829224-25-000114-p0399"
+        ],
+        "reason": "The current-year consolidated margin paragraph gives restructuring, deleverage, labor investment, and inflation."
+      },
+      "detail": {
+        "result": {
+          "status": "supported",
+          "gap_open": false,
+          "supporting_ids": [
+            "0000829224-25-000114-p0399"
+          ],
+          "reason": "The current-year consolidated margin paragraph gives restructuring, deleverage, labor investment, and inflation."
+        },
+        "review": {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "source_quote": "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+          "basis": "consolidated_operating_margin",
+          "period_matches": true,
+          "maximum_support": "direct",
+          "reason": "The current-year consolidated margin paragraph gives restructuring, deleverage, labor investment, and inflation."
+        },
+        "model_basis": "unknown",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "paragraph_in_archive": true,
+        "scope_and_quote_checked": true
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating margin values and change for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0023-r007",
+                "0000829224-25-000114-t0023-r017"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0399"
+              ],
+              "reason": "The current-year consolidated margin paragraph gives restructuring, deleverage, labor investment, and inflation."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "SBUX-Q_REV_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "supported",
+        "evidence_ids": [
+          "0000829224-25-000114-p0407"
+        ],
+        "reason": "Management attributes the consolidated revenue increase primarily to higher company-operated store revenues and other revenues, partially offset by lower licensed store revenues."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000829224-25-000114-p0407"
+        ],
+        "reason": "Management attributes the consolidated revenue increase primarily to higher company-operated store revenues and other revenues, partially offset by lower licensed store revenues."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify comparable consolidated revenue values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0023-r007"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0407"
+              ],
+              "reason": "Management attributes the consolidated revenue increase primarily to higher company-operated store revenues and other revenues, partially offset by lower licensed store revenues."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "WMT-Q_CA_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r006",
+          "0000104169-25-000021-t0052-r007",
+          "0000104169-25-000021-t0052-r008",
+          "0000104169-25-000021-t0052-r009",
+          "0000104169-25-000021-t0052-r010"
+        ],
+        "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+      },
+      "detail": {
+        "status": "supported",
+        "issues": [],
+        "citations": [
+          {
+            "id": "0000104169-25-000021-t0052-r006",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-177",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "9.037E+9"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r007",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-179",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "9.975E+9"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r008",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "5.6435E+10"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r009",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-183",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "4.011E+9"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r010",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-185",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current assets",
+            "usd": "7.9458E+10"
+          }
+        ],
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r006",
+          "0000104169-25-000021-t0052-r007",
+          "0000104169-25-000021-t0052-r008",
+          "0000104169-25-000021-t0052-r009",
+          "0000104169-25-000021-t0052-r010"
+        ]
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current asset line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r006",
+                "0000104169-25-000021-t0052-r007",
+                "0000104169-25-000021-t0052-r008",
+                "0000104169-25-000021-t0052-r009",
+                "0000104169-25-000021-t0052-r010"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r006",
+                "0000104169-25-000021-t0052-r007",
+                "0000104169-25-000021-t0052-r008",
+                "0000104169-25-000021-t0052-r009",
+                "0000104169-25-000021-t0052-r010"
+              ],
+              "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "WMT-Q_CL_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r024",
+          "0000104169-25-000021-t0052-r025",
+          "0000104169-25-000021-t0052-r027",
+          "0000104169-25-000021-t0052-r028",
+          "0000104169-25-000021-t0052-r029",
+          "0000104169-25-000021-t0052-r030",
+          "0000104169-25-000021-t0052-r031",
+          "0000104169-25-000021-t0052-r032"
+        ],
+        "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+      },
+      "detail": {
+        "status": "supported",
+        "issues": [],
+        "citations": [
+          {
+            "id": "0000104169-25-000021-t0052-r024",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-199",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "3.068E+9"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r025",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-201",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "5.8666E+10"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r027",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-203",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "2.9345E+10"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r028",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-205",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "6.08E+8"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r029",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-207",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "2.598E+9"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r030",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-209",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "1.499E+9"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r031",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-211",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "8.00E+8"
+          },
+          {
+            "id": "0000104169-25-000021-t0052-r032",
+            "date": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-213",
+            "context": "c-16",
+            "statement": "Consolidated Balance Sheets",
+            "section": "current liabilities",
+            "usd": "9.6584E+10"
+          }
+        ],
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r024",
+          "0000104169-25-000021-t0052-r025",
+          "0000104169-25-000021-t0052-r027",
+          "0000104169-25-000021-t0052-r028",
+          "0000104169-25-000021-t0052-r029",
+          "0000104169-25-000021-t0052-r030",
+          "0000104169-25-000021-t0052-r031",
+          "0000104169-25-000021-t0052-r032"
+        ]
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current liability line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r024",
+                "0000104169-25-000021-t0052-r025",
+                "0000104169-25-000021-t0052-r027",
+                "0000104169-25-000021-t0052-r028",
+                "0000104169-25-000021-t0052-r029",
+                "0000104169-25-000021-t0052-r030",
+                "0000104169-25-000021-t0052-r031",
+                "0000104169-25-000021-t0052-r032"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r024",
+                "0000104169-25-000021-t0052-r025",
+                "0000104169-25-000021-t0052-r027",
+                "0000104169-25-000021-t0052-r028",
+                "0000104169-25-000021-t0052-r029",
+                "0000104169-25-000021-t0052-r030",
+                "0000104169-25-000021-t0052-r031",
+                "0000104169-25-000021-t0052-r032"
+              ],
+              "reason": "Archived consolidated balance sheet, filing reporting date and verified iXBRL anchors match."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "WMT-Q_INV_001": {
+      "raw_model_r2": "unsupported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r008"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "prior_reference": "unsupported"
+    },
+    "WMT-Q_OCF_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "supported",
+        "evidence_ids": [
+          "0000104169-25-000021-p0400",
+          "0000104169-25-000021-p0441"
+        ],
+        "reason": "Management says the increase was primarily due to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023, higher operating income and timing/strategic inventory management were partially offset by remaining opioid legal charges."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000104169-25-000021-p0400",
+          "0000104169-25-000021-p0441"
+        ],
+        "reason": "Management says the increase was primarily due to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023, higher operating income and timing/strategic inventory management were partially offset by remaining opioid legal charges."
+      },
+      "detail": {},
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating cash flow values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0054-r019"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-p0400",
+                "0000104169-25-000021-p0441"
+              ],
+              "reason": "Management says the increase was primarily due to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023, higher operating income and timing/strategic inventory management were partially offset by remaining opioid legal charges."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    },
+    "WMT-Q_OPM_001": {
+      "raw_model_r2": "partial",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+      },
+      "detail": {
+        "reason": "Cited p0382/p0371 set a strategy. p0411 and p0426 supply different-scope context. No independently reviewed claim directly establishes a realized consolidated margin driver.",
+        "state": "unresolved",
+        "historical_partial": "provisional; not a verified partial citation",
+        "reviewed_context_sources": [
+          {
+            "id": "0000104169-25-000021-p0382",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+            "in_original": true
+          },
+          {
+            "id": "0000104169-25-000021-p0371",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+            "in_original": true
+          },
+          {
+            "id": "0000104169-25-000021-p0426",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+            "in_original": true
+          },
+          {
+            "id": "0000104169-25-000021-p0411",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+            "in_original": true
+          }
+        ]
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating margin values and change for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0050-r007",
+                "0000104169-25-000021-t0050-r011"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "status": "unsupported",
+            "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "prior_reference": "partial"
+    },
+    "WMT-Q_REV_001": {
+      "raw_model_r2": "supported",
+      "before_r2": {
+        "status": "unsupported",
+        "evidence_ids": [],
+        "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+      },
+      "after_r2": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_ids": [
+          "0000104169-25-000021-p0410"
+        ],
+        "reason": "The total revenue narrative gives net sales and membership income with FX impact; it is wider than net_sales."
+      },
+      "detail": {
+        "result": {
+          "status": "supported",
+          "gap_open": false,
+          "supporting_ids": [
+            "0000104169-25-000021-p0410"
+          ],
+          "reason": "The total revenue narrative gives net sales and membership income with FX impact; it is wider than net_sales."
+        },
+        "review": {
+          "evidence_id": "0000104169-25-000021-p0410",
+          "source_quote": "Our total revenues increased $32.9 billion or 5.1% and $36.8 billion or 6.0% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. These increases in revenues were primarily due to increases in net sales, which increased $31.9 billion or 5.0% and $36.8 billion or 6.1% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases were primarily due to strong positive comparable sales across our U.S. segments and international markets, driven primarily by growth in transactions and unit volumes, which included strength in eCommerce as well as strong sales in grocery, and health and wellness. Net sales were negatively impacted by $3.2 billion and positively impacted by $3.0 billion of fluctuations in currency exchange rates during fiscal 2025 and 2024, respectively. Membership and other income increased $1.0 billion and $0.1 billion for fiscal 2025 and fiscal 2024, primarily driven by growth in membership fee income globally.",
+          "basis": "consolidated_total_revenue",
+          "period_matches": true,
+          "maximum_support": "direct",
+          "reason": "The total revenue narrative gives net sales and membership income with FX impact; it is wider than net_sales."
+        },
+        "model_basis": "net_sales",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+        "paragraph_in_archive": true,
+        "scope_and_quote_checked": true
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify comparable consolidated revenue values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-t0050-r007"
+              ],
+              "reason": "Verified Stage 6B filing rows and Python metrics."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000104169-25-000021-p0410"
+              ],
+              "reason": "The total revenue narrative gives net sales and membership income with FX impact; it is wider than net_sales."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "prior_reference": "supported"
+    }
+  },
+  "negative_checks": {
+    "wrong_company": "passed",
+    "noncurrent": "passed",
+    "wrong_accession": "passed",
+    "wrong_date": "passed",
+    "dimensions": "passed",
+    "wrong_citation": "passed",
+    "ending_inventory_cause_not_promoted": "passed for all three",
+    "review_removed_keeps_gap": "passed for three fixed controls",
+    "fabricated_quote_rejected": "passed for three fixed controls",
+    "source_review_preserves_partial_and_gap": "passed for Walmart p0443 control outside the Top 15"
+  },
+  "additional_fixed_controls": {
+    "walmart_working_capital": {
+      "status": "partial",
+      "gap_open": true,
+      "supporting_ids": [
+        "0000104169-25-000021-p0443"
+      ],
+      "reason": "Sales growth and the offset direction are explicit, but inventories and receivables are grouped."
+    },
+    "starbucks_cash_flow": {
+      "status": "incompatible",
+      "gap_open": true,
+      "supporting_ids": [],
+      "reason": "Cash-flow movement is disclosed without a bridge to the ending balance."
+    },
+    "starbucks_policy": {
+      "status": "context",
+      "gap_open": true,
+      "supporting_ids": [],
+      "reason": "Policy and reserves do not explain the change in the total ending balance."
+    }
+  },
+  "model_calls": 0
+}

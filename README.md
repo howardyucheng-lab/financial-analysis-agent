@@ -86,4 +86,8 @@ This is a portfolio prototype, not financial advice or a production compliance s
 
 ## S3 MVP analysis
 
+For Codex and Claude collaboration, start with [AGENTS.md](AGENTS.md) and the [current S3 handoff](docs/S3-simplified-mvp/S3-HANDOFF.zh-TW.md).
+
 Run  .\.venv\Scripts\python.exe .\scripts\run_s3_one_click.py KO  from the project root. See [execution guide and limitations](docs/S3-simplified-mvp/experiments/s3-mvp-delivery/README.zh-TW.md).
+
+The one-click entry discovers filings and dispatches the compiled S3 Company Graph. It runs one Question Subgraph at a time and writes both the existing report and a deterministic Composer report. The direct scripts/run_s3_mvp.py CLI remains the sequential regression baseline. [S3 workflow, node reference and offline evaluation](docs/S3-simplified-mvp/experiments/langgraph-modular-integration/README.zh-TW.md).

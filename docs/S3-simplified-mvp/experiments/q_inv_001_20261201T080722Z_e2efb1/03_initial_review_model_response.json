@@ -1,0 +1,51 @@
+{
+  "stage": "03_initial_review",
+  "usage": {
+    "input_tokens": 2552,
+    "output_tokens": 376,
+    "total_tokens": 2928,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "raw_content": "{\"classifications\":[{\"evidence_id\":\"0000829224-25-000114-p0487\",\"category\":\"context\",\"reason\":\"This passage describes a cash flow statement change in inventories and attributes it to green and roasted coffee and elevated coffee prices, but it does not explain the period-end inventory balance change on the balance sheet.\"},{\"evidence_id\":\"0000829224-25-000114-p0648\",\"category\":\"context\",\"reason\":\"This passage explains inventory valuation policy and reserve amounts, which provides accounting context but does not state why the inventory balance changed during the period.\"},{\"evidence_id\":\"0000829224-25-000114-p0755\",\"category\":\"context\",\"reason\":\"This passage discusses hedging of inventory purchases and related cash flow treatment, but it does not directly explain the inventory balance change.\"},{\"evidence_id\":\"0000829224-25-000114-p0192\",\"category\":\"irrelevant\",\"reason\":\"This is a general risk statement about insufficient or excess inventory and markdowns, not an explanation of the reported balance change.\"}],\"selected_ids\":[\"0000829224-25-000114-p0487\",\"0000829224-25-000114-p0648\",\"0000829224-25-000114-p0755\",\"0000829224-25-000114-p0192\"],\"status\":\"partial\",\"gap\":\"The passages do not directly explain the year-over-year increase in the balance-sheet inventory amount from 2024 to 2025. They provide valuation policy, risk, and a cash-flow explanation, but not a direct management explanation of the ending inventory balance change.\",\"followup_query\":\"Did management specifically explain the year-over-year increase in ending inventory on the balance sheet, including the main drivers of the 2025 versus 2024 inventory balance?\"}",
+  "parsed": {
+    "classifications": [
+      {
+        "evidence_id": "0000829224-25-000114-p0487",
+        "category": "context",
+        "reason": "This passage describes a cash flow statement change in inventories and attributes it to green and roasted coffee and elevated coffee prices, but it does not explain the period-end inventory balance change on the balance sheet."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0648",
+        "category": "context",
+        "reason": "This passage explains inventory valuation policy and reserve amounts, which provides accounting context but does not state why the inventory balance changed during the period."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0755",
+        "category": "context",
+        "reason": "This passage discusses hedging of inventory purchases and related cash flow treatment, but it does not directly explain the inventory balance change."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0192",
+        "category": "irrelevant",
+        "reason": "This is a general risk statement about insufficient or excess inventory and markdowns, not an explanation of the reported balance change."
+      }
+    ],
+    "selected_ids": [
+      "0000829224-25-000114-p0487",
+      "0000829224-25-000114-p0648",
+      "0000829224-25-000114-p0755",
+      "0000829224-25-000114-p0192"
+    ],
+    "status": "partial",
+    "gap": "The passages do not directly explain the year-over-year increase in the balance-sheet inventory amount from 2024 to 2025. They provide valuation policy, risk, and a cash-flow explanation, but not a direct management explanation of the ending inventory balance change.",
+    "followup_query": "Did management specifically explain the year-over-year increase in ending inventory on the balance sheet, including the main drivers of the 2025 versus 2024 inventory balance?"
+  },
+  "parsing_error": null
+}

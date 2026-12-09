@@ -1,0 +1,61 @@
+{
+  "financial_context": {
+    "inventory_balances": [
+      {
+        "ticker": "SBUX",
+        "fiscal_year": 2024,
+        "name": "inventory",
+        "value": 1777300000,
+        "unit": "USD",
+        "period_start": null,
+        "period_end": "2024-09-29",
+        "accession": "0000829224-25-000114",
+        "filed": "2025-11-14",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+      },
+      {
+        "ticker": "SBUX",
+        "fiscal_year": 2025,
+        "name": "inventory",
+        "value": 2185600000,
+        "unit": "USD",
+        "period_start": null,
+        "period_end": "2025-09-28",
+        "accession": "0000829224-25-000114",
+        "filed": "2025-11-14",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+      }
+    ],
+    "inventory_yoy_growth": 0.2297304900692061,
+    "growth_method": "existing screen_with_details balance_growth",
+    "currency": "USD",
+    "limitations": [
+      "Saved source-selected SEC facts; not independently rechecked in this run.",
+      "Cash-flow inventory adjustment is not the balance-sheet inventory change."
+    ]
+  },
+  "disclosures": [
+    {
+      "evidence_id": "0000829224-25-000114-p0487",
+      "relevance": "highly_relevant",
+      "reason": "Management explicitly explains that inventories increased by $451.2 million in fiscal 2025 versus fiscal 2024, primarily driven by green and roasted coffee due to elevated coffee prices.",
+      "limitation": "This is a cash flow explanation of the inventory movement, not an explicit bridge to the ending inventory balance change.",
+      "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0648",
+      "relevance": "context",
+      "reason": "Explains the inventory accounting policy and reserve balances for fiscal 2025 and 2024, which provides background on inventories but does not explain the change in ending inventory balances.",
+      "limitation": "Reserve balances are not the same as overall inventory balances, and the passage does not connect reserves to the FY2025 vs FY2024 ending inventory movement.",
+      "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+    }
+  ],
+  "reviewed_explanations": {},
+  "unconfirmed": [
+    "Management's explanation of the ending inventory balance change remains unconfirmed."
+  ]
+}

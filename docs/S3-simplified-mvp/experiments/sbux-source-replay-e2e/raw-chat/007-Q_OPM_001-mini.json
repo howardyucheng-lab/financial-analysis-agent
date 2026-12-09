@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsdrQBhrnLRMKTZGqARcxM9dftLjY",
+  "object": "chat.completion",
+  "created": 1796691644,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"States the overall decrease in operating margin, but not the management drivers.\",\"limitation\":\"No causal explanation included.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives a segment-level operating margin explanation with basis-point contributions and causes.\",\"limitation\":\"Not consolidated.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains consolidated operating margin contraction with named drivers and basis-point scope.\",\"limitation\":\"Matches the requested consolidated basis-point explanation.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only.\",\"limitation\":\"No margin discussion.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"General financial statement notice, not operating margin.\",\"limitation\":\"No margin drivers.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses operating loss, not operating margin.\",\"limitation\":\"Not margin basis points.\"},\"p7\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides another segment operating margin driver explanation with basis points.\",\"limitation\":\"Not consolidated.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense ratio movement, not operating margin.\",\"limitation\":\"Different measure.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow movement, unrelated to operating margin.\",\"limitation\":\"Different financial metric.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Fiscal year heading only.\",\"limitation\":\"No substantive content.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Exhibit listing only.\",\"limitation\":\"No operating margin content.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Impairment and disposition accounting note, not operating margin explanation.\",\"limitation\":\"Not margin driver disclosure.\"},\"p13\":{\"relevance\":\"highly_relevant\",\"reason\":\"Segment operating margin contraction explained with basis-point drivers.\",\"limitation\":\"Not consolidated.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Exhibit listing only.\",\"limitation\":\"No operating margin content.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Reference to prior-year MD&A location only.\",\"limitation\":\"No operating margin content.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[3],\"reason\":\"Passage 3 directly states the consolidated operating margin contraction and its basis-point drivers.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":3,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).\",\"limitation\":\"Consolidated explanation is complete; no further limitation.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2686,
+    "completion_tokens": 671,
+    "total_tokens": 3357,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

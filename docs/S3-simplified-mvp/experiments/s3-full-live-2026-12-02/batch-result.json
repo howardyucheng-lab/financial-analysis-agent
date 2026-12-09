@@ -1,0 +1,1479 @@
+{
+  "screening_counts": {
+    "triggered": 7,
+    "not_triggered": 6,
+    "unavailable": 0
+  },
+  "selection": {
+    "scope": {
+      "ticker": "SBUX",
+      "previous_year": 2024,
+      "current_year": 2025
+    },
+    "questions": [
+      {
+        "question_id": "Q_OPM_001",
+        "question": "How did management explain the change in operating margin during the period?",
+        "signal_ids": [
+          "operating_margin_deterioration"
+        ]
+      },
+      {
+        "question_id": "Q_NPM_001",
+        "question": "How did management explain the change in net margin during the period?",
+        "signal_ids": [
+          "net_margin_deterioration"
+        ]
+      },
+      {
+        "question_id": "Q_REV_001",
+        "question": "How did management explain the change in revenue during the period?",
+        "signal_ids": [
+          "revenue_profit_divergence",
+          "inventory_outgrows_revenue"
+        ]
+      },
+      {
+        "question_id": "Q_OPI_001",
+        "question": "How did management explain the change in operating income during the period?",
+        "signal_ids": [
+          "revenue_profit_divergence",
+          "interest_coverage_deterioration"
+        ]
+      },
+      {
+        "question_id": "Q_NET_001",
+        "question": "How did management explain the change in net income during the period?",
+        "signal_ids": [
+          "revenue_profit_divergence"
+        ]
+      },
+      {
+        "question_id": "Q_INV_001",
+        "question": "How did management explain the change in inventory balances during the period?",
+        "signal_ids": [
+          "inventory_outgrows_revenue"
+        ]
+      },
+      {
+        "question_id": "Q_CA_001",
+        "question": "What were the main components of current assets at the reporting date?",
+        "signal_ids": [
+          "low_current_ratio"
+        ]
+      },
+      {
+        "question_id": "Q_CL_001",
+        "question": "What were the main components of current liabilities at the reporting date?",
+        "signal_ids": [
+          "low_current_ratio"
+        ]
+      },
+      {
+        "question_id": "Q_INT_001",
+        "question": "How did management explain the change in interest expense during the period?",
+        "signal_ids": [
+          "interest_coverage_deterioration"
+        ]
+      },
+      {
+        "question_id": "Q_OCF_001",
+        "question": "How did management explain the change in operating cash flow during the period?",
+        "signal_ids": [
+          "cash_flow_debt_deterioration"
+        ]
+      },
+      {
+        "question_id": "Q_DEBT_001",
+        "question": "How did management explain the change in long-term debt during the period?",
+        "signal_ids": [
+          "cash_flow_debt_deterioration"
+        ]
+      }
+    ],
+    "financial_observations": [],
+    "unavailable_signals": []
+  },
+  "questions": [
+    {
+      "question_id": "Q_OPM_001",
+      "question": "How did management explain the change in operating margin during the period?",
+      "signal_ids": [
+        "operating_margin_deterioration"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "context",
+          "reason": "States the overall operating margin decrease of 710 basis points, but does not explain drivers.",
+          "limitation": "No cause or breakdown beyond the headline change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0385",
+          "relevance": "irrelevant",
+          "reason": "Section label only; contains no explanation of operating margin change.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "context",
+          "reason": "Explains store-level expense increases that contributed to margin pressure, but it is not the company-wide operating margin explanation.",
+          "limitation": "Narrowly focused on store operating expenses rather than consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Explains operating margin contraction for International with specific drivers, relevant as a segment example of management’s margin discussion.",
+          "limitation": "Segment-specific, not the full-period consolidated margin change asked in the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "relevance": "highly_relevant",
+          "reason": "Directly explains the consolidated operating margin decline and attributes it to restructuring costs, deleverage, Back to Starbucks labor investments, and inflation.",
+          "limitation": "Covers fiscal 2025 versus fiscal 2024; answer is limited to management’s stated drivers."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0432",
+          "relevance": "irrelevant",
+          "reason": "Heading only; no explanatory content about the margin change.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0433",
+          "relevance": "context",
+          "reason": "Explains North America operating margin contraction with specific drivers, useful context but not the consolidated period result.",
+          "limitation": "Segment-specific rather than company-wide."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "context",
+          "reason": "Explains product and distribution cost pressure, one component affecting margins, but not the overall operating margin explanation.",
+          "limitation": "Single cost line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0449",
+          "relevance": "irrelevant",
+          "reason": "Discusses corporate and other operating loss, not operating margin change.",
+          "limitation": "Different metric and segment."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "context",
+          "reason": "Mentions depreciation and amortization expense increasing due to deleverage, which is a contributing factor to margin pressure.",
+          "limitation": "Component-level detail only, not the overall margin explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0445",
+          "relevance": "context",
+          "reason": "Explains Channel Development operating margin contraction with specific drivers, relevant as related margin context but not the consolidated question.",
+          "limitation": "Segment-specific."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Filing section header only; no margin explanation.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0382",
+          "relevance": "irrelevant",
+          "reason": "General MD&A framing about operating margin management, not a period-specific explanation of the change.",
+          "limitation": "Generic overview, not the requested variance explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0415",
+          "relevance": "irrelevant",
+          "reason": "Mentions other operating expenses, but does not explain operating margin change.",
+          "limitation": "Too specific and not tied to the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0408",
+          "relevance": "irrelevant",
+          "reason": "Explains company-operated store revenue changes, not operating margin changes.",
+          "limitation": "Revenue driver only; indirect at best."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "question": "How did management explain the change in net margin during the period?",
+      "signal_ids": [
+        "net_margin_deterioration"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "relevance": "highly_relevant",
+          "reason": "Directly explains the consolidated net margin change for the period by linking the 710 bps contraction to restructuring costs, deleverage, labor investments, and inflation.",
+          "limitation": "Describes operating margin, not net margin specifically; likely the closest management explanation for margin change in the filing."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "context",
+          "reason": "States the overall decrease in operating margin of 710 basis points, which is the margin-change summary referenced in the period discussion.",
+          "limitation": "No cause is given in this passage; it is a result-only statement and refers to operating margin rather than net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "context",
+          "reason": "Provides one specific driver of the margin decline—higher product and distribution costs from inflation.",
+          "limitation": "Only one component explanation; does not address the full margin change or net margin specifically."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "context",
+          "reason": "Explains a major contributor to margin pressure through higher store operating expenses due to deleverage, labor, and marketing.",
+          "limitation": "Component-level discussion only; not a complete explanation of overall net margin change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "context",
+          "reason": "Adds another cost driver of margin decline: depreciation and amortization increased due to deleverage.",
+          "limitation": "Only one cost component; not a complete or net-margin-specific explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0433",
+          "relevance": "context",
+          "reason": "Gives a segment-level explanation of operating margin contraction in North America, including deleverage, restructuring, and labor investments.",
+          "limitation": "Segment-specific and operating margin-focused, not consolidated net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Gives a segment-level explanation of operating margin contraction in International, driven by promotional activity and restructuring/impairment costs.",
+          "limitation": "Segment-specific and operating margin-focused, not consolidated net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0445",
+          "relevance": "context",
+          "reason": "Explains Channel Development margin contraction from lower JV income and higher product costs.",
+          "limitation": "Segment-specific and not about consolidated net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Section heading for Management’s Discussion and Analysis; contains no explanation of margin change itself.",
+          "limitation": "Administrative header only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0385",
+          "relevance": "irrelevant",
+          "reason": "Standalone heading for operating margin without explanatory content.",
+          "limitation": "No substantive explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0432",
+          "relevance": "irrelevant",
+          "reason": "Standalone heading for operating margin without explanatory content.",
+          "limitation": "No substantive explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0431",
+          "relevance": "irrelevant",
+          "reason": "This passage explains revenue drivers in North America, not the change in net margin.",
+          "limitation": "It does not mention net margin or management commentary on margin changes."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0387",
+          "relevance": "irrelevant",
+          "reason": "This passage discusses revenue growth and comparable sales, without addressing net margin.",
+          "limitation": "No net margin discussion is included."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0488",
+          "relevance": "irrelevant",
+          "reason": "This passage is about cash used in investing activities and capital expenditures, not net margin.",
+          "limitation": "It provides no margin explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0408",
+          "relevance": "irrelevant",
+          "reason": "This passage explains company-operated store revenue changes, not net margin changes.",
+          "limitation": "No net margin or margin-driver explanation appears here."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence",
+        "inventory_outgrows_revenue"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0703",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; does not explain any revenue change.",
+          "limitation": "No substantive discussion in the passage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0436",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no explanation of revenue movement.",
+          "limitation": "No quantitative or qualitative discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0407",
+          "relevance": "highly_relevant",
+          "reason": "Directly explains the period-over-period change in total net revenues, including the main drivers and offsets.",
+          "limitation": "Addresses fiscal 2025 versus fiscal 2024; not a broader multi-period trend."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0408",
+          "relevance": "highly_relevant",
+          "reason": "Provides detailed management explanation for the increase in company-operated store revenue, with store growth, conversions, and comparable sales offsets.",
+          "limitation": "Specific to company-operated stores, not total revenue overall."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0410",
+          "relevance": "context",
+          "reason": "Explains the increase in other revenues, which is one component of total revenue change.",
+          "limitation": "Component-level detail only; does not address total revenue change by itself."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0144",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no explanation of revenue change.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0398",
+          "relevance": "highly_relevant",
+          "reason": "States the total net revenues increased 3% in fiscal 2025 versus fiscal 2024, matching the question about the revenue change during the period.",
+          "limitation": "States the change but does not explain the drivers."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0431",
+          "relevance": "context",
+          "reason": "Explains revenue change for the North America segment, including store growth and comparable sales offsets.",
+          "limitation": "Segment-specific, not the company-wide revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0409",
+          "relevance": "context",
+          "reason": "Explains the decline in licensed stores revenue and the drivers behind it.",
+          "limitation": "One revenue component only; not the overall revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0387",
+          "relevance": "context",
+          "reason": "Provides management explanation for North America revenue growth, including store growth and comparable sales effects.",
+          "limitation": "Applies to North America segment and U.S. market only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Discusses depreciation and amortization as a percentage of revenues, not the change in revenue itself.",
+          "limitation": "Expense ratio, not revenue explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0437",
+          "relevance": "context",
+          "reason": "Explains International segment revenue growth and key drivers.",
+          "limitation": "Segment-specific, not total company revenue."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0389",
+          "relevance": "context",
+          "reason": "States Channel Development revenue increased due to Global Coffee Alliance performance.",
+          "limitation": "Segment-specific and less detailed than the total revenue discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "irrelevant",
+          "reason": "Discusses operating margin, not revenue change.",
+          "limitation": "No revenue analysis."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "irrelevant",
+          "reason": "Discusses store operating expenses as a percentage of revenues, not the revenue change itself.",
+          "limitation": "Expense-focused, not revenue-focused."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_OPI_001",
+      "question": "How did management explain the change in operating income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence",
+        "interest_coverage_deterioration"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "relevance": "highly_relevant",
+          "reason": "Directly explains the consolidated operating income decline for fiscal 2025 versus fiscal 2024 and attributes it to restructuring costs, deleverage, Back to Starbucks labor investments, and inflation.",
+          "limitation": "Consolidated company-wide explanation; not a segment-specific discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0433",
+          "relevance": "highly_relevant",
+          "reason": "Explains North America operating income and margin decline with specific drivers: deleverage, restructuring costs, and Back to Starbucks labor investments.",
+          "limitation": "Applies only to North America, not total company operating income."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "highly_relevant",
+          "reason": "Explains International operating income decline and margin contraction, citing promotional activity and restructuring/impairment costs.",
+          "limitation": "Applies only to the International segment."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0445",
+          "relevance": "highly_relevant",
+          "reason": "Explains Channel Development operating income decline and margin contraction, citing lower JV income and higher product costs.",
+          "limitation": "Applies only to the Channel Development segment."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0449",
+          "relevance": "context",
+          "reason": "Provides an operating loss explanation for Corporate and Other, mainly restructuring severance costs, which helps contextualize consolidated operating income change.",
+          "limitation": "This is operating loss, not operating income, and is not the primary consolidated explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "irrelevant",
+          "reason": "States an overall decrease in operating margin but does not explain the change in operating income.",
+          "limitation": "No operating income explanation or drivers provided."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "irrelevant",
+          "reason": "Discusses store operating expenses as a percentage of revenue, not operating income change.",
+          "limitation": "Cost ratio detail only; no direct operating income explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0385",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no explanatory content.",
+          "limitation": "No substantive information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "MD&A section heading only; does not address operating income change.",
+          "limitation": "No substantive information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0415",
+          "relevance": "irrelevant",
+          "reason": "Describes other operating expenses, not operating income change or management’s explanation for it.",
+          "limitation": "Expense line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Discusses depreciation and amortization as a percentage of revenues, not operating income change.",
+          "limitation": "Margin component only; no operating income explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "relevance": "irrelevant",
+          "reason": "Explains cash from operating activities, not operating income.",
+          "limitation": "Cash flow metric, not operating income."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0408",
+          "relevance": "irrelevant",
+          "reason": "Explains company-operated store revenue changes, not operating income changes.",
+          "limitation": "Revenue driver, not operating income explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0556",
+          "relevance": "irrelevant",
+          "reason": "Financial statement heading only; no relevant explanation.",
+          "limitation": "No substantive information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0432",
+          "relevance": "irrelevant",
+          "reason": "Heading only.",
+          "limitation": "No substantive information."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "relevance": "highly_relevant",
+          "reason": "Directly explains the change in net earnings/net income for the period, citing the decrease in net earnings and the main offsetting drivers.",
+          "limitation": "Uses cash flow section language and net earnings rather than a dedicated MD&A net income bridge; still directly tied to the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0407",
+          "relevance": "context",
+          "reason": "Explains the revenue side of operating performance that helped drive the period’s earnings change, but does not address net income directly.",
+          "limitation": "No explicit net income explanation or bottom-line reconciliation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "context",
+          "reason": "Summarizes the operating margin decline across the period, which is relevant to earnings movement but not net income specifically.",
+          "limitation": "Operating margin is an intermediate metric, not net income."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0423",
+          "relevance": "context",
+          "reason": "Identifies a small decline in interest income and other, net, which contributed to earnings changes.",
+          "limitation": "Only one component of net income change; not a full explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "context",
+          "reason": "Describes higher product and distribution costs, a factor that would affect profitability and net income.",
+          "limitation": "Cost driver only; no direct statement on net income change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "context",
+          "reason": "Explains increased store operating expenses, which contributed to lower profitability and thus net income.",
+          "limitation": "Operating expense detail rather than net income explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Shows international operating income and margin decline with specific drivers, which may feed into consolidated earnings.",
+          "limitation": "Segment-level operating income, not consolidated net income."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0449",
+          "relevance": "context",
+          "reason": "Explains a higher corporate operating loss due to restructuring costs, a contributor to lower earnings.",
+          "limitation": "Operating loss at segment level, not net income."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0656",
+          "relevance": "context",
+          "reason": "Details impairment and disposition charges, including restructuring-related amounts, that affected earnings.",
+          "limitation": "Expense detail only; does not explicitly summarize net income change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0431",
+          "relevance": "irrelevant",
+          "reason": "Discusses North America revenue changes, which are background to earnings but not an explanation of net income change.",
+          "limitation": "Revenue-only discussion without net income linkage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Section header only, with no substantive explanation of net income change.",
+          "limitation": "No financial discussion content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0556",
+          "relevance": "irrelevant",
+          "reason": "Financial statement heading only, not an explanation of the change in net income.",
+          "limitation": "No analytical narrative."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0853",
+          "relevance": "irrelevant",
+          "reason": "General definition of comprehensive income, not a discussion of the period’s net income change.",
+          "limitation": "Conceptual accounting text unrelated to the specific period."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0001-part28",
+          "relevance": "irrelevant",
+          "reason": "Garbage/XBRL tag data with no readable explanation of net income change.",
+          "limitation": "Non-narrative metadata; not usable for analysis."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "context",
+          "reason": "The passage explains a specific expense ratio change due to deleverage, which is related to performance but does not discuss net income directly or management’s explanation of the overall net income change.",
+          "limitation": "Only one expense-related sentence is provided; no broader net income discussion or management commentary is included."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "relevance": "highly_relevant",
+          "reason": "Directly explains the change in inventories during the period as a net increase of $451.2 million, primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+          "limitation": "This is cash flow statement discussion, not a separate rollforward of inventory balance components."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0648",
+          "relevance": "context",
+          "reason": "Provides the accounting basis and reserve policy for inventories, which helps frame inventory balances but does not explain the period-to-period change.",
+          "limitation": "No period-specific change drivers are discussed; only measurement and reserve methodology."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0755",
+          "relevance": "context",
+          "reason": "Mentions hedging of inventory purchases, which is related to inventory cost management but not a direct explanation of inventory balance change.",
+          "limitation": "Focuses on derivatives and cash flow hedging, not inventory balances themselves."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0192",
+          "relevance": "irrelevant",
+          "reason": "Generic risk disclosure about possible inventory issues, without any explanation of the actual change in inventory balances during the period.",
+          "limitation": "Forward-looking risk language; no period-specific inventory movement."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0647",
+          "relevance": "context",
+          "reason": "This is just the section header for Inventories, which signals where inventory discussion may appear but provides no explanation of a change in balances.",
+          "limitation": "No actual inventory narrative or figures are included in this passage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "context",
+          "reason": "This is the MD&A section heading, which indicates the likely location of management’s explanation but does not address inventory balances directly.",
+          "limitation": "It contains no discussion of inventory changes."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0488",
+          "relevance": "irrelevant",
+          "reason": "This passage discusses cash used in investing activities and capital expenditures, not inventory balances.",
+          "limitation": "No inventory-related content is present."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "irrelevant",
+          "reason": "This passage addresses product and distribution costs and inflation, not management’s explanation for inventory balance changes.",
+          "limitation": "It does not mention inventory balances."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0777",
+          "relevance": "irrelevant",
+          "reason": "This passage concerns fair value hierarchy and financial instruments, which is unrelated to inventory balances.",
+          "limitation": "No inventory discussion appears here."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0644",
+          "relevance": "context",
+          "reason": "It points to Note 5, Inventories, where inventory balance changes may be discussed, but it does not explain the change itself.",
+          "limitation": "No actual inventory movement or management explanation is included here."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "irrelevant",
+          "reason": "This discusses operating margin changes, not inventory balances.",
+          "limitation": "No inventory information is provided."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0515",
+          "relevance": "irrelevant",
+          "reason": "This is a general statement about accounting estimates and policy review, not inventory balance changes.",
+          "limitation": "Too high-level to address the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0656",
+          "relevance": "irrelevant",
+          "reason": "This passage is about impairment and disposition charges, not inventory balances or their period-over-period change.",
+          "limitation": "No inventory explanation is present."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0001-part26",
+          "relevance": "irrelevant",
+          "reason": "This appears to be a metadata/index fragment listing tags and members, not a narrative explanation of inventory balances.",
+          "limitation": "The text is not readable financial discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0489",
+          "relevance": "irrelevant",
+          "reason": "The passage discusses cash used in financing activities and share repurchases, not inventory balances or management’s explanation for inventory changes.",
+          "limitation": "Only one excerpt is provided, so there may be inventory-related discussion elsewhere in the filing."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0452",
+          "relevance": "context",
+          "reason": "Provides the company's cash and investments balance at the reporting date, which is part of current assets and helps identify a main component.",
+          "limitation": "Does not list the full current asset composition or all current asset line items."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0606",
+          "relevance": "highly_relevant",
+          "reason": "Directly names cash and cash equivalents, a principal current asset category relevant to the question about current assets at the reporting date.",
+          "limitation": "No amounts are provided in this passage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0607",
+          "relevance": "highly_relevant",
+          "reason": "Defines cash equivalents and includes short-term receivables that settle quickly, clarifying a main current-asset component at the reporting date.",
+          "limitation": "This is an accounting-policy description, not a balance-sheet listing of current assets."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0846",
+          "relevance": "context",
+          "reason": "Indicates that approximately $1.6 billion was current, supporting identification of current portions of balances at the reporting date.",
+          "limitation": "It does not specify which asset categories make up current assets beyond the current portion reference."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0787",
+          "relevance": "irrelevant",
+          "reason": "The passage discusses fair value measurement of noncurrent assets like property, plant and equipment, goodwill, and other assets, not current assets at the reporting date.",
+          "limitation": "It does not provide a balance sheet breakdown of current assets."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0673",
+          "relevance": "irrelevant",
+          "reason": "This is only a section heading for other intangible assets, which are not current assets and does not list current asset components.",
+          "limitation": "No actual asset composition or reporting-date figures are given."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0626",
+          "relevance": "irrelevant",
+          "reason": "The passage again refers to fair value of nonrecurring noncurrent assets such as property, plant and equipment and goodwill, rather than current assets.",
+          "limitation": "No current assets detail is included."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0856",
+          "relevance": "irrelevant",
+          "reason": "This refers to unrealized gains and losses on securities and derivatives, not the main components of current assets.",
+          "limitation": "It does not describe current asset categories at the reporting date."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0526",
+          "relevance": "irrelevant",
+          "reason": "This heading concerns property, plant and equipment and other finite-lived assets, which are not current assets.",
+          "limitation": "No current asset breakdown is provided."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0451",
+          "relevance": "context",
+          "reason": "The heading 'Cash and Investment Overview' is related to cash, which is a current asset component, but it does not state the reporting-date breakdown of current assets.",
+          "limitation": "No figures or list of current asset components are provided in this passage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0911",
+          "relevance": "irrelevant",
+          "reason": "This passage describes segment financial information and reporting periods, not current assets at the reporting date.",
+          "limitation": "It does not mention current assets or their composition."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p1023",
+          "relevance": "irrelevant",
+          "reason": "This passage only introduces where financial statements are located in the filing and does not describe current assets.",
+          "limitation": "No asset classification or balance information is included."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0947",
+          "relevance": "irrelevant",
+          "reason": "The passage discusses goodwill, an intangible asset, not current assets at the reporting date.",
+          "limitation": "Goodwill is not part of current assets and no current-asset detail appears here."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0674",
+          "relevance": "irrelevant",
+          "reason": "This passage discusses other intangible assets and their amortization, which are noncurrent assets, not current assets.",
+          "limitation": "No current-asset components are identified."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0423",
+          "relevance": "irrelevant",
+          "reason": "This passage mentions lower cash balances and interest income, but it does not describe the main components of current assets at the reporting date.",
+          "limitation": "Only a single sentence is provided, with no balance sheet breakdown or current asset detail."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0923",
+          "relevance": "irrelevant",
+          "reason": "This is about restructuring plan liabilities by cost type, not current liabilities at the reporting date.",
+          "limitation": "No current-liabilities components are identified."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0485",
+          "relevance": "irrelevant",
+          "reason": "Discusses other long-term liabilities, not current liabilities.",
+          "limitation": "Scope is long-term liabilities only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0471",
+          "relevance": "irrelevant",
+          "reason": "Refers to long-term debt components, which is outside current liabilities.",
+          "limitation": "No current-liability breakdown provided."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0846",
+          "relevance": "context",
+          "reason": "Indicates a portion of a reported balance was current as of the fiscal year ends, but does not identify the components of current liabilities.",
+          "limitation": "Only a current/noncurrent split is given; no line-item composition."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0790",
+          "relevance": "irrelevant",
+          "reason": "Addresses fair value of long-term debt, not current liabilities.",
+          "limitation": "Not about current liabilities or their components."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0787",
+          "relevance": "irrelevant",
+          "reason": "General fair value discussion unrelated to current liabilities.",
+          "limitation": "No current-liability content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0895",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no information on current liabilities.",
+          "limitation": "No substantive disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0786",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; not about current liabilities.",
+          "limitation": "No substantive disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0837",
+          "relevance": "context",
+          "reason": "States finance lease liabilities are included in accrued liabilities and other long-term liabilities, which is a current-liability-related bucket but not a full breakdown of current liabilities.",
+          "limitation": "Provides only one possible component and also references long-term liabilities."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0924",
+          "relevance": "context",
+          "reason": "Gives a specific operating lease liability amount for restructuring store closures, relevant to lease-related current liabilities but not the overall current-liability composition.",
+          "limitation": "Only one restructuring-related lease amount; not the full current-liabilities mix."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0785",
+          "relevance": "irrelevant",
+          "reason": "Points to derivative instruments note without describing current liabilities.",
+          "limitation": "No current-liability detail."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0001-part12",
+          "relevance": "context",
+          "reason": "Contains XBRL tags showing some items classified in other current liabilities, such as foreign exchange contracts and Diesel and Other Contracts, which is relevant to current-liability components.",
+          "limitation": "Tag data only; not a readable balance-sheet line-item summary and may not capture all current-liability components."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0460",
+          "relevance": "irrelevant",
+          "reason": "Discusses credit facility covenant compliance and no borrowings outstanding, not current liabilities composition.",
+          "limitation": "No current-liability breakdown."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0661",
+          "relevance": "context",
+          "reason": "Explains lease liability measurement and inclusion of fixed CAM, which can inform lease-related liabilities at the reporting date.",
+          "limitation": "Does not identify the main current-liability components overall."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0626",
+          "relevance": "irrelevant",
+          "reason": "General fair value measurement discussion unrelated to current liabilities.",
+          "limitation": "No current-liability content."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_INT_001",
+      "question": "How did management explain the change in interest expense during the period?",
+      "signal_ids": [
+        "interest_coverage_deterioration"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0424",
+          "relevance": "highly_relevant",
+          "reason": "Directly explains the period change in interest expense and gives the drivers: savings from cross-currency interest rate hedging, partly offset by higher rates on refinanced long-term debt.",
+          "limitation": "This is a management explanation only for the reported period; it does not provide a full quarterly or segment breakdown."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0752",
+          "relevance": "context",
+          "reason": "Provides supporting policy/context for why hedging can affect interest expense, including reclassification of hedge gains or losses into interest expense over the life of related debt.",
+          "limitation": "Does not state the period-over-period change or quantify the current period variance."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0753",
+          "relevance": "context",
+          "reason": "Explains that fair value hedges on fixed-rate debt create changes recorded in interest expense, which helps interpret the cited decrease.",
+          "limitation": "Descriptive accounting policy only; no specific explanation of the period’s interest expense change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0508",
+          "relevance": "context",
+          "reason": "Notes that the company uses interest rate hedges to manage overall interest expense, supporting the mechanism referenced in the variance explanation.",
+          "limitation": "General financing disclosure, not a direct discussion of the current period change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0423",
+          "relevance": "irrelevant",
+          "reason": "Addresses interest income and other, net rather than interest expense, so it does not answer the question asked.",
+          "limitation": "Related income statement item, but not the expense line in question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Discusses depreciation and amortization, which is unrelated to interest expense.",
+          "limitation": "Different expense category and no connection to the period change in interest expense."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0510",
+          "relevance": "irrelevant",
+          "reason": "This note about fair value changes in interest rate swaps is not a direct explanation of the period change in interest expense by management.",
+          "limitation": "Too narrow and parenthetical; lacks the specific variance explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0593",
+          "relevance": "irrelevant",
+          "reason": "Purely about reclassification of prior period income tax information, unrelated to interest expense.",
+          "limitation": "No connection to the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0001-part27",
+          "relevance": "irrelevant",
+          "reason": "XBRL fact list fragment with no narrative explanation of interest expense change.",
+          "limitation": "Data metadata, not MD&A discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0001-part28",
+          "relevance": "irrelevant",
+          "reason": "XBRL fact list fragment with no narrative explanation of interest expense change.",
+          "limitation": "Data metadata, not MD&A discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0831",
+          "relevance": "irrelevant",
+          "reason": "Specific note about fair value changes from hedging August 2029 notes, not a management explanation of the overall period change in interest expense.",
+          "limitation": "Too specific and not the reported variance driver statement."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0656",
+          "relevance": "irrelevant",
+          "reason": "Discusses disposition and impairment charges, unrelated to interest expense.",
+          "limitation": "Different line item and business issue."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0740",
+          "relevance": "irrelevant",
+          "reason": "About future FASB disclosure requirements, not current period interest expense.",
+          "limitation": "Accounting standards disclosure, not operating result explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0808",
+          "relevance": "irrelevant",
+          "reason": "Reports amortization expense for intangible assets, unrelated to interest expense.",
+          "limitation": "Different expense category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Section header only; no substantive explanation.",
+          "limitation": "Not an explanatory passage."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "cash_flow_debt_deterioration"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0486",
+          "relevance": "irrelevant",
+          "reason": "Only a section heading; it does not explain the change in operating cash flow.",
+          "limitation": "No operating cash flow explanation or period comparison."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0568",
+          "relevance": "irrelevant",
+          "reason": "Statement heading only; provides no explanation of operating cash flow changes.",
+          "limitation": "No discussion of drivers or comparison period."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0956",
+          "relevance": "irrelevant",
+          "reason": "Discusses sensitivity analysis and forecast assumptions, not actual operating cash flow changes during the period.",
+          "limitation": "Not about reported cash flow change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "relevance": "highly_relevant",
+          "reason": "Directly answers the question by explaining why operating cash flow declined from fiscal 2024 to 2025, citing lower net earnings and higher inventories, partly offset by asset disposal/impairment costs and accounts payable timing.",
+          "limitation": "Applies to fiscal 2025 versus fiscal 2024; no quarterly operating cash flow detail."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "MD&A section heading only; no explanation of operating cash flow change.",
+          "limitation": "No substantive cash flow content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0473",
+          "relevance": "irrelevant",
+          "reason": "Subheading only; does not explain the operating cash flow change.",
+          "limitation": "No period-specific cash flow discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "irrelevant",
+          "reason": "Discusses operating margin, not operating cash flow.",
+          "limitation": "Different financial metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0488",
+          "relevance": "irrelevant",
+          "reason": "Explains investing cash flow, not operating cash flow.",
+          "limitation": "Wrong cash flow category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "irrelevant",
+          "reason": "Discusses store operating expenses and margins, not operating cash flow.",
+          "limitation": "Different metric and no cash flow explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0771",
+          "relevance": "irrelevant",
+          "reason": "AOCI cash flow disclosure reference; not about operating cash flow change during the period.",
+          "limitation": "Reference to another note, not a cash flow explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0449",
+          "relevance": "context",
+          "reason": "Provides context on restructuring-related operating losses that may help explain lower operating cash flow, but it does not directly address the cash flow comparison.",
+          "limitation": "Indirect support only; not a cash flow statement explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0631",
+          "relevance": "irrelevant",
+          "reason": "Heading for cash flow hedges; unrelated to operating cash flow change explanation.",
+          "limitation": "No relevant discussion in the passage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0423",
+          "relevance": "irrelevant",
+          "reason": "Discusses interest income and other, net, not operating cash flow.",
+          "limitation": "Different income statement line item."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Contains restructuring and impairment cost context that may relate to cash flow effects, but it addresses international operating income and margin rather than operating cash flow directly.",
+          "limitation": "Indirect and segment-level context, not the requested cash flow explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0489",
+          "relevance": "irrelevant",
+          "reason": "Explains financing cash flow change, not operating cash flow.",
+          "limitation": "Wrong cash flow category."
+        }
+      ]
+    },
+    {
+      "question_id": "Q_DEBT_001",
+      "question": "How did management explain the change in long-term debt during the period?",
+      "signal_ids": [
+        "cash_flow_debt_deterioration"
+      ],
+      "status": "classification_complete",
+      "evidence": [
+        {
+          "evidence_id": "0000829224-25-000114-p0829",
+          "relevance": "irrelevant",
+          "reason": "Only a heading for long-term debt; no management explanation or change during the period.",
+          "limitation": "No narrative or comparative context provided."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0471",
+          "relevance": "context",
+          "reason": "Points to Note 9 for details of long-term debt components, but does not explain the period-over-period change.",
+          "limitation": "Reference-only sentence; no actual explanation in the passage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0508",
+          "relevance": "context",
+          "reason": "Describes debt strategy and interest rate hedging, which can relate to long-term debt management, but not the change in long-term debt during the period.",
+          "limitation": "No quantitative change or management explanation of the balance movement."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0424",
+          "relevance": "context",
+          "reason": "Explains a change in interest expense tied partly to refinanced long-term debt, but the question asks about the change in long-term debt itself.",
+          "limitation": "Addresses expense impact, not debt balance change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0790",
+          "relevance": "irrelevant",
+          "reason": "Fair value disclosure for long-term debt, not management's explanation of a change in the debt balance.",
+          "limitation": "Valuation disclosure only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0821",
+          "relevance": "irrelevant",
+          "reason": "Section heading for short-term debt; unrelated to long-term debt change.",
+          "limitation": "No long-term debt content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0472",
+          "relevance": "context",
+          "reason": "Covenant compliance information for long-term notes, but no explanation of how or why long-term debt changed during the period.",
+          "limitation": "Compliance status only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Discusses depreciation and amortization, unrelated to long-term debt.",
+          "limitation": "Different metric and topic."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0753",
+          "relevance": "context",
+          "reason": "Explains fair value hedge accounting for fixed-rate debt and references long-term debt, but not the period change in long-term debt balance.",
+          "limitation": "Accounting mechanics only; no balance movement explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0923",
+          "relevance": "irrelevant",
+          "reason": "Restructuring liabilities table intro; unrelated to long-term debt.",
+          "limitation": "Different liability category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0475",
+          "relevance": "context",
+          "reason": "Discusses borrowing capacity, future debt issuance, and refinancing maturities, which is adjacent to long-term debt management, but does not explain the reported change in long-term debt during the period.",
+          "limitation": "Forward-looking liquidity discussion rather than period change analysis."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0603",
+          "relevance": "irrelevant",
+          "reason": "Cross-reference to restructuring note, not long-term debt.",
+          "limitation": "No debt explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "MD&A section heading only; no debt explanation.",
+          "limitation": "Section marker, not substantive disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0001-part14",
+          "relevance": "irrelevant",
+          "reason": "XBRL taxonomy/data fragment with long-term debt tag context, not management explanation.",
+          "limitation": "Machine-readable fragment without narrative explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0001-part13",
+          "relevance": "irrelevant",
+          "reason": "XBRL taxonomy/data fragment referencing long-term debt and hedging, not a management discussion of the change during the period.",
+          "limitation": "Incomplete machine-readable snippet; no narrative context."
+        }
+      ]
+    }
+  ],
+  "embedding_tokens": 144,
+  "LLM_usage": [
+    {
+      "question_id": "Q_OPM_001",
+      "input_tokens": 1540,
+      "output_tokens": 837,
+      "total_tokens": 2377,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "input_tokens": 1709,
+      "output_tokens": 677,
+      "total_tokens": 2386,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_REV_001",
+      "input_tokens": 1575,
+      "output_tokens": 827,
+      "total_tokens": 2402,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_OPI_001",
+      "input_tokens": 1531,
+      "output_tokens": 832,
+      "total_tokens": 2363,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_NET_001",
+      "input_tokens": 2116,
+      "output_tokens": 826,
+      "total_tokens": 2942,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_INV_001",
+      "input_tokens": 2198,
+      "output_tokens": 293,
+      "total_tokens": 2491,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_CA_001",
+      "input_tokens": 1375,
+      "output_tokens": 293,
+      "total_tokens": 1668,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_CL_001",
+      "input_tokens": 1779,
+      "output_tokens": 843,
+      "total_tokens": 2622,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_INT_001",
+      "input_tokens": 2641,
+      "output_tokens": 912,
+      "total_tokens": 3553,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "input_tokens": 1255,
+      "output_tokens": 841,
+      "total_tokens": 2096,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_DEBT_001",
+      "input_tokens": 2435,
+      "output_tokens": 866,
+      "total_tokens": 3301,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 806,
+      "output_tokens": 225,
+      "total_tokens": 1031,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_NET_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 255,
+      "output_tokens": 95,
+      "total_tokens": 350,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_INV_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 495,
+      "output_tokens": 299,
+      "total_tokens": 794,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_INV_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 1293,
+      "output_tokens": 291,
+      "total_tokens": 1584,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_INV_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 281,
+      "output_tokens": 83,
+      "total_tokens": 364,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_CA_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 527,
+      "output_tokens": 331,
+      "total_tokens": 858,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_CA_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 535,
+      "output_tokens": 322,
+      "total_tokens": 857,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "question_id": "Q_CA_001",
+      "stage": "missing_id_recovery",
+      "input_tokens": 255,
+      "output_tokens": 84,
+      "total_tokens": 339,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "total_LLM_tokens": 34378
+}

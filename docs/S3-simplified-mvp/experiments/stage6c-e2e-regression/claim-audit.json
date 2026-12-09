@@ -1,0 +1,1372 @@
+{
+  "totals": {
+    "numeric_cases_passed": 18,
+    "metrics_preserved": 90,
+    "completed": 18,
+    "claims": 36,
+    "guard_blocks_sufficient": 8,
+    "guard_loses_partial_state": 1,
+    "gap_cases_preserved": 15,
+    "gaps_preserved": 15,
+    "evaluator_r2_status_correct": 16,
+    "guard_r2_status_correct": 9,
+    "reference_supported": 11,
+    "reference_partial": 2,
+    "reference_unsupported": 5,
+    "flagged_final_claims": 3,
+    "final_claims_cases_flagged": 2,
+    "fully_answered_consistent": 3,
+    "aligned_complete_or_gap_preserved": 8,
+    "evaluator_input": 54723,
+    "evaluator_output": 19936,
+    "evaluator_cached": 0,
+    "evaluator_usd": 0.13075425000000002,
+    "final_input": 77597,
+    "final_output": 4406,
+    "final_cached": 0,
+    "final_usd": 0.07802474999999998,
+    "latency_med_seconds": {
+      "evaluator": 4.156899849884212,
+      "final": 2.250045300112106,
+      "serial_estimate": 6.423249650048092
+    },
+    "new_api_calls": 18
+  },
+  "cases": {
+    "AAPL-Q_CA_001": {
+      "r1_metric_count": 7,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "At the reporting date, the company’s current assets consisted of cash and cash equivalents of $35.934 billion, marketable securities of $18.763 billion, accounts receivable, net of $39.777 billion, vendor non-trade receivables of $33.180 billion, inventories of $5.718 billion, and other current assets of $14.585 billion.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r005",
+            "0000320193-25-000079-t0025-r006",
+            "0000320193-25-000079-t0025-r007",
+            "0000320193-25-000079-t0025-r008",
+            "0000320193-25-000079-t0025-r009",
+            "0000320193-25-000079-t0025-r010"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0025-r005",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Cash and cash equivalents | 2025-09-27: 35934000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-159"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r006",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Marketable securities | 2025-09-27: 18763000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-161"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Accounts receivable, net | 2025-09-27: 39777000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-163"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Vendor non-trade receivables | 2025-09-27: 33180000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-165"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r009",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Inventories | 2025-09-27: 5718000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-167"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r010",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Other current assets | 2025-09-27: 14585000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-169"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Total current assets were $147.957 billion at the reporting date.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r011"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0025-r011",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Total current assets | 2025-09-27: 147957000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-171"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00877275,
+      "final_cost_estimated_usd": 0.00428175,
+      "evaluator_seconds": 5.599745400017127,
+      "final_seconds": 3.708435600157827
+    },
+    "AAPL-Q_CL_001": {
+      "r1_metric_count": 6,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "At the reporting date, the main components of current liabilities were accounts payable of $69.86 billion, other current liabilities of $66.387 billion, deferred revenue of $9.055 billion, commercial paper of $7.979 billion, and term debt of $12.35 billion.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r022",
+            "0000320193-25-000079-t0025-r023",
+            "0000320193-25-000079-t0025-r024",
+            "0000320193-25-000079-t0025-r025",
+            "0000320193-25-000079-t0025-r026"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0025-r022",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Accounts payable | 2025-09-27: 69860000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-183"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r023",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Other current liabilities | 2025-09-27: 66387000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-185"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r024",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Deferred revenue | 2025-09-27: 9055000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-187"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r025",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Commercial paper | 2025-09-27: 7979000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-189"
+            },
+            {
+              "id": "0000320193-25-000079-t0025-r026",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Term debt | 2025-09-27: 12350000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-191"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Total current liabilities at the reporting date were $165.631 billion.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r027"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0025-r027",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Total current liabilities | 2025-09-27: 165631000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-193"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.0080835,
+      "final_cost_estimated_usd": 0.004002,
+      "evaluator_seconds": 5.156690299976617,
+      "final_seconds": 3.9830846001859754
+    },
+    "AAPL-Q_INV_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "unsupported",
+      "retrieval": "no_direct_in_pool",
+      "retrieval_retested": false,
+      "evaluator_r2": "partial",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Inventories decreased from $7.286 billion at September 28, 2024 to $5.718 billion at September 27, 2025, a decline of about 21.5% year over year.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r009"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0025-r009",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Balance Sheets | current assets | Inventories | 2025-09-27: 5718000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-167 | 2024-09-28: 7286000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-168"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00703575,
+      "final_cost_estimated_usd": 0.0035415,
+      "evaluator_seconds": 5.186904500005767,
+      "final_seconds": 3.6009013999719173
+    },
+    "AAPL-Q_OCF_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "unsupported",
+      "retrieval": "no_direct_in_pool",
+      "retrieval_retested": false,
+      "evaluator_r2": "unsupported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Apple reported cash generated by operating activities of $111.482 billion for the year ended September 27, 2025, down from $118.254 billion in the prior year, a decrease of about 5.7%.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0027-r019"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0027-r019",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Statements of Cash Flows |  | Cash generated by operating activities | 2025-09-27: 111482000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-307 | 2024-09-28: 118254000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-308"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00494475,
+      "final_cost_estimated_usd": 0.00372075,
+      "evaluator_seconds": 3.032772600185126,
+      "final_seconds": 3.315560800023377
+    },
+    "AAPL-Q_OPM_001": {
+      "r1_metric_count": 8,
+      "r2_reference": "unsupported",
+      "retrieval": "no_direct_in_pool",
+      "retrieval_retested": false,
+      "evaluator_r2": "unsupported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [
+        "gap_not_established_by_cited_rows"
+      ],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Apple's operating margin increased to 31.97% in 2025 from 31.51% in 2024, a rise of 0.46 percentage points (46 basis points).",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007",
+            "0000320193-25-000079-t0023-r020"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0023-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Income Statement |  | Total net sales | 2025-09-27: 416161000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78 | 2024-09-28: 391035000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79"
+            },
+            {
+              "id": "0000320193-25-000079-t0023-r020",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Income Statement |  | Operating income | 2025-09-27: 133050000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-102 | 2024-09-28: 123216000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-103"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management did not provide a consolidated operating-margin driver explanation in the supplied evidence; the question-sufficiency assessment flags that identification of management's explanation for consolidated operating margin drivers is unsupported.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007",
+            "0000320193-25-000079-t0023-r020"
+          ],
+          "source_review": "gap_not_established_by_cited_rows",
+          "reason": "R1 financial rows do not establish the absence of a direct management explanation in the pool; that belongs in the gap registry.",
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0023-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Income Statement |  | Total net sales | 2025-09-27: 416161000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78 | 2024-09-28: 391035000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79"
+            },
+            {
+              "id": "0000320193-25-000079-t0023-r020",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Income Statement |  | Operating income | 2025-09-27: 133050000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-102 | 2024-09-28: 123216000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-103"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.0082455,
+      "final_cost_estimated_usd": 0.00435,
+      "evaluator_seconds": 5.382334700087085,
+      "final_seconds": 3.5088867999147624
+    },
+    "AAPL-Q_REV_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "partial",
+      "retrieval": "partial",
+      "retrieval_retested": false,
+      "evaluator_r2": "partial",
+      "guard_r2": "partial",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "status": "partial",
+          "reason": "One passage gives a direct driver and offset for a net sales increase; another gives broader factors that may affect net sales, but not a full consolidated revenue explanation.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Apple's consolidated total net sales increased to $416.161 billion for the year ended 2025-09-27 from $391.035 billion for the year ended 2024-09-28, a year-over-year increase of about 6.43%.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0023-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Consolidated Income Statement |  | Total net sales | 2025-09-27: 416161000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78 | 2024-09-28: 391035000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management specifically explained the increase in Americas net sales during 2025 as being primarily due to higher net sales of iPhone and Services, with weakness in foreign currencies relative to the U.S. dollar having an unfavorable year-over-year impact.",
+          "evidence_ids": [
+            "0000320193-25-000079-p0287"
+          ],
+          "source_review": "partial_americas_driver",
+          "reason": "p0287 attributes Americas net sales, not consolidated net sales.",
+          "sources": [
+            {
+              "id": "0000320193-25-000079-p0287",
+              "text": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+              "ticker": "AAPL",
+              "accession": "0000320193-25-000079",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "filing_date": "2025-10-31",
+              "cross_encoder_score": -9.679304122924805
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "The filing also says Apple's net sales are subject to volatility and downward pressure from several factors, including product pricing pressures, competition, demand stimulation challenges, compressed product life cycles, supply shortages, input cost increases, changes in product and services mix, foreign exchange fluctuations, inflation, tariffs and trade restrictions, and new products or services with lower profit margins.",
+          "evidence_ids": [
+            "0000320193-25-000079-p0203"
+          ],
+          "source_review": "context_risk",
+          "reason": "p0203 describes generic risk factors, not realized current-period drivers.",
+          "sources": [
+            {
+              "id": "0000320193-25-000079-p0203",
+              "text": "The Company’s gross margins vary significantly across its products, services, geographic segments and distribution channels and can change over time. The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors, including: continued industry-wide global product pricing pressures and product pricing actions that the Company may take in response to such pressures; increased competition; the Company’s ability to effectively stimulate demand for certain of its products and services; compressed product life cycles; supply shortages; potential increases in the cost of components, outside manufacturing services, and developing, acquiring and delivering content for the Company’s services; the Company’s ability to manage product quality and warranty costs effectively; shifts in the mix of products and services, or in the geographic, currency or channel mix, including to the extent that regulatory changes require the Company to modify its product and service offerings; fluctuations in foreign exchange rates; inflation and other macroeconomic pressures; the imposition of new or increased tariffs and other trade restrictions, their overall magnitude and duration, and retaliatory actions in response; and the introduction of new products or services, including new products or services with lower profit margins. These and other factors could have a materially adverse impact on the Company’s results of operations, financial condition and stock price. Further, the Company generates a significant portion of its net sales from a single product category and a decline in demand for that product could significantly impact net sales and gross margins.",
+              "ticker": "AAPL",
+              "accession": "0000320193-25-000079",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "filing_date": "2025-10-31",
+              "cross_encoder_score": -8.042764663696289
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00651225,
+      "final_cost_estimated_usd": 0.00431325,
+      "evaluator_seconds": 3.7617770000360906,
+      "final_seconds": 3.435104100033641
+    },
+    "SBUX-Q_CA_001": {
+      "r1_metric_count": 6,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "At the reporting date of September 28, 2025, the main components of current assets were cash and cash equivalents of $3.220 billion, short-term investments of $247.2 million, accounts receivable, net of $1.278 billion, inventories of $2.186 billion, and prepaid expenses and other current assets of $452.2 million.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r005",
+            "0000829224-25-000114-t0025-r006",
+            "0000829224-25-000114-t0025-r007",
+            "0000829224-25-000114-t0025-r008",
+            "0000829224-25-000114-t0025-r009"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000829224-25-000114-t0025-r005",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current assets | Cash and cash equivalents | 2025-09-28: 3219800000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-171"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r006",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current assets | Short-term investments | 2025-09-28: 247200000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-173"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current assets | Accounts receivable, net | 2025-09-28: 1277500000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-175"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current assets | Inventories | 2025-09-28: 2185600000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r009",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current assets | Prepaid expenses and other current assets | 2025-09-28: 452200000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-179"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Total current assets were $7.382 billion at September 28, 2025.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r010"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000829224-25-000114-t0025-r010",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current assets | Total current assets | 2025-09-28: 7382300000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-181"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00832425,
+      "final_cost_estimated_usd": 0.00444075,
+      "evaluator_seconds": 4.739628499839455,
+      "final_seconds": 2.3509951001033187
+    },
+    "SBUX-Q_CL_001": {
+      "r1_metric_count": 7,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "At the reporting date of 2025-09-28, the company reported total current liabilities of $10.2104 billion.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r030"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000829224-25-000114-t0025-r030",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Total current liabilities | 2025-09-28: 10210400000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-213"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "The main current liability line items reported at 2025-09-28 were accounts payable of $1.8528 billion, accrued liabilities of $2.3597 billion, accrued payroll and benefits of $1.0939 billion, current portion of operating lease liability of $1.5645 billion, stored value card liability and current portion of deferred revenue of $1.8406 billion, and current portion of long-term debt of $1.4989 billion.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r022",
+            "0000829224-25-000114-t0025-r023",
+            "0000829224-25-000114-t0025-r024",
+            "0000829224-25-000114-t0025-r026",
+            "0000829224-25-000114-t0025-r027",
+            "0000829224-25-000114-t0025-r029"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000829224-25-000114-t0025-r022",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Accounts payable | 2025-09-28: 1852800000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-201"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r023",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Accrued liabilities | 2025-09-28: 2359700000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-203"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r024",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Accrued payroll and benefits | 2025-09-28: 1093900000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-205"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r026",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Current portion of operating lease liability | 2025-09-28: 1564500000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-207"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r027",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Stored value card liability and current portion of deferred revenue | 2025-09-28: 1840600000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-209"
+            },
+            {
+              "id": "0000829224-25-000114-t0025-r029",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Current portion of long-term debt | 2025-09-28: 1498900000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.0091485,
+      "final_cost_estimated_usd": 0.0047475,
+      "evaluator_seconds": 5.507951600011438,
+      "final_seconds": 2.149095500120893
+    },
+    "SBUX-Q_INV_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "unsupported",
+      "retrieval": "no_direct_in_pool",
+      "retrieval_retested": false,
+      "evaluator_r2": "partial",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Inventories increased from $1.778 billion at September 29, 2024 to $2.186 billion at September 28, 2025, an increase of about 23.0% year over year.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000829224-25-000114-t0025-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Balance Sheets | current assets | Inventories | 2025-09-28: 2185600000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177 | 2024-09-29: 1777300000.0 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management directly explained a related increase in inventory within operating cash flow as a net increase of $451.2 million in inventories, primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ],
+          "source_review": "context_ocf_only",
+          "reason": "p0487 explains inventory as part of operating cash flows; the claim is explicitly scoped and the ending balance remains unanswered.",
+          "sources": [
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0487",
+              "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+              "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared",
+              "cross_encoder_score": -8.216798782348633
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00630225,
+      "final_cost_estimated_usd": 0.0041325,
+      "evaluator_seconds": 4.053575300145894,
+      "final_seconds": 2.4965243998449296
+    },
+    "SBUX-Q_OCF_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "supported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Management said operating cash flow decreased from $6.1 billion in fiscal 2024 to $4.7 billion in fiscal 2025. The change was primarily due to lower net earnings and a net increase in inventories, largely from green and roasted coffee costs tied to elevated coffee prices. These were partially offset by higher loss on disposal, impairment, and accelerated amortization of assets driven by restructuring costs as part of the \"Back to Starbucks\" strategy, and by higher accounts payable due to payment timing.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487",
+            "0000829224-25-000114-t0026-r024"
+          ],
+          "source_review": "direct_ocf_drivers_and_offsets",
+          "reason": null,
+          "sources": [
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0487",
+              "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+              "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared",
+              "cross_encoder_score": -1.59037446975708
+            },
+            {
+              "id": "0000829224-25-000114-t0026-r024",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated Statements of Cash Flows |  | Net cash provided by operating activities | 2025-09-28: 4747500000.0 USD; start=2024-09-30; annual duration; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312 | 2024-09-29: 6095600000.0 USD; start=2023-10-02; annual duration; citation=https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00578475,
+      "final_cost_estimated_usd": 0.0037185,
+      "evaluator_seconds": 3.4429364998359233,
+      "final_seconds": 1.5080587000120431
+    },
+    "SBUX-Q_OPM_001": {
+      "r1_metric_count": 8,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Management said consolidated operating margin decreased 710 basis points in fiscal 2025 versus fiscal 2024, with the decline primarily driven by restructuring costs associated with the closure of coffeehouses and simplification of the support organization (about 240 basis points), deleverage (about 210 basis points), investments supporting \"Back to Starbucks\" largely in labor hours (about 130 basis points), and inflation (about 80 basis points).",
+          "evidence_ids": [
+            "0000829224-25-000114-p0399",
+            "0000829224-25-000114-p0420"
+          ],
+          "source_review": "direct_consolidated_margin_drivers",
+          "reason": null,
+          "sources": [
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0399",
+              "text": "•Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "locator": "•Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to",
+              "cross_encoder_score": -2.706632614135742
+            },
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0420",
+              "text": "The combination of these changes resulted in an overall decrease in operating margin of 710 basis points in fiscal 2025 when compared to fiscal 2024.",
+              "locator": "The combination of these changes resulted in an overall decrease in operating",
+              "cross_encoder_score": -0.7145612239837646
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.007953,
+      "final_cost_estimated_usd": 0.00475875,
+      "evaluator_seconds": 4.448926799930632,
+      "final_seconds": 1.5408567001577467
+    },
+    "SBUX-Q_REV_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "supported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Management said total net revenues increased $1 billion, or 3%, in fiscal 2025 versus fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million).",
+          "evidence_ids": [
+            "0000829224-25-000114-p0407"
+          ],
+          "source_review": "direct_consolidated_revenue_drivers",
+          "reason": null,
+          "sources": [
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0407",
+              "text": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million).",
+              "locator": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily",
+              "cross_encoder_score": -5.68599796295166
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management also described the North America segment revenue increase as primarily driven by net new company-operated store growth, partially offset by lower comparable store sales and lower product and equipment sales to, and royalty revenues from, licensees, with unfavorable foreign currency translation as an additional offset.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0431"
+          ],
+          "source_review": "context_north_america",
+          "reason": "p0431 adds North America context; it does not independently establish the consolidated bridge.",
+          "sources": [
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0431",
+              "text": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+              "locator": "North America total net revenues for fiscal 2025 increased $364 million, or",
+              "cross_encoder_score": -7.018218994140625
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management said the International segment revenue increase was primarily driven by net new company-operated and licensed store openings, incremental revenue from converting 113 licensed stores to company-operated stores after the 23.5 Degrees Topco Limited acquisition, and higher product and equipment sales to, and royalty revenues from, licensees.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0388",
+            "0000829224-25-000114-p0437"
+          ],
+          "source_review": "context_international",
+          "reason": "p0388 and p0437 add International context; they do not independently establish the consolidated bridge.",
+          "sources": [
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0388",
+              "text": "For the International segment, revenue increased 7% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated and licensed store openings over the past 12 months, incremental net revenue from the conversion of 113 licensed stores to company-operated stores following the acquisition of 23.5 Degrees Topco Limited during the first quarter of fiscal 2025, and higher product and equipment sales to, and royalty revenues from, our licensees.",
+              "locator": "For the International segment, revenue increased 7% in fiscal 2025 compared to",
+              "cross_encoder_score": -6.412647247314453
+            },
+            {
+              "ticker": "SBUX",
+              "filing_date": "2025-11-14",
+              "accession": "0000829224-25-000114",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "id": "0000829224-25-000114-p0437",
+              "text": "International total net revenues for fiscal 2025 increased $481 million, or 7%, primarily due to net new company-operated store growth of 5%, or 526 stores, over the past 12 months ($264 million) and the incremental net revenue from the conversion of 113 licensed stores to company-operated stores ($95 million) following the acquisition of 23.5 Degrees Topco Limited during the first quarter of fiscal 2025. Also contributing to the increase in revenues were higher product sales to, and royalty revenues from, our licensees ($79 million), primarily due to the opening of 378 net new licensed store over the past 12 months.",
+              "locator": "International total net revenues for fiscal 2025 increased $481 million, or 7%,",
+              "cross_encoder_score": -6.638221740722656
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.0058755,
+      "final_cost_estimated_usd": 0.00444675,
+      "evaluator_seconds": 3.3690431001596153,
+      "final_seconds": 1.868759699864313
+    },
+    "WMT-Q_CA_001": {
+      "r1_metric_count": 5,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "At the reporting date of January 31, 2025, current assets consisted of cash and cash equivalents of $9.037 billion, receivables, net of $9.975 billion, inventories of $56.435 billion, and prepaid expenses and other of $4.011 billion.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r006",
+            "0000104169-25-000021-t0052-r007",
+            "0000104169-25-000021-t0052-r008",
+            "0000104169-25-000021-t0052-r009"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-t0052-r006",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current assets | Cash and cash equivalents | 2025-01-31: 9037000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-177"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current assets | Receivables, net | 2025-01-31: 9975000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-179"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current assets | Inventories | 2025-01-31: 56435000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r009",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current assets | Prepaid expenses and other | 2025-01-31: 4011000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-183"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Total current assets were $79.458 billion at January 31, 2025.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r010"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-t0052-r010",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current assets | Total current assets | 2025-01-31: 79458000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-185"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.007689,
+      "final_cost_estimated_usd": 0.004173,
+      "evaluator_seconds": 4.502060499973595,
+      "final_seconds": 1.9961053999140859
+    },
+    "WMT-Q_CL_001": {
+      "r1_metric_count": 8,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "As of January 31, 2025, the reported current liabilities included short-term borrowings of $3.068 billion, accounts payable of $58.666 billion, accrued liabilities of $29.345 billion, accrued income taxes of $0.608 billion, long-term debt due within one year of $2.598 billion, operating lease obligations due within one year of $1.499 billion, and finance lease obligations due within one year of $0.800 billion.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r024",
+            "0000104169-25-000021-t0052-r025",
+            "0000104169-25-000021-t0052-r027",
+            "0000104169-25-000021-t0052-r028",
+            "0000104169-25-000021-t0052-r029",
+            "0000104169-25-000021-t0052-r030",
+            "0000104169-25-000021-t0052-r031"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-t0052-r024",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Short-term borrowings | 2025-01-31: 3068000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-199"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r025",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Accounts payable | 2025-01-31: 58666000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-201"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r027",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Accrued liabilities | 2025-01-31: 29345000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-203"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r028",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Accrued income taxes | 2025-01-31: 608000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-205"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r029",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Long-term debt due within one year | 2025-01-31: 2598000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-207"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r030",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Operating lease obligations due within one year | 2025-01-31: 1499000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-209"
+            },
+            {
+              "id": "0000104169-25-000021-t0052-r031",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Finance lease obligations due within one year | 2025-01-31: 800000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-211"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "The reported total current liabilities were $96.584 billion as of January 31, 2025.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r032"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-t0052-r032",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current liabilities | Total current liabilities | 2025-01-31: 96584000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-213"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00833325,
+      "final_cost_estimated_usd": 0.0047655,
+      "evaluator_seconds": 4.17587749985978,
+      "final_seconds": 1.8843552998732775
+    },
+    "WMT-Q_INV_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "unsupported",
+      "retrieval": "no_direct_in_pool",
+      "retrieval_retested": false,
+      "evaluator_r2": "unsupported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Inventory balances increased from $54.892 billion at January 31, 2024 to $56.435 billion at January 31, 2025, an increase of about 2.8% year over year for current assets inventories.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r008"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-t0052-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Balance Sheets | current assets | Inventories | 2025-01-31: 56435000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181 | 2024-01-31: 54892000000 USD; start=None; instant; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00683775,
+      "final_cost_estimated_usd": 0.00394875,
+      "evaluator_seconds": 3.787413900019601,
+      "final_seconds": 1.3810838998761028
+    },
+    "WMT-Q_OCF_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "supported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Management said net cash provided by operating activities increased in fiscal 2025 versus fiscal 2024 primarily because cash provided by operating income increased and the prior-year payment of accrued opioid legal charges lapped, partially offset by increased inventory purchases.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0400",
+            "0000104169-25-000021-p0441"
+          ],
+          "source_review": "direct_ocf_drivers_and_offset",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-p0400",
+              "text": "We define free cash flow as net cash provided by operating activities in a period minus payments for property and equipment made in that period. We had net cash provided by operating activities of $36.4 billion, $35.7 billion and $28.8 billion for fiscal 2025, 2024 and 2023, respectively. We generated free cash flow of $12.7 billion, $15.1 billion and $12.0 billion for fiscal 2025, 2024 and 2023, respectively. The increase in net cash provided by operating activities in fiscal 2025 is primarily due to an increase in cash provided by operating income and lapping the payment of accrued opioid legal charges in the prior year, partially offset by increased inventory purchases. Free cash flow for fiscal 2025 decreased when compared to fiscal 2024 due to an increase of $3.2 billion in capital expenditures to support our investment strategy, partially offset by the increase in net cash provided by operating activities described above. Net cash provided by operating activities for fiscal 2024 increased when compared to fiscal 2023 primarily due to higher cash provided by operating income, as well as timing of certain payments and strategic inventory management as part of working capital initiatives, partially offset by payment of the remaining accrued opioid legal charges. Free cash flow for fiscal 2024 increased when compared to fiscal 2023 due to the increase in net cash provided by operating activities described above, partially offset by an increase of $3.7 billion in capital expenditures to support our investment strategy.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -0.06697934120893478
+            },
+            {
+              "id": "0000104169-25-000021-p0441",
+              "text": "Net cash provided by operating activities was $36.4 billion, $35.7 billion and $28.8 billion for fiscal 2025, 2024 and 2023, respectively. The increase in net cash provided by operating activities in fiscal 2025, when compared to the previous fiscal year, is primarily due to an increase in cash provided by operating income and lapping the payment of accrued opioid legal charges in the prior year, partially offset by increased inventory purchases. The increase in net cash provided by operating activities for fiscal 2024, when compared to the previous fiscal year, was primarily due to higher cash provided by operating income, as well as timing of certain payments and strategic inventory management as part of working capital initiatives, partially offset by payment of the remaining accrued opioid legal charges.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -2.771294593811035
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management said net cash provided by operating activities was $36.4 billion in fiscal 2025 and $35.7 billion in fiscal 2024.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0400",
+            "0000104169-25-000021-p0441",
+            "0000104169-25-000021-t0054-r019"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-p0400",
+              "text": "We define free cash flow as net cash provided by operating activities in a period minus payments for property and equipment made in that period. We had net cash provided by operating activities of $36.4 billion, $35.7 billion and $28.8 billion for fiscal 2025, 2024 and 2023, respectively. We generated free cash flow of $12.7 billion, $15.1 billion and $12.0 billion for fiscal 2025, 2024 and 2023, respectively. The increase in net cash provided by operating activities in fiscal 2025 is primarily due to an increase in cash provided by operating income and lapping the payment of accrued opioid legal charges in the prior year, partially offset by increased inventory purchases. Free cash flow for fiscal 2025 decreased when compared to fiscal 2024 due to an increase of $3.2 billion in capital expenditures to support our investment strategy, partially offset by the increase in net cash provided by operating activities described above. Net cash provided by operating activities for fiscal 2024 increased when compared to fiscal 2023 primarily due to higher cash provided by operating income, as well as timing of certain payments and strategic inventory management as part of working capital initiatives, partially offset by payment of the remaining accrued opioid legal charges. Free cash flow for fiscal 2024 increased when compared to fiscal 2023 due to the increase in net cash provided by operating activities described above, partially offset by an increase of $3.7 billion in capital expenditures to support our investment strategy.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -0.06697934120893478
+            },
+            {
+              "id": "0000104169-25-000021-p0441",
+              "text": "Net cash provided by operating activities was $36.4 billion, $35.7 billion and $28.8 billion for fiscal 2025, 2024 and 2023, respectively. The increase in net cash provided by operating activities in fiscal 2025, when compared to the previous fiscal year, is primarily due to an increase in cash provided by operating income and lapping the payment of accrued opioid legal charges in the prior year, partially offset by increased inventory purchases. The increase in net cash provided by operating activities for fiscal 2024, when compared to the previous fiscal year, was primarily due to higher cash provided by operating income, as well as timing of certain payments and strategic inventory management as part of working capital initiatives, partially offset by payment of the remaining accrued opioid legal charges.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -2.771294593811035
+            },
+            {
+              "id": "0000104169-25-000021-t0054-r019",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Statements of Cash Flows |  | Net cash provided by operating activities | 2025-01-31: 36443000000 USD; start=2024-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-407 | 2024-01-31: 35726000000 USD; start=2023-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-408"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00663,
+      "final_cost_estimated_usd": 0.00405,
+      "evaluator_seconds": 4.137922199908644,
+      "final_seconds": 1.5352690999861807
+    },
+    "WMT-Q_OPM_001": {
+      "r1_metric_count": 8,
+      "r2_reference": "partial",
+      "retrieval": "partial",
+      "retrieval_retested": false,
+      "evaluator_r2": "partial",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": false,
+      "guard_loses_partial_state": true,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [
+        "unsupported_causal_attribution",
+        "segment_scope_omitted"
+      ],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Operating margin increased from 4.1677% in fiscal 2024 to 4.3096% in fiscal 2025, a rise of about 0.142 percentage points (approximately 14.2 basis points).",
+          "evidence_ids": [
+            "0000104169-25-000021-t0050-r007",
+            "0000104169-25-000021-t0050-r011"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-t0050-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Income Statement |  | Total revenues | 2025-01-31: 680985000000 USD; start=2024-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-87 | 2024-01-31: 648125000000 USD; start=2023-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-88"
+            },
+            {
+              "id": "0000104169-25-000021-t0050-r011",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Income Statement |  | Operating income | 2025-01-31: 29348000000 USD; start=2024-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-96 | 2024-01-31: 27012000000 USD; start=2023-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-97"
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management attributed the increase in operating income margin to productivity improvements and category/business mix, and stated its objective is to improve operating income margin through productivity initiatives and category/business mix.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0382",
+            "0000104169-25-000021-p0371"
+          ],
+          "source_review": "unsupported_causal_attribution",
+          "reason": "p0382 and p0371 state the objective and initiatives; they do not attribute the realized consolidated operating margin increase.",
+          "sources": [
+            {
+              "id": "0000104169-25-000021-p0382",
+              "text": "Our objective of prioritizing margin focuses on growth with a focus on incremental margin accretion through a combination of productivity improvements as well as category and business mix. We invest in technology and process improvements to increase productivity, manage inventory and reduce costs and we operate with discipline by managing expenses and optimizing the efficiency of how we work. We measure operating discipline through expense leverage, which we define as net sales growing at a faster rate than operating, selling, general and administrative (\"operating\") expenses. Additionally, we focus on our mix of businesses, including expanding our ecosystem in higher margin areas, such as digital advertising and marketplace. Our objective is to achieve operating income leverage, which we define as growing operating income at a faster rate than net sales.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -5.381296157836914
+            },
+            {
+              "id": "0000104169-25-000021-p0371",
+              "text": "•Margin - improve our operating income margin through productivity initiatives as well as category and business mix; and",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -6.378378868103027
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management also indicated that operating income leverage is intended to come from growing operating income faster than net sales, with investments in technology and process improvements to increase productivity, manage inventory, and reduce costs, along with disciplined expense management.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0382"
+          ],
+          "source_review": "context_strategy",
+          "reason": "p0382 supports the stated margin strategy and its definition, not an explanation of realized margin movement.",
+          "sources": [
+            {
+              "id": "0000104169-25-000021-p0382",
+              "text": "Our objective of prioritizing margin focuses on growth with a focus on incremental margin accretion through a combination of productivity improvements as well as category and business mix. We invest in technology and process improvements to increase productivity, manage inventory and reduce costs and we operate with discipline by managing expenses and optimizing the efficiency of how we work. We measure operating discipline through expense leverage, which we define as net sales growing at a faster rate than operating, selling, general and administrative (\"operating\") expenses. Additionally, we focus on our mix of businesses, including expanding our ecosystem in higher margin areas, such as digital advertising and marketplace. Our objective is to achieve operating income leverage, which we define as growing operating income at a faster rate than net sales.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -5.381296157836914
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "For fiscal 2025, management said gross profit rate improvement was primarily driven by improved operational efficiencies related to merchandise flow and increased fuel margins, partially offset by higher eCommerce fulfillment costs; it also noted product mix shifts into lower-margin categories as an offset.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0433"
+          ],
+          "source_review": "segment_scope_omitted",
+          "reason": "p0433 provides a segment gross profit explanation; the answer should name the segment and distinguish gross profit rate from consolidated operating margin.",
+          "sources": [
+            {
+              "id": "0000104169-25-000021-p0433",
+              "text": "Gross profit rate increased 37 and 55 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. For fiscal 2025, the increase in gross profit rate was primarily due to improved operational efficiencies related to merchandise flow and increased margins in fuel, partially offset by higher eCommerce fulfillment costs. For fiscal 2024, the increase in gross profit rate was primarily due to the lapping of elevated markdowns in the prior year. Additionally, fiscal 2025 and 2024 gross profit rates were partially offset by product mix shifts into lower margin categories.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -5.854244709014893
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "Management said fiscal 2025 operating expenses as a percentage of segment net sales decreased primarily due to increased sales driving expense leverage, partially offset by planned investments in associate wages and strategic priorities in Mexico and Central America.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0426"
+          ],
+          "source_review": "context_segment_cost",
+          "reason": "p0426 describes a segment operating expense rate, not consolidated operating margin.",
+          "sources": [
+            {
+              "id": "0000104169-25-000021-p0426",
+              "text": "Operating expenses as a percentage of segment net sales decreased 5 and 152 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The decrease in operating expenses as a percentage of segment net sales for fiscal 2025 was primarily due to increased sales driving expense leverage, partially offset by planned investments in associate wages and strategic priorities in Mexico and Central America. The decrease in operating expenses as a percentage of segment net sales for fiscal 2024, was primarily due to the lapping of business reorganization and restructuring charges incurred related to Flipkart and Massmart in fiscal 2023 and an increase in sales in fiscal 2024.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -6.979396343231201
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00742125,
+      "final_cost_estimated_usd": 0.00602625,
+      "evaluator_seconds": 3.678998999996111,
+      "final_seconds": 2.554185099899769
+    },
+    "WMT-Q_REV_001": {
+      "r1_metric_count": 3,
+      "r2_reference": "supported",
+      "retrieval": "verified",
+      "retrieval_retested": false,
+      "evaluator_r2": "supported",
+      "guard_r2": "unsupported",
+      "guard_blocks_sufficient": true,
+      "guard_loses_partial_state": false,
+      "registry_gaps": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "status": "unsupported",
+          "reason": "The archived source review and accounting guard did not confirm sufficient support for R2. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "python_issues": []
+        }
+      ],
+      "final_flags": [],
+      "claims": [
+        {
+          "kind": "reported",
+          "claim": "Management said total revenues increased $32.9 billion, or 5.1%, in fiscal 2025 versus fiscal 2024, primarily due to increases in net sales. It said the net sales increase was driven by strong positive comparable sales across U.S. segments and international markets, mainly from growth in transactions and unit volumes, including strength in eCommerce and strong sales in grocery and health and wellness. Management also said net sales were negatively affected by $3.2 billion of currency exchange rate fluctuations in fiscal 2025, while membership and other income increased $1.0 billion, primarily from growth in membership fee income globally.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0410"
+          ],
+          "source_review": "direct_consolidated_revenue_drivers",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-p0410",
+              "text": "Our total revenues increased $32.9 billion or 5.1% and $36.8 billion or 6.0% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. These increases in revenues were primarily due to increases in net sales, which increased $31.9 billion or 5.0% and $36.8 billion or 6.1% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases were primarily due to strong positive comparable sales across our U.S. segments and international markets, driven primarily by growth in transactions and unit volumes, which included strength in eCommerce as well as strong sales in grocery, and health and wellness. Net sales were negatively impacted by $3.2 billion and positively impacted by $3.0 billion of fluctuations in currency exchange rates during fiscal 2025 and 2024, respectively. Membership and other income increased $1.0 billion and $0.1 billion for fiscal 2025 and fiscal 2024, primarily driven by growth in membership fee income globally.",
+              "ticker": "WMT",
+              "accession": "0000104169-25-000021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "filing_date": "2025-03-14",
+              "cross_encoder_score": -6.511133193969727
+            }
+          ]
+        },
+        {
+          "kind": "reported",
+          "claim": "The filing also shows total revenues of $680.985 billion for fiscal 2025 versus $648.125 billion for fiscal 2024, which is an increase of about 5.07%.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0050-r007"
+          ],
+          "source_review": "numeric",
+          "reason": null,
+          "sources": [
+            {
+              "id": "0000104169-25-000021-t0050-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "text": "Consolidated Income Statement |  | Total revenues | 2025-01-31: 680985000000 USD; start=2024-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-87 | 2024-01-31: 648125000000 USD; start=2023-02-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-88"
+            }
+          ]
+        }
+      ],
+      "evaluator_cost_estimated_usd": 0.00686025,
+      "final_cost_estimated_usd": 0.00460725,
+      "evaluator_seconds": 3.6270904999691993,
+      "final_seconds": 2.1258517000824213
+    }
+  }
+}

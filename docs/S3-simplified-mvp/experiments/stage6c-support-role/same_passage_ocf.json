@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "question": "How did management explain the change in operating cash flow during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Item 7 / Cash Flows",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Quote the minimal sufficient exact continuous source span. It may be a\ncomplete sentence or multiple consecutive sentences. Preserve the subject, financial\nmeasure, causal relationship, direction, grouped objects, material offsets and\nqualifiers needed for the assessment. Do not truncate the cause or the offset.\nIf a sentence starts with an antecedent such as \"the change\", include the immediately\npreceding sentence when needed to identify the measure and period. Do not stitch\nnoncontiguous text. Prefer one sufficient span over fragments from the same span. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. Assign the role relative to the specific requirement, not passage relevance:\ndirect answers it sufficiently; partial actually answers a requested part with a gap;\ncontext gives background only; incompatible describes a different accounting basis\nor relationship; irrelevant supplies no pertinent information. Partial relevance\ndoes not imply partial support. Policy, reserve amounts and other background do not\nexplain why a balance changed. An explanation of a cash-flow adjustment without an\nexplicit ending-balance link is incompatible with ending-balance causation, even if\nthe same asset is named. A grouped point-in-time balance-sheet explanation can be\npartial if it explicitly links the requested asset movement to a factor.\nKeep status, citations and reason consistent: cite only direct or partial links.\nIf one link is sufficient use supported; if only partial evidence is available use\npartial. If all links are context, incompatible, irrelevant or unknown, use\nunsupported with empty evidence_indices. Do not call a requirement supported just\nbecause a related financial metric is mentioned. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.",
+  "source": {
+    "ticker": "SBUX",
+    "filing_date": "2025-11-14",
+    "accession": "0000829224-25-000114",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+    "id": "0000829224-25-000114-p0487",
+    "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+    "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+  },
+  "id_by_index": {
+    "1": "0000829224-25-000114-p0487"
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"This passage directly explains the change in operating cash flow and includes drivers and offsets.\",\"limitation\":\"\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Management explains the operating cash flow change with stated drivers and offsets.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"operating_cash_flow_movement\",\"role\":\"direct\",\"source_quote\":\"Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.\",\"limitation\":\"\"}]}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 260,
+      "prompt_tokens": 1053,
+      "total_tokens": 1313,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2lQLf4qBiREJ9FgOzAtbxKeIhCg",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 1053,
+    "output_tokens": 260,
+    "total_tokens": 1313,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "This passage directly explains the change in operating cash flow and includes drivers and offsets.",
+        "limitation": ""
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "Management explains the operating cash flow change with stated drivers and offsets."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "operating_cash_flow_movement",
+        "role": "direct",
+        "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "limitation": ""
+      }
+    ]
+  },
+  "seconds": 2.0408361998852342
+}

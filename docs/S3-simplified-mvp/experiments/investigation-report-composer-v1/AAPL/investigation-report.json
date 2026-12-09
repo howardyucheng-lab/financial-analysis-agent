@@ -1,0 +1,270 @@
+{
+  "composer_version": 1,
+  "ticker": "AAPL",
+  "filing": {
+    "ticker": "AAPL",
+    "accession": "0000320193-25-000079",
+    "filing_date": "2025-10-31",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "period_end": "2025-09-27",
+      "fiscal_year": 2025,
+      "status": "verified",
+      "fiscal_period": "FY",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "verified_period_starts": [
+        "2024-09-29"
+      ]
+    },
+    "prior": {
+      "period_end": "2024-09-28",
+      "fiscal_year": 2024,
+      "status": "verified",
+      "fiscal_period": "FY",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "verified_period_starts": [
+        "2023-10-01"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [],
+      "execution_status": "completed",
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000320193-25-000079-t0023-r007"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000320193-25-000079-p0287"
+            ],
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000320193-25-000079-t0023-r007:2025-09-27",
+          "label": "Total net sales",
+          "value": "416161000000",
+          "period": "2025-09-27",
+          "unit": "USD",
+          "period_start": "2024-09-29",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000320193-25-000079-t0023-r007:2024-09-28",
+          "label": "Total net sales",
+          "value": "391035000000",
+          "period": "2024-09-28",
+          "unit": "USD",
+          "period_start": "2023-10-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000320193-25-000079-t0023-r007:yoy",
+          "label": "Total net sales YoY",
+          "value": "6.425511782832738757400232716",
+          "unit": "%",
+          "period": [
+            "2024-09-28",
+            "2025-09-27"
+          ],
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79",
+            "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management did not provide a confirmed explanation in the supplied evidence for the consolidated revenue increase from $391.035 billion in FY2024 to $416.161 billion in FY2025; the only authorized explanation available is regional and states that Americas net sales increased in 2025 compared to 2024 primarily due to higher net sales of iPhone and Services, partially offset by unfavorable foreign currency effects.",
+            "evidence_ids": [
+              "0000320193-25-000079-t0023-r007",
+              "0000320193-25-000079-p0287"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0000320193-25-000079-t0023-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Total net sales | 2025-09-27: 416161000000 USD | 2024-09-28: 391035000000 USD"
+            },
+            {
+              "id": "0000320193-25-000079-p0287",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+              "text": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+              "authorized_scope": [
+                {
+                  "index": 15,
+                  "quote": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+                  "support": "partial",
+                  "reason": "Directly explains a regional net sales increase and offsetting foreign currency impact.",
+                  "limitation": "Regional, not consolidated revenue.",
+                  "financial_scope_check": "regional_revenue_only"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000320193-25-000079-t0023-r007",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+          "section_path": [],
+          "quote": "Total net sales | 2025-09-27: 416161000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78 | 2024-09-28: 391035000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79",
+          "model_item": {
+            "requirement_id": "R1",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Total net sales | 2025-09-27: 416161000000 USD; start=2024-09-29; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78 | 2024-09-28: 391035000000 USD; start=2023-10-01; annual duration; citation=https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79",
+            "limitation": ""
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Contains comparable consolidated net sales values for both periods.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000320193-25-000079-p0287",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Segment Operating Performance"
+          ],
+          "quote": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 15,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+            "limitation": "Regional, not consolidated revenue."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains a regional net sales increase and offsetting foreign currency impact.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000320193-25-000079-p0203",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+          "section_path": [
+            "Item 1A. Risk Factors",
+            "Financial Risks"
+          ],
+          "quote": "The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors, including: continued industry-wide global product pricing pressures and product pricing actions that the Company may take in response to such pressures; increased competition; the Company’s ability to effectively stimulate demand for certain of its products and services; compressed product life cycles; supply shortages; potential increases in the cost of components, outside manufacturing services, and developing, acquiring and delivering content for the Company’s services; the Company’s ability to manage product quality and warranty costs effectively; shifts in the mix of products and services, or in the geographic, currency or channel mix, including to the extent that regulatory changes require the Company to modify its product and service offerings; fluctuations in foreign exchange rates; inflation and other macroeconomic pressures; the imposition of new or increased tariffs and other trade restrictions, their overall magnitude and duration, and retaliatory actions in response; and the introduction of new products or services, including new products or services with lower profit margins.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 7,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors, including: continued industry-wide global product pricing pressures and product pricing actions that the Company may take in response to such pressures; increased competition; the Company’s ability to effectively stimulate demand for certain of its products and services; compressed product life cycles; supply shortages; potential increases in the cost of components, outside manufacturing services, and developing, acquiring and delivering content for the Company’s services; the Company’s ability to manage product quality and warranty costs effectively; shifts in the mix of products and services, or in the geographic, currency or channel mix, including to the extent that regulatory changes require the Company to modify its product and service offerings; fluctuations in foreign exchange rates; inflation and other macroeconomic pressures; the imposition of new or increased tariffs and other trade restrictions, their overall magnitude and duration, and retaliatory actions in response; and the introduction of new products or services, including new products or services with lower profit margins.",
+            "limitation": "General factors only; no specific period change explanation."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "General factors affecting net sales and margins, but not a specific year-over-year revenue change explanation.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Provides consolidated revenue values for both periods."
+            },
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                15,
+                7
+              ],
+              "reason": "One passage gives a direct driver and offset for a net sales increase; another gives broader factors that may affect net sales, but not a full consolidated revenue explanation."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "partial",
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [
+          "The supplied evidence is insufficient to verify management's explanation for the consolidated revenue change; the available disclosure is limited to Americas net sales and cannot be extended to consolidated revenue."
+        ],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      }
+    }
+  ]
+}

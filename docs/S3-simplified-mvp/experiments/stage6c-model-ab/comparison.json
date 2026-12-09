@@ -1,0 +1,574 @@
+{
+  "review_status": "provisional source review",
+  "cases": {
+    "walmart_working_capital": {
+      "A": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "basis": "grouped_balance_sheet_driver",
+        "basis_match": true,
+        "role": "partial",
+        "role_match": true,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage gives a management explanation for the change in working capital deficit, not a direct explanation of the change in total ending inventory with matching inventory scope."
+        },
+        "status_and_citation_match": false,
+        "quote": "The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000104169-25-000021-p0443",
+          "source_quote": "The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+          "basis": "grouped_balance_sheet_driver",
+          "period_matches": true,
+          "maximum_support": "partial",
+          "reason": "Sales growth and the offset direction are explicit, but inventories and receivables are grouped."
+        },
+        "guard_with_review": {
+          "status": "partial",
+          "gap_open": true,
+          "supporting_ids": [
+            "0000104169-25-000021-p0443"
+          ],
+          "reason": "Sales growth and the offset direction are explicit, but inventories and receivables are grouped."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 903,
+          "output_tokens": 246,
+          "total_tokens": 1149,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 2.4059441999997944,
+        "estimated_usd": 0.00178425
+      },
+      "B": {
+        "model": "gpt-6.2-sol",
+        "basis": "grouped_balance_sheet_driver",
+        "basis_match": true,
+        "role": "partial",
+        "role_match": true,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The period matches, and management links the grouped increase in inventories and receivables to higher sales growth, but it does not provide a standalone explanation for total ending inventory."
+        },
+        "status_and_citation_match": true,
+        "quote": "Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000104169-25-000021-p0443",
+          "source_quote": "Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+          "basis": "grouped_balance_sheet_driver",
+          "period_matches": true,
+          "maximum_support": "partial",
+          "reason": "Sales growth and the offset direction are explicit, but inventories and receivables are grouped."
+        },
+        "guard_with_review": {
+          "status": "partial",
+          "gap_open": true,
+          "supporting_ids": [
+            "0000104169-25-000021-p0443"
+          ],
+          "reason": "Sales growth and the offset direction are explicit, but inventories and receivables are grouped."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 903,
+          "output_tokens": 356,
+          "total_tokens": 1259,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 6.906167899956927,
+        "estimated_usd": 0.005366
+      }
+    },
+    "starbucks_cash_flow": {
+      "A": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "basis": "operating_cash_flow_movement",
+        "basis_match": true,
+        "role": "partial",
+        "role_match": false,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage explains the change in inventory during the period, but it is framed as a cash flow adjustment ('net increase in inventories') rather than a direct disclosure of total ending inventory balance."
+        },
+        "status_and_citation_match": false,
+        "quote": "The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "source_quote": "The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+          "basis": "operating_cash_flow_movement",
+          "period_matches": true,
+          "maximum_support": "none",
+          "reason": "Cash-flow movement is disclosed without a bridge to the ending balance."
+        },
+        "guard_with_review": {
+          "status": "incompatible",
+          "gap_open": true,
+          "supporting_ids": [],
+          "reason": "Cash-flow movement is disclosed without a bridge to the ending balance."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 866,
+          "output_tokens": 230,
+          "total_tokens": 1096,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 2.3575194999575615,
+        "estimated_usd": 0.0016845
+      },
+      "B": {
+        "model": "gpt-6.2-sol",
+        "basis": "operating_cash_flow_movement",
+        "basis_match": true,
+        "role": "context",
+        "role_match": false,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "evidence_indices": [],
+          "reason": "No passage directly explains the change in total ending inventory for the period; the cited inventory increase is on an operating cash-flow basis."
+        },
+        "status_and_citation_match": true,
+        "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "basis": "operating_cash_flow_movement",
+          "period_matches": true,
+          "maximum_support": "none",
+          "reason": "Cash-flow movement is disclosed without a bridge to the ending balance."
+        },
+        "guard_with_review": {
+          "status": "incompatible",
+          "gap_open": true,
+          "supporting_ids": [],
+          "reason": "Cash-flow movement is disclosed without a bridge to the ending balance."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 866,
+          "output_tokens": 385,
+          "total_tokens": 1251,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 7.583635800052434,
+        "estimated_usd": 0.005582
+      }
+    },
+    "starbucks_policy": {
+      "A": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "basis": "inventory_policy",
+        "basis_match": true,
+        "role": "partial",
+        "role_match": false,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage provides inventory policy and reserve information, but no management explanation of why total ending inventory changed during the period."
+        },
+        "status_and_citation_match": false,
+        "quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000829224-25-000114-p0648",
+          "source_quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+          "basis": "inventory_policy",
+          "period_matches": true,
+          "maximum_support": "none",
+          "reason": "Policy and reserves do not explain the change in the total ending balance."
+        },
+        "guard_with_review": {
+          "status": "context",
+          "gap_open": true,
+          "supporting_ids": [],
+          "reason": "Policy and reserves do not explain the change in the total ending balance."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 831,
+          "output_tokens": 268,
+          "total_tokens": 1099,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 1.817082199966535,
+        "estimated_usd": 0.00182925
+      },
+      "B": {
+        "model": "gpt-6.2-sol",
+        "basis": "inventory_policy",
+        "basis_match": true,
+        "role": "context",
+        "role_match": true,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "evidence_indices": [],
+          "reason": "The supplied disclosure reports inventory reserves, not what drove the change in total ending inventory."
+        },
+        "status_and_citation_match": true,
+        "quote": "As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000829224-25-000114-p0648",
+          "source_quote": "As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+          "basis": "inventory_policy",
+          "period_matches": true,
+          "maximum_support": "none",
+          "reason": "Policy and reserves do not explain the change in the total ending balance."
+        },
+        "guard_with_review": {
+          "status": "context",
+          "gap_open": true,
+          "supporting_ids": [],
+          "reason": "Policy and reserves do not explain the change in the total ending balance."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 831,
+          "output_tokens": 247,
+          "total_tokens": 1078,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 5.7604899001307786,
+        "estimated_usd": 0.004132
+      }
+    },
+    "same_passage_ocf": {
+      "A": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "basis": "operating_cash_flow_movement",
+        "basis_match": true,
+        "role": "direct",
+        "role_match": true,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Management explains the operating cash flow change with specific drivers and partial offsets."
+        },
+        "status_and_citation_match": true,
+        "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "basis": "operating_cash_flow_movement",
+          "period_matches": true,
+          "maximum_support": "direct",
+          "reason": "The explanation includes both drivers and both offsets."
+        },
+        "guard_with_review": {
+          "status": "supported",
+          "gap_open": false,
+          "supporting_ids": [
+            "0000829224-25-000114-p0487"
+          ],
+          "reason": "The explanation includes both drivers and both offsets."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 862,
+          "output_tokens": 274,
+          "total_tokens": 1136,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 1.9345853999257088,
+        "estimated_usd": 0.0018795
+      },
+      "B": {
+        "model": "gpt-6.2-sol",
+        "basis": "operating_cash_flow_movement",
+        "basis_match": true,
+        "role": "direct",
+        "role_match": true,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Management attributed the decline primarily to lower net earnings and an increase in inventories driven by green and roasted coffee, largely due to elevated coffee prices. Higher asset-related losses and charges driven primarily by restructuring, and an increase in accounts payable due primarily to payment timing, partially offset the decline."
+        },
+        "status_and_citation_match": true,
+        "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "basis": "operating_cash_flow_movement",
+          "period_matches": true,
+          "maximum_support": "direct",
+          "reason": "The explanation includes both drivers and both offsets."
+        },
+        "guard_with_review": {
+          "status": "supported",
+          "gap_open": false,
+          "supporting_ids": [
+            "0000829224-25-000114-p0487"
+          ],
+          "reason": "The explanation includes both drivers and both offsets."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 862,
+          "output_tokens": 388,
+          "total_tokens": 1250,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 7.405953000066802,
+        "estimated_usd": 0.005604
+      }
+    },
+    "costco_net_sales": {
+      "A": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "basis": "net_sales",
+        "basis_match": true,
+        "role": "direct",
+        "role_match": true,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Management explained the FY2025 net sales increase as driven mainly by comparable sales, with further contribution from shopping frequency, average ticket, and sales from net new warehouses."
+        },
+        "status_and_citation_match": true,
+        "quote": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "COST-FY2025-ITEM7-NET-SALES",
+          "source_quote": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.",
+          "basis": "net_sales",
+          "period_matches": true,
+          "maximum_support": "direct",
+          "reason": "Comparable sales and new warehouses explain the increase, with frequency and ticket detail."
+        },
+        "guard_with_review": {
+          "status": "supported",
+          "gap_open": false,
+          "supporting_ids": [
+            "COST-FY2025-ITEM7-NET-SALES"
+          ],
+          "reason": "Comparable sales and new warehouses explain the increase, with frequency and ticket detail."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 815,
+          "output_tokens": 246,
+          "total_tokens": 1061,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 2.258367999922484,
+        "estimated_usd": 0.00171825
+      },
+      "B": {
+        "model": "gpt-6.2-sol",
+        "basis": "net_sales",
+        "basis_match": true,
+        "role": "direct",
+        "role_match": true,
+        "requirement": {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Net sales rose 8%, primarily because comparable sales increased 6% as shopping frequency and average ticket rose. Sales at 24 net new warehouses accounted for the rest."
+        },
+        "status_and_citation_match": true,
+        "quote": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.",
+        "verbatim": true,
+        "review": {
+          "evidence_id": "COST-FY2025-ITEM7-NET-SALES",
+          "source_quote": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.",
+          "basis": "net_sales",
+          "period_matches": true,
+          "maximum_support": "direct",
+          "reason": "Comparable sales and new warehouses explain the increase, with frequency and ticket detail."
+        },
+        "guard_with_review": {
+          "status": "supported",
+          "gap_open": false,
+          "supporting_ids": [
+            "COST-FY2025-ITEM7-NET-SALES"
+          ],
+          "reason": "Comparable sales and new warehouses explain the increase, with frequency and ticket detail."
+        },
+        "guard_without_review": {
+          "status": "unresolved",
+          "reason": "Source basis needs review",
+          "gap_open": true
+        },
+        "usage": {
+          "input_tokens": 815,
+          "output_tokens": 309,
+          "total_tokens": 1124,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "seconds": 6.159094000002369,
+        "estimated_usd": 0.00472
+      }
+    }
+  },
+  "totals": {
+    "A": {
+      "basis_match": 5,
+      "role_match": 3,
+      "status_and_citation_match": 2,
+      "verbatim": 5,
+      "estimated_usd": 0.008895750000000001,
+      "input_tokens": 4277,
+      "output_tokens": 1264,
+      "total_tokens": 5541,
+      "reasoning_tokens_reported": 0,
+      "median_seconds": 2.258367999922484
+    },
+    "B": {
+      "basis_match": 5,
+      "role_match": 4,
+      "status_and_citation_match": 5,
+      "verbatim": 5,
+      "estimated_usd": 0.025404,
+      "input_tokens": 4277,
+      "output_tokens": 1685,
+      "total_tokens": 5962,
+      "reasoning_tokens_reported": 0,
+      "median_seconds": 6.906167899956927
+    }
+  }
+}

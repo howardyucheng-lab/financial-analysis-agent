@@ -1,0 +1,232 @@
+{
+  "scope": {
+    "ticker": "SBUX",
+    "previous_year": 2024,
+    "current_year": 2025
+  },
+  "screening_counts": {
+    "triggered": 7,
+    "not_triggered": 6,
+    "unavailable": 0
+  },
+  "items": [
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "status": "completed_with_gap",
+      "summary": {
+        "items": [
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+            "label": "Inventories",
+            "value": "2185600000.0",
+            "period": "2025-09-28",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+            "label": "Inventories",
+            "value": "1777300000.0",
+            "period": "2024-09-29",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+            "label": "Inventories YoY",
+            "value": "22.97304900692060991391436449",
+            "unit": "%",
+            "period": [
+              "2024-09-29",
+              "2025-09-28"
+            ],
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            ]
+          }
+        ],
+        "unresolved_items": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results.",
+            "python_issues": []
+          }
+        ],
+        "used_evidence_ids": [
+          "0000829224-25-000114-t0025-r008"
+        ],
+        "numeric_discrepancies": []
+      },
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "reason": "Passage 1 states inventory balances at both reporting dates."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "compatibility": [
+        {
+          "requirement_id": "R1",
+          "citations": {
+            "0000829224-25-000114-t0025-r008": "not_applicable"
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "citations": {
+            "0000829224-25-000114-p0487": "incompatible_cash_flow_or_working_capital"
+          }
+        }
+      ],
+      "merger": {
+        "selected": [
+          "0000829224-25-000114-t0025-r008",
+          "0000829224-25-000114-p0192",
+          "0000829224-25-000114-p0648",
+          "0000829224-25-000114-p0777",
+          "0000829224-25-000114-p0947",
+          "0000829224-25-000114-p0375",
+          "0000829224-25-000114-p0420",
+          "0000829224-25-000114-p0487",
+          "0000829224-25-000114-p0599",
+          "0000829224-25-000114-p0488",
+          "0000829224-25-000114-p0647",
+          "0000829224-25-000114-p0423",
+          "0000829224-25-000114-p1026",
+          "0000829224-25-000114-p0755",
+          "0000829224-25-000114-p0959"
+        ],
+        "overflow": [],
+        "error": null,
+        "unmet_requirements": []
+      },
+      "verified_evidence": [
+        {
+          "ticker": "SBUX",
+          "accession": "0000829224-25-000114",
+          "filing_date": "2025-11-14",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "metric": "inventory",
+          "evidence_id": "0000829224-25-000114-t0025-r008",
+          "statement": "balance",
+          "section": "current assets",
+          "table_number": 25,
+          "row_number": 8,
+          "label": "Inventories",
+          "status": "Verified",
+          "values": {
+            "2025-09-28": {
+              "usd": "2185600000.0",
+              "source": "Company Facts matched to original rendered iXBRL cell",
+              "concept": "us-gaap:InventoryNet",
+              "period_start": null,
+              "period_end": "2025-09-28",
+              "period_type": "instant",
+              "scale": 6,
+              "dimensions": [],
+              "visible_cell": "2,185.6",
+              "api_values": [
+                "2185600000"
+              ],
+              "context_id": "c-33",
+              "citation": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            },
+            "2024-09-29": {
+              "usd": "1777300000.0",
+              "source": "Company Facts matched to original rendered iXBRL cell",
+              "concept": "us-gaap:InventoryNet",
+              "period_start": null,
+              "period_end": "2024-09-29",
+              "period_type": "instant",
+              "scale": 6,
+              "dimensions": [],
+              "visible_cell": "1,777.3",
+              "api_values": [
+                "1777300000"
+              ],
+              "context_id": "c-34",
+              "citation": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+            }
+          },
+          "reason": "unique statement and original row, consolidated context and exact value match",
+          "question_id": "Q_INV_001",
+          "requirement": "R1",
+          "unit": "USD"
+        }
+      ],
+      "source_hashes": {
+        "SBUX.html": "63ad78a9832de2a9d58e52ded12ce7d4efcd64a41ecc025f3662288490289acc",
+        "SBUX.json": "0deec882c9ad1727f308f0279acd19cbfa52669bb724fdcd1ce75d970d67015e"
+      }
+    }
+  ],
+  "financial_observations": [],
+  "unavailable_signals": [],
+  "execution_mode": "offline_replay",
+  "api_calls": 0,
+  "acceptance": "Pass: offline integration pilot"
+}

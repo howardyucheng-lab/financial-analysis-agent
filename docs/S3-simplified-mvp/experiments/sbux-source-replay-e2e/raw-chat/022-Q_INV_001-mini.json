@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsdsPZYhsHiz7fDpKNCtFwAHh5oM2",
+  "object": "chat.completion",
+  "created": 1796691705,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Balance sheet date only; does not explain inventory change.\",\"limitation\":\"No inventory discussion.\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Fiscal year header only; no inventory basis or movement explanation.\",\"limitation\":\"No inventory discussion.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Cash flow statement header only; unrelated to inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Comprehensive income header only; unrelated to inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"MD&A section header only; no substantive explanation.\",\"limitation\":\"No inventory discussion.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Earnings statement header only; unrelated to inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses operating margin change, not inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains cash used in investing activities, not inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains cash used in financing activities, not inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Fiscal year header only; no inventory basis or movement explanation.\",\"limitation\":\"No inventory discussion.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Equity statement header only; unrelated to inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct inventory accounting policy and reserve disclosure for the matching fiscal year-end scope.\",\"limitation\":\"Describes policy and reserves, but not a specific driver of the total inventory balance change.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Goodwill impairment discussion; unrelated to inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Fair value impairments; unrelated to inventory balances.\",\"limitation\":\"No inventory discussion.\"},\"p15\":{\"relevance\":\"context\",\"reason\":\"Segment reporting header only; no inventory basis or movement explanation.\",\"limitation\":\"No inventory discussion.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[12],\"reason\":\"The only inventory-related passage provides policy and reserve amounts, but it does not directly explain the change in total ending inventory during the period.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"inventory_policy\",\"role\":\"partial\",\"source_quote\":\"Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.\",\"limitation\":\"Policy and reserve disclosure only; it does not state why ending inventory increased or decreased.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2287,
+    "completion_tokens": 680,
+    "total_tokens": 2967,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,416 @@
+{
+  "selected": [
+    "0000829224-25-000114-t0026-r018",
+    "0000829224-25-000114-t0025-r008",
+    "0000829224-25-000114-p0648",
+    "0000829224-25-000114-p0647",
+    "0000829224-25-000114-t0025-r007",
+    "0000829224-25-000114-t0026-r017",
+    "0000829224-25-000114-p0192",
+    "0000829224-25-000114-t0025-r013",
+    "0000829224-25-000114-p0487",
+    "0000829224-25-000114-p0375",
+    "0000829224-25-000114-t0026-r020",
+    "0000829224-25-000114-p0488",
+    "0000829224-25-000114-t0026-r021",
+    "0000829224-25-000114-t0025-r010",
+    "0000829224-25-000114-t0026-r023"
+  ],
+  "r1_verified_rows_retained": [
+    "0000829224-25-000114-t0025-r008"
+  ],
+  "r1_verified_rows_missing": [],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "reason": "Passage 2 gives ending inventory balances for both reporting dates."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ],
+          "reason": "Passage 9 is management’s explanation of the inventory increase, citing green and roasted coffee and elevated coffee prices, with matching period and scope."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 2.9097523000091314,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Inventories: period ended 2025-09-28: -408.4 USD millions; period ended 2024-09-29: 42.8 USD millions; period ended 2023-10-01: 366.4 USD millions"
+        },
+        {
+          "index": 2,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Inventories: period ended 2025-09-28: 2,185.6 USD millions; period ended 2024-09-29: 1,777.3 USD millions"
+        },
+        {
+          "index": 3,
+          "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+        },
+        {
+          "index": 4,
+          "text": "Inventories"
+        },
+        {
+          "index": 5,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions"
+        },
+        {
+          "index": 6,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Accounts receivable: period ended 2025-09-28: -89.7 USD millions; period ended 2024-09-29: 18.4 USD millions; period ended 2023-10-01: -4.1 USD millions"
+        },
+        {
+          "index": 7,
+          "text": "resulted, and may in the future result, in insufficient or excess inventory, increased inventory markdowns, and higher costs. Any of these outcomes could adversely affect our results of operations and financial condition."
+        },
+        {
+          "index": 8,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Property, plant and equipment, net: period ended 2025-09-28: 8,493.5 USD millions; period ended 2024-09-29: 8,665.5 USD millions"
+        },
+        {
+          "index": 9,
+          "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+        },
+        {
+          "index": 10,
+          "text": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "index": 11,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Accounts payable: period ended 2025-09-28: 261.0 USD millions; period ended 2024-09-29: 28.0 USD millions; period ended 2023-10-01: 100.1 USD millions"
+        },
+        {
+          "index": 12,
+          "text": "Cash used in investing activities was $2.5 billion for fiscal 2025, compared to $2.7 billion for fiscal 2024. The change was primarily due to a net decrease in capital expenditures of $472.0 million driven by a reduction in retail store investments and renovations in North America. These increases were partially offset by the acquisition of 23.5 Degrees Topco Limited."
+        },
+        {
+          "index": 13,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Deferred revenue: period ended 2025-09-28: -120.7 USD millions; period ended 2024-09-29: -72.2 USD millions; period ended 2023-10-01: -110.8 USD millions"
+        },
+        {
+          "index": 14,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions"
+        },
+        {
+          "index": 15,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Other operating assets and liabilities: period ended 2025-09-28: 336.3 USD millions; period ended 2024-09-29: 291.0 USD millions; period ended 2023-10-01: -93.7 USD millions"
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-t0026-r018",
+      "2": "0000829224-25-000114-t0025-r008",
+      "3": "0000829224-25-000114-p0648",
+      "4": "0000829224-25-000114-p0647",
+      "5": "0000829224-25-000114-t0025-r007",
+      "6": "0000829224-25-000114-t0026-r017",
+      "7": "0000829224-25-000114-p0192",
+      "8": "0000829224-25-000114-t0025-r013",
+      "9": "0000829224-25-000114-p0487",
+      "10": "0000829224-25-000114-p0375",
+      "11": "0000829224-25-000114-t0026-r020",
+      "12": "0000829224-25-000114-p0488",
+      "13": "0000829224-25-000114-t0026-r021",
+      "14": "0000829224-25-000114-t0025-r010",
+      "15": "0000829224-25-000114-t0026-r023"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1789,
+      "output_tokens": 608,
+      "total_tokens": 2397,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 608,
+        "prompt_tokens": 1789,
+        "total_tokens": 2397,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWINcSF5FHWUz2OOgjwfWSLSqZH",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Shows inventory balance changes in cash flow terms for the period, matching the reporting dates.\",\"limitation\":\"Does not explain the cause in management language.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides period-end inventory balances for both reporting dates, directly supporting the balance change comparison.\",\"limitation\":\"No management explanation for the change.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Gives inventory accounting policy and reserve balances for both dates, which relates to scope and measurement.\",\"limitation\":\"Explains valuation, not the change in total ending inventory.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a heading with no substantive inventory information.\",\"limitation\":\"No usable data.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"About accounts receivable, not inventory.\",\"limitation\":\"Different account.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Accounts receivable cash flow change, not inventory.\",\"limitation\":\"Different account and scope.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"General risk discussion about inventory outcomes, not period-specific balance change.\",\"limitation\":\"No matching dates or quantitative balance change.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Property, plant and equipment balance, not inventory.\",\"limitation\":\"Different account.\"},\"p9\":{\"relevance\":\"highly_relevant\",\"reason\":\"Management directly explains the inventory increase as primarily driven by green and roasted coffee, largely due to elevated coffee prices, matching the period and scope.\",\"limitation\":\"It addresses cash flow impact of inventory rather than balance sheet line-item balances.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Identifies the MD&A section where management discussion appears.\",\"limitation\":\"No inventory detail itself.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Accounts payable cash flow change, not inventory.\",\"limitation\":\"Different account.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Investing activities and capital expenditures, not inventory.\",\"limitation\":\"No inventory scope.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Deferred revenue cash flow change, not inventory.\",\"limitation\":\"Different account.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Total current assets figure, not inventory specifically.\",\"limitation\":\"Too aggregated.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Other operating assets and liabilities, not inventory.\",\"limitation\":\"No inventory-specific disclosure.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[2],\"reason\":\"Passage 2 gives ending inventory balances for both reporting dates.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[9],\"reason\":\"Passage 9 is management’s explanation of the inventory increase, citing green and roasted coffee and elevated coffee prices, with matching period and scope.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Shows inventory balance changes in cash flow terms for the period, matching the reporting dates.",
+          "limitation": "Does not explain the cause in management language."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "Provides period-end inventory balances for both reporting dates, directly supporting the balance change comparison.",
+          "limitation": "No management explanation for the change."
+        },
+        "p3": {
+          "relevance": "context",
+          "reason": "Gives inventory accounting policy and reserve balances for both dates, which relates to scope and measurement.",
+          "limitation": "Explains valuation, not the change in total ending inventory."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "Only a heading with no substantive inventory information.",
+          "limitation": "No usable data."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "About accounts receivable, not inventory.",
+          "limitation": "Different account."
+        },
+        "p6": {
+          "relevance": "irrelevant",
+          "reason": "Accounts receivable cash flow change, not inventory.",
+          "limitation": "Different account and scope."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "General risk discussion about inventory outcomes, not period-specific balance change.",
+          "limitation": "No matching dates or quantitative balance change."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Property, plant and equipment balance, not inventory.",
+          "limitation": "Different account."
+        },
+        "p9": {
+          "relevance": "highly_relevant",
+          "reason": "Management directly explains the inventory increase as primarily driven by green and roasted coffee, largely due to elevated coffee prices, matching the period and scope.",
+          "limitation": "It addresses cash flow impact of inventory rather than balance sheet line-item balances."
+        },
+        "p10": {
+          "relevance": "context",
+          "reason": "Identifies the MD&A section where management discussion appears.",
+          "limitation": "No inventory detail itself."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "Accounts payable cash flow change, not inventory.",
+          "limitation": "Different account."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Investing activities and capital expenditures, not inventory.",
+          "limitation": "No inventory scope."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Deferred revenue cash flow change, not inventory.",
+          "limitation": "Different account."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Total current assets figure, not inventory specifically.",
+          "limitation": "Too aggregated."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Other operating assets and liabilities, not inventory.",
+          "limitation": "No inventory-specific disclosure."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            2
+          ],
+          "reason": "Passage 2 gives ending inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            9
+          ],
+          "reason": "Passage 9 is management’s explanation of the inventory increase, citing green and roasted coffee and elevated coffee prices, with matching period and scope."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r018",
+          "relevance": "highly_relevant",
+          "reason": "Shows inventory balance changes in cash flow terms for the period, matching the reporting dates.",
+          "limitation": "Does not explain the cause in management language."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r008",
+          "relevance": "highly_relevant",
+          "reason": "Provides period-end inventory balances for both reporting dates, directly supporting the balance change comparison.",
+          "limitation": "No management explanation for the change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0648",
+          "relevance": "context",
+          "reason": "Gives inventory accounting policy and reserve balances for both dates, which relates to scope and measurement.",
+          "limitation": "Explains valuation, not the change in total ending inventory."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0647",
+          "relevance": "irrelevant",
+          "reason": "Only a heading with no substantive inventory information.",
+          "limitation": "No usable data."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r007",
+          "relevance": "irrelevant",
+          "reason": "About accounts receivable, not inventory.",
+          "limitation": "Different account."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r017",
+          "relevance": "irrelevant",
+          "reason": "Accounts receivable cash flow change, not inventory.",
+          "limitation": "Different account and scope."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0192",
+          "relevance": "irrelevant",
+          "reason": "General risk discussion about inventory outcomes, not period-specific balance change.",
+          "limitation": "No matching dates or quantitative balance change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r013",
+          "relevance": "irrelevant",
+          "reason": "Property, plant and equipment balance, not inventory.",
+          "limitation": "Different account."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "relevance": "highly_relevant",
+          "reason": "Management directly explains the inventory increase as primarily driven by green and roasted coffee, largely due to elevated coffee prices, matching the period and scope.",
+          "limitation": "It addresses cash flow impact of inventory rather than balance sheet line-item balances."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "context",
+          "reason": "Identifies the MD&A section where management discussion appears.",
+          "limitation": "No inventory detail itself."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r020",
+          "relevance": "irrelevant",
+          "reason": "Accounts payable cash flow change, not inventory.",
+          "limitation": "Different account."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0488",
+          "relevance": "irrelevant",
+          "reason": "Investing activities and capital expenditures, not inventory.",
+          "limitation": "No inventory scope."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r021",
+          "relevance": "irrelevant",
+          "reason": "Deferred revenue cash flow change, not inventory.",
+          "limitation": "Different account."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r010",
+          "relevance": "irrelevant",
+          "reason": "Total current assets figure, not inventory specifically.",
+          "limitation": "Too aggregated."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r023",
+          "relevance": "irrelevant",
+          "reason": "Other operating assets and liabilities, not inventory.",
+          "limitation": "No inventory-specific disclosure."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 2 gives ending inventory balances for both reporting dates.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Passage 9 is management’s explanation of the inventory increase, citing green and roasted coffee and elevated coffee prices, with matching period and scope.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ]
+        }
+      ]
+    }
+  }
+}

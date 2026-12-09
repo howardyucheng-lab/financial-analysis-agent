@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsUwLC2rBeYOQY5AXqco596mCV5Td",
+  "object": "chat.completion",
+  "created": 1796657353,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Only provides filing scope and comparison years, not management's explanation of operating income change.\",\"limitation\":\"No operating income driver described.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Only states fiscal year-end dates.\",\"limitation\":\"No operating income discussion.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Only names non-GAAP operating profit measures.\",\"limitation\":\"No explanation of change in operating income.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses operating cash flow, not operating income.\",\"limitation\":\"Different financial measure.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Only defines non-GAAP measures.\",\"limitation\":\"No operating income change explanation.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Auditor opinion on financial statements, not management explanation of operating income.\",\"limitation\":\"Not an MD&A driver narrative.\"},\"p7\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains a change in operating profit and lists causes and offsets.\",\"limitation\":\"Segment-level only, not consolidated unless used as context.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only.\",\"limitation\":\"No substantive content.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains organic revenue performance, not operating income.\",\"limitation\":\"Revenue metric only.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"References impairment and other charges elsewhere, not operating income change explanation.\",\"limitation\":\"No direct driver narrative.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Defines 'effective net pricing' used in operating profit discussions.\",\"limitation\":\"Definition only; does not state the operating income change itself.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Heading for segment note, not an explanation.\",\"limitation\":\"No driver narrative.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses cash flow seasonality and working capital, not operating income.\",\"limitation\":\"Different measure.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Summary heading only.\",\"limitation\":\"No substantive content.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Internal control discussion unrelated to operating income change.\",\"limitation\":\"No operating income explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[7,11],\"reason\":\"Only segment-level operating profit change is explained here; the passage does not provide a consolidated operating income explanation, though it includes a definition used in such discussions.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":7,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Operating profit decreased 2%, primarily reflecting certain operating cost increases, a 6-percentage-point impact each of higher commodity costs and unfavorable foreign exchange translation and an unfavorable impact of an indirect tax audit settlement, partially offset by productivity savings and the effective net pricing.\",\"limitation\":\"Segment-level driver narrative, not consolidated operating income.\"},{\"requirement_id\":\"R2\",\"evidence_index\":11,\"source_basis\":\"unknown\",\"role\":\"context\",\"source_quote\":\"In the discussions of net revenue and operating profit below, “effective net pricing” reflects the year-over-year impact of discrete pricing actions, sales incentive activities and mix resulting from selling varying products in different package sizes and in different countries.\",\"limitation\":\"Definition only; supports interpretation of a driver, but not the operating income change itself.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2669,
+    "completion_tokens": 727,
+    "total_tokens": 3396,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

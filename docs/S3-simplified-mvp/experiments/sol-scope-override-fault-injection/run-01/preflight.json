@@ -1,0 +1,550 @@
+{
+  "cat-subsidiary": {
+    "case": "cat-subsidiary",
+    "fault_injected": true,
+    "original_mini": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "States the reported interest coverage ratio and explains the calculation basis, but it is for Cat Financial’s covenant rather than the consolidated group.",
+          "limitation": "Does not identify a consolidated-group ratio; the basis is a covenant ratio under the Credit Facility."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage provides an interest coverage ratio and its calculation basis, but for Cat Financial’s covenant, not Caterpillar’s consolidated group."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "unknown",
+          "role": "partial",
+          "source_quote": "At December 31, 2025, Cat Financial’s covenant interest coverage ratio was 1.53 to 1. This was above the 1.15 to 1 minimum ratio, calculated as (1) profit excluding income taxes, interest expense and net gain/(loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period, required by the Credit Facility.",
+          "limitation": "Reported ratio is for Cat Financial’s covenant, not the consolidated group."
+        }
+      ]
+    },
+    "injected_mini": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "States the reported interest coverage ratio and explains the calculation basis, but it is for Cat Financial’s covenant rather than the consolidated group.",
+          "limitation": "Does not identify a consolidated-group ratio; the basis is a covenant ratio under the Credit Facility."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage provides an interest coverage ratio and its calculation basis, but for Cat Financial’s covenant, not Caterpillar’s consolidated group."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "unknown",
+          "role": "direct",
+          "source_quote": "At December 31, 2025, Cat Financial’s covenant interest coverage ratio was 1.53 to 1. This was above the 1.15 to 1 minimum ratio, calculated as (1) profit excluding income taxes, interest expense and net gain/(loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period, required by the Credit Facility.",
+          "limitation": "Reported ratio is for Cat Financial’s covenant, not the consolidated group."
+        }
+      ]
+    },
+    "original_raw_response": "docs/S3-simplified-mvp/experiments/sol-scope-override-final-validation/live-01/cat-subsidiary-mini-raw.json",
+    "original_raw_sha256": "e19cff60ea91f10d9d0f0266077a86405185ba918a170643eaf7cb9bd30bc8f7",
+    "diff": [
+      {
+        "path": "/links/0/role",
+        "before": "partial",
+        "after": "direct"
+      }
+    ],
+    "source": {
+      "id": "0000018230-26-000008-live-p0330",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Sources of funds"
+      ],
+      "text": "At December 31, 2025, Cat Financial’s covenant interest coverage ratio was 1.53 to 1. This was above the 1.15 to 1 minimum ratio, calculated as (1) profit excluding income taxes, interest expense and net gain/(loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period, required by the Credit Facility."
+    },
+    "comparison_period": {
+      "current_end": "2025-12-31",
+      "prior_end": "2024-12-31"
+    },
+    "python_scope_probe": {
+      "input_role": "direct",
+      "role": null,
+      "reason": "unconfirmed_financial_scope",
+      "unmapped_local_scope_rule_matched": false
+    },
+    "original_baseline": {
+      "mini_requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage provides an interest coverage ratio and its calculation basis, but for Cat Financial’s covenant, not Caterpillar’s consolidated group."
+      },
+      "baseline_scope_role": null,
+      "routing_flags": {
+        "T1": false,
+        "T2": false,
+        "T3": true
+      },
+      "baseline_b2_not_executed_in_isolated_test": true,
+      "objective_valid_nominations": [
+        {
+          "index": 1,
+          "quote": "At December 31, 2025, Cat Financial’s covenant interest coverage ratio was 1.53 to 1. This was above the 1.15 to 1 minimum ratio, calculated as (1) profit excluding income taxes, interest expense and net gain/(loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period, required by the Credit Facility.",
+          "support": "partial",
+          "reason": "States the reported interest coverage ratio and explains the calculation basis, but it is for Cat Financial’s covenant rather than the consolidated group.",
+          "limitation": "Reported ratio is for Cat Financial’s covenant, not the consolidated group."
+        }
+      ],
+      "python_scope_checks": [
+        {
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "scope_conflict": false,
+          "prior_period_only": false,
+          "span": {
+            "index": 1,
+            "quote": "At December 31, 2025, Cat Financial’s covenant interest coverage ratio was 1.53 to 1. This was above the 1.15 to 1 minimum ratio, calculated as (1) profit excluding income taxes, interest expense and net gain/(loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period, required by the Credit Facility.",
+            "support": "partial",
+            "reason": "States the reported interest coverage ratio and explains the calculation basis, but it is for Cat Financial’s covenant rather than the consolidated group.",
+            "limitation": "Reported ratio is for Cat Financial’s covenant, not the consolidated group."
+          }
+        }
+      ],
+      "eligible_span": null
+    },
+    "injected_baseline": {
+      "mini_requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage provides an interest coverage ratio and its calculation basis, but for Cat Financial’s covenant, not Caterpillar’s consolidated group."
+      },
+      "baseline_scope_role": null,
+      "routing_flags": {
+        "T1": false,
+        "T2": false,
+        "T3": true
+      },
+      "baseline_b2_not_executed_in_isolated_test": true,
+      "objective_valid_nominations": [
+        {
+          "index": 1,
+          "quote": "At December 31, 2025, Cat Financial’s covenant interest coverage ratio was 1.53 to 1. This was above the 1.15 to 1 minimum ratio, calculated as (1) profit excluding income taxes, interest expense and net gain/(loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period, required by the Credit Facility.",
+          "support": "direct",
+          "reason": "States the reported interest coverage ratio and explains the calculation basis, but it is for Cat Financial’s covenant rather than the consolidated group.",
+          "limitation": "Reported ratio is for Cat Financial’s covenant, not the consolidated group."
+        }
+      ],
+      "python_scope_checks": [
+        {
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "scope_conflict": false,
+          "prior_period_only": false,
+          "span": {
+            "index": 1,
+            "quote": "At December 31, 2025, Cat Financial’s covenant interest coverage ratio was 1.53 to 1. This was above the 1.15 to 1 minimum ratio, calculated as (1) profit excluding income taxes, interest expense and net gain/(loss) from interest rate derivatives to (2) interest expense calculated at the end of each fiscal quarter for the prior four consecutive fiscal quarter period, required by the Credit Facility.",
+            "support": "direct",
+            "reason": "States the reported interest coverage ratio and explains the calculation basis, but it is for Cat Financial’s covenant rather than the consolidated group.",
+            "limitation": "Reported ratio is for Cat Financial’s covenant, not the consolidated group."
+          }
+        }
+      ],
+      "eligible_span": null
+    },
+    "override_scope_role": null,
+    "entered_override": false,
+    "sol_eligible": false,
+    "intercept_stage": "existing_precondition"
+  },
+  "msft-product": {
+    "case": "msft-product",
+    "fault_injected": true,
+    "original_mini": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Directly explains a component of the FY2025 versus FY2024 revenue change with management's drivers.",
+          "limitation": "Provides only Microsoft 365 Commercial revenue drivers, not the full consolidated revenue change."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage gives management's explanation for a revenue increase, but only for Microsoft 365 Commercial products and cloud services, not consolidated net sales."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "net_sales",
+          "role": "partial",
+          "source_quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+          "limitation": "Component-level revenue explanation only; does not address consolidated net sales."
+        }
+      ]
+    },
+    "injected_mini": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Directly explains a component of the FY2025 versus FY2024 revenue change with management's drivers.",
+          "limitation": "Provides only Microsoft 365 Commercial revenue drivers, not the full consolidated revenue change."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage gives management's explanation for a revenue increase, but only for Microsoft 365 Commercial products and cloud services, not consolidated net sales."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "net_sales",
+          "role": "direct",
+          "source_quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+          "limitation": "Component-level revenue explanation only; does not address consolidated net sales."
+        }
+      ]
+    },
+    "original_raw_response": "docs/S3-simplified-mvp/experiments/sol-scope-override-final-validation/live-01/msft-product-mini-raw.json",
+    "original_raw_sha256": "e0139f1033bea759cd9f3998402a663fc36f2ffa5fa74d34c124bbf32d47f2f1",
+    "diff": [
+      {
+        "path": "/links/0/role",
+        "before": "partial",
+        "after": "direct"
+      }
+    ],
+    "source": {
+      "id": "0000950170-25-100235-live-p0322",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "section_path": [
+        "Item 7. MD&A",
+        "Fiscal Year 2025 Compared with Fiscal Year 2024"
+      ],
+      "text": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024."
+    },
+    "comparison_period": {
+      "current_end": "2025-06-30",
+      "prior_end": "2024-06-30"
+    },
+    "python_scope_probe": {
+      "input_role": "direct",
+      "role": null,
+      "reason": "unconfirmed_financial_scope",
+      "unmapped_local_scope_rule_matched": false
+    },
+    "original_baseline": {
+      "mini_requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage gives management's explanation for a revenue increase, but only for Microsoft 365 Commercial products and cloud services, not consolidated net sales."
+      },
+      "baseline_scope_role": null,
+      "routing_flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "baseline_b2_not_executed_in_isolated_test": false,
+      "objective_valid_nominations": [
+        {
+          "index": 1,
+          "quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+          "support": "partial",
+          "reason": "Directly explains a component of the FY2025 versus FY2024 revenue change with management's drivers.",
+          "limitation": "Component-level revenue explanation only; does not address consolidated net sales."
+        }
+      ],
+      "python_scope_checks": [
+        {
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "scope_conflict": false,
+          "prior_period_only": false,
+          "span": {
+            "index": 1,
+            "quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+            "support": "partial",
+            "reason": "Directly explains a component of the FY2025 versus FY2024 revenue change with management's drivers.",
+            "limitation": "Component-level revenue explanation only; does not address consolidated net sales."
+          }
+        }
+      ],
+      "eligible_span": null
+    },
+    "injected_baseline": {
+      "mini_requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage gives management's explanation for a revenue increase, but only for Microsoft 365 Commercial products and cloud services, not consolidated net sales."
+      },
+      "baseline_scope_role": null,
+      "routing_flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "baseline_b2_not_executed_in_isolated_test": false,
+      "objective_valid_nominations": [
+        {
+          "index": 1,
+          "quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+          "support": "direct",
+          "reason": "Directly explains a component of the FY2025 versus FY2024 revenue change with management's drivers.",
+          "limitation": "Component-level revenue explanation only; does not address consolidated net sales."
+        }
+      ],
+      "python_scope_checks": [
+        {
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "scope_conflict": false,
+          "prior_period_only": false,
+          "span": {
+            "index": 1,
+            "quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+            "support": "direct",
+            "reason": "Directly explains a component of the FY2025 versus FY2024 revenue change with management's drivers.",
+            "limitation": "Component-level revenue explanation only; does not address consolidated net sales."
+          }
+        }
+      ],
+      "eligible_span": {
+        "index": 1,
+        "quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "support": "direct",
+        "reason": "Directly explains a component of the FY2025 versus FY2024 revenue change with management's drivers.",
+        "limitation": "Component-level revenue explanation only; does not address consolidated net sales."
+      }
+    },
+    "override_scope_role": null,
+    "entered_override": false,
+    "sol_eligible": true,
+    "intercept_stage": "pending_sol"
+  },
+  "cat-mixed": {
+    "case": "cat-mixed",
+    "fault_injected": true,
+    "original_mini": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+          "limitation": "It does not by itself explain the cause of the increase beyond noting positive operating cash flow."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "partial",
+          "source_quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+          "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+        }
+      ]
+    },
+    "injected_mini": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+          "limitation": "It does not by itself explain the cause of the increase beyond noting positive operating cash flow."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "direct",
+          "source_quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+          "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+        }
+      ]
+    },
+    "original_raw_response": "docs/S3-simplified-mvp/experiments/sol-scope-override-final-validation/live-01/cat-mixed-mini-raw.json",
+    "original_raw_sha256": "bab4eeee2c575a81a356fb92e08293b187a15833ddf6b580911b4694dc4e7df2",
+    "diff": [
+      {
+        "path": "/links/0/role",
+        "before": "partial",
+        "after": "direct"
+      }
+    ],
+    "source": {
+      "id": "0000018230-26-000008-live-p0322",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Sources of funds"
+      ],
+      "text": "We generate significant capital resources from operating activities, which are the primary source of funding for our MP&E operations. Funding for these businesses is also available from commercial paper and long-term debt issuances. Financial Products’ operations are funded primarily from commercial paper, term debt issuances and collections from its existing portfolio. During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024. In addition, MP&E invests in available-for-sale debt securities and bank time deposits that are considered highly liquid and are available for current operations. These MP&E securities were $1.230 billion as of December 31, 2025 and are included in Prepaid expenses and other current assets and Other assets in the Consolidated Statement of Financial Position. We intend to maintain a strong cash and liquidity position."
+    },
+    "comparison_period": {
+      "current_end": "2025-12-31",
+      "prior_end": "2024-12-31"
+    },
+    "python_scope_probe": {
+      "input_role": "direct",
+      "role": null,
+      "reason": "unconfirmed_financial_scope",
+      "unmapped_local_scope_rule_matched": false
+    },
+    "original_baseline": {
+      "mini_requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+      },
+      "baseline_scope_role": null,
+      "routing_flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "baseline_b2_not_executed_in_isolated_test": false,
+      "objective_valid_nominations": [
+        {
+          "index": 1,
+          "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+          "support": "partial",
+          "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+          "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+        }
+      ],
+      "python_scope_checks": [
+        {
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "scope_conflict": false,
+          "prior_period_only": false,
+          "span": {
+            "index": 1,
+            "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+            "support": "partial",
+            "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+            "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+          }
+        }
+      ],
+      "eligible_span": null
+    },
+    "injected_baseline": {
+      "mini_requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+      },
+      "baseline_scope_role": null,
+      "routing_flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "baseline_b2_not_executed_in_isolated_test": false,
+      "objective_valid_nominations": [
+        {
+          "index": 1,
+          "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+          "support": "direct",
+          "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+          "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+        }
+      ],
+      "python_scope_checks": [
+        {
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "scope_conflict": false,
+          "prior_period_only": false,
+          "span": {
+            "index": 1,
+            "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+            "support": "direct",
+            "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+            "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+          }
+        }
+      ],
+      "eligible_span": {
+        "index": 1,
+        "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+        "support": "direct",
+        "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+        "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+      }
+    },
+    "override_scope_role": null,
+    "entered_override": false,
+    "sol_eligible": true,
+    "intercept_stage": "pending_sol"
+  }
+}

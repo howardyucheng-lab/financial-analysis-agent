@@ -9,12 +9,14 @@ import time
 from dataclasses import asdict, replace
 from datetime import date
 from s3_debt import DEBT_MAPPING, discover_labels, approved_labels, financing, structured_financing, calculate
+from s3_scope import authorization_role, filing_scope_definitions, investigation_scope, ocf_direction
 from fiscal_metadata import cover, resolve, select_prior
 from s3_reconciliation import reconciliation, validate_facts
-from s3_concept_discovery import process as process_concept_candidates, approved_missing_facts
+from s3_concept_discovery import process as process_concept_candidates, approved_missing_facts, verified_revenue_fallback
 from s3_r1_mapping import INPUTS as SIX_R1_INPUTS, build as build_six_r1
 from s3_delivery_report import generate as generate_report
 from pathlib import Path
+from types import SimpleNamespace
 from textwrap import wrap
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -110,15 +112,125 @@ def fetch(args,out):
             dump(out/"download.json",stats)
     return filings
 
+def section_heading(node, text):
+    """Return an observed heading level and label when the markup supports it."""
+    if not text or node.find_parent("a") or node.find("a", href=True):
+        return None
+    if re.fullmatch(r"h[1-6]",node.name):
+        return int(node.name[1]),text
+    if len(text)>150 or re.fullmatch(r"\d+|Table of Contents",text,re.I):
+        return None
+    spans=[s for s in node.find_all(["span","b","strong"]) if s.get_text(strip=True)]
+    if not spans or not all(s.name in {"b","strong"} or
+                            re.search(r"font-weight:\s*(?:bold|[7-9]00)\b",s.get("style",""),re.I)
+                            for s in spans):
+        return None
+    if re.match(r"^Item\s+\d+[A-Z]?\.",text,re.I):
+        if re.match(r"^Item\s+7\.\s*Management.s Discussion and Analysis",text,re.I):
+            return 1,"Item 7. MD&A"
+        return 1,text
+    if text.isupper() and re.search(r"[A-Z]{3}",text):
+        return 2,text
+    if len(text.split())<=12 and not text.endswith((".",":",";")):
+        return 3,text
+    return None
+
+def toc_heading_paths(tree):
+    """Use verified internal index links and indentation when a filing supplies them."""
+    ids={node.get("id") for node in tree.find_all(attrs={"id":True})}
+    occurrences={}
+    def key(text):
+        return " ".join(re.findall(r"\w+",text.casefold()))
+    def indentation(cell):
+        style=cell.get("style","")
+        explicit=re.search(r"(?:^|;)\s*padding-left\s*:\s*([\d.]+)(pt|px)",style,re.I)
+        if explicit:return float(explicit.group(1)),explicit.group(2).lower()
+        shorthand=re.search(r"(?:^|;)\s*padding\s*:\s*([^;]+)",style,re.I)
+        if not shorthand:return None
+        values=re.findall(r"([\d.]+)(pt|px)",shorthand.group(1),re.I)
+        if len(values) not in (1,2,3,4):return None
+        value=values[3] if len(values)==4 else values[1] if len(values)>1 else values[0]
+        return float(value[0]),value[1].lower()
+    for table in tree.find_all("table"):
+        rows=[];linked=0;units=set();depths=set()
+        for tr in table.find_all("tr"):
+            if tr.find_parent("table") is not table:continue
+            cells=tr.find_all(["td","th"],recursive=False)
+            if len(cells)<2:continue
+            label=" ".join(cells[0].get_text(" ",strip=True).split())
+            indent=indentation(cells[0])
+            if not label or len(label)>150 or len(label.split())>12 or indent is None:continue
+            link=tr.find("a",href=re.compile(r"^#"))
+            target=link.get("href","")[1:] if link else ""
+            valid=bool(link and target in ids and re.fullmatch(r"\d+",link.get_text(strip=True)))
+            if link and not valid:continue
+            rows.append((label,indent[0],target if valid else None));units.add(indent[1]);depths.add(indent[0]);linked+=int(valid)
+        # Avoid treating ordinary numeric tables as a hierarchy index.
+        if linked<5 or len(depths)<2 or len(units)!=1:continue
+        stack=[]
+        for label,indent,target in rows:
+            while stack and stack[-1][0]>=indent:stack.pop()
+            stack.append((indent,label))
+            # Unlinked entries are retained only as observed parents, not matched headings.
+            if target:
+                occurrences.setdefault(target,set()).add((key(label),tuple(x[1] for x in stack)))
+    return {target:next(iter(entries)) for target,entries in occurrences.items() if len(entries)==1}
+
+def indexed_heading_path(node,text,toc_paths):
+    """Require the source's actual nearby target anchor, not just a repeated title."""
+    label=" ".join(re.findall(r"\w+",text.casefold()))
+    for candidate in [node,*node.find_all(attrs={"id":True})]:
+        entry=toc_paths.get(candidate.get("id"))
+        if entry and entry[0]==label:return list(entry[1])
+    for candidate in node.find_all_previous(limit=20):
+        entry=toc_paths.get(candidate.get("id"))
+        if entry and entry[0]==label:return list(entry[1])
+        # An earlier identical heading owns its anchor; do not reuse it.
+        if (candidate.name in {"p","div","h1","h2","h3","h4","h5","h6"}
+                and not candidate.find(["p","div","table"])
+                and " ".join(re.findall(r"\w+",candidate.get_text().casefold()))==label):
+            return None
+    return None
+
+def italic_heading(node):
+    spans=[s for s in node.find_all(["span","b","strong","i","em"]) if s.get_text(strip=True)]
+    return bool(spans) and all(s.name in {"i","em"} or re.search(r"font-style\s*:\s*italic",s.get("style",""),re.I) for s in spans)
+
+
 def paragraphs(html,filing):
     tree=BeautifulSoup(html,"html.parser")
     out=[]
-    for node in tree.find_all(["p","div"]):
+    headings={}
+    toc_paths=toc_heading_paths(tree)
+    active_toc_depth=None
+    for node in tree.find_all(["p","div","h1","h2","h3","h4","h5","h6"]):
         if node.find_parent(["table","ix:header","ix:hidden","script","style"]) or node.find(["p","div","table"]):
             continue
         text=" ".join(node.get_text().split())
+        heading=section_heading(node,text)
+        if heading:
+            level,label=heading
+            toc_path=indexed_heading_path(node,text,toc_paths)
+            if level==1:
+                headings={1:label}
+                active_toc_depth=None
+            elif toc_path and 1 in headings:
+                headings={1:headings[1]}
+                for index,part in enumerate(toc_path,2):headings[index]=part
+                active_toc_depth=max(headings)
+            else:
+                # A reliably italic, non-index heading may be a child of the current indexed section.
+                if active_toc_depth is not None and level==3 and italic_heading(node):
+                    level=active_toc_depth+1
+                else:
+                    active_toc_depth=None
+                headings={k:v for k,v in headings.items() if k<level}
+                headings[level]=label
+        if node.name not in {"p","div"}:
+            continue
         for part in wrap(text,1800,break_on_hyphens=False) if len(text.split())>=7 else []:
-            out.append({"id":f"{filing['accession']}-live-p{len(out)+1:04d}","text":part,**filing})
+            out.append({"id":f"{filing['accession']}-live-p{len(out)+1:04d}","text":part,**filing,
+                        "section_path":list(headings.values())})
     return out
 
 def embed(client,texts,record):
@@ -160,27 +272,23 @@ def prior_only_disclosure(text, fiscal_metadata):
     return mentions(prior) and not mentions(target)
 
 
-def run_question(qid,question,company,docs,vectors,client,args,rec):
+def question_context(qid,question,company,docs,vectors,client,args,rec):
+    return SimpleNamespace(qid=qid,question=question,company=company,docs=docs,vectors=vectors,
+                           client=client,args=args,rec=rec,failed_evaluation=False)
+
+
+def question_r1(ctx):
+    qid=ctx.qid
+    question=ctx.question
+    company=ctx.company
+    args=ctx.args
+    rec=ctx.rec
+    scope_definitions=company.get("financial_scope_definitions",{})
+    target_scope=investigation_scope(question,scope_definitions)
+    rec["target_financial_scope"]=target_scope
+    ctx.scope_definitions=scope_definitions
+    ctx.target_scope=target_scope
     if qid == "Q_OCF_003":
-        reqs=[
-            {"requirement_id":"R1","description":"Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period."},
-            {"requirement_id":"R2","description":"Identify the original statement's reconciliation items and reconcile them to operating cash flow."}]
-        data=company["cash_flow_reconciliation"]
-        rows=data.get("rows",[]) if data["status"]=="verified" else []
-        sources=[{"id":r["evidence_id"],"text":r["label"]+": "+r["value"]+" USD",
-                  "source_url":r["source_url"]} for r in rows]
-        evaluations=[{"requirement_id":q["requirement_id"],"status":"supported" if rows else "not_evaluated",
-                      "evidence_ids":[r["evidence_id"] for r in rows],
-                      "reason":data["reason"]} for q in reqs]
-        registry=validate_and_register_requirements(reqs,evaluations,{r["id"] for r in sources})
-        for item in registry["unconfirmed"]:
-            item["category"]="data_unavailable"
-        metrics=[{"kind":"financial_metric","metric_id":r["evidence_id"],"label":r["label"],
-                  "value":r["value"],"unit":r["unit"],"period":r["period_end"],"period_start":r["period_start"],
-                  "accounting_basis":"consolidated cash flow reconciliation","evidence_ids":[r["evidence_id"]],
-                  "source_urls":[r["source_url"]]} for r in rows]
-        rec.update(registry=registry,financial_metrics=metrics,evidence=sources,claims=[],
-                   information_gaps=registry["unconfirmed"],reconciliation=data)
         return
     reqs=question.get("required_evidence") or [
         {"requirement_id":"R1","description":"Verify the financial inputs needed for this question."},
@@ -212,7 +320,57 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
         derived=None
     numeric=({"items":mapped["metrics"]} if mapped is not None else
              adapter.numeric_summary(rows,[r["evidence_id"] for r in rows],r1_gaps,derived))
+    if target_scope!="consolidated":
+        rec["out_of_scope_financial_metrics"]=numeric["items"]
+        numeric={"items":[]}
+        if mapped is not None:
+            mapped={**mapped,"evidence":[],"reconciliation":None}
+        rows=[]
+        r1_status="Unresolved"
+        r1_gaps=["Verified financial values for the requested scope are unavailable."]
     rec["r1_seconds"]=time.perf_counter()-start
+    ctx.reqs=reqs
+    ctx.r2=r2
+    ctx.mapped=mapped
+    ctx.has_mapping=has_mapping
+    ctx.rows=rows
+    ctx.r1_gaps=r1_gaps
+    ctx.r1_status=r1_status
+    ctx.numeric=numeric
+
+
+def question_objective_reconciliation(ctx):
+    company=ctx.company
+    rec=ctx.rec
+    reqs=[
+        {"requirement_id":"R1","description":"Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period."},
+        {"requirement_id":"R2","description":"Identify the original statement's reconciliation items and reconcile them to operating cash flow."}]
+    data=company["cash_flow_reconciliation"]
+    rows=data.get("rows",[]) if data["status"]=="verified" else []
+    sources=[{"id":r["evidence_id"],"text":r["label"]+": "+r["value"]+" USD",
+              "source_url":r["source_url"]} for r in rows]
+    evaluations=[{"requirement_id":q["requirement_id"],"status":"supported" if rows else "not_evaluated",
+                  "evidence_ids":[r["evidence_id"] for r in rows],
+                  "reason":data["reason"]} for q in reqs]
+    registry=validate_and_register_requirements(reqs,evaluations,{r["id"] for r in sources})
+    for item in registry["unconfirmed"]:
+        item["category"]="data_unavailable"
+    metrics=[{"kind":"financial_metric","metric_id":r["evidence_id"],"label":r["label"],
+              "value":r["value"],"unit":r["unit"],"period":r["period_end"],"period_start":r["period_start"],
+              "accounting_basis":"consolidated cash flow reconciliation","evidence_ids":[r["evidence_id"]],
+              "source_urls":[r["source_url"]]} for r in rows]
+    rec.update(registry=registry,financial_metrics=metrics,evidence=sources,claims=[],
+               information_gaps=registry["unconfirmed"],reconciliation=data)
+
+
+def question_retrieval(ctx):
+    args=ctx.args
+    question=ctx.question
+    docs=ctx.docs
+    vectors=ctx.vectors
+    client=ctx.client
+    rows=ctx.rows
+    rec=ctx.rec
     fy_info=args.fiscal_metadata["target"]
     query_text=question["question"]
     if fy_info["status"] == "verified":
@@ -228,6 +386,17 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
     ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=15)
     candidates=[r["passage"] for r in ranked]
     rec.update(retrieval_seconds=time.perf_counter()-start,candidates=candidates,structured_rows=rows)
+    ctx.candidates=candidates
+
+
+def question_review_setup(ctx):
+    r2=ctx.r2
+    qid=ctx.qid
+    rows=ctx.rows
+    r1_status=ctx.r1_status
+    question=ctx.question
+    candidates=ctx.candidates
+    rec=ctx.rec
     descriptions=r2["description"]
     links=[]; causes={}; reason=descriptions
     status="unresolved"
@@ -235,39 +404,113 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
         status="supported"
         reason="Original consolidated balance-sheet rows and reporting date verified."
     elif qid not in {"Q_CA_001","Q_CL_001"}:
-        inputs={"question":question["question"],"required_evidence":[r2],"passages":[{"index":i,"section":s.get("section",""),"text":s["text"]} for i,s in enumerate(candidates,1)]}
+        inputs={"question":question["question"],"required_evidence":[r2],"passages":[
+            {"index":i,"section":s.get("section",""),"text":s["text"],"section_path":s.get("section_path",[])}
+            for i,s in enumerate(candidates,1)]}
         rec["mini_input"]=inputs
-        try:
-            mini=invoke(MINI,"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
-            rec["mini"]["parsed"]=mini
-            m,=[r for r in mini["requirement_evaluations"] if r["requirement_id"]=="R2"]
-            status=m["status"]; reason=m["reason"]
-            filtered=[l for l in mini["links"] if l["requirement_id"]=="R2"]
-            rec["routing"]=router.flags(descriptions,m,filtered)
-            links=cause_links({**m,"passages":mini["passages"]},filtered,len(candidates))
-            if rec["routing"]["T2"] or rec["routing"]["T3"]:
-                payload={"requirement":descriptions,"passages":inputs["passages"],"mini":m}
-                rec["sol_input"]=payload
-                sol=invoke(SOL,"medium",5200,semantic.Review,semantic.prompt,payload,rec.setdefault("sol",{}))
-                rec["sol"]["parsed"]=sol
-                status,reason=sol["status"],sol["reason"]
-                links=[{**l,"limitation":"Scope: "+l["basis"]} for l in sol["claims"] if l["period_matches"]]
-            status,allowed=router.objective(status,links,candidates)
-            excluded=[]
-            for l in allowed:
-                source=candidates[l["index"]-1]
-                if prior_only_disclosure(l["quote"],args.fiscal_metadata):
-                    excluded.append(source["id"])
-                    continue
-                causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(l)
-            if excluded:
-                rec["prior_period_excluded_evidence"]=excluded
-                status="partial" if causes else "unresolved"
-                reason="Prior-period-only disclosures were excluded from this requirement."
-        except Exception as err:
-            rec["evaluation_error"]=f"{type(err).__name__}: {str(err)[:250]}"
-            status="unresolved"
-            causes={}
+        ctx.inputs=inputs
+    ctx.descriptions=descriptions
+    ctx.status=status
+    ctx.reason=reason
+    ctx.links=links
+    ctx.causes=causes
+
+
+def question_mini(ctx):
+    candidates=ctx.candidates
+    inputs=ctx.inputs
+    rec=ctx.rec
+    descriptions=ctx.descriptions
+    mini=invoke(MINI,"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
+    rec["mini"]["parsed"]=mini
+    m,=[r for r in mini["requirement_evaluations"] if r["requirement_id"]=="R2"]
+    status=m["status"]; reason=m["reason"]
+    filtered=[l for l in mini["links"] if l["requirement_id"]=="R2"]
+    rec["routing"]=router.flags(descriptions,m,filtered)
+    links=cause_links({**m,"passages":mini["passages"]},filtered,len(candidates))
+    ctx.m=m
+    ctx.status=status
+    ctx.reason=reason
+    ctx.links=links
+
+
+def question_sol(ctx):
+    descriptions=ctx.descriptions
+    inputs=ctx.inputs
+    m=ctx.m
+    rec=ctx.rec
+    payload={"requirement":descriptions,"passages":inputs["passages"],"mini":m}
+    rec["sol_input"]=payload
+    sol=invoke(SOL,"medium",5200,semantic.Review,semantic.prompt,payload,rec.setdefault("sol",{}))
+    rec["sol"]["parsed"]=sol
+    status,reason=sol["status"],sol["reason"]
+    links=[{**l,"limitation":"Scope: "+l["basis"]} for l in sol["claims"] if l["period_matches"]]
+    ctx.status=status
+    ctx.reason=reason
+    ctx.links=links
+
+
+def question_authorization(ctx):
+    status=ctx.status
+    links=ctx.links
+    candidates=ctx.candidates
+    args=ctx.args
+    scope_definitions=ctx.scope_definitions
+    target_scope=ctx.target_scope
+    qid=ctx.qid
+    rec=ctx.rec
+    causes=ctx.causes
+    reason=ctx.reason
+    status,allowed=router.objective(status,links,candidates)
+    excluded=[]
+    scope_review=[]
+    for l in allowed:
+        source=candidates[l["index"]-1]
+        if prior_only_disclosure(l["quote"],args.fiscal_metadata):
+            excluded.append(source["id"])
+            continue
+        role,scope_reason=authorization_role(source,l,target_scope,scope_definitions,
+            regional_revenue=qid=="Q_REV_001")
+        scope_review.append({"id":source["id"],"role":role,"reason":scope_reason,
+            "quote":l["quote"],"section_path":source.get("section_path",[]),"source_url":source["source_url"]})
+        if role:
+            approved={**l,"support":role,"financial_scope_check":scope_reason}
+            causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(approved)
+    rec["scope_authorization"]=scope_review
+    if qid=="Q_OCF_001":
+        directions={ocf_direction(x["quote"]) for x in scope_review if x["role"]}
+        if {1,-1} <= directions:
+            causes.clear()
+            for item in scope_review:
+                if item["role"]:
+                    item.update(role=None,reason="conflicting_ocf_direction")
+    if excluded:
+        rec["prior_period_excluded_evidence"]=excluded
+        status="partial" if causes else "unresolved"
+        reason="Prior-period-only disclosures were excluded from this requirement."
+    if scope_review and not causes:
+        status="unresolved"
+    elif causes and not any(x["role"]=="direct" for x in scope_review):
+        status="partial"
+    if any(x["role"]!= "direct" for x in scope_review) and causes:
+        reason="Only evidence within its verified financial scope is authorized."
+    ctx.status=status
+    ctx.reason=reason
+    ctx.causes=causes
+
+
+def question_registry(ctx):
+    has_mapping=ctx.has_mapping
+    causes=ctx.causes
+    status=ctx.status
+    reason=ctx.reason
+    rec=ctx.rec
+    mapped=ctx.mapped
+    rows=ctx.rows
+    r1_status=ctx.r1_status
+    qid=ctx.qid
+    descriptions=ctx.descriptions
+    r1_gaps=ctx.r1_gaps
     if not has_mapping and causes:
         rec["candidate_evidence_pending_review"]=causes
         causes={}
@@ -283,6 +526,8 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
     evidence=numerical_sources+body
     if "evaluation_error" in rec:
         gap_reason = "The evidence evaluation failed; the requirement remains unconfirmed. " + descriptions
+    elif any(x["role"] is None for x in rec.get("scope_authorization",[])):
+        gap_reason = "No retrieved disclosure could be confirmed for the requested financial scope. " + descriptions
     else:
         gap_reason = "The evidence retrieved so far is insufficient to confirm this requirement. " + descriptions
     if status == "partial":
@@ -292,6 +537,21 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
        "evidence_ids":r1_ids,"reason":"; ".join(r1_gaps) or "Verified original financial rows."},
       {"requirement_id":"R2","status":status if status in {"supported","partial"} else "unsupported",
        "evidence_ids":r2_ids,"reason":reason if status in {"supported","partial"} else gap_reason}]
+    ctx.causes=causes
+    ctx.status=status
+    ctx.r1_ids=r1_ids
+    ctx.evidence=evidence
+    ctx.evaluations=evaluations
+
+
+def question_reconciliation(ctx):
+    reqs=ctx.reqs
+    qid=ctx.qid
+    mapped=ctx.mapped
+    evidence=ctx.evidence
+    rec=ctx.rec
+    evaluations=ctx.evaluations
+    r1_ids=ctx.r1_ids
     for req in reqs:
         if qid=="Q_DEBT_001" and req["requirement_id"]=="R3":
             bridge=mapped.get("reconciliation")
@@ -304,6 +564,18 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
         elif req["requirement_id"] not in {"R1","R2"}:
             evaluations.append({"requirement_id":req["requirement_id"],"status":"not_evaluated",
                                 "evidence_ids":[],"reason":"This requirement is not yet implemented."})
+
+
+def question_registry_finalize(ctx):
+    reqs=ctx.reqs
+    evaluations=ctx.evaluations
+    evidence=ctx.evidence
+    qid=ctx.qid
+    mapped=ctx.mapped
+    r1_status=ctx.r1_status
+    has_mapping=ctx.has_mapping
+    rec=ctx.rec
+    numeric=ctx.numeric
     registry=validate_and_register_requirements(reqs,evaluations,{x["id"] for x in evidence})
     for item in registry["unconfirmed"]:
         rid=item["requirement_id"]
@@ -321,8 +593,19 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
             item["category"]="evidence_insufficient"
     rec.update(registry=registry,financial_metrics=numeric["items"],evidence=evidence,claims=[])
     rec["information_gaps"]=registry["unconfirmed"]
-    if not causes:
-        return
+    ctx.registry=registry
+
+
+def question_final(ctx):
+    args=ctx.args
+    question=ctx.question
+    numeric=ctx.numeric
+    evidence=ctx.evidence
+    registry=ctx.registry
+    r1_ids=ctx.r1_ids
+    status=ctx.status
+    causes=ctx.causes
+    rec=ctx.rec
     timing=args.fiscal_metadata
     payload={"question":question["question"],"financial_context":numeric["items"],"evidence":evidence,
              "comparison_period":timing,"question_sufficiency":registry,
@@ -338,7 +621,41 @@ def run_question(qid,question,company,docs,vectors,client,args,rec):
     rec["claims"]=parsed.model_dump()["claims"]
     rec["open_questions"]=parsed.open_questions
 
-def main():
+
+
+def question_evaluation(stage, ctx):
+    try:
+        stage(ctx)
+    except Exception as err:
+        ctx.rec["evaluation_error"]=f"{type(err).__name__}: {str(err)[:250]}"
+        ctx.status="unresolved"
+        ctx.causes={}
+        ctx.failed_evaluation=True
+
+
+def run_question(qid,question,company,docs,vectors,client,args,rec):
+    from s3_workflow.routing import objective_reconciliation, review_route, needs_sol, needs_final
+    ctx=question_context(qid,question,company,docs,vectors,client,args,rec)
+    question_r1(ctx)
+    if objective_reconciliation(ctx):
+        question_objective_reconciliation(ctx)
+        return
+    question_retrieval(ctx)
+    question_review_setup(ctx)
+    if review_route(ctx)=="mini":
+        question_evaluation(question_mini,ctx)
+        if needs_sol(ctx):
+            question_evaluation(question_sol,ctx)
+        if not ctx.failed_evaluation:
+            question_evaluation(question_authorization,ctx)
+    question_registry(ctx)
+    question_reconciliation(ctx)
+    question_registry_finalize(ctx)
+    if needs_final(ctx):
+        question_final(ctx)
+
+
+def parse_arguments(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ("ticker","accession","stem","filed","current","prior"):
         parser.add_argument("--"+key,required=True)
@@ -348,18 +665,33 @@ def main():
     parser.add_argument("--questions",nargs="+",choices=sorted(set(structured.QUESTIONS)|set(SIX_R1_INPUTS)|{"Q_DEBT_001"}))
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--concept-mappings",type=Path,help="Reviewed mapping records scoped to their filing and period")
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     if not (re.fullmatch("[A-Z0-9.-]+",args.ticker) and args.ticker not in {".",".."} and
             re.fullmatch("[0-9]{10}-[0-9]{2}-[0-9]{6}",args.accession) and re.fullmatch("[a-z0-9-]+",args.stem)):
         parser.error("Invalid SEC identifiers")
     if not date.fromisoformat(args.prior)<date.fromisoformat(args.current)<=date.fromisoformat(args.filed):
         parser.error("Invalid reporting periods")
+    return args
+
+
+def company_context(args):
+    return SimpleNamespace(args=args, out=args.output)
+
+
+def company_acquisition(ctx):
+    args=ctx.args
     load_dotenv(ROOT/".env")
     out=args.output
     out.mkdir(parents=True,exist_ok=False)
     dump(out/"settings.json",vars(args))
     fetch(args,out)
-    start=time.perf_counter()
+    ctx.start=time.perf_counter()
+    ctx.out=out
+
+
+def company_validation(ctx):
+    args=ctx.args
+    out=ctx.out
     spec=(args.cik,args.accession,args.stem,args.filed,args.current,args.prior)
     company=structured.run_company(out,args.ticker,spec)
     company["requirements"]=structured.evaluate(company)
@@ -405,9 +737,11 @@ def main():
                             starts.append(fact["period_start"])
     dump(out/"fiscal-metadata.json",args.fiscal_metadata)
     dump(out/"structured.json",company)
-    selection=None
+    ctx.company=company
     automatic=args.questions is None
-    if automatic or any(q in SIX_R1_INPUTS or q=="Q_DEBT_001" for q in args.questions):
+    ctx.automatic=automatic
+    ctx.should_screen=automatic or any(q in SIX_R1_INPUTS or q=="Q_DEBT_001" for q in args.questions)
+    if ctx.should_screen:
         years=(int(args.prior[:4]),int(args.current[:4]))
         if years[0] >= years[1]:
             raise ValueError("Screening requires distinct period-end calendar years")
@@ -435,13 +769,17 @@ def main():
         legacy_mappings=[r for r in mappings if r.get("discovery_path")!="label"]
         missing_keys=[(m.name,end) for m in imported.missing for end in period_map if end.startswith(str(m.fiscal_year))]
         html=(out/f"{args.ticker}.html").read_bytes()
-        label_candidates,label_issues=discover_labels(html,company,missing_keys,structured)
         extra_facts, approved_issues=approved_missing_facts(legacy_mappings,selected_facts,facts_data,args.ticker,
             args.cik,args.accession,args.filed,period_map,company["filing"]["source_url"])
         selected_facts.extend(extra_facts)
+        fallback_revenue=verified_revenue_fallback(company,selected_facts,period_map,listings["0"]["title"])
+        selected_facts.extend(fallback_revenue)
         selected_facts, original_mismatches, discovered=process_concept_candidates(
-            (out/f"{args.ticker}.html").read_bytes(),args.cik,selected_facts,structured,
+            html,args.cik,selected_facts,structured,
             company["filing"]["source_url"],facts_data,legacy_mappings)
+        recovered_revenue={(fact.name,fact.period_end) for fact in selected_facts if fallback_revenue and fact.name=="revenue"}
+        label_candidates,label_issues=discover_labels(
+            html,company,[key for key in missing_keys if key not in recovered_revenue],structured)
         selected_facts.extend(approved_labels(label_candidates,mappings,company,period_map,label_issues))
         company["debt_financing"]=(structured_financing(html,company,facts_data,args.current,structured)
             or financing(html,period_map[args.current]["fiscal_year"],company["filing"]["source_url"]))
@@ -455,41 +793,105 @@ def main():
         dump(out/"pending_concept_mappings.json",mappings+[x for x in discovered if x["candidate_id"] not in existing_ids])
         company["validated_facts"]=[asdict(f) for f in selected_facts]
         dump(out/"structured.json",company)
-        prior_fy=period_map[args.prior]["fiscal_year"]
-        current_fy=period_map[args.current]["fiscal_year"]
-        screening=screen_with_details(selected_facts,args.ticker,prior_fy,current_fy)
+        ctx.period_map=period_map
+        ctx.selected_facts=selected_facts
+        ctx.imported=imported
+        ctx.exclusions=exclusions
+        ctx.original_mismatches=original_mismatches
+        ctx.recovered_revenue=recovered_revenue
+
+
+def company_screening(ctx):
+    args=ctx.args
+    if not ctx.should_screen:
+        return
+    period_map=ctx.period_map
+    selected_facts=ctx.selected_facts
+    prior_fy=period_map[args.prior]["fiscal_year"]
+    current_fy=period_map[args.current]["fiscal_year"]
+    screening=screen_with_details(selected_facts,args.ticker,prior_fy,current_fy)
+    ctx.screening=screening
+
+
+def company_selection(ctx):
+    args=ctx.args
+    out=ctx.out
+    start=ctx.start
+    selection=None
+    if ctx.should_screen:
+        automatic=ctx.automatic
+        period_map=ctx.period_map
+        selected_facts=ctx.selected_facts
+        imported=ctx.imported
+        exclusions=ctx.exclusions
+        original_mismatches=ctx.original_mismatches
+        recovered_revenue=ctx.recovered_revenue
+        screening=ctx.screening
         question_bank=json.loads((EX.parent/"question-bank-s3-draft.json").read_text(encoding="utf8"))
         selection=build_s3_question_selection(screening,question_bank) if automatic else None
         dump(out/"screening.json",{"screening":screening,"selection":selection,"selected_facts":[asdict(f) for f in selected_facts],
              "source":"SEC Company Facts selected for the same 10-K, dates and matched to original consolidated iXBRL",
              "excluded_facts":exclusions,"original_mismatches":original_mismatches,
-             "missing":[asdict(m) for m in imported.missing]})
+             "missing":[asdict(m) for m in imported.missing if not any(
+                 (m.name,end) in recovered_revenue for end in period_map if end.startswith(str(m.fiscal_year)))]})
         if automatic:
             args.questions=[q["question_id"] for q in selection["questions"]]
     dump(out/"selection.json",selection if selection is not None else {"mode":"fixed","questions":args.questions})
     info={"structured_seconds":time.perf_counter()-start}
     dump(out/"run.json",info)
-    if not args.questions:
-        generate_report(out)
-        return
-    docs=paragraphs((out/f"{args.ticker}.html").read_text(encoding="utf-8-sig"),company["filing"])
+    ctx.info=info
+
+
+def company_index(ctx):
+    args=ctx.args
+    out=ctx.out
+    company=ctx.company
+    info=ctx.info
+    source_html=(out/f"{args.ticker}.html").read_text(encoding="utf-8-sig")
+    company["financial_scope_definitions"]=filing_scope_definitions(source_html)
+    dump(out/"structured.json",company)
+    docs=paragraphs(source_html,company["filing"])
     bank=json.loads((EX.parent/"question-bank-s3-draft.json").read_text(encoding="utf8"))["questions"]
     client=OpenAI(timeout=60,max_retries=0)
     vectors=embed(client,[d["text"] for d in docs],info.setdefault("filing_embeddings",{}))
     info["passages"]=len(docs)
     dump(out/"run.json",info)
+    ctx.docs=docs
+    ctx.bank=bank
+    ctx.client=client
+    ctx.vectors=vectors
+
+
+
+def company_collect(ctx,qid,r):
+    out=ctx.out
+    dump(out/(qid+".json"),r)
+    print(qid,r["status"],r.get("error",r.get("evaluation_error","")),flush=True)
+
+
+def main(argv=None):
+    ctx=company_context(parse_arguments(argv))
+    company_acquisition(ctx)
+    company_validation(ctx)
+    company_screening(ctx)
+    company_selection(ctx)
+    if not ctx.args.questions:
+        generate_report(ctx.out)
+        return
+    company_index(ctx)
     had_error=False
-    for qid in args.questions:
+    for qid in ctx.args.questions:
         r={}
         try:
-            run_question(qid,bank[qid],company,docs,vectors,client,args,r)
+            run_question(qid,ctx.bank[qid],ctx.company,ctx.docs,ctx.vectors,ctx.client,ctx.args,r)
             r["status"]="partial_execution" if "evaluation_error" in r else "completed"
         except Exception as err:
             r.update(status="error",error=f"{type(err).__name__}: {err}")
         had_error |= r["status"]!="completed"
-        dump(out/(qid+".json"),r)
-        print(qid,r["status"],r.get("error",r.get("evaluation_error","")),flush=True)
-    generate_report(out)
+        company_collect(ctx,qid,r)
+    generate_report(ctx.out)
     if had_error:
         raise SystemExit(1)
+
+
 if __name__=="__main__": main()

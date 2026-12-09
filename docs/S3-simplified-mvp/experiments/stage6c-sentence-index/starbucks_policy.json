@@ -1,0 +1,140 @@
+{
+  "payload": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Note 1 / Inventories",
+        "sentences": [
+          {
+            "sentence": 1,
+            "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. "
+          },
+          {
+            "sentence": 2,
+            "text": "We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. "
+          },
+          {
+            "sentence": 3,
+            "text": "Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. "
+          },
+          {
+            "sentence": 4,
+            "text": "As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+          }
+        ]
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Select the minimal sufficient CONTIGUOUS sentence range by returning its\nstart_sentence and end_sentence numbers. Preserve the financial object, causal\nrelationship, direction, grouped objects, offsets and qualifiers. Include an\nimmediately preceding sentence when needed for an antecedent or period.\nDo not recreate the quote as text. Use the numbered sentences provided. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. For the\nrequirement, cite direct or partial links only. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.",
+  "source": {
+    "ticker": "SBUX",
+    "filing_date": "2025-11-14",
+    "accession": "0000829224-25-000114",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+    "id": "0000829224-25-000114-p0648",
+    "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+    "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+  },
+  "id_by_index": {
+    "1": "0000829224-25-000114-p0648"
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"The passage is the inventory accounting note and includes management's explanation of inventory reserves/basis, which is the closest disclosure tied to inventory balance measurement.\",\"limitation\":\"It explains reserves and measurement basis, not a period-over-period change in total ending inventory.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[1],\"reason\":\"Management discloses inventory measurement policy and reserve methodology, but does not explain the change in total ending inventory during the period.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"inventory_policy\",\"role\":\"partial\",\"start_sentence\":1,\"end_sentence\":4,\"limitation\":\"Provides inventory measurement and reserve basis only; no direct explanation of the period change in ending inventory balances.\"}]}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 853,
+      "total_tokens": 1043,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2shPbcoe3ZsCndxVKHwqnqs5Xgr",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 853,
+    "output_tokens": 190,
+    "total_tokens": 1043,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "The passage is the inventory accounting note and includes management's explanation of inventory reserves/basis, which is the closest disclosure tied to inventory balance measurement.",
+        "limitation": "It explains reserves and measurement basis, not a period-over-period change in total ending inventory."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "Management discloses inventory measurement policy and reserve methodology, but does not explain the change in total ending inventory during the period."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "inventory_policy",
+        "role": "partial",
+        "start_sentence": 1,
+        "end_sentence": 4,
+        "limitation": "Provides inventory measurement and reserve basis only; no direct explanation of the period change in ending inventory balances.",
+        "source_quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+      }
+    ]
+  },
+  "sentence_offsets": [
+    [
+      0,
+      101
+    ],
+    [
+      101,
+      232
+    ],
+    [
+      232,
+      373
+    ],
+    [
+      373,
+      493
+    ]
+  ],
+  "seconds": 1.6333713000640273
+}

@@ -1,0 +1,169 @@
+{
+  "before": {
+    "claims": [
+      {
+        "kind": "reported",
+        "claim": "Consolidated total net sales increased to $416.161 billion in fiscal 2025 from $391.035 billion in fiscal 2024, a year-over-year increase of about 6.4%.",
+        "evidence_ids": [
+          "0000320193-25-000079-t0023-r007"
+        ]
+      },
+      {
+        "kind": "reported",
+        "claim": "Management explained that the fiscal 2025 revenue change was driven by the company’s Americas segment, where net sales increased primarily due to higher net sales of iPhone and Services, partially offset by an unfavorable year-over-year impact from weaker foreign currencies relative to the U.S. dollar.",
+        "evidence_ids": [
+          "0000320193-25-000079-p0287"
+        ]
+      },
+      {
+        "kind": "reported",
+        "claim": "Management also disclosed that fiscal 2025 net sales were subject to volatility and downward pressure from factors including pricing pressures, competition, demand stimulation challenges, compressed product life cycles, supply shortages, foreign exchange fluctuations, inflation, tariffs and other trade restrictions, and new products or services with lower profit margins.",
+        "evidence_ids": [
+          "0000320193-25-000079-p0203"
+        ]
+      }
+    ],
+    "information_gaps": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "partial",
+        "reason": "R2 remains incomplete: Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "python_issues": []
+      }
+    ],
+    "open_questions": [
+      "The filing passages provided management explanation for Americas net sales, but not a direct company-wide explanation for the consolidated revenue increase; the evidence assessment is partial for the consolidated revenue change.",
+      "R2 remains incomplete: Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+    ]
+  },
+  "after": {
+    "claims": [
+      {
+        "kind": "reported",
+        "claim": "Apple reported total net sales of $416.161 billion for fiscal 2025 versus $391.035 billion for fiscal 2024, an increase of about 6.4%.",
+        "evidence_ids": [
+          "0000320193-25-000079-t0023-r007"
+        ]
+      },
+      {
+        "kind": "reported",
+        "claim": "Management explained that Americas net sales increased in fiscal 2025 compared with fiscal 2024 primarily due to higher net sales of iPhone and Services, while weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during fiscal 2025.",
+        "evidence_ids": [
+          "0000320193-25-000079-p0287"
+        ]
+      }
+    ],
+    "information_gaps": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "partial",
+        "reason": "R2 remains incomplete: Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "python_issues": []
+      }
+    ],
+    "open_questions": [
+      "The management explanation available in the supplied evidence is regional (Americas) rather than consolidated revenue, so it does not fully explain the change in total company revenue.",
+      "R2 remains incomplete: Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+    ]
+  },
+  "authorization": {
+    "status": "partial",
+    "evidence_ids": [
+      "0000320193-25-000079-p0287"
+    ],
+    "scope": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "authorized_spans": {
+      "0000320193-25-000079-p0287": {
+        "span": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+        "reason": "Directly explains a regional net sales increase and offsetting foreign currency impact.",
+        "limitation": "Regional, not consolidated revenue.",
+        "passage_relevance": "highly_relevant",
+        "span_role": "direct",
+        "requirement_support": "partial"
+      }
+    },
+    "use": "Summarize the saved assessment and its exact span only. A span-level role does not upgrade requirement support. Preserve the stated regional limit in every claim; do not infer reasons outside the permitted scope."
+  },
+  "verified_financial_metrics": [
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000320193-25-000079-t0023-r007:2025-09-27",
+      "label": "Total net sales",
+      "value": "416161000000",
+      "period": "2025-09-27",
+      "unit": "USD",
+      "period_start": "2024-09-29",
+      "accounting_basis": "income",
+      "evidence_ids": [
+        "0000320193-25-000079-t0023-r007"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000320193-25-000079-t0023-r007:2024-09-28",
+      "label": "Total net sales",
+      "value": "391035000000",
+      "period": "2024-09-28",
+      "unit": "USD",
+      "period_start": "2023-10-01",
+      "accounting_basis": "income",
+      "evidence_ids": [
+        "0000320193-25-000079-t0023-r007"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000320193-25-000079-t0023-r007:yoy",
+      "label": "Total net sales YoY",
+      "value": "6.425511782832738757400232716",
+      "unit": "%",
+      "period": [
+        "2024-09-28",
+        "2025-09-27"
+      ],
+      "evidence_ids": [
+        "0000320193-25-000079-t0023-r007"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78"
+      ]
+    }
+  ],
+  "before_usage": {
+    "input_tokens": 2759,
+    "output_tokens": 284,
+    "total_tokens": 3043,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "after_usage": {
+    "input_tokens": 2312,
+    "output_tokens": 196,
+    "total_tokens": 2508,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "estimated_usd": 0.002616,
+  "seconds": 2.4453171000350267
+}

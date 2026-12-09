@@ -1,0 +1,597 @@
+{
+  "costco_net_sales": {
+    "source_review_expected": "direct",
+    "source_review_status": "provisional",
+    "A_role": "direct",
+    "A_usage": {
+      "input_tokens": 815,
+      "output_tokens": 246,
+      "total_tokens": 1061,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "B": {
+      "payload": {
+        "question": "How did management explain the change in net sales in FY2025?",
+        "required_evidence": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify the company-wide causes of the FY2025 net sales change."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "section": "Item 7 / Results of Operations / Net Sales",
+            "text": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024."
+          }
+        ]
+      },
+      "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+      "source": {
+        "id": "COST-FY2025-ITEM7-NET-SALES",
+        "text": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+        "sha256": "f5b186fbc668a526dd71b76a561b391110d887e77bcff3a20e1a19c2255f86ea"
+      },
+      "id_by_index": {
+        "1": "COST-FY2025-ITEM7-NET-SALES"
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the FY2025 net sales change and gives company-wide causes with direction and amounts.\",\"limitation\":\"States the causes of the change, but only for the year 2025 and only at a high level.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"net_sales\",\"accounting_alignment\":\"aligned\",\"alignment_reason\":\"It addresses net sales change and its drivers, which matches the requirement to explain the change in net sales.\",\"requirement_answered\":\"yes\",\"answered_reason\":\"The passage explicitly explains why net sales increased in FY2025.\",\"answer_completeness\":\"complete\",\"completeness_reason\":\"It provides the overall company-wide causes, including comparable sales and new warehouses, covering the requested explanation.\",\"source_quote\":\"\\\"Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.\\\"\",\"limitation\":\"Does not separate any additional segment-level effects beyond the company-wide explanation given.\"}]}",
+      "metadata": {
+        "token_usage": {
+          "completion_tokens": 288,
+          "prompt_tokens": 762,
+          "total_tokens": 1050,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er2pOKa2pWIbbH3CpjtHSJYdOhb2d",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "usage": {
+        "input_tokens": 762,
+        "output_tokens": 288,
+        "total_tokens": 1050,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the FY2025 net sales change and gives company-wide causes with direction and amounts.",
+            "limitation": "States the causes of the change, but only for the year 2025 and only at a high level."
+          }
+        },
+        "links": [
+          {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "accounting_alignment": "aligned",
+            "alignment_reason": "It addresses net sales change and its drivers, which matches the requirement to explain the change in net sales.",
+            "requirement_answered": "yes",
+            "answered_reason": "The passage explicitly explains why net sales increased in FY2025.",
+            "answer_completeness": "complete",
+            "completeness_reason": "It provides the overall company-wide causes, including comparable sales and new warehouses, covering the requested explanation.",
+            "source_quote": "\"Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.\"",
+            "limitation": "Does not separate any additional segment-level effects beyond the company-wide explanation given."
+          }
+        ]
+      },
+      "error": "ValueError: Nonverbatim or missing quotation",
+      "seconds": 1.816682699834928
+    },
+    "B_final_role": "unresolved",
+    "failure_stage": "nonverbatim_outer_quotes"
+  },
+  "same_passage_ocf": {
+    "source_review_expected": "direct",
+    "source_review_status": "provisional",
+    "A_role": "direct",
+    "A_usage": {
+      "input_tokens": 862,
+      "output_tokens": 274,
+      "total_tokens": 1136,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "B": {
+      "payload": {
+        "question": "How did management explain the change in operating cash flow during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "section": "Item 7 / Cash Flows",
+            "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+          }
+        ]
+      },
+      "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+      "source": {
+        "ticker": "SBUX",
+        "filing_date": "2025-11-14",
+        "accession": "0000829224-25-000114",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "id": "0000829224-25-000114-p0487",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+      },
+      "id_by_index": {
+        "1": "0000829224-25-000114-p0487"
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the change in operating cash flow and names drivers and offsets.\",\"limitation\":\"It is a management explanation for cash provided by operating activities, not a broader cash-flow analysis beyond the stated change.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"operating_cash_flow_movement\",\"accounting_alignment\":\"aligned\",\"alignment_reason\":\"The passage describes a period-to-period change in operating cash flow and explains why it changed with drivers and offsets.\",\"requirement_answered\":\"yes\",\"answered_reason\":\"It explicitly states the change and the main factors management cited.\",\"answer_completeness\":\"complete\",\"completeness_reason\":\"It includes the stated drivers and offsets for the operating cash flow change.\",\"source_quote\":\"Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.\",\"limitation\":\"Does not provide any further quantification beyond the listed drivers and offsets.\"}]}",
+      "metadata": {
+        "token_usage": {
+          "completion_tokens": 328,
+          "prompt_tokens": 809,
+          "total_tokens": 1137,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er2pMtXxDgAWTeT1NLkFyedE10Mzl",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "usage": {
+        "input_tokens": 809,
+        "output_tokens": 328,
+        "total_tokens": 1137,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the change in operating cash flow and names drivers and offsets.",
+            "limitation": "It is a management explanation for cash provided by operating activities, not a broader cash-flow analysis beyond the stated change."
+          }
+        },
+        "links": [
+          {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "accounting_alignment": "aligned",
+            "alignment_reason": "The passage describes a period-to-period change in operating cash flow and explains why it changed with drivers and offsets.",
+            "requirement_answered": "yes",
+            "answered_reason": "It explicitly states the change and the main factors management cited.",
+            "answer_completeness": "complete",
+            "completeness_reason": "It includes the stated drivers and offsets for the operating cash flow change.",
+            "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+            "limitation": "Does not provide any further quantification beyond the listed drivers and offsets."
+          }
+        ]
+      },
+      "mapped_role": "direct",
+      "source_verification": "pending independent review",
+      "seconds": 2.049927700078115
+    },
+    "B_final_role": "direct",
+    "failure_stage": "none"
+  },
+  "starbucks_cash_flow": {
+    "source_review_expected": "incompatible",
+    "source_review_status": "provisional",
+    "A_role": "partial",
+    "A_usage": {
+      "input_tokens": 866,
+      "output_tokens": 230,
+      "total_tokens": 1096,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "B": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "section": "Item 7 / Cash Flows",
+            "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+          }
+        ]
+      },
+      "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+      "source": {
+        "ticker": "SBUX",
+        "filing_date": "2025-11-14",
+        "accession": "0000829224-25-000114",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "id": "0000829224-25-000114-p0487",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+      },
+      "id_by_index": {
+        "1": "0000829224-25-000114-p0487"
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"It explicitly explains an increase in inventories and gives a driver and direction, matching the requested management explanation of inventory balance change.\",\"limitation\":\"It is from cash flows, so it explains a working-capital movement rather than a point-in-time ending inventory balance.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"operating_cash_flow_movement\",\"accounting_alignment\":\"aligned\",\"alignment_reason\":\"The passage directly links the inventory change to a period movement and names the driver, which fits a change-explanation basis even though it is cash-flow context.\",\"requirement_answered\":\"yes\",\"answered_reason\":\"It answers how management explained the inventory change by stating the inventories increased and why.\",\"answer_completeness\":\"incomplete\",\"completeness_reason\":\"It explains the inventory movement but does not provide a total ending inventory balance or full scope around all inventory components.\",\"source_quote\":\"The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.\",\"limitation\":\"This is a cash-flow explanation of the change in inventories, not a disclosure of the ending inventory balance itself.\"}]}",
+      "metadata": {
+        "token_usage": {
+          "completion_tokens": 281,
+          "prompt_tokens": 813,
+          "total_tokens": 1094,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er2pIafd6At8WVPeMWJj1cz2oonQd",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "usage": {
+        "input_tokens": 813,
+        "output_tokens": 281,
+        "total_tokens": 1094,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "It explicitly explains an increase in inventories and gives a driver and direction, matching the requested management explanation of inventory balance change.",
+            "limitation": "It is from cash flows, so it explains a working-capital movement rather than a point-in-time ending inventory balance."
+          }
+        },
+        "links": [
+          {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "accounting_alignment": "aligned",
+            "alignment_reason": "The passage directly links the inventory change to a period movement and names the driver, which fits a change-explanation basis even though it is cash-flow context.",
+            "requirement_answered": "yes",
+            "answered_reason": "It answers how management explained the inventory change by stating the inventories increased and why.",
+            "answer_completeness": "incomplete",
+            "completeness_reason": "It explains the inventory movement but does not provide a total ending inventory balance or full scope around all inventory components.",
+            "source_quote": "The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+            "limitation": "This is a cash-flow explanation of the change in inventories, not a disclosure of the ending inventory balance itself."
+          }
+        ]
+      },
+      "mapped_role": "partial",
+      "source_verification": "pending independent review",
+      "seconds": 2.407427700003609
+    },
+    "B_final_role": "partial",
+    "failure_stage": "incorrect_alignment_and_answered"
+  },
+  "starbucks_policy": {
+    "source_review_expected": "context",
+    "source_review_status": "provisional",
+    "A_role": "partial",
+    "A_usage": {
+      "input_tokens": 831,
+      "output_tokens": 268,
+      "total_tokens": 1099,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "B": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "section": "Note 1 / Inventories",
+            "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+          }
+        ]
+      },
+      "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+      "source": {
+        "ticker": "SBUX",
+        "filing_date": "2025-11-14",
+        "accession": "0000829224-25-000114",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "id": "0000829224-25-000114-p0648",
+        "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+      },
+      "id_by_index": {
+        "1": "0000829224-25-000114-p0648"
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"It discusses inventory balances for two period-end dates, but only provides reserve amounts and policy, not a cause of the change in total inventory balances.\",\"limitation\":\"No narrative explanation of why inventory changed; only reserve disclosures and accounting policy.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"inventory_policy\",\"accounting_alignment\":\"mismatch\",\"alignment_reason\":\"The span is an inventory policy/reserve disclosure, not a direct explanation of the change in ending inventory balances.\",\"requirement_answered\":\"no\",\"answered_reason\":\"It does not state why total inventory balance changed during the period.\",\"answer_completeness\":\"incomplete\",\"completeness_reason\":\"It gives period-end reserve amounts and policy details, but no movement driver or explanation of the inventory balance change.\",\"source_quote\":\"Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.\",\"limitation\":\"This is a policy and reserve balance note, not a management explanation of the change in total ending inventory.\"}]}",
+      "metadata": {
+        "token_usage": {
+          "completion_tokens": 314,
+          "prompt_tokens": 778,
+          "total_tokens": 1092,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er2pKYx967fjd7IDEF6Rx8YfOwPBa",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "usage": {
+        "input_tokens": 778,
+        "output_tokens": 314,
+        "total_tokens": 1092,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "It discusses inventory balances for two period-end dates, but only provides reserve amounts and policy, not a cause of the change in total inventory balances.",
+            "limitation": "No narrative explanation of why inventory changed; only reserve disclosures and accounting policy."
+          }
+        },
+        "links": [
+          {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "inventory_policy",
+            "accounting_alignment": "mismatch",
+            "alignment_reason": "The span is an inventory policy/reserve disclosure, not a direct explanation of the change in ending inventory balances.",
+            "requirement_answered": "no",
+            "answered_reason": "It does not state why total inventory balance changed during the period.",
+            "answer_completeness": "incomplete",
+            "completeness_reason": "It gives period-end reserve amounts and policy details, but no movement driver or explanation of the inventory balance change.",
+            "source_quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+            "limitation": "This is a policy and reserve balance note, not a management explanation of the change in total ending inventory."
+          }
+        ]
+      },
+      "mapped_role": "incompatible",
+      "source_verification": "pending independent review",
+      "seconds": 1.9888611000496894
+    },
+    "B_final_role": "incompatible",
+    "failure_stage": "incorrect_alignment"
+  },
+  "walmart_working_capital": {
+    "source_review_expected": "partial",
+    "source_review_status": "provisional",
+    "A_role": "partial",
+    "A_usage": {
+      "input_tokens": 903,
+      "output_tokens": 246,
+      "total_tokens": 1149,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "B": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "section": "Item 7 / Cash Equivalents and Working Capital Deficit",
+            "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+          }
+        ]
+      },
+      "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+      "source": {
+        "id": "0000104169-25-000021-p0443",
+        "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases.",
+        "ticker": "WMT",
+        "accession": "0000104169-25-000021",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+        "filing_date": "2025-03-14"
+      },
+      "id_by_index": {
+        "1": "0000104169-25-000021-p0443"
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Mentions inventories, but only as part of working capital deficit; it does not directly explain the change in inventory balances themselves.\",\"limitation\":\"The disclosure is about a grouped working-capital driver, not a direct inventory balance change explanation.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"grouped_balance_sheet_driver\",\"accounting_alignment\":\"mismatch\",\"alignment_reason\":\"The passage links inventory to working capital deficit movement rather than to the change in total ending inventory balance.\",\"requirement_answered\":\"no\",\"answered_reason\":\"It does not directly explain how the inventory balance changed or why the ending inventory moved.\",\"answer_completeness\":\"incomplete\",\"completeness_reason\":\"It provides only a partial, indirect factor and does not state the inventory balance movement itself.\",\"source_quote\":\"The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.\",\"limitation\":\"No separate disclosure of ending inventory balance or inventory-specific change is provided.\"}]}",
+      "metadata": {
+        "token_usage": {
+          "completion_tokens": 251,
+          "prompt_tokens": 850,
+          "total_tokens": 1101,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er2pGJQY7oFtKzGtKluSl1BvMOKDs",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "usage": {
+        "input_tokens": 850,
+        "output_tokens": 251,
+        "total_tokens": 1101,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "context",
+            "reason": "Mentions inventories, but only as part of working capital deficit; it does not directly explain the change in inventory balances themselves.",
+            "limitation": "The disclosure is about a grouped working-capital driver, not a direct inventory balance change explanation."
+          }
+        },
+        "links": [
+          {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "grouped_balance_sheet_driver",
+            "accounting_alignment": "mismatch",
+            "alignment_reason": "The passage links inventory to working capital deficit movement rather than to the change in total ending inventory balance.",
+            "requirement_answered": "no",
+            "answered_reason": "It does not directly explain how the inventory balance changed or why the ending inventory moved.",
+            "answer_completeness": "incomplete",
+            "completeness_reason": "It provides only a partial, indirect factor and does not state the inventory balance movement itself.",
+            "source_quote": "The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+            "limitation": "No separate disclosure of ending inventory balance or inventory-specific change is provided."
+          }
+        ]
+      },
+      "mapped_role": "incompatible",
+      "source_verification": "pending independent review",
+      "seconds": 2.7495593999046832
+    },
+    "B_final_role": "incompatible",
+    "failure_stage": "incorrect_alignment_and_answered"
+  }
+}

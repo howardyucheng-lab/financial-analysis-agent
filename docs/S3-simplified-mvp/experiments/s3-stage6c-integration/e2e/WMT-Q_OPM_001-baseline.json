@@ -1,0 +1,455 @@
+{
+  "selected": [
+    "0000104169-25-000021-p0371",
+    "0000104169-25-000021-p0382",
+    "0000104169-25-000021-p0426",
+    "0000104169-25-000021-p0425",
+    "0000104169-25-000021-p0420",
+    "0000104169-25-000021-p0421",
+    "0000104169-25-000021-p0411",
+    "0000104169-25-000021-p0422",
+    "0000104169-25-000021-p0412",
+    "0000104169-25-000021-p0385",
+    "0000104169-25-000021-p0427",
+    "0000104169-25-000021-p0433",
+    "0000104169-25-000021-p0434",
+    "0000104169-25-000021-p0435",
+    "0000104169-25-000021-p0384"
+  ],
+  "r1_verified_rows_retained": [],
+  "r1_verified_rows_missing": [
+    "0000104169-25-000021-t0050-r007",
+    "0000104169-25-000021-t0050-r011"
+  ],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify operating margin values and change for both periods.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000104169-25-000021-p0426",
+            "0000104169-25-000021-p0421",
+            "0000104169-25-000021-p0412",
+            "0000104169-25-000021-p0385",
+            "0000104169-25-000021-p0434"
+          ],
+          "reason": "The passages provide period-over-period percentage changes and basis-point movement in operating expense ratios, but not explicit operating margin values for both periods."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-p0371",
+            "0000104169-25-000021-p0382",
+            "0000104169-25-000021-p0426",
+            "0000104169-25-000021-p0421",
+            "0000104169-25-000021-p0412",
+            "0000104169-25-000021-p0385",
+            "0000104169-25-000021-p0434"
+          ],
+          "reason": "Management explained margin change through productivity, expense leverage/discipline, higher variable pay, marketing, depreciation, and mix effects; several passages preserve basis-point scope for the operating expense ratios that drive operating margin."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify operating margin values and change for both periods.",
+        "status": "partial",
+        "reason": "The passages provide period-over-period percentage changes and basis-point movement in operating expense ratios, but not explicit operating margin values for both periods.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 4.079494800185785,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in operating margin during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating margin values and change for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "•Margin - improve our operating income margin through productivity initiatives as well as category and business mix; and"
+        },
+        {
+          "index": 2,
+          "text": "Our objective of prioritizing margin focuses on growth with a focus on incremental margin accretion through a combination of productivity improvements as well as category and business mix. We invest in technology and process improvements to increase productivity, manage inventory and reduce costs and we operate with discipline by managing expenses and optimizing the efficiency of how we work. We measure operating discipline through expense leverage, which we define as net sales growing at a faster rate than operating, selling, general and administrative (\"operating\") expenses. Additionally, we focus on our mix of businesses, including expanding our ecosystem in higher margin areas, such as digital advertising and marketplace. Our objective is to achieve operating income leverage, which we define as growing operating income at a faster rate than net sales."
+        },
+        {
+          "index": 3,
+          "text": "Operating expenses as a percentage of segment net sales decreased 5 and 152 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The decrease in operating expenses as a percentage of segment net sales for fiscal 2025 was primarily due to increased sales driving expense leverage, partially offset by planned investments in associate wages and strategic priorities in Mexico and Central America. The decrease in operating expenses as a percentage of segment net sales for fiscal 2024, was primarily due to the lapping of business reorganization and restructuring charges incurred related to Flipkart and Massmart in fiscal 2023 and an increase in sales in fiscal 2024."
+        },
+        {
+          "index": 4,
+          "text": "Gross profit rate increased 20 basis points for both fiscal 2025 and 2024 when compared to the previous fiscal year. For fiscal 2025, the increase was primarily due to improved eCommerce margin and business mix changes, partially offset by ongoing channel and format mix changes. For fiscal 2024, the increase was primarily driven by supply chain efficiencies partially offset by ongoing channel and format mix shifts."
+        },
+        {
+          "index": 5,
+          "text": "Gross profit rate increased 47 and 20 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase in fiscal 2025 gross profit rate was primarily driven by managing prices aligned to our competitive historic price gaps and growth in higher margin businesses, partially offset by mix shifts into lower margin merchandise categories. The increase in fiscal 2024 gross profit rate was primarily due to managing prices aligned to our competitive historic price gaps and lapping higher net markdowns incurred in the prior year, partially offset by product mix shifts into lower margin categories."
+        },
+        {
+          "index": 6,
+          "text": "Operating expenses as a percentage of segment net sales increased 44 and 9 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to increased marketing expenses, higher variable pay as a result of exceeding planned performance and increased depreciation expenses. For fiscal 2024, the increase was driven by higher variable pay relative to the prior year as a result of exceeding our planned performance."
+        },
+        {
+          "index": 7,
+          "text": "Our gross profit rate increased 40 and 27 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases were primarily driven by the Walmart U.S. segment, due to managing prices aligned to our competitive historic price gaps, as well as growth in higher margin businesses globally, partially offset by mix shifts into lower margin merchandise categories. Additionally, the increase in fiscal 2024 benefited from lapping higher markdowns incurred in the prior year."
+        },
+        {
+          "index": 8,
+          "text": "As a result of the factors discussed above, segment operating income increased $1.7 billion and $1.5 billion for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        },
+        {
+          "index": 9,
+          "text": "Our operating expenses as a percentage of net sales increased 36 and decreased 60 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to higher variable pay as a result of exceeding planned performance, increased marketing and higher depreciation expenses. The decrease for fiscal 2024 was primarily due to lapping charges of $3.3 billion related to opioid-related legal settlements and $0.8 billion related to the reorganization and restructuring of certain businesses in the Walmart International segment in the prior year."
+        },
+        {
+          "index": 10,
+          "text": "Operating expenses as a percentage of net sales increased 36 and decreased 60 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to higher variable pay as a result of exceeding planned performance, increased marketing and higher depreciation expenses. The decrease for fiscal 2024 was primarily due to lapping charges of $3.3 billion related to opioid-related legal settlements and $0.8 billion related to the reorganization and restructuring of certain businesses in the Walmart International segment in the prior year."
+        },
+        {
+          "index": 11,
+          "text": "As a result of the factors discussed above, segment operating income increased $0.6 billion and $1.9 billion for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        },
+        {
+          "index": 12,
+          "text": "Gross profit rate increased 37 and 55 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. For fiscal 2025, the increase in gross profit rate was primarily due to improved operational efficiencies related to merchandise flow and increased margins in fuel, partially offset by higher eCommerce fulfillment costs. For fiscal 2024, the increase in gross profit rate was primarily due to the lapping of elevated markdowns in the prior year. Additionally, fiscal 2025 and 2024 gross profit rates were partially offset by product mix shifts into lower margin categories."
+        },
+        {
+          "index": 13,
+          "text": "Operating expenses as a percentage of segment net sales increased 44 and 46 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. Fiscal 2025 operating expenses as a percentage of net sales increased primarily due to increased compensation related expenses, including associate wage investments and higher variable pay as a result of exceeding our planned performance, as well as elevated technology spend. Fiscal 2024 operating expenses as a percentage of net sales increased primarily due to lower fuel sales and elevated technology spend."
+        },
+        {
+          "index": 14,
+          "text": "As a result of the factors discussed above, segment operating income increased $0.2 billion for both fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        },
+        {
+          "index": 15,
+          "text": "Gross profit as a percentage of net sales (\"gross profit rate\") increased 40 and 27 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases were primarily driven by the Walmart U.S. segment, due to managing prices aligned to our competitive historic price gaps, as well as growth in higher margin businesses globally, partially offset by mix shifts into lower margin merchandise categories. Additionally, the increase in fiscal 2024 benefited from lapping higher markdowns incurred in the prior year."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000104169-25-000021-p0371",
+      "2": "0000104169-25-000021-p0382",
+      "3": "0000104169-25-000021-p0426",
+      "4": "0000104169-25-000021-p0425",
+      "5": "0000104169-25-000021-p0420",
+      "6": "0000104169-25-000021-p0421",
+      "7": "0000104169-25-000021-p0411",
+      "8": "0000104169-25-000021-p0422",
+      "9": "0000104169-25-000021-p0412",
+      "10": "0000104169-25-000021-p0385",
+      "11": "0000104169-25-000021-p0427",
+      "12": "0000104169-25-000021-p0433",
+      "13": "0000104169-25-000021-p0434",
+      "14": "0000104169-25-000021-p0435",
+      "15": "0000104169-25-000021-p0384"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 2205,
+      "output_tokens": 759,
+      "total_tokens": 2964,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 759,
+        "prompt_tokens": 2205,
+        "total_tokens": 2964,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWQ55KmVYCIaprWIWVbCBZW1I8R",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Short margin driver statement; mentions productivity and mix but not a full period-over-period operating margin change.\",\"limitation\":\"No quantified operating margin values or change.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct management explanation of margin focus and drivers, including productivity, expense discipline, and mix, with operating income leverage definition.\",\"limitation\":\"Describes objective more than a specific reported change.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides basis-point change for operating expenses as a proxy for operating margin pressure and explains drivers for both periods.\",\"limitation\":\"About operating expenses, not operating margin itself.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Explains gross profit rate change and its drivers, which can affect operating margin.\",\"limitation\":\"Gross margin, not operating margin.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Explains gross profit rate change with business mix and pricing drivers for both periods.\",\"limitation\":\"Gross margin only; no operating margin values.\"},\"p6\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives period-over-period operating expense percentage changes and management’s explanation for the drivers, directly relevant to operating margin change.\",\"limitation\":\"Does not state operating margin explicitly.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Shows gross profit rate changes and management drivers, including higher margin businesses and mix shifts.\",\"limitation\":\"Not operating margin-specific.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"States segment operating income increased, which helps contextualize margin performance.\",\"limitation\":\"No margin rate or basis-point change.\"},\"p9\":{\"relevance\":\"highly_relevant\",\"reason\":\"Contains net sales operating expense percentage changes for both periods and explains the drivers, directly tying to operating margin movement.\",\"limitation\":\"Operates at expense ratio level rather than consolidated operating margin rate.\"},\"p10\":{\"relevance\":\"highly_relevant\",\"reason\":\"Same operating expense percentage and driver disclosure as p9, directly relevant to margin change explanation.\",\"limitation\":\"Duplicative and not a standalone operating margin metric.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Reports segment operating income increase, relevant to overall operating performance.\",\"limitation\":\"No margin percentage or basis-point detail.\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"Explains gross profit rate increase and drivers that may influence operating margin.\",\"limitation\":\"Gross margin only.\"},\"p13\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides operating expenses as a percentage of segment net sales and the drivers for both years, relevant to operating margin change.\",\"limitation\":\"Segment-level, not consolidated operating margin.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Notes operating income increase, useful background for margin discussion.\",\"limitation\":\"No margin rate or explanation of change.\"},\"p15\":{\"relevance\":\"context\",\"reason\":\"Gross profit rate change and drivers can inform margin analysis.\",\"limitation\":\"Does not address operating margin directly.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"partial\",\"evidence_indices\":[3,6,9,10,13],\"reason\":\"The passages provide period-over-period percentage changes and basis-point movement in operating expense ratios, but not explicit operating margin values for both periods.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,2,3,6,9,10,13],\"reason\":\"Management explained margin change through productivity, expense leverage/discipline, higher variable pay, marketing, depreciation, and mix effects; several passages preserve basis-point scope for the operating expense ratios that drive operating margin.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "context",
+          "reason": "Short margin driver statement; mentions productivity and mix but not a full period-over-period operating margin change.",
+          "limitation": "No quantified operating margin values or change."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "Direct management explanation of margin focus and drivers, including productivity, expense discipline, and mix, with operating income leverage definition.",
+          "limitation": "Describes objective more than a specific reported change."
+        },
+        "p3": {
+          "relevance": "highly_relevant",
+          "reason": "Provides basis-point change for operating expenses as a proxy for operating margin pressure and explains drivers for both periods.",
+          "limitation": "About operating expenses, not operating margin itself."
+        },
+        "p4": {
+          "relevance": "context",
+          "reason": "Explains gross profit rate change and its drivers, which can affect operating margin.",
+          "limitation": "Gross margin, not operating margin."
+        },
+        "p5": {
+          "relevance": "context",
+          "reason": "Explains gross profit rate change with business mix and pricing drivers for both periods.",
+          "limitation": "Gross margin only; no operating margin values."
+        },
+        "p6": {
+          "relevance": "highly_relevant",
+          "reason": "Gives period-over-period operating expense percentage changes and management’s explanation for the drivers, directly relevant to operating margin change.",
+          "limitation": "Does not state operating margin explicitly."
+        },
+        "p7": {
+          "relevance": "context",
+          "reason": "Shows gross profit rate changes and management drivers, including higher margin businesses and mix shifts.",
+          "limitation": "Not operating margin-specific."
+        },
+        "p8": {
+          "relevance": "context",
+          "reason": "States segment operating income increased, which helps contextualize margin performance.",
+          "limitation": "No margin rate or basis-point change."
+        },
+        "p9": {
+          "relevance": "highly_relevant",
+          "reason": "Contains net sales operating expense percentage changes for both periods and explains the drivers, directly tying to operating margin movement.",
+          "limitation": "Operates at expense ratio level rather than consolidated operating margin rate."
+        },
+        "p10": {
+          "relevance": "highly_relevant",
+          "reason": "Same operating expense percentage and driver disclosure as p9, directly relevant to margin change explanation.",
+          "limitation": "Duplicative and not a standalone operating margin metric."
+        },
+        "p11": {
+          "relevance": "context",
+          "reason": "Reports segment operating income increase, relevant to overall operating performance.",
+          "limitation": "No margin percentage or basis-point detail."
+        },
+        "p12": {
+          "relevance": "context",
+          "reason": "Explains gross profit rate increase and drivers that may influence operating margin.",
+          "limitation": "Gross margin only."
+        },
+        "p13": {
+          "relevance": "highly_relevant",
+          "reason": "Provides operating expenses as a percentage of segment net sales and the drivers for both years, relevant to operating margin change.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        "p14": {
+          "relevance": "context",
+          "reason": "Notes operating income increase, useful background for margin discussion.",
+          "limitation": "No margin rate or explanation of change."
+        },
+        "p15": {
+          "relevance": "context",
+          "reason": "Gross profit rate change and drivers can inform margin analysis.",
+          "limitation": "Does not address operating margin directly."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "evidence_indices": [
+            3,
+            6,
+            9,
+            10,
+            13
+          ],
+          "reason": "The passages provide period-over-period percentage changes and basis-point movement in operating expense ratios, but not explicit operating margin values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            2,
+            3,
+            6,
+            9,
+            10,
+            13
+          ],
+          "reason": "Management explained margin change through productivity, expense leverage/discipline, higher variable pay, marketing, depreciation, and mix effects; several passages preserve basis-point scope for the operating expense ratios that drive operating margin."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000104169-25-000021-p0371",
+          "relevance": "context",
+          "reason": "Short margin driver statement; mentions productivity and mix but not a full period-over-period operating margin change.",
+          "limitation": "No quantified operating margin values or change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0382",
+          "relevance": "highly_relevant",
+          "reason": "Direct management explanation of margin focus and drivers, including productivity, expense discipline, and mix, with operating income leverage definition.",
+          "limitation": "Describes objective more than a specific reported change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0426",
+          "relevance": "highly_relevant",
+          "reason": "Provides basis-point change for operating expenses as a proxy for operating margin pressure and explains drivers for both periods.",
+          "limitation": "About operating expenses, not operating margin itself."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0425",
+          "relevance": "context",
+          "reason": "Explains gross profit rate change and its drivers, which can affect operating margin.",
+          "limitation": "Gross margin, not operating margin."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0420",
+          "relevance": "context",
+          "reason": "Explains gross profit rate change with business mix and pricing drivers for both periods.",
+          "limitation": "Gross margin only; no operating margin values."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0421",
+          "relevance": "highly_relevant",
+          "reason": "Gives period-over-period operating expense percentage changes and management’s explanation for the drivers, directly relevant to operating margin change.",
+          "limitation": "Does not state operating margin explicitly."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0411",
+          "relevance": "context",
+          "reason": "Shows gross profit rate changes and management drivers, including higher margin businesses and mix shifts.",
+          "limitation": "Not operating margin-specific."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0422",
+          "relevance": "context",
+          "reason": "States segment operating income increased, which helps contextualize margin performance.",
+          "limitation": "No margin rate or basis-point change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0412",
+          "relevance": "highly_relevant",
+          "reason": "Contains net sales operating expense percentage changes for both periods and explains the drivers, directly tying to operating margin movement.",
+          "limitation": "Operates at expense ratio level rather than consolidated operating margin rate."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0385",
+          "relevance": "highly_relevant",
+          "reason": "Same operating expense percentage and driver disclosure as p9, directly relevant to margin change explanation.",
+          "limitation": "Duplicative and not a standalone operating margin metric."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0427",
+          "relevance": "context",
+          "reason": "Reports segment operating income increase, relevant to overall operating performance.",
+          "limitation": "No margin percentage or basis-point detail."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0433",
+          "relevance": "context",
+          "reason": "Explains gross profit rate increase and drivers that may influence operating margin.",
+          "limitation": "Gross margin only."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0434",
+          "relevance": "highly_relevant",
+          "reason": "Provides operating expenses as a percentage of segment net sales and the drivers for both years, relevant to operating margin change.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0435",
+          "relevance": "context",
+          "reason": "Notes operating income increase, useful background for margin discussion.",
+          "limitation": "No margin rate or explanation of change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0384",
+          "relevance": "context",
+          "reason": "Gross profit rate change and drivers can inform margin analysis.",
+          "limitation": "Does not address operating margin directly."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "reason": "The passages provide period-over-period percentage changes and basis-point movement in operating expense ratios, but not explicit operating margin values for both periods.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0426",
+            "0000104169-25-000021-p0421",
+            "0000104169-25-000021-p0412",
+            "0000104169-25-000021-p0385",
+            "0000104169-25-000021-p0434"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Management explained margin change through productivity, expense leverage/discipline, higher variable pay, marketing, depreciation, and mix effects; several passages preserve basis-point scope for the operating expense ratios that drive operating margin.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0371",
+            "0000104169-25-000021-p0382",
+            "0000104169-25-000021-p0426",
+            "0000104169-25-000021-p0421",
+            "0000104169-25-000021-p0412",
+            "0000104169-25-000021-p0385",
+            "0000104169-25-000021-p0434"
+          ]
+        }
+      ]
+    }
+  }
+}

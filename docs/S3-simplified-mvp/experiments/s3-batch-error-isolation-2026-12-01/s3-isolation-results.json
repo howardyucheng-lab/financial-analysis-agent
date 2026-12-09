@@ -1,0 +1,216 @@
+[
+  {
+    "failure": "timeout",
+    "batch": {
+      "items": [
+        {
+          "question_id": "Q_INV_001",
+          "embedding_tokens": 0,
+          "status": "error",
+          "error_stage": "classification",
+          "error_type": "APITimeoutError",
+          "error": "APITimeoutError"
+        },
+        {
+          "question_id": "Q_REV_001",
+          "embedding_tokens": 0,
+          "answer": {
+            "financial_context": {
+              "revenue": [
+                {
+                  "company": "STARBUCKS CORP",
+                  "ticker": "SBUX",
+                  "cik": "0000829224",
+                  "fiscal_year": 2024,
+                  "period_start": "2023-10-02",
+                  "period_end": "2024-09-29",
+                  "name": "revenue",
+                  "concept": "Revenues",
+                  "value": 36176200000,
+                  "unit": "USD",
+                  "accession": "0000829224-25-000114",
+                  "filed": "2025-11-14",
+                  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+                },
+                {
+                  "company": "STARBUCKS CORP",
+                  "ticker": "SBUX",
+                  "cik": "0000829224",
+                  "fiscal_year": 2025,
+                  "period_start": "2024-09-30",
+                  "period_end": "2025-09-28",
+                  "name": "revenue",
+                  "concept": "Revenues",
+                  "value": 37184400000,
+                  "unit": "USD",
+                  "accession": "0000829224-25-000114",
+                  "filed": "2025-11-14",
+                  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+                }
+              ]
+            },
+            "disclosures": [
+              {
+                "evidence_id": "0000829224-25-000114-p0407",
+                "relevance": "highly_relevant",
+                "reason": "This directly explains the fiscal 2025 vs fiscal 2024 change in total net revenues, including the overall increase and the main drivers by revenue stream.",
+                "limitation": "High-level summary only; detailed drivers are provided in separate passages.",
+                "text": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million).",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily"
+              },
+              {
+                "evidence_id": "0000829224-25-000114-p0408",
+                "relevance": "highly_relevant",
+                "reason": "This provides company-specific explanations for the increase in company-operated store revenue, a major driver of the consolidated revenue change, including store growth, conversions, and comparable sales impacts.",
+                "limitation": "It addresses only one revenue component, not the full consolidated revenue change by itself.",
+                "text": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing.",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated"
+              },
+              {
+                "evidence_id": "0000829224-25-000114-p0410",
+                "relevance": "highly_relevant",
+                "reason": "This explains the change in other revenues for fiscal 2025 versus fiscal 2024 and identifies the specific operational drivers behind that increase.",
+                "limitation": "Applies to a revenue subcomponent rather than consolidated revenue overall.",
+                "text": "Other revenues increased $184 million, primarily due to an increase in revenue in the Global Coffee Alliance ($99 million) and increased sales of cocoa butter to third parties ($66 million).",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "Other revenues increased $184 million, primarily due to an increase in revenue"
+              },
+              {
+                "evidence_id": "0000829224-25-000114-p0409",
+                "relevance": "highly_relevant",
+                "reason": "This explains the decline in licensed stores revenue and identifies the factors behind the decrease, which is part of the consolidated revenue change explanation.",
+                "limitation": "It covers only one revenue stream, not consolidated revenue in full.",
+                "text": "Licensed stores revenue decreased $155 million, primarily driven by lower product and equipment sales to, and royalty revenues from, our licensees in our North America segment ($143 million), the impact of the acquisition of 23.5 Degrees Topco Limited ($36 million), and by unfavorable foreign currency translation impacts ($22 million). These decreases were partially offset by higher product sales to, and royalty revenues from, our licensees in our International segment ($79 million).",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "Licensed stores revenue decreased $155 million, primarily driven by lower product and"
+              },
+              {
+                "evidence_id": "0000829224-25-000114-p0398",
+                "relevance": "context",
+                "reason": "This confirms the total net revenue increase and the year-over-year percentages, providing a brief top-line summary.",
+                "limitation": "It does not explain the drivers of the change.",
+                "text": "\u2022Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "\u2022Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared"
+              }
+            ],
+            "reviewed_explanations": {
+              "0000829224-25-000114-p0407": "Higher company-operated store and other revenue, partly offset by lower licensed-store revenue."
+            },
+            "unconfirmed": []
+          },
+          "status": "reviewed_explanation_available"
+        }
+      ],
+      "llm_usage": []
+    },
+    "saved_artifact_names": [
+      "Q_INV_001_retrieval.json",
+      "Q_REV_001_01_relevance_response.json",
+      "Q_REV_001_02_classifications.json",
+      "Q_REV_001_retrieval.json",
+      "batch-result.json"
+    ]
+  },
+  {
+    "failure": "missing_id",
+    "batch": {
+      "items": [
+        {
+          "question_id": "Q_INV_001",
+          "embedding_tokens": 0,
+          "answer": {
+            "financial_context": {
+              "inventory_balances": [
+                {
+                  "ticker": "SBUX",
+                  "fiscal_year": 2024,
+                  "name": "inventory",
+                  "value": 1777300000,
+                  "unit": "USD",
+                  "period_start": null,
+                  "period_end": "2024-09-29",
+                  "accession": "0000829224-25-000114",
+                  "filed": "2025-11-14",
+                  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+                },
+                {
+                  "ticker": "SBUX",
+                  "fiscal_year": 2025,
+                  "name": "inventory",
+                  "value": 2185600000,
+                  "unit": "USD",
+                  "period_start": null,
+                  "period_end": "2025-09-28",
+                  "accession": "0000829224-25-000114",
+                  "filed": "2025-11-14",
+                  "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+                }
+              ],
+              "inventory_yoy_growth": 0.2297304900692061,
+              "growth_method": "existing screen_with_details balance_growth",
+              "currency": "USD",
+              "limitations": [
+                "Saved source-selected SEC facts; not independently rechecked in this run.",
+                "Cash-flow inventory adjustment is not the balance-sheet inventory change."
+              ]
+            },
+            "disclosures": [
+              {
+                "evidence_id": "0000829224-25-000114-p0487",
+                "relevance": "highly_relevant",
+                "reason": "Provides a company-specific fiscal 2025 vs fiscal 2024 explanation for the net increase in inventories, naming green and roasted coffee as the main driver and linking it to elevated coffee prices.",
+                "limitation": "This is a cash flow statement explanation of inventory movement, not an explicit bridge to the ending inventory balance change.",
+                "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the \u201cBack to Starbucks\u201d strategy and a net increase in accounts payable, primarily due to payment timing.",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+              },
+              {
+                "evidence_id": "0000829224-25-000114-p0648",
+                "relevance": "context",
+                "reason": "Explains inventory accounting and reserve balances, which relates to inventory but not the company\u2019s FY2025 vs FY2024 ending inventory balance change.",
+                "limitation": "Reserve balances are not the overall inventory balance and no bridge to the period-end inventory movement is provided.",
+                "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+              },
+              {
+                "evidence_id": "0000829224-25-000114-p0755",
+                "relevance": "context",
+                "reason": "Mentions hedging of anticipated inventory purchases, which is related to inventory management but does not explain the change in ending inventory balances.",
+                "limitation": "No direct link to the inventory balance movement or period-end balance change.",
+                "text": "To reduce cash flow volatility from foreign currency fluctuations, we enter into forward and swap contracts to hedge portions of cash flows of anticipated royalty revenue, inventory purchases, and intercompany borrowing and lending activities. The resulting gains and losses from these derivatives are recorded in AOCI and subsequently reclassified to revenue, product and distribution costs, or interest income and other, net, respectively, when the hedged exposures affect net earnings.",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+                "locator": "To reduce cash flow volatility from foreign currency fluctuations, we enter into"
+              }
+            ],
+            "reviewed_explanations": {},
+            "unconfirmed": [
+              "Management's explanation of the ending inventory balance change remains unconfirmed."
+            ]
+          },
+          "status": "gap_retained"
+        },
+        {
+          "question_id": "Q_REV_001",
+          "embedding_tokens": 0,
+          "status": "error",
+          "error_stage": "classification",
+          "error_type": "ValueError",
+          "error": "Expected one classification per candidate"
+        }
+      ],
+      "llm_usage": []
+    },
+    "saved_artifact_names": [
+      "Q_INV_001_01_relevance_response.json",
+      "Q_INV_001_02_classifications.json",
+      "Q_INV_001_retrieval.json",
+      "Q_REV_001_01_relevance_response.json",
+      "Q_REV_001_retrieval.json",
+      "batch-result.json"
+    ]
+  }
+]

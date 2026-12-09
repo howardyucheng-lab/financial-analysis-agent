@@ -1,0 +1,777 @@
+{
+  "real_mini_replay": {
+    "target_financial_scope": "consolidated",
+    "r1_seconds": 8.789999992586672e-05,
+    "retrieval_query": "How did management explain the change in revenue during the period? FY2025 FY2024 periods ending 2025-12-27 and 2024-12-28",
+    "fiscal_metadata": {
+      "target": {
+        "fiscal_year": 2025,
+        "period_end": "2025-12-27",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2025",
+          "DocumentPeriodEndDate": "December 27 , 2025",
+          "DocumentFiscalPeriodFocus": "FY"
+        },
+        "issue": null,
+        "verified_period_starts": [
+          "2024-12-29"
+        ]
+      },
+      "prior": {
+        "fiscal_year": 2024,
+        "period_end": "2024-12-28",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2024",
+          "DocumentPeriodEndDate": "December 28 , 2024",
+          "DocumentFiscalPeriodFocus": "FY"
+        },
+        "issue": null,
+        "verified_period_starts": [
+          "2023-12-31"
+        ]
+      }
+    },
+    "query_embedding": {},
+    "retrieval_seconds": 2.500019036233425e-06,
+    "candidates": [
+      {
+        "id": "SYNTHETIC-BC48-1",
+        "text": "Regional Segment revenue increased due to pricing. Consolidated revenue also increased.",
+        "section_path": [
+          "Regional Segment"
+        ],
+        "source_url": "https://example.invalid/synthetic-bc48"
+      }
+    ],
+    "structured_rows": [
+      {
+        "ticker": "PEP",
+        "accession": "0000077476-26-000007",
+        "filing_date": "2026-02-03",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "metric": "revenue",
+        "evidence_id": "0000077476-26-000007-t0027-r003",
+        "statement": "income",
+        "section": null,
+        "table_number": 27,
+        "row_number": 3,
+        "label": "Net Revenue",
+        "status": "Verified",
+        "values": {
+          "2025-12-27": {
+            "usd": "93925000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:Revenues",
+            "period_start": "2024-12-29",
+            "period_end": "2025-12-27",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "93,925",
+            "api_values": [
+              "93925000000"
+            ],
+            "context_id": "c-1",
+            "citation": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+          },
+          "2024-12-28": {
+            "usd": "91854000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:Revenues",
+            "period_start": "2023-12-31",
+            "period_end": "2024-12-28",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "91,854",
+            "api_values": [
+              "91854000000"
+            ],
+            "context_id": "c-18",
+            "citation": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match",
+        "question_id": "Q_REV_001",
+        "requirement": "R1",
+        "unit": "USD"
+      }
+    ],
+    "mini_input": {
+      "question": "How did management explain the change in revenue during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "section": "",
+          "text": "Regional Segment revenue increased due to pricing. Consolidated revenue also increased.",
+          "section_path": [
+            "Regional Segment"
+          ]
+        }
+      ]
+    },
+    "mini": {
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "The passage directly explains a revenue change and identifies a driver.",
+            "limitation": "It states a driver for regional segment revenue and only notes that consolidated revenue increased without explaining its drivers or offsets."
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R2",
+            "status": "partial",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "Management disclosed a material driver for one segment revenue change, but did not explain the consolidated revenue change or any offsets."
+          }
+        ],
+        "links": [
+          {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "Regional Segment revenue increased due to pricing. Consolidated revenue also increased.",
+            "limitation": "Only one driver is given, and no consolidated revenue drivers or offsets are stated."
+          }
+        ]
+      }
+    },
+    "routing": {
+      "T1": false,
+      "T2": false,
+      "T3": false
+    },
+    "scope_authorization": [
+      {
+        "id": "SYNTHETIC-BC48-1",
+        "role": null,
+        "reason": "unconfirmed_financial_scope",
+        "quote": "Regional Segment revenue increased due to pricing. Consolidated revenue also increased.",
+        "section_path": [
+          "Regional Segment"
+        ],
+        "source_url": "https://example.invalid/synthetic-bc48"
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000077476-26-000007-t0027-r003"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "status": "unsupported",
+          "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "financial_metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000077476-26-000007-t0027-r003:2025-12-27",
+        "label": "Net Revenue",
+        "value": "93925000000",
+        "period": "2025-12-27",
+        "unit": "USD",
+        "period_start": "2024-12-29",
+        "accounting_basis": "income",
+        "evidence_ids": [
+          "0000077476-26-000007-t0027-r003"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000077476-26-000007-t0027-r003:2024-12-28",
+        "label": "Net Revenue",
+        "value": "91854000000",
+        "period": "2024-12-28",
+        "unit": "USD",
+        "period_start": "2023-12-31",
+        "accounting_basis": "income",
+        "evidence_ids": [
+          "0000077476-26-000007-t0027-r003"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000077476-26-000007-t0027-r003:yoy",
+        "label": "Net Revenue YoY",
+        "value": "2.254665011866657957192936617",
+        "unit": "%",
+        "period": [
+          "2024-12-28",
+          "2025-12-27"
+        ],
+        "evidence_ids": [
+          "0000077476-26-000007-t0027-r003"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91",
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0000077476-26-000007-t0027-r003",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "text": "Net Revenue | 2025-12-27: 93925000000 USD | 2024-12-28: 91854000000 USD"
+      }
+    ],
+    "claims": [],
+    "information_gaps": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "unsupported",
+        "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "python_issues": [],
+        "category": "evidence_insufficient"
+      }
+    ]
+  },
+  "linked_control": {
+    "target_financial_scope": "consolidated",
+    "r1_seconds": 4.47999918833375e-05,
+    "retrieval_query": "How did management explain the change in revenue during the period? FY2025 FY2024 periods ending 2025-12-27 and 2024-12-28",
+    "fiscal_metadata": {
+      "target": {
+        "fiscal_year": 2025,
+        "period_end": "2025-12-27",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2025",
+          "DocumentPeriodEndDate": "December 27 , 2025",
+          "DocumentFiscalPeriodFocus": "FY"
+        },
+        "issue": null,
+        "verified_period_starts": [
+          "2024-12-29"
+        ]
+      },
+      "prior": {
+        "fiscal_year": 2024,
+        "period_end": "2024-12-28",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2024",
+          "DocumentPeriodEndDate": "December 28 , 2024",
+          "DocumentFiscalPeriodFocus": "FY"
+        },
+        "issue": null,
+        "verified_period_starts": [
+          "2023-12-31"
+        ]
+      }
+    },
+    "query_embedding": {},
+    "retrieval_seconds": 2.3999891709536314e-06,
+    "candidates": [
+      {
+        "id": "SYNTHETIC-BC48-1",
+        "text": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+        "section_path": [
+          "Regional Segment"
+        ],
+        "source_url": "https://example.invalid/synthetic-bc48"
+      }
+    ],
+    "structured_rows": [
+      {
+        "ticker": "PEP",
+        "accession": "0000077476-26-000007",
+        "filing_date": "2026-02-03",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "metric": "revenue",
+        "evidence_id": "0000077476-26-000007-t0027-r003",
+        "statement": "income",
+        "section": null,
+        "table_number": 27,
+        "row_number": 3,
+        "label": "Net Revenue",
+        "status": "Verified",
+        "values": {
+          "2025-12-27": {
+            "usd": "93925000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:Revenues",
+            "period_start": "2024-12-29",
+            "period_end": "2025-12-27",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "93,925",
+            "api_values": [
+              "93925000000"
+            ],
+            "context_id": "c-1",
+            "citation": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+          },
+          "2024-12-28": {
+            "usd": "91854000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:Revenues",
+            "period_start": "2023-12-31",
+            "period_end": "2024-12-28",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "91,854",
+            "api_values": [
+              "91854000000"
+            ],
+            "context_id": "c-18",
+            "citation": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match",
+        "question_id": "Q_REV_001",
+        "requirement": "R1",
+        "unit": "USD"
+      }
+    ],
+    "mini_input": {
+      "question": "How did management explain the change in revenue during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "section": "",
+          "text": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+          "section_path": [
+            "Regional Segment"
+          ]
+        }
+      ]
+    },
+    "mini": {
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "Synthetic direct nomination.",
+            "limitation": ""
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R2",
+            "status": "supported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "Synthetic nomination, not a model output."
+          }
+        ],
+        "links": [
+          {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+            "limitation": ""
+          }
+        ]
+      }
+    },
+    "routing": {
+      "T1": false,
+      "T2": false,
+      "T3": false
+    },
+    "scope_authorization": [
+      {
+        "id": "SYNTHETIC-BC48-1",
+        "role": "partial",
+        "reason": "explicit_subset_contribution",
+        "quote": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+        "section_path": [
+          "Regional Segment"
+        ],
+        "source_url": "https://example.invalid/synthetic-bc48"
+      }
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000077476-26-000007-t0027-r003"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "SYNTHETIC-BC48-1"
+            ],
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "status": "partial",
+          "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "financial_metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000077476-26-000007-t0027-r003:2025-12-27",
+        "label": "Net Revenue",
+        "value": "93925000000",
+        "period": "2025-12-27",
+        "unit": "USD",
+        "period_start": "2024-12-29",
+        "accounting_basis": "income",
+        "evidence_ids": [
+          "0000077476-26-000007-t0027-r003"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000077476-26-000007-t0027-r003:2024-12-28",
+        "label": "Net Revenue",
+        "value": "91854000000",
+        "period": "2024-12-28",
+        "unit": "USD",
+        "period_start": "2023-12-31",
+        "accounting_basis": "income",
+        "evidence_ids": [
+          "0000077476-26-000007-t0027-r003"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000077476-26-000007-t0027-r003:yoy",
+        "label": "Net Revenue YoY",
+        "value": "2.254665011866657957192936617",
+        "unit": "%",
+        "period": [
+          "2024-12-28",
+          "2025-12-27"
+        ],
+        "evidence_ids": [
+          "0000077476-26-000007-t0027-r003"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91",
+          "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0000077476-26-000007-t0027-r003",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "text": "Net Revenue | 2025-12-27: 93925000000 USD | 2024-12-28: 91854000000 USD"
+      },
+      {
+        "id": "SYNTHETIC-BC48-1",
+        "source_url": "https://example.invalid/synthetic-bc48",
+        "text": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+        "authorized_scope": [
+          {
+            "index": 1,
+            "quote": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+            "support": "partial",
+            "reason": "Synthetic direct nomination.",
+            "limitation": "",
+            "financial_scope_check": "explicit_subset_contribution"
+          }
+        ]
+      }
+    ],
+    "claims": [],
+    "information_gaps": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "partial",
+        "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+        "python_issues": [],
+        "category": "evidence_insufficient"
+      }
+    ],
+    "final_input": {
+      "question": "How did management explain the change in revenue during the period?",
+      "financial_context": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000077476-26-000007-t0027-r003:2025-12-27",
+          "label": "Net Revenue",
+          "value": "93925000000",
+          "period": "2025-12-27",
+          "unit": "USD",
+          "period_start": "2024-12-29",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000077476-26-000007-t0027-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000077476-26-000007-t0027-r003:2024-12-28",
+          "label": "Net Revenue",
+          "value": "91854000000",
+          "period": "2024-12-28",
+          "unit": "USD",
+          "period_start": "2023-12-31",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000077476-26-000007-t0027-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000077476-26-000007-t0027-r003:yoy",
+          "label": "Net Revenue YoY",
+          "value": "2.254665011866657957192936617",
+          "unit": "%",
+          "period": [
+            "2024-12-28",
+            "2025-12-27"
+          ],
+          "evidence_ids": [
+            "0000077476-26-000007-t0027-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-91",
+            "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm#f-90"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "0000077476-26-000007-t0027-r003",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+          "text": "Net Revenue | 2025-12-27: 93925000000 USD | 2024-12-28: 91854000000 USD"
+        },
+        {
+          "id": "SYNTHETIC-BC48-1",
+          "source_url": "https://example.invalid/synthetic-bc48",
+          "text": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+          "authorized_scope": [
+            {
+              "index": 1,
+              "quote": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+              "support": "partial",
+              "reason": "Synthetic direct nomination.",
+              "limitation": "",
+              "financial_scope_check": "explicit_subset_contribution"
+            }
+          ]
+        }
+      ],
+      "comparison_period": {
+        "target": {
+          "fiscal_year": 2025,
+          "period_end": "2025-12-27",
+          "fiscal_period": "FY",
+          "status": "verified",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+          "source_fields": {
+            "DocumentFiscalYearFocus": "2025",
+            "DocumentPeriodEndDate": "December 27 , 2025",
+            "DocumentFiscalPeriodFocus": "FY"
+          },
+          "issue": null,
+          "verified_period_starts": [
+            "2024-12-29"
+          ]
+        },
+        "prior": {
+          "fiscal_year": 2024,
+          "period_end": "2024-12-28",
+          "fiscal_period": "FY",
+          "status": "verified",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm",
+          "source_fields": {
+            "DocumentFiscalYearFocus": "2024",
+            "DocumentPeriodEndDate": "December 28 , 2024",
+            "DocumentFiscalPeriodFocus": "FY"
+          },
+          "issue": null,
+          "verified_period_starts": [
+            "2023-12-31"
+          ]
+        }
+      },
+      "question_sufficiency": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify comparable consolidated revenue values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000077476-26-000007-t0027-r003"
+              ],
+              "reason": "Verified original financial rows."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "llm_evaluation": {
+              "status": "partial",
+              "evidence_ids": [
+                "SYNTHETIC-BC48-1"
+              ],
+              "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "partial",
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "validation_issues": []
+      },
+      "evidence_authorization": {
+        "R1": [
+          "0000077476-26-000007-t0027-r003"
+        ],
+        "R2": {
+          "state": "partial",
+          "spans": {
+            "SYNTHETIC-BC48-1": {
+              "source_url": "https://example.invalid/synthetic-bc48",
+              "spans": [
+                {
+                  "index": 1,
+                  "quote": "Regional Segment revenue increased due to pricing and increased consolidated revenue.",
+                  "support": "partial",
+                  "reason": "Synthetic direct nomination.",
+                  "limitation": "",
+                  "financial_scope_check": "explicit_subset_contribution"
+                }
+              ]
+            }
+          },
+          "scope_rule": "Summarize saved assessment only; never extend a cited span beyond its recorded reason, scope, or limitation."
+        }
+      }
+    },
+    "final": {},
+    "open_questions": []
+  }
+}

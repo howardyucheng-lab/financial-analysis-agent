@@ -1,0 +1,495 @@
+{
+  "selected": [
+    "0000320193-25-000079-t0023-r007",
+    "0000320193-25-000079-p0409",
+    "0000320193-25-000079-p0431",
+    "0000320193-25-000079-p0430",
+    "0000320193-25-000079-p0441",
+    "0000320193-25-000079-p0601",
+    "0000320193-25-000079-p0203",
+    "0000320193-25-000079-p0315",
+    "0000320193-25-000079-p0314",
+    "0000320193-25-000079-p0256",
+    "0000320193-25-000079-p0317",
+    "0000320193-25-000079-p0436",
+    "0000320193-25-000079-p0318",
+    "0000320193-25-000079-p0190",
+    "0000320193-25-000079-p0287"
+  ],
+  "r1_verified_rows_retained": [
+    "0000320193-25-000079-t0023-r007"
+  ],
+  "r1_verified_rows_missing": [],
+  "final_answer": {
+    "items": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000320193-25-000079-t0023-r007:2025-09-27",
+        "label": "Total net sales",
+        "value": "416161000000",
+        "period": "2025-09-27",
+        "unit": "USD",
+        "period_start": "2024-09-29",
+        "accounting_basis": "income",
+        "evidence_ids": [
+          "0000320193-25-000079-t0023-r007"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000320193-25-000079-t0023-r007:2024-09-28",
+        "label": "Total net sales",
+        "value": "391035000000",
+        "period": "2024-09-28",
+        "unit": "USD",
+        "period_start": "2023-10-01",
+        "accounting_basis": "income",
+        "evidence_ids": [
+          "0000320193-25-000079-t0023-r007"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000320193-25-000079-t0023-r007:yoy",
+        "label": "Total net sales YoY",
+        "value": "6.425511782832738757400232716",
+        "unit": "%",
+        "period": [
+          "2024-09-28",
+          "2025-09-27"
+        ],
+        "evidence_ids": [
+          "0000320193-25-000079-t0023-r007"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-79",
+          "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm#f-78"
+        ]
+      }
+    ],
+    "unresolved_items": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "partial",
+        "reason": "Passage 15 gives a specific driver and offset for one region, and passage 7 lists broader factors that can affect net sales, but no passage explains the consolidated revenue change directly.",
+        "python_issues": []
+      },
+      "Management explanation awaits independent citation review."
+    ],
+    "used_evidence_ids": [
+      "0000320193-25-000079-t0023-r007"
+    ],
+    "numeric_discrepancies": []
+  },
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify comparable consolidated revenue values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ],
+          "reason": "Passage 1 provides consolidated total net sales for both periods."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000320193-25-000079-p0203",
+            "0000320193-25-000079-p0287"
+          ],
+          "reason": "Passage 15 gives a specific driver and offset for one region, and passage 7 lists broader factors that can affect net sales, but no passage explains the consolidated revenue change directly."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "partial",
+        "reason": "Passage 15 gives a specific driver and offset for one region, and passage 7 lists broader factors that can affect net sales, but no passage explains the consolidated revenue change directly.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 4.808406800031662,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in revenue during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "income |  | Total net sales | 2025-09-27: 416161000000 USD | 2024-09-28: 391035000000 USD"
+        },
+        {
+          "index": 2,
+          "text": "Revenue"
+        },
+        {
+          "index": 3,
+          "text": "The Company recognizes revenue at the amount to which it expects to be entitled when control of products or services is transferred to its customers. Control is generally transferred when the Company has a present right to payment and title and the significant risks and rewards of ownership of products or services are transferred to its customers. For most of the Company’s Products net sales, control transfers when products are shipped. For the Company’s Services net sales, control transfers over time as services are delivered. Payment for Products and Services net sales is collected within a short period following transfer of control or commencement of delivery of services, as applicable."
+        },
+        {
+          "index": 4,
+          "text": "Note 2 – Revenue"
+        },
+        {
+          "index": 5,
+          "text": "As of September 27, 2025 and September 28, 2024, the Company had total deferred revenue of $13.7 billion and $12.8 billion, respectively. As of September 27, 2025, the Company expects 66% of total deferred revenue to be realized in less than a year, 23% within one-to-two years, 9% within two-to-three years and 2% in greater than three years."
+        },
+        {
+          "index": 6,
+          "text": "Changes in Internal Control over Financial Reporting"
+        },
+        {
+          "index": 7,
+          "text": "The Company’s gross margins vary significantly across its products, services, geographic segments and distribution channels and can change over time. The Company’s net sales and gross margins are subject to volatility and downward pressure due to a variety of factors, including: continued industry-wide global product pricing pressures and product pricing actions that the Company may take in response to such pressures; increased competition; the Company’s ability to effectively stimulate demand for certain of its products and services; compressed product life cycles; supply shortages; potential increases in the cost of components, outside manufacturing services, and developing, acquiring and delivering content for the Company’s services; the Company’s ability to manage product quality and warranty costs effectively; shifts in the mix of products and services, or in the geographic, currency or channel mix, including to the extent that regulatory changes require the Company to modify its product and service offerings; fluctuations in foreign exchange rates; inflation and other macroeconomic pressures; the imposition of new or increased tariffs and other trade restrictions, their overall magnitude and duration, and retaliatory actions in response; and the introduction of new products or services, including new products or services with lower profit margins. These and other factors could have a materially adverse impact on the Company’s results of operations, financial condition and stock price. Further, the Company generates a significant portion of its net sales from a single product category and a decline in demand for that product could significantly impact net sales and gross margins."
+        },
+        {
+          "index": 8,
+          "text": "Products gross margin percentage decreased during 2025 compared to 2024 primarily due to a different mix of products and tariff costs, partially offset by other favorable costs."
+        },
+        {
+          "index": 9,
+          "text": "Products gross margin increased during 2025 compared to 2024 primarily due to favorable costs and a different mix of products, partially offset by tariff costs."
+        },
+        {
+          "index": 10,
+          "text": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "index": 11,
+          "text": "Services gross margin increased during 2025 compared to 2024 primarily due to higher Services net sales and a different mix of services."
+        },
+        {
+          "index": 12,
+          "text": "For the sale of third-party products where the Company obtains control of the product before transferring it to the customer, the Company recognizes revenue based on the gross amount billed to customers. The Company considers multiple factors when determining whether it obtains control of third-party products, including evaluating if it can establish the price of the product, retains inventory risk for tangible products or has the responsibility for ensuring acceptability of the product. For third-party applications sold through the App Store, the Company does not obtain control of the product before transferring it to the customer. Therefore, the Company accounts for all third-party application–related sales on a net basis by recognizing in Services net sales only the commission it retains."
+        },
+        {
+          "index": 13,
+          "text": "Services gross margin percentage increased during 2025 compared to 2024 primarily due to a different mix of services, partially offset by higher costs."
+        },
+        {
+          "index": 14,
+          "text": "From time to time, the Company has made changes to its business, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future. For example, in the U.S., the Company has implemented changes to how developers communicate with consumers within apps on the U.S. storefront of the iOS and iPadOS App Store regarding alternative purchasing mechanisms and is currently subject to a court order preventing it from imposing any commission or fee on certain purchases that consumers make."
+        },
+        {
+          "index": 15,
+          "text": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000320193-25-000079-t0023-r007",
+      "2": "0000320193-25-000079-p0409",
+      "3": "0000320193-25-000079-p0431",
+      "4": "0000320193-25-000079-p0430",
+      "5": "0000320193-25-000079-p0441",
+      "6": "0000320193-25-000079-p0601",
+      "7": "0000320193-25-000079-p0203",
+      "8": "0000320193-25-000079-p0315",
+      "9": "0000320193-25-000079-p0314",
+      "10": "0000320193-25-000079-p0256",
+      "11": "0000320193-25-000079-p0317",
+      "12": "0000320193-25-000079-p0436",
+      "13": "0000320193-25-000079-p0318",
+      "14": "0000320193-25-000079-p0190",
+      "15": "0000320193-25-000079-p0287"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1788,
+      "output_tokens": 613,
+      "total_tokens": 2401,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 613,
+        "prompt_tokens": 1788,
+        "total_tokens": 2401,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquW5KTipQePvaUVVjzIPWMTsefJW",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Contains comparable consolidated revenue figures for both periods (total net sales).\",\"limitation\":\"No explanation of drivers.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Just a heading for revenue.\",\"limitation\":\"No period comparison or explanation.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Explains revenue recognition policy and timing.\",\"limitation\":\"Does not explain the period-to-period revenue change.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Just a note heading.\",\"limitation\":\"No substantive revenue data.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Gives deferred revenue balances for both periods.\",\"limitation\":\"Deferred revenue is not the consolidated revenue change explanation.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Internal control heading unrelated to revenue change.\",\"limitation\":\"No revenue information.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Lists general factors that can affect net sales, including pricing, demand, mix, FX, tariffs, and competition.\",\"limitation\":\"General risk factors, not the specific period explanation.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Explains one product-related margin driver with a mix/tariff offset.\",\"limitation\":\"About gross margin, not revenue.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Explains another product-related margin driver with offset.\",\"limitation\":\"About gross margin, not revenue.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading for MD&A.\",\"limitation\":\"No revenue content itself.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Explains services gross margin driver and offset.\",\"limitation\":\"About gross margin, not revenue.\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"Describes gross vs net revenue accounting for third-party sales and commissions.\",\"limitation\":\"Accounting policy, not the period revenue change explanation.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Explains services margin increase from mix, partially offset by higher costs.\",\"limitation\":\"About gross margin, not revenue.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Mentions business changes and litigation/regulatory actions affecting app store monetization.\",\"limitation\":\"Not a direct explanation of consolidated revenue change for the period.\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains regional net sales increase and offset from unfavorable foreign exchange.\",\"limitation\":\"Segment-level, not consolidated revenue.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides consolidated total net sales for both periods.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[7,15],\"reason\":\"Passage 15 gives a specific driver and offset for one region, and passage 7 lists broader factors that can affect net sales, but no passage explains the consolidated revenue change directly.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Contains comparable consolidated revenue figures for both periods (total net sales).",
+          "limitation": "No explanation of drivers."
+        },
+        "p2": {
+          "relevance": "irrelevant",
+          "reason": "Just a heading for revenue.",
+          "limitation": "No period comparison or explanation."
+        },
+        "p3": {
+          "relevance": "context",
+          "reason": "Explains revenue recognition policy and timing.",
+          "limitation": "Does not explain the period-to-period revenue change."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "Just a note heading.",
+          "limitation": "No substantive revenue data."
+        },
+        "p5": {
+          "relevance": "context",
+          "reason": "Gives deferred revenue balances for both periods.",
+          "limitation": "Deferred revenue is not the consolidated revenue change explanation."
+        },
+        "p6": {
+          "relevance": "irrelevant",
+          "reason": "Internal control heading unrelated to revenue change.",
+          "limitation": "No revenue information."
+        },
+        "p7": {
+          "relevance": "context",
+          "reason": "Lists general factors that can affect net sales, including pricing, demand, mix, FX, tariffs, and competition.",
+          "limitation": "General risk factors, not the specific period explanation."
+        },
+        "p8": {
+          "relevance": "context",
+          "reason": "Explains one product-related margin driver with a mix/tariff offset.",
+          "limitation": "About gross margin, not revenue."
+        },
+        "p9": {
+          "relevance": "context",
+          "reason": "Explains another product-related margin driver with offset.",
+          "limitation": "About gross margin, not revenue."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Section heading for MD&A.",
+          "limitation": "No revenue content itself."
+        },
+        "p11": {
+          "relevance": "context",
+          "reason": "Explains services gross margin driver and offset.",
+          "limitation": "About gross margin, not revenue."
+        },
+        "p12": {
+          "relevance": "context",
+          "reason": "Describes gross vs net revenue accounting for third-party sales and commissions.",
+          "limitation": "Accounting policy, not the period revenue change explanation."
+        },
+        "p13": {
+          "relevance": "context",
+          "reason": "Explains services margin increase from mix, partially offset by higher costs.",
+          "limitation": "About gross margin, not revenue."
+        },
+        "p14": {
+          "relevance": "context",
+          "reason": "Mentions business changes and litigation/regulatory actions affecting app store monetization.",
+          "limitation": "Not a direct explanation of consolidated revenue change for the period."
+        },
+        "p15": {
+          "relevance": "highly_relevant",
+          "reason": "Explains regional net sales increase and offset from unfavorable foreign exchange.",
+          "limitation": "Segment-level, not consolidated revenue."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Passage 1 provides consolidated total net sales for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            7,
+            15
+          ],
+          "reason": "Passage 15 gives a specific driver and offset for one region, and passage 7 lists broader factors that can affect net sales, but no passage explains the consolidated revenue change directly."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000320193-25-000079-t0023-r007",
+          "relevance": "highly_relevant",
+          "reason": "Contains comparable consolidated revenue figures for both periods (total net sales).",
+          "limitation": "No explanation of drivers."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0409",
+          "relevance": "irrelevant",
+          "reason": "Just a heading for revenue.",
+          "limitation": "No period comparison or explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0431",
+          "relevance": "context",
+          "reason": "Explains revenue recognition policy and timing.",
+          "limitation": "Does not explain the period-to-period revenue change."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0430",
+          "relevance": "irrelevant",
+          "reason": "Just a note heading.",
+          "limitation": "No substantive revenue data."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0441",
+          "relevance": "context",
+          "reason": "Gives deferred revenue balances for both periods.",
+          "limitation": "Deferred revenue is not the consolidated revenue change explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0601",
+          "relevance": "irrelevant",
+          "reason": "Internal control heading unrelated to revenue change.",
+          "limitation": "No revenue information."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0203",
+          "relevance": "context",
+          "reason": "Lists general factors that can affect net sales, including pricing, demand, mix, FX, tariffs, and competition.",
+          "limitation": "General risk factors, not the specific period explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0315",
+          "relevance": "context",
+          "reason": "Explains one product-related margin driver with a mix/tariff offset.",
+          "limitation": "About gross margin, not revenue."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0314",
+          "relevance": "context",
+          "reason": "Explains another product-related margin driver with offset.",
+          "limitation": "About gross margin, not revenue."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0256",
+          "relevance": "irrelevant",
+          "reason": "Section heading for MD&A.",
+          "limitation": "No revenue content itself."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0317",
+          "relevance": "context",
+          "reason": "Explains services gross margin driver and offset.",
+          "limitation": "About gross margin, not revenue."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0436",
+          "relevance": "context",
+          "reason": "Describes gross vs net revenue accounting for third-party sales and commissions.",
+          "limitation": "Accounting policy, not the period revenue change explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0318",
+          "relevance": "context",
+          "reason": "Explains services margin increase from mix, partially offset by higher costs.",
+          "limitation": "About gross margin, not revenue."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0190",
+          "relevance": "context",
+          "reason": "Mentions business changes and litigation/regulatory actions affecting app store monetization.",
+          "limitation": "Not a direct explanation of consolidated revenue change for the period."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0287",
+          "relevance": "highly_relevant",
+          "reason": "Explains regional net sales increase and offset from unfavorable foreign exchange.",
+          "limitation": "Segment-level, not consolidated revenue."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 1 provides consolidated total net sales for both periods.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "reason": "Passage 15 gives a specific driver and offset for one region, and passage 7 lists broader factors that can affect net sales, but no passage explains the consolidated revenue change directly.",
+          "evidence_ids": [
+            "0000320193-25-000079-p0203",
+            "0000320193-25-000079-p0287"
+          ]
+        }
+      ]
+    }
+  }
+}

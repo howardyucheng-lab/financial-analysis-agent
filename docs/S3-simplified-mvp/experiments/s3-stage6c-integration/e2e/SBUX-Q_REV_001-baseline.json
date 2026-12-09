@@ -1,0 +1,425 @@
+{
+  "selected": [
+    "0000829224-25-000114-p0703",
+    "0000829224-25-000114-t0023-r017",
+    "0000829224-25-000114-p0436",
+    "0000829224-25-000114-t0023-r010",
+    "0000829224-25-000114-t0023-r012",
+    "0000829224-25-000114-t0023-r007",
+    "0000829224-25-000114-p0407",
+    "0000829224-25-000114-p0408",
+    "0000829224-25-000114-t0023-r008",
+    "0000829224-25-000114-t0023-r014",
+    "0000829224-25-000114-p0410",
+    "0000829224-25-000114-t0023-r024",
+    "0000829224-25-000114-t0023-r011",
+    "0000829224-25-000114-p0698",
+    "0000829224-25-000114-p0398"
+  ],
+  "r1_verified_rows_retained": [
+    "0000829224-25-000114-t0023-r007"
+  ],
+  "r1_verified_rows_missing": [],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify comparable consolidated revenue values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007",
+            "0000829224-25-000114-p0398"
+          ],
+          "reason": "Passages provide comparable consolidated net revenue amounts for fiscal 2025 and 2024."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-p0407",
+            "0000829224-25-000114-p0408",
+            "0000829224-25-000114-p0410"
+          ],
+          "reason": "Management explains the revenue increase was driven mainly by higher company-operated store revenue and other revenues, partially offset by lower licensed store revenue, with detail on sub-drivers."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2_source_review": "Prior-reviewed excerpt",
+  "status": "Partial",
+  "seconds": 3.279134100070223,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in revenue during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Disaggregation of Revenues"
+        },
+        {
+          "index": 2,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Operating income: period ended 2025-09-28: 2,936.6 USD millions; period ended 2024-09-29: 5,408.8 USD millions; period ended 2023-10-01: 5,870.8 USD millions"
+        },
+        {
+          "index": 3,
+          "text": "Revenues"
+        },
+        {
+          "index": 4,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Other operating expenses: period ended 2025-09-28: 584.6 USD millions; period ended 2024-09-29: 565.6 USD millions; period ended 2023-10-01: 539.4 USD millions"
+        },
+        {
+          "index": 5,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. General and administrative expenses: period ended 2025-09-28: 2,617.2 USD millions; period ended 2024-09-29: 2,523.3 USD millions; period ended 2023-10-01: 2,441.3 USD millions"
+        },
+        {
+          "index": 6,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Total net revenues: period ended 2025-09-28: 37,184.4 USD millions; period ended 2024-09-29: 36,176.2 USD millions; period ended 2023-10-01: 35,975.6 USD millions"
+        },
+        {
+          "index": 7,
+          "text": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+        },
+        {
+          "index": 8,
+          "text": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing."
+        },
+        {
+          "index": 9,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Product and distribution costs: period ended 2025-09-28: 11,658.2 USD millions; period ended 2024-09-29: 11,180.6 USD millions; period ended 2023-10-01: 11,409.1 USD millions"
+        },
+        {
+          "index": 10,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Total operating expenses: period ended 2025-09-28: 34,495.6 USD millions; period ended 2024-09-29: 31,068.6 USD millions; period ended 2023-10-01: 30,494.5 USD millions"
+        },
+        {
+          "index": 11,
+          "text": "Other revenues increased $184 million, primarily due to an increase in revenue in the Global Coffee Alliance ($99 million) and increased sales of cocoa butter to third parties ($66 million)."
+        },
+        {
+          "index": 12,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Income tax expense: period ended 2025-09-28: 650.6 USD millions; period ended 2024-09-29: 1,207.3 USD millions; period ended 2023-10-01: 1,277.2 USD millions"
+        },
+        {
+          "index": 13,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Depreciation and amortization expenses: period ended 2025-09-28: 1,684.7 USD millions; period ended 2024-09-29: 1,512.6 USD millions; period ended 2023-10-01: 1,362.6 USD millions"
+        },
+        {
+          "index": 14,
+          "text": "Other Revenues"
+        },
+        {
+          "index": 15,
+          "text": "•Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-p0703",
+      "2": "0000829224-25-000114-t0023-r017",
+      "3": "0000829224-25-000114-p0436",
+      "4": "0000829224-25-000114-t0023-r010",
+      "5": "0000829224-25-000114-t0023-r012",
+      "6": "0000829224-25-000114-t0023-r007",
+      "7": "0000829224-25-000114-p0407",
+      "8": "0000829224-25-000114-p0408",
+      "9": "0000829224-25-000114-t0023-r008",
+      "10": "0000829224-25-000114-t0023-r014",
+      "11": "0000829224-25-000114-p0410",
+      "12": "0000829224-25-000114-t0023-r024",
+      "13": "0000829224-25-000114-t0023-r011",
+      "14": "0000829224-25-000114-p0698",
+      "15": "0000829224-25-000114-p0398"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1664,
+      "output_tokens": 623,
+      "total_tokens": 2287,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 623,
+        "prompt_tokens": 1664,
+        "total_tokens": 2287,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWFQ1TDzvJtxvig05MmfpE6FOU2",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Section heading for revenue disaggregation; no figures or explanation.\",\"limitation\":\"Does not state period values or drivers.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Shows expenses labeled under consolidated statements, not revenue change explanation.\",\"limitation\":\"Not a revenue disclosure.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Standalone heading with no substantive information.\",\"limitation\":\"No period or explanation.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense line item, not revenue.\",\"limitation\":\"Not relevant to revenue change.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense line item, not revenue.\",\"limitation\":\"Not relevant to revenue change.\"},\"p6\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides comparable consolidated total net revenue values for both periods.\",\"limitation\":\"Numeric values only; no explanation of change.\"},\"p7\":{\"relevance\":\"highly_relevant\",\"reason\":\"Management explains the year-over-year consolidated revenue increase and identifies main drivers and offset.\",\"limitation\":\"High-level summary; limited detail on underlying period comparison.\"},\"p8\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives detailed management explanation of company-operated store revenue growth and offsets, a major driver of consolidated revenue change.\",\"limitation\":\"Focuses on one component rather than total consolidated revenue alone.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense line item, not revenue.\",\"limitation\":\"Not relevant to revenue change.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Total operating expenses, not revenue.\",\"limitation\":\"Not relevant to revenue change.\"},\"p11\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains another component of the revenue increase with specific drivers.\",\"limitation\":\"Applies to other revenues, not the full consolidated total by itself.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Income tax expense, not revenue.\",\"limitation\":\"Not relevant to revenue change.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Depreciation and amortization expense, not revenue.\",\"limitation\":\"Not relevant to revenue change.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Subheading for other revenues; no substantive disclosure by itself.\",\"limitation\":\"Needs accompanying text for support.\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Restates the consolidated revenue increase versus prior year with comparable figures.\",\"limitation\":\"No causal explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[6,15],\"reason\":\"Passages provide comparable consolidated net revenue amounts for fiscal 2025 and 2024.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[7,8,11],\"reason\":\"Management explains the revenue increase was driven mainly by higher company-operated store revenue and other revenues, partially offset by lower licensed store revenue, with detail on sub-drivers.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "context",
+          "reason": "Section heading for revenue disaggregation; no figures or explanation.",
+          "limitation": "Does not state period values or drivers."
+        },
+        "p2": {
+          "relevance": "irrelevant",
+          "reason": "Shows expenses labeled under consolidated statements, not revenue change explanation.",
+          "limitation": "Not a revenue disclosure."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Standalone heading with no substantive information.",
+          "limitation": "No period or explanation."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "Expense line item, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "Expense line item, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        "p6": {
+          "relevance": "highly_relevant",
+          "reason": "Provides comparable consolidated total net revenue values for both periods.",
+          "limitation": "Numeric values only; no explanation of change."
+        },
+        "p7": {
+          "relevance": "highly_relevant",
+          "reason": "Management explains the year-over-year consolidated revenue increase and identifies main drivers and offset.",
+          "limitation": "High-level summary; limited detail on underlying period comparison."
+        },
+        "p8": {
+          "relevance": "highly_relevant",
+          "reason": "Gives detailed management explanation of company-operated store revenue growth and offsets, a major driver of consolidated revenue change.",
+          "limitation": "Focuses on one component rather than total consolidated revenue alone."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Expense line item, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Total operating expenses, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        "p11": {
+          "relevance": "highly_relevant",
+          "reason": "Explains another component of the revenue increase with specific drivers.",
+          "limitation": "Applies to other revenues, not the full consolidated total by itself."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Income tax expense, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Depreciation and amortization expense, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        "p14": {
+          "relevance": "context",
+          "reason": "Subheading for other revenues; no substantive disclosure by itself.",
+          "limitation": "Needs accompanying text for support."
+        },
+        "p15": {
+          "relevance": "highly_relevant",
+          "reason": "Restates the consolidated revenue increase versus prior year with comparable figures.",
+          "limitation": "No causal explanation."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            6,
+            15
+          ],
+          "reason": "Passages provide comparable consolidated net revenue amounts for fiscal 2025 and 2024."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            7,
+            8,
+            11
+          ],
+          "reason": "Management explains the revenue increase was driven mainly by higher company-operated store revenue and other revenues, partially offset by lower licensed store revenue, with detail on sub-drivers."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000829224-25-000114-p0703",
+          "relevance": "context",
+          "reason": "Section heading for revenue disaggregation; no figures or explanation.",
+          "limitation": "Does not state period values or drivers."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r017",
+          "relevance": "irrelevant",
+          "reason": "Shows expenses labeled under consolidated statements, not revenue change explanation.",
+          "limitation": "Not a revenue disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0436",
+          "relevance": "irrelevant",
+          "reason": "Standalone heading with no substantive information.",
+          "limitation": "No period or explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r010",
+          "relevance": "irrelevant",
+          "reason": "Expense line item, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r012",
+          "relevance": "irrelevant",
+          "reason": "Expense line item, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r007",
+          "relevance": "highly_relevant",
+          "reason": "Provides comparable consolidated total net revenue values for both periods.",
+          "limitation": "Numeric values only; no explanation of change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0407",
+          "relevance": "highly_relevant",
+          "reason": "Management explains the year-over-year consolidated revenue increase and identifies main drivers and offset.",
+          "limitation": "High-level summary; limited detail on underlying period comparison."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0408",
+          "relevance": "highly_relevant",
+          "reason": "Gives detailed management explanation of company-operated store revenue growth and offsets, a major driver of consolidated revenue change.",
+          "limitation": "Focuses on one component rather than total consolidated revenue alone."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r008",
+          "relevance": "irrelevant",
+          "reason": "Expense line item, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r014",
+          "relevance": "irrelevant",
+          "reason": "Total operating expenses, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0410",
+          "relevance": "highly_relevant",
+          "reason": "Explains another component of the revenue increase with specific drivers.",
+          "limitation": "Applies to other revenues, not the full consolidated total by itself."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r024",
+          "relevance": "irrelevant",
+          "reason": "Income tax expense, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0023-r011",
+          "relevance": "irrelevant",
+          "reason": "Depreciation and amortization expense, not revenue.",
+          "limitation": "Not relevant to revenue change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0698",
+          "relevance": "context",
+          "reason": "Subheading for other revenues; no substantive disclosure by itself.",
+          "limitation": "Needs accompanying text for support."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0398",
+          "relevance": "highly_relevant",
+          "reason": "Restates the consolidated revenue increase versus prior year with comparable figures.",
+          "limitation": "No causal explanation."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passages provide comparable consolidated net revenue amounts for fiscal 2025 and 2024.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007",
+            "0000829224-25-000114-p0398"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Management explains the revenue increase was driven mainly by higher company-operated store revenue and other revenues, partially offset by lower licensed store revenue, with detail on sub-drivers.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0407",
+            "0000829224-25-000114-p0408",
+            "0000829224-25-000114-p0410"
+          ]
+        }
+      ]
+    }
+  }
+}

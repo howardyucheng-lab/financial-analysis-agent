@@ -1,0 +1,426 @@
+{
+  "composer_version": 1,
+  "ticker": "KO",
+  "filing": {
+    "ticker": "KO",
+    "accession": "0001628280-26-010047",
+    "filing_date": "2026-02-20",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2025,
+      "period_end": "2025-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "December 31 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-01"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2024,
+      "period_end": "2024-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "December 31 , 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-01"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_OCF_003",
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "signal_ids": [
+        "weak_cash_conversion"
+      ],
+      "execution_status": "completed",
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-t0027-r004",
+              "0001628280-26-010047-t0027-r006",
+              "0001628280-26-010047-t0027-r007",
+              "0001628280-26-010047-t0027-r008",
+              "0001628280-26-010047-t0027-r009",
+              "0001628280-26-010047-t0027-r010",
+              "0001628280-26-010047-t0027-r011",
+              "0001628280-26-010047-t0027-r012",
+              "0001628280-26-010047-t0027-r013",
+              "0001628280-26-010047-t0027-r014",
+              "0001628280-26-010047-t0027-r015"
+            ],
+            "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-t0027-r004",
+              "0001628280-26-010047-t0027-r006",
+              "0001628280-26-010047-t0027-r007",
+              "0001628280-26-010047-t0027-r008",
+              "0001628280-26-010047-t0027-r009",
+              "0001628280-26-010047-t0027-r010",
+              "0001628280-26-010047-t0027-r011",
+              "0001628280-26-010047-t0027-r012",
+              "0001628280-26-010047-t0027-r013",
+              "0001628280-26-010047-t0027-r014",
+              "0001628280-26-010047-t0027-r015"
+            ],
+            "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r004",
+          "label": "Consolidated net income",
+          "value": "13137000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-284"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r006",
+          "label": "Depreciation and amortization",
+          "value": "1050000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-287"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r007",
+          "label": "Stock-based compensation expense",
+          "value": "279000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-290"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r008",
+          "label": "Deferred income taxes",
+          "value": "517000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-293"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r009",
+          "label": "Equity (income) loss — net of dividends",
+          "value": "-1038000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r009"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-296"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r010",
+          "label": "Foreign currency adjustments",
+          "value": "191000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r010"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-299"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r011",
+          "label": "Significant (gains) losses — net",
+          "value": "-713000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-302"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r012",
+          "label": "Other operating charges",
+          "value": "1052000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r012"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-305"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r013",
+          "label": "Other items",
+          "value": "141000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r013"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-308"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r014",
+          "label": "Net change in operating assets and liabilities",
+          "value": "-7208000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r014"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-311"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-010047-t0027-r015",
+          "label": "Net Cash Provided by Operating Activities",
+          "value": "7408000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0001628280-26-010047-t0027-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-314"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {
+        "reconciliation": {
+          "status": "verified",
+          "statement": "Consolidated statement of cash flows",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "rows": [
+            {
+              "label": "Consolidated net income",
+              "concept": "us-gaap:ProfitLoss",
+              "value": "13137000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r004",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-284"
+            },
+            {
+              "label": "Depreciation and amortization",
+              "concept": "us-gaap:DepreciationDepletionAndAmortization",
+              "value": "1050000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r006",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-287"
+            },
+            {
+              "label": "Stock-based compensation expense",
+              "concept": "us-gaap:ShareBasedCompensation",
+              "value": "279000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-290"
+            },
+            {
+              "label": "Deferred income taxes",
+              "concept": "us-gaap:DeferredIncomeTaxExpenseBenefit",
+              "value": "517000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-293"
+            },
+            {
+              "label": "Equity (income) loss — net of dividends",
+              "concept": "us-gaap:IncomeLossFromEquityMethodInvestmentsNetOfDividendsOrDistributions",
+              "value": "-1038000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r009",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-296"
+            },
+            {
+              "label": "Foreign currency adjustments",
+              "concept": "us-gaap:ForeignCurrencyTransactionGainLossBeforeTax",
+              "value": "191000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r010",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-299"
+            },
+            {
+              "label": "Significant (gains) losses — net",
+              "concept": "us-gaap:GainLossOnSaleOfOtherAssets",
+              "value": "-713000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r011",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-302"
+            },
+            {
+              "label": "Other operating charges",
+              "concept": "us-gaap:OtherOperatingActivitiesCashFlowStatement",
+              "value": "1052000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r012",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-305"
+            },
+            {
+              "label": "Other items",
+              "concept": "us-gaap:OtherNoncashIncomeExpense",
+              "value": "141000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r013",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-308"
+            },
+            {
+              "label": "Net change in operating assets and liabilities",
+              "concept": "us-gaap:IncreaseDecreaseInOperatingCapital",
+              "value": "-7208000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r014",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-311"
+            },
+            {
+              "label": "Net Cash Provided by Operating Activities",
+              "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "value": "7408000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0001628280-26-010047-t0027-r015",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-314"
+            }
+          ],
+          "sum_usd": "7408000000",
+          "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+        }
+      },
+      "review_observations": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      }
+    }
+  ]
+}

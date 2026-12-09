@@ -1,0 +1,101 @@
+{
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Quote the minimal sufficient exact continuous source span. It may be a\ncomplete sentence or multiple consecutive sentences. Preserve the subject, financial\nmeasure, causal relationship, direction, grouped objects, material offsets and\nqualifiers needed for the assessment. Do not truncate the cause or the offset.\nIf a sentence starts with an antecedent such as \"the change\", include the immediately\npreceding sentence when needed to identify the measure and period. Do not stitch\nnoncontiguous text. Prefer one sufficient span over fragments from the same span. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. For the\nrequirement, cite direct or partial links only. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.",
+  "payload": {
+    "question": "Identify management explanation of FY2025 operating cash flow change, including stated drivers and offsets.",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of FY2025 operating cash flow change, including stated drivers and offsets."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "",
+        "text": "Cash from operations increased $17.6 billion to $136.2 billion for fiscal year 2025, primarily due to an increase in cash received from customers, offset in part by an increase in cash paid to suppliers and employees and cash used to pay income taxes. Cash used in financing increased $13.9 billion to $51.7 billion for fiscal year 2025, primarily due to a $9.5 billion increase in cash used for repayments of debt, net of proceeds. Cash used in investing decreased $24.4 billion to $72.6 billion for fiscal year 2025, primarily due to a $63.2 billion decrease in cash used for acquisitions of companies, net of cash acquired and divestitures, and purchases of intangible and other assets, offset in part by a $22.3 billion increase in cash used in net investment purchases, sales, and maturities, and a $20.1 billion increase in additions to property and equipment."
+      },
+      {
+        "index": 2,
+        "section": "",
+        "text": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising."
+      }
+    ]
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains FY2025 operating cash flow change and gives the stated driver and offsets.\",\"limitation\":\"Covers cash from operations, not other cash flow categories.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses revenue changes by segment, not operating cash flow.\",\"limitation\":\"No cash flow explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides management's explanation of the FY2025 operating cash flow change, including the primary driver and offsets.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"operating_cash_flow_movement\",\"role\":\"direct\",\"source_quote\":\"Cash from operations increased $17.6 billion to $136.2 billion for fiscal year 2025, primarily due to an increase in cash received from customers, offset in part by an increase in cash paid to suppliers and employees and cash used to pay income taxes.\",\"limitation\":\"Addresses operating cash flow only; does not include financing or investing cash flow explanations.\"}]}",
+  "usage": {
+    "input_tokens": 1009,
+    "output_tokens": 252,
+    "total_tokens": 1261,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 1009,
+      "total_tokens": 1261,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-ErFh0qkAQmoywHyS3doW3YkWD1u2j",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "Directly explains FY2025 operating cash flow change and gives the stated driver and offsets.",
+        "limitation": "Covers cash from operations, not other cash flow categories."
+      },
+      "p2": {
+        "relevance": "irrelevant",
+        "reason": "Discusses revenue changes by segment, not operating cash flow.",
+        "limitation": "No cash flow explanation."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "Passage 1 provides management's explanation of the FY2025 operating cash flow change, including the primary driver and offsets."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "operating_cash_flow_movement",
+        "role": "direct",
+        "source_quote": "Cash from operations increased $17.6 billion to $136.2 billion for fiscal year 2025, primarily due to an increase in cash received from customers, offset in part by an increase in cash paid to suppliers and employees and cash used to pay income taxes.",
+        "limitation": "Addresses operating cash flow only; does not include financing or investing cash flow explanations."
+      }
+    ]
+  },
+  "seconds": 3.409464100142941
+}

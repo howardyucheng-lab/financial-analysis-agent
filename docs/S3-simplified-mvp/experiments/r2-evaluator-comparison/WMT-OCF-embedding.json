@@ -1,0 +1,430 @@
+{
+  "status": "completed",
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify operating cash flow values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-p0400",
+            "0000104169-25-000021-p0441"
+          ],
+          "reason": "Passages 1 and 2 state net cash provided by operating activities was $36.4B in fiscal 2025 and $35.7B in fiscal 2024, with 2023 also provided for context."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-p0400",
+            "0000104169-25-000021-p0441"
+          ],
+          "reason": "Management attributed the increase mainly to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023 it cited higher operating income, timing of payments, and inventory management, offset by remaining opioid legal charges."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "reason": "Management attributed the increase mainly to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023 it cited higher operating income, timing of payments, and inventory management, offset by remaining opioid legal charges.",
+    "evidence_ids": [
+      "0000104169-25-000021-p0400",
+      "0000104169-25-000021-p0441"
+    ]
+  },
+  "cited_provisional_labels": {
+    "0000104169-25-000021-p0400": "direct",
+    "0000104169-25-000021-p0441": "direct"
+  },
+  "selected_ids": [
+    "0000104169-25-000021-p0400",
+    "0000104169-25-000021-p0441",
+    "0000104169-25-000021-p0440",
+    "0000104169-25-000021-p0398",
+    "0000104169-25-000021-p0558",
+    "0000104169-25-000021-p0402",
+    "0000104169-25-000021-p0452",
+    "0000104169-25-000021-p0443",
+    "0000104169-25-000021-p0399",
+    "0000104169-25-000021-p0403",
+    "0000104169-25-000021-p0422",
+    "0000104169-25-000021-p0427",
+    "0000104169-25-000021-p0451",
+    "0000104169-25-000021-p0447",
+    "0000104169-25-000021-p0439"
+  ],
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "We define free cash flow as net cash provided by operating activities in a period minus payments for property and equipment made in that period. We had net cash provided by operating activities of $36.4 billion, $35.7 billion and $28.8 billion for fiscal 2025, 2024 and 2023, respectively. We generated free cash flow of $12.7 billion, $15.1 billion and $12.0 billion for fiscal 2025, 2024 and 2023, respectively. The increase in net cash provided by operating activities in fiscal 2025 is primarily due to an increase in cash provided by operating income and lapping the payment of accrued opioid legal charges in the prior year, partially offset by increased inventory purchases. Free cash flow for fiscal 2025 decreased when compared to fiscal 2024 due to an increase of $3.2 billion in capital expenditures to support our investment strategy, partially offset by the increase in net cash provided by operating activities described above. Net cash provided by operating activities for fiscal 2024 increased when compared to fiscal 2023 primarily due to higher cash provided by operating income, as well as timing of certain payments and strategic inventory management as part of working capital initiatives, partially offset by payment of the remaining accrued opioid legal charges. Free cash flow for fiscal 2024 increased when compared to fiscal 2023 due to the increase in net cash provided by operating activities described above, partially offset by an increase of $3.7 billion in capital expenditures to support our investment strategy."
+        },
+        {
+          "index": 2,
+          "text": "Net cash provided by operating activities was $36.4 billion, $35.7 billion and $28.8 billion for fiscal 2025, 2024 and 2023, respectively. The increase in net cash provided by operating activities in fiscal 2025, when compared to the previous fiscal year, is primarily due to an increase in cash provided by operating income and lapping the payment of accrued opioid legal charges in the prior year, partially offset by increased inventory purchases. The increase in net cash provided by operating activities for fiscal 2024, when compared to the previous fiscal year, was primarily due to higher cash provided by operating income, as well as timing of certain payments and strategic inventory management as part of working capital initiatives, partially offset by payment of the remaining accrued opioid legal charges."
+        },
+        {
+          "index": 3,
+          "text": "Net Cash Provided by Operating Activities"
+        },
+        {
+          "index": 4,
+          "text": "Free Cash Flow"
+        },
+        {
+          "index": 5,
+          "text": "Consolidated Statements of Cash Flows"
+        },
+        {
+          "index": 6,
+          "text": "Although other companies report their free cash flow, numerous methods may exist for calculating a company's free cash flow. As a result, the method used by management to calculate our free cash flow may differ from the methods used by other companies to calculate their free cash flow."
+        },
+        {
+          "index": 7,
+          "text": "Net cash used in financing activities generally consisted of debt transactions, dividends paid, repurchases of Company stock and transactions with noncontrolling interest shareholders. Fiscal 2025 net cash used in financing activities increased $1.4 billion when compared to the previous fiscal year. The increase is primarily due to lapping debt issuances in the prior fiscal year and increased share repurchases, partially offset by the purchase of certain noncontrolling interests in the prior fiscal year and higher short-term borrowings. Fiscal 2024 net cash used in financing activities decreased $3.6 billion when compared to the previous fiscal year. The decrease was primarily due to fewer share repurchases, partially offset by the purchase of certain noncontrolling interests."
+        },
+        {
+          "index": 8,
+          "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+        },
+        {
+          "index": 9,
+          "text": "Free cash flow is considered a non-GAAP financial measure. Management believes, however, that free cash flow, which measures our ability to generate additional cash from our business operations, is an important financial measure for use in evaluating the Company's financial performance. Free cash flow should be considered in addition to, rather than as a substitute for, consolidated net income as a measure of our performance and net cash provided by operating activities as a measure of our liquidity. See Liquidity and Capital Resources for discussions of GAAP metrics including net cash provided by operating activities, net cash used in investing activities and net cash used in financing activities."
+        },
+        {
+          "index": 10,
+          "text": "The following table sets forth a reconciliation of free cash flow, a non-GAAP financial measure, to net cash provided by operating activities, which we believe to be the GAAP financial measure most directly comparable to free cash flow, as well as information regarding net cash used in investing activities and net cash used in financing activities."
+        },
+        {
+          "index": 11,
+          "text": "As a result of the factors discussed above, segment operating income increased $1.7 billion and $1.5 billion for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        },
+        {
+          "index": 12,
+          "text": "As a result of the factors discussed above, segment operating income increased $0.6 billion and $1.9 billion for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        },
+        {
+          "index": 13,
+          "text": "Net Cash Used in Financing Activities"
+        },
+        {
+          "index": 14,
+          "text": "Net cash used in investing activities was $21.4 billion, $21.3 billion and $17.7 billion for fiscal 2025, 2024 and 2023, respectively, and generally consisted of capital expenditures. Net cash used in investing activities increased $0.1 billion for fiscal 2025 when compared to the previous fiscal year. The increase is primarily due to increased purchases of property and equipment as well as the acquisition of VIZIO for net consideration of $1.9 billion, partially offset by net proceeds received from sales of certain strategic investments, including $3.6 billion related to the sale of our JD.com investment. Net cash used in investing activities increased $3.6 billion for fiscal 2024 when compared to the previous fiscal year, primarily due to increased payments for property and equipment."
+        },
+        {
+          "index": 15,
+          "text": "The strength and stability of our operations have historically supplied us with a significant source of liquidity. Our cash flows provided by operating activities, supplemented with our long-term debt and short-term borrowings, have been sufficient to fund our operations while allowing us to invest in activities that support the long-term growth of our operations. Generally, some or all of the remaining available cash flow has been used to fund dividends on our common stock and share repurchases. We believe our sources of liquidity will continue to be sufficient to fund operations, finance our investment activities, pay dividends and fund our share repurchases for at least the next 12 months and for the foreseeable future."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000104169-25-000021-p0400",
+      "2": "0000104169-25-000021-p0441",
+      "3": "0000104169-25-000021-p0440",
+      "4": "0000104169-25-000021-p0398",
+      "5": "0000104169-25-000021-p0558",
+      "6": "0000104169-25-000021-p0402",
+      "7": "0000104169-25-000021-p0452",
+      "8": "0000104169-25-000021-p0443",
+      "9": "0000104169-25-000021-p0399",
+      "10": "0000104169-25-000021-p0403",
+      "11": "0000104169-25-000021-p0422",
+      "12": "0000104169-25-000021-p0427",
+      "13": "0000104169-25-000021-p0451",
+      "14": "0000104169-25-000021-p0447",
+      "15": "0000104169-25-000021-p0439"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 2234,
+      "output_tokens": 750,
+      "total_tokens": 2984,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 750,
+        "prompt_tokens": 2234,
+        "total_tokens": 2984,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EqyluP0QO484lxcevqeb1Gkbwlnuj",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Contains operating cash flow values for fiscal 2025, 2024, and 2023 and explains the change from 2024 to 2025 and from 2023 to 2024.\",\"limitation\":\"Includes free cash flow details too, which are outside the operating cash flow question.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"States the operating cash flow values and management’s explanation of the year-over-year changes, including drivers and offsets.\",\"limitation\":\"Covers both 2025 vs 2024 and 2024 vs 2023, not a single two-period comparison only.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only; no cash flow values or explanation.\",\"limitation\":\"No substantive content.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only; no operating cash flow information.\",\"limitation\":\"No substantive content.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Generic financial statement heading only.\",\"limitation\":\"No operating cash flow detail.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains methodology for free cash flow calculation, not operating cash flow change.\",\"limitation\":\"No period comparison or operating cash flow drivers.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses financing cash flow, not operating cash flow.\",\"limitation\":\"Different cash flow category.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses cash, working capital deficit, and related drivers, not operating cash flow change.\",\"limitation\":\"Indirect liquidity context only.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"General description of free cash flow as a non-GAAP measure.\",\"limitation\":\"No operating cash flow values or change explanation.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Provides a reconciliation framework linking free cash flow to operating cash flow, but no explanation of operating cash flow change.\",\"limitation\":\"Methodology only, not the requested period explanation.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Addresses segment operating income, not operating cash flow.\",\"limitation\":\"Different metric and scope.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Addresses segment operating income, not operating cash flow.\",\"limitation\":\"Different metric and scope.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only; no operating cash flow content.\",\"limitation\":\"No substantive content.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses investing cash flow, not operating cash flow.\",\"limitation\":\"Different cash flow category.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"General liquidity discussion; does not explain the period change in operating cash flow.\",\"limitation\":\"No specific operating cash flow values or drivers.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1,2],\"reason\":\"Passages 1 and 2 state net cash provided by operating activities was $36.4B in fiscal 2025 and $35.7B in fiscal 2024, with 2023 also provided for context.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,2],\"reason\":\"Management attributed the increase mainly to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023 it cited higher operating income, timing of payments, and inventory management, offset by remaining opioid legal charges.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Contains operating cash flow values for fiscal 2025, 2024, and 2023 and explains the change from 2024 to 2025 and from 2023 to 2024.",
+          "limitation": "Includes free cash flow details too, which are outside the operating cash flow question."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "States the operating cash flow values and management’s explanation of the year-over-year changes, including drivers and offsets.",
+          "limitation": "Covers both 2025 vs 2024 and 2024 vs 2023, not a single two-period comparison only."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no cash flow values or explanation.",
+          "limitation": "No substantive content."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no operating cash flow information.",
+          "limitation": "No substantive content."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "Generic financial statement heading only.",
+          "limitation": "No operating cash flow detail."
+        },
+        "p6": {
+          "relevance": "irrelevant",
+          "reason": "Explains methodology for free cash flow calculation, not operating cash flow change.",
+          "limitation": "No period comparison or operating cash flow drivers."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Discusses financing cash flow, not operating cash flow.",
+          "limitation": "Different cash flow category."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Discusses cash, working capital deficit, and related drivers, not operating cash flow change.",
+          "limitation": "Indirect liquidity context only."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "General description of free cash flow as a non-GAAP measure.",
+          "limitation": "No operating cash flow values or change explanation."
+        },
+        "p10": {
+          "relevance": "context",
+          "reason": "Provides a reconciliation framework linking free cash flow to operating cash flow, but no explanation of operating cash flow change.",
+          "limitation": "Methodology only, not the requested period explanation."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "Addresses segment operating income, not operating cash flow.",
+          "limitation": "Different metric and scope."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Addresses segment operating income, not operating cash flow.",
+          "limitation": "Different metric and scope."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no operating cash flow content.",
+          "limitation": "No substantive content."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Discusses investing cash flow, not operating cash flow.",
+          "limitation": "Different cash flow category."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "General liquidity discussion; does not explain the period change in operating cash flow.",
+          "limitation": "No specific operating cash flow values or drivers."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            2
+          ],
+          "reason": "Passages 1 and 2 state net cash provided by operating activities was $36.4B in fiscal 2025 and $35.7B in fiscal 2024, with 2023 also provided for context."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            2
+          ],
+          "reason": "Management attributed the increase mainly to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023 it cited higher operating income, timing of payments, and inventory management, offset by remaining opioid legal charges."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000104169-25-000021-p0400",
+          "relevance": "highly_relevant",
+          "reason": "Contains operating cash flow values for fiscal 2025, 2024, and 2023 and explains the change from 2024 to 2025 and from 2023 to 2024.",
+          "limitation": "Includes free cash flow details too, which are outside the operating cash flow question."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0441",
+          "relevance": "highly_relevant",
+          "reason": "States the operating cash flow values and management’s explanation of the year-over-year changes, including drivers and offsets.",
+          "limitation": "Covers both 2025 vs 2024 and 2024 vs 2023, not a single two-period comparison only."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0440",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no cash flow values or explanation.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0398",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no operating cash flow information.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0558",
+          "relevance": "irrelevant",
+          "reason": "Generic financial statement heading only.",
+          "limitation": "No operating cash flow detail."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0402",
+          "relevance": "irrelevant",
+          "reason": "Explains methodology for free cash flow calculation, not operating cash flow change.",
+          "limitation": "No period comparison or operating cash flow drivers."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0452",
+          "relevance": "irrelevant",
+          "reason": "Discusses financing cash flow, not operating cash flow.",
+          "limitation": "Different cash flow category."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0443",
+          "relevance": "irrelevant",
+          "reason": "Discusses cash, working capital deficit, and related drivers, not operating cash flow change.",
+          "limitation": "Indirect liquidity context only."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0399",
+          "relevance": "irrelevant",
+          "reason": "General description of free cash flow as a non-GAAP measure.",
+          "limitation": "No operating cash flow values or change explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0403",
+          "relevance": "context",
+          "reason": "Provides a reconciliation framework linking free cash flow to operating cash flow, but no explanation of operating cash flow change.",
+          "limitation": "Methodology only, not the requested period explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0422",
+          "relevance": "irrelevant",
+          "reason": "Addresses segment operating income, not operating cash flow.",
+          "limitation": "Different metric and scope."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0427",
+          "relevance": "irrelevant",
+          "reason": "Addresses segment operating income, not operating cash flow.",
+          "limitation": "Different metric and scope."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0451",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; no operating cash flow content.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0447",
+          "relevance": "irrelevant",
+          "reason": "Discusses investing cash flow, not operating cash flow.",
+          "limitation": "Different cash flow category."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0439",
+          "relevance": "irrelevant",
+          "reason": "General liquidity discussion; does not explain the period change in operating cash flow.",
+          "limitation": "No specific operating cash flow values or drivers."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passages 1 and 2 state net cash provided by operating activities was $36.4B in fiscal 2025 and $35.7B in fiscal 2024, with 2023 also provided for context.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0400",
+            "0000104169-25-000021-p0441"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Management attributed the increase mainly to higher cash provided by operating income and lapping prior-year opioid legal charges, partially offset by increased inventory purchases; for 2024 vs. 2023 it cited higher operating income, timing of payments, and inventory management, offset by remaining opioid legal charges.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0400",
+            "0000104169-25-000021-p0441"
+          ]
+        }
+      ]
+    }
+  },
+  "seconds": 3.464731700019911
+}

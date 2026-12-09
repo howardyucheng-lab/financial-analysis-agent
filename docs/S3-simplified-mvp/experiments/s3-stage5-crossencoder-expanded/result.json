@@ -1,0 +1,413 @@
+{
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "weights_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0",
+    "python": "3.13.5"
+  },
+  "device": "cpu",
+  "candidate_basis": "A15 original question embedding; same candidates for reranking using R2 description. Query differs between retrieval and reranking.",
+  "cases": {
+    "Q_REV_001": {
+      "requirement_query": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+      "representative_evidence": "p0407",
+      "known_evidence_rank_before": 7,
+      "known_evidence_rank_after": 9,
+      "inference_seconds": [
+        0.2040878999978304,
+        0.20228939992375672
+      ],
+      "max_score_difference": 0.0,
+      "ranking": [
+        {
+          "rank": 1,
+          "baseline_rank": 5,
+          "id": "0000829224-25-000114-t0023-r012",
+          "score": -7.341771125793457,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. General and administrative expenses: period ended 2025-09-28: 2,617.2 USD millions; period ended 2024-09-29: 2,523.3 USD millions; period ended 2023-10-01: 2,441.3 USD millions"
+        },
+        {
+          "rank": 2,
+          "baseline_rank": 6,
+          "id": "0000829224-25-000114-t0023-r007",
+          "score": -7.364373207092285,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Total net revenues: period ended 2025-09-28: 37,184.4 USD millions; period ended 2024-09-29: 36,176.2 USD millions; period ended 2023-10-01: 35,975.6 USD millions"
+        },
+        {
+          "rank": 3,
+          "baseline_rank": 13,
+          "id": "0000829224-25-000114-t0023-r011",
+          "score": -7.417013645172119,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Depreciation and amortization expenses: period ended 2025-09-28: 1,684.7 USD millions; period ended 2024-09-29: 1,512.6 USD millions; period ended 2023-10-01: 1,362.6 USD millions"
+        },
+        {
+          "rank": 4,
+          "baseline_rank": 9,
+          "id": "0000829224-25-000114-t0023-r008",
+          "score": -7.438850402832031,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Product and distribution costs: period ended 2025-09-28: 11,658.2 USD millions; period ended 2024-09-29: 11,180.6 USD millions; period ended 2023-10-01: 11,409.1 USD millions"
+        },
+        {
+          "rank": 5,
+          "baseline_rank": 10,
+          "id": "0000829224-25-000114-t0023-r014",
+          "score": -7.659174919128418,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Total operating expenses: period ended 2025-09-28: 34,495.6 USD millions; period ended 2024-09-29: 31,068.6 USD millions; period ended 2023-10-01: 30,494.5 USD millions"
+        },
+        {
+          "rank": 6,
+          "baseline_rank": 2,
+          "id": "0000829224-25-000114-t0023-r017",
+          "score": -7.734545707702637,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Operating income: period ended 2025-09-28: 2,936.6 USD millions; period ended 2024-09-29: 5,408.8 USD millions; period ended 2023-10-01: 5,870.8 USD millions"
+        },
+        {
+          "rank": 7,
+          "baseline_rank": 4,
+          "id": "0000829224-25-000114-t0023-r010",
+          "score": -7.751053810119629,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Other operating expenses: period ended 2025-09-28: 584.6 USD millions; period ended 2024-09-29: 565.6 USD millions; period ended 2023-10-01: 539.4 USD millions"
+        },
+        {
+          "rank": 8,
+          "baseline_rank": 12,
+          "id": "0000829224-25-000114-t0023-r024",
+          "score": -8.078180313110352,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Income tax expense: period ended 2025-09-28: 650.6 USD millions; period ended 2024-09-29: 1,207.3 USD millions; period ended 2023-10-01: 1,277.2 USD millions"
+        },
+        {
+          "rank": 9,
+          "baseline_rank": 7,
+          "id": "0000829224-25-000114-p0407",
+          "score": -8.103060722351074,
+          "type": "Paragraph",
+          "text": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+        },
+        {
+          "rank": 10,
+          "baseline_rank": 3,
+          "id": "0000829224-25-000114-p0436",
+          "score": -8.14134407043457,
+          "type": "Paragraph",
+          "text": "Revenues"
+        },
+        {
+          "rank": 11,
+          "baseline_rank": 8,
+          "id": "0000829224-25-000114-p0408",
+          "score": -8.481298446655273,
+          "type": "Paragraph",
+          "text": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing."
+        },
+        {
+          "rank": 12,
+          "baseline_rank": 14,
+          "id": "0000829224-25-000114-p0698",
+          "score": -8.886748313903809,
+          "type": "Paragraph",
+          "text": "Other Revenues"
+        },
+        {
+          "rank": 13,
+          "baseline_rank": 1,
+          "id": "0000829224-25-000114-p0703",
+          "score": -8.99704360961914,
+          "type": "Paragraph",
+          "text": "Disaggregation of Revenues"
+        },
+        {
+          "rank": 14,
+          "baseline_rank": 15,
+          "id": "0000829224-25-000114-p0398",
+          "score": -10.246724128723145,
+          "type": "Paragraph",
+          "text": "•Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+        },
+        {
+          "rank": 15,
+          "baseline_rank": 11,
+          "id": "0000829224-25-000114-p0410",
+          "score": -10.975600242614746,
+          "type": "Paragraph",
+          "text": "Other revenues increased $184 million, primarily due to an increase in revenue in the Global Coffee Alliance ($99 million) and increased sales of cocoa butter to third parties ($66 million)."
+        }
+      ]
+    },
+    "Q_OPM_001": {
+      "requirement_query": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+      "representative_evidence": "p0399",
+      "known_evidence_rank_before": 5,
+      "known_evidence_rank_after": 1,
+      "inference_seconds": [
+        0.1965986001305282,
+        0.18017880013212562
+      ],
+      "max_score_difference": 0.0,
+      "ranking": [
+        {
+          "rank": 1,
+          "baseline_rank": 5,
+          "id": "0000829224-25-000114-p0399",
+          "score": -1.1870746612548828,
+          "type": "Paragraph",
+          "text": "•Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+        },
+        {
+          "rank": 2,
+          "baseline_rank": 1,
+          "id": "0000829224-25-000114-p0420",
+          "score": -3.736543655395508,
+          "type": "Paragraph",
+          "text": "The combination of these changes resulted in an overall decrease in operating margin of 710 basis points in fiscal 2025 when compared to fiscal 2024."
+        },
+        {
+          "rank": 3,
+          "baseline_rank": 4,
+          "id": "0000829224-25-000114-p0439",
+          "score": -3.916696548461914,
+          "type": "Paragraph",
+          "text": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points)."
+        },
+        {
+          "rank": 4,
+          "baseline_rank": 7,
+          "id": "0000829224-25-000114-p0433",
+          "score": -4.113656044006348,
+          "type": "Paragraph",
+          "text": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points)."
+        },
+        {
+          "rank": 5,
+          "baseline_rank": 6,
+          "id": "0000829224-25-000114-p0432",
+          "score": -4.130346775054932,
+          "type": "Paragraph",
+          "text": "Operating Margin"
+        },
+        {
+          "rank": 6,
+          "baseline_rank": 2,
+          "id": "0000829224-25-000114-p0385",
+          "score": -4.761113166809082,
+          "type": "Paragraph",
+          "text": "•Operating margin"
+        },
+        {
+          "rank": 7,
+          "baseline_rank": 11,
+          "id": "0000829224-25-000114-p0445",
+          "score": -5.591238975524902,
+          "type": "Paragraph",
+          "text": "Channel Development operating income for fiscal 2025 decreased 4% to $885 million, compared to $926 million in fiscal 2024. Operating margin contracted 500 basis points to 47.3%, primarily driven by a decline in our North American Coffee Partnership joint venture income (approximately 350 basis points) and higher global product costs (approximately 90 basis points)."
+        },
+        {
+          "rank": 8,
+          "baseline_rank": 13,
+          "id": "0000829224-25-000114-p0382",
+          "score": -6.689006805419922,
+          "type": "Paragraph",
+          "text": "We believe our financial results and long-term growth model will continue to be driven by new store openings, comparable store sales, and operating margin management, underpinned by disciplined capital allocation. Comparable store sales includes company-operated stores open 13 months or longer, and exclude the effects of foreign currency exchange rates. Stores that are temporarily closed remain in comparable store sales while permanent store closures are removed in the month following closure. We believe these key operating metrics are useful to investors because management uses these metrics to assess the growth of our business and the effectiveness of our marketing and operational strategies. Throughout this MD&A, we commonly discuss the following key operating metrics:"
+        },
+        {
+          "rank": 9,
+          "baseline_rank": 3,
+          "id": "0000829224-25-000114-p0414",
+          "score": -6.915788173675537,
+          "type": "Paragraph",
+          "text": "Store operating expenses as a percentage of total net revenues increased 360 basis points. Store operating expenses as a percentage of company-operated store revenues increased 410 basis points, primarily due to deleverage (approximately 200 basis points), additional labor (approximately 160 basis points), and increased marketing (approximately 90 basis points)."
+        },
+        {
+          "rank": 10,
+          "baseline_rank": 8,
+          "id": "0000829224-25-000114-p0413",
+          "score": -8.942526817321777,
+          "type": "Paragraph",
+          "text": "Product and distribution costs as a percentage of total net revenues increased 50 basis points, primarily due to inflation (approximately 80 basis points)."
+        },
+        {
+          "rank": 11,
+          "baseline_rank": 12,
+          "id": "0000829224-25-000114-p0375",
+          "score": -9.029577255249023,
+          "type": "Paragraph",
+          "text": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "rank": 12,
+          "baseline_rank": 10,
+          "id": "0000829224-25-000114-p0416",
+          "score": -9.38247299194336,
+          "type": "Paragraph",
+          "text": "Depreciation and amortization expenses as a percentage of total net revenues increased 30 basis points, primarily due to deleverage."
+        },
+        {
+          "rank": 13,
+          "baseline_rank": 9,
+          "id": "0000829224-25-000114-p0449",
+          "score": -11.2333984375,
+          "type": "Paragraph",
+          "text": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs."
+        },
+        {
+          "rank": 14,
+          "baseline_rank": 15,
+          "id": "0000829224-25-000114-p0408",
+          "score": -11.253815650939941,
+          "type": "Paragraph",
+          "text": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing."
+        },
+        {
+          "rank": 15,
+          "baseline_rank": 14,
+          "id": "0000829224-25-000114-p0415",
+          "score": -11.25396728515625,
+          "type": "Paragraph",
+          "text": "Other operating expenses increased $19 million, primarily due to support costs for our licensed markets."
+        }
+      ]
+    },
+    "Q_INV_001": {
+      "requirement_query": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+      "representative_evidence": null,
+      "known_evidence_rank_before": null,
+      "known_evidence_rank_after": null,
+      "inference_seconds": [
+        0.16798190004192293,
+        0.15542139997705817
+      ],
+      "max_score_difference": 0.0,
+      "ranking": [
+        {
+          "rank": 1,
+          "baseline_rank": 3,
+          "id": "0000829224-25-000114-p0648",
+          "score": -7.448616027832031,
+          "type": "Paragraph",
+          "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+        },
+        {
+          "rank": 2,
+          "baseline_rank": 1,
+          "id": "0000829224-25-000114-t0026-r018",
+          "score": -7.627542495727539,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Inventories: period ended 2025-09-28: -408.4 USD millions; period ended 2024-09-29: 42.8 USD millions; period ended 2023-10-01: 366.4 USD millions"
+        },
+        {
+          "rank": 3,
+          "baseline_rank": 6,
+          "id": "0000829224-25-000114-t0026-r017",
+          "score": -8.00383186340332,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Accounts receivable: period ended 2025-09-28: -89.7 USD millions; period ended 2024-09-29: 18.4 USD millions; period ended 2023-10-01: -4.1 USD millions"
+        },
+        {
+          "rank": 4,
+          "baseline_rank": 11,
+          "id": "0000829224-25-000114-t0026-r020",
+          "score": -8.210363388061523,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Accounts payable: period ended 2025-09-28: 261.0 USD millions; period ended 2024-09-29: 28.0 USD millions; period ended 2023-10-01: 100.1 USD millions"
+        },
+        {
+          "rank": 5,
+          "baseline_rank": 4,
+          "id": "0000829224-25-000114-p0647",
+          "score": -8.233154296875,
+          "type": "Paragraph",
+          "text": "Inventories"
+        },
+        {
+          "rank": 6,
+          "baseline_rank": 15,
+          "id": "0000829224-25-000114-t0026-r023",
+          "score": -8.524051666259766,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Other operating assets and liabilities: period ended 2025-09-28: 336.3 USD millions; period ended 2024-09-29: 291.0 USD millions; period ended 2023-10-01: -93.7 USD millions"
+        },
+        {
+          "rank": 7,
+          "baseline_rank": 13,
+          "id": "0000829224-25-000114-t0026-r021",
+          "score": -8.68614387512207,
+          "type": "Table",
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Deferred revenue: period ended 2025-09-28: -120.7 USD millions; period ended 2024-09-29: -72.2 USD millions; period ended 2023-10-01: -110.8 USD millions"
+        },
+        {
+          "rank": 8,
+          "baseline_rank": 7,
+          "id": "0000829224-25-000114-p0192",
+          "score": -8.884321212768555,
+          "type": "Paragraph",
+          "text": "resulted, and may in the future result, in insufficient or excess inventory, increased inventory markdowns, and higher costs. Any of these outcomes could adversely affect our results of operations and financial condition."
+        },
+        {
+          "rank": 9,
+          "baseline_rank": 10,
+          "id": "0000829224-25-000114-p0375",
+          "score": -8.987539291381836,
+          "type": "Paragraph",
+          "text": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "rank": 10,
+          "baseline_rank": 14,
+          "id": "0000829224-25-000114-t0025-r010",
+          "score": -9.159574508666992,
+          "type": "Table",
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions"
+        },
+        {
+          "rank": 11,
+          "baseline_rank": 2,
+          "id": "0000829224-25-000114-t0025-r008",
+          "score": -9.243233680725098,
+          "type": "Table",
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Inventories: period ended 2025-09-28: 2,185.6 USD millions; period ended 2024-09-29: 1,777.3 USD millions"
+        },
+        {
+          "rank": 12,
+          "baseline_rank": 5,
+          "id": "0000829224-25-000114-t0025-r007",
+          "score": -9.594317436218262,
+          "type": "Table",
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions"
+        },
+        {
+          "rank": 13,
+          "baseline_rank": 8,
+          "id": "0000829224-25-000114-t0025-r013",
+          "score": -10.26817798614502,
+          "type": "Table",
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Property, plant and equipment, net: period ended 2025-09-28: 8,493.5 USD millions; period ended 2024-09-29: 8,665.5 USD millions"
+        },
+        {
+          "rank": 14,
+          "baseline_rank": 9,
+          "id": "0000829224-25-000114-p0487",
+          "score": -10.523351669311523,
+          "type": "Paragraph",
+          "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+        },
+        {
+          "rank": 15,
+          "baseline_rank": 12,
+          "id": "0000829224-25-000114-p0488",
+          "score": -10.864818572998047,
+          "type": "Paragraph",
+          "text": "Cash used in investing activities was $2.5 billion for fiscal 2025, compared to $2.7 billion for fiscal 2024. The change was primarily due to a net decrease in capital expenditures of $472.0 million driven by a reduction in retail store investments and renovations in North America. These increases were partially offset by the acquisition of 23.5 Degrees Topco Limited."
+        }
+      ]
+    }
+  }
+}

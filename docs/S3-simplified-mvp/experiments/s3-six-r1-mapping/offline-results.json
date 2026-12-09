@@ -1,0 +1,885 @@
+{
+  "Q_NET_001": {
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-f-165",
+              "0001628280-26-010047-f-164"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "status": "unsupported",
+          "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-165",
+        "label": "Net income attributable to parent",
+        "value": "10631000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "period_start": "2024-01-01",
+        "accounting_basis": "consolidated statement; net income attributable to parent",
+        "evidence_ids": [
+          "0001628280-26-010047-f-165"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-164",
+        "label": "Net income attributable to parent",
+        "value": "13107000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "period_start": "2025-01-01",
+        "accounting_basis": "consolidated statement; net income attributable to parent",
+        "evidence_ids": [
+          "0001628280-26-010047-f-164"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_NET_001:net_income_attributable_to_parent_change",
+        "label": "Net income attributable to parent change",
+        "value": "2476000000",
+        "unit": "USD",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-165",
+          "0001628280-26-010047-f-164"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_NET_001:net_income_attributable_to_parent_change_rate",
+        "label": "Net income attributable to parent change rate",
+        "value": "23.29037719875834822688364218",
+        "unit": "%",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-165",
+          "0001628280-26-010047-f-164"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0001628280-26-010047-f-165",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165",
+        "text": "Net income attributable to parent | 2024-12-31: 10631000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-164",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164",
+        "text": "Net income attributable to parent | 2025-12-31: 13107000000 USD"
+      }
+    ]
+  },
+  "Q_OPI_001": {
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-f-138",
+              "0001628280-26-010047-f-137"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation of consolidated operating income change and distinguish segment-only drivers."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+          "status": "unsupported",
+          "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-138",
+        "label": "Operating income",
+        "value": "9992000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "period_start": "2024-01-01",
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-138"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-138"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-137",
+        "label": "Operating income",
+        "value": "13762000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "period_start": "2025-01-01",
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-137"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-137"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_OPI_001:operating_income_change",
+        "label": "Operating income change",
+        "value": "3770000000",
+        "unit": "USD",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-138",
+          "0001628280-26-010047-f-137"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-138",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-137"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_OPI_001:operating_income_change_rate",
+        "label": "Operating income change rate",
+        "value": "37.73018414731785428342674139",
+        "unit": "%",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-138",
+          "0001628280-26-010047-f-137"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-138",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-137"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0001628280-26-010047-f-138",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-138",
+        "text": "Operating income | 2024-12-31: 9992000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-137",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-137",
+        "text": "Operating income | 2025-12-31: 13762000000 USD"
+      }
+    ]
+  },
+  "Q_NPM_001": {
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net margin values and change for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-f-165",
+              "0001628280-26-010047-f-164",
+              "0001628280-26-010047-f-123",
+              "0001628280-26-010047-f-122"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+          "status": "unsupported",
+          "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-165",
+        "label": "Net income attributable to parent",
+        "value": "10631000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "period_start": "2024-01-01",
+        "accounting_basis": "consolidated statement; net income attributable to parent",
+        "evidence_ids": [
+          "0001628280-26-010047-f-165"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-164",
+        "label": "Net income attributable to parent",
+        "value": "13107000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "period_start": "2025-01-01",
+        "accounting_basis": "consolidated statement; net income attributable to parent",
+        "evidence_ids": [
+          "0001628280-26-010047-f-164"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-123",
+        "label": "Revenue",
+        "value": "47061000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "period_start": "2024-01-01",
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-123"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-123"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-122",
+        "label": "Revenue",
+        "value": "47941000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "period_start": "2025-01-01",
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-122"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-122"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_NPM_001:margin:2024-12-31",
+        "label": "Net margin attributable to parent",
+        "value": "22.58983022035230870572236034",
+        "unit": "%",
+        "period": "2024-12-31",
+        "evidence_ids": [
+          "0001628280-26-010047-f-165",
+          "0001628280-26-010047-f-164",
+          "0001628280-26-010047-f-123",
+          "0001628280-26-010047-f-122"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-123",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-122"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_NPM_001:margin:2025-12-31",
+        "label": "Net margin attributable to parent",
+        "value": "27.33985523873094011388998978",
+        "unit": "%",
+        "period": "2025-12-31",
+        "evidence_ids": [
+          "0001628280-26-010047-f-165",
+          "0001628280-26-010047-f-164",
+          "0001628280-26-010047-f-123",
+          "0001628280-26-010047-f-122"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-123",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-122"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_NPM_001:net_margin_change",
+        "label": "Net margin change",
+        "value": "4.750025018378631408167629440",
+        "unit": "percentage points",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-165",
+          "0001628280-26-010047-f-164",
+          "0001628280-26-010047-f-123",
+          "0001628280-26-010047-f-122"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-123",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-122"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0001628280-26-010047-f-165",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-165",
+        "text": "Net income attributable to parent | 2024-12-31: 10631000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-164",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-164",
+        "text": "Net income attributable to parent | 2025-12-31: 13107000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-123",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-123",
+        "text": "Revenue | 2024-12-31: 47061000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-122",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-122",
+        "text": "Revenue | 2025-12-31: 47941000000 USD"
+      }
+    ]
+  },
+  "Q_AR_001": {
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify the two period-end accounts receivable balances and their change.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-f-217",
+              "0001628280-26-010047-f-216"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in accounts receivable during the period.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in accounts receivable during the period."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in accounts receivable during the period.",
+          "status": "unsupported",
+          "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in accounts receivable during the period.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-217",
+        "label": "Accounts receivable, net",
+        "value": "3569000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "period_start": null,
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-217"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-217"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-216",
+        "label": "Accounts receivable, net",
+        "value": "3038000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "period_start": null,
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-216"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-216"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_AR_001:accounts_receivable,_net_change",
+        "label": "Accounts receivable, net change",
+        "value": "-531000000",
+        "unit": "USD",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-217",
+          "0001628280-26-010047-f-216"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-217",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-216"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_AR_001:accounts_receivable,_net_change_rate",
+        "label": "Accounts receivable, net change rate",
+        "value": "-14.87811711964135612216307089",
+        "unit": "%",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-217",
+          "0001628280-26-010047-f-216"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-217",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-216"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0001628280-26-010047-f-217",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-217",
+        "text": "Accounts receivable, net | 2024-12-31: 3569000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-216",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-216",
+        "text": "Accounts receivable, net | 2025-12-31: 3038000000 USD"
+      }
+    ]
+  },
+  "Q_CA_002": {
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify the two period-end total current assets balances and their change.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-f-225",
+              "0001628280-26-010047-f-224"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+          "status": "unsupported",
+          "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-225",
+        "label": "Total current assets",
+        "value": "25997000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "period_start": null,
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-225"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-225"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-224",
+        "label": "Total current assets",
+        "value": "31044000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "period_start": null,
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-224"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-224"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_CA_002:total_current_assets_change",
+        "label": "Total current assets change",
+        "value": "5047000000",
+        "unit": "USD",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-225",
+          "0001628280-26-010047-f-224"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-225",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-224"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_CA_002:total_current_assets_change_rate",
+        "label": "Total current assets change rate",
+        "value": "19.41377851290533523098819095",
+        "unit": "%",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-225",
+          "0001628280-26-010047-f-224"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-225",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-224"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0001628280-26-010047-f-225",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-225",
+        "text": "Total current assets | 2024-12-31: 25997000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-224",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-224",
+        "text": "Total current assets | 2025-12-31: 31044000000 USD"
+      }
+    ]
+  },
+  "Q_CL_002": {
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify the two period-end total current liabilities balances and their change.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-010047-f-251",
+              "0001628280-26-010047-f-250"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current liabilities during the period."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+          "status": "unsupported",
+          "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current liabilities during the period.",
+          "python_issues": [],
+          "category": "evidence_insufficient"
+        }
+      ],
+      "validation_issues": []
+    },
+    "metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-251",
+        "label": "Total current liabilities",
+        "value": "25249000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "period_start": null,
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-251"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-251"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0001628280-26-010047-f-250",
+        "label": "Total current liabilities",
+        "value": "21281000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "period_start": null,
+        "accounting_basis": "consolidated statement",
+        "evidence_ids": [
+          "0001628280-26-010047-f-250"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-250"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_CL_002:total_current_liabilities_change",
+        "label": "Total current liabilities change",
+        "value": "-3968000000",
+        "unit": "USD",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-251",
+          "0001628280-26-010047-f-250"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-251",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-250"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "Q_CL_002:total_current_liabilities_change_rate",
+        "label": "Total current liabilities change rate",
+        "value": "-15.71547388015366945225553487",
+        "unit": "%",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-251",
+          "0001628280-26-010047-f-250"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-251",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-250"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0001628280-26-010047-f-251",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-251",
+        "text": "Total current liabilities | 2024-12-31: 25249000000 USD"
+      },
+      {
+        "id": "0001628280-26-010047-f-250",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-250",
+        "text": "Total current liabilities | 2025-12-31: 21281000000 USD"
+      }
+    ]
+  },
+  "missing_input_test": {
+    "status": "data_unavailable",
+    "reason": "Verified revenue for 2024-12-31 is missing or ambiguous.",
+    "metrics": [],
+    "evidence": []
+  },
+  "Q_INT_001": {
+    "R1_status": "verified",
+    "interest_expense_2024_usd": "1656000000",
+    "interest_expense_2025_usd": "1654000000",
+    "change_usd": "-2000000",
+    "change_rate_percent": "-0.1207729468599033816425120773",
+    "coverage_2024": "6.033816425120773",
+    "coverage_2025": "8.32043530834341",
+    "signals": {
+      "interest_coverage_deterioration": "not_triggered",
+      "low_interest_coverage": "not_triggered"
+    },
+    "concept_candidate": "us-gaap:InterestExpenseNonoperating",
+    "approval_status": "approved with reviewer, reason and timestamp",
+    "test": "1 passed; 1 xfailed for rejecting unapproved original concept"
+  }
+}

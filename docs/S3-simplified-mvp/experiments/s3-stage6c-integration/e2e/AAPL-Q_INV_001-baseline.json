@@ -1,0 +1,434 @@
+{
+  "selected": [
+    "0000320193-25-000079-p0419",
+    "0000320193-25-000079-p0141",
+    "0000320193-25-000079-t0025-r009",
+    "0000320193-25-000079-p0420",
+    "0000320193-25-000079-p0475",
+    "0000320193-25-000079-p0142",
+    "0000320193-25-000079-p0256",
+    "0000320193-25-000079-p0314",
+    "0000320193-25-000079-p0432",
+    "0000320193-25-000079-p0092",
+    "0000320193-25-000079-p0315",
+    "0000320193-25-000079-p0140",
+    "0000320193-25-000079-p0537",
+    "0000320193-25-000079-p0353",
+    "0000320193-25-000079-p0001-part01"
+  ],
+  "r1_verified_rows_retained": [
+    "0000320193-25-000079-t0025-r009"
+  ],
+  "r1_verified_rows_missing": [],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r009"
+          ],
+          "reason": "One period-end inventory balance is provided, but the passage set does not show both reporting dates in a clear pair."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+        "llm_evaluation": {
+          "status": "unsupported",
+          "evidence_ids": [
+            "0000320193-25-000079-p0142",
+            "0000320193-25-000079-p0092"
+          ],
+          "reason": "The passages mention inventory build, excess risk, and channel inventory dynamics, but no direct management disclosure explains the change in total ending inventory for the same period and scope."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates.",
+        "status": "partial",
+        "reason": "One period-end inventory balance is provided, but the passage set does not show both reporting dates in a clear pair.",
+        "python_issues": []
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+        "status": "unsupported",
+        "reason": "The passages mention inventory build, excess risk, and channel inventory dynamics, but no direct management disclosure explains the change in total ending inventory for the same period and scope.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 3.6097158000338823,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Inventories"
+        },
+        {
+          "index": 2,
+          "text": "The Company records a write-down for product and component inventories if cost exceeds net realizable value. The Company reviews other assets, including capital assets held at its suppliers’ facilities, inventory prepayments and other long-lived assets, for impairment whenever events or circumstances indicate the assets may not be recoverable. Although the Company believes its inventory, capital assets, inventory prepayments and other assets are currently recoverable, the Company may incur write-downs, impairments and other charges given the rapid and unpredictable pace of product obsolescence in the industries in which the Company competes."
+        },
+        {
+          "index": 3,
+          "text": "Inventories | 2025-09-27: 5718000000 USD"
+        },
+        {
+          "index": 4,
+          "text": "Inventories are measured using the first-in, first-out method."
+        },
+        {
+          "index": 5,
+          "text": "The Company has non-trade receivables from certain of its manufacturing vendors resulting from the sale of components to these vendors who manufacture subassemblies or assemble final products for the Company. The Company purchases these components directly from suppliers. The Company does not reflect the sale of these components in products net sales. Rather, the Company recognizes any gain on these sales as a reduction of products cost of sales when the related final products are sold by the Company. As of September 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 46% and 23%. As of September 28, 2024, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 44% and 23%."
+        },
+        {
+          "index": 6,
+          "text": "The Company orders components for its products and builds inventory in advance of product announcements and shipments. Manufacturing purchase obligations cover the Company’s forecasted component and manufacturing requirements, typically for periods up to 150 days. Because the Company’s markets are volatile, competitive and subject to rapid technology and price changes, there is a risk the Company will forecast incorrectly and order or produce excess or insufficient amounts of components or products, or not fully utilize purchase commitments. The Company accrues necessary cancellation fee reserves for orders of excess products and components."
+        },
+        {
+          "index": 7,
+          "text": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "index": 8,
+          "text": "Products gross margin increased during 2025 compared to 2024 primarily due to favorable costs and a different mix of products, partially offset by tariff costs."
+        },
+        {
+          "index": 9,
+          "text": "The Company records reductions to Products net sales related to future product returns, price protection and other customer incentive programs based on the Company’s expectations and historical experience."
+        },
+        {
+          "index": 10,
+          "text": "The Company has historically experienced higher net sales in its first quarter compared to other quarters in its fiscal year due in part to seasonal holiday demand. Additionally, new product and service introductions can significantly impact net sales, cost of sales and operating expenses. The timing of product introductions can also impact the Company’s net sales to its indirect distribution channels as these channels are filled with new inventory following a product launch, and channel inventory of an older product often declines as the launch of a newer product approaches. Net sales can also be affected when consumers and distributors anticipate a product introduction."
+        },
+        {
+          "index": 11,
+          "text": "Products gross margin percentage decreased during 2025 compared to 2024 primarily due to a different mix of products and tariff costs, partially offset by other favorable costs."
+        },
+        {
+          "index": 12,
+          "text": "The Company is exposed to the risk of write-downs on the value of its inventory and other assets, in addition to purchase commitment cancellation risk."
+        },
+        {
+          "index": 13,
+          "text": "Note 12 – Commitments, Contingencies and Supply Concentrations"
+        },
+        {
+          "index": 14,
+          "text": "In November 2024, the FASB issued ASU No. 2024-03, Income Statement—Reporting Comprehensive Income—Expense Disaggregation Disclosures (Subtopic 220-40): Disaggregation of Income Statement Expenses (“ASU 2024-03”) and in January 2025, the FASB issued ASU No. 2025-01, Income Statement—Reporting Comprehensive Income—Expense Disaggregation Disclosures (Subtopic 220-40): Clarifying the Effective Date, which clarified the effective date of ASU 2024-03. ASU 2024-03 will require the Company to disclose the amounts of purchases of inventory, employee compensation, depreciation and intangible asset amortization, as applicable, included in certain expense captions in the Consolidated Statements of Operations, as well as qualitatively describe remaining amounts included in those captions. ASU 2024-03 will also require the Company to disclose both the amount and the Company’s definition of selling expenses. The Company will adopt ASU 2024-03 in its fourth quarter of 2028 using a prospective transition method."
+        },
+        {
+          "index": 15,
+          "text": "false2025FY0000320193P1YP1YP1YP1Yhttp://fasb.org/us-gaap/2025#LongTermDebtNoncurrenthttp://fasb.org/us-gaap/2025#LongTermDebtNoncurrenthttp://fasb.org/us-gaap/2025#OtherAssetsNoncurrenthttp://fasb.org/us-gaap/2025#OtherAssetsNoncurrenthttp://fasb.org/us-gaap/2025#PropertyPlantAndEquipmentNethttp://fasb.org/us-gaap/2025#PropertyPlantAndEquipmentNethttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesCurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrenthttp://fasb.org/us-gaap/2025#OtherLiabilitiesNoncurrentiso4217:USDxbrli:sharesiso4217:USDxbrli:sharesxbrli:pureaapl:Customeraapl:Vendoraapl:Subsidiary00003201932024-09-292025-09-270000320193us-gaap:CommonStockMember2024-09-292025-09-270000320193aapl:A0.000Notesdue2025Member2024-09-292025-09-270000320193aapl:A1.625NotesDue2026Member2024-09-292025-09-270000320193aapl:A2.000NotesDue2027Member2024-09-292025-09-270000320193aapl:A1.375NotesDue2029Member2024-09-292025-09-270000320193aapl:A3.050NotesDue2029Member2024-09-292025-09-270000320193aapl:A0.500Notesdue2031Member2024-09-292025-09-270000320193aapl:A3.600NotesDue2042Member2024-09-292025-09-2700003201932025-03-2800003201932025-10-170000320193us-gaap:ProductMember2024-09-292025-09-270000320193us-gaap:ProductMember2023-10-012024-09-280000320193us-gaap:ProductMember2022-09-252023-09-300000320193us-gaap:ServiceMember2024-09-292025-09-270000320193us-gaap:ServiceMember2023-10-012024-09-280000320193us-gaap:ServiceMember2022-09-252023-09-3000003201932023-10-012024-09-2800003201932022-09-252023-09-3000003201932025-09-270000"
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000320193-25-000079-p0419",
+      "2": "0000320193-25-000079-p0141",
+      "3": "0000320193-25-000079-t0025-r009",
+      "4": "0000320193-25-000079-p0420",
+      "5": "0000320193-25-000079-p0475",
+      "6": "0000320193-25-000079-p0142",
+      "7": "0000320193-25-000079-p0256",
+      "8": "0000320193-25-000079-p0314",
+      "9": "0000320193-25-000079-p0432",
+      "10": "0000320193-25-000079-p0092",
+      "11": "0000320193-25-000079-p0315",
+      "12": "0000320193-25-000079-p0140",
+      "13": "0000320193-25-000079-p0537",
+      "14": "0000320193-25-000079-p0353",
+      "15": "0000320193-25-000079-p0001-part01"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 2402,
+      "output_tokens": 592,
+      "total_tokens": 2994,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 592,
+        "prompt_tokens": 2402,
+        "total_tokens": 2994,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquW8BuwlRZAlSujkQO49Qjuj0z6v",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Section heading establishes the inventory note topic.\",\"limitation\":\"No balance or explanation.\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Provides inventory impairment policy and risk discussion.\",\"limitation\":\"Does not explain the period-to-period change in ending inventory.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives a period-end inventory balance for 2025-09-27.\",\"limitation\":\"Only one reporting date is shown, not both dates.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"States inventory measurement method.\",\"limitation\":\"No balance change explanation.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses vendor non-trade receivables, not inventory balances.\",\"limitation\":\"Different accounting scope.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Describes inventory build, purchase obligations, and excess/insufficient inventory risk.\",\"limitation\":\"General operations context only; no direct change explanation.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"MD&A section header.\",\"limitation\":\"No inventory information itself.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses gross margin changes, not inventory balances.\",\"limitation\":\"Wrong metric.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Addresses revenue reserves for returns and incentives.\",\"limitation\":\"Not inventory.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses sales seasonality and channel inventory effects, not company inventory balance change.\",\"limitation\":\"Indirect and not the requested ending inventory disclosure.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses gross margin percentage changes.\",\"limitation\":\"No inventory balance disclosure.\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"Mentions inventory write-down risk and purchase commitment risk.\",\"limitation\":\"Risk discussion only, not a specific balance explanation.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Note heading for commitments and supply concentrations.\",\"limitation\":\"Not inventory disclosure.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses future expense disaggregation disclosure requirements.\",\"limitation\":\"No inventory balance or explanation.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Garbage/XBRL-like data with no usable inventory explanation.\",\"limitation\":\"Not interpretable as narrative disclosure.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"partial\",\"evidence_indices\":[3],\"reason\":\"One period-end inventory balance is provided, but the passage set does not show both reporting dates in a clear pair.\"},{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[6,10],\"reason\":\"The passages mention inventory build, excess risk, and channel inventory dynamics, but no direct management disclosure explains the change in total ending inventory for the same period and scope.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "context",
+          "reason": "Section heading establishes the inventory note topic.",
+          "limitation": "No balance or explanation."
+        },
+        "p2": {
+          "relevance": "context",
+          "reason": "Provides inventory impairment policy and risk discussion.",
+          "limitation": "Does not explain the period-to-period change in ending inventory."
+        },
+        "p3": {
+          "relevance": "highly_relevant",
+          "reason": "Gives a period-end inventory balance for 2025-09-27.",
+          "limitation": "Only one reporting date is shown, not both dates."
+        },
+        "p4": {
+          "relevance": "context",
+          "reason": "States inventory measurement method.",
+          "limitation": "No balance change explanation."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "Discusses vendor non-trade receivables, not inventory balances.",
+          "limitation": "Different accounting scope."
+        },
+        "p6": {
+          "relevance": "context",
+          "reason": "Describes inventory build, purchase obligations, and excess/insufficient inventory risk.",
+          "limitation": "General operations context only; no direct change explanation."
+        },
+        "p7": {
+          "relevance": "context",
+          "reason": "MD&A section header.",
+          "limitation": "No inventory information itself."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Discusses gross margin changes, not inventory balances.",
+          "limitation": "Wrong metric."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Addresses revenue reserves for returns and incentives.",
+          "limitation": "Not inventory."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Discusses sales seasonality and channel inventory effects, not company inventory balance change.",
+          "limitation": "Indirect and not the requested ending inventory disclosure."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "Discusses gross margin percentage changes.",
+          "limitation": "No inventory balance disclosure."
+        },
+        "p12": {
+          "relevance": "context",
+          "reason": "Mentions inventory write-down risk and purchase commitment risk.",
+          "limitation": "Risk discussion only, not a specific balance explanation."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Note heading for commitments and supply concentrations.",
+          "limitation": "Not inventory disclosure."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Discusses future expense disaggregation disclosure requirements.",
+          "limitation": "No inventory balance or explanation."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Garbage/XBRL-like data with no usable inventory explanation.",
+          "limitation": "Not interpretable as narrative disclosure."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "evidence_indices": [
+            3
+          ],
+          "reason": "One period-end inventory balance is provided, but the passage set does not show both reporting dates in a clear pair."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "evidence_indices": [
+            6,
+            10
+          ],
+          "reason": "The passages mention inventory build, excess risk, and channel inventory dynamics, but no direct management disclosure explains the change in total ending inventory for the same period and scope."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000320193-25-000079-p0419",
+          "relevance": "context",
+          "reason": "Section heading establishes the inventory note topic.",
+          "limitation": "No balance or explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0141",
+          "relevance": "context",
+          "reason": "Provides inventory impairment policy and risk discussion.",
+          "limitation": "Does not explain the period-to-period change in ending inventory."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0025-r009",
+          "relevance": "highly_relevant",
+          "reason": "Gives a period-end inventory balance for 2025-09-27.",
+          "limitation": "Only one reporting date is shown, not both dates."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0420",
+          "relevance": "context",
+          "reason": "States inventory measurement method.",
+          "limitation": "No balance change explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0475",
+          "relevance": "irrelevant",
+          "reason": "Discusses vendor non-trade receivables, not inventory balances.",
+          "limitation": "Different accounting scope."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0142",
+          "relevance": "context",
+          "reason": "Describes inventory build, purchase obligations, and excess/insufficient inventory risk.",
+          "limitation": "General operations context only; no direct change explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0256",
+          "relevance": "context",
+          "reason": "MD&A section header.",
+          "limitation": "No inventory information itself."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0314",
+          "relevance": "irrelevant",
+          "reason": "Discusses gross margin changes, not inventory balances.",
+          "limitation": "Wrong metric."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0432",
+          "relevance": "irrelevant",
+          "reason": "Addresses revenue reserves for returns and incentives.",
+          "limitation": "Not inventory."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0092",
+          "relevance": "irrelevant",
+          "reason": "Discusses sales seasonality and channel inventory effects, not company inventory balance change.",
+          "limitation": "Indirect and not the requested ending inventory disclosure."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0315",
+          "relevance": "irrelevant",
+          "reason": "Discusses gross margin percentage changes.",
+          "limitation": "No inventory balance disclosure."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0140",
+          "relevance": "context",
+          "reason": "Mentions inventory write-down risk and purchase commitment risk.",
+          "limitation": "Risk discussion only, not a specific balance explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0537",
+          "relevance": "irrelevant",
+          "reason": "Note heading for commitments and supply concentrations.",
+          "limitation": "Not inventory disclosure."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0353",
+          "relevance": "irrelevant",
+          "reason": "Discusses future expense disaggregation disclosure requirements.",
+          "limitation": "No inventory balance or explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0001-part01",
+          "relevance": "irrelevant",
+          "reason": "Garbage/XBRL-like data with no usable inventory explanation.",
+          "limitation": "Not interpretable as narrative disclosure."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "reason": "One period-end inventory balance is provided, but the passage set does not show both reporting dates in a clear pair.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0025-r009"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "reason": "The passages mention inventory build, excess risk, and channel inventory dynamics, but no direct management disclosure explains the change in total ending inventory for the same period and scope.",
+          "evidence_ids": [
+            "0000320193-25-000079-p0142",
+            "0000320193-25-000079-p0092"
+          ]
+        }
+      ]
+    }
+  }
+}

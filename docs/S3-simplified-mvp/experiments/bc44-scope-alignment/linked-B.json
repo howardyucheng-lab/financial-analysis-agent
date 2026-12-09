@@ -1,0 +1,547 @@
+{
+  "r1_seconds": 9.719999798107892e-05,
+  "retrieval_query": "How did management explain the change in operating cash flow during the period? FY2025 FY2024 periods ending 2025-12-31 and 2024-12-31",
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2025,
+      "period_end": "2025-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "December 31 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-01"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2024,
+      "period_end": "2024-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "December 31 , 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-01"
+      ]
+    }
+  },
+  "query_embedding": {},
+  "retrieval_seconds": 4.8000001697801054e-05,
+  "candidates": [
+    {
+      "id": "scope-fixture-linked",
+      "text": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+      "ticker": "CAT",
+      "accession": "0000018230-26-000008",
+      "filing_date": "2026-02-13",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "section_path": [
+        "MD&A",
+        "Liquidity",
+        "Division A"
+      ]
+    }
+  ],
+  "structured_rows": [
+    {
+      "ticker": "CAT",
+      "accession": "0000018230-26-000008",
+      "filing_date": "2026-02-13",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "metric": "ocf",
+      "evidence_id": "0000018230-26-000008-t0051-r024",
+      "statement": "flow",
+      "section": null,
+      "table_number": 51,
+      "row_number": 24,
+      "label": "Net cash provided by (used for) operating activities",
+      "status": "Verified",
+      "values": {
+        "2025-12-31": {
+          "usd": "11739000000",
+          "source": "Company Facts matched to original rendered iXBRL cell",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "period_type": "annual duration",
+          "scale": 6,
+          "dimensions": [],
+          "visible_cell": "11,739",
+          "api_values": [
+            "11739000000"
+          ],
+          "context_id": "c-1",
+          "citation": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-392"
+        },
+        "2024-12-31": {
+          "usd": "12035000000",
+          "source": "Company Facts matched to original rendered iXBRL cell",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "period_type": "annual duration",
+          "scale": 6,
+          "dimensions": [],
+          "visible_cell": "12,035",
+          "api_values": [
+            "12035000000"
+          ],
+          "context_id": "c-11",
+          "citation": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-393"
+        }
+      },
+      "reason": "unique statement and original row, consolidated context and exact value match",
+      "question_id": "Q_OCF_001",
+      "requirement": "R1",
+      "unit": "USD"
+    }
+  ],
+  "mini_input": {
+    "question": "How did management explain the change in operating cash flow during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "",
+        "text": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+        "section_path": [
+          "MD&A",
+          "Liquidity",
+          "Division A"
+        ]
+      }
+    ]
+  },
+  "mini": {
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"The passage directly explains a change in operating cash flow and identifies the stated driver and consolidation link.\",\"limitation\":\"It gives only one driver/offset and does not provide full period context or additional contributors.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"The passage states management's explanation for the operating cash flow decline and names the driver (higher working capital in Division A) and its effect on consolidated operating cash flow.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"operating_cash_flow_movement\",\"role\":\"direct\",\"source_quote\":\"In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.\",\"limitation\":\"Direct explanation of the change, but only one stated driver is provided.\"}]}",
+    "metadata": {
+      "token_usage": {
+        "completion_tokens": 217,
+        "prompt_tokens": 823,
+        "total_tokens": 1040,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-Es4Ovx1klkls1yAnygWBbaMl5GToj",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "usage": {
+      "input_tokens": 823,
+      "output_tokens": 217,
+      "total_tokens": 1040,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "seconds": 1.6239535000058822,
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "The passage directly explains a change in operating cash flow and identifies the stated driver and consolidation link.",
+          "limitation": "It gives only one driver/offset and does not provide full period context or additional contributors."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "The passage states management's explanation for the operating cash flow decline and names the driver (higher working capital in Division A) and its effect on consolidated operating cash flow."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "direct",
+          "source_quote": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+          "limitation": "Direct explanation of the change, but only one stated driver is provided."
+        }
+      ]
+    }
+  },
+  "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+  },
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify operating cash flow values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000018230-26-000008-t0051-r024"
+          ],
+          "reason": "Verified original financial rows."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "scope-fixture-linked"
+          ],
+          "reason": "The passage states management's explanation for the operating cash flow decline and names the driver (higher working capital in Division A) and its effect on consolidated operating cash flow."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "financial_metrics": [
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000018230-26-000008-t0051-r024:2025-12-31",
+      "label": "Net cash provided by (used for) operating activities",
+      "value": "11739000000",
+      "period": "2025-12-31",
+      "unit": "USD",
+      "period_start": "2025-01-01",
+      "accounting_basis": "flow",
+      "evidence_ids": [
+        "0000018230-26-000008-t0051-r024"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-392"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000018230-26-000008-t0051-r024:2024-12-31",
+      "label": "Net cash provided by (used for) operating activities",
+      "value": "12035000000",
+      "period": "2024-12-31",
+      "unit": "USD",
+      "period_start": "2024-01-01",
+      "accounting_basis": "flow",
+      "evidence_ids": [
+        "0000018230-26-000008-t0051-r024"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-393"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000018230-26-000008-t0051-r024:yoy",
+      "label": "Net cash provided by (used for) operating activities YoY",
+      "value": "-2.459493144993768176152887412",
+      "unit": "%",
+      "period": [
+        "2024-12-31",
+        "2025-12-31"
+      ],
+      "evidence_ids": [
+        "0000018230-26-000008-t0051-r024"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-393",
+        "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-392"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "0000018230-26-000008-t0051-r024",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "text": "Net cash provided by (used for) operating activities | 2025-12-31: 11739000000 USD | 2024-12-31: 12035000000 USD"
+    },
+    {
+      "id": "scope-fixture-linked",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "text": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+      "authorized_scope": [
+        {
+          "index": 1,
+          "quote": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+          "support": "direct",
+          "reason": "The passage directly explains a change in operating cash flow and identifies the stated driver and consolidation link.",
+          "limitation": "Direct explanation of the change, but only one stated driver is provided."
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "kind": "reported",
+      "claim": "Management explained that in fiscal year 2025, higher working capital in Division A reduced operating cash flow and contributed to the decline in consolidated operating cash flow.",
+      "evidence_ids": [
+        "scope-fixture-linked"
+      ]
+    }
+  ],
+  "information_gaps": [],
+  "final_input": {
+    "question": "How did management explain the change in operating cash flow during the period?",
+    "financial_context": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000018230-26-000008-t0051-r024:2025-12-31",
+        "label": "Net cash provided by (used for) operating activities",
+        "value": "11739000000",
+        "period": "2025-12-31",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "accounting_basis": "flow",
+        "evidence_ids": [
+          "0000018230-26-000008-t0051-r024"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-392"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000018230-26-000008-t0051-r024:2024-12-31",
+        "label": "Net cash provided by (used for) operating activities",
+        "value": "12035000000",
+        "period": "2024-12-31",
+        "unit": "USD",
+        "period_start": "2024-01-01",
+        "accounting_basis": "flow",
+        "evidence_ids": [
+          "0000018230-26-000008-t0051-r024"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-393"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000018230-26-000008-t0051-r024:yoy",
+        "label": "Net cash provided by (used for) operating activities YoY",
+        "value": "-2.459493144993768176152887412",
+        "unit": "%",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0000018230-26-000008-t0051-r024"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-393",
+          "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-392"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0000018230-26-000008-t0051-r024",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+        "text": "Net cash provided by (used for) operating activities | 2025-12-31: 11739000000 USD | 2024-12-31: 12035000000 USD"
+      },
+      {
+        "id": "scope-fixture-linked",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+        "text": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+        "authorized_scope": [
+          {
+            "index": 1,
+            "quote": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+            "support": "direct",
+            "reason": "The passage directly explains a change in operating cash flow and identifies the stated driver and consolidation link.",
+            "limitation": "Direct explanation of the change, but only one stated driver is provided."
+          }
+        ]
+      }
+    ],
+    "comparison_period": {
+      "target": {
+        "fiscal_year": 2025,
+        "period_end": "2025-12-31",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2025",
+          "DocumentPeriodEndDate": "December 31 , 2025",
+          "DocumentFiscalPeriodFocus": "FY"
+        },
+        "issue": null,
+        "verified_period_starts": [
+          "2025-01-01"
+        ]
+      },
+      "prior": {
+        "fiscal_year": 2024,
+        "period_end": "2024-12-31",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2024",
+          "DocumentPeriodEndDate": "December 31 , 2024",
+          "DocumentFiscalPeriodFocus": "FY"
+        },
+        "issue": null,
+        "verified_period_starts": [
+          "2024-01-01"
+        ]
+      }
+    },
+    "question_sufficiency": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000018230-26-000008-t0051-r024"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "scope-fixture-linked"
+            ],
+            "reason": "The passage states management's explanation for the operating cash flow decline and names the driver (higher working capital in Division A) and its effect on consolidated operating cash flow."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "evidence_authorization": {
+      "R1": [
+        "0000018230-26-000008-t0051-r024"
+      ],
+      "R2": {
+        "state": "supported",
+        "spans": {
+          "scope-fixture-linked": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+            "spans": [
+              {
+                "index": 1,
+                "quote": "In 2025, higher working capital in Division A reduced its operating cash flow. Management explicitly attributed part of the decline in consolidated operating cash flow to this Division A working-capital effect.",
+                "support": "direct",
+                "reason": "The passage directly explains a change in operating cash flow and identifies the stated driver and consolidation link.",
+                "limitation": "Direct explanation of the change, but only one stated driver is provided."
+              }
+            ]
+          }
+        },
+        "scope_rule": "Summarize saved assessment only; never extend a cited span beyond its recorded reason, scope, or limitation."
+      }
+    }
+  },
+  "final": {
+    "raw": "{\"claims\":[{\"kind\":\"reported\",\"claim\":\"Management explained that in fiscal year 2025, higher working capital in Division A reduced operating cash flow and contributed to the decline in consolidated operating cash flow.\",\"evidence_ids\":[\"scope-fixture-linked\"]}],\"open_questions\":[]}",
+    "metadata": {
+      "token_usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 2232,
+        "total_tokens": 2295,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-Es4OxGKiGe4QC0hl5pdYppFNV1aUm",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "usage": {
+      "input_tokens": 2232,
+      "output_tokens": 63,
+      "total_tokens": 2295,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "seconds": 0.9631456000061007
+  },
+  "open_questions": []
+}

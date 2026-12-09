@@ -1,0 +1,251 @@
+{
+  "composer_version": 1,
+  "ticker": "CAT",
+  "filing": {
+    "accession": "0000018230-26-000008",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+    "filing_date": "2026-02-13",
+    "ticker": "CAT"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2025,
+      "period_end": "2025-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "December 31 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-01"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2024,
+      "period_end": "2024-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "December 31 , 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-01"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [],
+      "execution_status": "completed",
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000018230-26-000008-t0051-r024"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000018230-26-000008-live-p0323"
+            ],
+            "reason": "Only evidence within its verified financial scope is authorized."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000018230-26-000008-t0051-r024:2025-12-31",
+          "label": "Net cash provided by (used for) operating activities",
+          "value": "11739000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": "2025-01-01",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000018230-26-000008-t0051-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-392"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000018230-26-000008-t0051-r024:2024-12-31",
+          "label": "Net cash provided by (used for) operating activities",
+          "value": "12035000000",
+          "period": "2024-12-31",
+          "unit": "USD",
+          "period_start": "2024-01-01",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000018230-26-000008-t0051-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-393"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000018230-26-000008-t0051-r024:yoy",
+          "label": "Net cash provided by (used for) operating activities YoY",
+          "value": "-2.459493144993768176152887412",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0000018230-26-000008-t0051-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-393",
+            "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm#f-392"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management explained that consolidated operating cash flow for fiscal year 2025 decreased by $296 million versus fiscal year 2024, primarily due to lower profit before taxes adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+            "evidence_ids": [
+              "0000018230-26-000008-live-p0323"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0000018230-26-000008-live-p0323",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+              "text": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+              "authorized_scope": [
+                {
+                  "index": 2,
+                  "quote": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+                  "support": "direct",
+                  "reason": "Explains operating cash flow decrease and identifies drivers and offsets.",
+                  "limitation": "",
+                  "financial_scope_check": "explicit_consolidated"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000018230-26-000008-live-p0342",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "LIQUIDITY AND CAPITAL RESOURCES",
+            "Machinery, Power & Energy"
+          ],
+          "quote": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+            "limitation": ""
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains operating cash flow change and gives drivers and offsets.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000018230-26-000008-live-p0323",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "LIQUIDITY AND CAPITAL RESOURCES",
+            "Sources of funds"
+          ],
+          "quote": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 2,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+            "limitation": ""
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains operating cash flow decrease and identifies drivers and offsets.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000018230-26-000008-live-p0342",
+          "role": null,
+          "reason": "different_financial_scope",
+          "quote": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+          "section_path": [
+            "Item 7. MD&A",
+            "LIQUIDITY AND CAPITAL RESOURCES",
+            "Machinery, Power & Energy"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                1,
+                2
+              ],
+              "reason": "Management explained the operating cash flow change by citing lower working capital requirements and lower cash taxes paid, offset by lower profit before taxes, adjusted for non-cash items; a second passage gives the same type of explanation for a decrease with partial offsets."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      }
+    }
+  ]
+}

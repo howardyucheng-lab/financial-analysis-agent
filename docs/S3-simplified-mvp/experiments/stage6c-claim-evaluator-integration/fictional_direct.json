@@ -1,0 +1,403 @@
+{
+  "case": "fictional_direct",
+  "fictional": true,
+  "full_input": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates."
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "id": "demo-1",
+        "text": "Ending inventory increased during 2025 because the company opened new stores."
+      }
+    ],
+    "verified_python_metrics": []
+  },
+  "source": {
+    "id": "demo-1",
+    "ticker": "DEMO",
+    "text": "Ending inventory increased during 2025 because the company opened new stores.",
+    "source_url": "https://example.test/filing",
+    "locator": "simulated paragraph"
+  },
+  "A": {
+    "raw_evaluation": [
+      {
+        "requirement_id": "R1",
+        "status": "unsupported",
+        "reason": "No numeric period-end inventory balances for both reporting dates are provided.",
+        "evidence_ids": []
+      },
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope.",
+        "evidence_ids": [
+          "demo-1"
+        ]
+      }
+    ],
+    "diagnostic": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "text": "Ending inventory increased during 2025 because the company opened new stores."
+          }
+        ],
+        "verified_python_metrics": []
+      },
+      "id_by_index": {
+        "1": "demo-1"
+      },
+      "configured_max_output_tokens": 2600,
+      "finish_reason": "stop",
+      "status": null,
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 463,
+        "output_tokens": 142,
+        "total_tokens": 605,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 142,
+          "prompt_tokens": 463,
+          "total_tokens": 605,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er1u4LjOF9ajrv9CTKfbwZxmNqoIv",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly addresses the change in ending inventory during 2025 and provides management's explanation.\",\"limitation\":\"Does not give both reporting-date balances, only the directional change and cause.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"unsupported\",\"evidence_indices\":[],\"reason\":\"No numeric period-end inventory balances for both reporting dates are provided.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"The passage directly explains the increase in total ending inventory during the period and matches the stated period scope.\"}]}",
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "Directly addresses the change in ending inventory during 2025 and provides management's explanation.",
+            "limitation": "Does not give both reporting-date balances, only the directional change and cause."
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "unsupported",
+            "evidence_indices": [],
+            "reason": "No numeric period-end inventory balances for both reporting dates are provided."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "supported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope."
+          }
+        ]
+      },
+      "parsing_error": null,
+      "missing_indices": [],
+      "unexpected_indices": [],
+      "mapped": {
+        "passages": [
+          {
+            "evidence_id": "demo-1",
+            "relevance": "highly_relevant",
+            "reason": "Directly addresses the change in ending inventory during 2025 and provides management's explanation.",
+            "limitation": "Does not give both reporting-date balances, only the directional change and cause."
+          }
+        ],
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "unsupported",
+            "reason": "No numeric period-end inventory balances for both reporting dates are provided.",
+            "evidence_ids": []
+          },
+          {
+            "requirement_id": "R2",
+            "status": "supported",
+            "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope.",
+            "evidence_ids": [
+              "demo-1"
+            ]
+          }
+        ]
+      }
+    },
+    "keyword_guard_result": "scope_candidate_requires_source_review",
+    "seconds": 1.6360840001143515,
+    "usage": {
+      "input_tokens": 463,
+      "output_tokens": 142,
+      "total_tokens": 605,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  },
+  "B": {
+    "response": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "text": "Ending inventory increased during 2025 because the company opened new stores."
+          }
+        ],
+        "verified_python_metrics": []
+      },
+      "id_by_index": {
+        "1": "demo-1"
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"The passage directly explains a change in ending inventory balance during 2025.\",\"limitation\":\"It does not provide any numeric period-end inventory balances or identify both reporting dates.\",\"claims\":[{\"target_account\":\"inventory\",\"period\":\"unknown\",\"accounting_basis\":\"ending_balance\",\"explicit_claim\":true,\"source_quote\":\"Ending inventory increased during 2025 because the company opened new stores.\",\"support_level\":\"supported\",\"limitations\":[\"No period-end inventory amounts are stated.\",\"Only one period ('during 2025') is referenced.\",\"The explanation is causal and qualitative, not a quantified balance disclosure.\"]}]}},\n\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"unsupported\",\"evidence_indices\":[1],\"reason\":\"The passage mentions an increase in ending inventory during 2025 but does not verify period-end inventory balances for both reporting dates.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"The passage directly explains the change in total ending inventory, attributing the increase to opening new stores.\"}]}",
+      "metadata": {
+        "token_usage": {
+          "completion_tokens": 238,
+          "prompt_tokens": 700,
+          "total_tokens": 938,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er1u5l7Cm3Qvuwnwm9cIMNnIhobA5",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "usage": {
+        "input_tokens": 700,
+        "output_tokens": 238,
+        "total_tokens": 938,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "parse_error": null,
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "The passage directly explains a change in ending inventory balance during 2025.",
+            "limitation": "It does not provide any numeric period-end inventory balances or identify both reporting dates.",
+            "claims": [
+              {
+                "target_account": "inventory",
+                "period": "unknown",
+                "accounting_basis": "ending_balance",
+                "explicit_claim": true,
+                "source_quote": "Ending inventory increased during 2025 because the company opened new stores.",
+                "support_level": "supported",
+                "limitations": [
+                  "No period-end inventory amounts are stated.",
+                  "Only one period ('during 2025') is referenced.",
+                  "The explanation is causal and qualitative, not a quantified balance disclosure."
+                ]
+              }
+            ]
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "unsupported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "The passage mentions an increase in ending inventory during 2025 but does not verify period-end inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "supported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "The passage directly explains the change in total ending inventory, attributing the increase to opening new stores."
+          }
+        ]
+      },
+      "claims": [
+        {
+          "evidence_id": "demo-1",
+          "target_account": "inventory",
+          "period": "unknown",
+          "accounting_basis": "ending_balance",
+          "explicit_claim": true,
+          "source_quote": "Ending inventory increased during 2025 because the company opened new stores.",
+          "support_level": "supported",
+          "limitations": [
+            "No period-end inventory amounts are stated.",
+            "Only one period ('during 2025') is referenced.",
+            "The explanation is causal and qualitative, not a quantified balance disclosure."
+          ]
+        }
+      ]
+    },
+    "seconds": 1.594331300118938,
+    "usage": {
+      "input_tokens": 700,
+      "output_tokens": 238,
+      "total_tokens": 938,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "validations": [
+      {
+        "status": "unresolved",
+        "issues": [
+          "invalid_schema"
+        ],
+        "detail": "1 validation error for EvidenceClaim\nperiod\n  Value error, Invalid isoformat string: 'unknown' [type=value_error, input_value='unknown', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "aggregation": {
+      "status": "unresolved",
+      "evidence_ids": [],
+      "review_required": true
+    },
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [
+              "demo-1"
+            ],
+            "reason": "The passage mentions an increase in ending inventory during 2025 but does not verify period-end inventory balances for both reporting dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "demo-1"
+            ],
+            "reason": "The passage directly explains the change in total ending inventory, attributing the increase to opening new stores."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [
+        {
+          "requirement_id": "R2",
+          "status": "unresolved",
+          "reason": "Claim validation requires independent source and semantic review."
+        }
+      ],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "status": "unsupported",
+          "reason": "The passage mentions an increase in ending inventory during 2025 but does not verify period-end inventory balances for both reporting dates.",
+          "python_issues": []
+        },
+        {
+          "type": "python_constraint",
+          "requirement_id": "R2",
+          "status": "unresolved",
+          "reason": "Claim validation requires independent source and semantic review."
+        }
+      ],
+      "validation_issues": []
+    }
+  }
+}

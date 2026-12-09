@@ -1,0 +1,2114 @@
+{
+  "selection_reason": "New US GAAP issuer with comparative annual statements and inventory; excluded from Stage 6B development.",
+  "prototype_sha256": "6b05771e9bede1696821d9a2e44ba755a35ea1affef871a0a8c86eb5342fc9e6",
+  "company_facts": {
+    "filing": {
+      "ticker": "MSFT",
+      "accession": "0000950170-25-100235",
+      "filing_date": "2025-07-30",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    "cik": 789019,
+    "dates": [
+      "2024-06-30",
+      "2025-06-30"
+    ],
+    "source_hashes": {
+      "MSFT.html": "faf84e3b7a55ea2cf3b09e6436254d0286dea88989022f89dbc48fde7000bc8b",
+      "MSFT.json": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+    },
+    "company_facts_available": true,
+    "statement_matches": {
+      "balance": [
+        26
+      ],
+      "income": [
+        24
+      ],
+      "flow": [
+        27
+      ]
+    },
+    "parser_adaptations": [
+      {
+        "table": 24,
+        "monetary_scale": "millions"
+      },
+      {
+        "table": 26,
+        "monetary_scale": "millions"
+      },
+      {
+        "table": 27,
+        "monetary_scale": "millions"
+      }
+    ],
+    "parser_fallback_rows": 0,
+    "rows": [
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r009",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 9,
+        "label": "Cash and cash equivalents",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "30242000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "30,242",
+            "api_values": [
+              "30242000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_155cc498-d0e5-4fb1-99d9-a4df6220508f"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r010",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 10,
+        "label": "Short-term investments",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "64323000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:ShortTermInvestments",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "64,323",
+            "api_values": [
+              "64323000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_1e9a8436-f6bc-4a76-a9f0-13b85a7eb4b9"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r013",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 13,
+        "label": "Total cash, cash equivalents, and short-term investments",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "94565000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:CashCashEquivalentsAndShortTermInvestments",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "94,565",
+            "api_values": [
+              "94565000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_9751fef8-1f89-42eb-bcb9-74881cb6319e"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r014",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 14,
+        "label": "Accounts receivable, net of allowance for doubtful accounts of $ 944 and $ 830",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "duplicate facts for selected period"
+      },
+      {
+        "metric": "inventory",
+        "evidence_id": "0000950170-25-100235-t0026-r015",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 15,
+        "label": "Inventories",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "938000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:InventoryNet",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "938",
+            "api_values": [
+              "938000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_8a0420eb-4f3a-4aad-ab36-5e5f04ca5069"
+          },
+          "2024-06-30": {
+            "usd": "1246000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:InventoryNet",
+            "period_start": null,
+            "period_end": "2024-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "1,246",
+            "api_values": [
+              "1246000000"
+            ],
+            "context_id": "C_670413aa-499b-43fb-803c-735d0fc51f59",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_f3bcec84-4579-4a09-ac7b-e014cd2af913"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r015",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 15,
+        "label": "Inventories",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "938000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:InventoryNet",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "938",
+            "api_values": [
+              "938000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_8a0420eb-4f3a-4aad-ab36-5e5f04ca5069"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r016",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 16,
+        "label": "Other current assets",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "25723000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:OtherAssetsCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "25,723",
+            "api_values": [
+              "25723000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_41f432f4-1780-40a2-8d59-d1eaea27f932"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r019",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 19,
+        "label": "Total current assets",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "191131000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:AssetsCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "191,131",
+            "api_values": [
+              "191131000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_7c6d6517-47be-4054-a4c0-d5b2632d7aff"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r033",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 33,
+        "label": "Accounts payable",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "27724000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:AccountsPayableCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "27,724",
+            "api_values": [
+              "27724000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_00b099f1-3862-4d9a-87b2-d903a24afec1"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r034",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 34,
+        "label": "Short-term debt",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "0",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:CommercialPaper",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "0",
+            "api_values": [
+              "0"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_239742ab-6c3c-4947-9389-464eae8a5963"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r035",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 35,
+        "label": "Current portion of long-term debt",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "2999000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:LongTermDebtCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "2,999",
+            "api_values": [
+              "2999000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_a9cad1a4-f70b-4127-ba2f-a323b723d10e"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r036",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 36,
+        "label": "Accrued compensation",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "13709000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:EmployeeRelatedLiabilitiesCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "13,709",
+            "api_values": [
+              "13709000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_e627e095-0779-4f6c-895b-c03c1cd30300"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r037",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 37,
+        "label": "Short-term income taxes",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "7211000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:AccruedIncomeTaxesCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "7,211",
+            "api_values": [
+              "7211000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_3e38c63b-e942-4a9b-94e0-14fea385e621"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r038",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 38,
+        "label": "Short-term unearned revenue",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "64555000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:ContractWithCustomerLiabilityCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "64,555",
+            "api_values": [
+              "64555000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_21a721c6-e2b3-415a-98c2-2748ee35e45a"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r039",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 39,
+        "label": "Other current liabilities",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "25020000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:OtherLiabilitiesCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "25,020",
+            "api_values": [
+              "25020000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_0aa158aa-306f-41b4-9327-c1431b5e3673"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r042",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 42,
+        "label": "Total current liabilities",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "141218000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:LiabilitiesCurrent",
+            "period_start": null,
+            "period_end": "2025-06-30",
+            "period_type": "instant",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "141,218",
+            "api_values": [
+              "141218000000"
+            ],
+            "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_d396c4e3-d173-4a58-bf66-70bf5b1b78c8"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "revenue",
+        "evidence_id": "0000950170-25-100235-t0024-r012",
+        "statement": "income",
+        "section": null,
+        "table_number": 24,
+        "row_number": 12,
+        "label": "Total revenue",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "281724000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "281,724",
+            "api_values": [
+              "281724000000"
+            ],
+            "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_54f7ed46-65f2-456a-a77a-3c4b7593c6fb"
+          },
+          "2024-06-30": {
+            "usd": "245122000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "245,122",
+            "api_values": [
+              "245122000000"
+            ],
+            "context_id": "C_c19fe6c0-0e87-44b0-aa2a-d9c6e40a5862",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_f3644c27-3201-4eae-830b-29806654338e"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "operating_income",
+        "evidence_id": "0000950170-25-100235-t0024-r029",
+        "statement": "income",
+        "section": null,
+        "table_number": 24,
+        "row_number": 29,
+        "label": "Operating income",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "128528000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "128,528",
+            "api_values": [
+              "128528000000"
+            ],
+            "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_73173a29-1d08-4327-aaa1-9436332a6097"
+          },
+          "2024-06-30": {
+            "usd": "109433000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "109,433",
+            "api_values": [
+              "109433000000"
+            ],
+            "context_id": "C_c19fe6c0-0e87-44b0-aa2a-d9c6e40a5862",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_b5128550-7940-45d1-92a8-039dc62dd531"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      },
+      {
+        "metric": "ocf",
+        "evidence_id": "0000950170-25-100235-t0027-r026",
+        "statement": "flow",
+        "section": null,
+        "table_number": 27,
+        "row_number": 26,
+        "label": "Net cash from operations",
+        "status": "Verified",
+        "values": {
+          "2025-06-30": {
+            "usd": "136162000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "136,162",
+            "api_values": [
+              "136162000000"
+            ],
+            "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_18e56dfc-4732-44f8-bda5-cf19e12c869f"
+          },
+          "2024-06-30": {
+            "usd": "118548000000",
+            "source": "Company Facts matched to original rendered iXBRL cell",
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "period_type": "annual duration",
+            "scale": 6,
+            "dimensions": [],
+            "visible_cell": "118,548",
+            "api_values": [
+              "118548000000"
+            ],
+            "context_id": "C_c19fe6c0-0e87-44b0-aa2a-d9c6e40a5862",
+            "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_fdf4d759-618a-4c9d-892e-bf24a3d47f1f"
+          }
+        },
+        "reason": "unique statement and original row, consolidated context and exact value match"
+      }
+    ],
+    "requirements": {
+      "Q_OCF_001": {
+        "R1": {
+          "status": "Pass",
+          "rows": [
+            {
+              "metric": "ocf",
+              "evidence_id": "0000950170-25-100235-t0027-r026",
+              "statement": "flow",
+              "section": null,
+              "table_number": 27,
+              "row_number": 26,
+              "label": "Net cash from operations",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "136162000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+                  "period_start": "2024-07-01",
+                  "period_end": "2025-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "136,162",
+                  "api_values": [
+                    "136162000000"
+                  ],
+                  "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_18e56dfc-4732-44f8-bda5-cf19e12c869f"
+                },
+                "2024-06-30": {
+                  "usd": "118548000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+                  "period_start": "2023-07-01",
+                  "period_end": "2024-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "118,548",
+                  "api_values": [
+                    "118548000000"
+                  ],
+                  "context_id": "C_c19fe6c0-0e87-44b0-aa2a-d9c6e40a5862",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_fdf4d759-618a-4c9d-892e-bf24a3d47f1f"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            }
+          ],
+          "issues": [],
+          "derived_margin": {},
+          "merger": {
+            "selected": [
+              "0000950170-25-100235-t0027-r026"
+            ],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_REV_001": {
+        "R1": {
+          "status": "Pass",
+          "rows": [
+            {
+              "metric": "revenue",
+              "evidence_id": "0000950170-25-100235-t0024-r012",
+              "statement": "income",
+              "section": null,
+              "table_number": 24,
+              "row_number": 12,
+              "label": "Total revenue",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "281724000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                  "period_start": "2024-07-01",
+                  "period_end": "2025-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "281,724",
+                  "api_values": [
+                    "281724000000"
+                  ],
+                  "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_54f7ed46-65f2-456a-a77a-3c4b7593c6fb"
+                },
+                "2024-06-30": {
+                  "usd": "245122000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                  "period_start": "2023-07-01",
+                  "period_end": "2024-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "245,122",
+                  "api_values": [
+                    "245122000000"
+                  ],
+                  "context_id": "C_c19fe6c0-0e87-44b0-aa2a-d9c6e40a5862",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_f3644c27-3201-4eae-830b-29806654338e"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            }
+          ],
+          "issues": [],
+          "derived_margin": {},
+          "merger": {
+            "selected": [
+              "0000950170-25-100235-t0024-r012"
+            ],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_OPM_001": {
+        "R1": {
+          "status": "Pass",
+          "rows": [
+            {
+              "metric": "revenue",
+              "evidence_id": "0000950170-25-100235-t0024-r012",
+              "statement": "income",
+              "section": null,
+              "table_number": 24,
+              "row_number": 12,
+              "label": "Total revenue",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "281724000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                  "period_start": "2024-07-01",
+                  "period_end": "2025-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "281,724",
+                  "api_values": [
+                    "281724000000"
+                  ],
+                  "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_54f7ed46-65f2-456a-a77a-3c4b7593c6fb"
+                },
+                "2024-06-30": {
+                  "usd": "245122000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                  "period_start": "2023-07-01",
+                  "period_end": "2024-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "245,122",
+                  "api_values": [
+                    "245122000000"
+                  ],
+                  "context_id": "C_c19fe6c0-0e87-44b0-aa2a-d9c6e40a5862",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_f3644c27-3201-4eae-830b-29806654338e"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "operating_income",
+              "evidence_id": "0000950170-25-100235-t0024-r029",
+              "statement": "income",
+              "section": null,
+              "table_number": 24,
+              "row_number": 29,
+              "label": "Operating income",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "128528000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:OperatingIncomeLoss",
+                  "period_start": "2024-07-01",
+                  "period_end": "2025-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "128,528",
+                  "api_values": [
+                    "128528000000"
+                  ],
+                  "context_id": "C_7102029d-8d6c-44c5-b166-04cf41443b1e",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_73173a29-1d08-4327-aaa1-9436332a6097"
+                },
+                "2024-06-30": {
+                  "usd": "109433000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:OperatingIncomeLoss",
+                  "period_start": "2023-07-01",
+                  "period_end": "2024-06-30",
+                  "period_type": "annual duration",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "109,433",
+                  "api_values": [
+                    "109433000000"
+                  ],
+                  "context_id": "C_c19fe6c0-0e87-44b0-aa2a-d9c6e40a5862",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_b5128550-7940-45d1-92a8-039dc62dd531"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            }
+          ],
+          "issues": [],
+          "derived_margin": {
+            "2024-06-30": "0.4464429957327371676144940071",
+            "2025-06-30": "0.4562195624085984864619272763",
+            "percentage_point_change": "0.9776566675861318847433269200"
+          },
+          "merger": {
+            "selected": [
+              "0000950170-25-100235-t0024-r012",
+              "0000950170-25-100235-t0024-r029"
+            ],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_INV_001": {
+        "R1": {
+          "status": "Pass",
+          "rows": [
+            {
+              "metric": "inventory",
+              "evidence_id": "0000950170-25-100235-t0026-r015",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 15,
+              "label": "Inventories",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "938000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:InventoryNet",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "938",
+                  "api_values": [
+                    "938000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_8a0420eb-4f3a-4aad-ab36-5e5f04ca5069"
+                },
+                "2024-06-30": {
+                  "usd": "1246000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:InventoryNet",
+                  "period_start": null,
+                  "period_end": "2024-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "1,246",
+                  "api_values": [
+                    "1246000000"
+                  ],
+                  "context_id": "C_670413aa-499b-43fb-803c-735d0fc51f59",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_f3bcec84-4579-4a09-ac7b-e014cd2af913"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            }
+          ],
+          "issues": [],
+          "derived_margin": {},
+          "merger": {
+            "selected": [
+              "0000950170-25-100235-t0026-r015"
+            ],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_CA_001": {
+        "R1": {
+          "status": "Unresolved",
+          "rows": [
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r009",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 9,
+              "label": "Cash and cash equivalents",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "30242000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "30,242",
+                  "api_values": [
+                    "30242000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_155cc498-d0e5-4fb1-99d9-a4df6220508f"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r010",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 10,
+              "label": "Short-term investments",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "64323000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:ShortTermInvestments",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "64,323",
+                  "api_values": [
+                    "64323000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_1e9a8436-f6bc-4a76-a9f0-13b85a7eb4b9"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r013",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 13,
+              "label": "Total cash, cash equivalents, and short-term investments",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "94565000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:CashCashEquivalentsAndShortTermInvestments",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "94,565",
+                  "api_values": [
+                    "94565000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_9751fef8-1f89-42eb-bcb9-74881cb6319e"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r014",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 14,
+              "label": "Accounts receivable, net of allowance for doubtful accounts of $ 944 and $ 830",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "duplicate facts for selected period"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r015",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 15,
+              "label": "Inventories",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "938000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:InventoryNet",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "938",
+                  "api_values": [
+                    "938000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_8a0420eb-4f3a-4aad-ab36-5e5f04ca5069"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r016",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 16,
+              "label": "Other current assets",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "25723000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:OtherAssetsCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "25,723",
+                  "api_values": [
+                    "25723000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_41f432f4-1780-40a2-8d59-d1eaea27f932"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r019",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 19,
+              "label": "Total current assets",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "191131000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:AssetsCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "191,131",
+                  "api_values": [
+                    "191131000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_7c6d6517-47be-4054-a4c0-d5b2632d7aff"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            }
+          ],
+          "issues": [
+            "Accounts receivable, net of allowance for doubtful accounts of $ 944 and $ 830: duplicate facts for selected period"
+          ],
+          "derived_margin": {},
+          "merger": {
+            "selected": [
+              "0000950170-25-100235-t0026-r009",
+              "0000950170-25-100235-t0026-r010",
+              "0000950170-25-100235-t0026-r013",
+              "0000950170-25-100235-t0026-r015",
+              "0000950170-25-100235-t0026-r016",
+              "0000950170-25-100235-t0026-r019"
+            ],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Pass",
+          "source": [
+            "0000950170-25-100235-t0026-r009",
+            "0000950170-25-100235-t0026-r010",
+            "0000950170-25-100235-t0026-r013",
+            "0000950170-25-100235-t0026-r015",
+            "0000950170-25-100235-t0026-r016",
+            "0000950170-25-100235-t0026-r019"
+          ],
+          "reason": "Consolidated balance-sheet and reporting-date context checked"
+        }
+      },
+      "Q_CL_001": {
+        "R1": {
+          "status": "Pass",
+          "rows": [
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r033",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 33,
+              "label": "Accounts payable",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "27724000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:AccountsPayableCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "27,724",
+                  "api_values": [
+                    "27724000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_00b099f1-3862-4d9a-87b2-d903a24afec1"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r034",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 34,
+              "label": "Short-term debt",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "0",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:CommercialPaper",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "0",
+                  "api_values": [
+                    "0"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_239742ab-6c3c-4947-9389-464eae8a5963"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r035",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 35,
+              "label": "Current portion of long-term debt",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "2999000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:LongTermDebtCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "2,999",
+                  "api_values": [
+                    "2999000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_a9cad1a4-f70b-4127-ba2f-a323b723d10e"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r036",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 36,
+              "label": "Accrued compensation",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "13709000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:EmployeeRelatedLiabilitiesCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "13,709",
+                  "api_values": [
+                    "13709000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_e627e095-0779-4f6c-895b-c03c1cd30300"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r037",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 37,
+              "label": "Short-term income taxes",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "7211000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:AccruedIncomeTaxesCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "7,211",
+                  "api_values": [
+                    "7211000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_3e38c63b-e942-4a9b-94e0-14fea385e621"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r038",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 38,
+              "label": "Short-term unearned revenue",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "64555000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:ContractWithCustomerLiabilityCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "64,555",
+                  "api_values": [
+                    "64555000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_21a721c6-e2b3-415a-98c2-2748ee35e45a"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r039",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 39,
+              "label": "Other current liabilities",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "25020000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:OtherLiabilitiesCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "25,020",
+                  "api_values": [
+                    "25020000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_0aa158aa-306f-41b4-9327-c1431b5e3673"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r042",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 42,
+              "label": "Total current liabilities",
+              "status": "Verified",
+              "values": {
+                "2025-06-30": {
+                  "usd": "141218000000",
+                  "source": "Company Facts matched to original rendered iXBRL cell",
+                  "concept": "us-gaap:LiabilitiesCurrent",
+                  "period_start": null,
+                  "period_end": "2025-06-30",
+                  "period_type": "instant",
+                  "scale": 6,
+                  "dimensions": [],
+                  "visible_cell": "141,218",
+                  "api_values": [
+                    "141218000000"
+                  ],
+                  "context_id": "C_f6acec30-41ed-4918-bef7-c8a710bf3a7a",
+                  "citation": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm#F_d396c4e3-d173-4a58-bf66-70bf5b1b78c8"
+                }
+              },
+              "reason": "unique statement and original row, consolidated context and exact value match"
+            }
+          ],
+          "issues": [],
+          "derived_margin": {},
+          "merger": {
+            "selected": [
+              "0000950170-25-100235-t0026-r033",
+              "0000950170-25-100235-t0026-r034",
+              "0000950170-25-100235-t0026-r035",
+              "0000950170-25-100235-t0026-r036",
+              "0000950170-25-100235-t0026-r037",
+              "0000950170-25-100235-t0026-r038",
+              "0000950170-25-100235-t0026-r039",
+              "0000950170-25-100235-t0026-r042"
+            ],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Pass",
+          "source": [
+            "0000950170-25-100235-t0026-r033",
+            "0000950170-25-100235-t0026-r034",
+            "0000950170-25-100235-t0026-r035",
+            "0000950170-25-100235-t0026-r036",
+            "0000950170-25-100235-t0026-r037",
+            "0000950170-25-100235-t0026-r038",
+            "0000950170-25-100235-t0026-r039",
+            "0000950170-25-100235-t0026-r042"
+          ],
+          "reason": "Consolidated balance-sheet and reporting-date context checked"
+        }
+      }
+    }
+  },
+  "parser_only": {
+    "filing": {
+      "ticker": "MSFT",
+      "accession": "0000950170-25-100235",
+      "filing_date": "2025-07-30",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    "cik": 789019,
+    "dates": [
+      "2024-06-30",
+      "2025-06-30"
+    ],
+    "source_hashes": {
+      "MSFT.html": "faf84e3b7a55ea2cf3b09e6436254d0286dea88989022f89dbc48fde7000bc8b",
+      "MSFT.json": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+    },
+    "company_facts_available": false,
+    "statement_matches": {
+      "balance": [
+        26
+      ],
+      "income": [
+        24
+      ],
+      "flow": [
+        27
+      ]
+    },
+    "parser_adaptations": [
+      {
+        "table": 24,
+        "monetary_scale": "millions"
+      },
+      {
+        "table": 26,
+        "monetary_scale": "millions"
+      },
+      {
+        "table": 27,
+        "monetary_scale": "millions"
+      }
+    ],
+    "parser_fallback_rows": 0,
+    "rows": [
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r009",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 9,
+        "label": "Cash and cash equivalents",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r010",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 10,
+        "label": "Short-term investments",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r013",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 13,
+        "label": "Total cash, cash equivalents, and short-term investments",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r014",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 14,
+        "label": "Accounts receivable, net of allowance for doubtful accounts of $ 944 and $ 830",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "duplicate facts for selected period"
+      },
+      {
+        "metric": "inventory",
+        "evidence_id": "0000950170-25-100235-t0026-r015",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 15,
+        "label": "Inventories",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r015",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 15,
+        "label": "Inventories",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r016",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 16,
+        "label": "Other current assets",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current assets",
+        "evidence_id": "0000950170-25-100235-t0026-r019",
+        "statement": "balance",
+        "section": "current assets",
+        "table_number": 26,
+        "row_number": 19,
+        "label": "Total current assets",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r033",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 33,
+        "label": "Accounts payable",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r034",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 34,
+        "label": "Short-term debt",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r035",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 35,
+        "label": "Current portion of long-term debt",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r036",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 36,
+        "label": "Accrued compensation",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r037",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 37,
+        "label": "Short-term income taxes",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r038",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 38,
+        "label": "Short-term unearned revenue",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r039",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 39,
+        "label": "Other current liabilities",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "current liabilities",
+        "evidence_id": "0000950170-25-100235-t0026-r042",
+        "statement": "balance",
+        "section": "current liabilities",
+        "table_number": 26,
+        "row_number": 42,
+        "label": "Total current liabilities",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "revenue",
+        "evidence_id": "0000950170-25-100235-t0024-r012",
+        "statement": "income",
+        "section": null,
+        "table_number": 24,
+        "row_number": 12,
+        "label": "Total revenue",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "operating_income",
+        "evidence_id": "0000950170-25-100235-t0024-r029",
+        "statement": "income",
+        "section": null,
+        "table_number": 24,
+        "row_number": 29,
+        "label": "Operating income",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      },
+      {
+        "metric": "ocf",
+        "evidence_id": "0000950170-25-100235-t0027-r026",
+        "statement": "flow",
+        "section": null,
+        "table_number": 27,
+        "row_number": 26,
+        "label": "Net cash from operations",
+        "status": "Unresolved",
+        "values": null,
+        "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+      }
+    ],
+    "requirements": {
+      "Q_OCF_001": {
+        "R1": {
+          "status": "Unresolved",
+          "rows": [
+            {
+              "metric": "ocf",
+              "evidence_id": "0000950170-25-100235-t0027-r026",
+              "statement": "flow",
+              "section": null,
+              "table_number": 27,
+              "row_number": 26,
+              "label": "Net cash from operations",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            }
+          ],
+          "issues": [
+            "Net cash from operations: API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+          ],
+          "derived_margin": {},
+          "merger": {
+            "selected": [],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_REV_001": {
+        "R1": {
+          "status": "Unresolved",
+          "rows": [
+            {
+              "metric": "revenue",
+              "evidence_id": "0000950170-25-100235-t0024-r012",
+              "statement": "income",
+              "section": null,
+              "table_number": 24,
+              "row_number": 12,
+              "label": "Total revenue",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            }
+          ],
+          "issues": [
+            "Total revenue: API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+          ],
+          "derived_margin": {},
+          "merger": {
+            "selected": [],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_OPM_001": {
+        "R1": {
+          "status": "Unresolved",
+          "rows": [
+            {
+              "metric": "revenue",
+              "evidence_id": "0000950170-25-100235-t0024-r012",
+              "statement": "income",
+              "section": null,
+              "table_number": 24,
+              "row_number": 12,
+              "label": "Total revenue",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "operating_income",
+              "evidence_id": "0000950170-25-100235-t0024-r029",
+              "statement": "income",
+              "section": null,
+              "table_number": 24,
+              "row_number": 29,
+              "label": "Operating income",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            }
+          ],
+          "issues": [
+            "Total revenue: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Operating income: API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+          ],
+          "derived_margin": {},
+          "merger": {
+            "selected": [],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_INV_001": {
+        "R1": {
+          "status": "Unresolved",
+          "rows": [
+            {
+              "metric": "inventory",
+              "evidence_id": "0000950170-25-100235-t0026-r015",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 15,
+              "label": "Inventories",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            }
+          ],
+          "issues": [
+            "Inventories: API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+          ],
+          "derived_margin": {},
+          "merger": {
+            "selected": [],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "reason": "Management explanation outside numerical prototype; not part of numeric coverage"
+        }
+      },
+      "Q_CA_001": {
+        "R1": {
+          "status": "Unresolved",
+          "rows": [
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r009",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 9,
+              "label": "Cash and cash equivalents",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r010",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 10,
+              "label": "Short-term investments",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r013",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 13,
+              "label": "Total cash, cash equivalents, and short-term investments",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r014",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 14,
+              "label": "Accounts receivable, net of allowance for doubtful accounts of $ 944 and $ 830",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "duplicate facts for selected period"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r015",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 15,
+              "label": "Inventories",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r016",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 16,
+              "label": "Other current assets",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current assets",
+              "evidence_id": "0000950170-25-100235-t0026-r019",
+              "statement": "balance",
+              "section": "current assets",
+              "table_number": 26,
+              "row_number": 19,
+              "label": "Total current assets",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            }
+          ],
+          "issues": [
+            "Cash and cash equivalents: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Short-term investments: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Total cash, cash equivalents, and short-term investments: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Accounts receivable, net of allowance for doubtful accounts of $ 944 and $ 830: duplicate facts for selected period",
+            "Inventories: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Other current assets: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Total current assets: API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+          ],
+          "derived_margin": {},
+          "merger": {
+            "selected": [],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "source": [],
+          "reason": "Consolidated balance-sheet and reporting-date context checked"
+        }
+      },
+      "Q_CL_001": {
+        "R1": {
+          "status": "Unresolved",
+          "rows": [
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r033",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 33,
+              "label": "Accounts payable",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r034",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 34,
+              "label": "Short-term debt",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r035",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 35,
+              "label": "Current portion of long-term debt",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r036",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 36,
+              "label": "Accrued compensation",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r037",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 37,
+              "label": "Short-term income taxes",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r038",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 38,
+              "label": "Short-term unearned revenue",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r039",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 39,
+              "label": "Other current liabilities",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            },
+            {
+              "metric": "current liabilities",
+              "evidence_id": "0000950170-25-100235-t0026-r042",
+              "statement": "balance",
+              "section": "current liabilities",
+              "table_number": 26,
+              "row_number": 42,
+              "label": "Total current liabilities",
+              "status": "Unresolved",
+              "values": null,
+              "reason": "API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+            }
+          ],
+          "issues": [
+            "Accounts payable: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Short-term debt: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Current portion of long-term debt: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Accrued compensation: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Short-term income taxes: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Short-term unearned revenue: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Other current liabilities: API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "Total current liabilities: API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+          ],
+          "derived_margin": {},
+          "merger": {
+            "selected": [],
+            "overflow": [],
+            "error": null,
+            "unmet_requirements": []
+          }
+        },
+        "R2": {
+          "status": "Unresolved",
+          "source": [],
+          "reason": "Consolidated balance-sheet and reporting-date context checked"
+        }
+      }
+    }
+  }
+}

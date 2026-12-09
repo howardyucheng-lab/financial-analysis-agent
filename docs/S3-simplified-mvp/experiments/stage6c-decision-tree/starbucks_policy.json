@@ -1,0 +1,100 @@
+{
+  "payload": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Note 1 / Inventories",
+        "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+  "source": {
+    "ticker": "SBUX",
+    "filing_date": "2025-11-14",
+    "accession": "0000829224-25-000114",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+    "id": "0000829224-25-000114-p0648",
+    "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+    "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+  },
+  "id_by_index": {
+    "1": "0000829224-25-000114-p0648"
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"It discusses inventory balances for two period-end dates, but only provides reserve amounts and policy, not a cause of the change in total inventory balances.\",\"limitation\":\"No narrative explanation of why inventory changed; only reserve disclosures and accounting policy.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"inventory_policy\",\"accounting_alignment\":\"mismatch\",\"alignment_reason\":\"The span is an inventory policy/reserve disclosure, not a direct explanation of the change in ending inventory balances.\",\"requirement_answered\":\"no\",\"answered_reason\":\"It does not state why total inventory balance changed during the period.\",\"answer_completeness\":\"incomplete\",\"completeness_reason\":\"It gives period-end reserve amounts and policy details, but no movement driver or explanation of the inventory balance change.\",\"source_quote\":\"Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.\",\"limitation\":\"This is a policy and reserve balance note, not a management explanation of the change in total ending inventory.\"}]}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 314,
+      "prompt_tokens": 778,
+      "total_tokens": 1092,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2pKYx967fjd7IDEF6Rx8YfOwPBa",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 778,
+    "output_tokens": 314,
+    "total_tokens": 1092,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "It discusses inventory balances for two period-end dates, but only provides reserve amounts and policy, not a cause of the change in total inventory balances.",
+        "limitation": "No narrative explanation of why inventory changed; only reserve disclosures and accounting policy."
+      }
+    },
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "inventory_policy",
+        "accounting_alignment": "mismatch",
+        "alignment_reason": "The span is an inventory policy/reserve disclosure, not a direct explanation of the change in ending inventory balances.",
+        "requirement_answered": "no",
+        "answered_reason": "It does not state why total inventory balance changed during the period.",
+        "answer_completeness": "incomplete",
+        "completeness_reason": "It gives period-end reserve amounts and policy details, but no movement driver or explanation of the inventory balance change.",
+        "source_quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+        "limitation": "This is a policy and reserve balance note, not a management explanation of the change in total ending inventory."
+      }
+    ]
+  },
+  "mapped_role": "incompatible",
+  "source_verification": "pending independent review",
+  "seconds": 1.9888611000496894
+}

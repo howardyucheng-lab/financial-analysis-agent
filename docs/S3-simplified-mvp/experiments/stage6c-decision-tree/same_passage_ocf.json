@@ -1,0 +1,100 @@
+{
+  "payload": {
+    "question": "How did management explain the change in operating cash flow during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Item 7 / Cash Flows",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+  "source": {
+    "ticker": "SBUX",
+    "filing_date": "2025-11-14",
+    "accession": "0000829224-25-000114",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+    "id": "0000829224-25-000114-p0487",
+    "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+    "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+  },
+  "id_by_index": {
+    "1": "0000829224-25-000114-p0487"
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the change in operating cash flow and names drivers and offsets.\",\"limitation\":\"It is a management explanation for cash provided by operating activities, not a broader cash-flow analysis beyond the stated change.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"operating_cash_flow_movement\",\"accounting_alignment\":\"aligned\",\"alignment_reason\":\"The passage describes a period-to-period change in operating cash flow and explains why it changed with drivers and offsets.\",\"requirement_answered\":\"yes\",\"answered_reason\":\"It explicitly states the change and the main factors management cited.\",\"answer_completeness\":\"complete\",\"completeness_reason\":\"It includes the stated drivers and offsets for the operating cash flow change.\",\"source_quote\":\"Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.\",\"limitation\":\"Does not provide any further quantification beyond the listed drivers and offsets.\"}]}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 328,
+      "prompt_tokens": 809,
+      "total_tokens": 1137,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2pMtXxDgAWTeT1NLkFyedE10Mzl",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 809,
+    "output_tokens": 328,
+    "total_tokens": 1137,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "Directly explains the change in operating cash flow and names drivers and offsets.",
+        "limitation": "It is a management explanation for cash provided by operating activities, not a broader cash-flow analysis beyond the stated change."
+      }
+    },
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "operating_cash_flow_movement",
+        "accounting_alignment": "aligned",
+        "alignment_reason": "The passage describes a period-to-period change in operating cash flow and explains why it changed with drivers and offsets.",
+        "requirement_answered": "yes",
+        "answered_reason": "It explicitly states the change and the main factors management cited.",
+        "answer_completeness": "complete",
+        "completeness_reason": "It includes the stated drivers and offsets for the operating cash flow change.",
+        "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "limitation": "Does not provide any further quantification beyond the listed drivers and offsets."
+      }
+    ]
+  },
+  "mapped_role": "direct",
+  "source_verification": "pending independent review",
+  "seconds": 2.049927700078115
+}

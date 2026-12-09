@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Item 7 / Cash Equivalents and Working Capital Deficit",
+        "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Quote the minimal sufficient exact continuous source span. It may be a\ncomplete sentence or multiple consecutive sentences. Preserve the subject, financial\nmeasure, causal relationship, direction, grouped objects, material offsets and\nqualifiers needed for the assessment. Do not truncate the cause or the offset.\nIf a sentence starts with an antecedent such as \"the change\", include the immediately\npreceding sentence when needed to identify the measure and period. Do not stitch\nnoncontiguous text. Prefer one sufficient span over fragments from the same span. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. For the\nrequirement, cite direct or partial links only. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.",
+  "source": {
+    "id": "0000104169-25-000021-p0443",
+    "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases.",
+    "ticker": "WMT",
+    "accession": "0000104169-25-000021",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+    "filing_date": "2025-03-14"
+  },
+  "id_by_index": {
+    "1": "0000104169-25-000021-p0443"
+  },
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Management linked increased inventories and receivables to higher sales growth in its January 31, 2025 versus January 31, 2024 working-capital comparison.\",\n      \"limitation\": \"The explanation groups inventories with receivables and does not separately explain the change in total ending inventory.\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"partial\",\n      \"evidence_indices\": [1],\n      \"reason\": \"The period matches, and management links the grouped increase in inventories and receivables to higher sales growth, but it does not provide a standalone explanation for total ending inventory.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 1,\n      \"source_basis\": \"grouped_balance_sheet_driver\",\n      \"role\": \"partial\",\n      \"source_quote\": \"Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.\",\n      \"limitation\": \"Higher sales growth is cited for inventories and receivables together as a partial offset to the increase in the working capital deficit.\"\n    }\n  ]\n}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 356,
+      "prompt_tokens": 903,
+      "total_tokens": 1259,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-6.2-sol",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2xaOfSEJhnGNwHOzo9k0i9Ywh9u",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 903,
+    "output_tokens": 356,
+    "total_tokens": 1259,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0,
+      "cache_creation": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "Management linked increased inventories and receivables to higher sales growth in its January 31, 2025 versus January 31, 2024 working-capital comparison.",
+        "limitation": "The explanation groups inventories with receivables and does not separately explain the change in total ending inventory."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The period matches, and management links the grouped increase in inventories and receivables to higher sales growth, but it does not provide a standalone explanation for total ending inventory."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "grouped_balance_sheet_driver",
+        "role": "partial",
+        "source_quote": "Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth.",
+        "limitation": "Higher sales growth is cited for inventories and receivables together as a partial offset to the increase in the working capital deficit."
+      }
+    ]
+  },
+  "seconds": 6.906167899956927
+}

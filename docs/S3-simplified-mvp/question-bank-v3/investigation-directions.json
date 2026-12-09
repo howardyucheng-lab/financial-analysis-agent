@@ -1,0 +1,891 @@
+{
+  "version": 3,
+  "status": "draft_pending_review",
+  "description": "Structured draft questions for 13 signals; mandatory questions require reviewer approval before production use. Triggered signals load mandatory questions after integration. Missing or conflicting evidence must remain visible.",
+  "signals": {
+    "operating_margin_deterioration": [
+      {
+        "id": "om_costs",
+        "need": "Explain operating costs and expense changes relative to revenue.",
+        "question": "How did operating costs and expenses affect the operating margin during the period?",
+        "mandatory": true,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Two-period income statements and MD&A quantifying cost and expense changes"
+        ],
+        "human_review_direction": "Check major cost items, periods and management attribution.",
+        "evidence_requirements": [
+          "Two-period income statements and MD&A quantifying cost and expense changes"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "om_mix",
+        "need": "Investigate pricing, product or geographic mix and operating performance.",
+        "question": "Did pricing, product mix or geographic mix affect operating margin?",
+        "mandatory": false,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Segment or product revenue disclosures and MD&A discussion of pricing and mix"
+        ],
+        "human_review_direction": "Request pricing and sales mix analysis from the company.",
+        "evidence_requirements": [
+          "Segment or product revenue disclosures and MD&A discussion of pricing and mix"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "om_nonrecurring",
+        "need": "Identify restructuring, impairment or other unusual charges affecting operating profit.",
+        "question": "How did restructuring, impairment or other unusual items affect operating income in the period?",
+        "mandatory": true,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Income statement, restructuring and impairment notes, current-period amounts and management commentary"
+        ],
+        "human_review_direction": "Check the nature, period and recurrence of charges.",
+        "evidence_requirements": [
+          "Income statement, restructuring and impairment notes, current-period amounts and management commentary"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "net_margin_deterioration": [
+      {
+        "id": "nm_operations",
+        "need": "Identify the contribution of changes in operating profit to net margin.",
+        "question": "How did changes in operating income affect net margin during the period?",
+        "mandatory": true,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Two-period income statements and explanations of changes in operating income and net income"
+        ],
+        "human_review_direction": "Check changes at the operating-income and net-income levels and their periods.",
+        "evidence_requirements": [
+          "Two-period income statements and explanations of changes in operating income and net income"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "nm_nonoperating",
+        "need": "Investigate interest, taxes and other non-operating items affecting net income.",
+        "question": "How did interest, income taxes or other non-operating items affect net margin?",
+        "mandatory": true,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Two-period interest and tax expense, income tax note and other income or expense disclosures"
+        ],
+        "human_review_direction": "Check the drivers of non-operating items and tax rate changes.",
+        "evidence_requirements": [
+          "Two-period interest and tax expense, income tax note and other income or expense disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "nm_unusual",
+        "need": "Identify unusual or nonrecurring items and relevant qualifications.",
+        "question": "Were any material unusual gains or expenses affecting net income disclosed for the period?",
+        "mandatory": false,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Income statement and notes on material transactions, restructuring and income taxes"
+        ],
+        "human_review_direction": "Confirm the nature and subsequent effects of material nonrecurring items.",
+        "evidence_requirements": [
+          "Income statement and notes on material transactions, restructuring and income taxes"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "revenue_profit_divergence": [
+      {
+        "id": "rp_revenue",
+        "need": "Investigate the sources and composition of revenue growth.",
+        "question": "Which disclosed businesses or factors drove revenue growth during the period?",
+        "mandatory": true,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Segment and product revenue disclosures and MD&A discussion of revenue growth"
+        ],
+        "human_review_direction": "Verify revenue sources, periods and management explanations.",
+        "evidence_requirements": [
+          "Segment and product revenue disclosures and MD&A discussion of revenue growth"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "rp_costs",
+        "need": "Explain changes in costs, operating expenses and profit despite revenue growth.",
+        "question": "Which changes in costs or expenses accompanied revenue growth and declining profit?",
+        "mandatory": true,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Two-period income statements and MD&A explanations of cost, expense and profit changes"
+        ],
+        "human_review_direction": "Check drivers separately at operating-income and net-income levels.",
+        "evidence_requirements": [
+          "Two-period income statements and MD&A explanations of cost, expense and profit changes"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "rp_unusual",
+        "need": "Assess whether disclosed unusual items contributed to the divergence.",
+        "question": "Did unusual gains or expenses affect the divergence between revenue and profit during the period?",
+        "mandatory": false,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Notes on material transactions, restructuring and impairment, including current-period amounts"
+        ],
+        "human_review_direction": "Review the nature and period of unusual items.",
+        "evidence_requirements": [
+          "Notes on material transactions, restructuring and impairment, including current-period amounts"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "weak_cash_conversion": [
+      {
+        "id": "wc_working_capital",
+        "need": "Investigate working-capital movements affecting operating cash flow.",
+        "question": "Which working-capital movements affected operating cash flow during the period?",
+        "mandatory": true,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Cash flow reconciliation, receivables, inventory and payables changes, and MD&A"
+        ],
+        "human_review_direction": "Check reconciliation directions, periods and possible timing factors.",
+        "evidence_requirements": [
+          "Cash flow reconciliation, receivables, inventory and payables changes, and MD&A"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "wc_adjustments",
+        "need": "Review noncash adjustments and differences between net income and operating cash flow.",
+        "question": "Which noncash adjustments contributed to the difference between net income and operating cash flow?",
+        "mandatory": true,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Cash flow reconciliation and notes on noncash items"
+        ],
+        "human_review_direction": "Verify noncash items and their accounting periods.",
+        "evidence_requirements": [
+          "Cash flow reconciliation and notes on noncash items"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "wc_oneoffs",
+        "need": "Identify timing, unusual items or other factors affecting comparability.",
+        "question": "Did seasonality, timing or unusual items affect cash conversion during the period?",
+        "mandatory": false,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Cash flow statements across periods, MD&A and disclosures of unusual cash items"
+        ],
+        "human_review_direction": "Ask the company about receipt and payment timing and one-off items.",
+        "evidence_requirements": [
+          "Cash flow statements across periods, MD&A and disclosures of unusual cash items"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "cash_conversion_deterioration": [
+      {
+        "id": "cc_absolute",
+        "need": "Compare changes in operating cash flow and net income, including denominator effects.",
+        "question": "How did operating cash flow and net income change between the two periods, and how did they affect cash conversion?",
+        "mandatory": true,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Two-period operating cash flow and net income and Python-calculated ratios"
+        ],
+        "human_review_direction": "Check the numerator, denominator and base period, and review other periods if needed.",
+        "evidence_requirements": [
+          "Two-period operating cash flow and net income and Python-calculated ratios"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cc_working_capital",
+        "need": "Investigate working-capital movements explaining the cash-flow change.",
+        "question": "Which working-capital movements affected cash conversion across the two periods?",
+        "mandatory": true,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Two-period cash flow reconciliations and management discussion of working capital"
+        ],
+        "human_review_direction": "Check receivables, inventory and payables adjustments in each period.",
+        "evidence_requirements": [
+          "Two-period cash flow reconciliations and management discussion of working capital"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cc_adjustments",
+        "need": "Investigate noncash and unusual adjustments affecting the comparison.",
+        "question": "Did noncash or unusual items affect the change in cash conversion between the periods?",
+        "mandatory": false,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Two-period cash flow reconciliations and unusual-item disclosures"
+        ],
+        "human_review_direction": "Check comparability of noncash and one-off adjustments.",
+        "evidence_requirements": [
+          "Two-period cash flow reconciliations and unusual-item disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "income_cash_flow_divergence": [
+      {
+        "id": "ic_reconciliation",
+        "need": "Review the reconciliation between net income and operating cash flow.",
+        "question": "What were the principal reconciliation items between net income and operating cash flow in each period?",
+        "mandatory": true,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "Two-period cash flow reconciliations and MD&A"
+        ],
+        "human_review_direction": "Recalculate the reconciliation and verify periods and major items.",
+        "evidence_requirements": [
+          "Two-period cash flow reconciliations and MD&A"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ic_working_capital",
+        "need": "Investigate receivables, inventory and payables movements affecting cash flow.",
+        "question": "How did changes in receivables, inventory and payables affect operating cash flow?",
+        "mandatory": true,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "Two-period cash flow reconciliations and working-capital notes"
+        ],
+        "human_review_direction": "Check the cash impact and period of each working-capital item.",
+        "evidence_requirements": [
+          "Two-period cash flow reconciliations and working-capital notes"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ic_timing",
+        "need": "Investigate timing differences, noncash adjustments and unusual items.",
+        "question": "Did receipt or payment timing or unusual items explain the divergence between net income and operating cash flow?",
+        "mandatory": false,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "MD&A cash flow discussion and disclosures of material transactions and seasonality"
+        ],
+        "human_review_direction": "Obtain material receipt and payment timing and alternative explanations from the company.",
+        "evidence_requirements": [
+          "MD&A cash flow discussion and disclosures of material transactions and seasonality"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "receivables_outgrow_revenue": [
+      {
+        "id": "ar_composition",
+        "need": "Investigate receivables composition and collection timing.",
+        "question": "What did the company disclose about receivables composition and collection timing?",
+        "mandatory": true,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "Receivables note, composition detail and collection terms disclosures"
+        ],
+        "human_review_direction": "Request receivables aging, collection terms and subsequent receipts.",
+        "evidence_requirements": [
+          "Receivables note, composition detail and collection terms disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ar_allowances",
+        "need": "Review credit-loss allowances, overdue accounts and relevant disclosures.",
+        "question": "What credit-loss allowance balances, movements and overdue receivables did the company disclose?",
+        "mandatory": true,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "Credit-loss allowance balances and movements, receivables aging and overdue disclosures"
+        ],
+        "human_review_direction": "Check closing allowances, current-period expense and aging separately by accounting nature.",
+        "evidence_requirements": [
+          "Credit-loss allowance balances and movements, receivables aging and overdue disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ar_business",
+        "need": "Investigate sales mix, credit terms and other explanations for the divergence.",
+        "question": "Did sales mix, credit terms or acquisitions explain receivables growth?",
+        "mandatory": false,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "MD&A discussion of receivables changes and disclosures of credit terms and acquisitions"
+        ],
+        "human_review_direction": "Confirm credit policy, customer mix and acquisition effects with the company.",
+        "evidence_requirements": [
+          "MD&A discussion of receivables changes and disclosures of credit terms and acquisitions"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "inventory_outgrows_revenue": [
+      {
+        "id": "inv_cause",
+        "need": "Identify management's explanation for the inventory increase.",
+        "question": "How did management explain the increase in inventory during the period?",
+        "mandatory": true,
+        "analysis_category": "inventory_drivers",
+        "suggested_evidence": [
+          "MD&A discussion of inventory changes",
+          "Management's operating cash flow discussion",
+          "Inventory note"
+        ],
+        "human_review_direction": "Review management's current-period explanation and alternative explanations for the inventory increase.",
+        "evidence_requirements": [
+          "MD&A discussion of inventory changes",
+          "Management's operating cash flow discussion",
+          "Inventory note"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_cash_flow",
+        "need": "Investigate the relationship between inventory changes and operating cash flow.",
+        "question": "How did inventory changes affect operating cash flow during the period?",
+        "mandatory": true,
+        "analysis_category": "working_capital_and_cash_flow",
+        "suggested_evidence": [
+          "Cash flow statement",
+          "Reconciliation of net income to operating cash flow",
+          "Management's operating cash flow discussion"
+        ],
+        "human_review_direction": "Review the cash flow reconciliation and other contributors to the change.",
+        "evidence_requirements": [
+          "Cash flow statement",
+          "Reconciliation of net income to operating cash flow",
+          "Management's operating cash flow discussion"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_write_down",
+        "need": "Determine whether the company disclosed a recognized inventory write-down during the period.",
+        "question": "Did the company disclose that it recognized an inventory write-down during the period?",
+        "mandatory": true,
+        "analysis_category": "inventory_valuation_and_write_downs",
+        "suggested_evidence": [
+          "Inventory note describing current-period write-downs",
+          "Current-period inventory write-down expense disclosure",
+          "Explicit disclosure that no inventory write-down was recognized during the period"
+        ],
+        "human_review_direction": "Review current-period write-down disclosures or an explicit statement that none was recognized.",
+        "evidence_requirements": [
+          "Inventory note describing current-period write-downs",
+          "Current-period inventory write-down expense disclosure",
+          "Explicit disclosure that no inventory write-down was recognized during the period"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_valuation_policy",
+        "need": "Understand inventory valuation and reserve accounting policies.",
+        "question": "What inventory valuation and reserve accounting policies does the company disclose?",
+        "mandatory": false,
+        "analysis_category": "inventory_valuation_and_write_downs",
+        "suggested_evidence": [
+          "Significant accounting policies",
+          "Inventory note describing valuation and reserve policies"
+        ],
+        "human_review_direction": "Check the applicable period, estimation methods and changes in policy.",
+        "evidence_requirements": [
+          "Significant accounting policies",
+          "Inventory note describing valuation and reserve policies"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_valuation_changes",
+        "need": "Compare disclosed inventory reserve balances between reporting dates.",
+        "question": "What inventory reserve balances were disclosed, and how did those balances change between reporting dates?",
+        "mandatory": false,
+        "analysis_category": "inventory_valuation_and_write_downs",
+        "suggested_evidence": [
+          "Inventory note disclosing reserve balances by reporting date",
+          "Inventory reserve table or rollforward showing opening and closing balances"
+        ],
+        "human_review_direction": "Check reserve balances and accounting nature, and review period movements separately.",
+        "evidence_requirements": [
+          "Inventory note disclosing reserve balances by reporting date",
+          "Inventory reserve table or rollforward showing opening and closing balances"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_composition",
+        "need": "Investigate inventory categories, purchasing timing, input prices and stocking strategy.",
+        "question": "What does the filing disclose about inventory composition, purchasing timing, input prices or stocking strategy?",
+        "mandatory": false,
+        "analysis_category": "inventory_drivers",
+        "suggested_evidence": [
+          "Inventory note with inventory categories",
+          "MD&A discussion of purchasing, input costs or stocking decisions"
+        ],
+        "human_review_direction": "Ask the company about inventory categories, purchasing timing, input prices and stocking strategy.",
+        "evidence_requirements": [
+          "Inventory note with inventory categories",
+          "MD&A discussion of purchasing, input costs or stocking decisions"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "low_current_ratio": [
+      {
+        "id": "lc_composition",
+        "need": "Review the composition of current assets and current liabilities.",
+        "question": "What were the components of current assets and current liabilities at the reporting date?",
+        "mandatory": true,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Period-end balance sheet and notes on current assets and current liabilities"
+        ],
+        "human_review_direction": "Check restricted assets and near-term current-liability requirements.",
+        "evidence_requirements": [
+          "Period-end balance sheet and notes on current assets and current liabilities"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "lc_cash",
+        "need": "Investigate operating cash flow, cash balances and near-term liquidity needs.",
+        "question": "What did the company disclose about cash, operating cash flow and near-term funding needs?",
+        "mandatory": true,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Cash flow statement, cash balance and liquidity MD&A"
+        ],
+        "human_review_direction": "Check usable cash and near-term payment requirements.",
+        "evidence_requirements": [
+          "Cash flow statement, cash balance and liquidity MD&A"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "lc_financing",
+        "need": "Investigate debt maturities and available financing, including restrictions.",
+        "question": "What near-term debt maturities and restrictions on available financing were disclosed?",
+        "mandatory": true,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Debt maturity schedule, credit facilities, covenants and available borrowing disclosures"
+        ],
+        "human_review_direction": "Check maturities, covenant restrictions and financing availability.",
+        "evidence_requirements": [
+          "Debt maturity schedule, credit facilities, covenants and available borrowing disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "current_ratio_deterioration": [
+      {
+        "id": "cd_components",
+        "need": "Identify changes in current assets and current liabilities driving the ratio.",
+        "question": "Which changes in current assets and current liabilities drove the decline in the current ratio between periods?",
+        "mandatory": true,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Two-period balance sheets, Python-calculated current ratios and explanations of major line items"
+        ],
+        "human_review_direction": "Check asset and liability changes separately and verify the ratio.",
+        "evidence_requirements": [
+          "Two-period balance sheets, Python-calculated current ratios and explanations of major line items"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cd_cash",
+        "need": "Investigate cash flows and near-term obligations.",
+        "question": "What did the company disclose about operating cash flow and near-term obligations?",
+        "mandatory": true,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Cash flow statement, debt maturity schedule and liquidity MD&A"
+        ],
+        "human_review_direction": "Check payment timing and available cash sources.",
+        "evidence_requirements": [
+          "Cash flow statement, debt maturity schedule and liquidity MD&A"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cd_mitigants",
+        "need": "Review financing availability, liquidity management and seasonal effects.",
+        "question": "Did available financing, liquidity management or seasonality affect the liquidity assessment?",
+        "mandatory": false,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Disclosures of borrowing capacity, covenant restrictions, liquidity and seasonality"
+        ],
+        "human_review_direction": "Check conditions for drawing facilities and the underlying seasonal data.",
+        "evidence_requirements": [
+          "Disclosures of borrowing capacity, covenant restrictions, liquidity and seasonality"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "low_interest_coverage": [
+      {
+        "id": "li_operating_profit",
+        "need": "Investigate operating profit and interest expense underlying coverage.",
+        "question": "What were operating income and interest expense in the period, and how is interest coverage calculated?",
+        "mandatory": true,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Current-period income statement, interest expense disclosure and Python calculation"
+        ],
+        "human_review_direction": "Check the operating income measure, positive interest expense and calculation period.",
+        "evidence_requirements": [
+          "Current-period income statement, interest expense disclosure and Python calculation"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "li_debt_terms",
+        "need": "Review borrowing terms, interest rates and debt maturities.",
+        "question": "What borrowing rates, debt maturities and covenant terms were disclosed?",
+        "mandatory": true,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Debt note, interest-rate structure, maturity schedule and covenant disclosures"
+        ],
+        "human_review_direction": "Check floating-rate exposure and covenant requirements.",
+        "evidence_requirements": [
+          "Debt note, interest-rate structure, maturity schedule and covenant disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "li_liquidity",
+        "need": "Review operating cash flow and available financing as context.",
+        "question": "What context do operating cash flow and available financing provide?",
+        "mandatory": false,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Cash flow statement and available financing facilities and restrictions"
+        ],
+        "human_review_direction": "Check available cash and borrowing capacity and their restrictions.",
+        "evidence_requirements": [
+          "Cash flow statement and available financing facilities and restrictions"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "interest_coverage_deterioration": [
+      {
+        "id": "id_profit",
+        "need": "Investigate whether operating profit changes contributed to lower coverage.",
+        "question": "How did changes in operating income affect interest coverage?",
+        "mandatory": true,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Two-period operating income, interest expense and Python-calculated coverage"
+        ],
+        "human_review_direction": "Assess changes in operating income and interest expense separately.",
+        "evidence_requirements": [
+          "Two-period operating income, interest expense and Python-calculated coverage"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "id_interest",
+        "need": "Investigate changes in interest expense, debt balances and rates.",
+        "question": "How did changes in interest expense, debt or interest rates affect interest coverage?",
+        "mandatory": true,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Two-period interest expense, debt balances, rates and MD&A"
+        ],
+        "human_review_direction": "Check debt levels, rate structure and expense periods.",
+        "evidence_requirements": [
+          "Two-period interest expense, debt balances, rates and MD&A"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "id_context",
+        "need": "Review unusual items, maturities and available refinancing context.",
+        "question": "What context do unusual items, debt maturities and available financing provide?",
+        "mandatory": false,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Restructuring notes, debt maturity schedule and available financing disclosures"
+        ],
+        "human_review_direction": "Check recurrence of unusual items and refinancing conditions.",
+        "evidence_requirements": [
+          "Restructuring notes, debt maturity schedule and available financing disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "cash_flow_debt_deterioration": [
+      {
+        "id": "cfd_cash",
+        "need": "Investigate the drivers and sustainability of operating cash flow.",
+        "question": "What were the principal drivers of changes in operating cash flow?",
+        "mandatory": true,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Two-period cash flow statements, working-capital reconciliations and MD&A"
+        ],
+        "human_review_direction": "Check cash-flow sources, one-off items and sustainability.",
+        "evidence_requirements": [
+          "Two-period cash flow statements, working-capital reconciliations and MD&A"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cfd_debt",
+        "need": "Review the selected debt balances and maturity schedule.",
+        "question": "How did the selected long-term debt balances change and when do they mature?",
+        "mandatory": true,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Two-period current and noncurrent long-term debt balances and debt maturity schedule"
+        ],
+        "human_review_direction": "Check the debt definition, maturities and liabilities excluded from the metric.",
+        "evidence_requirements": [
+          "Two-period current and noncurrent long-term debt balances and debt maturity schedule"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cfd_funding",
+        "need": "Review refinancing options, funding availability and limitations.",
+        "question": "What restrictions apply to available financing and refinancing?",
+        "mandatory": false,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Credit facilities, debt covenants and liquidity and refinancing disclosures"
+        ],
+        "human_review_direction": "Confirm facility conditions, covenants and refinancing feasibility with the company.",
+        "evidence_requirements": [
+          "Credit facilities, debt covenants and liquidity and refinancing disclosures"
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ]
+  }
+}

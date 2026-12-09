@@ -1,0 +1,452 @@
+{
+  "case": "starbucks_cash_flow",
+  "A": {
+    "raw_evaluation": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0487"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices).",
+        "evidence_ids": [
+          "0000829224-25-000114-p0487"
+        ]
+      }
+    ],
+    "diagnostic": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+          }
+        ],
+        "verified_python_metrics": [
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+            "label": "Inventories",
+            "value": "2185600000.0",
+            "period": "2025-09-28",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+            "label": "Inventories",
+            "value": "1777300000.0",
+            "period": "2024-09-29",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+            "label": "Inventories YoY",
+            "value": "22.97304900692060991391436449",
+            "unit": "%",
+            "period": [
+              "2024-09-29",
+              "2025-09-28"
+            ],
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            ]
+          }
+        ]
+      },
+      "id_by_index": {
+        "1": "0000829224-25-000114-p0487"
+      },
+      "configured_max_output_tokens": 2600,
+      "finish_reason": "stop",
+      "status": null,
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 183,
+        "total_tokens": 1229,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 183,
+          "prompt_tokens": 1046,
+          "total_tokens": 1229,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er1twEZmUQ8vWq50fBE3CQPoT8yXS",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains the inventory balance change directly, stating a net increase in inventories and naming drivers for the change.\",\"limitation\":\"Does not give the period-end balance amounts; only a cash flow explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices).\"}]}",
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "highly_relevant",
+            "reason": "Explains the inventory balance change directly, stating a net increase in inventories and naming drivers for the change.",
+            "limitation": "Does not give the period-end balance amounts; only a cash flow explanation."
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "supported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "supported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices)."
+          }
+        ]
+      },
+      "parsing_error": null,
+      "missing_indices": [],
+      "unexpected_indices": [],
+      "mapped": {
+        "passages": [
+          {
+            "evidence_id": "0000829224-25-000114-p0487",
+            "relevance": "highly_relevant",
+            "reason": "Explains the inventory balance change directly, stating a net increase in inventories and naming drivers for the change.",
+            "limitation": "Does not give the period-end balance amounts; only a cash flow explanation."
+          }
+        ],
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "supported",
+            "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates.",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ]
+          },
+          {
+            "requirement_id": "R2",
+            "status": "supported",
+            "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices).",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ]
+          }
+        ]
+      }
+    },
+    "keyword_guard_result": "incompatible_cash_flow_or_working_capital",
+    "seconds": 2.730084100039676,
+    "usage": {
+      "input_tokens": 1046,
+      "output_tokens": 183,
+      "total_tokens": 1229,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  },
+  "B": {
+    "payload": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+        }
+      ],
+      "verified_python_metrics": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+          "label": "Inventories",
+          "value": "2185600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+          "label": "Inventories",
+          "value": "1777300000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+          "label": "Inventories YoY",
+          "value": "22.97304900692060991391436449",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-p0487"
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"The passage directly discusses inventories and explains a year-over-year increase in inventory-related cash flow usage, including the driver of the change.\",\"limitation\":\"It explains a change in inventories within cash flows, not a detailed reconciliation of ending inventory balances on the balance sheet.\",\"accounting_alignment\":{\"question_target\":\"Change in inventory balances during the period; period-end inventory balances for both reporting dates.\",\"evidence_basis\":\"Operating cash flow discussion for fiscal 2025 vs fiscal 2024; inventories as a working-capital cash flow item, with a change of $451.2 million driven by green and roasted coffee.\",\"relationship\":\"partial\",\"sufficiency\":\"partial\",\"reason\":\"The passage supports that inventories increased and gives a management explanation for the change, but it does not directly provide both period-end inventory balances or a full ending-balance explanation.\"}}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"The verified metrics provide inventory balances for both reporting dates: $2.1856 billion at 2025-09-28 and $1.7773 billion at 2024-09-29.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[1],\"reason\":\"The passage directly explains a change in inventories, citing a $451.2 million increase driven by green and roasted coffee, but it is within operating cash flows and does not fully match a direct disclosure of total ending inventory balance change.\"}]}",
+    "metadata": {
+      "token_usage": {
+        "completion_tokens": 329,
+        "prompt_tokens": 1292,
+        "total_tokens": 1621,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-Er2CFxxtA6F53mqb9lds7R4P4yhkP",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "usage": {
+      "input_tokens": 1292,
+      "output_tokens": 329,
+      "total_tokens": 1621,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "parse_error": null,
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "The passage directly discusses inventories and explains a year-over-year increase in inventory-related cash flow usage, including the driver of the change.",
+          "limitation": "It explains a change in inventories within cash flows, not a detailed reconciliation of ending inventory balances on the balance sheet.",
+          "accounting_alignment": {
+            "question_target": "Change in inventory balances during the period; period-end inventory balances for both reporting dates.",
+            "evidence_basis": "Operating cash flow discussion for fiscal 2025 vs fiscal 2024; inventories as a working-capital cash flow item, with a change of $451.2 million driven by green and roasted coffee.",
+            "relationship": "partial",
+            "sufficiency": "partial",
+            "reason": "The passage supports that inventories increased and gives a management explanation for the change, but it does not directly provide both period-end inventory balances or a full ending-balance explanation."
+          }
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "The verified metrics provide inventory balances for both reporting dates: $2.1856 billion at 2025-09-28 and $1.7773 billion at 2024-09-29.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "reason": "The passage directly explains a change in inventories, citing a $451.2 million increase driven by green and roasted coffee, but it is within operating cash flows and does not fully match a direct disclosure of total ending inventory balance change.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ]
+        }
+      ]
+    }
+  },
+  "B_seconds": 1.9086033999919891,
+  "input": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates."
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "id": "0000829224-25-000114-p0487",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+      }
+    ],
+    "verified_python_metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+        "label": "Inventories",
+        "value": "2185600000.0",
+        "period": "2025-09-28",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+        "label": "Inventories",
+        "value": "1777300000.0",
+        "period": "2024-09-29",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+        "label": "Inventories YoY",
+        "value": "22.97304900692060991391436449",
+        "unit": "%",
+        "period": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "ticker": "SBUX",
+    "filing_date": "2025-11-14",
+    "accession": "0000829224-25-000114",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+    "id": "0000829224-25-000114-p0487",
+    "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+    "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "payload": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Item 7 / Cash Equivalents and Working Capital Deficit",
+        "sentences": [
+          {
+            "sentence": 1,
+            "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. "
+          },
+          {
+            "sentence": 2,
+            "text": "Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. "
+          },
+          {
+            "sentence": 3,
+            "text": "The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. "
+          },
+          {
+            "sentence": 4,
+            "text": "We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+          }
+        ]
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Select the minimal sufficient CONTIGUOUS sentence range by returning its\nstart_sentence and end_sentence numbers. Preserve the financial object, causal\nrelationship, direction, grouped objects, offsets and qualifiers. Include an\nimmediately preceding sentence when needed for an antecedent or period.\nDo not recreate the quote as text. Use the numbered sentences provided. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. For the\nrequirement, cite direct or partial links only. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.",
+  "source": {
+    "id": "0000104169-25-000021-p0443",
+    "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases.",
+    "ticker": "WMT",
+    "accession": "0000104169-25-000021",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+    "filing_date": "2025-03-14"
+  },
+  "id_by_index": {
+    "1": "0000104169-25-000021-p0443"
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Discusses working capital deficit and includes inventories as a partial offset, but does not directly explain the change in ending inventory balances.\",\"limitation\":\"No direct disclosure of the inventory balance change itself; the inventory mention is grouped within a broader working-capital explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[1],\"reason\":\"The passage explains the change in working capital deficit, not the change in total ending inventory with matching scope.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"grouped_balance_sheet_driver\",\"role\":\"context\",\"start_sentence\":2,\"end_sentence\":3,\"limitation\":\"Inventory is only mentioned as part of a broader working-capital driver and not as the direct explanation for ending inventory balance change.\"}]}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 192,
+      "prompt_tokens": 925,
+      "total_tokens": 1117,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2sd6FnfcEVF4iOROQeps2GHz0Nu",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 925,
+    "output_tokens": 192,
+    "total_tokens": 1117,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "context",
+        "reason": "Discusses working capital deficit and includes inventories as a partial offset, but does not directly explain the change in ending inventory balances.",
+        "limitation": "No direct disclosure of the inventory balance change itself; the inventory mention is grouped within a broader working-capital explanation."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage explains the change in working capital deficit, not the change in total ending inventory with matching scope."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "grouped_balance_sheet_driver",
+        "role": "context",
+        "start_sentence": 2,
+        "end_sentence": 3,
+        "limitation": "Inventory is only mentioned as part of a broader working-capital driver and not as the direct explanation for ending inventory balance change.",
+        "source_quote": "Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth."
+      }
+    ]
+  },
+  "sentence_offsets": [
+    [
+      0,
+      108
+    ],
+    [
+      108,
+      284
+    ],
+    [
+      284,
+      557
+    ],
+    [
+      557,
+      811
+    ]
+  ],
+  "seconds": 2.1060224999673665
+}

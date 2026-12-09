@@ -1,0 +1,1300 @@
+{
+  "cache_sha256": "b1eef85be20a5702c193bc86fc1f26d443aeeaea5467f9e7932626ab90dee040",
+  "embedding_model": "text-embedding-3-small",
+  "semantic_query": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+  "embedding_calls": 1,
+  "embedding_usage": {
+    "prompt_tokens": 16,
+    "total_tokens": 16
+  },
+  "embedding_seconds": 2.243,
+  "routing": {
+    "Q_OCF_001": {
+      "R1": "structured_cash_flow",
+      "R2": "semantic_explanation"
+    },
+    "Q_CA_001": {
+      "R1": "structured_current_assets",
+      "R2": "metadata_balance_sheet"
+    },
+    "Q_CL_001": {
+      "R1": "structured_current_liabilities",
+      "R2": "metadata_balance_sheet"
+    }
+  },
+  "structured": {
+    "Q_OCF_001": [
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r024",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Net cash provided by operating activities: period ended 2025-09-28: 4,747.5 USD millions; period ended 2024-09-29: 6,095.6 USD millions; period ended 2023-10-01: 6,008.7 USD millions",
+        "row_label": "Net cash provided by operating activities",
+        "source_section": null,
+        "concepts": [
+          "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+        ],
+        "periods": [
+          "2023-10-01",
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "context": {
+              "end": "2025-09-28",
+              "start": "2024-09-30"
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "context": {
+              "end": "2024-09-29",
+              "start": "2023-10-02"
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "context": {
+              "end": "2023-10-01",
+              "start": "2022-10-03"
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "iXBRL concept and consolidated cash flow statement",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      }
+    ],
+    "Q_CA_001": [
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r005",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current assets. Cash and cash equivalents: period ended 2025-09-28: 3,219.8 USD millions; period ended 2024-09-29: 3,286.2 USD millions",
+        "row_label": "Cash and cash equivalents",
+        "source_section": "current_assets",
+        "concepts": [
+          "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r006",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current assets. Short-term investments: period ended 2025-09-28: 247.2 USD millions; period ended 2024-09-29: 257.0 USD millions",
+        "row_label": "Short-term investments",
+        "source_section": "current_assets",
+        "concepts": [
+          "us-gaap:ShortTermInvestments"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:ShortTermInvestments",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:ShortTermInvestments",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r007",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions",
+        "row_label": "Accounts receivable, net",
+        "source_section": "current_assets",
+        "concepts": [
+          "us-gaap:AccountsReceivableNetCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:AccountsReceivableNetCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:AccountsReceivableNetCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r008",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current assets. Inventories: period ended 2025-09-28: 2,185.6 USD millions; period ended 2024-09-29: 1,777.3 USD millions",
+        "row_label": "Inventories",
+        "source_section": "current_assets",
+        "concepts": [
+          "us-gaap:InventoryNet"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:InventoryNet",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:InventoryNet",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r009",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current assets. Prepaid expenses and other current assets: period ended 2025-09-28: 452.2 USD millions; period ended 2024-09-29: 313.1 USD millions",
+        "row_label": "Prepaid expenses and other current assets",
+        "source_section": "current_assets",
+        "concepts": [
+          "us-gaap:PrepaidExpenseAndOtherAssetsCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:PrepaidExpenseAndOtherAssetsCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:PrepaidExpenseAndOtherAssetsCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r010",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+        "row_label": "Total current assets",
+        "source_section": "current_assets",
+        "concepts": [
+          "us-gaap:AssetsCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:AssetsCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:AssetsCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      }
+    ],
+    "Q_CL_001": [
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r022",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accounts payable: period ended 2025-09-28: 1,852.8 USD millions; period ended 2024-09-29: 1,595.5 USD millions",
+        "row_label": "Accounts payable",
+        "source_section": "current_liabilities",
+        "concepts": [
+          "us-gaap:AccountsPayableCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:AccountsPayableCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:AccountsPayableCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r023",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued liabilities: period ended 2025-09-28: 2,359.7 USD millions; period ended 2024-09-29: 2,194.7 USD millions",
+        "row_label": "Accrued liabilities",
+        "source_section": "current_liabilities",
+        "concepts": [
+          "us-gaap:AccruedLiabilitiesCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:AccruedLiabilitiesCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:AccruedLiabilitiesCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r024",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued payroll and benefits: period ended 2025-09-28: 1,093.9 USD millions; period ended 2024-09-29: 786.6 USD millions",
+        "row_label": "Accrued payroll and benefits",
+        "source_section": "current_liabilities",
+        "concepts": [
+          "us-gaap:EmployeeRelatedLiabilitiesCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:EmployeeRelatedLiabilitiesCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:EmployeeRelatedLiabilitiesCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r026",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of operating lease liability: period ended 2025-09-28: 1,564.5 USD millions; period ended 2024-09-29: 1,463.1 USD millions",
+        "row_label": "Current portion of operating lease liability",
+        "source_section": "current_liabilities",
+        "concepts": [
+          "us-gaap:OperatingLeaseLiabilityCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:OperatingLeaseLiabilityCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:OperatingLeaseLiabilityCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r027",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Stored value card liability and current portion of deferred revenue: period ended 2025-09-28: 1,840.6 USD millions; period ended 2024-09-29: 1,781.2 USD millions",
+        "row_label": "Stored value card liability and current portion of deferred revenue",
+        "source_section": "current_liabilities",
+        "concepts": [
+          "us-gaap:DeferredRevenueCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:DeferredRevenueCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:DeferredRevenueCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r029",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of long-term debt: period ended 2025-09-28: 1,498.9 USD millions; period ended 2024-09-29: 1,248.9 USD millions",
+        "row_label": "Current portion of long-term debt",
+        "source_section": "current_liabilities",
+        "concepts": [
+          "us-gaap:LongTermDebtCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:LongTermDebtCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:LongTermDebtCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r030",
+        "route": "structured",
+        "target_requirement": "R1",
+        "content": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+        "row_label": "Total current liabilities",
+        "source_section": "current_liabilities",
+        "concepts": [
+          "us-gaap:LiabilitiesCurrent"
+        ],
+        "periods": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "facts": [
+          {
+            "concept": "us-gaap:LiabilitiesCurrent",
+            "context": {
+              "end": "2025-09-28",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          },
+          {
+            "concept": "us-gaap:LiabilitiesCurrent",
+            "context": {
+              "end": "2024-09-29",
+              "start": null
+            },
+            "unitref": "usd",
+            "scale": "6"
+          }
+        ],
+        "unit": "USD millions",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "match_basis": "original HTML row and iXBRL contexts; section bounded by original subtotal",
+        "limitation": "row-level matching is candidate generation; financial support requires independent review"
+      }
+    ]
+  },
+  "semantic": [
+    {
+      "evidence_id": "0000829224-25-000114-p0486",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.541155157825522,
+      "content": "Cash Flows",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0631",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.5001417665458887,
+      "content": "Cash Flow Hedges",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0771",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.49723585201968906,
+      "content": "Additional disclosures related to cash flow gains and losses included in AOCI, as well as subsequent reclassifications to earnings, are included in Note 12, Equity.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0473",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.4866618040362752,
+      "content": "Use of Cash",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0956",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.4816543945017566,
+      "content": "•We performed a sensitivity analysis of the revenue growth rate, forecasted operating expenses, and discount rates, which included their impact on cash flows.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0568",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.4809333312280645,
+      "content": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0755",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.4689533694080385,
+      "content": "To reduce cash flow volatility from foreign currency fluctuations, we enter into forward and swap contracts to hedge portions of cash flows of anticipated royalty revenue, inventory purchases, and intercompany borrowing and lending activities. The resulting gains and losses from these derivatives are recorded in AOCI and subsequently reclassified to revenue, product and distribution costs, or interest income and other, net, respectively, when the hedged exposures affect net earnings.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0375",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.4580669648094093,
+      "content": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0474",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.45025801178133346,
+      "content": "We expect to use our available cash and investments, including, but not limited to, additional potential future borrowings under the credit facilities, commercial paper program, and the issuance of debt to support and invest in our core businesses, including investing in new ways to serve our customers and supporting our store partners, repaying maturing debts, returning cash to shareholders through common stock cash dividend payments and discretionary share repurchases, and investing in new business opportunities related to our core and developing businesses. Furthermore, we may use our available cash resources to make proportionate capital contributions to our investees. We may also seek strategic acquisitions to leverage existing capabilities and further build our business. Acquisitions may include increasing our ownership interests in our investees. Any decisions to increase such ownership interests will be driven by valuation and fit with our ownership strategy.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0608",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.43619379645302403,
+      "content": "Our cash management system provides for the funding of all major bank disbursement accounts on a daily basis as checks are presented for payment. Under this system, outstanding checks are in excess of the cash balances at certain banks, which creates book overdrafts. Book overdrafts are presented as a current liability in accrued liabilities on our consolidated balance sheets.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0761",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.43427279319029954,
+      "content": "Cash flow hedges related to anticipated transactions are designated and documented at the inception of each hedge. Cash flows from hedging transactions are classified in the same categories as the cash flows from the respective hedged items. For de-designated cash flow hedges in which the underlying transactions are no longer probable of occurring or where price variability in the underlying cash flow ceases to exist, the related accumulated derivative gains or losses are recognized in interest income and other, net on our consolidated statements of earnings. These derivatives may be accounted for prospectively as non-designated derivatives until maturity, re-designated to new hedging relationships, or terminated early. We continue to believe transactions related to our designated cash flow hedges are probable to occur.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0633",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.42442530311915383,
+      "content": "Cash flow hedges related to anticipated transactions are designated and documented at the inception of each hedge. Cash flows from hedging transactions are classified in the same categories as the cash flows from the respective hedged items. For de-designated cash flow hedges where it is probable that the hedged transaction will not occur during the originally specified time period or within an additional two-month period thereafter, the related accumulated derivative gains or losses are recognized in interest income and other, net on our consolidated statements of earnings.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0451",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.41997915718299433,
+      "content": "Cash and Investment Overview",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0632",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.41794699084140624,
+      "content": "For derivative instruments that are designated and qualify as a cash flow hedge, the derivative’s gain or loss is reported as a component of other comprehensive income (“OCI”) and recorded in accumulated other comprehensive income (“AOCI”) on our consolidated balance sheets. The gain or loss is subsequently reclassified into net earnings when the hedged exposure affects net earnings, in the same line item as the underlying hedged item on our consolidated statements of earnings.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    },
+    {
+      "evidence_id": "0000829224-25-000114-p0001-part27",
+      "route": "semantic_explanation",
+      "target_requirement": "R2",
+      "score": 0.4170156419501329,
+      "content": "lingInterestMember2024-09-302025-09-280000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeNoncontrollingInterestMember2024-09-302025-09-280000829224sbux:AOCIAccumulatedNetInvestmentHedgeGainLossAttributableToNoncontrollingInterestMember2024-09-302025-09-280000829224us-gaap:AccumulatedForeignCurrencyAdjustmentAttributableToNoncontrollingInterestMember2024-09-302025-09-280000829224us-gaap:AociAttributableToNoncontrollingInterestMember2024-09-302025-09-280000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2025-09-280000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2025-09-280000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2025-09-280000829224us-gaap:AccumulatedTranslationAdjustmentMember2025-09-280000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2023-10-010000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2023-10-010000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2023-10-010000829224us-gaap:AccumulatedTranslationAdjustmentMember2023-10-010000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2023-10-022024-09-290000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2023-10-022024-09-290000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2023-10-022024-09-290000829224us-gaap:AccumulatedNetInvestmentGainLossAttributableToNoncontrollingInterestMember2023-10-022024-09-290000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeNoncontrollingInterestMember2023-10-022024-09-290000829224sbux:AOCIAccumulatedNetInvestmentHedgeGainLossAttributableToNoncontrollingInterestMember2023-10-022024-09-290000829224us-gaap:AccumulatedForeignCurrencyAdjustmentAttributableToNoncontrollingInterestMember2023-10-022024-09-290000829224us-gaap",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "filing_date": "2025-11-14",
+      "limit": "semantic similarity is not evidence support"
+    }
+  ],
+  "questions": {
+    "Q_OCF_001": {
+      "a15": [
+        "0000829224-25-000114-t0026-r023",
+        "0000829224-25-000114-t0026-r024",
+        "0000829224-25-000114-t0026-r021",
+        "0000829224-25-000114-t0026-r017",
+        "0000829224-25-000114-t0026-r022",
+        "0000829224-25-000114-t0026-r018",
+        "0000829224-25-000114-t0026-r020",
+        "0000829224-25-000114-t0026-r015",
+        "0000829224-25-000114-t0026-r048",
+        "0000829224-25-000114-t0026-r008",
+        "0000829224-25-000114-t0026-r019",
+        "0000829224-25-000114-t0026-r045",
+        "0000829224-25-000114-t0026-r014",
+        "0000829224-25-000114-t0026-r046",
+        "0000829224-25-000114-t0026-r013"
+      ],
+      "structured_count": 1,
+      "reserved_before_limit": 6,
+      "capacity_conflict": false,
+      "hybrid15": [
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r024",
+          "routes": [
+            "structured",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0486",
+          "routes": [
+            "semantic_explanation"
+          ],
+          "target_requirements": [
+            "R2"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0631",
+          "routes": [
+            "semantic_explanation"
+          ],
+          "target_requirements": [
+            "R2"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0771",
+          "routes": [
+            "semantic_explanation"
+          ],
+          "target_requirements": [
+            "R2"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0473",
+          "routes": [
+            "semantic_explanation"
+          ],
+          "target_requirements": [
+            "R2"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0956",
+          "routes": [
+            "semantic_explanation"
+          ],
+          "target_requirements": [
+            "R2"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r023",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r021",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r017",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r022",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r018",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r020",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r015",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r048",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r008",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        }
+      ],
+      "excluded_due_to_capacity": [],
+      "added_vs_A": [
+        "0000829224-25-000114-p0486",
+        "0000829224-25-000114-p0631",
+        "0000829224-25-000114-p0771",
+        "0000829224-25-000114-p0473",
+        "0000829224-25-000114-p0956"
+      ],
+      "lost_vs_A": [
+        "0000829224-25-000114-t0026-r019",
+        "0000829224-25-000114-t0026-r045",
+        "0000829224-25-000114-t0026-r014",
+        "0000829224-25-000114-t0026-r046",
+        "0000829224-25-000114-t0026-r013"
+      ]
+    },
+    "Q_CA_001": {
+      "a15": [
+        "0000829224-25-000114-t0025-r010",
+        "0000829224-25-000114-t0025-r019",
+        "0000829224-25-000114-t0025-r016",
+        "0000829224-25-000114-t0025-r005",
+        "0000829224-25-000114-t0025-r007",
+        "0000829224-25-000114-t0025-r006",
+        "0000829224-25-000114-t0025-r009",
+        "0000829224-25-000114-t0025-r017",
+        "0000829224-25-000114-t0025-r013",
+        "0000829224-25-000114-t0025-r011",
+        "0000829224-25-000114-t0025-r012",
+        "0000829224-25-000114-t0025-r015",
+        "0000829224-25-000114-t0025-r008",
+        "0000829224-25-000114-t0025-r014",
+        "0000829224-25-000114-t0025-r018"
+      ],
+      "structured_count": 6,
+      "reserved_before_limit": 6,
+      "capacity_conflict": false,
+      "hybrid15": [
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r005",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r006",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r007",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r008",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r009",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r010",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r019",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r016",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r017",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r013",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r011",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r012",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r015",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r014",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r018",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        }
+      ],
+      "excluded_due_to_capacity": [],
+      "added_vs_A": [],
+      "lost_vs_A": []
+    },
+    "Q_CL_001": {
+      "a15": [
+        "0000829224-25-000114-t0025-r030",
+        "0000829224-25-000114-t0025-r023",
+        "0000829224-25-000114-t0025-r035",
+        "0000829224-25-000114-t0025-r029",
+        "0000829224-25-000114-t0025-r034",
+        "0000829224-25-000114-t0025-r026",
+        "0000829224-25-000114-t0025-r031",
+        "0000829224-25-000114-t0025-r022",
+        "0000829224-25-000114-t0025-r032",
+        "0000829224-25-000114-t0025-r033",
+        "0000829224-25-000114-t0025-r027",
+        "0000829224-25-000114-t0025-r024",
+        "0000829224-25-000114-p0923",
+        "0000829224-25-000114-p0485",
+        "0000829224-25-000114-t0025-r007"
+      ],
+      "structured_count": 7,
+      "reserved_before_limit": 7,
+      "capacity_conflict": false,
+      "hybrid15": [
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r022",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r023",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r024",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r026",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r027",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r029",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r030",
+          "routes": [
+            "structured",
+            "metadata_balance_sheet",
+            "global_fill"
+          ],
+          "target_requirements": [
+            "R1",
+            "R2",
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r035",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r034",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r031",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r032",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r033",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0923",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0485",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r007",
+          "routes": [
+            "global_fill"
+          ],
+          "target_requirements": [
+            "unassigned"
+          ]
+        }
+      ],
+      "excluded_due_to_capacity": [],
+      "added_vs_A": [],
+      "lost_vs_A": []
+    }
+  },
+  "limitations": [
+    "raw HTML section boundary rule relies on explicit current subtotal and is not validated across other filings",
+    "flow period start not preserved in cached row; use original iXBRL context",
+    "semantic table footnote fallback is not implemented in this preliminary run"
+  ]
+}

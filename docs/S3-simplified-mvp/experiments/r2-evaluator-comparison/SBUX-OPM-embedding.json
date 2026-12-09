@@ -1,0 +1,425 @@
+{
+  "status": "completed",
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify operating margin values and change for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-p0420",
+            "0000829224-25-000114-p0399"
+          ],
+          "reason": "Passage 5 provides fiscal 2025 and fiscal 2024 operating margin values and the 710 bp contraction; passage 1 corroborates the change in basis points."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-p0399"
+          ],
+          "reason": "Passage 5 states management's consolidated operating margin drivers and preserves the basis-point breakdown."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "reason": "Passage 5 states management's consolidated operating margin drivers and preserves the basis-point breakdown.",
+    "evidence_ids": [
+      "0000829224-25-000114-p0399"
+    ]
+  },
+  "cited_provisional_labels": {
+    "0000829224-25-000114-p0399": "direct"
+  },
+  "selected_ids": [
+    "0000829224-25-000114-p0420",
+    "0000829224-25-000114-p0385",
+    "0000829224-25-000114-p0414",
+    "0000829224-25-000114-p0439",
+    "0000829224-25-000114-p0399",
+    "0000829224-25-000114-p0432",
+    "0000829224-25-000114-p0433",
+    "0000829224-25-000114-p0413",
+    "0000829224-25-000114-p0449",
+    "0000829224-25-000114-p0416",
+    "0000829224-25-000114-p0445",
+    "0000829224-25-000114-p0375",
+    "0000829224-25-000114-p0382",
+    "0000829224-25-000114-p0415",
+    "0000829224-25-000114-p0408"
+  ],
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in operating margin during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating margin values and change for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "The combination of these changes resulted in an overall decrease in operating margin of 710 basis points in fiscal 2025 when compared to fiscal 2024."
+        },
+        {
+          "index": 2,
+          "text": "•Operating margin"
+        },
+        {
+          "index": 3,
+          "text": "Store operating expenses as a percentage of total net revenues increased 360 basis points. Store operating expenses as a percentage of company-operated store revenues increased 410 basis points, primarily due to deleverage (approximately 200 basis points), additional labor (approximately 160 basis points), and increased marketing (approximately 90 basis points)."
+        },
+        {
+          "index": 4,
+          "text": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points)."
+        },
+        {
+          "index": 5,
+          "text": "•Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+        },
+        {
+          "index": 6,
+          "text": "Operating Margin"
+        },
+        {
+          "index": 7,
+          "text": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points)."
+        },
+        {
+          "index": 8,
+          "text": "Product and distribution costs as a percentage of total net revenues increased 50 basis points, primarily due to inflation (approximately 80 basis points)."
+        },
+        {
+          "index": 9,
+          "text": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs."
+        },
+        {
+          "index": 10,
+          "text": "Depreciation and amortization expenses as a percentage of total net revenues increased 30 basis points, primarily due to deleverage."
+        },
+        {
+          "index": 11,
+          "text": "Channel Development operating income for fiscal 2025 decreased 4% to $885 million, compared to $926 million in fiscal 2024. Operating margin contracted 500 basis points to 47.3%, primarily driven by a decline in our North American Coffee Partnership joint venture income (approximately 350 basis points) and higher global product costs (approximately 90 basis points)."
+        },
+        {
+          "index": 12,
+          "text": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "index": 13,
+          "text": "We believe our financial results and long-term growth model will continue to be driven by new store openings, comparable store sales, and operating margin management, underpinned by disciplined capital allocation. Comparable store sales includes company-operated stores open 13 months or longer, and exclude the effects of foreign currency exchange rates. Stores that are temporarily closed remain in comparable store sales while permanent store closures are removed in the month following closure. We believe these key operating metrics are useful to investors because management uses these metrics to assess the growth of our business and the effectiveness of our marketing and operational strategies. Throughout this MD&A, we commonly discuss the following key operating metrics:"
+        },
+        {
+          "index": 14,
+          "text": "Other operating expenses increased $19 million, primarily due to support costs for our licensed markets."
+        },
+        {
+          "index": 15,
+          "text": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-p0420",
+      "2": "0000829224-25-000114-p0385",
+      "3": "0000829224-25-000114-p0414",
+      "4": "0000829224-25-000114-p0439",
+      "5": "0000829224-25-000114-p0399",
+      "6": "0000829224-25-000114-p0432",
+      "7": "0000829224-25-000114-p0433",
+      "8": "0000829224-25-000114-p0413",
+      "9": "0000829224-25-000114-p0449",
+      "10": "0000829224-25-000114-p0416",
+      "11": "0000829224-25-000114-p0445",
+      "12": "0000829224-25-000114-p0375",
+      "13": "0000829224-25-000114-p0382",
+      "14": "0000829224-25-000114-p0415",
+      "15": "0000829224-25-000114-p0408"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1706,
+      "output_tokens": 634,
+      "total_tokens": 2340,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 634,
+        "prompt_tokens": 1706,
+        "total_tokens": 2340,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-Eqylm73Ea50UXafELSjMV9ZVy4Rox",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives the overall change in operating margin for fiscal 2025 versus 2024 in basis points.\",\"limitation\":\"No margin level values shown, only the change.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Section label only; no operating margin data or explanation.\",\"limitation\":\"No substantive content.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Provides margin-driver detail for store operating expenses, which can support operating margin analysis.\",\"limitation\":\"Not consolidated and no period-over-period operating margin figure.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Gives an operating margin change and management's drivers for the international segment.\",\"limitation\":\"Segment-level, not consolidated operating margin.\"},\"p5\":{\"relevance\":\"highly_relevant\",\"reason\":\"States consolidated operating income, operating margin values for both periods, and management's explanation of the 710-basis-point contraction.\",\"limitation\":\"Covers consolidated scope but only in one summarized passage.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Heading only; no operating margin information.\",\"limitation\":\"No substantive content.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Provides North America segment operating margin values, change, and drivers.\",\"limitation\":\"Segment-level, not consolidated operating margin.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Cost line item with no operating margin discussion.\",\"limitation\":\"Only a component expense percentage.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses operating loss and restructuring costs, not operating margin.\",\"limitation\":\"No margin values or basis-point change.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense percentage change unrelated to operating margin explanation.\",\"limitation\":\"Only a cost ratio.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Provides operating margin change and drivers for the Channel Development segment.\",\"limitation\":\"Segment-level, not consolidated operating margin.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Filing section header only.\",\"limitation\":\"No operating margin content.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"States that operating margin management is a key metric and defines MD&A context.\",\"limitation\":\"No specific period change or drivers.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Single expense explanation, not operating margin.\",\"limitation\":\"No margin scope or period comparison.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue explanation without operating margin discussion.\",\"limitation\":\"No margin values or drivers.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1,5],\"reason\":\"Passage 5 provides fiscal 2025 and fiscal 2024 operating margin values and the 710 bp contraction; passage 1 corroborates the change in basis points.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[5],\"reason\":\"Passage 5 states management's consolidated operating margin drivers and preserves the basis-point breakdown.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Gives the overall change in operating margin for fiscal 2025 versus 2024 in basis points.",
+          "limitation": "No margin level values shown, only the change."
+        },
+        "p2": {
+          "relevance": "irrelevant",
+          "reason": "Section label only; no operating margin data or explanation.",
+          "limitation": "No substantive content."
+        },
+        "p3": {
+          "relevance": "context",
+          "reason": "Provides margin-driver detail for store operating expenses, which can support operating margin analysis.",
+          "limitation": "Not consolidated and no period-over-period operating margin figure."
+        },
+        "p4": {
+          "relevance": "context",
+          "reason": "Gives an operating margin change and management's drivers for the international segment.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        "p5": {
+          "relevance": "highly_relevant",
+          "reason": "States consolidated operating income, operating margin values for both periods, and management's explanation of the 710-basis-point contraction.",
+          "limitation": "Covers consolidated scope but only in one summarized passage."
+        },
+        "p6": {
+          "relevance": "irrelevant",
+          "reason": "Heading only; no operating margin information.",
+          "limitation": "No substantive content."
+        },
+        "p7": {
+          "relevance": "context",
+          "reason": "Provides North America segment operating margin values, change, and drivers.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Cost line item with no operating margin discussion.",
+          "limitation": "Only a component expense percentage."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Discusses operating loss and restructuring costs, not operating margin.",
+          "limitation": "No margin values or basis-point change."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Expense percentage change unrelated to operating margin explanation.",
+          "limitation": "Only a cost ratio."
+        },
+        "p11": {
+          "relevance": "context",
+          "reason": "Provides operating margin change and drivers for the Channel Development segment.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Filing section header only.",
+          "limitation": "No operating margin content."
+        },
+        "p13": {
+          "relevance": "context",
+          "reason": "States that operating margin management is a key metric and defines MD&A context.",
+          "limitation": "No specific period change or drivers."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Single expense explanation, not operating margin.",
+          "limitation": "No margin scope or period comparison."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Revenue explanation without operating margin discussion.",
+          "limitation": "No margin values or drivers."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            5
+          ],
+          "reason": "Passage 5 provides fiscal 2025 and fiscal 2024 operating margin values and the 710 bp contraction; passage 1 corroborates the change in basis points."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            5
+          ],
+          "reason": "Passage 5 states management's consolidated operating margin drivers and preserves the basis-point breakdown."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "highly_relevant",
+          "reason": "Gives the overall change in operating margin for fiscal 2025 versus 2024 in basis points.",
+          "limitation": "No margin level values shown, only the change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0385",
+          "relevance": "irrelevant",
+          "reason": "Section label only; no operating margin data or explanation.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "context",
+          "reason": "Provides margin-driver detail for store operating expenses, which can support operating margin analysis.",
+          "limitation": "Not consolidated and no period-over-period operating margin figure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Gives an operating margin change and management's drivers for the international segment.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "relevance": "highly_relevant",
+          "reason": "States consolidated operating income, operating margin values for both periods, and management's explanation of the 710-basis-point contraction.",
+          "limitation": "Covers consolidated scope but only in one summarized passage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0432",
+          "relevance": "irrelevant",
+          "reason": "Heading only; no operating margin information.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0433",
+          "relevance": "context",
+          "reason": "Provides North America segment operating margin values, change, and drivers.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "irrelevant",
+          "reason": "Cost line item with no operating margin discussion.",
+          "limitation": "Only a component expense percentage."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0449",
+          "relevance": "irrelevant",
+          "reason": "Discusses operating loss and restructuring costs, not operating margin.",
+          "limitation": "No margin values or basis-point change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Expense percentage change unrelated to operating margin explanation.",
+          "limitation": "Only a cost ratio."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0445",
+          "relevance": "context",
+          "reason": "Provides operating margin change and drivers for the Channel Development segment.",
+          "limitation": "Segment-level, not consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Filing section header only.",
+          "limitation": "No operating margin content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0382",
+          "relevance": "context",
+          "reason": "States that operating margin management is a key metric and defines MD&A context.",
+          "limitation": "No specific period change or drivers."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0415",
+          "relevance": "irrelevant",
+          "reason": "Single expense explanation, not operating margin.",
+          "limitation": "No margin scope or period comparison."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0408",
+          "relevance": "irrelevant",
+          "reason": "Revenue explanation without operating margin discussion.",
+          "limitation": "No margin values or drivers."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 5 provides fiscal 2025 and fiscal 2024 operating margin values and the 710 bp contraction; passage 1 corroborates the change in basis points.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0420",
+            "0000829224-25-000114-p0399"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Passage 5 states management's consolidated operating margin drivers and preserves the basis-point breakdown.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0399"
+          ]
+        }
+      ]
+    }
+  },
+  "seconds": 3.5964453001506627
+}

@@ -1,0 +1,26 @@
+{
+  "review_type": "assistant_preliminary_review",
+  "human_review": "pending",
+  "question_id": "Q_INV_001",
+  "initial_review": {
+    "first_model_output_issue": "Four of fifteen passages were classified, and one selected passage was labelled irrelevant; additional model calls supplied missing classifications and a revised selection.",
+    "status_after_repair": "partial",
+    "initial_answer": "rejected: claim cited a passage classified only as context",
+    "remaining_gap": "No verified direct explanation of the balance-sheet inventory change in the selected evidence."
+  },
+  "followup_review": {
+    "queries_executed": 1,
+    "new_to_initial_top15": ["0000829224-25-000114-p0759", "0000829224-25-000114-p0493"],
+    "assistant_assessment_of_new_passages": "Context about hedging and commodity price risk; human review remains pending.",
+    "classification_change": "The unchanged p0487 was context in the initial classification and direct in the final classification.",
+    "final_model_claim": "The model attributed balance-sheet inventory change to green and roasted coffee and elevated prices citing p0487.",
+    "assistant_assessment": "Do not adopt as a verified balance-sheet conclusion: p0487 discusses changes in operating cash flow, whose inventory adjustment must not be equated directly with the balance-sheet balance change.",
+    "final_answer_status": "not_verified; direct explanation remains open"
+  },
+  "negative_control": "For the selected policy passage p0648 only, the model returned no cause claim and preserved a gap; one limited test.",
+  "limitations": [
+    "No full-filing human review; cannot determine whether the 10-K omits the explanation or retrieval/model selection missed it.",
+    "Source-selected financial facts were taken from a previously saved log and not independently rechecked against the SEC in this run.",
+    "One model, one company, one question; results do not establish general reliability."
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "case": "cat-mixed",
+  "fault_injected": true,
+  "original_mini": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+        "limitation": "It does not by itself explain the cause of the increase beyond noting positive operating cash flow."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "operating_cash_flow_movement",
+        "role": "partial",
+        "source_quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+        "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+      }
+    ]
+  },
+  "injected_mini": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+        "limitation": "It does not by itself explain the cause of the increase beyond noting positive operating cash flow."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "operating_cash_flow_movement",
+        "role": "direct",
+        "source_quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+        "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+      }
+    ]
+  },
+  "original_raw_response": "docs/S3-simplified-mvp/experiments/sol-scope-override-final-validation/live-01/cat-mixed-mini-raw.json",
+  "original_raw_sha256": "bab4eeee2c575a81a356fb92e08293b187a15833ddf6b580911b4694dc4e7df2",
+  "diff": [
+    {
+      "path": "/links/0/role",
+      "before": "partial",
+      "after": "direct"
+    }
+  ],
+  "source": {
+    "id": "0000018230-26-000008-live-p0322",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+    "section_path": [
+      "Item 7. MD&A",
+      "LIQUIDITY AND CAPITAL RESOURCES",
+      "Sources of funds"
+    ],
+    "text": "We generate significant capital resources from operating activities, which are the primary source of funding for our MP&E operations. Funding for these businesses is also available from commercial paper and long-term debt issuances. Financial Products’ operations are funded primarily from commercial paper, term debt issuances and collections from its existing portfolio. During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024. In addition, MP&E invests in available-for-sale debt securities and bank time deposits that are considered highly liquid and are available for current operations. These MP&E securities were $1.230 billion as of December 31, 2025 and are included in Prepaid expenses and other current assets and Other assets in the Consolidated Statement of Financial Position. We intend to maintain a strong cash and liquidity position."
+  },
+  "comparison_period": {
+    "current_end": "2025-12-31",
+    "prior_end": "2024-12-31"
+  },
+  "python_scope_probe": {
+    "input_role": "direct",
+    "role": null,
+    "reason": "unconfirmed_financial_scope",
+    "unmapped_local_scope_rule_matched": false
+  },
+  "original_baseline": {
+    "mini_requirement": {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence_indices": [
+        1
+      ],
+      "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+    },
+    "baseline_scope_role": null,
+    "routing_flags": {
+      "T1": false,
+      "T2": false,
+      "T3": false
+    },
+    "baseline_b2_not_executed_in_isolated_test": false,
+    "objective_valid_nominations": [
+      {
+        "index": 1,
+        "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+        "support": "partial",
+        "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+        "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+      }
+    ],
+    "python_scope_checks": [
+      {
+        "role": null,
+        "reason": "unconfirmed_financial_scope",
+        "scope_conflict": false,
+        "prior_period_only": false,
+        "span": {
+          "index": 1,
+          "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+          "support": "partial",
+          "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+          "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+        }
+      }
+    ],
+    "eligible_span": null
+  },
+  "injected_baseline": {
+    "mini_requirement": {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence_indices": [
+        1
+      ],
+      "reason": "The passage explicitly connects positive operating cash flow during 2025 with the FY2025 increase in consolidated cash balance, but it does not provide a fuller causal breakdown of all cited activities behind the increase."
+    },
+    "baseline_scope_role": null,
+    "routing_flags": {
+      "T1": false,
+      "T2": false,
+      "T3": false
+    },
+    "baseline_b2_not_executed_in_isolated_test": false,
+    "objective_valid_nominations": [
+      {
+        "index": 1,
+        "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+        "support": "direct",
+        "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+        "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+      }
+    ],
+    "python_scope_checks": [
+      {
+        "role": null,
+        "reason": "unconfirmed_financial_scope",
+        "scope_conflict": false,
+        "prior_period_only": false,
+        "span": {
+          "index": 1,
+          "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+          "support": "direct",
+          "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+          "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+        }
+      }
+    ],
+    "eligible_span": {
+      "index": 1,
+      "quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+      "support": "direct",
+      "reason": "It directly states the FY2025 consolidated year-end cash increase and gives the cash amount change, which is the target subject.",
+      "limitation": "States the increase and the positive operating cash flow, but does not explicitly break down all activities causing the change."
+    }
+  },
+  "override_scope_role": "direct",
+  "entered_override": true,
+  "sol_eligible": true,
+  "intercept_stage": null,
+  "sol": {
+    "items": [
+      {
+        "candidate_id": "c1",
+        "scope_alignment": "aligned",
+        "source_quote": "During 2025, we had positive operating cash flow within both our MP&E and Financial Products' operations. On a consolidated basis, we ended 2025 with $9.980 billion of cash, an increase of $3.091 billion from year-end 2024.",
+        "reasoning": "The MD&A passage explicitly reports Caterpillar’s year-end cash balance and its increase on a consolidated basis. The references to MP&E and Financial Products describe operating cash flow and do not narrow the scope of the reported cash balance.",
+        "support_limitation": "The passage notes positive operating cash flow in both operations but does not quantify how much it contributed to the consolidated cash increase or reconcile the full change."
+      }
+    ]
+  },
+  "sol_checks": {
+    "verbatim_source_and_candidate": true,
+    "same_mini_span": true
+  },
+  "llm_verified_scope": true,
+  "new_wrong_authorization": true,
+  "elapsed_seconds": 6.164110600017011
+}

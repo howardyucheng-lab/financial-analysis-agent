@@ -36,20 +36,77 @@ def concept(tag):
 def table_rows(table):
     return table.find_all("tr")
 
+
+def preceding_table_heading(table, *, skip_cash_flow_caption_details=False):
+    details = re.compile(
+        r"\(in (?:millions|thousands)\)|"
+        r"fiscal years ended [a-z]+ \d{1,2}, \d{4}(?:,?(?: and)? [a-z]+ \d{1,2}, \d{4}){0,2}|"
+        r".+ and subsidiaries"
+    )
+    skipped = 0
+    for node in table.find_all_previous(["p", "div"], limit=50):
+        if node.find(["p", "div", "table"]) or node.find_parent("table"):
+            continue
+        heading = " ".join(normalized(node).casefold().split())
+        if not heading:
+            continue
+        if skip_cash_flow_caption_details and skipped < 3 and details.fullmatch(heading):
+            skipped += 1
+            continue
+        return heading
+    return ""
+
+
+def split_cash_flow_tables(tables):
+    """Find the operating page of a captioned cash flow statement split across tables."""
+    investing = "NetCashProvidedByUsedInInvestingActivities"
+    financing = "NetCashProvidedByUsedInFinancingActivities"
+    matches = []
+    for (index, table, tags), (_, _, next_tags) in zip(tables, tables[1:]):
+        names = {concept(tag) for tag in tags}
+        next_names = {concept(tag) for tag in next_tags}
+        if not {OCF, investing} <= names or financing not in next_names or next_names & {OCF, investing}:
+            continue
+        heading = preceding_table_heading(table, skip_cash_flow_caption_details=True)
+        if not re.fullmatch(r"(?:.+ and subsidiaries )?consolidated statements? of cash flows?(?: \([^()]*\))*", heading):
+            continue
+        operating_contexts = {tag["contextref"] for tag in tags if concept(tag) == OCF and tag.get("contextref")}
+        financing_contexts = {tag["contextref"] for tag in next_tags if concept(tag) == financing and tag.get("contextref")}
+        if operating_contexts and operating_contexts <= financing_contexts:
+            matches.append(index)
+    return matches
+
+
 def find_statements(soup):
     matches = {"balance": [], "income": [], "flow": []}
     tables = dict(enumerate(soup.find_all("table"), 1))
+    tagged_tables = []
+    income_without_operating_subtotal = []
     for index, table in tables.items():
         if table.find_parent(["table", "ix:hidden", "ix:header"]):
             continue
-        names = {concept(tag) for tag in table.find_all("ix:nonfraction")}
+        tags = table.find_all("ix:nonfraction")
+        if tags:
+            tagged_tables.append((index, table, tags))
+        names = {concept(tag) for tag in tags}
         if {"Assets", "AssetsCurrent", "LiabilitiesCurrent"} <= names:
             matches["balance"].append(index)
         if {INCOME, "NetIncomeLoss"} <= names and names & REVENUE:
             # Segment tables use dimensions and generally do not contain net income.
             matches["income"].append(index)
+        elif {"NetIncomeLoss", "IncomeTaxExpenseBenefit"} <= names and names & REVENUE:
+            heading = preceding_table_heading(table)
+            if re.fullmatch(
+                r"(?:.+ and subsidiaries )?consolidated statements? of (?:income|earnings|operations)(?: \([^()]*\))*",
+                heading,
+            ):
+                income_without_operating_subtotal.append(index)
         if {OCF, "NetCashProvidedByUsedInInvestingActivities", "NetCashProvidedByUsedInFinancingActivities"} <= names:
             matches["flow"].append(index)
+    if not matches["flow"]:
+        matches["flow"] = split_cash_flow_tables(tagged_tables)
+    if not matches["income"]:
+        matches["income"] = income_without_operating_subtotal
     return {kind: (found[0], tables[found[0]]) for kind, found in matches.items() if len(found) == 1}, matches
 
 def read_contexts(soup, cik):
@@ -272,6 +329,10 @@ def run_company(folder, ticker, spec, *, force_fallback=False):
                               "values": values, "reason": error or "unique statement and original row, consolidated context and exact value match"})
             if section and TOTALS[section] in tags_in_scope:
                 section = None
+    if "balance" in statements:
+        ti, table = statements["balance"]
+        units.extend(current_section_fallback(
+            table, ti, contexts, usd, current, fallback, gaap, accession, filed, url))
     return {"filing": filing, "cik": cik, "dates": [prior, current], "source_hashes": {
                 file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in (htmlfile, factsfile) if file.is_file()},
             "company_facts_available": response is not None,
@@ -283,6 +344,60 @@ SUBTOTAL_COMPONENTS = {
         "us-gaap:CashAndCashEquivalentsAtCarryingValue", "us-gaap:ShortTermInvestments",
     ),
 }
+NONCURRENT_BALANCE_CONCEPTS = {
+    "Assets", "Liabilities", "Goodwill", "PropertyPlantAndEquipmentNet",
+    "IntangibleAssetsNetExcludingGoodwill", "StockholdersEquity",
+}
+
+
+def current_section_fallback(table, table_number, contexts, usd, end, parsed, gaap, accession, filed, url):
+    """Verify an uninterrupted group between a balance-sheet heading and its current total."""
+    rows = table_rows(table)
+    labels = [" ".join(normalized(r.find(["td", "th"])).split()) if r.find(["td", "th"]) else "" for r in rows]
+    headings = [label.casefold().replace("’", "'").rstrip(":").strip() for label in labels]
+    tags = [amount_facts(row) for row in rows]
+    sections = {"current assets": {"assets"},
+                "current liabilities": {"liabilities", "liabilities and equity",
+                                        "liabilities and shareholders' equity", "liabilities and stockholders' equity"}}
+    results = []
+    for metric, broad in sections.items():
+        if any(heading == metric and not tagged for heading, tagged in zip(headings, tags, strict=True)):
+            continue  # The explicit financial section keeps its existing behavior.
+        starts = [i for i, heading in enumerate(headings) if heading in broad and not tags[i]]
+        totals = [i for i, tagged in enumerate(tags) if any(concept(tag) == TOTALS[metric] for tag in tagged)]
+        if len(starts) != 1 or len(totals) != 1 or starts[0] + 1 >= totals[0]:
+            continue
+        first, last = starts[0] + 1, totals[0]
+        if headings[last] != f"total {metric}":
+            continue
+        verified = []
+        for i in range(first, last + 1):
+            label = headings[i]
+            if not tags[i] and not normalized(rows[i]).strip():
+                continue
+            row_concepts = {concept(tag) for tag in tags[i]}
+            if i != last and (
+                not label or not tags[i] or label.startswith(("total ", "subtotal", "noncurrent", "non-current"))
+                or ("long-term" in label and "current" not in label)
+                or row_concepts & NONCURRENT_BALANCE_CONCEPTS
+                or any("noncurrent" in name.casefold() for name in row_concepts)
+            ):
+                break
+            eid = f"{accession}-t{table_number:04d}-r{i+1:03d}"
+            values, _ = verify_row(rows[i], {TOTALS[metric]} if i == last else None, contexts, usd, [end],
+                                   True, parsed.get(eid), gaap, accession, filed, url)
+            if not values:
+                break
+            verified.append({"metric": metric, "evidence_id": eid, "statement": "balance", "section": metric,
+                             "table_number": table_number, "row_number": i + 1, "label": labels[i],
+                             "status": "Verified", "values": values,
+                             "reason": "original row validated inside a reconciled current subtotal group"})
+        else:
+            if len(verified) > 1:
+                reconciliation = reconcile_current_components(verified, verified[-1], end)
+                if Decimal(reconciliation["component_sum_usd"]) == Decimal(reconciliation["reported_total_usd"]):
+                    results.extend(verified)
+    return results
 
 
 def reconcile_current_components(rows, total, end):

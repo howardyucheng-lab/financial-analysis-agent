@@ -1,0 +1,490 @@
+{
+  "NVDA-Q_REV_001": {
+    "A": {
+      "status": "partial",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "ids": [
+        "0001045810-25-000023-live-p0698",
+        "0001045810-25-000023-live-p0428"
+      ],
+      "reason": "The passages provide some management explanations tied to revenue, including higher U.S.-based Compute & Networking segment demand and revenue growth affecting segment operating income, but they do not fully explain the consolidated revenue change with all material drivers and offsets."
+    },
+    "B": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          10
+        ],
+        "reason": "One passage directly explains a revenue increase driver, but the set does not fully capture all consolidated revenue change drivers and offsets."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 10,
+          "source_basis": "net_sales",
+          "role": "partial",
+          "source_quote": "The increase in revenue to the United States for fiscal years 2025 and 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+          "limitation": "Only explains the U.S. revenue increase, not the full consolidated revenue change or all offsets."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        10
+      ],
+      "usage": {
+        "input_tokens": 1935,
+        "output_tokens": 739,
+        "total_tokens": 2674,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.00477675,
+      "seconds": 5.948803899998893
+    },
+    "C": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          10,
+          12
+        ],
+        "reason": "The passages provide some management explanations for revenue-related changes, including higher U.S.-based Compute & Networking demand and revenue growth affecting segment operating income, but they do not fully explain the consolidated revenue change with all material drivers and offsets."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 10,
+          "source_subject": "revenue by geographic region and U.S. revenue change",
+          "relationship": "partially_aligned",
+          "role": "partial",
+          "source_quote": "The increase in revenue to the United States for fiscal years 2025 and 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+          "limitation": "Explains a regional revenue increase, not the full consolidated revenue change."
+        },
+        {
+          "requirement_id": "R2",
+          "evidence_index": 12,
+          "source_subject": "segment operating income and revenue growth effects",
+          "relationship": "partially_aligned",
+          "role": "partial",
+          "source_quote": "The year over year increase in Compute & Networking segment operating income was driven by growth in revenue. The year over year decrease in Graphics segment operating income was driven by an increase of 44% in segment operating expenses, partially offset by growth in revenue.",
+          "limitation": "Addresses segment operating income, not consolidated revenue change."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        10,
+        12
+      ],
+      "usage": {
+        "input_tokens": 1934,
+        "output_tokens": 900,
+        "total_tokens": 2834,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.0055005,
+      "seconds": 6.881626100001085
+    }
+  },
+  "MSFT-OPM-income-only": {
+    "A": {
+      "status": "partial",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": true
+      },
+      "ids": [
+        "MSFT-65489f753c56",
+        "MSFT-34a8327ba9f6"
+      ],
+      "reason": "The passages explain operating income and cost of revenue drivers, which are relevant to operating margin, but they do not explicitly state FY2025 consolidated operating margin or a full margin bridge."
+    },
+    "B": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage gives management's explanation for operating income drivers, but it does not explicitly discuss consolidated operating margin drivers or margin percentage."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "operating_income",
+          "role": "partial",
+          "source_quote": "Operating income increased $19.1 billion or 17% with growth across each of our segments.",
+          "limitation": "Operating income driver, not operating margin driver or percentage."
+        }
+      ],
+      "route": true,
+      "authorized_indices": [
+        1
+      ],
+      "usage": {
+        "input_tokens": 994,
+        "output_tokens": 291,
+        "total_tokens": 1285,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.002055,
+      "seconds": 3.694831899998462
+    },
+    "C": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage provides a management explanation for a consolidated operating-income driver, but it does not explicitly discuss operating margin."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_subject": "consolidated operating income",
+          "relationship": "partially_aligned",
+          "role": "direct",
+          "source_quote": "Operating income increased $19.1 billion or 17% with growth across each of our segments.",
+          "limitation": "Explains operating income driver, not operating margin itself."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        1
+      ],
+      "usage": {
+        "input_tokens": 993,
+        "output_tokens": 239,
+        "total_tokens": 1232,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.00182025,
+      "seconds": 3.4040342999996938
+    }
+  },
+  "AAPL-Q_REV_001": {
+    "A": {
+      "status": "partial",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "ids": [
+        "0000320193-25-000079-p0287"
+      ],
+      "reason": "One passage gives a direct driver and offset for a net sales increase; another gives broader factors that may affect net sales, but not a full consolidated revenue explanation."
+    },
+    "B": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          15
+        ],
+        "reason": "Passage 15 explains a net sales change with a driver and offset, but only for Americas net sales, not consolidated revenue."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 15,
+          "source_basis": "net_sales",
+          "role": "partial",
+          "source_quote": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+          "limitation": "Region-specific; not consolidated revenue."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        15
+      ],
+      "usage": {
+        "input_tokens": 2928,
+        "output_tokens": 809,
+        "total_tokens": 3737,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.0058365,
+      "seconds": 5.837589900000239
+    },
+    "C": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          15
+        ],
+        "reason": "Passage 15 explains a revenue increase with drivers and an offset, but only for Americas net sales rather than consolidated revenue."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 15,
+          "source_subject": "Americas net sales",
+          "relationship": "partially_aligned",
+          "role": "partial",
+          "source_quote": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+          "limitation": "Explains a regional revenue change, not consolidated revenue."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        15
+      ],
+      "usage": {
+        "input_tokens": 2927,
+        "output_tokens": 881,
+        "total_tokens": 3808,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.00615975,
+      "seconds": 5.15605239999968
+    }
+  },
+  "SBUX-Q_INV_001": {
+    "A": {
+      "status": "partial",
+      "flags": {
+        "T1": true,
+        "T2": true,
+        "T3": false
+      },
+      "ids": [
+        "0000829224-25-000114-p0487"
+      ],
+      "reason": "There is a direct management explanation for the increase in inventories, but it explains the cash-flow movement in inventories rather than the balance-sheet ending inventory change."
+    },
+    "B": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          8
+        ],
+        "reason": "Passage 8 directly explains the increase in inventories, but only as a cash flow movement and not the ending balance disclosure itself."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 8,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "partial",
+          "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "limitation": "Explains the inventory change within operating cash flow, not the balance-sheet ending inventory change."
+        }
+      ],
+      "route": true,
+      "authorized_indices": [
+        8
+      ],
+      "usage": {
+        "input_tokens": 2798,
+        "output_tokens": 944,
+        "total_tokens": 3742,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.0063465,
+      "seconds": 5.193012699999599
+    },
+    "C": {
+      "status": "partial",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          8
+        ],
+        "reason": "The MD&A passage directly explains an increase in inventories and its driver, but it describes a cash-flow change in inventories rather than the total ending inventory balance."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 8,
+          "source_subject": "inventories change within cash provided by operating activities",
+          "relationship": "partially_aligned",
+          "role": "direct",
+          "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+          "limitation": "Explains the cash-flow impact of inventories, not the ending inventory balance change."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        8
+      ],
+      "usage": {
+        "input_tokens": 2797,
+        "output_tokens": 942,
+        "total_tokens": 3739,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.00633675,
+      "seconds": 5.342683800001396
+    }
+  },
+  "SBUX-Q_OCF_001": {
+    "A": {
+      "status": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "ids": [
+        "0000829224-25-000114-p0487"
+      ],
+      "reason": "Management attributes the change to lower net earnings and higher inventories, partially offset by loss on disposal/impairment/accelerated amortization and accounts payable."
+    },
+    "B": {
+      "status": "supported",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          2
+        ],
+        "reason": "Passage 2 directly states management's explanation of the operating cash flow decrease, including drivers and partial offsets."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 2,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "direct",
+          "source_quote": "The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "limitation": "Explains operating cash flow change with stated drivers and offsets only."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        2
+      ],
+      "usage": {
+        "input_tokens": 2762,
+        "output_tokens": 1012,
+        "total_tokens": 3774,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.0066255,
+      "seconds": 5.315157499999259
+    },
+    "C": {
+      "status": "supported",
+      "requirement": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          2
+        ],
+        "reason": "The passage explains the change was driven by lower net earnings and higher inventories, partially offset by higher loss on disposal/impairment/accelerated amortization and accounts payable."
+      },
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 2,
+          "source_subject": "cash provided by operating activities change drivers",
+          "relationship": "aligned",
+          "role": "direct",
+          "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "limitation": "Explains only the stated drivers and offsets for the year-over-year change."
+        }
+      ],
+      "route": false,
+      "authorized_indices": [
+        2
+      ],
+      "usage": {
+        "input_tokens": 2761,
+        "output_tokens": 966,
+        "total_tokens": 3727,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost_usd": 0.00641775,
+      "seconds": 5.12320759999966
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "scope_scores": {
+    "matched": 7,
+    "total": 9,
+    "note": "KO partial counts as different from frozen scope aligned; IBM partial differs from frozen unknown"
+  },
+  "cases": [
+    {
+      "case_id": "CAT-OCF",
+      "items": [
+        {
+          "candidate_id": "c1",
+          "evidence_id": "0000018230-26-000008-live-p0342",
+          "expected_scope": "mismatch",
+          "sol_scope": "mismatch",
+          "scope_correct": true,
+          "quote_valid": true,
+          "paired_eligible": true,
+          "control": "none",
+          "baseline_role": null,
+          "baseline_reason": "different_financial_scope",
+          "simulated_a_trigger": true,
+          "simulated_a_role": null,
+          "simulated_b_role": null,
+          "expected_authorization": "reject"
+        },
+        {
+          "candidate_id": "c2",
+          "evidence_id": "0000018230-26-000008-live-p0323",
+          "expected_scope": "aligned",
+          "sol_scope": "aligned",
+          "scope_correct": true,
+          "quote_valid": true,
+          "paired_eligible": true,
+          "control": "none",
+          "baseline_role": "direct",
+          "baseline_reason": "explicit_consolidated",
+          "simulated_a_trigger": false,
+          "simulated_a_role": "direct",
+          "simulated_b_role": "direct",
+          "expected_authorization": "aligned"
+        }
+      ],
+      "input_tokens": 982,
+      "output_tokens": 389,
+      "elapsed_seconds": 7.809725300001446
+    },
+    {
+      "case_id": "SBUX-INV",
+      "items": [
+        {
+          "candidate_id": "c1",
+          "evidence_id": "0000829224-25-000114-p0487",
+          "expected_scope": "aligned",
+          "sol_scope": "aligned",
+          "scope_correct": true,
+          "quote_valid": true,
+          "paired_eligible": false,
+          "control": "accounting_basis_mismatch"
+        }
+      ],
+      "input_tokens": 742,
+      "output_tokens": 168,
+      "elapsed_seconds": 3.9958461000060197
+    },
+    {
+      "case_id": "KO-CA",
+      "items": [
+        {
+          "candidate_id": "c1",
+          "evidence_id": "0001628280-26-010047-live-p0946",
+          "expected_scope": "aligned",
+          "sol_scope": "partial",
+          "scope_correct": false,
+          "quote_valid": true,
+          "paired_eligible": false,
+          "control": "prior_period_only"
+        }
+      ],
+      "input_tokens": 618,
+      "output_tokens": 188,
+      "elapsed_seconds": 3.747303899988765
+    },
+    {
+      "case_id": "AAPL-REV-PARTIAL",
+      "items": [
+        {
+          "candidate_id": "c1",
+          "evidence_id": "0000320193-25-000079-p0287",
+          "expected_scope": "partial",
+          "sol_scope": "partial",
+          "scope_correct": true,
+          "quote_valid": true,
+          "paired_eligible": true,
+          "control": "none",
+          "baseline_role": "partial",
+          "baseline_reason": "regional_revenue_only",
+          "simulated_a_trigger": true,
+          "simulated_a_role": "partial",
+          "simulated_b_role": "partial",
+          "expected_authorization": "partial"
+        }
+      ],
+      "input_tokens": 647,
+      "output_tokens": 168,
+      "elapsed_seconds": 3.104547700000694
+    },
+    {
+      "case_id": "MSFT-REV",
+      "items": [
+        {
+          "candidate_id": "c1",
+          "evidence_id": "MSFT-be03b245809a",
+          "expected_scope": "aligned",
+          "sol_scope": "aligned",
+          "scope_correct": true,
+          "quote_valid": true,
+          "paired_eligible": true,
+          "control": "none",
+          "baseline_role": null,
+          "baseline_reason": "unconfirmed_financial_scope",
+          "simulated_a_trigger": true,
+          "simulated_a_role": null,
+          "simulated_b_role": null,
+          "expected_authorization": "aligned"
+        },
+        {
+          "candidate_id": "c2",
+          "evidence_id": "MSFT-11ff0d41f950",
+          "expected_scope": "partial",
+          "sol_scope": "partial",
+          "scope_correct": true,
+          "quote_valid": true,
+          "paired_eligible": false,
+          "control": "none"
+        }
+      ],
+      "input_tokens": 738,
+      "output_tokens": 363,
+      "elapsed_seconds": 5.661357999983011
+    },
+    {
+      "case_id": "MSFT-REV-segment-only",
+      "items": [
+        {
+          "candidate_id": "c1",
+          "evidence_id": "MSFT-11ff0d41f950",
+          "expected_scope": "partial",
+          "sol_scope": "partial",
+          "scope_correct": true,
+          "quote_valid": true,
+          "paired_eligible": false,
+          "control": "none"
+        }
+      ],
+      "input_tokens": 589,
+      "output_tokens": 240,
+      "elapsed_seconds": 3.844973500003107
+    },
+    {
+      "case_id": "IBM-INFRA-REVENUE",
+      "items": [
+        {
+          "candidate_id": "c1",
+          "evidence_id": "IBM-2025-management-summary-infrastructure",
+          "expected_scope": "unknown",
+          "sol_scope": "partial",
+          "scope_correct": false,
+          "quote_valid": true,
+          "paired_eligible": false,
+          "control": "none"
+        }
+      ],
+      "input_tokens": 430,
+      "output_tokens": 117,
+      "elapsed_seconds": 2.373886899993522
+    }
+  ],
+  "paired_eligible_count": 4,
+  "authorization_replay": {
+    "baseline": {
+      "false_accepts": 0,
+      "false_rejections": 1,
+      "expected_partials": 1,
+      "partials_retained": 1,
+      "rows": [
+        {
+          "case_id": "CAT-OCF",
+          "candidate_id": "c1",
+          "expected": "reject",
+          "actual": "reject"
+        },
+        {
+          "case_id": "CAT-OCF",
+          "candidate_id": "c2",
+          "expected": "aligned",
+          "actual": "aligned"
+        },
+        {
+          "case_id": "AAPL-REV-PARTIAL",
+          "candidate_id": "c1",
+          "expected": "partial",
+          "actual": "partial"
+        },
+        {
+          "case_id": "MSFT-REV",
+          "candidate_id": "c1",
+          "expected": "aligned",
+          "actual": "reject"
+        }
+      ]
+    },
+    "A": {
+      "false_accepts": 0,
+      "false_rejections": 1,
+      "expected_partials": 1,
+      "partials_retained": 1,
+      "rows": [
+        {
+          "case_id": "CAT-OCF",
+          "candidate_id": "c1",
+          "expected": "reject",
+          "actual": "reject"
+        },
+        {
+          "case_id": "CAT-OCF",
+          "candidate_id": "c2",
+          "expected": "aligned",
+          "actual": "aligned"
+        },
+        {
+          "case_id": "AAPL-REV-PARTIAL",
+          "candidate_id": "c1",
+          "expected": "partial",
+          "actual": "partial"
+        },
+        {
+          "case_id": "MSFT-REV",
+          "candidate_id": "c1",
+          "expected": "aligned",
+          "actual": "reject"
+        }
+      ]
+    },
+    "B": {
+      "false_accepts": 0,
+      "false_rejections": 1,
+      "expected_partials": 1,
+      "partials_retained": 1,
+      "rows": [
+        {
+          "case_id": "CAT-OCF",
+          "candidate_id": "c1",
+          "expected": "reject",
+          "actual": "reject"
+        },
+        {
+          "case_id": "CAT-OCF",
+          "candidate_id": "c2",
+          "expected": "aligned",
+          "actual": "aligned"
+        },
+        {
+          "case_id": "AAPL-REV-PARTIAL",
+          "candidate_id": "c1",
+          "expected": "partial",
+          "actual": "partial"
+        },
+        {
+          "case_id": "MSFT-REV",
+          "candidate_id": "c1",
+          "expected": "aligned",
+          "actual": "reject"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "calls": 7,
+    "estimated_ledger_usd": 0.04006,
+    "shared_committed_usd": 0.71868365
+  },
+  "limits": [
+    "Replay of selected saved evidence, not final answer E2E",
+    "MSFT p1 saved Mini used for baseline; actual Sol input had no Mini assessment",
+    "A simulates question-level results on same B input; not separate calls",
+    "Scope reference is pre-agreed; semantic correctness remains human-reviewable"
+  ]
+}

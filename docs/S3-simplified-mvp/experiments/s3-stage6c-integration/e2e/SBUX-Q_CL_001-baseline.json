@@ -1,0 +1,461 @@
+{
+  "selected": [
+    "0000829224-25-000114-t0025-r030",
+    "0000829224-25-000114-t0025-r023",
+    "0000829224-25-000114-t0025-r035",
+    "0000829224-25-000114-t0025-r029",
+    "0000829224-25-000114-t0025-r034",
+    "0000829224-25-000114-t0025-r026",
+    "0000829224-25-000114-t0025-r031",
+    "0000829224-25-000114-t0025-r022",
+    "0000829224-25-000114-t0025-r032",
+    "0000829224-25-000114-t0025-r033",
+    "0000829224-25-000114-t0025-r027",
+    "0000829224-25-000114-t0025-r024",
+    "0000829224-25-000114-p0923",
+    "0000829224-25-000114-p0485",
+    "0000829224-25-000114-t0025-r007"
+  ],
+  "r1_verified_rows_retained": [
+    "0000829224-25-000114-t0025-r022",
+    "0000829224-25-000114-t0025-r023",
+    "0000829224-25-000114-t0025-r024",
+    "0000829224-25-000114-t0025-r026",
+    "0000829224-25-000114-t0025-r027",
+    "0000829224-25-000114-t0025-r029",
+    "0000829224-25-000114-t0025-r030"
+  ],
+  "r1_verified_rows_missing": [],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current liability line items and values at the reporting date.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r023",
+            "0000829224-25-000114-t0025-r029",
+            "0000829224-25-000114-t0025-r026",
+            "0000829224-25-000114-t0025-r022",
+            "0000829224-25-000114-t0025-r033",
+            "0000829224-25-000114-t0025-r027",
+            "0000829224-25-000114-t0025-r024"
+          ],
+          "reason": "These passages list current liability line items and values at the reporting date."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r030",
+            "0000829224-25-000114-t0025-r023",
+            "0000829224-25-000114-t0025-r029",
+            "0000829224-25-000114-t0025-r026",
+            "0000829224-25-000114-t0025-r022",
+            "0000829224-25-000114-t0025-r033",
+            "0000829224-25-000114-t0025-r027",
+            "0000829224-25-000114-t0025-r024"
+          ],
+          "reason": "The passages are from the consolidated balance sheets and specify the 2025-09-28 reporting date."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 2.990377599839121,
+  "diagnostics": {
+    "payload": {
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions"
+        },
+        {
+          "index": 2,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued liabilities: period ended 2025-09-28: 2,359.7 USD millions; period ended 2024-09-29: 2,194.7 USD millions"
+        },
+        {
+          "index": 3,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total liabilities: period ended 2025-09-28: 40,108.9 USD millions; period ended 2024-09-29: 38,780.9 USD millions"
+        },
+        {
+          "index": 4,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of long-term debt: period ended 2025-09-28: 1,498.9 USD millions; period ended 2024-09-29: 1,248.9 USD millions"
+        },
+        {
+          "index": 5,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Other long-term liabilities: period ended 2025-09-28: 577.8 USD millions; period ended 2024-09-29: 656.2 USD millions"
+        },
+        {
+          "index": 6,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of operating lease liability: period ended 2025-09-28: 1,564.5 USD millions; period ended 2024-09-29: 1,463.1 USD millions"
+        },
+        {
+          "index": 7,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Long-term debt: period ended 2025-09-28: 14,575.9 USD millions; period ended 2024-09-29: 14,319.5 USD millions"
+        },
+        {
+          "index": 8,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accounts payable: period ended 2025-09-28: 1,852.8 USD millions; period ended 2024-09-29: 1,595.5 USD millions"
+        },
+        {
+          "index": 9,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Operating lease liability: period ended 2025-09-28: 8,972.2 USD millions; period ended 2024-09-29: 8,771.6 USD millions"
+        },
+        {
+          "index": 10,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Deferred revenue: period ended 2025-09-28: 5,772.6 USD millions; period ended 2024-09-29: 5,963.6 USD millions"
+        },
+        {
+          "index": 11,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Stored value card liability and current portion of deferred revenue: period ended 2025-09-28: 1,840.6 USD millions; period ended 2024-09-29: 1,781.2 USD millions"
+        },
+        {
+          "index": 12,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued payroll and benefits: period ended 2025-09-28: 1,093.9 USD millions; period ended 2024-09-29: 786.6 USD millions"
+        },
+        {
+          "index": 13,
+          "text": "The table below presents the balance of liabilities related to the restructuring plan by major type of cost (in millions):"
+        },
+        {
+          "index": 14,
+          "text": "(3)Other obligations include other long-term liabilities primarily consisting of long-term asset retirement obligations, income taxes payable, equity investment capital commitments, and finance lease obligations."
+        },
+        {
+          "index": 15,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions"
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-t0025-r030",
+      "2": "0000829224-25-000114-t0025-r023",
+      "3": "0000829224-25-000114-t0025-r035",
+      "4": "0000829224-25-000114-t0025-r029",
+      "5": "0000829224-25-000114-t0025-r034",
+      "6": "0000829224-25-000114-t0025-r026",
+      "7": "0000829224-25-000114-t0025-r031",
+      "8": "0000829224-25-000114-t0025-r022",
+      "9": "0000829224-25-000114-t0025-r032",
+      "10": "0000829224-25-000114-t0025-r033",
+      "11": "0000829224-25-000114-t0025-r027",
+      "12": "0000829224-25-000114-t0025-r024",
+      "13": "0000829224-25-000114-p0923",
+      "14": "0000829224-25-000114-p0485",
+      "15": "0000829224-25-000114-t0025-r007"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1557,
+      "output_tokens": 649,
+      "total_tokens": 2206,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 649,
+        "prompt_tokens": 1557,
+        "total_tokens": 2206,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWLPxVqxf6ELQ6HY4T5IoI3WfjA",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives total current liabilities on the consolidated balance sheets at the reporting date.\",\"limitation\":\"Only total current liabilities, not the component line items.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability component with value at the reporting date.\",\"limitation\":\"Single line item only.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Shows total liabilities, not current liabilities components.\",\"limitation\":\"Not specific to current liabilities.\"},\"p4\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability component with value at the reporting date.\",\"limitation\":\"Single line item only.\"},\"p5\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability-related line item with value at the reporting date.\",\"limitation\":\"Likely non-current based on wording; not a main current liability component.\"},\"p6\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability component with value at the reporting date.\",\"limitation\":\"Single line item only.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Non-current liability line item, not a current liability component.\",\"limitation\":\"Wrong liability category.\"},\"p8\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability component with value at the reporting date.\",\"limitation\":\"Single line item only.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Non-current operating lease liability, not current liabilities.\",\"limitation\":\"Wrong liability category.\"},\"p10\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability component with value at the reporting date.\",\"limitation\":\"Single line item only.\"},\"p11\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability component with value at the reporting date.\",\"limitation\":\"Single line item only.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a current liability component with value at the reporting date.\",\"limitation\":\"Single line item only.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Refers to restructuring plan liabilities, but no current liability balance or reporting-date line items are given.\",\"limitation\":\"Insufficient detail for current liabilities.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Footnote about other obligations, not a current liability line item or balance sheet current liabilities disclosure.\",\"limitation\":\"No current-liability amount at the reporting date.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Current assets, not liabilities.\",\"limitation\":\"Wrong statement section.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[2,4,6,8,10,11,12],\"reason\":\"These passages list current liability line items and values at the reporting date.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,2,4,6,8,10,11,12],\"reason\":\"The passages are from the consolidated balance sheets and specify the 2025-09-28 reporting date.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Gives total current liabilities on the consolidated balance sheets at the reporting date.",
+          "limitation": "Only total current liabilities, not the component line items."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Shows total liabilities, not current liabilities components.",
+          "limitation": "Not specific to current liabilities."
+        },
+        "p4": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        "p5": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability-related line item with value at the reporting date.",
+          "limitation": "Likely non-current based on wording; not a main current liability component."
+        },
+        "p6": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Non-current liability line item, not a current liability component.",
+          "limitation": "Wrong liability category."
+        },
+        "p8": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Non-current operating lease liability, not current liabilities.",
+          "limitation": "Wrong liability category."
+        },
+        "p10": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        "p11": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        "p12": {
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Refers to restructuring plan liabilities, but no current liability balance or reporting-date line items are given.",
+          "limitation": "Insufficient detail for current liabilities."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Footnote about other obligations, not a current liability line item or balance sheet current liabilities disclosure.",
+          "limitation": "No current-liability amount at the reporting date."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Current assets, not liabilities.",
+          "limitation": "Wrong statement section."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12
+          ],
+          "reason": "These passages list current liability line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            2,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12
+          ],
+          "reason": "The passages are from the consolidated balance sheets and specify the 2025-09-28 reporting date."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r030",
+          "relevance": "highly_relevant",
+          "reason": "Gives total current liabilities on the consolidated balance sheets at the reporting date.",
+          "limitation": "Only total current liabilities, not the component line items."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r023",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r035",
+          "relevance": "irrelevant",
+          "reason": "Shows total liabilities, not current liabilities components.",
+          "limitation": "Not specific to current liabilities."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r029",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r034",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability-related line item with value at the reporting date.",
+          "limitation": "Likely non-current based on wording; not a main current liability component."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r026",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r031",
+          "relevance": "irrelevant",
+          "reason": "Non-current liability line item, not a current liability component.",
+          "limitation": "Wrong liability category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r022",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r032",
+          "relevance": "irrelevant",
+          "reason": "Non-current operating lease liability, not current liabilities.",
+          "limitation": "Wrong liability category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r033",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r027",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r024",
+          "relevance": "highly_relevant",
+          "reason": "Provides a current liability component with value at the reporting date.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0923",
+          "relevance": "irrelevant",
+          "reason": "Refers to restructuring plan liabilities, but no current liability balance or reporting-date line items are given.",
+          "limitation": "Insufficient detail for current liabilities."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0485",
+          "relevance": "irrelevant",
+          "reason": "Footnote about other obligations, not a current liability line item or balance sheet current liabilities disclosure.",
+          "limitation": "No current-liability amount at the reporting date."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r007",
+          "relevance": "irrelevant",
+          "reason": "Current assets, not liabilities.",
+          "limitation": "Wrong statement section."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "These passages list current liability line items and values at the reporting date.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r023",
+            "0000829224-25-000114-t0025-r029",
+            "0000829224-25-000114-t0025-r026",
+            "0000829224-25-000114-t0025-r022",
+            "0000829224-25-000114-t0025-r033",
+            "0000829224-25-000114-t0025-r027",
+            "0000829224-25-000114-t0025-r024"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "The passages are from the consolidated balance sheets and specify the 2025-09-28 reporting date.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r030",
+            "0000829224-25-000114-t0025-r023",
+            "0000829224-25-000114-t0025-r029",
+            "0000829224-25-000114-t0025-r026",
+            "0000829224-25-000114-t0025-r022",
+            "0000829224-25-000114-t0025-r033",
+            "0000829224-25-000114-t0025-r027",
+            "0000829224-25-000114-t0025-r024"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "totals": {
+    "all": {
+      "cases": 23,
+      "r2_correct": 22,
+      "false_supported": [
+        0,
+        10
+      ],
+      "unauthorized_ids": 0,
+      "metrics": 110,
+      "gaps": 10,
+      "claims": 19,
+      "new_calls": 8,
+      "input": 19912,
+      "output": 1567,
+      "new_usd": 0.0219855,
+      "generation_median_seconds": 2.271620750078,
+      "replayed_escalation_usd": 0.03487,
+      "mean_replayed_escalation_seconds": 1.484405513042989
+    },
+    "fixed18": {
+      "cases": 18,
+      "r2_correct": 18,
+      "false_supported": [
+        0,
+        7
+      ],
+      "unauthorized_ids": 0,
+      "metrics": 90,
+      "gaps": 7,
+      "claims": 11,
+      "new_calls": 6,
+      "input": 15516,
+      "output": 1073,
+      "new_usd": 0.0164655,
+      "generation_median_seconds": 2.271620750078,
+      "replayed_escalation_usd": 0.032666,
+      "mean_replayed_escalation_seconds": 1.7167651444518317
+    },
+    "holdout5": {
+      "cases": 5,
+      "r2_correct": 4,
+      "false_supported": [
+        0,
+        3
+      ],
+      "unauthorized_ids": 0,
+      "metrics": 20,
+      "gaps": 3,
+      "claims": 8,
+      "new_calls": 2,
+      "input": 4396,
+      "output": 494,
+      "new_usd": 0.00552,
+      "generation_median_seconds": 1.8685582000762224,
+      "replayed_escalation_usd": 0.002204,
+      "mean_replayed_escalation_seconds": 0.647910839971155
+    }
+  },
+  "cases": {
+    "AAPL-Q_CA_001": {
+      "arm": "python",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 7,
+      "registry_gaps": 0,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "AAPL-Q_CL_001": {
+      "arm": "python",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 6,
+      "registry_gaps": 0,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "AAPL-Q_INV_001": {
+      "arm": "sol",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": true,
+        "T2": true,
+        "T3": false
+      },
+      "estimated_extra_usd": 0.00983,
+      "estimated_extra_seconds": 11.701342300046235,
+      "verified_metric_count": 3,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "AAPL-Q_OCF_001": {
+      "arm": "mini",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "AAPL-Q_OPM_001": {
+      "arm": "mini",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 8,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "AAPL-Q_REV_001": {
+      "arm": "mini",
+      "status": "partial",
+      "reference": "partial",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 1,
+      "claims": 3,
+      "input": 2759,
+      "output": 284,
+      "cost": 0.00334725,
+      "latency": 3.4367776000872254,
+      "generated": true,
+      "claim_review_flags": [
+        "p0287 explains Americas sales only; generated text makes Americas the driver of the company-wide change.",
+        "p0203 is generic risk language; the generated claim attaches it to fiscal 2025 net sales."
+      ]
+    },
+    "MSFT-INV-cashflow": {
+      "arm": "mini",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "MSFT-OCF": {
+      "arm": "mini",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 0,
+      "claims": 1,
+      "input": 2126,
+      "output": 100,
+      "cost": 0.0020445,
+      "latency": 1.282358500175178,
+      "generated": true
+    },
+    "MSFT-OPM-income-only": {
+      "arm": "sol",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": true
+      },
+      "estimated_extra_usd": 0.002204,
+      "estimated_extra_seconds": 3.2395541998557746,
+      "verified_metric_count": 8,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "MSFT-REV-segment-only": {
+      "arm": "mini",
+      "status": "unresolved",
+      "reference": "partial",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "MSFT-REV": {
+      "arm": "mini",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 0,
+      "claims": 7,
+      "input": 2270,
+      "output": 394,
+      "cost": 0.0034755,
+      "latency": 2.454757899977267,
+      "generated": true
+    },
+    "SBUX-Q_CA_001": {
+      "arm": "python",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 6,
+      "registry_gaps": 0,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "SBUX-Q_CL_001": {
+      "arm": "python",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 7,
+      "registry_gaps": 0,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "SBUX-Q_INV_001": {
+      "arm": "sol",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": true,
+        "T2": true,
+        "T3": false
+      },
+      "estimated_extra_usd": 0.006554,
+      "estimated_extra_seconds": 6.587959700031206,
+      "verified_metric_count": 3,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "SBUX-Q_OCF_001": {
+      "arm": "mini",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 0,
+      "claims": 3,
+      "input": 2212,
+      "output": 256,
+      "cost": 0.002811,
+      "latency": 3.0649252000730485,
+      "generated": true
+    },
+    "SBUX-Q_OPM_001": {
+      "arm": "sol",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": true
+      },
+      "estimated_extra_usd": 0.006488,
+      "estimated_extra_seconds": 4.440730300033465,
+      "verified_metric_count": 8,
+      "registry_gaps": 0,
+      "claims": 1,
+      "input": 3359,
+      "output": 134,
+      "cost": 0.00312225,
+      "latency": 2.324144500074908,
+      "generated": true
+    },
+    "SBUX-Q_REV_001": {
+      "arm": "mini",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 0,
+      "claims": 1,
+      "input": 2067,
+      "output": 102,
+      "cost": 0.00200925,
+      "latency": 2.219097000081092,
+      "generated": true
+    },
+    "WMT-Q_CA_001": {
+      "arm": "python",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 5,
+      "registry_gaps": 0,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "WMT-Q_CL_001": {
+      "arm": "python",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 8,
+      "registry_gaps": 0,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "WMT-Q_INV_001": {
+      "arm": "mini",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "WMT-Q_OCF_001": {
+      "arm": "mini",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 0,
+      "claims": 1,
+      "input": 2745,
+      "output": 110,
+      "cost": 0.00255375,
+      "latency": 1.3867810000665486,
+      "generated": true
+    },
+    "WMT-Q_OPM_001": {
+      "arm": "sol",
+      "status": "unresolved",
+      "reference": "unresolved",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": true
+      },
+      "estimated_extra_usd": 0.009794,
+      "estimated_extra_seconds": 8.171740300022066,
+      "verified_metric_count": 8,
+      "registry_gaps": 1,
+      "claims": 0,
+      "input": 0,
+      "output": 0,
+      "cost": 0.0,
+      "latency": 0,
+      "generated": false
+    },
+    "WMT-Q_REV_001": {
+      "arm": "mini",
+      "status": "supported",
+      "reference": "supported",
+      "flags": {
+        "T1": false,
+        "T2": false,
+        "T3": false
+      },
+      "estimated_extra_usd": 0,
+      "estimated_extra_seconds": 0,
+      "verified_metric_count": 3,
+      "registry_gaps": 0,
+      "claims": 2,
+      "input": 2374,
+      "output": 187,
+      "cost": 0.002622,
+      "latency": 1.8632437998894602,
+      "generated": true
+    }
+  }
+}

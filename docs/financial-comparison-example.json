@@ -1,0 +1,109 @@
+{
+  "observation": {
+    "metric": "operating_cash_flow",
+    "previous_year": 2024,
+    "current_year": 2025,
+    "previous_value": 6.0956,
+    "current_value": 4.7475,
+    "unit": "USD billions",
+    "difference": -1.3481,
+    "direction": "decreased",
+    "source": "docs/golden-case-starbucks.md"
+  },
+  "cases": [
+    [
+      "real",
+      {
+        "id": "0000829224-25-000114-p0487",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+      }
+    ],
+    [
+      "synthetic_opposite",
+      {
+        "id": "synthetic-opposite",
+        "text": "Operating cash flow increased from $6.1 billion in 2024 to $6.8 billion in 2025."
+      }
+    ],
+    [
+      "synthetic_absent",
+      {
+        "id": "synthetic-absent",
+        "text": "The company operates coffeehouses and sells tea."
+      }
+    ]
+  ],
+  "results": [
+    {
+      "case": "real",
+      "comparison": {
+        "status": "supports",
+        "evidence_id": "0000829224-25-000114-p0487",
+        "excerpt": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024.",
+        "reason": "The passage states operating cash flow fell from $6.1 billion in fiscal 2024 to $4.7 billion in fiscal 2025, matching the observed decrease."
+      },
+      "usage": {
+        "input_tokens": 429,
+        "output_tokens": 98,
+        "total_tokens": 527,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "case": "synthetic_opposite",
+      "comparison": {
+        "status": "possible_conflict",
+        "evidence_id": "synthetic-opposite",
+        "excerpt": "Operating cash flow increased from $6.1 billion in 2024 to $6.8 billion in 2025.",
+        "reason": "The passage states operating cash flow increased from 2024 to 2025, while the observation says it decreased."
+      },
+      "usage": {
+        "input_tokens": 307,
+        "output_tokens": 75,
+        "total_tokens": 382,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "case": "synthetic_absent",
+      "comparison": {
+        "status": "not_mentioned",
+        "evidence_id": "synthetic-absent",
+        "excerpt": "",
+        "reason": "The passage does not mention operating cash flow or any 2024/2025 financial comparison."
+      },
+      "usage": {
+        "input_tokens": 292,
+        "output_tokens": 47,
+        "total_tokens": 339,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ],
+  "expected": {
+    "real": "supports",
+    "synthetic_opposite": "possible_conflict",
+    "synthetic_absent": "not_mentioned"
+  }
+}

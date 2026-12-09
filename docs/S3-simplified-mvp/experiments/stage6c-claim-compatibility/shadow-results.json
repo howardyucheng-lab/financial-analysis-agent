@@ -1,0 +1,106 @@
+[
+  {
+    "case": "walmart",
+    "old": "incompatible_cash_flow_or_working_capital",
+    "claim_origin": "simulated fixture, not model output",
+    "claim": {
+      "evidence_id": "0000104169-25-000021-p0443",
+      "target_account": "inventory",
+      "period": "2025-01-31",
+      "accounting_basis": "ending_balance",
+      "explicit_claim": true,
+      "source_quote": "partially offset by increased inventories and receivables related to higher sales growth.",
+      "support_level": "partial",
+      "limitations": [
+        "Grouped with receivables; no separate quantified contribution."
+      ]
+    },
+    "new": {
+      "status": "partial",
+      "issues": [],
+      "semantic_reviewed": false,
+      "evidence_id": "0000104169-25-000021-p0443",
+      "limitations": [
+        "Grouped with receivables; no separate quantified contribution."
+      ]
+    }
+  },
+  {
+    "case": "starbucks_cash_flow",
+    "old": "incompatible_cash_flow_or_working_capital",
+    "claim_origin": "simulated fixture, not model output",
+    "claim": {
+      "evidence_id": "0000829224-25-000114-p0487",
+      "target_account": "inventory",
+      "period": "2025-09-28",
+      "accounting_basis": "cash_flow_adjustment",
+      "explicit_claim": true,
+      "source_quote": "a net increase of $451.2 million in inventories",
+      "support_level": "supported",
+      "limitations": [
+        "Cash-flow adjustment, not a balance-sheet bridge."
+      ]
+    },
+    "new": {
+      "status": "unresolved",
+      "issues": [
+        "accounting_basis_mismatch"
+      ],
+      "semantic_reviewed": false,
+      "evidence_id": "0000829224-25-000114-p0487",
+      "limitations": [
+        "Cash-flow adjustment, not a balance-sheet bridge."
+      ]
+    }
+  },
+  {
+    "case": "policy",
+    "old": "unresolved_no_explicit_balance_causation",
+    "claim_origin": "simulated fixture, not model output",
+    "claim": {
+      "evidence_id": "0000829224-25-000114-p0648",
+      "target_account": "inventory",
+      "period": "2025-09-28",
+      "accounting_basis": "ending_balance",
+      "explicit_claim": false,
+      "source_quote": "Inventories are stated at the lower of cost",
+      "support_level": "context",
+      "limitations": [
+        "Accounting policy rather than a period driver."
+      ]
+    },
+    "new": {
+      "status": "unresolved",
+      "issues": [
+        "no_explicit_claim"
+      ],
+      "semantic_reviewed": false,
+      "evidence_id": "0000829224-25-000114-p0648",
+      "limitations": [
+        "Accounting policy rather than a period driver."
+      ]
+    }
+  },
+  {
+    "case": "simulated_direct",
+    "old": "scope_candidate_requires_source_review",
+    "claim_origin": "simulated fixture, not model output",
+    "claim": {
+      "evidence_id": "demo-1",
+      "target_account": "inventory",
+      "period": "2025-12-31",
+      "accounting_basis": "ending_balance",
+      "explicit_claim": true,
+      "source_quote": "Ending inventory increased due to new store openings.",
+      "support_level": "supported",
+      "limitations": []
+    },
+    "new": {
+      "status": "supported",
+      "issues": [],
+      "semantic_reviewed": true,
+      "evidence_id": "demo-1",
+      "limitations": []
+    }
+  }
+]

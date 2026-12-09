@@ -1,0 +1,453 @@
+{
+  "selected": [
+    "0000104169-25-000021-t0052-r010",
+    "0000104169-25-000021-p0443",
+    "0000104169-25-000021-p0733",
+    "0000104169-25-000021-p0603",
+    "0000104169-25-000021-p0703",
+    "0000104169-25-000021-p0804",
+    "0000104169-25-000021-t0052-r006",
+    "0000104169-25-000021-p0803",
+    "0000104169-25-000021-p0574",
+    "0000104169-25-000021-p0693",
+    "0000104169-25-000021-p0470",
+    "0000104169-25-000021-p0731",
+    "0000104169-25-000021-p0473",
+    "0000104169-25-000021-p0575",
+    "0000104169-25-000021-p0576"
+  ],
+  "r1_verified_rows_retained": [
+    "0000104169-25-000021-t0052-r006",
+    "0000104169-25-000021-t0052-r010"
+  ],
+  "r1_verified_rows_missing": [
+    "0000104169-25-000021-t0052-r007",
+    "0000104169-25-000021-t0052-r008",
+    "0000104169-25-000021-t0052-r009"
+  ],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current asset line items and values at the reporting date.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r010",
+            "0000104169-25-000021-p0443",
+            "0000104169-25-000021-t0052-r006",
+            "0000104169-25-000021-p0575",
+            "0000104169-25-000021-p0576"
+          ],
+          "reason": "Evidence identifies total current assets and one major component, cash and cash equivalents, but does not provide a complete current asset line-item breakdown."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r010",
+            "0000104169-25-000021-p0443",
+            "0000104169-25-000021-t0052-r006",
+            "0000104169-25-000021-p0575",
+            "0000104169-25-000021-p0576"
+          ],
+          "reason": "The evidence refers to January 31, 2025 and includes balance sheet/current asset context, with passages explicitly stating cash and cash equivalents at that date."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current asset line items and values at the reporting date.",
+        "status": "partial",
+        "reason": "Evidence identifies total current assets and one major component, cash and cash equivalents, but does not provide a complete current asset line-item breakdown.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 3.260267899837345,
+  "diagnostics": {
+    "payload": {
+      "question": "What were the main components of current assets at the reporting date?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Total current assets | 2025-01-31: 79458000000 USD"
+        },
+        {
+          "index": 2,
+          "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+        },
+        {
+          "index": 3,
+          "text": "The Company records cash and cash equivalents, restricted cash and short-term borrowings at cost. The carrying values of these instruments approximate their fair value due to their short-term maturities."
+        },
+        {
+          "index": 4,
+          "text": "Intangible assets are recorded in other long-term assets in the Company's Consolidated Balance Sheets. As of January 31, 2025 and 2024, the Company had $4.5 billion and $4.1 billion, respectively, in indefinite-lived intangible assets which primarily consists of acquired trade names. There were no significant impairment charges related to intangible assets for fiscal 2025, 2024 or 2023."
+        },
+        {
+          "index": 5,
+          "text": "The Company's long-term debt, which includes the fair value instruments further discussed in Note 8, consists of the following as of January 31, 2025 and 2024:"
+        },
+        {
+          "index": 6,
+          "text": "Total revenues and long-lived assets, consisting primarily of net property and equipment and lease right-of-use assets, aggregated by the Company's U.S. and non-U.S. operations, are as follows:"
+        },
+        {
+          "index": 7,
+          "text": "Cash and cash equivalents | 2025-01-31: 9037000000 USD"
+        },
+        {
+          "index": 8,
+          "text": "Total assets, depreciation and amortization, and capital expenditures for the Company's segments, as well as for Corporate and support, are as follows:"
+        },
+        {
+          "index": 9,
+          "text": "Cash and Cash Equivalents"
+        },
+        {
+          "index": 10,
+          "text": "The Company's accrued liabilities consist of the following as of January 31, 2025 and 2024:"
+        },
+        {
+          "index": 11,
+          "text": "Material Cash Requirements"
+        },
+        {
+          "index": 12,
+          "text": "The Company did not have any material assets or liabilities resulting in nonrecurring fair value measurements as of January 31, 2025 and January 31, 2024."
+        },
+        {
+          "index": 13,
+          "text": "Capital Resources"
+        },
+        {
+          "index": 14,
+          "text": "The Company considers investments with a maturity when purchased of three months or less to be cash equivalents. All credit card, debit card and electronic transfer transactions that process in less than seven days are classified as cash and cash equivalents. The amounts due from banks for these transactions classified as cash and cash equivalents totaled $2.3 billion and $2.1 billion as of January 31, 2025 and 2024, respectively."
+        },
+        {
+          "index": 15,
+          "text": "The Company's cash balances are held in various locations around the world. Of the Company's $9.0 billion and $9.9 billion in cash and cash equivalents as of January 31, 2025 and January 31, 2024, approximately 62% and 60% were held outside of the U.S., respectively. Cash and cash equivalents held outside of the U.S. are generally utilized to support liquidity needs in the Company's non-U.S. operations."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000104169-25-000021-t0052-r010",
+      "2": "0000104169-25-000021-p0443",
+      "3": "0000104169-25-000021-p0733",
+      "4": "0000104169-25-000021-p0603",
+      "5": "0000104169-25-000021-p0703",
+      "6": "0000104169-25-000021-p0804",
+      "7": "0000104169-25-000021-t0052-r006",
+      "8": "0000104169-25-000021-p0803",
+      "9": "0000104169-25-000021-p0574",
+      "10": "0000104169-25-000021-p0693",
+      "11": "0000104169-25-000021-p0470",
+      "12": "0000104169-25-000021-p0731",
+      "13": "0000104169-25-000021-p0473",
+      "14": "0000104169-25-000021-p0575",
+      "15": "0000104169-25-000021-p0576"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1481,
+      "output_tokens": 639,
+      "total_tokens": 2120,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 639,
+        "prompt_tokens": 1481,
+        "total_tokens": 2120,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWVNO72UJMQ88sBM3B9Riugc1R8",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives total current assets at the reporting date.\",\"limitation\":\"Does not list the component line items.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains current assets composition by citing cash and working capital items at January 31, 2025.\",\"limitation\":\"Mentions only a few components, not the full current asset breakdown.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses valuation of instruments, not current asset components.\",\"limitation\":\"No current asset line items or reporting-date balance sheet detail.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"About intangible assets in other long-term assets, not current assets.\",\"limitation\":\"Outside current assets scope.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Concerns long-term debt.\",\"limitation\":\"Not a current asset disclosure.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"About revenues and long-lived assets.\",\"limitation\":\"No current asset information.\"},\"p7\":{\"relevance\":\"highly_relevant\",\"reason\":\"States cash and cash equivalents balance at January 31, 2025.\",\"limitation\":\"Only one current asset component.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment asset summary, not current asset line items.\",\"limitation\":\"No current asset breakdown.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Heading for cash and cash equivalents section.\",\"limitation\":\"No numerical balance by itself.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Accrued liabilities are liabilities, not current assets.\",\"limitation\":\"Wrong side of balance sheet.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Material cash requirements section title only.\",\"limitation\":\"No current asset detail.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Fair value measurements disclosure, not current assets.\",\"limitation\":\"No current asset line items.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Capital resources heading only.\",\"limitation\":\"No current asset detail.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Defines and includes amounts due from banks within cash and cash equivalents at January 31, 2025.\",\"limitation\":\"Still only supports the cash-equivalent component.\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Restates cash and cash equivalents balance and reporting date.\",\"limitation\":\"Only cash and cash equivalents, not full current assets.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"partial\",\"evidence_indices\":[1,2,7,14,15],\"reason\":\"Evidence identifies total current assets and one major component, cash and cash equivalents, but does not provide a complete current asset line-item breakdown.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,2,7,14,15],\"reason\":\"The evidence refers to January 31, 2025 and includes balance sheet/current asset context, with passages explicitly stating cash and cash equivalents at that date.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Gives total current assets at the reporting date.",
+          "limitation": "Does not list the component line items."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "Explains current assets composition by citing cash and working capital items at January 31, 2025.",
+          "limitation": "Mentions only a few components, not the full current asset breakdown."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Discusses valuation of instruments, not current asset components.",
+          "limitation": "No current asset line items or reporting-date balance sheet detail."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "About intangible assets in other long-term assets, not current assets.",
+          "limitation": "Outside current assets scope."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "Concerns long-term debt.",
+          "limitation": "Not a current asset disclosure."
+        },
+        "p6": {
+          "relevance": "irrelevant",
+          "reason": "About revenues and long-lived assets.",
+          "limitation": "No current asset information."
+        },
+        "p7": {
+          "relevance": "highly_relevant",
+          "reason": "States cash and cash equivalents balance at January 31, 2025.",
+          "limitation": "Only one current asset component."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Segment asset summary, not current asset line items.",
+          "limitation": "No current asset breakdown."
+        },
+        "p9": {
+          "relevance": "context",
+          "reason": "Heading for cash and cash equivalents section.",
+          "limitation": "No numerical balance by itself."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Accrued liabilities are liabilities, not current assets.",
+          "limitation": "Wrong side of balance sheet."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "Material cash requirements section title only.",
+          "limitation": "No current asset detail."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Fair value measurements disclosure, not current assets.",
+          "limitation": "No current asset line items."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Capital resources heading only.",
+          "limitation": "No current asset detail."
+        },
+        "p14": {
+          "relevance": "context",
+          "reason": "Defines and includes amounts due from banks within cash and cash equivalents at January 31, 2025.",
+          "limitation": "Still only supports the cash-equivalent component."
+        },
+        "p15": {
+          "relevance": "highly_relevant",
+          "reason": "Restates cash and cash equivalents balance and reporting date.",
+          "limitation": "Only cash and cash equivalents, not full current assets."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "evidence_indices": [
+            1,
+            2,
+            7,
+            14,
+            15
+          ],
+          "reason": "Evidence identifies total current assets and one major component, cash and cash equivalents, but does not provide a complete current asset line-item breakdown."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            2,
+            7,
+            14,
+            15
+          ],
+          "reason": "The evidence refers to January 31, 2025 and includes balance sheet/current asset context, with passages explicitly stating cash and cash equivalents at that date."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r010",
+          "relevance": "highly_relevant",
+          "reason": "Gives total current assets at the reporting date.",
+          "limitation": "Does not list the component line items."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0443",
+          "relevance": "highly_relevant",
+          "reason": "Explains current assets composition by citing cash and working capital items at January 31, 2025.",
+          "limitation": "Mentions only a few components, not the full current asset breakdown."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0733",
+          "relevance": "irrelevant",
+          "reason": "Discusses valuation of instruments, not current asset components.",
+          "limitation": "No current asset line items or reporting-date balance sheet detail."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0603",
+          "relevance": "irrelevant",
+          "reason": "About intangible assets in other long-term assets, not current assets.",
+          "limitation": "Outside current assets scope."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0703",
+          "relevance": "irrelevant",
+          "reason": "Concerns long-term debt.",
+          "limitation": "Not a current asset disclosure."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0804",
+          "relevance": "irrelevant",
+          "reason": "About revenues and long-lived assets.",
+          "limitation": "No current asset information."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r006",
+          "relevance": "highly_relevant",
+          "reason": "States cash and cash equivalents balance at January 31, 2025.",
+          "limitation": "Only one current asset component."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0803",
+          "relevance": "irrelevant",
+          "reason": "Segment asset summary, not current asset line items.",
+          "limitation": "No current asset breakdown."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0574",
+          "relevance": "context",
+          "reason": "Heading for cash and cash equivalents section.",
+          "limitation": "No numerical balance by itself."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0693",
+          "relevance": "irrelevant",
+          "reason": "Accrued liabilities are liabilities, not current assets.",
+          "limitation": "Wrong side of balance sheet."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0470",
+          "relevance": "irrelevant",
+          "reason": "Material cash requirements section title only.",
+          "limitation": "No current asset detail."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0731",
+          "relevance": "irrelevant",
+          "reason": "Fair value measurements disclosure, not current assets.",
+          "limitation": "No current asset line items."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0473",
+          "relevance": "irrelevant",
+          "reason": "Capital resources heading only.",
+          "limitation": "No current asset detail."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0575",
+          "relevance": "context",
+          "reason": "Defines and includes amounts due from banks within cash and cash equivalents at January 31, 2025.",
+          "limitation": "Still only supports the cash-equivalent component."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0576",
+          "relevance": "highly_relevant",
+          "reason": "Restates cash and cash equivalents balance and reporting date.",
+          "limitation": "Only cash and cash equivalents, not full current assets."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "partial",
+          "reason": "Evidence identifies total current assets and one major component, cash and cash equivalents, but does not provide a complete current asset line-item breakdown.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r010",
+            "0000104169-25-000021-p0443",
+            "0000104169-25-000021-t0052-r006",
+            "0000104169-25-000021-p0575",
+            "0000104169-25-000021-p0576"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "The evidence refers to January 31, 2025 and includes balance sheet/current asset context, with passages explicitly stating cash and cash equivalents at that date.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r010",
+            "0000104169-25-000021-p0443",
+            "0000104169-25-000021-t0052-r006",
+            "0000104169-25-000021-p0575",
+            "0000104169-25-000021-p0576"
+          ]
+        }
+      ]
+    }
+  }
+}

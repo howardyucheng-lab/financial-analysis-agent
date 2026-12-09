@@ -1,0 +1,110 @@
+{
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Quote the minimal sufficient exact continuous source span. It may be a\ncomplete sentence or multiple consecutive sentences. Preserve the subject, financial\nmeasure, causal relationship, direction, grouped objects, material offsets and\nqualifiers needed for the assessment. Do not truncate the cause or the offset.\nIf a sentence starts with an antecedent such as \"the change\", include the immediately\npreceding sentence when needed to identify the measure and period. Do not stitch\nnoncontiguous text. Prefer one sufficient span over fragments from the same span. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. For the\nrequirement, cite direct or partial links only. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.",
+  "payload": {
+    "question": "Identify management disclosures explaining the FY2025 consolidated revenue change, including the relevant drivers.",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures explaining the FY2025 consolidated revenue change, including the relevant drivers."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "",
+        "text": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising."
+      },
+      {
+        "index": 2,
+        "section": "",
+        "text": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024."
+      }
+    ]
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct management disclosure of consolidated revenue change and segment drivers for FY2025.\",\"limitation\":\"The passage gives the overall revenue increase and broad segment drivers, but not a full reconciliation or additional company-wide detail.\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Provides a more granular driver for one segment's revenue growth, which helps explain part of the consolidated revenue change.\",\"limitation\":\"Segment-specific detail only; it does not by itself state the consolidated revenue change.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,2],\"reason\":\"Management explains the FY2025 consolidated revenue increase and identifies segment drivers, with added detail for Microsoft 365 Commercial revenue growth.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"net_sales\",\"role\":\"direct\",\"source_quote\":\"Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising.\",\"limitation\":\"Broad consolidated revenue explanation; does not provide detailed segment-level quantification beyond the stated drivers.\"},{\"requirement_id\":\"R2\",\"evidence_index\":2,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.\",\"limitation\":\"Granular explanation of one revenue component; not the consolidated FY2025 revenue change.\"}]}",
+  "usage": {
+    "input_tokens": 911,
+    "output_tokens": 429,
+    "total_tokens": 1340,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 429,
+      "prompt_tokens": 911,
+      "total_tokens": 1340,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-ErFh1qTlrwp12qtpEHYmlJPYRik4I",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "Direct management disclosure of consolidated revenue change and segment drivers for FY2025.",
+        "limitation": "The passage gives the overall revenue increase and broad segment drivers, but not a full reconciliation or additional company-wide detail."
+      },
+      "p2": {
+        "relevance": "context",
+        "reason": "Provides a more granular driver for one segment's revenue growth, which helps explain part of the consolidated revenue change.",
+        "limitation": "Segment-specific detail only; it does not by itself state the consolidated revenue change."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          1,
+          2
+        ],
+        "reason": "Management explains the FY2025 consolidated revenue increase and identifies segment drivers, with added detail for Microsoft 365 Commercial revenue growth."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "net_sales",
+        "role": "direct",
+        "source_quote": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising.",
+        "limitation": "Broad consolidated revenue explanation; does not provide detailed segment-level quantification beyond the stated drivers."
+      },
+      {
+        "requirement_id": "R2",
+        "evidence_index": 2,
+        "source_basis": "net_sales",
+        "role": "partial",
+        "source_quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "limitation": "Granular explanation of one revenue component; not the consolidated FY2025 revenue change."
+      }
+    ]
+  },
+  "seconds": 4.605663599912077
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Et46LtHMqyYySelyDNnhVkPQPbRdG",
+  "object": "chat.completion",
+  "created": 1796792513,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target_basis\": \"consolidated_net_income\",\n  \"status\": \"unresolved\",\n  \"claims\": [\n    {\n      \"index\": 12,\n      \"basis\": \"adjusted_eps\",\n      \"quote\": \"Adjusted EPS decreased in 2025, driven by operating declines, higher interest and other expense, higher income taxes and lower benefit plan non-service income, partially offset by fewer shares outstanding, favorable currency-related items and the impact from an acquisition.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"Management explains the year-over-year decline in non-GAAP adjusted EPS, not the change in consolidated net income. The explanation includes a share-count effect that does not explain net income.\"\n    },\n    {\n      \"index\": 6,\n      \"basis\": \"aoci_reclassifications_to_net_earnings\",\n      \"quote\": \"Amounts reclassified from accumulated other comprehensive earnings/(losses) to net earnings (net of tax) were net losses of $411 million in 2025, $21 million in 2024 and $84 million in 2023.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The note quantifies reclassifications into net earnings for both comparison years but does not identify their change as a driver of the overall change in consolidated net income.\"\n    }\n  ],\n  \"reason\": \"The supplied passages do not provide a management explanation of why consolidated net income changed from 2024 to 2025.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2082,
+    "completion_tokens": 459,
+    "total_tokens": 2541,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2079,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 130,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

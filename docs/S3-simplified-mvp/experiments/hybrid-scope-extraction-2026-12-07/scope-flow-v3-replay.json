@@ -1,0 +1,82 @@
+{
+  "names": [
+    {
+      "name": "Machinery, Power & Energy",
+      "origins": [
+        "section_path",
+        "section_path",
+        "section_path"
+      ]
+    },
+    {
+      "name": "Financial Products",
+      "origins": [
+        "section_path"
+      ]
+    }
+  ],
+  "batch": {
+    "decisions": [
+      {
+        "name": "Machinery, Power & Energy",
+        "action": "known",
+        "status": "provisional"
+      },
+      {
+        "name": "Financial Products",
+        "action": "batch",
+        "status": "unknown"
+      }
+    ],
+    "requests": [
+      {
+        "scope_name": "Financial Products",
+        "candidate_ids": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "candidate_map": [
+      {
+        "candidate_id": "c1",
+        "text": "Machinery, Power & Energy (MP&E) – We define MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products. MP&E's information relates to the design, manufacturing and marketing of our products.",
+        "accession": "0000018230-26-000008",
+        "location": "id:f-476-1/event:3"
+      },
+      {
+        "candidate_id": "c2",
+        "text": "Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services). Financial Products’ information relates to the financing to customers and dealers for the purchase and lease of Caterpillar and other equipment.",
+        "accession": "0000018230-26-000008",
+        "location": "id:f-476-1/event:4"
+      },
+      {
+        "candidate_id": "c3",
+        "text": "Machinery, Power & Energy (MP&E) – We define MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products. MP&E's information relates to the design, manufacturing and marketing of our products.",
+        "accession": "0000018230-26-000008",
+        "location": "chunk:0000018230-26-000008-live-p0470"
+      }
+    ]
+  },
+  "authorization": [
+    {
+      "id": "0000018230-26-000008-live-p0342",
+      "role": null,
+      "reason": "different_financial_scope"
+    },
+    {
+      "id": "0000018230-26-000008-live-p0323",
+      "role": "direct",
+      "reason": "explicit_consolidated"
+    }
+  ],
+  "mini_schema_fields": [
+    "passages",
+    "requirement_evaluations",
+    "links",
+    "scope_names"
+  ],
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Quote the minimal sufficient exact continuous source span. It may be a\ncomplete sentence or multiple consecutive sentences. Preserve the subject, financial\nmeasure, causal relationship, direction, grouped objects, material offsets and\nqualifiers needed for the assessment. Do not truncate the cause or the offset.\nIf a sentence starts with an antecedent such as \"the change\", include the immediately\npreceding sentence when needed to identify the measure and period. Do not stitch\nnoncontiguous text. Prefer one sufficient span over fragments from the same span. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. For the\nrequirement, cite direct or partial links only. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.\nList explicit financial scope names appearing in passages or section paths in scope_names; do not infer unstated names. Use [] if none.",
+  "basis_period": "existing controls are not rerun by this offline adapter; no production changes"
+}

@@ -1,0 +1,1261 @@
+{
+  "review_version": "stage2-requirement-review-1",
+  "status": "provisional",
+  "method": "manual source/requirement review of saved Stage 1 Top 15. No LLM call.",
+  "questions": {
+    "Q_CA_001": {
+      "requirements": {
+        "R1": {
+          "description": "Current period primary current asset/liability accounts and total, using the original consolidated balance sheet.",
+          "required_evidence_ids": [
+            "0000829224-25-000114-t0025-r005",
+            "0000829224-25-000114-t0025-r006",
+            "0000829224-25-000114-t0025-r007",
+            "0000829224-25-000114-t0025-r008",
+            "0000829224-25-000114-t0025-r009",
+            "0000829224-25-000114-t0025-r010"
+          ]
+        },
+        "R2": {
+          "description": "Confirm consolidated balance sheet and reporting date.",
+          "source_id": "0000829224-25-000114-t0025-r010"
+        }
+      },
+      "strategies": {
+        "A": {
+          "R1": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r005",
+                "final_rank": 4,
+                "similarity_score": 0.6042575512692578,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Cash and cash equivalents: period ended 2025-09-28: 3,219.8 USD millions; period ended 2024-09-29: 3,286.2 USD millions",
+                "row_label": "Cash and cash equivalents",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "3,219.8",
+                  "2024-09-29": "3,286.2"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r006",
+                "final_rank": 6,
+                "similarity_score": 0.5901539423614649,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Short-term investments: period ended 2025-09-28: 247.2 USD millions; period ended 2024-09-29: 257.0 USD millions",
+                "row_label": "Short-term investments",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "247.2",
+                  "2024-09-29": "257.0"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r007",
+                "final_rank": 5,
+                "similarity_score": 0.5959659607350823,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions",
+                "row_label": "Accounts receivable, net",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,277.5",
+                  "2024-09-29": "1,213.8"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r008",
+                "final_rank": 13,
+                "similarity_score": 0.5617995523674425,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Inventories: period ended 2025-09-28: 2,185.6 USD millions; period ended 2024-09-29: 1,777.3 USD millions",
+                "row_label": "Inventories",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,185.6",
+                  "2024-09-29": "1,777.3"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r009",
+                "final_rank": 7,
+                "similarity_score": 0.5882643600953195,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Prepaid expenses and other current assets: period ended 2025-09-28: 452.2 USD millions; period ended 2024-09-29: 313.1 USD millions",
+                "row_label": "Prepaid expenses and other current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "452.2",
+                  "2024-09-29": "313.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [],
+            "gap": null
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "gap": null
+          }
+        },
+        "T1": {
+          "R1": {
+            "coverage": "partial",
+            "regression_status": "Confirmed Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r005",
+                "final_rank": 4,
+                "similarity_score": 0.6042575512692578,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Cash and cash equivalents: period ended 2025-09-28: 3,219.8 USD millions; period ended 2024-09-29: 3,286.2 USD millions",
+                "row_label": "Cash and cash equivalents",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "3,219.8",
+                  "2024-09-29": "3,286.2"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r006",
+                "final_rank": 6,
+                "similarity_score": 0.5901539423614649,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Short-term investments: period ended 2025-09-28: 247.2 USD millions; period ended 2024-09-29: 257.0 USD millions",
+                "row_label": "Short-term investments",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "247.2",
+                  "2024-09-29": "257.0"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r007",
+                "final_rank": 5,
+                "similarity_score": 0.5959659607350823,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions",
+                "row_label": "Accounts receivable, net",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,277.5",
+                  "2024-09-29": "1,213.8"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r009",
+                "final_rank": 7,
+                "similarity_score": 0.5882643600953195,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Prepaid expenses and other current assets: period ended 2025-09-28: 452.2 USD millions; period ended 2024-09-29: 313.1 USD millions",
+                "row_label": "Prepaid expenses and other current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "452.2",
+                  "2024-09-29": "313.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "gap": "Top 15 lacks the identified original balance-sheet line item(s)."
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "gap": null
+          }
+        },
+        "T2": {
+          "R1": {
+            "coverage": "partial",
+            "regression_status": "Confirmed Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r005",
+                "final_rank": 4,
+                "similarity_score": 0.6042575512692578,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Cash and cash equivalents: period ended 2025-09-28: 3,219.8 USD millions; period ended 2024-09-29: 3,286.2 USD millions",
+                "row_label": "Cash and cash equivalents",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "3,219.8",
+                  "2024-09-29": "3,286.2"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r006",
+                "final_rank": 6,
+                "similarity_score": 0.5901539423614649,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Short-term investments: period ended 2025-09-28: 247.2 USD millions; period ended 2024-09-29: 257.0 USD millions",
+                "row_label": "Short-term investments",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "247.2",
+                  "2024-09-29": "257.0"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r007",
+                "final_rank": 5,
+                "similarity_score": 0.5959659607350823,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions",
+                "row_label": "Accounts receivable, net",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,277.5",
+                  "2024-09-29": "1,213.8"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r009",
+                "final_rank": 7,
+                "similarity_score": 0.5882643600953195,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Prepaid expenses and other current assets: period ended 2025-09-28: 452.2 USD millions; period ended 2024-09-29: 313.1 USD millions",
+                "row_label": "Prepaid expenses and other current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "452.2",
+                  "2024-09-29": "313.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "gap": "Top 15 lacks the identified original balance-sheet line item(s)."
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "gap": null
+          }
+        },
+        "T3": {
+          "R1": {
+            "coverage": "partial",
+            "regression_status": "Confirmed Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r005",
+                "final_rank": 4,
+                "similarity_score": 0.6042575512692578,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Cash and cash equivalents: period ended 2025-09-28: 3,219.8 USD millions; period ended 2024-09-29: 3,286.2 USD millions",
+                "row_label": "Cash and cash equivalents",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "3,219.8",
+                  "2024-09-29": "3,286.2"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r007",
+                "final_rank": 5,
+                "similarity_score": 0.5959659607350823,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions",
+                "row_label": "Accounts receivable, net",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,277.5",
+                  "2024-09-29": "1,213.8"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [
+              "0000829224-25-000114-t0025-r006",
+              "0000829224-25-000114-t0025-r008",
+              "0000829224-25-000114-t0025-r009"
+            ],
+            "gap": "Top 15 lacks the identified original balance-sheet line item(s)."
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r010",
+                "final_rank": 1,
+                "similarity_score": 0.6289073867588366,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions",
+                "row_label": "Total current assets",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "7,382.3",
+                  "2024-09-29": "6,847.4"
+                }
+              }
+            ],
+            "gap": null
+          }
+        }
+      }
+    },
+    "Q_CL_001": {
+      "requirements": {
+        "R1": {
+          "description": "Current period primary current asset/liability accounts and total, using the original consolidated balance sheet.",
+          "required_evidence_ids": [
+            "0000829224-25-000114-t0025-r022",
+            "0000829224-25-000114-t0025-r023",
+            "0000829224-25-000114-t0025-r024",
+            "0000829224-25-000114-t0025-r026",
+            "0000829224-25-000114-t0025-r027",
+            "0000829224-25-000114-t0025-r029",
+            "0000829224-25-000114-t0025-r030"
+          ]
+        },
+        "R2": {
+          "description": "Confirm consolidated balance sheet and reporting date.",
+          "source_id": "0000829224-25-000114-t0025-r030"
+        }
+      },
+      "strategies": {
+        "A": {
+          "R1": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r022",
+                "final_rank": 8,
+                "similarity_score": 0.611512162577711,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accounts payable: period ended 2025-09-28: 1,852.8 USD millions; period ended 2024-09-29: 1,595.5 USD millions",
+                "row_label": "Accounts payable",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,852.8",
+                  "2024-09-29": "1,595.5"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r023",
+                "final_rank": 2,
+                "similarity_score": 0.6381241960976813,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued liabilities: period ended 2025-09-28: 2,359.7 USD millions; period ended 2024-09-29: 2,194.7 USD millions",
+                "row_label": "Accrued liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,359.7",
+                  "2024-09-29": "2,194.7"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r024",
+                "final_rank": 12,
+                "similarity_score": 0.5751885428495038,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued payroll and benefits: period ended 2025-09-28: 1,093.9 USD millions; period ended 2024-09-29: 786.6 USD millions",
+                "row_label": "Accrued payroll and benefits",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,093.9",
+                  "2024-09-29": "786.6"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r026",
+                "final_rank": 6,
+                "similarity_score": 0.6208920018162924,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of operating lease liability: period ended 2025-09-28: 1,564.5 USD millions; period ended 2024-09-29: 1,463.1 USD millions",
+                "row_label": "Current portion of operating lease liability",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,564.5",
+                  "2024-09-29": "1,463.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r027",
+                "final_rank": 11,
+                "similarity_score": 0.5834401262481693,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Stored value card liability and current portion of deferred revenue: period ended 2025-09-28: 1,840.6 USD millions; period ended 2024-09-29: 1,781.2 USD millions",
+                "row_label": "Stored value card liability and current portion of deferred revenue",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,840.6",
+                  "2024-09-29": "1,781.2"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r029",
+                "final_rank": 4,
+                "similarity_score": 0.6267413006339874,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of long-term debt: period ended 2025-09-28: 1,498.9 USD millions; period ended 2024-09-29: 1,248.9 USD millions",
+                "row_label": "Current portion of long-term debt",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,498.9",
+                  "2024-09-29": "1,248.9"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [],
+            "gap": null
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "gap": null
+          }
+        },
+        "T1": {
+          "R1": {
+            "coverage": "partial",
+            "regression_status": "Confirmed Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r022",
+                "final_rank": 8,
+                "similarity_score": 0.611512162577711,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accounts payable: period ended 2025-09-28: 1,852.8 USD millions; period ended 2024-09-29: 1,595.5 USD millions",
+                "row_label": "Accounts payable",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,852.8",
+                  "2024-09-29": "1,595.5"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r023",
+                "final_rank": 2,
+                "similarity_score": 0.6381241960976813,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued liabilities: period ended 2025-09-28: 2,359.7 USD millions; period ended 2024-09-29: 2,194.7 USD millions",
+                "row_label": "Accrued liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,359.7",
+                  "2024-09-29": "2,194.7"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r026",
+                "final_rank": 6,
+                "similarity_score": 0.6208920018162924,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of operating lease liability: period ended 2025-09-28: 1,564.5 USD millions; period ended 2024-09-29: 1,463.1 USD millions",
+                "row_label": "Current portion of operating lease liability",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,564.5",
+                  "2024-09-29": "1,463.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r029",
+                "final_rank": 4,
+                "similarity_score": 0.6267413006339874,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of long-term debt: period ended 2025-09-28: 1,498.9 USD millions; period ended 2024-09-29: 1,248.9 USD millions",
+                "row_label": "Current portion of long-term debt",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,498.9",
+                  "2024-09-29": "1,248.9"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [
+              "0000829224-25-000114-t0025-r024",
+              "0000829224-25-000114-t0025-r027"
+            ],
+            "gap": "Top 15 lacks the identified original balance-sheet line item(s)."
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "gap": null
+          }
+        },
+        "T2": {
+          "R1": {
+            "coverage": "partial",
+            "regression_status": "Confirmed Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r023",
+                "final_rank": 2,
+                "similarity_score": 0.6381241960976813,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued liabilities: period ended 2025-09-28: 2,359.7 USD millions; period ended 2024-09-29: 2,194.7 USD millions",
+                "row_label": "Accrued liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,359.7",
+                  "2024-09-29": "2,194.7"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r026",
+                "final_rank": 6,
+                "similarity_score": 0.6208920018162924,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of operating lease liability: period ended 2025-09-28: 1,564.5 USD millions; period ended 2024-09-29: 1,463.1 USD millions",
+                "row_label": "Current portion of operating lease liability",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,564.5",
+                  "2024-09-29": "1,463.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r029",
+                "final_rank": 4,
+                "similarity_score": 0.6267413006339874,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of long-term debt: period ended 2025-09-28: 1,498.9 USD millions; period ended 2024-09-29: 1,248.9 USD millions",
+                "row_label": "Current portion of long-term debt",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,498.9",
+                  "2024-09-29": "1,248.9"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [
+              "0000829224-25-000114-t0025-r022",
+              "0000829224-25-000114-t0025-r024",
+              "0000829224-25-000114-t0025-r027"
+            ],
+            "gap": "Top 15 lacks the identified original balance-sheet line item(s)."
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "gap": null
+          }
+        },
+        "T3": {
+          "R1": {
+            "coverage": "partial",
+            "regression_status": "Confirmed Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r023",
+                "final_rank": 2,
+                "similarity_score": 0.6381241960976813,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Accrued liabilities: period ended 2025-09-28: 2,359.7 USD millions; period ended 2024-09-29: 2,194.7 USD millions",
+                "row_label": "Accrued liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,359.7",
+                  "2024-09-29": "2,194.7"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r029",
+                "final_rank": 4,
+                "similarity_score": 0.6267413006339874,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Current portion of long-term debt: period ended 2025-09-28: 1,498.9 USD millions; period ended 2024-09-29: 1,248.9 USD millions",
+                "row_label": "Current portion of long-term debt",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,498.9",
+                  "2024-09-29": "1,248.9"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "missing_required_evidence_ids": [
+              "0000829224-25-000114-t0025-r022",
+              "0000829224-25-000114-t0025-r024",
+              "0000829224-25-000114-t0025-r026",
+              "0000829224-25-000114-t0025-r027"
+            ],
+            "gap": "Top 15 lacks the identified original balance-sheet line item(s)."
+          },
+          "R2": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0025-r030",
+                "final_rank": 1,
+                "similarity_score": 0.644208628114214,
+                "text": "CONSOLIDATED BALANCE SHEETS. Current liabilities. Total current liabilities: period ended 2025-09-28: 10,210.4 USD millions; period ended 2024-09-29: 9,070.0 USD millions",
+                "row_label": "Total current liabilities",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "10,210.4",
+                  "2024-09-29": "9,070.0"
+                }
+              }
+            ],
+            "gap": null
+          }
+        }
+      }
+    },
+    "Q_NPM_001": {
+      "requirements": {
+        "R1": {
+          "description": "Verified consolidated revenue, net income and Python-calculated net margins for both periods."
+        },
+        "R2": {
+          "description": "Question Bank requires evidence specifically addressing net margin or its calculation inputs; operating-margin-only evidence is insufficient."
+        }
+      },
+      "python_calculation": {
+        "metric_id": "net_margin",
+        "formula": "net_income_attributable_to_company / consolidated_revenue",
+        "periods": {
+          "2024": {
+            "net_income_usd_millions": 3760.9,
+            "revenue_usd_millions": 36176.2,
+            "net_margin": 0.10396061498996578
+          },
+          "2025": {
+            "net_income_usd_millions": 1856.4,
+            "revenue_usd_millions": 37184.4,
+            "net_margin": 0.04992416174524801
+          }
+        },
+        "change_percentage_points": -5.4036453244717775,
+        "source_facts": [
+          {
+            "evidence_id": "0000829224-25-000114-t0023-r007",
+            "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Total net revenues: period ended 2025-09-28: 37,184.4 USD millions; period ended 2024-09-29: 36,176.2 USD millions; period ended 2023-10-01: 35,975.6 USD millions"
+          },
+          {
+            "evidence_id": "0000829224-25-000114-t0023-r027",
+            "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Net earnings attributable to Starbucks: period ended 2025-09-28: 1,856.4 USD millions; period ended 2024-09-29: 3,760.9 USD millions; period ended 2023-10-01: 4,124.5 USD millions"
+          }
+        ],
+        "note": "Calculation independently reproduces the existing Python metric using source facts. These source rows are outside Stage 1 Top 15."
+      },
+      "strategies": {
+        "A": {
+          "R1": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "support": "Shared Python calculation and source facts accepted by the project developer."
+          },
+          "R2": {
+            "coverage": "partial",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r012",
+                "final_rank": 10,
+                "similarity_score": 0.45651327643117395,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. General and administrative expenses: period ended 2025-09-28: 2,617.2 USD millions; period ended 2024-09-29: 2,523.3 USD millions; period ended 2023-10-01: 2,441.3 USD millions",
+                "row_label": "General and administrative expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,617.2",
+                  "2024-09-29": "2,523.3",
+                  "2023-10-01": "2,441.3"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r022",
+                "final_rank": 12,
+                "similarity_score": 0.4549771995385019,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Interest expense: period ended 2025-09-28: -542.6 USD millions; period ended 2024-09-29: -562.0 USD millions; period ended 2023-10-01: -550.1 USD millions",
+                "row_label": "Interest expense",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "-542.6",
+                  "2024-09-29": "-562.0",
+                  "2023-10-01": "-550.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r008",
+                "final_rank": 13,
+                "similarity_score": 0.45466205388228004,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Product and distribution costs: period ended 2025-09-28: 11,658.2 USD millions; period ended 2024-09-29: 11,180.6 USD millions; period ended 2023-10-01: 11,409.1 USD millions",
+                "row_label": "Product and distribution costs",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "11,658.2",
+                  "2024-09-29": "11,180.6",
+                  "2023-10-01": "11,409.1"
+                }
+              }
+            ],
+            "gap": "Only some calculation-input disclosures are in Top 15. Consolidated revenue r007 and attributable net earnings r027 are absent, and no direct consolidated net-margin explanation was identified. p0431 is not counted as necessary evidence."
+          }
+        },
+        "T1": {
+          "R1": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "support": "Shared Python calculation and source facts accepted by the project developer."
+          },
+          "R2": {
+            "coverage": "partial",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r012",
+                "final_rank": 6,
+                "similarity_score": 0.45651327643117395,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. General and administrative expenses: period ended 2025-09-28: 2,617.2 USD millions; period ended 2024-09-29: 2,523.3 USD millions; period ended 2023-10-01: 2,441.3 USD millions",
+                "row_label": "General and administrative expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,617.2",
+                  "2024-09-29": "2,523.3",
+                  "2023-10-01": "2,441.3"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r022",
+                "final_rank": 7,
+                "similarity_score": 0.4549771995385019,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Interest expense: period ended 2025-09-28: -542.6 USD millions; period ended 2024-09-29: -562.0 USD millions; period ended 2023-10-01: -550.1 USD millions",
+                "row_label": "Interest expense",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "-542.6",
+                  "2024-09-29": "-562.0",
+                  "2023-10-01": "-550.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r008",
+                "final_rank": 8,
+                "similarity_score": 0.45466205388228004,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Product and distribution costs: period ended 2025-09-28: 11,658.2 USD millions; period ended 2024-09-29: 11,180.6 USD millions; period ended 2023-10-01: 11,409.1 USD millions",
+                "row_label": "Product and distribution costs",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "11,658.2",
+                  "2024-09-29": "11,180.6",
+                  "2023-10-01": "11,409.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r017",
+                "final_rank": 9,
+                "similarity_score": 0.45304457140083687,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Operating income: period ended 2025-09-28: 2,936.6 USD millions; period ended 2024-09-29: 5,408.8 USD millions; period ended 2023-10-01: 5,870.8 USD millions",
+                "row_label": "Operating income",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,936.6",
+                  "2024-09-29": "5,408.8",
+                  "2023-10-01": "5,870.8"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r010",
+                "final_rank": 10,
+                "similarity_score": 0.4481956852643097,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Other operating expenses: period ended 2025-09-28: 584.6 USD millions; period ended 2024-09-29: 565.6 USD millions; period ended 2023-10-01: 539.4 USD millions",
+                "row_label": "Other operating expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "584.6",
+                  "2024-09-29": "565.6",
+                  "2023-10-01": "539.4"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r009",
+                "final_rank": 14,
+                "similarity_score": 0.4436462302930439,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Store operating expenses: period ended 2025-09-28: 17,058.9 USD millions; period ended 2024-09-29: 15,286.5 USD millions; period ended 2023-10-01: 14,720.3 USD millions",
+                "row_label": "Store operating expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "17,058.9",
+                  "2024-09-29": "15,286.5",
+                  "2023-10-01": "14,720.3"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r014",
+                "final_rank": 15,
+                "similarity_score": 0.44164002617873643,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Total operating expenses: period ended 2025-09-28: 34,495.6 USD millions; period ended 2024-09-29: 31,068.6 USD millions; period ended 2023-10-01: 30,494.5 USD millions",
+                "row_label": "Total operating expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "34,495.6",
+                  "2024-09-29": "31,068.6",
+                  "2023-10-01": "30,494.5"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r025",
+                "final_rank": 12,
+                "similarity_score": 0.44551616849119546,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Net earnings including noncontrolling interests: period ended 2025-09-28: 1,856.7 USD millions; period ended 2024-09-29: 3,762.3 USD millions; period ended 2023-10-01: 4,124.7 USD millions",
+                "row_label": "Net earnings including noncontrolling interests",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,856.7",
+                  "2024-09-29": "3,762.3",
+                  "2023-10-01": "4,124.7"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r026",
+                "final_rank": 13,
+                "similarity_score": 0.44476588764281894,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Net earnings attributable to noncontrolling interests: period ended 2025-09-28: 0.3 USD millions; period ended 2024-09-29: 1.4 USD millions; period ended 2023-10-01: 0.2 USD millions",
+                "row_label": "Net earnings attributable to noncontrolling interests",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "0.3",
+                  "2024-09-29": "1.4",
+                  "2023-10-01": "0.2"
+                }
+              }
+            ],
+            "gap": "Only some calculation-input disclosures are in Top 15. Consolidated revenue r007 and attributable net earnings r027 are absent, and no direct consolidated net-margin explanation was identified. p0431 is not counted as necessary evidence."
+          }
+        },
+        "T2": {
+          "R1": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "support": "Shared Python calculation and source facts accepted by the project developer."
+          },
+          "R2": {
+            "coverage": "partial",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r012",
+                "final_rank": 9,
+                "similarity_score": 0.45651327643117395,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. General and administrative expenses: period ended 2025-09-28: 2,617.2 USD millions; period ended 2024-09-29: 2,523.3 USD millions; period ended 2023-10-01: 2,441.3 USD millions",
+                "row_label": "General and administrative expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,617.2",
+                  "2024-09-29": "2,523.3",
+                  "2023-10-01": "2,441.3"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r022",
+                "final_rank": 10,
+                "similarity_score": 0.4549771995385019,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Interest expense: period ended 2025-09-28: -542.6 USD millions; period ended 2024-09-29: -562.0 USD millions; period ended 2023-10-01: -550.1 USD millions",
+                "row_label": "Interest expense",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "-542.6",
+                  "2024-09-29": "-562.0",
+                  "2023-10-01": "-550.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r008",
+                "final_rank": 11,
+                "similarity_score": 0.45466205388228004,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Product and distribution costs: period ended 2025-09-28: 11,658.2 USD millions; period ended 2024-09-29: 11,180.6 USD millions; period ended 2023-10-01: 11,409.1 USD millions",
+                "row_label": "Product and distribution costs",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "11,658.2",
+                  "2024-09-29": "11,180.6",
+                  "2023-10-01": "11,409.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r017",
+                "final_rank": 12,
+                "similarity_score": 0.45304457140083687,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Operating income: period ended 2025-09-28: 2,936.6 USD millions; period ended 2024-09-29: 5,408.8 USD millions; period ended 2023-10-01: 5,870.8 USD millions",
+                "row_label": "Operating income",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,936.6",
+                  "2024-09-29": "5,408.8",
+                  "2023-10-01": "5,870.8"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r010",
+                "final_rank": 13,
+                "similarity_score": 0.4481956852643097,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Other operating expenses: period ended 2025-09-28: 584.6 USD millions; period ended 2024-09-29: 565.6 USD millions; period ended 2023-10-01: 539.4 USD millions",
+                "row_label": "Other operating expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "584.6",
+                  "2024-09-29": "565.6",
+                  "2023-10-01": "539.4"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r025",
+                "final_rank": 15,
+                "similarity_score": 0.44551616849119546,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Net earnings including noncontrolling interests: period ended 2025-09-28: 1,856.7 USD millions; period ended 2024-09-29: 3,762.3 USD millions; period ended 2023-10-01: 4,124.7 USD millions",
+                "row_label": "Net earnings including noncontrolling interests",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "1,856.7",
+                  "2024-09-29": "3,762.3",
+                  "2023-10-01": "4,124.7"
+                }
+              }
+            ],
+            "gap": "Only some calculation-input disclosures are in Top 15. Consolidated revenue r007 and attributable net earnings r027 are absent, and no direct consolidated net-margin explanation was identified. p0431 is not counted as necessary evidence."
+          }
+        },
+        "T3": {
+          "R1": {
+            "coverage": "supported",
+            "regression_status": "No Regression",
+            "support": "Shared Python calculation and source facts accepted by the project developer."
+          },
+          "R2": {
+            "coverage": "partial",
+            "regression_status": "No Regression",
+            "evidence": [
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r012",
+                "final_rank": 10,
+                "similarity_score": 0.45651327643117395,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. General and administrative expenses: period ended 2025-09-28: 2,617.2 USD millions; period ended 2024-09-29: 2,523.3 USD millions; period ended 2023-10-01: 2,441.3 USD millions",
+                "row_label": "General and administrative expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,617.2",
+                  "2024-09-29": "2,523.3",
+                  "2023-10-01": "2,441.3"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r022",
+                "final_rank": 12,
+                "similarity_score": 0.4549771995385019,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Interest expense: period ended 2025-09-28: -542.6 USD millions; period ended 2024-09-29: -562.0 USD millions; period ended 2023-10-01: -550.1 USD millions",
+                "row_label": "Interest expense",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "-542.6",
+                  "2024-09-29": "-562.0",
+                  "2023-10-01": "-550.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r008",
+                "final_rank": 13,
+                "similarity_score": 0.45466205388228004,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Product and distribution costs: period ended 2025-09-28: 11,658.2 USD millions; period ended 2024-09-29: 11,180.6 USD millions; period ended 2023-10-01: 11,409.1 USD millions",
+                "row_label": "Product and distribution costs",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "11,658.2",
+                  "2024-09-29": "11,180.6",
+                  "2023-10-01": "11,409.1"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r017",
+                "final_rank": 14,
+                "similarity_score": 0.45304457140083687,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Operating income: period ended 2025-09-28: 2,936.6 USD millions; period ended 2024-09-29: 5,408.8 USD millions; period ended 2023-10-01: 5,870.8 USD millions",
+                "row_label": "Operating income",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "2,936.6",
+                  "2024-09-29": "5,408.8",
+                  "2023-10-01": "5,870.8"
+                }
+              },
+              {
+                "evidence_id": "0000829224-25-000114-t0023-r010",
+                "final_rank": 15,
+                "similarity_score": 0.4481956852643097,
+                "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Other operating expenses: period ended 2025-09-28: 584.6 USD millions; period ended 2024-09-29: 565.6 USD millions; period ended 2023-10-01: 539.4 USD millions",
+                "row_label": "Other operating expenses",
+                "unit": "USD millions",
+                "period_values": {
+                  "2025-09-28": "584.6",
+                  "2024-09-29": "565.6",
+                  "2023-10-01": "539.4"
+                }
+              }
+            ],
+            "gap": "Only some calculation-input disclosures are in Top 15. Consolidated revenue r007 and attributable net earnings r027 are absent, and no direct consolidated net-margin explanation was identified. p0431 is not counted as necessary evidence."
+          }
+        }
+      }
+    }
+  },
+  "table_metadata_issue": {
+    "status": "confirmed",
+    "table_id": "0000829224-25-000114-t0025",
+    "metadata_field": "section prefix in serialized text",
+    "asset_rows": [
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r011",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Long-term investments"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r012",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Equity investments"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r013",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Property, plant and equipment, net"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r014",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Operating lease, right-of-use asset"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r015",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Deferred income taxes, net"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r016",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Other long-term assets"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r017",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Other intangible assets"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r018",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "Goodwill"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r019",
+        "cached_section": "Current assets",
+        "actual_source_section": "Noncurrent assets or total assets",
+        "row_label": "TOTAL ASSETS"
+      }
+    ],
+    "liability_rows": [
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r031",
+        "cached_section": "Current liabilities",
+        "actual_source_section": "Noncurrent liabilities or total liabilities",
+        "row_label": "Long-term debt"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r032",
+        "cached_section": "Current liabilities",
+        "actual_source_section": "Noncurrent liabilities or total liabilities",
+        "row_label": "Operating lease liability"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r033",
+        "cached_section": "Current liabilities",
+        "actual_source_section": "Noncurrent liabilities or total liabilities",
+        "row_label": "Deferred revenue"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r034",
+        "cached_section": "Current liabilities",
+        "actual_source_section": "Noncurrent liabilities or total liabilities",
+        "row_label": "Other long-term liabilities"
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0025-r035",
+        "cached_section": "Current liabilities",
+        "actual_source_section": "Noncurrent liabilities or total liabilities",
+        "row_label": "Total liabilities"
+      }
+    ],
+    "source_code": {
+      "path": "src/financial_analysis_agent/ingestion/filing_tables.py",
+      "mechanism": "section is set when a nonnumeric row label ends with a colon; it is not cleared at subtotal rows, while each serialized row keeps the current section prefix.",
+      "relevant_lines": [
+        67,
+        80,
+        112
+      ]
+    },
+    "risk": [
+      "Wrong current/noncurrent account interpretation",
+      "False similarity/ranking competition in Q_CA_001 and Q_CL_001",
+      "Requirement Evaluator may trust wrong section prefix over row_label/source table position"
+    ],
+    "pipeline_or_cache_modified": false
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "model": "gpt-5.4-mini",
+  "embedding_calls": 0,
+  "questions": {
+    "Q_CA_001": {
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current asset line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r005",
+                "0000829224-25-000114-t0025-r007",
+                "0000829224-25-000114-t0025-r006",
+                "0000829224-25-000114-t0025-r009",
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "reason": "These passages identify the main current asset line items and their values at 2025-09-28."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r010",
+                "0000829224-25-000114-t0025-r005",
+                "0000829224-25-000114-t0025-r007",
+                "0000829224-25-000114-t0025-r006",
+                "0000829224-25-000114-t0025-r009",
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "reason": "The evidence is from the consolidated balance sheets and uses the reporting date 2025-09-28."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "pilot_checks": [
+        {
+          "requirement_id": "R1",
+          "passed": true,
+          "missing_expected_citations": [],
+          "reporting_scope_verified": true
+        },
+        {
+          "requirement_id": "R2",
+          "passed": true,
+          "missing_expected_citations": [],
+          "reporting_scope_verified": true
+        }
+      ],
+      "passed": true,
+      "summary": {
+        "items": [
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r005:2025-09-28",
+            "label": "Cash and cash equivalents",
+            "period": "2025-09-28",
+            "value": "3,219.8",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r005"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r006:2025-09-28",
+            "label": "Short-term investments",
+            "period": "2025-09-28",
+            "value": "247.2",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r006"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r007:2025-09-28",
+            "label": "Accounts receivable, net",
+            "period": "2025-09-28",
+            "value": "1,277.5",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r007"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+            "label": "Inventories",
+            "period": "2025-09-28",
+            "value": "2,185.6",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r009:2025-09-28",
+            "label": "Prepaid expenses and other current assets",
+            "period": "2025-09-28",
+            "value": "452.2",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r009"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r010:2025-09-28",
+            "label": "Total current assets",
+            "period": "2025-09-28",
+            "value": "7,382.3",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r010"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          }
+        ],
+        "unresolved_items": [],
+        "used_evidence_ids": [
+          "0000829224-25-000114-t0025-r005",
+          "0000829224-25-000114-t0025-r006",
+          "0000829224-25-000114-t0025-r007",
+          "0000829224-25-000114-t0025-r008",
+          "0000829224-25-000114-t0025-r009",
+          "0000829224-25-000114-t0025-r010"
+        ],
+        "numeric_discrepancies": []
+      }
+    },
+    "Q_INT_001": {
+      "registry": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify interest expense values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0023-r022"
+              ],
+              "reason": "The filing gives interest expense of $542.6 million for 2025 and $562.0 million for 2024."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of the interest expense change and retain its stated drivers.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0424"
+              ],
+              "reason": "Management said interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "pilot_checks": [
+        {
+          "requirement_id": "R1",
+          "passed": true,
+          "missing_expected_citations": [],
+          "reporting_scope_verified": true
+        },
+        {
+          "requirement_id": "R2",
+          "passed": true,
+          "missing_expected_citations": [],
+          "reporting_scope_verified": true
+        }
+      ],
+      "passed": true,
+      "summary": {
+        "items": [
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0023-r022:2025-09-28",
+            "label": "Interest expense",
+            "period": "2025-09-28",
+            "value": "-542.6",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0023-r022"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0023-r022:2024-09-29",
+            "label": "Interest expense",
+            "period": "2024-09-29",
+            "value": "-562.0",
+            "unit": "USD millions",
+            "evidence_ids": [
+              "0000829224-25-000114-t0023-r022"
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+          }
+        ],
+        "unresolved_items": [],
+        "used_evidence_ids": [
+          "0000829224-25-000114-t0023-r022"
+        ],
+        "numeric_discrepancies": []
+      }
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "sha256": {
+    "config.json": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc",
+    "model.safetensors": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+    "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "tokenizer_config.json": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0"
+  },
+  "device": "cpu",
+  "load_seconds": 3.6458812998607755,
+  "cases": {
+    "Q_OCF_001_R2": {
+      "query": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+      "baseline": "saved dual-query interleaving, not a single embedding ranking",
+      "candidate_count": 14,
+      "target_id": "0000829224-25-000114-p0487",
+      "target_before": 6,
+      "target_after": 1,
+      "target_known_evidence_recall_at_5_before": 0,
+      "target_known_evidence_recall_at_5_after": 1,
+      "target_known_evidence_recall_at_10_before": 1,
+      "target_known_evidence_recall_at_10_after": 1,
+      "inference_seconds": [
+        0.21120320004411042,
+        0.20505320001393557
+      ],
+      "max_score_difference": 0.0,
+      "ranking": [
+        {
+          "rerank": 1,
+          "baseline_rank": 6,
+          "id": "0000829224-25-000114-p0487",
+          "score": -3.967315673828125,
+          "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+        },
+        {
+          "rerank": 2,
+          "baseline_rank": 1,
+          "id": "0000829224-25-000114-p0486",
+          "score": -6.406257629394531,
+          "text": "Cash Flows"
+        },
+        {
+          "rerank": 3,
+          "baseline_rank": 2,
+          "id": "0000829224-25-000114-p0568",
+          "score": -6.942865371704102,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS"
+        },
+        {
+          "rerank": 4,
+          "baseline_rank": 4,
+          "id": "0000829224-25-000114-p0956",
+          "score": -7.319476127624512,
+          "text": "•We performed a sensitivity analysis of the revenue growth rate, forecasted operating expenses, and discount rates, which included their impact on cash flows."
+        },
+        {
+          "rerank": 5,
+          "baseline_rank": 3,
+          "id": "0000829224-25-000114-p0631",
+          "score": -7.571386814117432,
+          "text": "Cash Flow Hedges"
+        },
+        {
+          "rerank": 6,
+          "baseline_rank": 8,
+          "id": "0000829224-25-000114-p0375",
+          "score": -8.194990158081055,
+          "text": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "rerank": 7,
+          "baseline_rank": 11,
+          "id": "0000829224-25-000114-p0488",
+          "score": -8.460222244262695,
+          "text": "Cash used in investing activities was $2.5 billion for fiscal 2025, compared to $2.7 billion for fiscal 2024. The change was primarily due to a net decrease in capital expenditures of $472.0 million driven by a reduction in retail store investments and renovations in North America. These increases were partially offset by the acquisition of 23.5 Degrees Topco Limited."
+        },
+        {
+          "rerank": 8,
+          "baseline_rank": 7,
+          "id": "0000829224-25-000114-p0473",
+          "score": -9.111087799072266,
+          "text": "Use of Cash"
+        },
+        {
+          "rerank": 9,
+          "baseline_rank": 5,
+          "id": "0000829224-25-000114-p0771",
+          "score": -9.130268096923828,
+          "text": "Additional disclosures related to cash flow gains and losses included in AOCI, as well as subsequent reclassifications to earnings, are included in Note 12, Equity."
+        },
+        {
+          "rerank": 10,
+          "baseline_rank": 10,
+          "id": "0000829224-25-000114-p0755",
+          "score": -9.33944320678711,
+          "text": "To reduce cash flow volatility from foreign currency fluctuations, we enter into forward and swap contracts to hedge portions of cash flows of anticipated royalty revenue, inventory purchases, and intercompany borrowing and lending activities. The resulting gains and losses from these derivatives are recorded in AOCI and subsequently reclassified to revenue, product and distribution costs, or interest income and other, net, respectively, when the hedged exposures affect net earnings."
+        },
+        {
+          "rerank": 11,
+          "baseline_rank": 9,
+          "id": "0000829224-25-000114-p0420",
+          "score": -9.392045974731445,
+          "text": "The combination of these changes resulted in an overall decrease in operating margin of 710 basis points in fiscal 2025 when compared to fiscal 2024."
+        },
+        {
+          "rerank": 12,
+          "baseline_rank": 14,
+          "id": "0000829224-25-000114-p0608",
+          "score": -10.214277267456055,
+          "text": "Our cash management system provides for the funding of all major bank disbursement accounts on a daily basis as checks are presented for payment. Under this system, outstanding checks are in excess of the cash balances at certain banks, which creates book overdrafts. Book overdrafts are presented as a current liability in accrued liabilities on our consolidated balance sheets."
+        },
+        {
+          "rerank": 13,
+          "baseline_rank": 12,
+          "id": "0000829224-25-000114-p0414",
+          "score": -10.636199951171875,
+          "text": "Store operating expenses as a percentage of total net revenues increased 360 basis points. Store operating expenses as a percentage of company-operated store revenues increased 410 basis points, primarily due to deleverage (approximately 200 basis points), additional labor (approximately 160 basis points), and increased marketing (approximately 90 basis points)."
+        },
+        {
+          "rerank": 14,
+          "baseline_rank": 13,
+          "id": "0000829224-25-000114-p0474",
+          "score": -10.91748046875,
+          "text": "We expect to use our available cash and investments, including, but not limited to, additional potential future borrowings under the credit facilities, commercial paper program, and the issuance of debt to support and invest in our core businesses, including investing in new ways to serve our customers and supporting our store partners, repaying maturing debts, returning cash to shareholders through common stock cash dividend payments and discretionary share repurchases, and investing in new business opportunities related to our core and developing businesses. Furthermore, we may use our available cash resources to make proportionate capital contributions to our investees. We may also seek strategic acquisitions to leverage existing capabilities and further build our business. Acquisitions may include increasing our ownership interests in our investees. Any decisions to increase such ownership interests will be driven by valuation and fit with our ownership strategy."
+        }
+      ],
+      "note": "Other relevant evidence and precision/MRR are unknown without complete human judgments."
+    },
+    "Q_INT_001_R2": {
+      "query": "How did management explain the change in interest expense during the period?\nRequired evidence: Identify management explanation of the interest expense change and retain its stated drivers.",
+      "baseline": "saved requirement-aligned embedding ranking",
+      "candidate_count": 15,
+      "target_id": "0000829224-25-000114-p0424",
+      "target_before": 1,
+      "target_after": 1,
+      "target_known_evidence_recall_at_5_before": 1,
+      "target_known_evidence_recall_at_5_after": 1,
+      "target_known_evidence_recall_at_10_before": 1,
+      "target_known_evidence_recall_at_10_after": 1,
+      "inference_seconds": [
+        0.7005498001817614,
+        0.719059799797833
+      ],
+      "max_score_difference": 0.0,
+      "ranking": [
+        {
+          "rerank": 1,
+          "baseline_rank": 1,
+          "id": "0000829224-25-000114-p0424",
+          "score": -2.2779593467712402,
+          "text": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+        },
+        {
+          "rerank": 2,
+          "baseline_rank": 5,
+          "id": "0000829224-25-000114-t0023-r022",
+          "score": -3.8660459518432617,
+          "text": "CONSOLIDATED STATEMENTS OF EARNINGS. Net revenues. Interest expense: period ended 2025-09-28: -542.6 USD millions; period ended 2024-09-29: -562.0 USD millions; period ended 2023-10-01: -550.1 USD millions"
+        },
+        {
+          "rerank": 3,
+          "baseline_rank": 9,
+          "id": "0000829224-25-000114-p0752",
+          "score": -4.734559535980225,
+          "text": "From time to time, we enter into designated cash flow hedges to manage the variability in cash flows due to changes in benchmark interest rates. We enter into interest rate swap agreements, including forward-starting interest rate swaps and treasury locks, settled in cash based upon the difference between an agreed-upon benchmark rate and the prevailing benchmark rate at settlement. These agreements are generally settled around the time of the pricing of the related debt. Each derivative agreement’s gain or loss is recorded in AOCI and is subsequently reclassified to interest expense over the life of the related debt."
+        },
+        {
+          "rerank": 4,
+          "baseline_rank": 3,
+          "id": "0000829224-25-000114-p0508",
+          "score": -5.114875793457031,
+          "text": "We utilize short-term and long-term financing and may use interest rate hedges to manage our overall interest expense related to our existing fixed-rate debt, as well as to hedge the variability in cash flows due to changes in benchmark interest rates related to anticipated debt issuances. See Note 3, Derivative Financial Instruments, and Note 9, Debt, to the consolidated financial statements included in Item 8 of Part II of this 10-K for further discussion of our interest rate hedge agreements and details of the components of our long-term debt, respectively, as of September 28, 2025."
+        },
+        {
+          "rerank": 5,
+          "baseline_rank": 15,
+          "id": "0000829224-25-000114-p0753",
+          "score": -5.14012336730957,
+          "text": "To hedge the exposure to changes in the fair value of our fixed-rate debt, we enter into interest rate swap agreements, which are designated as fair value hedges. The changes in fair values of these derivative instruments and the offsetting changes in fair values of the underlying hedged debt due to changes in the relevant benchmark interest rates are recorded in interest expense. Refer to Note 9, Debt, for additional information on our long-term debt."
+        },
+        {
+          "rerank": 6,
+          "baseline_rank": 10,
+          "id": "0000829224-25-000114-t0026-r054",
+          "score": -5.419086456298828,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash paid during the period for. Interest, net of capitalized interest: period ended 2025-09-28: 588.3 USD millions; period ended 2024-09-29: 570.7 USD millions; period ended 2023-10-01: 524.3 USD millions"
+        },
+        {
+          "rerank": 7,
+          "baseline_rank": 14,
+          "id": "0000829224-25-000114-p0639",
+          "score": -5.679535865783691,
+          "text": "For derivative instruments that are designated and qualify as a fair value hedge, the changes in fair value of the derivative instrument and the offsetting changes in fair value of the underlying hedged item due to changes in the hedged risk are recorded in interest income and other, net or interest expense on our consolidated statements of earnings."
+        },
+        {
+          "rerank": 8,
+          "baseline_rank": 2,
+          "id": "0000829224-25-000114-p0423",
+          "score": -6.203972339630127,
+          "text": "Interest income and other, net decreased $10 million, primarily due to lower cash balances and lower interest rates in the current year."
+        },
+        {
+          "rerank": 9,
+          "baseline_rank": 4,
+          "id": "0000829224-25-000114-p0375",
+          "score": -7.563048362731934,
+          "text": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "rerank": 10,
+          "baseline_rank": 6,
+          "id": "0000829224-25-000114-p0416",
+          "score": -8.37278938293457,
+          "text": "Depreciation and amortization expenses as a percentage of total net revenues increased 30 basis points, primarily due to deleverage."
+        },
+        {
+          "rerank": 11,
+          "baseline_rank": 7,
+          "id": "0000829224-25-000114-p0510",
+          "score": -8.762168884277344,
+          "text": "(1)Amount disclosed is net of $12 million change in the fair value of our designated interest rate swaps. Refer to Note 3, Derivative Financial Instruments, for additional information on our interest rate swap designated as a fair value hedge."
+        },
+        {
+          "rerank": 12,
+          "baseline_rank": 12,
+          "id": "0000829224-25-000114-p0656",
+          "score": -9.480533599853516,
+          "text": "We recognized net disposition and impairment charges of $595.3 million, $94.0 million, and $91.1 million in fiscal 2025, 2024, and 2023, respectively. Included in these amounts, we recorded $102.2 million, $23.3 million, and $23.2 million of impairment losses within store operating expenses on our consolidated statements of earnings during the fiscal years ended September 28, 2025, September 29, 2024, and October 1, 2023, respectively. Further, of the total net impairment and disposition charges recorded in fiscal 2025, $352.8 million was restructuring related and recorded in restructuring and impairment expenses. See Note 18, Restructuring, to the consolidated financial statements included in Item 8 of Part II of this 10-K, for further discussion. Unless it is restructuring related, the nature of the underlying asset that is impaired or disposed of will determine the operating expense line on which the related impact is recorded on our consolidated statements of earnings."
+        },
+        {
+          "rerank": 13,
+          "baseline_rank": 11,
+          "id": "0000829224-25-000114-p0603",
+          "score": -9.523168563842773,
+          "text": "Refer to Note 18, Restructuring, included in Item 8 of Part II of this 10-K, for further discussion."
+        },
+        {
+          "rerank": 14,
+          "baseline_rank": 13,
+          "id": "0000829224-25-000114-p0001-part28",
+          "score": -10.634708404541016,
+          "text": ":AociAttributableToNoncontrollingInterestMember2023-10-022024-09-290000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2022-10-020000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2022-10-020000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2022-10-020000829224us-gaap:AccumulatedTranslationAdjustmentMember2022-10-020000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2022-10-032023-10-010000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2022-10-032023-10-010000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2022-10-032023-10-010000829224us-gaap:AccumulatedNetInvestmentGainLossAttributableToNoncontrollingInterestMember2022-10-032023-10-010000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeNoncontrollingInterestMember2022-10-032023-10-010000829224sbux:AOCIAccumulatedNetInvestmentHedgeGainLossAttributableToNoncontrollingInterestMember2022-10-032023-10-010000829224us-gaap:AccumulatedForeignCurrencyAdjustmentAttributableToNoncontrollingInterestMember2022-10-032023-10-010000829224us-gaap:AociAttributableToNoncontrollingInterestMember2022-10-032023-10-010000829224us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMemberus-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2024-09-302025-09-280000829224us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMemberus-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2023-10-022024-09-290000829224us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMemberus-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2022-10-032023-10-010000829224us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMemberus-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2024-09-302025-09-2800008"
+        },
+        {
+          "rerank": 15,
+          "baseline_rank": 8,
+          "id": "0000829224-25-000114-p0001-part27",
+          "score": -10.657196044921875,
+          "text": "lingInterestMember2024-09-302025-09-280000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeNoncontrollingInterestMember2024-09-302025-09-280000829224sbux:AOCIAccumulatedNetInvestmentHedgeGainLossAttributableToNoncontrollingInterestMember2024-09-302025-09-280000829224us-gaap:AccumulatedForeignCurrencyAdjustmentAttributableToNoncontrollingInterestMember2024-09-302025-09-280000829224us-gaap:AociAttributableToNoncontrollingInterestMember2024-09-302025-09-280000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2025-09-280000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2025-09-280000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2025-09-280000829224us-gaap:AccumulatedTranslationAdjustmentMember2025-09-280000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2023-10-010000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2023-10-010000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2023-10-010000829224us-gaap:AccumulatedTranslationAdjustmentMember2023-10-010000829224us-gaap:AccumulatedNetUnrealizedInvestmentGainLossMember2023-10-022024-09-290000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember2023-10-022024-09-290000829224sbux:AccumulatedNetInvestmentHedgeGainLossAttributabletoParentMember2023-10-022024-09-290000829224us-gaap:AccumulatedNetInvestmentGainLossAttributableToNoncontrollingInterestMember2023-10-022024-09-290000829224us-gaap:AccumulatedGainLossNetCashFlowHedgeNoncontrollingInterestMember2023-10-022024-09-290000829224sbux:AOCIAccumulatedNetInvestmentHedgeGainLossAttributableToNoncontrollingInterestMember2023-10-022024-09-290000829224us-gaap:AccumulatedForeignCurrencyAdjustmentAttributableToNoncontrollingInterestMember2023-10-022024-09-290000829224us-gaap"
+        }
+      ],
+      "note": "Other relevant evidence and precision/MRR are unknown without complete human judgments."
+    }
+  }
+}

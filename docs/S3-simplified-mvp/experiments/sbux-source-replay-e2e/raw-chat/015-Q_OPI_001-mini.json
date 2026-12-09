@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsdrrqGsPKhZ9segk9IgNCAtAAu93",
+  "object": "chat.completion",
+  "created": 1796691671,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Summarizes an operating margin decline but does not explain operating income change or distinguish consolidated vs segment drivers.\",\"limitation\":\"No operating income amount or cause details.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a segment-level operating income decrease and its drivers; useful as segment-only context, not consolidated explanation.\",\"limitation\":\"Segment-specific, not consolidated.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Heading only.\",\"limitation\":\"No substantive content.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement cover note; no operating income explanation.\",\"limitation\":\"No change driver.\"},\"p5\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains Corporate and Other operating loss increase and the cause, a segment-level driver relevant to distinguishing from consolidated operating income.\",\"limitation\":\"Segment-level only.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement index line only.\",\"limitation\":\"No substantive content.\"},\"p7\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly states consolidated operating income decreased and explains the operating margin contraction drivers.\",\"limitation\":\"Explains margin contraction rather than a separate operating income bridge.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement index line only.\",\"limitation\":\"No substantive content.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash investing activities, not operating income.\",\"limitation\":\"Different metric.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Period heading only.\",\"limitation\":\"No substantive content.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Discusses impairment and disposition charges, including restructuring-related amounts, but not management's explanation of consolidated operating income change.\",\"limitation\":\"Accounting charges without operating income bridge.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement index line only.\",\"limitation\":\"No substantive content.\"},\"p13\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides a segment-level operating income decrease and drivers, useful for distinguishing segment-only factors from consolidated explanation.\",\"limitation\":\"North America segment only.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Explains store operating expense ratio increase and drivers, but not operating income change directly.\",\"limitation\":\"Expense ratio, not operating income.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash from operations explanation, not operating income.\",\"limitation\":\"Different metric.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[7,2,5,13],\"reason\":\"Management gave a consolidated explanation in passage 7, while passages 2, 5, and 13 provide segment-only drivers that should be distinguished from the consolidated discussion.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":7,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).\",\"limitation\":\"Explains operating margin contraction, which is the stated management explanation for the consolidated operating income change.\"},{\"requirement_id\":\"R2\",\"evidence_index\":2,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).\",\"limitation\":\"Segment-only driver, not consolidated operating income.\"},{\"requirement_id\":\"R2\",\"evidence_index\":5,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.\",\"limitation\":\"Segment-level Corporate and Other results, not consolidated operating income.\"},{\"requirement_id\":\"R2\",\"evidence_index\":13,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).\",\"limitation\":\"Segment-only driver, not consolidated operating income.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2715,
+    "completion_tokens": 1129,
+    "total_tokens": 3844,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

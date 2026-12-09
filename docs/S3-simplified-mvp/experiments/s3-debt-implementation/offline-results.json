@@ -1,0 +1,174 @@
+{
+  "diagnostics": [
+    {
+      "name": "current_long_term_debt",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [
+        "Current maturities of long-term debt",
+        "Current portion of long-term debt"
+      ],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    },
+    {
+      "name": "current_long_term_debt",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [
+        "Current maturities of long-term debt",
+        "Current portion of long-term debt"
+      ],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    },
+    {
+      "name": "noncurrent_long_term_debt",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [
+        "Long-term debt",
+        "Long-term debt, noncurrent"
+      ],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    },
+    {
+      "name": "noncurrent_long_term_debt",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [
+        "Long-term debt",
+        "Long-term debt, noncurrent"
+      ],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    }
+  ],
+  "simulated_approval": {
+    "status": "verified",
+    "reason": "Both carrying balances verified.",
+    "metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "debt-prior",
+        "label": "Long-term debt including current portion",
+        "value": "43023000000",
+        "unit": "USD",
+        "period": "2024-12-31",
+        "evidence_ids": [
+          "0001628280-26-010047-f-245",
+          "0001628280-26-010047-f-253"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-245",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-253"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "debt-current",
+        "label": "Long-term debt including current portion",
+        "value": "43941000000",
+        "unit": "USD",
+        "period": "2025-12-31",
+        "evidence_ids": [
+          "0001628280-26-010047-f-244",
+          "0001628280-26-010047-f-252"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-244",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-252"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "debt-change",
+        "label": "Change in long-term debt",
+        "value": "918000000",
+        "unit": "USD",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-245",
+          "0001628280-26-010047-f-253",
+          "0001628280-26-010047-f-244",
+          "0001628280-26-010047-f-252"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-245",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-253",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-244",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-252"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "debt-yoy",
+        "label": "Long-term debt YoY change",
+        "value": "2.133742416846802872881946866",
+        "unit": "%",
+        "period": [
+          "2024-12-31",
+          "2025-12-31"
+        ],
+        "evidence_ids": [
+          "0001628280-26-010047-f-245",
+          "0001628280-26-010047-f-253",
+          "0001628280-26-010047-f-244",
+          "0001628280-26-010047-f-252"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-245",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-253",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-244",
+          "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-252"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "0001628280-26-010047-f-245",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-245",
+        "text": "current_long_term_debt: 648000000 USD on 2024-12-31"
+      },
+      {
+        "id": "0001628280-26-010047-f-253",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-253",
+        "text": "noncurrent_long_term_debt: 42375000000 USD on 2024-12-31"
+      },
+      {
+        "id": "0001628280-26-010047-f-244",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-244",
+        "text": "current_long_term_debt: 1822000000 USD on 2025-12-31"
+      },
+      {
+        "id": "0001628280-26-010047-f-252",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#f-252",
+        "text": "noncurrent_long_term_debt: 42119000000 USD on 2025-12-31"
+      }
+    ],
+    "reconciliation": {
+      "status": "partial",
+      "residual_usd": "1080000000",
+      "issuance_usd": 673000000,
+      "repayment_usd": 835000000,
+      "evidence": [
+        {
+          "id": "debt-mdna-issuance",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#:~:text=During%202025%2C%20the%20Company%20had%20issuances%20of%20debt%20of%20%244%2C980%20million%2C%20which%20consisted%20of%20%24865%20million%20of",
+          "text": "During 2025, the Company had issuances of debt of $4,980 million, which consisted of $865 million of net payments of commercial paper and short-term debt with maturities of 90 days or less, $3,442 million of issuances of commercial paper and short-term debt with maturities greater than 90 days and long-term debt issuances of $673 million, net of related discounts and issuance costs."
+        },
+        {
+          "id": "debt-mdna-repayment",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm#:~:text=During%202025%2C%20the%20Company%20made%20payments%20of%20debt%20of%20%244%2C967%20million%2C%20which%20consisted%20of%20%244%2C132%20million%20",
+          "text": "During 2025, the Company made payments of debt of $4,967 million, which consisted of $4,132 million of payments related to commercial paper and short-term debt with maturities greater than 90 days, and payments of long-term debt of $835 million. Refer to Note 11 of Notes to Consolidated Financial Statements."
+        }
+      ],
+      "reason": "Preliminary residual USD 1080000000. Carrying-value adjustments and financing scope require reconciliation."
+    }
+  },
+  "cases": "All offline assertions passed"
+}

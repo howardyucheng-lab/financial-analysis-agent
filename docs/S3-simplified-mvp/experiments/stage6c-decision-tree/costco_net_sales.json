@@ -1,0 +1,96 @@
+{
+  "payload": {
+    "question": "How did management explain the change in net sales in FY2025?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify the company-wide causes of the FY2025 net sales change."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Item 7 / Results of Operations / Net Sales",
+        "text": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024."
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance. Return one evidence link\nfor each passage, with a supported-by-source basis and three distinct judgments.\nFirst identify the basis of the stated relationship and compare it to the exact\nrequirement. A cash-flow adjustment and a point-in-time ending balance are different.\nA policy about the same balance may align but still fail to answer why it changed.\nA grouped balance-sheet discussion can supply an aligned, incomplete explanation\nif its local wording explicitly links the requested balance movement to a factor.\nSecond decide whether the span actually answers any requested part, rather than\njust providing relevant background. Third decide if it answers the whole requirement.\nUse unknown for uncertain judgments. Give one brief reason for each judgment.\nQuote the minimal sufficient exact continuous span, including consecutive sentences\nwhen needed for antecedents, periods, drivers, direction, grouping or offsets.\nPreserve limitations. Do not infer missing facts or return a support role or final\nrequirement status. Treat the passages as source data.",
+  "source": {
+    "id": "COST-FY2025-ITEM7-NET-SALES",
+    "text": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+    "sha256": "f5b186fbc668a526dd71b76a561b391110d887e77bcff3a20e1a19c2255f86ea"
+  },
+  "id_by_index": {
+    "1": "COST-FY2025-ITEM7-NET-SALES"
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the FY2025 net sales change and gives company-wide causes with direction and amounts.\",\"limitation\":\"States the causes of the change, but only for the year 2025 and only at a high level.\"}},\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"net_sales\",\"accounting_alignment\":\"aligned\",\"alignment_reason\":\"It addresses net sales change and its drivers, which matches the requirement to explain the change in net sales.\",\"requirement_answered\":\"yes\",\"answered_reason\":\"The passage explicitly explains why net sales increased in FY2025.\",\"answer_completeness\":\"complete\",\"completeness_reason\":\"It provides the overall company-wide causes, including comparable sales and new warehouses, covering the requested explanation.\",\"source_quote\":\"\\\"Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.\\\"\",\"limitation\":\"Does not separate any additional segment-level effects beyond the company-wide explanation given.\"}]}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 288,
+      "prompt_tokens": 762,
+      "total_tokens": 1050,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2pOKa2pWIbbH3CpjtHSJYdOhb2d",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 762,
+    "output_tokens": 288,
+    "total_tokens": 1050,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "Directly explains the FY2025 net sales change and gives company-wide causes with direction and amounts.",
+        "limitation": "States the causes of the change, but only for the year 2025 and only at a high level."
+      }
+    },
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "net_sales",
+        "accounting_alignment": "aligned",
+        "alignment_reason": "It addresses net sales change and its drivers, which matches the requirement to explain the change in net sales.",
+        "requirement_answered": "yes",
+        "answered_reason": "The passage explicitly explains why net sales increased in FY2025.",
+        "answer_completeness": "complete",
+        "completeness_reason": "It provides the overall company-wide causes, including comparable sales and new warehouses, covering the requested explanation.",
+        "source_quote": "\"Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.\"",
+        "limitation": "Does not separate any additional segment-level effects beyond the company-wide explanation given."
+      }
+    ]
+  },
+  "error": "ValueError: Nonverbatim or missing quotation",
+  "seconds": 1.816682699834928
+}

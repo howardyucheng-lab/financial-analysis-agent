@@ -1,0 +1,506 @@
+{
+  "source_proof_verified_from_original": true,
+  "candidate_runtime_sha256": "952e04a4d565ba5df1271f364bc9282fedcede8e83fec956de25794469cd9ab2",
+  "cases": {
+    "bound_total_gaap_observation": {
+      "expected": "verified_scope_and_reported_value_only",
+      "actual": "verified_scope_and_reported_value_only",
+      "scope_confirmed": "consolidated",
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "total_without_proof": {
+      "expected": "validated_scope_proof_missing",
+      "actual": "validated_scope_proof_missing",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": false
+    },
+    "different_accession": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "foreign",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "different_table": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 13,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "different_year": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2023-12-30"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "different_question_period": {
+      "expected": "scope_proof_question_period_mismatch",
+      "actual": "scope_proof_question_period_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "changed_source_digest": {
+      "expected": "scope_proof_source_binding_mismatch",
+      "actual": "scope_proof_source_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "serialized_retrieval_text": {
+      "expected": "invalid_citation",
+      "actual": "invalid_citation",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Item 7. MD&A | OUR FINANCIAL RESULTS | Results of Operations – Segment Review | Net Revenue and Organic Revenue Performance\nReporting headers: 2025\nUnits as disclosed: %\nPFNA | 2025 / Reported % Change, GAAP measure: — | 2025 / Impact of / Foreign exchange translation: — | 2025 / Impact of / Acquisitions and divestitures: (2) | Organic % Change, non-GAAP measure (a ): (2) | Organic volume (b): (2) | Effective net pricing: 1\nPBNA | 2025 / Reported % Change, GAAP measure: 1.5 | 2025 / Impact of / Foreign exchange translation: — | 2025 / Impact of / Acquisitions and divestitures: — | Organic % Change, non-GAAP measure (a ): 1 | Organic volume (b): (3.5) | Effective net pricing: 5\nIB Franchise | 2025 / Reported % Change, GAAP measure: 2 | 2025 / Impact of / Foreign exchange translation: — | 2025 / Impact of / Acquisitions and divestitures: — | Organic % Change, non-GAAP measure (a ): 3 | Organic volume (b): — | Effective net pricing: 2\nEMEA | 2025 / Reported % Change, GAAP measure: 8 | 2025 / Impact of / Foreign exchange translation: (2.5) | 2025 / Impact of / Acquisitions and divestitures: — | Organic % Change, non-GAAP measure (a ): 6 | Organic volume (b): (3) | Effective net pricing: 9\nLatAm Foods | 2025 / Reported % Change, GAAP measure: — | 2025 / Impact of / Foreign exchange translation: 5 | 2025 / Impact of / Acquisitions and divestitures: — | Organic % Change, non-GAAP measure (a ): 4.5 | Organic volume (b): — | Effective net pricing: 4\nAsia Pacific Foods | 2025 / Reported % Change, GAAP measure: 2 | 2025 / Impact of / Foreign exchange translation: 1 | 2025 / Impact of / Acquisitions and divestitures: (1) | Organic % Change, non-GAAP measure (a ): 1.5 | Organic volume (b): 5 | Effective net pricing: (3)\nTotal | 2025 / Reported % Change, GAAP measure: 2 | 2025 / Impact of / Foreign exchange translation: — | 2025 / Impact of / Acquisitions and divestitures: (1) | Organic % Change, non-GAAP measure (a ): 2 | Organic volume (b): (2) | Effective net pricing: 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "wrong_header_for_bound_column": {
+      "expected": "scope_proof_column_binding_mismatch",
+      "actual": "scope_proof_column_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Organic volume (b)"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "organic_volume_as_gaap_contribution": {
+      "expected": "accounting_basis_mismatch",
+      "actual": "accounting_basis_mismatch",
+      "scope_confirmed": "consolidated",
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 46,
+        "column_header": "Organic volume (b)"
+      },
+      "claim": {
+        "kind": "driver",
+        "value": -2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "causation_unverified_even_with_scope": {
+      "expected": "claim_entailment_unverified",
+      "actual": "claim_entailment_unverified",
+      "scope_confirmed": "consolidated",
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "causal",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "incorrect_gaap_value": {
+      "expected": "reported_value_or_unit_mismatch",
+      "actual": "reported_value_or_unit_mismatch",
+      "scope_confirmed": "consolidated",
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 11,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 3,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "other_row_PFNA": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 5,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "other_row_PBNA": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 6,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "other_row_IB Franchise": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 7,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "other_row_EMEA": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 8,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "other_row_LatAm Foods": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 9,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    },
+    "other_row_Asia Pacific Foods": {
+      "expected": "scope_proof_citation_binding_mismatch",
+      "actual": "scope_proof_citation_binding_mismatch",
+      "scope_confirmed": null,
+      "citation": {
+        "accession": "0000077476-26-000007",
+        "table_id": "0000077476-26-000007-table-14",
+        "table_number": 14,
+        "row": 10,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+        "table_sha256": "40c352d3d8a02eef308c14c99cf0807e6b1f852dad23a219c9b44b3783bc3753",
+        "periods": {
+          "target": "2025-12-27",
+          "prior": "2024-12-28"
+        },
+        "quote": "Total 2 % — (1) 2 % (2) 4",
+        "column": 4,
+        "column_header": "Reported % Change, GAAP measure"
+      },
+      "claim": {
+        "kind": "reported_change",
+        "value": 2,
+        "unit": "%",
+        "basis": "GAAP"
+      },
+      "scope_proof_present": true
+    }
+  },
+  "official_gate": {
+    "role": null,
+    "reason": "unconfirmed_financial_scope"
+  },
+  "controls": {
+    "historical_poc_dense_retention": [
+      75,
+      75
+    ],
+    "pep_r1_preserved": true,
+    "official_final_gate_open": false
+  },
+  "api_calls": 0,
+  "scope_handoff": "isolated_prototype_only"
+}

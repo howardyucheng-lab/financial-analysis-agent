@@ -1,0 +1,700 @@
+{
+  "tracked_check": true,
+  "top_level": {
+    ".env": 1,
+    ".env.example": 1,
+    ".gitignore": 1,
+    "AGENTS.md": 1,
+    "PROJECT_GUIDE.zh-TW.md": 1,
+    "README.md": 1,
+    "README.zh-TW.md": 1,
+    "pyproject.toml": 1,
+    "run_with_evidence.ps1": 1,
+    ".github": 1,
+    ".pytest_cache": 5,
+    ".ruff_cache": 5,
+    ".vscode": 1,
+    "docs": 231,
+    "notebooks": 93,
+    "scripts": 5,
+    "src": 95,
+    "tests": 55
+  },
+  "notebook_groups": {
+    "notebooks/agent_development": 57,
+    "notebooks/financial_foundations": 34
+  },
+  "experiment_dirs": [
+    "bc28-answer-validation",
+    "bc28-html-tables",
+    "bc28-summary-trial",
+    "bc29-summary-metrics",
+    "conditional-candidate-2026-12-01",
+    "q_inv_001_20261201T080722Z_e2efb1",
+    "qinv-golden-2026-12-01",
+    "qinv-handoff-2026-12-01",
+    "qinv-relevance-2026-12-01",
+    "qinv-same-passages-three-questions-2026-12-01",
+    "qinv-scope-fix-2026-12-01",
+    "qinv-topic-first-2026-12-01",
+    "qinv_direct_retest_20261201T082852Z_5bf15c",
+    "qrev-cross-question-2026-12-01",
+    "s3-batch-error-isolation-2026-12-01",
+    "s3-facts-to-answer",
+    "s3-four-question-live",
+    "s3-triggered-selection-live",
+    "s3-triggered-selection-replay",
+    "s3-two-question-live-2026-12-01",
+    "s3-two-question-replay-2026-12-01",
+    "sbux-screen-selection-2026-12-01"
+  ],
+  "vector_caches": [
+    {
+      "path": "docs/S3-simplified-mvp/experiments/bc28-html-tables/sbux_2025_with_tables.npz",
+      "bytes": 4220516
+    },
+    {
+      "path": "notebooks/agent_development/sbux_2025_embeddings.npz",
+      "bytes": 4068217
+    }
+  ],
+  "duplicates": [
+    [
+      "docs/S3-simplified-mvp/question-bank-s3-draft.json",
+      "docs/S3-simplified-mvp/experiments/sbux-screen-selection-2026-12-01/question-bank-snapshot.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/bc28-answer-validation/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/qinv-handoff-2026-12-01/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/qinv-relevance-2026-12-01/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/qinv-same-passages-three-questions-2026-12-01/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/qinv-scope-fix-2026-12-01/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/qinv-topic-first-2026-12-01/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/qinv_direct_retest_20261201T082852Z_5bf15c/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/s3-facts-to-answer/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/s3-four-question-live/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/s3-triggered-selection-live/00_scope.json",
+      "docs/S3-simplified-mvp/experiments/s3-two-question-live-2026-12-01/00_scope.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/qrev-cross-question-2026-12-01/06_revenue_retrieval.json",
+      "docs/S3-simplified-mvp/experiments/s3-facts-to-answer/Q_REV_001_retrieval.json",
+      "docs/S3-simplified-mvp/experiments/s3-four-question-live/Q_REV_001_retrieval.json",
+      "docs/S3-simplified-mvp/experiments/s3-triggered-selection-live/Q_REV_001_retrieval.json",
+      "docs/S3-simplified-mvp/experiments/s3-two-question-live-2026-12-01/Q_REV_001_retrieval.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/s3-facts-to-answer/Q_INV_001_01_relevance_input.json",
+      "docs/S3-simplified-mvp/experiments/s3-four-question-live/Q_INV_001_01_relevance_input.json",
+      "docs/S3-simplified-mvp/experiments/s3-triggered-selection-live/Q_INV_001_01_relevance_input.json",
+      "docs/S3-simplified-mvp/experiments/s3-two-question-live-2026-12-01/Q_INV_001_01_relevance_input.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/s3-facts-to-answer/Q_INV_001_retrieval.json",
+      "docs/S3-simplified-mvp/experiments/s3-four-question-live/Q_INV_001_retrieval.json",
+      "docs/S3-simplified-mvp/experiments/s3-triggered-selection-live/Q_INV_001_retrieval.json",
+      "docs/S3-simplified-mvp/experiments/s3-two-question-live-2026-12-01/Q_INV_001_retrieval.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/s3-facts-to-answer/Q_REV_001_01_relevance_input.json",
+      "docs/S3-simplified-mvp/experiments/s3-four-question-live/Q_REV_001_01_relevance_input.json",
+      "docs/S3-simplified-mvp/experiments/s3-triggered-selection-live/Q_REV_001_01_relevance_input.json",
+      "docs/S3-simplified-mvp/experiments/s3-two-question-live-2026-12-01/Q_REV_001_01_relevance_input.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/sbux-screen-selection-2026-12-01/s3-selection-module-snapshot.py",
+      "src/financial_analysis_agent/agent/experiments/s3_question_selection.py"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments-archive/q_inv_001_20261201T080722Z_e2efb1/07_final_answer_validation.json",
+      "docs/S3-simplified-mvp/experiments-archive/q_inv_001_20261201T080722Z_e2efb1/08_negative_control_validation.json"
+    ]
+  ],
+  "broken_links": [
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/33_compare_reranked_evidence.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/36_s1_answer_coverage.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/38_s1_split_gaps.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/40_hybrid_question_generation.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/44_final_evidence_answer.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/46_evidence_evaluation.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/47_closure_validation.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "investigation-directions.json"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "golden-case-starbucks.zh-TW.md"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "bad-case-log.zh-TW.md"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "ai-assisted-development-log.md"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../qinv-handoff-2026-12-01/05_regression.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../qinv-topic-first-2026-12-01/02_classifications.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../qinv-same-passages-three-questions-2026-12-01/comparison.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "06_revenue_retrieval.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "revenue_02_classifications.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "07_revenue_answer.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "08_usage.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "09_source_review.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../qinv-same-passages-three-questions-2026-12-01/comparison.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "10_reviewed_answer_replay.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "replay_qrev_review.py"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-two-question-replay-2026-12-01/two-question-result.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-two-question-live-2026-12-01/batch-result.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-batch-error-isolation-2026-12-01/s3-isolation-results.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-triggered-selection-replay/s3_selected_batch.py"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-triggered-selection-replay/s3-selected-result.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-triggered-selection-live/batch-result.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-facts-to-answer/batch-result.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-facts-to-answer/missing-inventory-result.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-four-question-live/batch-result.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../s3-four-question-live/source-review.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../bc28-answer-validation/03_answer.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../bc28-summary-trial/01_input.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../bc28-summary-trial/02_response.json"
+    ],
+    [
+      "docs/S3-simplified-mvp/experiments/README.zh-TW.md",
+      "../bc29-summary-metrics/20261201T140515999067Z/03_validation.json"
+    ]
+  ],
+  "safe_delete": [
+    {
+      "path": ".pytest_cache/.gitignore",
+      "bytes": 39,
+      "sha256": "e7c6bb30148cf667606dcd63e7ca77acaa3cfb0c8303bf09e6419e1e1669dc6d"
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "bytes": 191,
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "bytes": 310,
+      "sha256": "420e808d79a6c25d3cda0af33bc4782314a14949866682c68ce8149e89b66b70"
+    },
+    {
+      "path": ".pytest_cache/v/cache/lastfailed",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "bytes": 9580,
+      "sha256": "2a4b1a7b755c66f6661a07b9e79228a9ee1a4f263bccffb8386000e9394a0abd"
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "bytes": 35,
+      "sha256": "9e3a60f1e6ec4ae60215c11d54b171392745ec25e9dded433d5bd921363af316"
+    },
+    {
+      "path": ".ruff_cache/CACHEDIR.TAG",
+      "bytes": 43,
+      "sha256": "5953156d7e0c564a427251316eaf26f8870e6483ae2197f916b630e4f93e31ae"
+    },
+    {
+      "path": ".ruff_cache/0.17.4/13272825043560520978",
+      "bytes": 204,
+      "sha256": "c9918dc62eb0a8e9187dd3b7bcb8ad67dfc52d3a1cc547b5a9c71c2633339715"
+    },
+    {
+      "path": ".ruff_cache/0.17.4/3211053118323688719",
+      "bytes": 1412,
+      "sha256": "c66ec393539814be655fbe700f81817eaa88deebe7a7cdb045629a4a9fb4cfe0"
+    },
+    {
+      "path": ".ruff_cache/0.17.4/8722819142977653023",
+      "bytes": 1476,
+      "sha256": "50970020e68e5bf3ed118018f341a659ec92bd926e8950ffd9e7ba8493b34345"
+    },
+    {
+      "path": "src/financial_analysis_agent/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 346,
+      "sha256": "613484512f7100a78df236f9075d98f0a8dd2e0e6fc9cb17fdb6b0d548db0b17"
+    },
+    {
+      "path": "src/financial_analysis_agent/__pycache__/__main__.cpython-313.pyc",
+      "bytes": 399,
+      "sha256": "6edafddff33b5c576ddbd61c334c9aa57421c9f6172b0c48509273929f693a46"
+    },
+    {
+      "path": "src/financial_analysis_agent/__pycache__/cli.cpython-313.pyc",
+      "bytes": 2905,
+      "sha256": "02ffb29a6d64099a179afbc243e1da3a5df2c4fcf4e80ffb6300e5dde131d40f"
+    },
+    {
+      "path": "src/financial_analysis_agent/__pycache__/service.cpython-313.pyc",
+      "bytes": 1201,
+      "sha256": "6dfbdbd400aad269ad9e60dcbb220fb66eed7e9513d2840ebf67514d5a333c24"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 246,
+      "sha256": "1419b884763af949e1cdc1e7076edcbb39d99563b911a77a3bee1946bbfb54d9"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/__pycache__/evidence.cpython-313.pyc",
+      "bytes": 15849,
+      "sha256": "fa96a662a728ea541dd909a5978baadb4cad1116c50552239ac7568885ea660e"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/__pycache__/financial_provenance.cpython-313.pyc",
+      "bytes": 5473,
+      "sha256": "234ec814c02b8a966587e59b4b3f45d88348af80f42c9803ef8c8fa25965cfe0"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/__pycache__/graph.cpython-313.pyc",
+      "bytes": 4128,
+      "sha256": "e804d9d0495b36d530767c31321f046076086599d75257a43aa9006bd9aa851c"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/__pycache__/nodes.cpython-313.pyc",
+      "bytes": 4168,
+      "sha256": "ab4826ffabd60934cc2da12e6fa66cf6d41ecfd5d402aa93857edd2c73b71d77"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/__pycache__/planner.cpython-313.pyc",
+      "bytes": 7823,
+      "sha256": "fc90c268349912fb576c6c39ba91dacd26eac4005897bf041c60f2b0f40d307f"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/__pycache__/state.cpython-313.pyc",
+      "bytes": 1691,
+      "sha256": "4fb1028aaf3b56c35a9733eddbc37a85c82fd3ff4d272bbd6d7cbb5daafb7e52"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/experiments/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 263,
+      "sha256": "d7f237abc922ee2f10dad2b7319cfc81a14f5e84acd9a2ef814378ef15b75bd9"
+    },
+    {
+      "path": "src/financial_analysis_agent/agent/experiments/__pycache__/s3_question_selection.cpython-313.pyc",
+      "bytes": 7518,
+      "sha256": "7ed9c712bea7d678ee84e4606701d7d8eccc58bf9c1ed52a9bd634a411f75165"
+    },
+    {
+      "path": "src/financial_analysis_agent/domain/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 414,
+      "sha256": "8dd991861f50b12567ed05807d437131536189df828510bca44619ae58dafaaa"
+    },
+    {
+      "path": "src/financial_analysis_agent/domain/__pycache__/models.cpython-313.pyc",
+      "bytes": 2490,
+      "sha256": "a0314f78454fe37308a9e45dc8dc66e189f72c0551379b9c38ceed8a9055624c"
+    },
+    {
+      "path": "src/financial_analysis_agent/ingestion/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 443,
+      "sha256": "fd460e5bfe068da0d25b1982c80e258fcdf77604e84bceb0ddbc60dab14eb23e"
+    },
+    {
+      "path": "src/financial_analysis_agent/ingestion/__pycache__/sec.cpython-313.pyc",
+      "bytes": 10270,
+      "sha256": "bd2fcbce955ae49afe7f1afcb24f7725a4e320848ba0a203709b8b972796efea"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/__init__.cpython-313.pyc",
+      "bytes": 492,
+      "sha256": "b1aa956217896618507c961786e9a22cf37d58f0370da9d3818017a026907487"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/attach_details.cpython-313.pyc",
+      "bytes": 1946,
+      "sha256": "555e4310328e7af67e15fa46e2afa55d9c655e415c521f2750f7c44f266ab036"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/base.cpython-313.pyc",
+      "bytes": 1494,
+      "sha256": "62b096fcb207af978b09262903b0c89f531313fccc6663a8236d9337101b0b41"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/cash_flow_details.cpython-313.pyc",
+      "bytes": 3116,
+      "sha256": "58cb3a51b998a405dcfac52c1a89755705cc25c1fa829ee6740e935ba4fcf862"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/cash_flow_screening.cpython-313.pyc",
+      "bytes": 5644,
+      "sha256": "c2c40aeb582b46848080387aa24c19918b31d7e2378ff6522a6368fd45283fde"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/debt_screening.cpython-313.pyc",
+      "bytes": 7052,
+      "sha256": "0b640bc2ce9847f104c35f9a74b67ef96b5778f2ae91ca8f63c2df40aa535697"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/filing_search.cpython-313.pyc",
+      "bytes": 1454,
+      "sha256": "c62f45e0e3939744de5b152df6571c6d2ec9bac847497f23d58c094ba3051780"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/liquidity_screening.cpython-313.pyc",
+      "bytes": 5724,
+      "sha256": "91df6a77b5ce46b5340abf01640303e99067c4e5317d5fcb6b248ac27b4c2695"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/metrics.cpython-313.pyc",
+      "bytes": 3387,
+      "sha256": "6e3a1e91d31740ae09f8bf5772a9426cde080bf496d3b230d7a346ceb992c982"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/profitability_screening.cpython-313.pyc",
+      "bytes": 5871,
+      "sha256": "f383b35609acda1e88ffe7e3e01e6070a4853317be22eefcf9f25ec04786fe45"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/provenance.cpython-313.pyc",
+      "bytes": 1874,
+      "sha256": "6ab74878bf44533f3820349ce3d3463483b61d972a4cfb191b3ced8ea225b1a9"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/screening.cpython-313.pyc",
+      "bytes": 3669,
+      "sha256": "16475cebaa381c2a2afc52a4a71c4e3de12f45f9b7cecb90af28611063a3adf6"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/screening_tool.cpython-313.pyc",
+      "bytes": 1660,
+      "sha256": "08eb15bd6880a9b8a9aa6297b8a9f672e0cee955b6a3cc6496bfd6080c9a3a4c"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/signal_details.cpython-313.pyc",
+      "bytes": 6845,
+      "sha256": "3e633ffd59f1c6c9c3d1909689f6796b72373043ae7394da6c4a227076409f6d"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/signals.cpython-313.pyc",
+      "bytes": 8054,
+      "sha256": "5dfd352a56d0cd5cea2cf3711b6523c87c57dc2df119aa65fa9066c0821ee88f"
+    },
+    {
+      "path": "src/financial_analysis_agent/tools/__pycache__/working_capital_screening.cpython-313.pyc",
+      "bytes": 5209,
+      "sha256": "3340fbe4665796795cd85ac5505177be4f321fdcf5f3a7f5933e873d8d63fd45"
+    },
+    {
+      "path": "tests/__pycache__/test_additional_signals.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 9381,
+      "sha256": "af9e0bb6d6569b8ea2ca8e8a4418ae9927c064752d286409fa889f52badeb1e3"
+    },
+    {
+      "path": "tests/__pycache__/test_agent_graph.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 16398,
+      "sha256": "844a8c65619367d66c504a1d5b3d60f026868abe9df08a52f7f84a54cc6fec91"
+    },
+    {
+      "path": "tests/__pycache__/test_attach_details.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 6239,
+      "sha256": "026f3fe6a65e9bcf0a30594dc83ed492b86ca75949cb6bc8db9e05d8214d76c5"
+    },
+    {
+      "path": "tests/__pycache__/test_cash_conversion.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 5510,
+      "sha256": "81357b403dff52a31d2ce9ac3e70ac58bd97f48aa644caf8fd0c2ec4dd177126"
+    },
+    {
+      "path": "tests/__pycache__/test_cash_flow_details.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 10220,
+      "sha256": "49b990fedf37d9a6b25f053d5769a4aafb26eb24af959db1b3c03e3886e21668"
+    },
+    {
+      "path": "tests/__pycache__/test_cash_flow_screening.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 8647,
+      "sha256": "982ad953b90ced6fb9ac1b25324752bf57b8e4d5475e15bedc6df580932f6637"
+    },
+    {
+      "path": "tests/__pycache__/test_cash_flow_signals.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 17519,
+      "sha256": "94c504b445022d5acb1f831136f4a831128d9ac572e0e02f8582af2c5db6d772"
+    },
+    {
+      "path": "tests/__pycache__/test_debt_coverage.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 10201,
+      "sha256": "74a5d3476d6fd68a5bcf2bbd5f33121f45f8186b71a39af3191e910260c1d3dc"
+    },
+    {
+      "path": "tests/__pycache__/test_debt_screening.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 10351,
+      "sha256": "caf1e3a869667c9843b6971a73841efd7aa99eaa150299b1a679bfaf699587a2"
+    },
+    {
+      "path": "tests/__pycache__/test_debt_signals.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 17473,
+      "sha256": "38ad5ddd21e9565d88c10927a2ba199b9a66326462cc3bd834c59d88db7a906f"
+    },
+    {
+      "path": "tests/__pycache__/test_liquidity_screening.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 8537,
+      "sha256": "024986356801259b62ab25382a30e5f8079d19416996fe1f9e6a94ef125ea241"
+    },
+    {
+      "path": "tests/__pycache__/test_liquidity_signals.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 10671,
+      "sha256": "a53fe21692d90b6a8333b4ef81552d8e58d9b9130981997b7953d002db73b43b"
+    },
+    {
+      "path": "tests/__pycache__/test_mandatory_questions.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 14080,
+      "sha256": "d42bd12d43c09e597d026e7154e0f079027275288b26763cb67980c14e7c68ca"
+    },
+    {
+      "path": "tests/__pycache__/test_metrics.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 4350,
+      "sha256": "7d0340ad2be249eb198ffc7b87b5c0cc536f862b8a1c827a8dc35fdd947a1579"
+    },
+    {
+      "path": "tests/__pycache__/test_models.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 1260,
+      "sha256": "6f8d4a792a8ce7f2532623440a016443102a9ef96bcfff4b6bb41b87dc2004f9"
+    },
+    {
+      "path": "tests/__pycache__/test_profitability.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 3844,
+      "sha256": "11c5bc3918d689c7f99c508fae9d680771fdf99bd52ef68efee714f7a1cfb33d"
+    },
+    {
+      "path": "tests/__pycache__/test_profitability_screening.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 7288,
+      "sha256": "ddfbd2cf128d5a2db4b6f16e31a522200ef28efcf848ffe4041f96c75dba9dad"
+    },
+    {
+      "path": "tests/__pycache__/test_provenance.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 3452,
+      "sha256": "4033e288d521024faf2b0b4e3807b698cae39f53610f3eb02595ebf838409a41"
+    },
+    {
+      "path": "tests/__pycache__/test_screening.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 10506,
+      "sha256": "36f01805929fe069684f959ad8dbeb4ce49a315043ad97c4789130eeb778ba31"
+    },
+    {
+      "path": "tests/__pycache__/test_screening_tool.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 6624,
+      "sha256": "1bd1f05f6f720fa425b79bec811fa05752227878dbd2d1d8e6533e4128dda01e"
+    },
+    {
+      "path": "tests/__pycache__/test_sec_ingestion.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 24249,
+      "sha256": "a43ce22313b70281a5ffb0a50f32d96c48e88ae5fbeb739a04de833b897225fc"
+    },
+    {
+      "path": "tests/__pycache__/test_service.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 2987,
+      "sha256": "274d8f60f3cff09ff4a14821003bed5db337c0c87e2c4ee56c45e08dd6a2de78"
+    },
+    {
+      "path": "tests/__pycache__/test_signal_details.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 16537,
+      "sha256": "b87d2d23d9e3d067ed8768bf1e896af144e1eda5c34602bc14782d1ef7c18b7d"
+    },
+    {
+      "path": "tests/__pycache__/test_signals.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 8302,
+      "sha256": "054de32d454353db93d6db285b6b4a1dedd2c61d8c51f5a9c2baf377c459baee"
+    },
+    {
+      "path": "tests/__pycache__/test_working_capital.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 6965,
+      "sha256": "ffe03c3ba9c47268c9652740ca278673515d1c459fd8d9b09203fd4ce061c11d"
+    },
+    {
+      "path": "tests/__pycache__/test_working_capital_screening.cpython-313-pytest-8.4.2.pyc",
+      "bytes": 7306,
+      "sha256": "478fa2f2ac7289b41a09648fc0e60d6839961c8de8c088a72d83231ab02c89f7"
+    }
+  ],
+  "deleted_files": 69,
+  "deleted_bytes": 391307,
+  "s3_link_repairs": {
+    "../qinv-handoff-2026-12-01/05_regression.json": "qinv-handoff-2026-12-01/05_regression.json",
+    "../qinv-topic-first-2026-12-01/02_classifications.json": "qinv-topic-first-2026-12-01/02_classifications.json",
+    "../qinv-same-passages-three-questions-2026-12-01/comparison.json": "qinv-same-passages-three-questions-2026-12-01/comparison.json",
+    "06_revenue_retrieval.json": "qrev-cross-question-2026-12-01/06_revenue_retrieval.json",
+    "revenue_02_classifications.json": "qrev-cross-question-2026-12-01/revenue_02_classifications.json",
+    "07_revenue_answer.json": "qrev-cross-question-2026-12-01/07_revenue_answer.json",
+    "08_usage.json": "qrev-cross-question-2026-12-01/08_usage.json",
+    "09_source_review.json": "qrev-cross-question-2026-12-01/09_source_review.json",
+    "10_reviewed_answer_replay.json": "qrev-cross-question-2026-12-01/10_reviewed_answer_replay.json",
+    "replay_qrev_review.py": "qrev-cross-question-2026-12-01/replay_qrev_review.py",
+    "../s3-two-question-replay-2026-12-01/two-question-result.json": "s3-two-question-replay-2026-12-01/two-question-result.json",
+    "../s3-two-question-live-2026-12-01/batch-result.json": "s3-two-question-live-2026-12-01/batch-result.json",
+    "../s3-batch-error-isolation-2026-12-01/s3-isolation-results.json": "s3-batch-error-isolation-2026-12-01/s3-isolation-results.json",
+    "../s3-triggered-selection-replay/s3_selected_batch.py": "s3-triggered-selection-replay/s3_selected_batch.py",
+    "../s3-triggered-selection-replay/s3-selected-result.json": "s3-triggered-selection-replay/s3-selected-result.json",
+    "../s3-triggered-selection-live/batch-result.json": "s3-triggered-selection-live/batch-result.json",
+    "../s3-facts-to-answer/batch-result.json": "s3-facts-to-answer/batch-result.json",
+    "../s3-facts-to-answer/missing-inventory-result.json": "s3-facts-to-answer/missing-inventory-result.json",
+    "../s3-four-question-live/batch-result.json": "s3-four-question-live/batch-result.json",
+    "../s3-four-question-live/source-review.json": "s3-four-question-live/source-review.json",
+    "../bc28-answer-validation/03_answer.json": "bc28-answer-validation/03_answer.json",
+    "../bc28-summary-trial/01_input.json": "bc28-summary-trial/01_input.json",
+    "../bc28-summary-trial/02_response.json": "bc28-summary-trial/02_response.json",
+    "../bc29-summary-metrics/20261201T140515999067Z/03_validation.json": "bc29-summary-metrics/20261201T140515999067Z/03_validation.json"
+  },
+  "remaining_broken_links": [
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/33_compare_reranked_evidence.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/36_s1_answer_coverage.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/38_s1_split_gaps.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/40_hybrid_question_generation.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/44_final_evidence_answer.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/46_evidence_evaluation.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "../notebooks/agent_development/47_closure_validation.ipynb"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "investigation-directions.json"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "golden-case-starbucks.zh-TW.md"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "bad-case-log.zh-TW.md"
+    ],
+    [
+      "docs/S1-early-development/RAG-development-summary-before-s1-rewrite.md",
+      "ai-assisted-development-log.md"
+    ]
+  ],
+  "post_cleanup_counts": {
+    ".env": 1,
+    ".env.example": 1,
+    ".gitignore": 1,
+    "AGENTS.md": 1,
+    "PROJECT_GUIDE.zh-TW.md": 1,
+    "README.md": 1,
+    "README.zh-TW.md": 1,
+    "pyproject.toml": 1,
+    "run_with_evidence.ps1": 1,
+    ".github": 1,
+    ".pytest_cache": 0,
+    ".ruff_cache": 0,
+    ".vscode": 1,
+    "docs": 231,
+    "notebooks": 93,
+    "scripts": 5,
+    "src": 62,
+    "tests": 29
+  }
+}

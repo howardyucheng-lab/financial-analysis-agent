@@ -1,0 +1,510 @@
+{
+  "selected": [
+    "0000104169-25-000021-t0052-r008",
+    "0000104169-25-000021-p0394",
+    "0000104169-25-000021-p0354",
+    "0000104169-25-000021-p0413",
+    "0000104169-25-000021-p0583",
+    "0000104169-25-000021-p0587",
+    "0000104169-25-000021-p0607",
+    "0000104169-25-000021-p0823",
+    "0000104169-25-000021-p0584",
+    "0000104169-25-000021-p0441",
+    "0000104169-25-000021-p0722",
+    "0000104169-25-000021-p0482",
+    "0000104169-25-000021-p0512",
+    "0000104169-25-000021-p0610",
+    "0000104169-25-000021-p0420"
+  ],
+  "r1_verified_rows_retained": [
+    "0000104169-25-000021-t0052-r008"
+  ],
+  "r1_verified_rows_missing": [],
+  "final_answer": {
+    "items": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r008:2025-01-31",
+        "label": "Inventories",
+        "value": "56435000000",
+        "period": "2025-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r008:2024-01-31",
+        "label": "Inventories",
+        "value": "54892000000",
+        "period": "2024-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r008:yoy",
+        "label": "Inventories YoY",
+        "value": "2.810974276761641040588792538",
+        "unit": "%",
+        "period": [
+          "2024-01-31",
+          "2025-01-31"
+        ],
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182",
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+        ]
+      }
+    ],
+    "unresolved_items": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+        "status": "unsupported",
+        "reason": "The passages provide accounting background and general period-to-period discussion, but none directly explain the change in total ending inventory with matching period and scope.",
+        "python_issues": []
+      },
+      "Management explanation awaits independent citation review."
+    ],
+    "used_evidence_ids": [
+      "0000104169-25-000021-t0052-r008"
+    ],
+    "numeric_discrepancies": []
+  },
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r008"
+          ],
+          "reason": "Passage 1 provides inventory balances for both January 31, 2025 and January 31, 2024."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+        "llm_evaluation": {
+          "status": "unsupported",
+          "evidence_ids": [
+            "0000104169-25-000021-p0354",
+            "0000104169-25-000021-p0583",
+            "0000104169-25-000021-p0587",
+            "0000104169-25-000021-p0584",
+            "0000104169-25-000021-p0482",
+            "0000104169-25-000021-p0512",
+            "0000104169-25-000021-p0420"
+          ],
+          "reason": "The passages provide accounting background and general period-to-period discussion, but none directly explain the change in total ending inventory with matching period and scope."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+        "status": "unsupported",
+        "reason": "The passages provide accounting background and general period-to-period discussion, but none directly explain the change in total ending inventory with matching period and scope.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 3.610667100176215,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "balance | current assets | Inventories | 2025-01-31: 56435000000 USD | 2024-01-31: 54892000000 USD"
+        },
+        {
+          "index": 2,
+          "text": "(1) The average is based on the addition of the account balance at the end of the current period to the account balance at the end of the prior period and dividing by two."
+        },
+        {
+          "index": 3,
+          "text": "This discussion, which presents our results for the fiscal years ended January 31, 2025 (\"fiscal 2025\"), January 31, 2024 (\"fiscal 2024\") and January 31, 2023 (\"fiscal 2023\"), should be read in conjunction with our Consolidated Financial Statements and the accompanying notes. We intend for this discussion to provide the reader with information that will assist in understanding our financial statements, the changes in certain key items in those financial statements from period to period and the primary factors that accounted for those changes. We also discuss certain performance metrics that management uses to assess the Company's performance. Additionally, the discussion provides information about the financial results of each of the three segments of our business to provide a better understanding of how each of those segments and its results of operations affect the financial condition and results of operations of the Company as a whole."
+        },
+        {
+          "index": 4,
+          "text": "Other gains and losses consist of certain non-operating items, such as the change in the fair value of our investments and gains or losses on business dispositions, which by their nature can fluctuate from period to period. Other gains and losses consisted of net losses of $0.8 billion and $3.0 billion in fiscal 2025 and 2024, respectively, which primarily consisted of changes in fair value of our equity and other investments driven by changes in their underlying stock prices."
+        },
+        {
+          "index": 5,
+          "text": "The Company utilizes various inventory methods to account for and value its inventories depending upon the nature of the store formats and businesses in each of its segments, resulting in inventories that are recorded at the lower of cost or market or net realizable value, as appropriate."
+        },
+        {
+          "index": 6,
+          "text": "For those segments that utilize the LIFO method, the Company records an adjustment each quarter, if necessary, for the projected annual effect of inflation or deflation. These estimates are adjusted to actual results determined at year end for inflation or deflation and inventory levels."
+        },
+        {
+          "index": 7,
+          "text": "Investments in equity securities are recorded in other long-term assets in the Consolidated Balance Sheets. Changes in the fair value of certain equity securities, as well as certain immaterial equity method investments where the Company has elected the fair value option, are measured on a recurring basis (generally using Level 1 and Level 2 inputs in the fair value hierarchy) and recognized within other gains and losses in the Consolidated Statements of Income. These fair value changes, along with certain other immaterial investment activity, resulted in net losses of $0.8 billion, $3.8 billion and $1.7 billion for fiscal 2025, 2024 and"
+        },
+        {
+          "index": 8,
+          "text": "Changes in Internal Control Over Financial Reporting"
+        },
+        {
+          "index": 9,
+          "text": "•Walmart U.S. Segment - Inventories are primarily accounted for under the retail inventory method of accounting (\"RIM\") to determine inventory cost, using the last-in, first-out (\"LIFO\") valuation method. RIM generally results in inventory being valued at the lower of cost or market as permanent markdowns are immediately recorded as a reduction of the retail value of inventory."
+        },
+        {
+          "index": 10,
+          "text": "Net cash provided by operating activities was $36.4 billion, $35.7 billion and $28.8 billion for fiscal 2025, 2024 and 2023, respectively. The increase in net cash provided by operating activities in fiscal 2025, when compared to the previous fiscal year, is primarily due to an increase in cash provided by operating income and lapping the payment of accrued opioid legal charges in the prior year, partially offset by increased inventory purchases. The increase in net cash provided by operating activities for fiscal 2024, when compared to the previous fiscal year, was primarily due to higher cash provided by operating income, as well as timing of certain payments and strategic inventory management as part of working capital initiatives, partially offset by payment of the remaining accrued opioid legal charges."
+        },
+        {
+          "index": 11,
+          "text": "The fair value of these investments decreased $4.2 billion during fiscal 2025, primarily due to the sale of the Company's investment in JD.com in August 2024, as well as gains and losses resulting from net changes in the underlying stock prices of the investments, along with certain other immaterial investment activity. The fair value of these investments decreased $3.4 billion during fiscal 2024 primarily due to gains and losses resulting from net changes in the underlying stock prices, along with certain other immaterial investment activity."
+        },
+        {
+          "index": 12,
+          "text": "Management continually reviews our accounting policies including how they are applied and how they are reported and disclosed in our financial statements. Following is a summary of our critical accounting estimates and how they are applied in preparation of the financial statements."
+        },
+        {
+          "index": 13,
+          "text": "We have audited the accompanying consolidated balance sheets of Walmart Inc. (the Company) as of January 31, 2025 and 2024, the related consolidated statements of income, comprehensive income, shareholders' equity and cash flows for each of the three years in the period ended January 31, 2025, and the related notes (collectively referred to as the \"Consolidated Financial Statements\"). In our opinion, the Consolidated Financial Statements present fairly, in all material respects, the financial position of the Company at January 31, 2025 and 2024, and the results of its operations and its cash flows for each of the three years in the period ended January 31, 2025, in conformity with U.S. generally accepted accounting principles."
+        },
+        {
+          "index": 14,
+          "text": "Investments in debt securities classified as trading are reported at fair value and included in other long-term assets in the Consolidated Balance Sheets, and adjustments in fair value are recorded within other gains and losses in the Consolidated Statements of Income. The Company had debt securities classified as trading of $1.2 billion as of both January 31, 2025 and January 31, 2024, the majority of which is mandatorily redeemable in fiscal 2029, related to its retained investment in Asda, the Company's former retail operations in the U.K. The fair value of this investment is primarily estimated (generally using Level 3 inputs in the fair value hierarchy) by discounting the future cash flows over the remaining period until the mandatory redemption date at an appropriate discount rate reflecting Asda’s credit risk."
+        },
+        {
+          "index": 15,
+          "text": "Gross profit rate increased 47 and 20 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase in fiscal 2025 gross profit rate was primarily driven by managing prices aligned to our competitive historic price gaps and growth in higher margin businesses, partially offset by mix shifts into lower margin merchandise categories. The increase in fiscal 2024 gross profit rate was primarily due to managing prices aligned to our competitive historic price gaps and lapping higher net markdowns incurred in the prior year, partially offset by product mix shifts into lower margin categories."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000104169-25-000021-t0052-r008",
+      "2": "0000104169-25-000021-p0394",
+      "3": "0000104169-25-000021-p0354",
+      "4": "0000104169-25-000021-p0413",
+      "5": "0000104169-25-000021-p0583",
+      "6": "0000104169-25-000021-p0587",
+      "7": "0000104169-25-000021-p0607",
+      "8": "0000104169-25-000021-p0823",
+      "9": "0000104169-25-000021-p0584",
+      "10": "0000104169-25-000021-p0441",
+      "11": "0000104169-25-000021-p0722",
+      "12": "0000104169-25-000021-p0482",
+      "13": "0000104169-25-000021-p0512",
+      "14": "0000104169-25-000021-p0610",
+      "15": "0000104169-25-000021-p0420"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 2237,
+      "output_tokens": 643,
+      "total_tokens": 2880,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 643,
+        "prompt_tokens": 2237,
+        "total_tokens": 2880,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWTkKIVIn0xX1wlNbVMelqZNCqu",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives the inventory balance at both reporting dates, matching the required period-end scope.\",\"limitation\":\"No explanation for the change.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Describes how averages are computed, not inventory balances or their change.\",\"limitation\":\"No period-end inventory disclosure.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Explains the discussion covers period-to-period changes and primary factors, but not inventory specifically.\",\"limitation\":\"Too general for the inventory change itself.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"About other gains and losses, unrelated to inventory.\",\"limitation\":\"Different account scope.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Describes inventory accounting methods and valuation basis, which is background to inventory balances.\",\"limitation\":\"Does not explain the period change in balances.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Mentions inventory adjustments for inflation/deflation and year-end actuals, which could affect balances.\",\"limitation\":\"Only method-level detail; no direct explanation of the reported change.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses investment fair value changes, not inventory.\",\"limitation\":\"Unrelated scope.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Internal control topic, not inventory.\",\"limitation\":\"No inventory content.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Explains Walmart U.S. inventory accounting and markdown treatment, relevant background to inventory valuation.\",\"limitation\":\"Does not directly explain the balance change.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Mentions increased inventory purchases as a factor affecting operating cash flow, which loosely relates to inventory activity.\",\"limitation\":\"Not a direct explanation of ending inventory balances.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Concerns investment fair value changes, not inventory.\",\"limitation\":\"Wrong account scope.\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"General statement about critical accounting estimates and policies.\",\"limitation\":\"No inventory-specific explanation.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Establishes the relevant reporting dates and scope of the audited financial statements.\",\"limitation\":\"No inventory change explanation.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Describes trading debt securities, not inventory.\",\"limitation\":\"Unrelated account.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains gross profit rate changes, not inventory balances.\",\"limitation\":\"Different metric and scope.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides inventory balances for both January 31, 2025 and January 31, 2024.\"},{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[3,5,6,9,12,13,15],\"reason\":\"The passages provide accounting background and general period-to-period discussion, but none directly explain the change in total ending inventory with matching period and scope.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Gives the inventory balance at both reporting dates, matching the required period-end scope.",
+          "limitation": "No explanation for the change."
+        },
+        "p2": {
+          "relevance": "irrelevant",
+          "reason": "Describes how averages are computed, not inventory balances or their change.",
+          "limitation": "No period-end inventory disclosure."
+        },
+        "p3": {
+          "relevance": "context",
+          "reason": "Explains the discussion covers period-to-period changes and primary factors, but not inventory specifically.",
+          "limitation": "Too general for the inventory change itself."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "About other gains and losses, unrelated to inventory.",
+          "limitation": "Different account scope."
+        },
+        "p5": {
+          "relevance": "context",
+          "reason": "Describes inventory accounting methods and valuation basis, which is background to inventory balances.",
+          "limitation": "Does not explain the period change in balances."
+        },
+        "p6": {
+          "relevance": "context",
+          "reason": "Mentions inventory adjustments for inflation/deflation and year-end actuals, which could affect balances.",
+          "limitation": "Only method-level detail; no direct explanation of the reported change."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Discusses investment fair value changes, not inventory.",
+          "limitation": "Unrelated scope."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Internal control topic, not inventory.",
+          "limitation": "No inventory content."
+        },
+        "p9": {
+          "relevance": "context",
+          "reason": "Explains Walmart U.S. inventory accounting and markdown treatment, relevant background to inventory valuation.",
+          "limitation": "Does not directly explain the balance change."
+        },
+        "p10": {
+          "relevance": "context",
+          "reason": "Mentions increased inventory purchases as a factor affecting operating cash flow, which loosely relates to inventory activity.",
+          "limitation": "Not a direct explanation of ending inventory balances."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "Concerns investment fair value changes, not inventory.",
+          "limitation": "Wrong account scope."
+        },
+        "p12": {
+          "relevance": "context",
+          "reason": "General statement about critical accounting estimates and policies.",
+          "limitation": "No inventory-specific explanation."
+        },
+        "p13": {
+          "relevance": "context",
+          "reason": "Establishes the relevant reporting dates and scope of the audited financial statements.",
+          "limitation": "No inventory change explanation."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Describes trading debt securities, not inventory.",
+          "limitation": "Unrelated account."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Explains gross profit rate changes, not inventory balances.",
+          "limitation": "Different metric and scope."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Passage 1 provides inventory balances for both January 31, 2025 and January 31, 2024."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "evidence_indices": [
+            3,
+            5,
+            6,
+            9,
+            12,
+            13,
+            15
+          ],
+          "reason": "The passages provide accounting background and general period-to-period discussion, but none directly explain the change in total ending inventory with matching period and scope."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r008",
+          "relevance": "highly_relevant",
+          "reason": "Gives the inventory balance at both reporting dates, matching the required period-end scope.",
+          "limitation": "No explanation for the change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0394",
+          "relevance": "irrelevant",
+          "reason": "Describes how averages are computed, not inventory balances or their change.",
+          "limitation": "No period-end inventory disclosure."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0354",
+          "relevance": "context",
+          "reason": "Explains the discussion covers period-to-period changes and primary factors, but not inventory specifically.",
+          "limitation": "Too general for the inventory change itself."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0413",
+          "relevance": "irrelevant",
+          "reason": "About other gains and losses, unrelated to inventory.",
+          "limitation": "Different account scope."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0583",
+          "relevance": "context",
+          "reason": "Describes inventory accounting methods and valuation basis, which is background to inventory balances.",
+          "limitation": "Does not explain the period change in balances."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0587",
+          "relevance": "context",
+          "reason": "Mentions inventory adjustments for inflation/deflation and year-end actuals, which could affect balances.",
+          "limitation": "Only method-level detail; no direct explanation of the reported change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0607",
+          "relevance": "irrelevant",
+          "reason": "Discusses investment fair value changes, not inventory.",
+          "limitation": "Unrelated scope."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0823",
+          "relevance": "irrelevant",
+          "reason": "Internal control topic, not inventory.",
+          "limitation": "No inventory content."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0584",
+          "relevance": "context",
+          "reason": "Explains Walmart U.S. inventory accounting and markdown treatment, relevant background to inventory valuation.",
+          "limitation": "Does not directly explain the balance change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0441",
+          "relevance": "context",
+          "reason": "Mentions increased inventory purchases as a factor affecting operating cash flow, which loosely relates to inventory activity.",
+          "limitation": "Not a direct explanation of ending inventory balances."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0722",
+          "relevance": "irrelevant",
+          "reason": "Concerns investment fair value changes, not inventory.",
+          "limitation": "Wrong account scope."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0482",
+          "relevance": "context",
+          "reason": "General statement about critical accounting estimates and policies.",
+          "limitation": "No inventory-specific explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0512",
+          "relevance": "context",
+          "reason": "Establishes the relevant reporting dates and scope of the audited financial statements.",
+          "limitation": "No inventory change explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0610",
+          "relevance": "irrelevant",
+          "reason": "Describes trading debt securities, not inventory.",
+          "limitation": "Unrelated account."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0420",
+          "relevance": "irrelevant",
+          "reason": "Explains gross profit rate changes, not inventory balances.",
+          "limitation": "Different metric and scope."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 1 provides inventory balances for both January 31, 2025 and January 31, 2024.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r008"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "reason": "The passages provide accounting background and general period-to-period discussion, but none directly explain the change in total ending inventory with matching period and scope.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0354",
+            "0000104169-25-000021-p0583",
+            "0000104169-25-000021-p0587",
+            "0000104169-25-000021-p0584",
+            "0000104169-25-000021-p0482",
+            "0000104169-25-000021-p0512",
+            "0000104169-25-000021-p0420"
+          ]
+        }
+      ]
+    }
+  }
+}

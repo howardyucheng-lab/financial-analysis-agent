@@ -5,6 +5,14 @@ from decimal import Decimal, InvalidOperation
 from urllib.parse import quote
 from bs4 import BeautifulSoup
 
+def standalone_interest_label(label):
+    """Accept only explicit expense labels; ambiguous net/other scope stays unverified."""
+    text = re.sub(r"\s+", " ", label.casefold()).strip(" :")
+    return bool(re.fullmatch(
+        r"interest expense(?:,?\s+net of (?:the )?(?:portion |amounts? )?capitalized|,?\s+net of capitalized interest)?",
+        text,
+    ))
+
 def reconciliation(html, filing, current, cik, structured):
     soup=BeautifulSoup(html,"html.parser")
     statements, matches=structured.find_statements(soup)
@@ -92,7 +100,7 @@ def validate_facts(html,cik,facts,structured,filing_url=None):
            if [structured.normalized(x).lower() for x in u.find_all("xbrli:measure")]==["iso4217:usd"]}
     verified=[];rejected=[]
     for fact in facts:
-        matches=[]
+        matches=[]; scope_issues=[]
         concept=fact.concept if ":" in fact.concept else "us-gaap:"+fact.concept
         statement=statements.get(statement_for.get(fact.name))
         if statement is None:
@@ -107,7 +115,21 @@ def validate_facts(html,cik,facts,structured,filing_url=None):
             except (InvalidOperation,ValueError):
                 continue
             if val==Decimal(str(fact.value)) and tag.get("id"):
-                matches.append((filing_url or fact.source_url)+"#"+quote(tag["id"]))
+                anchor=(filing_url or fact.source_url)+"#"+quote(tag["id"])
+                if fact.name=="interest_expense":
+                    row=tag.find_parent("tr")
+                    first=row.find(["td","th"],recursive=False) if row else None
+                    label=structured.normalized(first) if first else ""
+                    if not standalone_interest_label(label):
+                        scope_issues.append({"label":label,"source_url":anchor})
+                        continue
+                matches.append(anchor)
+        if scope_issues:
+            rejected.append({"name":fact.name,"period_end":fact.period_end,
+                             "category":"accounting_scope_mismatch",
+                             "reason":"Original statement label does not establish standalone interest expense; review required.",
+                             "source_rows":scope_issues})
+            continue
         if matches:
             verified.append(replace(fact,source_url=matches[0]) if filing_url else fact)
         else:

@@ -1,0 +1,430 @@
+{
+  "selected": [
+    "0000320193-25-000079-p0430",
+    "0000320193-25-000079-p0440",
+    "0000320193-25-000079-p0317",
+    "0000320193-25-000079-p0092",
+    "0000320193-25-000079-p0256",
+    "0000320193-25-000079-p0309",
+    "0000320193-25-000079-p0314",
+    "0000320193-25-000079-t0027-r019",
+    "0000320193-25-000079-t0023-r020",
+    "0000320193-25-000079-p0303",
+    "0000320193-25-000079-p0409",
+    "0000320193-25-000079-p0376",
+    "0000320193-25-000079-p0318",
+    "0000320193-25-000079-t0023-r007",
+    "0000320193-25-000079-p0315"
+  ],
+  "r1_verified_rows_retained": [
+    "0000320193-25-000079-t0023-r007"
+  ],
+  "r1_verified_rows_missing": [],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify comparable consolidated revenue values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ],
+          "reason": "Consolidated total net sales are provided for both periods, enabling comparison."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "llm_evaluation": {
+          "status": "partial",
+          "evidence_ids": [
+            "0000320193-25-000079-p0309",
+            "0000320193-25-000079-p0303",
+            "0000320193-25-000079-p0092"
+          ],
+          "reason": "Management explains drivers of the revenue increase through higher Services net sales and higher Mac net sales, with general seasonality/product-launch factors as context. No full consolidated bridge or explicit offsets to the total change are provided."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "partial",
+        "reason": "Management explains drivers of the revenue increase through higher Services net sales and higher Mac net sales, with general seasonality/product-launch factors as context. No full consolidated bridge or explicit offsets to the total change are provided.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 4.68890680000186,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in revenue during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Note 2 – Revenue"
+        },
+        {
+          "index": 2,
+          "text": "The Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment in Note 13, “Segment Information and Geographic Data” for 2025, 2024 and 2023, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales."
+        },
+        {
+          "index": 3,
+          "text": "Services gross margin increased during 2025 compared to 2024 primarily due to higher Services net sales and a different mix of services."
+        },
+        {
+          "index": 4,
+          "text": "The Company has historically experienced higher net sales in its first quarter compared to other quarters in its fiscal year due in part to seasonal holiday demand. Additionally, new product and service introductions can significantly impact net sales, cost of sales and operating expenses. The timing of product introductions can also impact the Company’s net sales to its indirect distribution channels as these channels are filled with new inventory following a product launch, and channel inventory of an older product often declines as the launch of a newer product approaches. Net sales can also be affected when consumers and distributors anticipate a product introduction."
+        },
+        {
+          "index": 5,
+          "text": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "index": 6,
+          "text": "Services net sales increased during 2025 compared to 2024 primarily due to higher net sales from advertising, the App Store and cloud services."
+        },
+        {
+          "index": 7,
+          "text": "Products gross margin increased during 2025 compared to 2024 primarily due to favorable costs and a different mix of products, partially offset by tariff costs."
+        },
+        {
+          "index": 8,
+          "text": "Cash generated by operating activities | 2025-09-27: 111482000000 USD | 2024-09-28: 118254000000 USD"
+        },
+        {
+          "index": 9,
+          "text": "Operating income | 2025-09-27: 133050000000 USD | 2024-09-28: 123216000000 USD"
+        },
+        {
+          "index": 10,
+          "text": "Mac net sales increased during 2025 compared to 2024 primarily due to higher net sales of laptops and desktops."
+        },
+        {
+          "index": 11,
+          "text": "Revenue"
+        },
+        {
+          "index": 12,
+          "text": "CONSOLIDATED STATEMENTS OF OPERATIONS"
+        },
+        {
+          "index": 13,
+          "text": "Services gross margin percentage increased during 2025 compared to 2024 primarily due to a different mix of services, partially offset by higher costs."
+        },
+        {
+          "index": 14,
+          "text": "Total net sales | 2025-09-27: 416161000000 USD | 2024-09-28: 391035000000 USD"
+        },
+        {
+          "index": 15,
+          "text": "Products gross margin percentage decreased during 2025 compared to 2024 primarily due to a different mix of products and tariff costs, partially offset by other favorable costs."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000320193-25-000079-p0430",
+      "2": "0000320193-25-000079-p0440",
+      "3": "0000320193-25-000079-p0317",
+      "4": "0000320193-25-000079-p0092",
+      "5": "0000320193-25-000079-p0256",
+      "6": "0000320193-25-000079-p0309",
+      "7": "0000320193-25-000079-p0314",
+      "8": "0000320193-25-000079-t0027-r019",
+      "9": "0000320193-25-000079-t0023-r020",
+      "10": "0000320193-25-000079-p0303",
+      "11": "0000320193-25-000079-p0409",
+      "12": "0000320193-25-000079-p0376",
+      "13": "0000320193-25-000079-p0318",
+      "14": "0000320193-25-000079-t0023-r007",
+      "15": "0000320193-25-000079-p0315"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1281,
+      "output_tokens": 593,
+      "total_tokens": 1874,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 593,
+        "prompt_tokens": 1281,
+        "total_tokens": 1874,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquW4azeExoi7EIZU6AEtN12215Px",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Section header identifying revenue note.\",\"limitation\":\"No period or amount data.\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Describes revenue mix by segment and year coverage.\",\"limitation\":\"Not consolidated revenue and no direct change explanation.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses Services gross margin, not revenue.\",\"limitation\":\"No revenue change information.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Explains seasonal and launch-related factors that can affect net sales.\",\"limitation\":\"General drivers only; not tied to the reported period change.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"MD&A section heading only.\",\"limitation\":\"No revenue figures or explanation.\"},\"p6\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains a component of the revenue increase: higher Services net sales from advertising, App Store, and cloud services.\",\"limitation\":\"Only one segment component, not full consolidated bridge.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Gross margin discussion, not revenue.\",\"limitation\":\"No consolidated revenue explanation.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow figure, not revenue.\",\"limitation\":\"No revenue support.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating income figure, not revenue.\",\"limitation\":\"No revenue support.\"},\"p10\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains a component of revenue growth: higher Mac net sales from laptops and desktops.\",\"limitation\":\"Only one product line, not full consolidated bridge.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Revenue heading.\",\"limitation\":\"No quantitative or explanatory content.\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"Financial statement heading.\",\"limitation\":\"No revenue figures or explanation.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Gross margin percentage discussion, not revenue.\",\"limitation\":\"No revenue change information.\"},\"p14\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides comparable consolidated total net sales for both periods needed to verify the revenue change.\",\"limitation\":\"Gives amounts only, not management explanation.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Gross margin percentage discussion, not revenue.\",\"limitation\":\"No revenue change information.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[14],\"reason\":\"Consolidated total net sales are provided for both periods, enabling comparison.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[6,10,4],\"reason\":\"Management explains drivers of the revenue increase through higher Services net sales and higher Mac net sales, with general seasonality/product-launch factors as context. No full consolidated bridge or explicit offsets to the total change are provided.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "context",
+          "reason": "Section header identifying revenue note.",
+          "limitation": "No period or amount data."
+        },
+        "p2": {
+          "relevance": "context",
+          "reason": "Describes revenue mix by segment and year coverage.",
+          "limitation": "Not consolidated revenue and no direct change explanation."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Discusses Services gross margin, not revenue.",
+          "limitation": "No revenue change information."
+        },
+        "p4": {
+          "relevance": "context",
+          "reason": "Explains seasonal and launch-related factors that can affect net sales.",
+          "limitation": "General drivers only; not tied to the reported period change."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "MD&A section heading only.",
+          "limitation": "No revenue figures or explanation."
+        },
+        "p6": {
+          "relevance": "highly_relevant",
+          "reason": "Explains a component of the revenue increase: higher Services net sales from advertising, App Store, and cloud services.",
+          "limitation": "Only one segment component, not full consolidated bridge."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Gross margin discussion, not revenue.",
+          "limitation": "No consolidated revenue explanation."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Cash flow figure, not revenue.",
+          "limitation": "No revenue support."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Operating income figure, not revenue.",
+          "limitation": "No revenue support."
+        },
+        "p10": {
+          "relevance": "highly_relevant",
+          "reason": "Explains a component of revenue growth: higher Mac net sales from laptops and desktops.",
+          "limitation": "Only one product line, not full consolidated bridge."
+        },
+        "p11": {
+          "relevance": "context",
+          "reason": "Revenue heading.",
+          "limitation": "No quantitative or explanatory content."
+        },
+        "p12": {
+          "relevance": "context",
+          "reason": "Financial statement heading.",
+          "limitation": "No revenue figures or explanation."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Gross margin percentage discussion, not revenue.",
+          "limitation": "No revenue change information."
+        },
+        "p14": {
+          "relevance": "highly_relevant",
+          "reason": "Provides comparable consolidated total net sales for both periods needed to verify the revenue change.",
+          "limitation": "Gives amounts only, not management explanation."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Gross margin percentage discussion, not revenue.",
+          "limitation": "No revenue change information."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            14
+          ],
+          "reason": "Consolidated total net sales are provided for both periods, enabling comparison."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            6,
+            10,
+            4
+          ],
+          "reason": "Management explains drivers of the revenue increase through higher Services net sales and higher Mac net sales, with general seasonality/product-launch factors as context. No full consolidated bridge or explicit offsets to the total change are provided."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000320193-25-000079-p0430",
+          "relevance": "context",
+          "reason": "Section header identifying revenue note.",
+          "limitation": "No period or amount data."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0440",
+          "relevance": "context",
+          "reason": "Describes revenue mix by segment and year coverage.",
+          "limitation": "Not consolidated revenue and no direct change explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0317",
+          "relevance": "irrelevant",
+          "reason": "Discusses Services gross margin, not revenue.",
+          "limitation": "No revenue change information."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0092",
+          "relevance": "context",
+          "reason": "Explains seasonal and launch-related factors that can affect net sales.",
+          "limitation": "General drivers only; not tied to the reported period change."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0256",
+          "relevance": "irrelevant",
+          "reason": "MD&A section heading only.",
+          "limitation": "No revenue figures or explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0309",
+          "relevance": "highly_relevant",
+          "reason": "Explains a component of the revenue increase: higher Services net sales from advertising, App Store, and cloud services.",
+          "limitation": "Only one segment component, not full consolidated bridge."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0314",
+          "relevance": "irrelevant",
+          "reason": "Gross margin discussion, not revenue.",
+          "limitation": "No consolidated revenue explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0027-r019",
+          "relevance": "irrelevant",
+          "reason": "Cash flow figure, not revenue.",
+          "limitation": "No revenue support."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0023-r020",
+          "relevance": "irrelevant",
+          "reason": "Operating income figure, not revenue.",
+          "limitation": "No revenue support."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0303",
+          "relevance": "highly_relevant",
+          "reason": "Explains a component of revenue growth: higher Mac net sales from laptops and desktops.",
+          "limitation": "Only one product line, not full consolidated bridge."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0409",
+          "relevance": "context",
+          "reason": "Revenue heading.",
+          "limitation": "No quantitative or explanatory content."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0376",
+          "relevance": "context",
+          "reason": "Financial statement heading.",
+          "limitation": "No revenue figures or explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0318",
+          "relevance": "irrelevant",
+          "reason": "Gross margin percentage discussion, not revenue.",
+          "limitation": "No revenue change information."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-t0023-r007",
+          "relevance": "highly_relevant",
+          "reason": "Provides comparable consolidated total net sales for both periods needed to verify the revenue change.",
+          "limitation": "Gives amounts only, not management explanation."
+        },
+        {
+          "evidence_id": "0000320193-25-000079-p0315",
+          "relevance": "irrelevant",
+          "reason": "Gross margin percentage discussion, not revenue.",
+          "limitation": "No revenue change information."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Consolidated total net sales are provided for both periods, enabling comparison.",
+          "evidence_ids": [
+            "0000320193-25-000079-t0023-r007"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "reason": "Management explains drivers of the revenue increase through higher Services net sales and higher Mac net sales, with general seasonality/product-launch factors as context. No full consolidated bridge or explicit offsets to the total change are provided.",
+          "evidence_ids": [
+            "0000320193-25-000079-p0309",
+            "0000320193-25-000079-p0303",
+            "0000320193-25-000079-p0092"
+          ]
+        }
+      ]
+    }
+  }
+}

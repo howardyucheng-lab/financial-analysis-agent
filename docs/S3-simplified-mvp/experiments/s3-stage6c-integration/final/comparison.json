@@ -1,0 +1,710 @@
+{
+  "status": "Partial",
+  "arms": {
+    "baseline": {
+      "completed": 18,
+      "r1_supported": 11,
+      "r2_model_supported": 8,
+      "r2_after_scope_check_supported": 8,
+      "final_with_gaps": 13,
+      "final_claims": 37,
+      "blocked_claims": 4,
+      "tokens": 118626
+    },
+    "integration": {
+      "completed": 18,
+      "r1_supported": 18,
+      "r2_model_supported": 12,
+      "r2_after_scope_check_supported": 11,
+      "final_with_gaps": 7,
+      "final_claims": 31,
+      "blocked_claims": 2,
+      "tokens": 142235
+    }
+  },
+  "cases": {
+    "AAPL-Q_CA_001": {
+      "baseline": {
+        "answer": "AAPL-Q_CA_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence does not fully confirm the specific line items are from the consolidated balance sheet, although the reporting date is clear and the current-asset table appears to be from that statement.",
+          "The date is clear and several passages point to consolidated balance sheet tables, but the passage text does not fully state the consolidated balance sheet context for the specific current-asset lines."
+        ]
+      },
+      "integration": {
+        "answer": "AAPL-Q_CA_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "AAPL-Q_CL_001": {
+      "baseline": {
+        "answer": "AAPL-Q_CL_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "partial",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "partial",
+          "R2": "supported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence is only partial for identifying all current liability components at the reporting date. It supports 'Other current liabilities' and total current liabilities, but does not provide the full line-item breakdown of current liabilities.",
+          "The evidence of the consolidated balance sheet context is implicit rather than explicit in the cited lines.",
+          "The passages identify at least one current liability component ('Other current liabilities') and the total current liabilities value, but do not provide a full set of current liability line items."
+        ]
+      },
+      "integration": {
+        "answer": "AAPL-Q_CL_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "AAPL-Q_INV_001": {
+      "baseline": {
+        "answer": "AAPL-Q_INV_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "partial",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "partial",
+          "R2": "unsupported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The evidence is insufficient to verify the change in total ending inventory balances between the two reporting dates because only one period-end inventory balance is provided in the supplied passages.",
+          "One period-end inventory balance is provided, but only for a single reporting date; the second reporting date is not shown.",
+          "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+        ]
+      },
+      "integration": {
+        "answer": "AAPL-Q_INV_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The filing passages provided do not include a management discussion that directly explains the change in total ending inventory balances for the period. The available passages only describe general inventory policies, seasonal/product-launch effects, and write-down risks, which are not a direct explanation of the year-over-year inventory balance change.",
+          "No passage directly explains the change in total ending inventory with matching period and accounting scope; only general inventory risk/process or other topics are disclosed."
+        ]
+      }
+    },
+    "AAPL-Q_OCF_001": {
+      "baseline": {
+        "answer": "AAPL-Q_OCF_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied passages do not include a clear management explanation for why operating cash flow changed period over period, including the stated drivers and offsets.",
+          "The passages include general cash flow accounting and one lease-related payment detail, but no clear management explanation of the period-over-period change with stated drivers and offsets."
+        ]
+      },
+      "integration": {
+        "answer": "AAPL-Q_OCF_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence does not include management\u2019s explanation for the change in operating cash flow, including the stated drivers and offsets.",
+          "No passage provides management\u2019s stated drivers or offsets explaining the change in operating cash flow."
+        ]
+      }
+    },
+    "AAPL-Q_OPM_001": {
+      "baseline": {
+        "answer": "AAPL-Q_OPM_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "unsupported",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "unsupported",
+          "R2": "unsupported"
+        },
+        "final_claims": 0,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence is insufficient to verify consolidated operating margin for both periods or the change in operating margin.",
+          "The supplied evidence does not include management\u2019s explanation of consolidated operating margin drivers or a basis-point scope for the change. The available passages discuss gross margin drivers and segment information, which are not enough to answer the question directly.",
+          "The passages do not state consolidated operating margin percentages for both periods or the change between them; they only provide operating income and a table introduction.",
+          "The passages offer general and segment gross-margin drivers, but not management\u2019s consolidated operating margin explanation or a basis-point description of the change."
+        ]
+      },
+      "integration": {
+        "answer": "AAPL-Q_OPM_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The filing passages provided do not include management\u2019s explanation for the consolidated operating margin change. The available discussion addresses gross margin drivers by product and services, not consolidated operating margin drivers or basis-point scope.",
+          "The passages discuss gross margin drivers and headings, but no passage gives management\u2019s consolidated operating margin explanation or basis-point change."
+        ]
+      }
+    },
+    "AAPL-Q_REV_001": {
+      "baseline": {
+        "answer": "AAPL-Q_REV_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "final_claims": 3,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence does not provide a full consolidated revenue bridge with quantified material drivers and offsets for total net sales; it provides general revenue drivers and segment-level explanations only.",
+          "Passages 4, 6, and 10 provide management-type explanations for sales changes and general drivers, but only at segment or generic level, not a full consolidated revenue bridge with offsets."
+        ]
+      },
+      "integration": {
+        "answer": "AAPL-Q_REV_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence does not include a management explanation for the consolidated revenue increase/decrease across the entire company, only a segment-level explanation for Americas net sales.",
+          "Passage 15 gives a specific driver and offset for Americas sales, while 7 and 10 provide only general MD&A context; no passage explains the consolidated revenue change for the whole company."
+        ]
+      }
+    },
+    "SBUX-Q_CA_001": {
+      "baseline": {
+        "answer": "SBUX-Q_CA_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "partial",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "partial",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The evidence is partial and does not provide a complete detailed breakdown of all current assets at the reporting date beyond the listed line items.",
+          "The evidence identifies several current asset components and their values, but only the provided line items, not a complete detailed breakdown of all current assets."
+        ]
+      },
+      "integration": {
+        "answer": "SBUX-Q_CA_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "SBUX-Q_CL_001": {
+      "baseline": {
+        "answer": "SBUX-Q_CL_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      },
+      "integration": {
+        "answer": "SBUX-Q_CL_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "SBUX-Q_INV_001": {
+      "baseline": {
+        "answer": "SBUX-Q_INV_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 0,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The evidence supports management\u2019s explanation of the cash-flow change related to inventories, but it does not directly explain the change in the period-end inventory balance from $1,777.3 million to $2,185.6 million.",
+          "No filing passage provided directly attributes the ending inventory balance increase to a specific operational cause with the same accounting scope as the balance sheet inventory line.",
+          "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+        ]
+      },
+      "integration": {
+        "answer": "SBUX-Q_INV_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 0,
+        "final_answer_accuracy": "Incomplete: omitted both inventory balances",
+        "independent_r2_review": "Gap preserved: p0487 cash flow scope",
+        "gaps": [
+          "The supplied evidence supports a year-over-year increase in inventories from $1.7773 billion at September 29, 2024 to $2.1856 billion at September 28, 2025, but it does not provide a direct management explanation for the change in the ending inventory balance itself with matching period and accounting scope.",
+          "The evidence available explains a working-capital cash flow item ('net increase in inventories') rather than the balance sheet inventory increase, so a direct period-end inventory bridge is not confirmed.",
+          "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+        ]
+      }
+    },
+    "SBUX-Q_OCF_001": {
+      "baseline": {
+        "answer": "SBUX-Q_OCF_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence does not include management\u2019s narrative explanation for the operating cash flow change or the stated drivers and offsets; only the cash flow statement line items are available.",
+          "The passages provide operating cash flow components and adjustments, but no management explanation stating the drivers and offsets for the change."
+        ]
+      },
+      "integration": {
+        "answer": "SBUX-Q_OCF_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Verified: p0487",
+        "gaps": []
+      }
+    },
+    "SBUX-Q_OPM_001": {
+      "baseline": {
+        "answer": "SBUX-Q_OPM_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      },
+      "integration": {
+        "answer": "SBUX-Q_OPM_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "SBUX-Q_REV_001": {
+      "baseline": {
+        "answer": "SBUX-Q_REV_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 3,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      },
+      "integration": {
+        "answer": "SBUX-Q_REV_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 3,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "WMT-Q_CA_001": {
+      "baseline": {
+        "answer": "WMT-Q_CA_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "partial",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "partial",
+          "R2": "partial"
+        },
+        "final_claims": 4,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The evidence does not provide a full breakdown of all current asset line items at the reporting date, so the main components beyond cash and cash equivalents cannot be fully identified from the supplied passages.",
+          "The evidence partially confirms the reporting date and balance-sheet context, but the full consolidated balance sheet line-item presentation is not supplied.",
+          "Evidence identifies cash and cash equivalents and total current assets at January 31, 2025, but not a full breakdown of all current asset line items.",
+          "The evidence refers to January 31, 2025 and includes balance-sheet style current asset figures, but only some passages clearly indicate the consolidated balance sheet context."
+        ]
+      },
+      "integration": {
+        "answer": "WMT-Q_CA_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "WMT-Q_CL_001": {
+      "baseline": {
+        "answer": "WMT-Q_CL_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "partial",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "partial",
+          "R2": "supported"
+        },
+        "final_claims": 4,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence does not provide a complete breakdown of all current liability components at the reporting date, so other main line items within current liabilities cannot be confirmed from the passages provided.",
+          "The passages provide some current liability line items and amounts, including total current liabilities, accrued liabilities, and short-term borrowings, but not a complete breakdown of all main components."
+        ]
+      },
+      "integration": {
+        "answer": "WMT-Q_CL_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    },
+    "WMT-Q_INV_001": {
+      "baseline": {
+        "answer": "WMT-Q_INV_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Incorrect: comparative amount exists in cited row",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied evidence does not include the second period-end inventory balance needed to verify the total change in inventory balances between reporting dates.",
+          "The supplied evidence does not contain a direct management explanation tying a specific period-over-period change in total inventory to identifiable drivers at the same accounting scope.",
+          "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+        ]
+      },
+      "integration": {
+        "answer": "WMT-Q_INV_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "unsupported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Sampled values, YoY and R2 gap verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The supplied filing passages do not identify a direct management explanation for the change in total ending inventory balances between January 31, 2024 and January 31, 2025 within current assets.",
+          "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+        ]
+      }
+    },
+    "WMT-Q_OCF_001": {
+      "baseline": {
+        "answer": "WMT-Q_OCF_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 2,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Verified: p0400 and p0441",
+        "gaps": []
+      },
+      "integration": {
+        "answer": "WMT-Q_OCF_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 1,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Verified: p0400 and p0441",
+        "gaps": []
+      }
+    },
+    "WMT-Q_OPM_001": {
+      "baseline": {
+        "answer": "WMT-Q_OPM_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "unsupported",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "unsupported",
+          "R2": "partial"
+        },
+        "final_claims": 4,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The filing passages provided do not disclose a consolidated operating margin value or basis-point change for the period, so the exact operating margin movement cannot be verified from the supplied evidence.",
+          "No passage provides explicit operating margin values for both periods or a direct operating margin change.",
+          "Passages explain drivers affecting operating expenses as a percentage of sales, such as sales leverage, marketing, variable pay, depreciation, and investments, but they do not state a consolidated operating margin change in basis points."
+        ]
+      },
+      "integration": {
+        "answer": "WMT-Q_OPM_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "partial"
+        },
+        "final_claims": 4,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": [
+          "The filing passages do not provide a single explicit consolidated operating-margin bridge in basis points; the explanation must be inferred from related margin, gross profit, and expense-discipline disclosures.",
+          "Management explains margin improvement mainly via productivity, category/business mix, higher-margin businesses, and expense leverage, but the passages are not a direct consolidated operating margin discussion and mostly give related gross profit/segment drivers rather than explicit consolidated basis-point detail."
+        ]
+      }
+    },
+    "WMT-Q_REV_001": {
+      "baseline": {
+        "answer": "WMT-Q_REV_001-baseline.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 4,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      },
+      "integration": {
+        "answer": "WMT-Q_REV_001-integration.json",
+        "raw_evaluation": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "after_scope_check": {
+          "R1": "supported",
+          "R2": "supported"
+        },
+        "final_claims": 4,
+        "final_answer_accuracy": "Not Verified",
+        "independent_r2_review": "Not Verified",
+        "gaps": []
+      }
+    }
+  },
+  "verified_numeric_regression": {
+    "requirements": 18,
+    "guard_rows": 15,
+    "stage6b_period_values": 63,
+    "overflow_replay": {
+      "selected": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "overflow": [
+        {
+          "evidence_id": "15",
+          "requirements": [
+            "R1"
+          ]
+        }
+      ],
+      "error": "structured_evidence_overflow",
+      "unmet_requirements": [
+        "R1"
+      ]
+    }
+  },
+  "retry_tokens": 14379
+}

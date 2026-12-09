@@ -1,4 +1,4 @@
-"""Run the existing S3 CLI using a ticker and the latest two annual filings."""
+"""Run the compiled S3 workflow using a ticker and the latest two annual filings."""
 import argparse
 import json
 import os
@@ -55,7 +55,7 @@ def main():
     cik,(current,prior)=find_filings(ticker,agent)
     stem=current["primaryDocument"][:-4]
     output=args.output or (ROOT/"runs"/f"{ticker}-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}")
-    command=[sys.executable,str(ROOT/"scripts/run_s3_mvp.py"),
+    command=[sys.executable,str(ROOT/"scripts/run_s3_graph.py"),
              "--ticker",ticker,"--cik",str(cik),"--accession",current["accessionNumber"],
              "--stem",stem,"--filed",current["filingDate"],"--current",current["reportDate"],
              "--prior",prior["reportDate"],"--output",str(output)]

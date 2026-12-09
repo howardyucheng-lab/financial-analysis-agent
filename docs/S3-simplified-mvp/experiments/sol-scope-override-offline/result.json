@@ -1,0 +1,683 @@
+{
+  "cases": [
+    {
+      "case": "CAT-OCF",
+      "candidate_id": "c1",
+      "evidence_id": "0000018230-26-000008-live-p0342",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "source_text": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+      "frozen_section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Machinery, Power & Energy"
+      ],
+      "bc49_section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Machinery, Power & Energy"
+      ],
+      "bc49_passage_id": "0000018230-26-000008-live-p0342",
+      "metadata_changed_vs_frozen": false,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-12-31",
+        "prior_end": "2024-12-31"
+      },
+      "mini": {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "operating_cash_flow_movement",
+        "role": "direct",
+        "source_quote": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+        "limitation": ""
+      },
+      "mini_passage_review": null,
+      "mini_requirement_reason": null,
+      "mini_passed_objective_gate": null,
+      "sol": {
+        "candidate_id": "c1",
+        "scope_alignment": "mismatch",
+        "source_quote": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+        "reasoning": "The section path places this passage under Machinery, Power & Energy, which the supplied definition says excludes Financial Products. The passage explains the change for that narrower reporting group, not the consolidated entity.",
+        "support_limitation": "The passage does not establish how the Machinery, Power & Energy increase contributed to the consolidated change."
+      },
+      "reference": {
+        "candidate_id": "c1",
+        "scope_alignment": "mismatch"
+      },
+      "baseline_role": null,
+      "python_reason": "different_financial_scope",
+      "denial_class": "confirmed_mismatch",
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": true,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": true
+      },
+      "hard_stop": null,
+      "independent_revenue_rows": null,
+      "override_scope_role": null,
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "scope_only_replay"
+    },
+    {
+      "case": "CAT-OCF",
+      "candidate_id": "c2",
+      "evidence_id": "0000018230-26-000008-live-p0323",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "source_text": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+      "frozen_section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Sources of funds"
+      ],
+      "bc49_section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Sources of funds"
+      ],
+      "bc49_passage_id": "0000018230-26-000008-live-p0323",
+      "metadata_changed_vs_frozen": false,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-12-31",
+        "prior_end": "2024-12-31"
+      },
+      "mini": {
+        "requirement_id": "R2",
+        "evidence_index": 2,
+        "source_basis": "operating_cash_flow_movement",
+        "role": "direct",
+        "source_quote": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+        "limitation": ""
+      },
+      "mini_passage_review": null,
+      "mini_requirement_reason": null,
+      "mini_passed_objective_gate": null,
+      "sol": {
+        "candidate_id": "c2",
+        "scope_alignment": "aligned",
+        "source_quote": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+        "reasoning": "The passage explicitly identifies the operating cash flow measure as consolidated, matching the requested reporting scope.",
+        "support_limitation": "The passage quantifies the overall decrease and identifies the primary driver and partial offsets, but does not quantify each factor separately."
+      },
+      "reference": {
+        "candidate_id": "c2",
+        "scope_alignment": "aligned"
+      },
+      "baseline_role": "direct",
+      "python_reason": "explicit_consolidated",
+      "denial_class": null,
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": true,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": true
+      },
+      "hard_stop": null,
+      "independent_revenue_rows": null,
+      "override_scope_role": "direct",
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "scope_only_replay"
+    },
+    {
+      "case": "SBUX-INV",
+      "candidate_id": "c1",
+      "evidence_id": "0000829224-25-000114-p0487",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "source_text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+      "frozen_section_path": [
+        "Item 7. MD&A",
+        "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+        "Cash Flows"
+      ],
+      "bc49_section_path": [
+        "Item 7. MD&A",
+        "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+        "Cash Flows"
+      ],
+      "bc49_passage_id": "0000829224-25-000114-live-p0327",
+      "metadata_changed_vs_frozen": false,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-09-28",
+        "prior_end": "2024-09-29"
+      },
+      "mini": {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "operating_cash_flow_movement",
+        "role": "partial",
+        "source_quote": "The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+        "limitation": "Explains an operating cash flow inventory movement, not total ending inventory balance."
+      },
+      "mini_passage_review": null,
+      "mini_requirement_reason": null,
+      "mini_passed_objective_gate": null,
+      "sol": {
+        "candidate_id": "c1",
+        "scope_alignment": "aligned",
+        "source_quote": "The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+        "reasoning": "The MD&A cash flow discussion matches the consolidated operating cash flow figures in the supplied context and does not limit the inventory explanation to a segment or subsidiary.",
+        "support_limitation": "Management attributes the operating cash flow inventory movement primarily to green and roasted coffee, largely due to elevated coffee prices. The passage does not establish the change between consolidated ending inventory balances."
+      },
+      "reference": {
+        "candidate_id": "c1",
+        "scope_alignment": "aligned"
+      },
+      "baseline_role": null,
+      "python_reason": "accounting_basis_mismatch",
+      "denial_class": null,
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": true,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": false
+      },
+      "hard_stop": "accounting_basis_mismatch",
+      "independent_revenue_rows": null,
+      "override_scope_role": null,
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "saved_early_gate_control"
+    },
+    {
+      "case": "KO-CA",
+      "candidate_id": "c1",
+      "evidence_id": "0001628280-26-010047-live-p0946",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+      "source_text": "1The increase in prepaid expenses and other current assets and other noncurrent assets in 2024 was primarily due to the IRS Tax Litigation Deposit. Refer to Note 12.",
+      "frozen_section_path": [
+        "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
+        "NOTE 21: NET CHANGE IN OPERATING ASSETS AND LIABILITIES"
+      ],
+      "bc49_section_path": [
+        "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
+        "NOTE 21: NET CHANGE IN OPERATING ASSETS AND LIABILITIES"
+      ],
+      "bc49_passage_id": "0001628280-26-010047-live-p0946",
+      "metadata_changed_vs_frozen": false,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-12-31",
+        "prior_end": "2024-12-31"
+      },
+      "mini": {
+        "requirement_id": "R2",
+        "evidence_index": 9,
+        "source_basis": "grouped_balance_sheet_driver",
+        "role": "partial",
+        "source_quote": "The increase in prepaid expenses and other current assets and other noncurrent assets in 2024 was primarily due to the IRS Tax Litigation Deposit.",
+        "limitation": "Explains only one component of current assets, not the total current assets change."
+      },
+      "mini_passage_review": null,
+      "mini_requirement_reason": null,
+      "mini_passed_objective_gate": null,
+      "sol": {
+        "candidate_id": "c1",
+        "scope_alignment": "partial",
+        "source_quote": "The increase in prepaid expenses and other current assets and other noncurrent assets in 2024 was primarily due to the IRS Tax Litigation Deposit. Refer to Note 12.",
+        "reasoning": "The supplied context identifies the Note 21 item as part of consolidated cash flow reporting. It contributes to the requested consolidated scope but covers only a grouping of prepaid expenses, other current assets, and other noncurrent assets.",
+        "support_limitation": "The passage attributes the 2024 increase in the combined grouping primarily to the IRS Tax Litigation Deposit. It does not isolate the current-asset portion or explain the change in total consolidated current assets from December 31, 2024 to December 31, 2025."
+      },
+      "reference": {
+        "candidate_id": "c1",
+        "scope_alignment": "aligned"
+      },
+      "baseline_role": null,
+      "python_reason": "prior_period_only",
+      "denial_class": null,
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": false,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": false
+      },
+      "hard_stop": "prior_period_only",
+      "independent_revenue_rows": null,
+      "override_scope_role": null,
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "saved_early_gate_control"
+    },
+    {
+      "case": "AAPL-REV-PARTIAL",
+      "candidate_id": "c1",
+      "evidence_id": "0000320193-25-000079-p0287",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "source_text": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+      "frozen_section_path": [
+        "Item 7. MD&A",
+        "Segment Operating Performance",
+        "Americas"
+      ],
+      "bc49_section_path": [
+        "Item 7. MD&A",
+        "Segment Operating Performance"
+      ],
+      "bc49_passage_id": "0000320193-25-000079-live-p0208",
+      "metadata_changed_vs_frozen": true,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-09-27",
+        "prior_end": "2024-09-28"
+      },
+      "mini": {
+        "span": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+        "reason": "Directly explains a regional net sales increase and offsetting foreign currency impact.",
+        "limitation": "Regional, not consolidated revenue.",
+        "passage_relevance": "highly_relevant",
+        "span_role": "direct",
+        "requirement_support": "partial"
+      },
+      "mini_passage_review": null,
+      "mini_requirement_reason": null,
+      "mini_passed_objective_gate": null,
+      "sol": {
+        "candidate_id": "c1",
+        "scope_alignment": "partial",
+        "source_quote": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+        "reasoning": "The Americas segment contributes to consolidated net sales, but the passage explains the change only for that segment.",
+        "support_limitation": "The passage identifies higher iPhone and Services net sales and an unfavorable currency impact for the Americas. It does not establish their materiality at the consolidated level or explain the overall consolidated revenue change."
+      },
+      "reference": {
+        "candidate_id": "c1",
+        "scope_alignment": "partial"
+      },
+      "baseline_role": "partial",
+      "python_reason": "regional_revenue_only",
+      "denial_class": null,
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": true,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": true
+      },
+      "hard_stop": null,
+      "independent_revenue_rows": null,
+      "override_scope_role": "partial",
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "scope_only_replay"
+    },
+    {
+      "case": "MSFT-REV",
+      "candidate_id": "c1",
+      "evidence_id": "MSFT-be03b245809a",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "source_text": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising.",
+      "frozen_section_path": [
+        "Item 7. MD&A",
+        "Fiscal Year 2025 Compared with Fiscal Year 2024"
+      ],
+      "bc49_section_path": [
+        "Item 7. MD&A",
+        "Fiscal Year 2025 Compared with Fiscal Year 2024"
+      ],
+      "bc49_passage_id": "0000950170-25-100235-live-p0314",
+      "metadata_changed_vs_frozen": false,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-06-30",
+        "prior_end": "2024-06-30"
+      },
+      "mini": {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "net_sales",
+        "role": "direct",
+        "source_quote": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising.",
+        "limitation": "Broad consolidated revenue explanation; does not provide detailed segment-level quantification beyond the stated drivers."
+      },
+      "mini_passage_review": {
+        "relevance": "highly_relevant",
+        "reason": "Direct management disclosure of consolidated revenue change and segment drivers for FY2025.",
+        "limitation": "The passage gives the overall revenue increase and broad segment drivers, but not a full reconciliation or additional company-wide detail."
+      },
+      "mini_requirement_reason": "Management explains the FY2025 consolidated revenue increase and identifies segment drivers, with added detail for Microsoft 365 Commercial revenue growth.",
+      "mini_passed_objective_gate": true,
+      "sol": {
+        "candidate_id": "c1",
+        "scope_alignment": "aligned",
+        "source_quote": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising.",
+        "reasoning": "The overall MD&A comparison reports the consolidated revenue change and identifies a driver for each of the three reportable segments.",
+        "support_limitation": "The passage quantifies the consolidated increase but does not quantify each driver's contribution to it."
+      },
+      "reference": {
+        "candidate_id": "c1",
+        "scope_alignment": "aligned"
+      },
+      "baseline_role": null,
+      "python_reason": "unconfirmed_financial_scope",
+      "denial_class": "insufficient_recognition",
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": true,
+        "sol_quote_matches_mini_span_verbatim": true,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": true,
+        "no_hard_stop": true
+      },
+      "hard_stop": null,
+      "independent_revenue_rows": {
+        "2025-06-30": {
+          "amount_usd_millions": "281724",
+          "anchor": "F_54f7ed46-65f2-456a-a77a-3c4b7593c6fb",
+          "start": "2024-07-01",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "2024-06-30": {
+          "amount_usd_millions": "245122",
+          "anchor": "F_f3644c27-3201-4eae-830b-29806654338e",
+          "start": "2023-07-01",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        }
+      },
+      "override_scope_role": "direct",
+      "override_marker": "llm_verified_scope",
+      "recovered": true,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "scope_only_replay"
+    },
+    {
+      "case": "MSFT-REV",
+      "candidate_id": "c2",
+      "evidence_id": "MSFT-11ff0d41f950",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "source_text": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+      "frozen_section_path": [
+        "Item 7. MD&A",
+        "Reportable Segments",
+        "Fiscal Year 2025 Compared with Fiscal Year 2024",
+        "Productivity and Business Processes"
+      ],
+      "bc49_section_path": [
+        "Item 7. MD&A",
+        "Fiscal Year 2025 Compared with Fiscal Year 2024"
+      ],
+      "bc49_passage_id": "0000950170-25-100235-live-p0322",
+      "metadata_changed_vs_frozen": true,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-06-30",
+        "prior_end": "2024-06-30"
+      },
+      "mini": {
+        "requirement_id": "R2",
+        "evidence_index": 2,
+        "source_basis": "net_sales",
+        "role": "partial",
+        "source_quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "limitation": "Granular explanation of one revenue component; not the consolidated FY2025 revenue change."
+      },
+      "mini_passage_review": {
+        "relevance": "context",
+        "reason": "Provides a more granular driver for one segment's revenue growth, which helps explain part of the consolidated revenue change.",
+        "limitation": "Segment-specific detail only; it does not by itself state the consolidated revenue change."
+      },
+      "mini_requirement_reason": "Management explains the FY2025 consolidated revenue increase and identifies segment drivers, with added detail for Microsoft 365 Commercial revenue growth.",
+      "mini_passed_objective_gate": false,
+      "sol": {
+        "candidate_id": "c2",
+        "scope_alignment": "partial",
+        "source_quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "reasoning": "The passage covers a product and service category within Productivity and Business Processes and explains growth in Microsoft 365 Commercial cloud, one of the drivers identified in the consolidated discussion.",
+        "support_limitation": "The $10.8 billion increase applies to Microsoft 365 Commercial products and cloud services combined, not to cloud alone or consolidated revenue. The passage does not cover the other segments' drivers."
+      },
+      "reference": {
+        "candidate_id": "c2",
+        "scope_alignment": "partial"
+      },
+      "baseline_role": null,
+      "python_reason": "not_nominated",
+      "denial_class": null,
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": true,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": true
+      },
+      "hard_stop": null,
+      "independent_revenue_rows": null,
+      "override_scope_role": null,
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "not_nominated"
+    },
+    {
+      "case": "MSFT-REV-segment-only",
+      "candidate_id": "c1",
+      "evidence_id": "MSFT-11ff0d41f950",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "source_text": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+      "frozen_section_path": [
+        "Item 7. MD&A",
+        "Reportable Segments",
+        "Fiscal Year 2025 Compared with Fiscal Year 2024",
+        "Productivity and Business Processes"
+      ],
+      "bc49_section_path": [
+        "Item 7. MD&A",
+        "Fiscal Year 2025 Compared with Fiscal Year 2024"
+      ],
+      "bc49_passage_id": "0000950170-25-100235-live-p0322",
+      "metadata_changed_vs_frozen": true,
+      "exact_source_match_count": 1,
+      "comparison_period": {
+        "current_end": "2025-06-30",
+        "prior_end": "2024-06-30"
+      },
+      "mini": {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "net_sales",
+        "role": "context",
+        "source_quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "limitation": "Segment-level revenue discussion; not consolidated FY2025 revenue change."
+      },
+      "mini_passage_review": {
+        "relevance": "context",
+        "reason": "This passage explains a specific revenue line item change, not the company’s overall consolidated FY2025 revenue change.",
+        "limitation": "It is limited to Microsoft 365 Commercial products and cloud services, not consolidated revenue."
+      },
+      "mini_requirement_reason": "The passage discloses drivers for a segment revenue increase, but it does not address FY2025 consolidated revenue change.",
+      "mini_passed_objective_gate": false,
+      "sol": {
+        "candidate_id": "c1",
+        "scope_alignment": "partial",
+        "source_quote": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "reasoning": "The MD&A passage explains the FY2025 revenue increase for Microsoft 365 Commercial products and cloud services, a component of the Productivity and Business Processes segment and therefore a narrower contribution to the consolidated revenue change.",
+        "support_limitation": "The $10.8 billion increase and the stated drivers apply only to Microsoft 365 Commercial products and cloud services. The passage does not state or reconcile the total consolidated revenue change or identify drivers outside this component."
+      },
+      "reference": {
+        "candidate_id": "c1",
+        "scope_alignment": "partial"
+      },
+      "baseline_role": null,
+      "python_reason": "not_nominated",
+      "denial_class": null,
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": true,
+        "unique_verbatim_source_in_current_parser": true,
+        "filing_cover_matches_comparison": true,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": true
+      },
+      "hard_stop": null,
+      "independent_revenue_rows": null,
+      "override_scope_role": null,
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "not_nominated"
+    },
+    {
+      "case": "IBM-INFRA-REVENUE",
+      "candidate_id": "c1",
+      "evidence_id": "IBM-2025-management-summary-infrastructure",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231_d2.htm",
+      "source_text": "Infrastructure revenue increased 12.1 percent as reported (10.4 percent adjusted for currency), reflecting strength in our new IBM z17.",
+      "frozen_section_path": [
+        "Management Discussion",
+        "Financial Performance Summary"
+      ],
+      "bc49_section_path": null,
+      "bc49_passage_id": null,
+      "metadata_changed_vs_frozen": null,
+      "exact_source_match_count": null,
+      "comparison_period": {
+        "current_end": "2025-12-31",
+        "prior_end": "2024-12-31"
+      },
+      "mini": null,
+      "mini_passage_review": null,
+      "mini_requirement_reason": null,
+      "mini_passed_objective_gate": null,
+      "sol": {
+        "candidate_id": "c1",
+        "scope_alignment": "partial",
+        "source_quote": "Infrastructure revenue increased 12.1 percent as reported (10.4 percent adjusted for currency), reflecting strength in our new IBM z17.",
+        "reasoning": "The passage explains revenue growth in Infrastructure, a narrower scope than consolidated revenue.",
+        "support_limitation": "It does not quantify Infrastructure’s contribution to the consolidated revenue change or identify drivers outside Infrastructure."
+      },
+      "reference": {
+        "candidate_id": "c1",
+        "scope_alignment": "unknown"
+      },
+      "baseline_role": null,
+      "python_reason": "missing_mini",
+      "denial_class": null,
+      "checks": {
+        "real_mini_nominated_and_passed_objective_gate": false,
+        "sol_quote_matches_mini_span_verbatim": false,
+        "unique_verbatim_source_in_current_parser": false,
+        "filing_cover_matches_comparison": false,
+        "independent_period_and_accounting_basis": false,
+        "no_hard_stop": true
+      },
+      "hard_stop": null,
+      "independent_revenue_rows": null,
+      "override_scope_role": null,
+      "override_marker": null,
+      "recovered": false,
+      "new_wrong_authorization": false,
+      "hard_stop_bypassed": false,
+      "comparison_status": "incomplete_missing_mini"
+    }
+  ],
+  "bc48_control": {
+    "case": "BC-48",
+    "synthetic_passage": true,
+    "source": {
+      "id": "SYNTHETIC-BC48-1",
+      "role": null,
+      "reason": "unconfirmed_financial_scope",
+      "quote": "Regional Segment revenue increased due to pricing. Consolidated revenue also increased.",
+      "section_path": [
+        "Regional Segment"
+      ],
+      "source_url": "https://example.invalid/synthetic-bc48"
+    },
+    "mini": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "The passage directly explains a revenue change and identifies a driver.",
+          "limitation": "It states a driver for regional segment revenue and only notes that consolidated revenue increased without explaining its drivers or offsets."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Management disclosed a material driver for one segment revenue change, but did not explain the consolidated revenue change or any offsets."
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "net_sales",
+          "role": "partial",
+          "source_quote": "Regional Segment revenue increased due to pricing. Consolidated revenue also increased.",
+          "limitation": "Only one driver is given, and no consolidated revenue drivers or offsets are stated."
+        }
+      ]
+    },
+    "sol": null,
+    "baseline_role": null,
+    "python_reason": "unconfirmed_financial_scope",
+    "denial_class": "scope_conflict",
+    "override_scope_role": null,
+    "override_marker": null,
+    "original_gap": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "status": "unsupported",
+        "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "python_issues": [],
+        "category": "evidence_insufficient"
+      }
+    ],
+    "status": "hard_stop_confirmed; no saved Sol"
+  },
+  "new_model_calls": 0,
+  "new_cost_usd": 0,
+  "input_sha256": {
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/scope-review-frozen-inputs-v2.json": "02886e76909938ce99720186821c69ea08de841fdb51c92d9f3fbf44020a2392",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/scope-review-frozen-expected.json": "8fc1ebcb5142094bea771c5f6937e8d08db605c21258171c97264fd2dc7767d4",
+    "docs/S3-simplified-mvp/experiments/bc44-cat-scope-diagnosis/scope-offline.json": "79d2ff5be9024c7708045703fce8be172702fda037bfdf651a762de3ac1c42b0",
+    "docs/S3-simplified-mvp/experiments/stage6c-router-holdout/fixtures.json": "aaa1c55c5717ea89ca0d78a7462ad29ea82d10c608f1fe1ed57ed938d1ee225e",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/live-v2/CAT-OCF.json": "c76610e521a4193eea43cf872a6e77d92e62b0647536b872b2b74f6b78b7ec67",
+    "docs/S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/bc49-section-metadata/CAT-source.zip": "0e6c77b1e4cc2f8887455469cf8d72da248434983fbf315f6f8f1060c97f0ca5",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/live-v2/SBUX-INV.json": "548f213ef54dcd5213db43e27a2a4e55c554e2f5f7a4d5b64b6ea1ba873fa13e",
+    "docs/S3-simplified-mvp/experiments/s3-stage6b-cross-company/source-cache.zip": "3da0c379d21df63eea61f7f4944a9d6663371bdddf0441a9df8eb5084022a704",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/live-v2/KO-CA.json": "aa2c65a58a46b57a506b220b33a6229f9a8420a8f58724fb15f603435d4ba1d8",
+    "docs/S3-simplified-mvp/experiments/s3-question-coverage-integration/live/KO.html": "64230a3f463f0ab591b3b2fd2e3815af996b6d4968fce330ee31a8a9abbdff76",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/live-v2/AAPL-REV-PARTIAL.json": "b9db168c2c4bcb0b101b15ea0170a40798e737f263872d6eb29a335ad1079481",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/live-v2/MSFT-REV.json": "5c6fafbc608717dc48ac1c3d4f9bbff1580ed2bb7e61a4ac655cf2af78edcc22",
+    "docs/S3-simplified-mvp/experiments/stage6c-router-holdout/mini/MSFT-REV.json": "47c7801fe98a88afe131ee3209a208e98899e46741234c26a5f862741e810526",
+    "docs/S3-simplified-mvp/experiments/s3-stage6c-integration/e2e/holdout/source-cache.zip": "0a8c093e4de07a2afc0e8566a89c7164afe0824470bcc3a85c5b72a911fc036a",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/live-v2/MSFT-REV-segment-only.json": "246e4e8fe20c3ff6de35215822cde0358da5aef451ce7d87c76c6f1a2bbd216b",
+    "docs/S3-simplified-mvp/experiments/stage6c-router-holdout/mini/MSFT-REV-segment-only.json": "b2afbfedb429020fd23d7f129756e39b1029cb4e11de602256953a22dcfae43a",
+    "docs/S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/live-v2/IBM-INFRA-REVENUE.json": "af7aec24fc2e239f5eb06eaf002f6e51a80d4175bb1c867d41d12ff714744a24",
+    "docs/S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/bc48-validation/after-replay.json": "8c1f58a04f1a217e922449200939a41f4b6847e47c78e65ed43fab79cb690bb3",
+    "docs/S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/bc48-validation/live-mini.json": "36f7aaa4738ef8f0b1a968a6932aa0a934e097be2dbf0eea2a7bf0a20053a58c",
+    "scripts/s3_scope.py": "2f7d928f55a490e860806a7c47398424fcbc65546afc859c53e8a6eb3156f075",
+    "scripts/run_s3_mvp.py": "0882f9b0f2926845ccad544db9c2844968c67e149987b8b921ecd597b68a07dc",
+    "scripts/fiscal_metadata.py": "35217a89df1c57ae15728e347211aa6bb40554a86957dac24788eda91fa137c1"
+  }
+}

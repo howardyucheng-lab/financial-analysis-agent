@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et45bBwH50vYt0jgeiNx2NMkwyOOX",
+  "object": "chat.completion",
+  "created": 1796792467,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"States operating income margin decreased and gives the management explanation with drivers and offsets.\",\"limitation\":\"Includes adjusted operating income margin too, but the operating margin explanation is explicit.\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Only identifies the period being compared, without explaining margin drivers.\",\"limitation\":\"No margin change explanation.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Provides operating income and adjusted operating income change, but not margin drivers.\",\"limitation\":\"No basis-point margin scope.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Refers to a prior-year filing, not the queried period’s margin explanation.\",\"limitation\":\"Different reporting period.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses operating cash flow, not operating margin.\",\"limitation\":\"Wrong metric.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains segment operating income drivers, not consolidated operating margin.\",\"limitation\":\"Segment-level, not consolidated margin.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Internal control disclosure, unrelated to operating margin.\",\"limitation\":\"No financial performance discussion.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Defines non-GAAP measures and comparability, but does not explain margin change drivers.\",\"limitation\":\"No period-specific driver explanation.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Explains segment operating income drivers, not consolidated operating margin.\",\"limitation\":\"Segment-level, not consolidated margin.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Explains segment operating income drivers, not consolidated operating margin.\",\"limitation\":\"Segment-level, not consolidated margin.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Discusses selling, general and administrative expense drivers, which may feed margin but does not directly explain consolidated operating margin change.\",\"limitation\":\"Expense-only discussion, not margin basis-point explanation.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses Adjusted EPS, not operating margin.\",\"limitation\":\"Wrong metric.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Explains segment operating income drivers, not consolidated operating margin.\",\"limitation\":\"Segment-level, not consolidated margin.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Header only, no explanatory content.\",\"limitation\":\"No substantive text.\"},\"p15\":{\"relevance\":\"context\",\"reason\":\"Explains currency-related items affecting adjusted operating income, but not the consolidated operating margin change.\",\"limitation\":\"Adjusted measure, not consolidated margin.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 directly explains the consolidated operating margin decrease and its drivers, preserving the margin scope.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.\",\"limitation\":\"Provides the consolidated operating margin explanation, but not in basis-point terms.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2701,
+    "completion_tokens": 715,
+    "total_tokens": 3416,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

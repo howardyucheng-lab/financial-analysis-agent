@@ -1,0 +1,488 @@
+{
+  "selected": [
+    "0000829224-25-000114-t0026-r024",
+    "0000829224-25-000114-p0487",
+    "0000829224-25-000114-p0486",
+    "0000829224-25-000114-p0163",
+    "0000829224-25-000114-p0956",
+    "0000829224-25-000114-p0568",
+    "0000829224-25-000114-p0488",
+    "0000829224-25-000114-p1027",
+    "0000829224-25-000114-p0420",
+    "0000829224-25-000114-p0375",
+    "0000829224-25-000114-p0489",
+    "0000829224-25-000114-p0631",
+    "0000829224-25-000114-p0452",
+    "0000829224-25-000114-p0755",
+    "0000829224-25-000114-p0473"
+  ],
+  "r1_verified_rows_retained": [
+    "0000829224-25-000114-t0026-r024"
+  ],
+  "r1_verified_rows_missing": [],
+  "final_answer": {
+    "items": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0026-r024:2025-09-28",
+        "label": "Net cash provided by operating activities",
+        "value": "4747500000.0",
+        "period": "2025-09-28",
+        "unit": "USD",
+        "period_start": "2024-09-30",
+        "accounting_basis": "flow",
+        "evidence_ids": [
+          "0000829224-25-000114-t0026-r024"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0026-r024:2024-09-29",
+        "label": "Net cash provided by operating activities",
+        "value": "6095600000.0",
+        "period": "2024-09-29",
+        "unit": "USD",
+        "period_start": "2023-10-02",
+        "accounting_basis": "flow",
+        "evidence_ids": [
+          "0000829224-25-000114-t0026-r024"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0026-r024:yoy",
+        "label": "Net cash provided by operating activities YoY",
+        "value": "-22.11595249032088719732265897",
+        "unit": "%",
+        "period": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "evidence_ids": [
+          "0000829224-25-000114-t0026-r024"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313",
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312"
+        ]
+      },
+      {
+        "kind": "management_disclosure",
+        "evidence_id": "0000829224-25-000114-p0487",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "relevance": null,
+        "reason": null,
+        "limitation": ""
+      }
+    ],
+    "unresolved_items": [],
+    "used_evidence_ids": [
+      "0000829224-25-000114-p0487",
+      "0000829224-25-000114-t0026-r024"
+    ],
+    "numeric_discrepancies": []
+  },
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify operating cash flow values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r024",
+            "0000829224-25-000114-p0487"
+          ],
+          "reason": "Passage 1 gives operating cash flow values for 2025 and 2024; passage 2 restates them in narrative form."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ],
+          "reason": "Passage 2 explains the decrease was mainly due to lower net earnings and higher inventories, partly offset by higher loss on disposal/impairment/amortization and higher accounts payable."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2_source_review": "Prior-reviewed excerpt",
+  "status": "Partial",
+  "seconds": 2.879375500138849,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "flow |  | Net cash provided by operating activities | 2025-09-28: 4747500000.0 USD | 2024-09-29: 6095600000.0 USD"
+        },
+        {
+          "index": 2,
+          "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+        },
+        {
+          "index": 3,
+          "text": "Cash Flows"
+        },
+        {
+          "index": 4,
+          "text": "Our business is subject to moderate seasonal fluctuations, of which our second fiscal quarter typically experiences lower revenues and operating income. Additionally, as Starbucks Cards are issued to, and loaded by, customers during the holiday season, we tend to have higher cash flows from operations during the first quarter of the fiscal year. However, since revenues from Starbucks Cards are recognized upon redemption and not when cash is loaded onto the Starbucks Cards, the impact of seasonal fluctuations on the consolidated statements of earnings is much less pronounced. As a result of moderate seasonal fluctuations, results for any quarter are not necessarily indicative of the results that may be achieved for the full fiscal year."
+        },
+        {
+          "index": 5,
+          "text": "•We performed a sensitivity analysis of the revenue growth rate, forecasted operating expenses, and discount rates, which included their impact on cash flows."
+        },
+        {
+          "index": 6,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS"
+        },
+        {
+          "index": 7,
+          "text": "Cash used in investing activities was $2.5 billion for fiscal 2025, compared to $2.7 billion for fiscal 2024. The change was primarily due to a net decrease in capital expenditures of $472.0 million driven by a reduction in retail store investments and renovations in North America. These increases were partially offset by the acquisition of 23.5 Degrees Topco Limited."
+        },
+        {
+          "index": 8,
+          "text": "•Consolidated Statements of Cash Flows for the fiscal years ended September 28, 2025, September 29, 2024, and October 1, 2023;"
+        },
+        {
+          "index": 9,
+          "text": "The combination of these changes resulted in an overall decrease in operating margin of 710 basis points in fiscal 2025 when compared to fiscal 2024."
+        },
+        {
+          "index": 10,
+          "text": "Item 7.Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+        },
+        {
+          "index": 11,
+          "text": "Cash used in financing activities was $2.3 billion for fiscal 2025, compared to $3.7 billion for fiscal 2024. The change was primarily due to no current year share repurchases of our common stock compared to the prior year."
+        },
+        {
+          "index": 12,
+          "text": "Cash Flow Hedges"
+        },
+        {
+          "index": 13,
+          "text": "Our cash and investments were $3.7 billion and $3.8 billion as of September 28, 2025, and September 29, 2024, respectively. We actively manage our cash and investments in order to internally fund operating needs, make scheduled interest and principal payments on our borrowings, fund acquisitions, and return cash to shareholders through common stock cash dividend payments and share repurchases. Our investment portfolio primarily includes highly liquid available-for-sale securities, including corporate debt securities and U.S. government treasury securities, as well as principal-protected structured deposits. As of September 28, 2025, approximately $1.6 billion of cash and short-term investments were held in foreign subsidiaries."
+        },
+        {
+          "index": 14,
+          "text": "To reduce cash flow volatility from foreign currency fluctuations, we enter into forward and swap contracts to hedge portions of cash flows of anticipated royalty revenue, inventory purchases, and intercompany borrowing and lending activities. The resulting gains and losses from these derivatives are recorded in AOCI and subsequently reclassified to revenue, product and distribution costs, or interest income and other, net, respectively, when the hedged exposures affect net earnings."
+        },
+        {
+          "index": 15,
+          "text": "Use of Cash"
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-t0026-r024",
+      "2": "0000829224-25-000114-p0487",
+      "3": "0000829224-25-000114-p0486",
+      "4": "0000829224-25-000114-p0163",
+      "5": "0000829224-25-000114-p0956",
+      "6": "0000829224-25-000114-p0568",
+      "7": "0000829224-25-000114-p0488",
+      "8": "0000829224-25-000114-p1027",
+      "9": "0000829224-25-000114-p0420",
+      "10": "0000829224-25-000114-p0375",
+      "11": "0000829224-25-000114-p0489",
+      "12": "0000829224-25-000114-p0631",
+      "13": "0000829224-25-000114-p0452",
+      "14": "0000829224-25-000114-p0755",
+      "15": "0000829224-25-000114-p0473"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1599,
+      "output_tokens": 613,
+      "total_tokens": 2212,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 613,
+        "prompt_tokens": 1599,
+        "total_tokens": 2212,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWFcLGvHvIJsHGP6ovBmDHRJnzG",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides operating cash flow values for both periods in the required comparison.\",\"limitation\":\"No explanation of drivers or offsets.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"States the change in operating cash flow and gives management's explanation with drivers and offsets.\",\"limitation\":\"Narrative summary only; no full cash flow statement detail.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only, no substantive cash flow information.\",\"limitation\":\"No usable data.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Discusses seasonal fluctuations affecting cash flows in general.\",\"limitation\":\"Not tied to the reported period change in operating cash flow.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Sensitivity analysis mention is unrelated to operating cash flow change explanation.\",\"limitation\":\"No direct cash flow comparison.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only, no substantive cash flow information.\",\"limitation\":\"No usable data.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Addresses investing cash flow, not operating cash flow.\",\"limitation\":\"Wrong cash flow category.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Table heading/reference to cash flow statements only.\",\"limitation\":\"No operating cash flow values or explanation.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating margin change, not cash flow.\",\"limitation\":\"Different metric.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Identifies the MD&A section where cash flow discussion appears.\",\"limitation\":\"Does not address operating cash flow change itself.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Addresses financing cash flow, not operating cash flow.\",\"limitation\":\"Wrong cash flow category.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only.\",\"limitation\":\"No substantive information.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Describes cash and investments balance and uses, not operating cash flow change.\",\"limitation\":\"Not period-comparison explanation.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Describes cash flow hedges and foreign currency volatility management.\",\"limitation\":\"Not the operating cash flow change discussed.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only, no substantive cash flow information.\",\"limitation\":\"No usable data.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1,2],\"reason\":\"Passage 1 gives operating cash flow values for 2025 and 2024; passage 2 restates them in narrative form.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[2],\"reason\":\"Passage 2 explains the decrease was mainly due to lower net earnings and higher inventories, partly offset by higher loss on disposal/impairment/amortization and higher accounts payable.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Provides operating cash flow values for both periods in the required comparison.",
+          "limitation": "No explanation of drivers or offsets."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "States the change in operating cash flow and gives management's explanation with drivers and offsets.",
+          "limitation": "Narrative summary only; no full cash flow statement detail."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Section header only, no substantive cash flow information.",
+          "limitation": "No usable data."
+        },
+        "p4": {
+          "relevance": "context",
+          "reason": "Discusses seasonal fluctuations affecting cash flows in general.",
+          "limitation": "Not tied to the reported period change in operating cash flow."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "Sensitivity analysis mention is unrelated to operating cash flow change explanation.",
+          "limitation": "No direct cash flow comparison."
+        },
+        "p6": {
+          "relevance": "irrelevant",
+          "reason": "Section header only, no substantive cash flow information.",
+          "limitation": "No usable data."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Addresses investing cash flow, not operating cash flow.",
+          "limitation": "Wrong cash flow category."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Table heading/reference to cash flow statements only.",
+          "limitation": "No operating cash flow values or explanation."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Operating margin change, not cash flow.",
+          "limitation": "Different metric."
+        },
+        "p10": {
+          "relevance": "context",
+          "reason": "Identifies the MD&A section where cash flow discussion appears.",
+          "limitation": "Does not address operating cash flow change itself."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "Addresses financing cash flow, not operating cash flow.",
+          "limitation": "Wrong cash flow category."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Section header only.",
+          "limitation": "No substantive information."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Describes cash and investments balance and uses, not operating cash flow change.",
+          "limitation": "Not period-comparison explanation."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Describes cash flow hedges and foreign currency volatility management.",
+          "limitation": "Not the operating cash flow change discussed."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Section header only, no substantive cash flow information.",
+          "limitation": "No usable data."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            2
+          ],
+          "reason": "Passage 1 gives operating cash flow values for 2025 and 2024; passage 2 restates them in narrative form."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            2
+          ],
+          "reason": "Passage 2 explains the decrease was mainly due to lower net earnings and higher inventories, partly offset by higher loss on disposal/impairment/amortization and higher accounts payable."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r024",
+          "relevance": "highly_relevant",
+          "reason": "Provides operating cash flow values for both periods in the required comparison.",
+          "limitation": "No explanation of drivers or offsets."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "relevance": "highly_relevant",
+          "reason": "States the change in operating cash flow and gives management's explanation with drivers and offsets.",
+          "limitation": "Narrative summary only; no full cash flow statement detail."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0486",
+          "relevance": "irrelevant",
+          "reason": "Section header only, no substantive cash flow information.",
+          "limitation": "No usable data."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0163",
+          "relevance": "context",
+          "reason": "Discusses seasonal fluctuations affecting cash flows in general.",
+          "limitation": "Not tied to the reported period change in operating cash flow."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0956",
+          "relevance": "irrelevant",
+          "reason": "Sensitivity analysis mention is unrelated to operating cash flow change explanation.",
+          "limitation": "No direct cash flow comparison."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0568",
+          "relevance": "irrelevant",
+          "reason": "Section header only, no substantive cash flow information.",
+          "limitation": "No usable data."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0488",
+          "relevance": "irrelevant",
+          "reason": "Addresses investing cash flow, not operating cash flow.",
+          "limitation": "Wrong cash flow category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p1027",
+          "relevance": "irrelevant",
+          "reason": "Table heading/reference to cash flow statements only.",
+          "limitation": "No operating cash flow values or explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "irrelevant",
+          "reason": "Operating margin change, not cash flow.",
+          "limitation": "Different metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "context",
+          "reason": "Identifies the MD&A section where cash flow discussion appears.",
+          "limitation": "Does not address operating cash flow change itself."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0489",
+          "relevance": "irrelevant",
+          "reason": "Addresses financing cash flow, not operating cash flow.",
+          "limitation": "Wrong cash flow category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0631",
+          "relevance": "irrelevant",
+          "reason": "Section header only.",
+          "limitation": "No substantive information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0452",
+          "relevance": "irrelevant",
+          "reason": "Describes cash and investments balance and uses, not operating cash flow change.",
+          "limitation": "Not period-comparison explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0755",
+          "relevance": "irrelevant",
+          "reason": "Describes cash flow hedges and foreign currency volatility management.",
+          "limitation": "Not the operating cash flow change discussed."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0473",
+          "relevance": "irrelevant",
+          "reason": "Section header only, no substantive cash flow information.",
+          "limitation": "No usable data."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 1 gives operating cash flow values for 2025 and 2024; passage 2 restates them in narrative form.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r024",
+            "0000829224-25-000114-p0487"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Passage 2 explains the decrease was mainly due to lower net earnings and higher inventories, partly offset by higher loss on disposal/impairment/amortization and higher accounts payable.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ]
+        }
+      ]
+    }
+  }
+}

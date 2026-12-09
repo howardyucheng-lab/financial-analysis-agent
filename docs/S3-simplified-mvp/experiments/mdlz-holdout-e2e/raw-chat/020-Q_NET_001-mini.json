@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et46IZZXb7hwJAOQ5k8gh90BOMuEI",
+  "object": "chat.completion",
+  "created": 1796792510,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Points to the relevant MD&A section but does not explain net income change.\",\"limitation\":\"No direct discussion of net income change.\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Introduces the 2025 versus 2024 operating results discussion, which may contain the explanation.\",\"limitation\":\"No specific net income explanation in this sentence.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses net cash provided by operating activities, not net income.\",\"limitation\":\"Different metric.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses internal control over financial reporting, not results of operations or net income.\",\"limitation\":\"Unrelated topic.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Explains operating income change, which may relate to net income but does not directly address net income.\",\"limitation\":\"Measures operating income, not net income.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses accumulated other comprehensive earnings/(losses), not net income change.\",\"limitation\":\"Different statement line item.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Only a period header, with no substantive explanation.\",\"limitation\":\"No explanatory content.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Explains operating income margin change, which is related to performance but not net income itself.\",\"limitation\":\"Addresses operating margin, not net income.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses currency-related items affecting non-GAAP measures, not net income change directly.\",\"limitation\":\"Non-GAAP focus.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"States postemployment cost amounts, not management's explanation of net income change.\",\"limitation\":\"No change explanation.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Audit opinion on financial statements and internal control, not management explanation of net income change.\",\"limitation\":\"Not MD&A analysis.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly states why Adjusted EPS decreased and ties it to operating declines and other factors; this is the closest direct management explanation in the provided passages for earnings change.\",\"limitation\":\"Explains Adjusted EPS, not net income specifically.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains net cash used in financing activities, not net income.\",\"limitation\":\"Different metric.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Restructuring liability activity table heading only; no net income explanation.\",\"limitation\":\"No substantive discussion.\"},\"p15\":{\"relevance\":\"context\",\"reason\":\"Explains net revenue increase, which may be part of operating drivers but does not address net income directly.\",\"limitation\":\"Revenue, not net income.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[12],\"reason\":\"The passages do not give a direct net income bridge, but passage 12 provides management's earnings-change explanation for Adjusted EPS, which is the closest relevant explanation in scope.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Adjusted EPS decreased in 2025, driven by operating declines, higher interest and other expense, higher income taxes and lower benefit plan non-service income, partially offset by fewer shares outstanding, favorable currency-related items and the impact from an acquisition.\",\"limitation\":\"Directly explains Adjusted EPS, not net income; no explicit net income change explanation is provided in the passages.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2532,
+    "completion_tokens": 744,
+    "total_tokens": 3276,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

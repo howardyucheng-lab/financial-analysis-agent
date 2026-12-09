@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsqRRV6iqzvZT9LZwIOjov2Vl4H6X",
+  "object": "chat.completion",
+  "created": 1796740005,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Balance sheet heading only; no management explanation of inventory change.\",\"limitation\":\"Mentions consolidated balance sheets, not inventory movement or cause.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Period heading only; no inventory discussion.\",\"limitation\":\"No management disclosure.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Cash flow statement heading only; not inventory balance explanation.\",\"limitation\":\"No inventory subject or cause.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Comprehensive income heading only; unrelated to inventory.\",\"limitation\":\"No inventory disclosure.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only; no inventory balance explanation.\",\"limitation\":\"No substantive disclosure.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Earnings statement heading only; unrelated to inventory balances.\",\"limitation\":\"No inventory disclosure.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating margin discussion, not inventory balances.\",\"limitation\":\"No inventory subject.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash used in investing activities and capital expenditures; not inventory balances.\",\"limitation\":\"Different financial measure.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash used in financing activities; unrelated to inventory.\",\"limitation\":\"Different financial measure.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Cover date only; no inventory disclosure.\",\"limitation\":\"No substantive content.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Statement of equity heading only; unrelated to inventory.\",\"limitation\":\"No inventory disclosure.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct inventory policy and reserve disclosure with comparative balances; addresses accounting scope and inventory reserves, though not a causal explanation of change in total ending inventory.\",\"limitation\":\"Explains measurement and reserve basis, not the period-to-period change in total ending inventory.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Goodwill impairment discussion; unrelated to inventory.\",\"limitation\":\"No inventory disclosure.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Impairments discussion; unrelated to inventory.\",\"limitation\":\"No inventory disclosure.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting heading only; no inventory explanation.\",\"limitation\":\"No inventory disclosure.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[12],\"reason\":\"The only inventory-related passage describes policy and reserve amounts, but it does not directly explain the change in total ending inventory for the period.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"inventory_policy\",\"role\":\"partial\",\"source_quote\":\"Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.\",\"limitation\":\"Policy and reserve balance disclosure, not a direct explanation of the inventory balance change.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2292,
+    "completion_tokens": 691,
+    "total_tokens": 2983,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

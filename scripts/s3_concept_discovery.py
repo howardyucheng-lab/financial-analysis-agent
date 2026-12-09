@@ -62,6 +62,33 @@ def approved_missing_facts(mappings, existing_facts, payload, ticker, cik, acces
             source_url=filing_url))
     return results,issues
 
+def verified_revenue_fallback(company, existing_facts, period_map, entity_name):
+    """Reuse the verified S3 revenue row when the screening mapping lacks both periods."""
+    if any(f.name == "revenue" for f in existing_facts):
+        return []
+    requirement = company["requirements"]["Q_REV_001"]["R1"]
+    if requirement["status"] != "Pass" or len(requirement["rows"]) != 1:
+        return []
+    row, = requirement["rows"]
+    values = row["values"]
+    if row["statement"] != "income" or set(values) != set(period_map) or any(
+        fact["concept"] != "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        or fact["api_values"] != [fact["usd"]]
+        or fact["dimensions"]
+        or not fact["period_start"]
+        or Decimal(fact["usd"]) != Decimal(fact["usd"]).to_integral_value()
+        for fact in values.values()
+    ):
+        return []
+    filing = company["filing"]
+    return [
+        FinancialFact(entity_name, filing["ticker"], f'{company["cik"]:010d}', period_map[end]["fiscal_year"],
+                      fact["period_start"], end, "revenue", fact["concept"], int(Decimal(fact["usd"])), "USD",
+                      filing["accession"], filing["filing_date"], filing["source_url"])
+        for end, fact in values.items()
+    ]
+
+
 def process(html,cik,facts,structured,filing_url,company_facts,existing=None):
     from s3_reconciliation import validate_facts
     existing=existing or []
@@ -105,6 +132,9 @@ def process(html,cik,facts,structured,filing_url,company_facts,existing=None):
             else:
                 diagnostics.append({"name":fact.name,"period_end":fact.period_end,"category":"multiple_candidate_conflict"})
             continue
+        scope_issues=[r for r in initial_rejected if r.get("name")==fact.name and
+                      r.get("period_end")==fact.period_end and r.get("category")=="accounting_scope_mismatch"]
+        diagnostics.extend(scope_issues)
         found=set()
         for tag in soup.find_all("ix:nonfraction"):
             name=tag.get("name","")
@@ -142,8 +172,9 @@ def process(html,cik,facts,structured,filing_url,company_facts,existing=None):
                 old=next((r for r in existing if r.get("candidate_id")==record["candidate_id"]),None)
                 pending.append(old or record)
         matches=[r for r in pending if r["metric"]==fact.name and r["period_end"]==fact.period_end]
-        diagnostics.append({"name":fact.name,"period_end":fact.period_end,"category":"concept_mismatch",
-                            "reason":"Original mapped fact failed statement verification."})
+        if not scope_issues:
+            diagnostics.append({"name":fact.name,"period_end":fact.period_end,"category":"concept_mismatch",
+                                "reason":"Original mapped fact failed statement verification."})
         if not matches:
             diagnostics.append({"name":fact.name,"period_end":fact.period_end,"category":"candidate_not_found",
                                 "reason":"No equal-value candidate passed the target statement, period and unit checks."})
@@ -151,6 +182,8 @@ def process(html,cik,facts,structured,filing_url,company_facts,existing=None):
             category=("multiple_candidate_conflict" if len({r["candidate_concept"] for r in matches})>1
                       else "concept_mismatch")
         else:
+            if scope_issues:
+                continue
             original_name=fact.concept if ":" in fact.concept else "us-gaap:"+fact.concept
             tags=soup.find_all("ix:nonfraction",attrs={"name":original_name})
             same_period=[t for t in tags if contexts.get(t.get("contextref"))==(fact.period_start,fact.period_end)]

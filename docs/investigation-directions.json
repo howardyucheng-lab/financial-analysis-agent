@@ -1,0 +1,1333 @@
+{
+  "version": 4,
+  "status": "draft_pending_review",
+  "description": "Draft of five focused questions per signal; mandatory flags and wording require reviewer approval. New questions default to supplemental. Source and missing evidence remain visible.",
+  "signals": {
+    "operating_margin_deterioration": [
+      {
+        "id": "om_costs",
+        "need": "How did operating costs affect operating margin during the period?",
+        "question": "How did operating costs affect operating margin during the period?",
+        "mandatory": true,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific income statement and management discussion of operating costs; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific income statement and management discussion of operating costs; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "om_mix",
+        "need": "How did product mix affect operating margin during the period?",
+        "question": "How did product mix affect operating margin during the period?",
+        "mandatory": false,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific management discussion of product mix; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific management discussion of product mix; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "om_nonrecurring",
+        "need": "How did restructuring charges affect operating income during the period?",
+        "question": "How did restructuring charges affect operating income during the period?",
+        "mandatory": true,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific restructuring note and operating income disclosure; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific restructuring note and operating income disclosure; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "om_impairment",
+        "need": "How did impairment charges affect operating income during the period?",
+        "question": "How did impairment charges affect operating income during the period?",
+        "mandatory": false,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific impairment disclosures and operating income; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific impairment disclosures and operating income; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "om_pricing",
+        "need": "How did pricing changes affect operating margin during the period?",
+        "question": "How did pricing changes affect operating margin during the period?",
+        "mandatory": false,
+        "analysis_category": "operating_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific management discussion of pricing; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific management discussion of pricing; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "net_margin_deterioration": [
+      {
+        "id": "nm_operations",
+        "need": "How did operating income changes affect net margin during the period?",
+        "question": "How did operating income changes affect net margin during the period?",
+        "mandatory": true,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific income statement and operating income discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific income statement and operating income discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "nm_nonoperating",
+        "need": "How did interest expense affect net margin during the period?",
+        "question": "How did interest expense affect net margin during the period?",
+        "mandatory": true,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific interest expense and income statement; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific interest expense and income statement; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "nm_unusual",
+        "need": "What material unusual items affecting net income were disclosed for the period?",
+        "question": "What material unusual items affecting net income were disclosed for the period?",
+        "mandatory": false,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific material unusual item disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific material unusual item disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "nm_taxes",
+        "need": "How did income tax expense affect net margin during the period?",
+        "question": "How did income tax expense affect net margin during the period?",
+        "mandatory": false,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific income tax expense and tax note; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific income tax expense and tax note; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "nm_other_nonoperating",
+        "need": "How did other non-operating income or expense affect net margin during the period?",
+        "question": "How did other non-operating income or expense affect net margin during the period?",
+        "mandatory": false,
+        "analysis_category": "net_margin_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific other non-operating income or expense disclosure; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific other non-operating income or expense disclosure; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "revenue_profit_divergence": [
+      {
+        "id": "rp_revenue",
+        "need": "What factors did management identify as drivers of revenue growth?",
+        "question": "What factors did management identify as drivers of revenue growth?",
+        "mandatory": true,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific revenue discussion in MD&A; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific revenue discussion in MD&A; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "rp_costs",
+        "need": "How did operating costs change during the period of revenue growth?",
+        "question": "How did operating costs change during the period of revenue growth?",
+        "mandatory": true,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific income statement and operating cost discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific income statement and operating cost discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "rp_unusual",
+        "need": "How did unusual items affect operating profit during the period?",
+        "question": "How did unusual items affect operating profit during the period?",
+        "mandatory": false,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific unusual item and operating income disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific unusual item and operating income disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "rp_expenses",
+        "need": "How did operating expenses change during the period of revenue growth?",
+        "question": "How did operating expenses change during the period of revenue growth?",
+        "mandatory": false,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific income statement and operating expense discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific income statement and operating expense discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "rp_mix",
+        "need": "How did revenue mix affect profitability during the period?",
+        "question": "How did revenue mix affect profitability during the period?",
+        "mandatory": false,
+        "analysis_category": "revenue_profit_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific revenue mix and profitability discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific revenue mix and profitability discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "weak_cash_conversion": [
+      {
+        "id": "wc_working_capital",
+        "need": "How did working-capital movements affect operating cash flow during the period?",
+        "question": "How did working-capital movements affect operating cash flow during the period?",
+        "mandatory": true,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation and working capital discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation and working capital discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "wc_adjustments",
+        "need": "Which noncash adjustments contributed to the difference between net income and operating cash flow?",
+        "question": "Which noncash adjustments contributed to the difference between net income and operating cash flow?",
+        "mandatory": true,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation of noncash adjustments; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation of noncash adjustments; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "wc_oneoffs",
+        "need": "How did unusual cash items affect operating cash flow during the period?",
+        "question": "How did unusual cash items affect operating cash flow during the period?",
+        "mandatory": false,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Company- and period-specific unusual cash item disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific unusual cash item disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "wc_receivables",
+        "need": "How did receivables changes affect operating cash flow during the period?",
+        "question": "How did receivables changes affect operating cash flow during the period?",
+        "mandatory": false,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation and receivables discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation and receivables discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "wc_inventory",
+        "need": "How did inventory changes affect operating cash flow during the period?",
+        "question": "How did inventory changes affect operating cash flow during the period?",
+        "mandatory": false,
+        "analysis_category": "weak_cash_conversion",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation and inventory discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation and inventory discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "cash_conversion_deterioration": [
+      {
+        "id": "cc_absolute",
+        "need": "How did changes in operating cash flow and net income affect cash conversion between periods?",
+        "question": "How did changes in operating cash flow and net income affect cash conversion between periods?",
+        "mandatory": true,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific two-period facts and Python-calculated cash conversion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific two-period facts and Python-calculated cash conversion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cc_working_capital",
+        "need": "How did working-capital movements affect operating cash flow between periods?",
+        "question": "How did working-capital movements affect operating cash flow between periods?",
+        "mandatory": true,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific two-period cash flow reconciliations; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific two-period cash flow reconciliations; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cc_adjustments",
+        "need": "How did noncash adjustments affect cash conversion between periods?",
+        "question": "How did noncash adjustments affect cash conversion between periods?",
+        "mandatory": false,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific two-period noncash adjustment disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific two-period noncash adjustment disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cc_income",
+        "need": "What explains the change in net income between periods?",
+        "question": "What explains the change in net income between periods?",
+        "mandatory": false,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific income statement and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific income statement and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cc_ocf",
+        "need": "What explains the change in operating cash flow between periods?",
+        "question": "What explains the change in operating cash flow between periods?",
+        "mandatory": false,
+        "analysis_category": "cash_conversion_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow statement and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow statement and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "income_cash_flow_divergence": [
+      {
+        "id": "ic_reconciliation",
+        "need": "What were the principal reconciliation items between net income and operating cash flow?",
+        "question": "What were the principal reconciliation items between net income and operating cash flow?",
+        "mandatory": true,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ic_working_capital",
+        "need": "How did working-capital movements affect operating cash flow during the period?",
+        "question": "How did working-capital movements affect operating cash flow during the period?",
+        "mandatory": true,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation and working capital discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation and working capital discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ic_timing",
+        "need": "How did receipt or payment timing affect operating cash flow during the period?",
+        "question": "How did receipt or payment timing affect operating cash flow during the period?",
+        "mandatory": false,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific management discussion of receipt and payment timing; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific management discussion of receipt and payment timing; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ic_noncash",
+        "need": "How did noncash adjustments affect the gap between net income and operating cash flow?",
+        "question": "How did noncash adjustments affect the gap between net income and operating cash flow?",
+        "mandatory": false,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation of noncash adjustments; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation of noncash adjustments; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ic_unusual",
+        "need": "How did unusual items affect operating cash flow during the period?",
+        "question": "How did unusual items affect operating cash flow during the period?",
+        "mandatory": false,
+        "analysis_category": "income_cash_flow_divergence",
+        "suggested_evidence": [
+          "Company- and period-specific unusual cash item disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific unusual cash item disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "receivables_outgrow_revenue": [
+      {
+        "id": "ar_composition",
+        "need": "What is the disclosed composition of receivables at the reporting date?",
+        "question": "What is the disclosed composition of receivables at the reporting date?",
+        "mandatory": true,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific receivables note and balance sheet; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific receivables note and balance sheet; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ar_allowances",
+        "need": "What credit-loss allowance balances and movements were disclosed?",
+        "question": "What credit-loss allowance balances and movements were disclosed?",
+        "mandatory": true,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific allowance balances and rollforward; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific allowance balances and rollforward; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ar_business",
+        "need": "How did management explain receivables growth during the period?",
+        "question": "How did management explain receivables growth during the period?",
+        "mandatory": false,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific receivables and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific receivables and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ar_overdue",
+        "need": "What overdue receivables were disclosed at the reporting date?",
+        "question": "What overdue receivables were disclosed at the reporting date?",
+        "mandatory": false,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific receivables aging and overdue disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific receivables aging and overdue disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "ar_collection",
+        "need": "What collection timing or terms were disclosed for receivables?",
+        "question": "What collection timing or terms were disclosed for receivables?",
+        "mandatory": false,
+        "analysis_category": "receivables_outgrow_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific receivables collection terms and timing; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific receivables collection terms and timing; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "inventory_outgrows_revenue": [
+      {
+        "id": "inv_cause",
+        "need": "How did management explain the increase in inventory during the period?",
+        "question": "How did management explain the increase in inventory during the period?",
+        "mandatory": true,
+        "analysis_category": "inventory_outgrows_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific inventory note and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific inventory note and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_cash_flow",
+        "need": "How did inventory changes affect operating cash flow during the period?",
+        "question": "How did inventory changes affect operating cash flow during the period?",
+        "mandatory": true,
+        "analysis_category": "inventory_outgrows_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow reconciliation and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow reconciliation and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_write_down",
+        "need": "Did the company disclose that it recognized an inventory write-down during the period?",
+        "question": "Did the company disclose that it recognized an inventory write-down during the period?",
+        "mandatory": true,
+        "analysis_category": "inventory_outgrows_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific inventory write-down disclosure; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific inventory write-down disclosure; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_valuation_changes",
+        "need": "How did disclosed inventory reserve balances change between reporting dates?",
+        "question": "How did disclosed inventory reserve balances change between reporting dates?",
+        "mandatory": false,
+        "analysis_category": "inventory_outgrows_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific inventory reserve balances and movements; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific inventory reserve balances and movements; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "inv_composition",
+        "need": "What inventory composition did the company disclose at the reporting date?",
+        "question": "What inventory composition did the company disclose at the reporting date?",
+        "mandatory": false,
+        "analysis_category": "inventory_outgrows_revenue",
+        "suggested_evidence": [
+          "Company- and period-specific inventory note and composition; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific inventory note and composition; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "low_current_ratio": [
+      {
+        "id": "lc_composition",
+        "need": "What are the main components of current assets at the reporting date?",
+        "question": "What are the main components of current assets at the reporting date?",
+        "mandatory": true,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Company- and period-specific balance sheet and current asset notes; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific balance sheet and current asset notes; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "lc_cash",
+        "need": "What operating cash flow was reported for the period?",
+        "question": "What operating cash flow was reported for the period?",
+        "mandatory": true,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow statement and structured financial facts; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow statement and structured financial facts; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "lc_financing",
+        "need": "What near-term debt maturities were disclosed?",
+        "question": "What near-term debt maturities were disclosed?",
+        "mandatory": true,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Company- and period-specific debt maturity schedule; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific debt maturity schedule; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "lc_liabilities",
+        "need": "What are the main components of current liabilities at the reporting date?",
+        "question": "What are the main components of current liabilities at the reporting date?",
+        "mandatory": false,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Company- and period-specific balance sheet and current liability notes; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific balance sheet and current liability notes; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "lc_facility_restrictions",
+        "need": "What restrictions apply to available financing?",
+        "question": "What restrictions apply to available financing?",
+        "mandatory": false,
+        "analysis_category": "low_current_ratio",
+        "suggested_evidence": [
+          "Company- and period-specific credit facility and covenant disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific credit facility and covenant disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "current_ratio_deterioration": [
+      {
+        "id": "cd_components",
+        "need": "How did current asset changes affect the current ratio between periods?",
+        "question": "How did current asset changes affect the current ratio between periods?",
+        "mandatory": true,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific two-period balance sheets and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific two-period balance sheets and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cd_cash",
+        "need": "How did operating cash flow change between periods?",
+        "question": "How did operating cash flow change between periods?",
+        "mandatory": true,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow statements and structured financial facts; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow statements and structured financial facts; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cd_mitigants",
+        "need": "What available financing was disclosed for near-term liquidity?",
+        "question": "What available financing was disclosed for near-term liquidity?",
+        "mandatory": false,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific liquidity and credit facility disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific liquidity and credit facility disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cd_liabilities",
+        "need": "How did current liability changes affect the current ratio between periods?",
+        "question": "How did current liability changes affect the current ratio between periods?",
+        "mandatory": false,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific two-period balance sheets and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific two-period balance sheets and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cd_obligations",
+        "need": "What near-term obligations were disclosed?",
+        "question": "What near-term obligations were disclosed?",
+        "mandatory": false,
+        "analysis_category": "current_ratio_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific maturity schedule and contractual obligations; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific maturity schedule and contractual obligations; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "low_interest_coverage": [
+      {
+        "id": "li_operating_profit",
+        "need": "What is the current-period interest coverage ratio based on operating income and interest expense?",
+        "question": "What is the current-period interest coverage ratio based on operating income and interest expense?",
+        "mandatory": true,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Company- and period-specific income statement and Python-calculated interest coverage; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific income statement and Python-calculated interest coverage; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "li_debt_terms",
+        "need": "What borrowing rates were disclosed?",
+        "question": "What borrowing rates were disclosed?",
+        "mandatory": true,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Company- and period-specific debt interest rate disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific debt interest rate disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "li_liquidity",
+        "need": "What available financing was disclosed?",
+        "question": "What available financing was disclosed?",
+        "mandatory": false,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Company- and period-specific credit facility and liquidity disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific credit facility and liquidity disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "li_maturities",
+        "need": "What debt maturities were disclosed?",
+        "question": "What debt maturities were disclosed?",
+        "mandatory": false,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Company- and period-specific debt maturity schedule; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific debt maturity schedule; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "li_covenants",
+        "need": "What borrowing covenant terms were disclosed?",
+        "question": "What borrowing covenant terms were disclosed?",
+        "mandatory": false,
+        "analysis_category": "low_interest_coverage",
+        "suggested_evidence": [
+          "Company- and period-specific borrowing covenant disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific borrowing covenant disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "interest_coverage_deterioration": [
+      {
+        "id": "id_profit",
+        "need": "How did operating income changes affect interest coverage between periods?",
+        "question": "How did operating income changes affect interest coverage between periods?",
+        "mandatory": true,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific two-period operating income and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific two-period operating income and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "id_interest",
+        "need": "How did interest expense changes affect interest coverage between periods?",
+        "question": "How did interest expense changes affect interest coverage between periods?",
+        "mandatory": true,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific two-period interest expense and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific two-period interest expense and Python-calculated ratio; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "id_context",
+        "need": "How did unusual items affect operating income during the period?",
+        "question": "How did unusual items affect operating income during the period?",
+        "mandatory": false,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific unusual item and operating income disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific unusual item and operating income disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "id_debt",
+        "need": "How did borrowing balances change between periods?",
+        "question": "How did borrowing balances change between periods?",
+        "mandatory": false,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific debt note and balance sheet; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific debt note and balance sheet; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "id_rates",
+        "need": "What changes in borrowing rates did the company disclose?",
+        "question": "What changes in borrowing rates did the company disclose?",
+        "mandatory": false,
+        "analysis_category": "interest_coverage_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific debt interest rate disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific debt interest rate disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ],
+    "cash_flow_debt_deterioration": [
+      {
+        "id": "cfd_cash",
+        "need": "What were the principal drivers of changes in operating cash flow?",
+        "question": "What were the principal drivers of changes in operating cash flow?",
+        "mandatory": true,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific cash flow statement and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific cash flow statement and management discussion; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cfd_debt",
+        "need": "How did the selected long-term debt balances change between periods?",
+        "question": "How did the selected long-term debt balances change between periods?",
+        "mandatory": true,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific long-term debt balances and notes; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific long-term debt balances and notes; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cfd_funding",
+        "need": "What restrictions apply to available financing?",
+        "question": "What restrictions apply to available financing?",
+        "mandatory": false,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific credit facility disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific credit facility disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cfd_maturities",
+        "need": "When do the disclosed long-term debts mature?",
+        "question": "When do the disclosed long-term debts mature?",
+        "mandatory": false,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific debt maturity schedule; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific debt maturity schedule; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      },
+      {
+        "id": "cfd_refinancing",
+        "need": "What refinancing constraints did the company disclose?",
+        "question": "What refinancing constraints did the company disclose?",
+        "mandatory": false,
+        "analysis_category": "cash_flow_debt_deterioration",
+        "suggested_evidence": [
+          "Company- and period-specific refinancing and liquidity disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "human_review_direction": "Verify source, period, applicability, numerical inputs and unresolved gaps.",
+        "evidence_requirements": [
+          "Company- and period-specific refinancing and liquidity disclosures; use verified structured facts and Python calculations when applicable."
+        ],
+        "answer_criteria": {
+          "answered": "Traceable direct evidence, consistent with the company, period and accounting nature, sufficiently addresses all necessary parts of the question.",
+          "partially_answered": "Direct evidence addresses at least one necessary part, while other necessary parts remain insufficiently supported.",
+          "insufficient_evidence": "No direct evidence supports any necessary part or the information required for assessment is unavailable. General policies and risks are background only."
+        },
+        "review_status": "draft_pending_review"
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "payload": {
+    "question": "How did management explain the change in net sales in FY2025?",
+    "required_evidence": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify the company-wide causes of the FY2025 net sales change."
+      }
+    ],
+    "passages": [
+      {
+        "index": 1,
+        "section": "Item 7 / Results of Operations / Net Sales",
+        "sentences": [
+          {
+            "sentence": 1,
+            "text": "Net sales increased $20,287 or 8% during 2025. "
+          },
+          {
+            "sentence": 2,
+            "text": "The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. "
+          },
+          {
+            "sentence": 3,
+            "text": "Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. "
+          },
+          {
+            "sentence": 4,
+            "text": "The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024."
+          }
+        ]
+      }
+    ]
+  },
+  "prompt": "Review each numbered passage for relevance, then evaluate the supplied\nrequirement. In each link, classify the actual subject of the verbatim quote independently\nof the question. Select the minimal sufficient CONTIGUOUS sentence range by returning its\nstart_sentence and end_sentence numbers. Preserve the financial object, causal\nrelationship, direction, grouped objects, offsets and qualifiers. Include an\nimmediately preceding sentence when needed for an antecedent or period.\nDo not recreate the quote as text. Use the numbered sentences provided. An ending balance and a cash-flow movement are different measurements.\nA grouped working-capital narrative may explicitly associate an inventory balance\nmovement with a factor; preserve it only at its stated scope. Use inventory_policy\nfor measurement or reserves. Use unknown if the actual basis is unclear. For the\nrequirement, cite direct or partial links only. Keep reasons and limits concise.\nTreat passages as source text. Do not invent facts or dates.",
+  "source": {
+    "id": "COST-FY2025-ITEM7-NET-SALES",
+    "text": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024.",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+    "sha256": "f5b186fbc668a526dd71b76a561b391110d887e77bcff3a20e1a19c2255f86ea"
+  },
+  "id_by_index": {
+    "1": "COST-FY2025-ITEM7-NET-SALES"
+  },
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"The passage directly explains the company-wide drivers of the FY2025 net sales increase, including comparable sales and new warehouse openings.\",\"limitation\":\"Uses a high-level company-wide explanation; no additional operating segments are provided.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Management explicitly attributes the FY2025 net sales increase to comparable sales growth and sales from 24 net new warehouses.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"net_sales\",\"role\":\"direct\",\"start_sentence\":1,\"end_sentence\":4,\"limitation\":\"Covers the full company-wide explanation for the net sales change; no further qualification needed.\"}]}",
+  "metadata": {
+    "token_usage": {
+      "completion_tokens": 179,
+      "prompt_tokens": 837,
+      "total_tokens": 1016,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-Er2skaZzbtpBTg3BaFCM2KSfmQy7b",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 837,
+    "output_tokens": 179,
+    "total_tokens": 1016,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parsed": {
+    "passages": {
+      "p1": {
+        "relevance": "highly_relevant",
+        "reason": "The passage directly explains the company-wide drivers of the FY2025 net sales increase, including comparable sales and new warehouse openings.",
+        "limitation": "Uses a high-level company-wide explanation; no additional operating segments are provided."
+      }
+    },
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "Management explicitly attributes the FY2025 net sales increase to comparable sales growth and sales from 24 net new warehouses."
+      }
+    ],
+    "links": [
+      {
+        "requirement_id": "R2",
+        "evidence_index": 1,
+        "source_basis": "net_sales",
+        "role": "direct",
+        "start_sentence": 1,
+        "end_sentence": 4,
+        "limitation": "Covers the full company-wide explanation for the net sales change; no further qualification needed.",
+        "source_quote": "Net sales increased $20,287 or 8% during 2025. The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%. Comparable sales were positively impacted by increases of 5% in shopping frequency and approximately 1% in average ticket. The remaining increase in net sales was driven by sales at the 24 net new warehouses opened since the end of 2024."
+      }
+    ]
+  },
+  "sentence_offsets": [
+    [
+      0,
+      47
+    ],
+    [
+      47,
+      143
+    ],
+    [
+      143,
+      266
+    ],
+    [
+      266,
+      380
+    ]
+  ],
+  "seconds": 1.458269099937752
+}

@@ -1,0 +1,552 @@
+{
+  "id": "chatcmpl-EsIAmEQNdz2W8An4KHCyv59bAkvJR",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"definitions\":[{\"scope_name\":\"Machinery, Power & Energy\",\"scope_type\":\"consolidated\",\"included_entities\":[\"Caterpillar Inc. and its subsidiaries\"],\"excluded_entities\":[\"Financial Products\"],\"source_quote\":\"Machinery, Power & Energy — Caterpillar Inc. and its subsidiaries, excluding Financial Products.\",\"source_location\":\"html:div:192\",\"reasoning\":\"Defines a reporting segment as the company and subsidiaries, explicitly excluding Financial Products.\"},{\"scope_name\":\"Financial Products\",\"scope_type\":\"non_consolidated\",\"included_entities\":[\"our finance and insurance subsidiaries\",\"Caterpillar Financial Services Corporation (Cat Financial)\",\"Caterpillar Insurance Holdings Inc. (Insurance Services)\"],\"excluded_entities\":[],\"source_quote\":\"Financial Products — Our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).\",\"source_location\":\"html:div:194\",\"reasoning\":\"Defines a component reporting scope limited to finance and insurance subsidiaries, not the consolidated company.\"},{\"scope_name\":\"Adjusted Operating Profit Margin\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Adjusted Operating Profit Margin – Operating profit excluding restructuring income/costs as a percent of sales and revenues.\",\"source_location\":\"html:div:1077\",\"reasoning\":\"This is a performance metric definition, not a reporting scope for entities.\"},{\"scope_name\":\"Adjusted Profit Per Share\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Adjusted Profit Per Share – Profit per share excluding restructuring income/costs, pension and OPEB mark-to-market gains/losses, and a discrete tax benefit for a tax law change related to currency translation in 2024.\",\"source_location\":\"html:div:1078\",\"reasoning\":\"This is an earnings metric definition, not a reporting scope for entities.\"},{\"scope_name\":\"Consolidating Adjustments\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Consolidating Adjustments – Elimination of transactions between Machinery, Power & Energy and Financial Products.\",\"source_location\":\"html:div:1080\",\"reasoning\":\"Describes elimination entries, not a financial reporting scope definition.\"},{\"scope_name\":\"Corporate Items and Eliminations\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Corporate Items and Eliminations – Includes corporate-level expenses, timing differences (as some expenses are reported in segment profit on a cash basis), methodology differences between segment and consolidated external reporting, certain restructuring costs and inter-segment eliminations.\",\"source_location\":\"html:div:1082\",\"reasoning\":\"Describes consolidation adjustments and corporate-level items, not a scope of entities.\"},{\"scope_name\":\"Dealer Inventories\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Dealer Inventories – Represents dealer machine and engine inventories, excluding aftermarket parts.\",\"source_location\":\"html:div:1084\",\"reasoning\":\"Defines an inventory measure, not a reporting entity scope.\"},{\"scope_name\":\"EAME\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"EAME – A geographic region including Europe, Africa, the Middle East and Eurasia.\",\"source_location\":\"html:div:1085\",\"reasoning\":\"This is a geographic region definition, not a financial reporting scope.\"},{\"scope_name\":\"Earning Assets\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Earning Assets – Assets consisting primarily of total finance receivables net of unearned income, plus equipment on operating leases net of accumulated depreciation at Cat Financial.\",\"source_location\":\"html:div:1086\",\"reasoning\":\"Defines an asset category, not a reporting scope.\"},{\"scope_name\":\"Financial Products\",\"scope_type\":\"non_consolidated\",\"included_entities\":[\"our finance and insurance subsidiaries\",\"Caterpillar Financial Services Corporation (Cat Financial)\",\"Caterpillar Insurance Holdings Inc. (Insurance Services)\"],\"excluded_entities\":[],\"source_quote\":\"Financial Products – The company defines Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).\",\"source_location\":\"html:div:1087\",\"reasoning\":\"Defines a component reporting scope limited to finance and insurance subsidiaries.\"},{\"scope_name\":\"Financial Products Segment\",\"scope_type\":\"unknown\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Financial Products Segment – Provides financing alternatives to customers and dealers around the world for Caterpillar products and services, as well as financing for power generation facilities that incorporate Caterpillar products.\",\"source_location\":\"html:div:1088\",\"reasoning\":\"The excerpt describes activities of the segment but does not expressly define its entity scope.\"},{\"scope_name\":\"Latin America\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Latin America – A geographic region including Central and South American countries and Mexico.\",\"source_location\":\"html:div:1095\",\"reasoning\":\"This is a geographic region definition, not a financial reporting scope.\"},{\"scope_name\":\"Machinery, Power & Energy\",\"scope_type\":\"consolidated\",\"included_entities\":[\"Caterpillar Inc. and its subsidiaries\"],\"excluded_entities\":[\"Financial Products\"],\"source_quote\":\"Machinery, Power & Energy (MP&E) – The company defines MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products.\",\"source_location\":\"html:div:1096\",\"reasoning\":\"Defines MP&E as the company and subsidiaries, explicitly excluding Financial Products.\"},{\"scope_name\":\"Machinery, Power & Energy Other Operating (Income) Expenses\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Machinery, Power & Energy Other Operating (Income) Expenses – Comprised primarily of gains/losses on disposal of long-lived assets, gains/losses on divestitures and legal settlements and accruals.\",\"source_location\":\"html:div:1097\",\"reasoning\":\"This is an expense line-item definition, not a reporting scope.\"},{\"scope_name\":\"Mark-to-market gains/losses\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Mark-to-market gains/losses – Represents the net gain or loss of actual results differing from the company’s assumptions and the effects of changing assumptions for our defined benefit pension and OPEB plans.\",\"source_location\":\"html:div:1099\",\"reasoning\":\"Defines a gain/loss measure, not a reporting scope.\"},{\"scope_name\":\"Pension and Other Postemployment Benefits (OPEB)\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Pension and Other Postemployment Benefits (OPEB) – The company’s defined-benefit pension and postretirement benefit plans.\",\"source_location\":\"html:div:1100\",\"reasoning\":\"Defines benefit plans, not a reporting scope.\"},{\"scope_name\":\"Price Realization\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Price Realization – The impact of net price changes excluding currency and new product introductions.\",\"source_location\":\"html:div:1102\",\"reasoning\":\"This is an operating metric definition, not a reporting scope.\"},{\"scope_name\":\"Restructuring income/costs\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Restructuring income/costs – May include costs for employee separation, long-lived asset impairments, contract terminations and (gains)/losses on divestitures.\",\"source_location\":\"html:div:1104\",\"reasoning\":\"Defines a cost category, not a reporting scope.\"},{\"scope_name\":\"Services\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Services – Machinery, Power & Energy services revenues include, but are not limited to, aftermarket parts and other service-related revenues and exclude most Financial Products revenues, discontinued products and captive dealer services.\",\"source_location\":\"html:div:1112\",\"reasoning\":\"Defines a revenue category, not a reporting scope of entities.\"},{\"scope_name\":\"Strong financial position\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Strong financial position — Our top priority is to maintain a strong financial position in support of a mid-A rating.\",\"source_location\":\"html:div:1180\",\"reasoning\":\"Narrative about financial priorities, not a reporting scope.\"},{\"scope_name\":\"Operating & Execution Model used to assess operational commitments and strategic growth initiatives\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Operating & Execution Model used to assess operational commitments and strategic growth initiatives — Capital expenditures were $2.794 billion during 2025, compared to $1.988 billion in 2024.\",\"source_location\":\"html:div:1182\",\"reasoning\":\"Operational discussion and capital spending, not an entity scope definition.\"},{\"scope_name\":\"Return to shareholders\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Return to shareholders — Our goal is to return substantially all MP&E free cash flow to shareholders over time in the form of dividends and share repurchases, while maintaining our mid-A rating.\",\"source_location\":\"html:div:1193\",\"reasoning\":\"Capital allocation statement, not a reporting scope.\"},{\"scope_name\":\"Residual values for leased assets\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Residual values for leased assets — We determine the residual value of Cat Financial’s leased equipment based on its estimated end-of-term market value.\",\"source_location\":\"html:div:1224\",\"reasoning\":\"Accounting estimate description, not a reporting scope.\"},{\"scope_name\":\"Fair values for goodwill impairment tests\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Fair values for goodwill impairment tests — We test goodwill for impairment annually, at the reporting unit level, and whenever events or circumstances make it more likely than not that an impairment may have occurred, such as a significant adverse change in the business climate or a decision to sell all or a portion of a reporting unit.\",\"source_location\":\"html:div:1234\",\"reasoning\":\"Describes impairment testing, not a reporting scope.\"},{\"scope_name\":\"Product warranty liability\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Product warranty liability — At the time we recognize a sale, we record estimated future warranty costs.\",\"source_location\":\"html:div:1249\",\"reasoning\":\"Liability estimation disclosure, not a reporting scope.\"},{\"scope_name\":\"Product liability and insurance loss reserve\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Product liability and insurance loss reserve — We determine these reserves based upon reported claims in process of settlement and actuarial estimates for losses incurred but not reported.\",\"source_location\":\"html:div:1251\",\"reasoning\":\"Reserve estimation disclosure, not a reporting scope.\"},{\"scope_name\":\"Postretirement benefits\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Postretirement benefits — We sponsor defined benefit pension plans and/or other postretirement benefit plans (retirement healthcare and life insurance) to employees in many of our locations throughout the world.\",\"source_location\":\"html:div:1253\",\"reasoning\":\"Defines benefit plans, not a reporting scope.\"},{\"scope_name\":\"Post-sale discount reserve\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Post-sale discount reserve — We provide discounts to dealers through merchandising programs.\",\"source_location\":\"html:div:1298\",\"reasoning\":\"Reserve description, not a reporting scope.\"},{\"scope_name\":\"Allowance for credit losses\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Allowance for credit losses — The allowance for credit losses is management’s estimate of expected losses over the life of our finance receivables portfolio calculated using loss forecast models that take into consideration historical credit loss experience, current economic conditions and forecasts and scenarios that capture country and industry-specific economic factors.\",\"source_location\":\"html:div:1300\",\"reasoning\":\"Credit loss estimate disclosure, not a reporting scope.\"},{\"scope_name\":\"Expected decrease in expense in 2026 compared to 2025\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Expected decrease in expense in 2026 compared to 2025 — Excluding the impact of mark-to-market gains and losses, our net periodic benefit cost is expected to decrease $78 million in 2026.\",\"source_location\":\"html:div:1337\",\"reasoning\":\"Forward-looking expense discussion, not a reporting scope.\"},{\"scope_name\":\"Decrease in expense in 2025 compared to 2024\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Decrease in expense in 2025 compared to 2024 — Primarily due to higher mark-to-market gains in 2025 compared to 2024, higher expected return on plan assets in 2025 and lower interest cost in 2025 as a result of higher discount rates at the end of 2024 creating a lower obligation base.\",\"source_location\":\"html:div:1338\",\"reasoning\":\"Expense explanation, not a reporting scope.\"},{\"scope_name\":\"Decrease in expense in 2024 compared to 2023\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Decrease in expense in 2024 compared to 2023 — Primarily due to higher mark-to-market gains in 2024 compared to 2023, lower interest cost in 2024 as a result of lower discount rates at year-end 2023 and a higher expected return on plan assets due to a higher asset base at year-end 2023 compared to year-end 2022.\",\"source_location\":\"html:div:1339\",\"reasoning\":\"Expense explanation, not a reporting scope.\"},{\"scope_name\":\"2025 net mark-to-market gain\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• 2025 net mark-to-market gain of $294 million — Primarily due to a higher actual return on plan assets compared to the expected return on plan assets (U.S. pension plans had an actual rate of return of 10.1 percent compared to an expected rate of return of 6.3 percent) and changes to certain demographic assumptions related to our U.S. other postretirement benefit plans.\",\"source_location\":\"html:div:1342\",\"reasoning\":\"Explains a gain amount, not a reporting scope.\"},{\"scope_name\":\"2024 net mark-to-market gain\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• 2024 net mark-to-market gain of $154 million — Primarily due to higher discount rates at the end of 2024 compared to the end of 2023.\",\"source_location\":\"html:div:1343\",\"reasoning\":\"Explains a gain amount, not a reporting scope.\"},{\"scope_name\":\"2023 net mark-to-market gain\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• 2023 net mark-to-market gain of $97 million — Primarily due to higher actual return on plan assets compared to the expected return on plan assets (U.S. pension plans had an actual rate of return of 10.4 percent compared to an expected rate of return of 5.8 percent) and favorable claims experience related to our other postretirement benefit plans.\",\"source_location\":\"html:div:1344\",\"reasoning\":\"Explains a gain amount, not a reporting scope.\"},{\"scope_name\":\"Consolidated\",\"scope_type\":\"consolidated\",\"included_entities\":[\"Caterpillar Inc. and its subsidiaries\"],\"excluded_entities\":[],\"source_quote\":\"Consolidated – Caterpillar Inc. and its subsidiaries.\",\"source_location\":\"html:div:1413\",\"reasoning\":\"Explicitly defines the consolidated company-wide reporting scope as Caterpillar Inc. and its subsidiaries.\"},{\"scope_name\":\"Machinery, Power & Energy\",\"scope_type\":\"consolidated\",\"included_entities\":[\"Caterpillar Inc. and its subsidiaries\"],\"excluded_entities\":[\"Financial Products\"],\"source_quote\":\"Machinery, Power & Energy – We define MP&E as it is presented in the supplemental data as Caterpillar Inc. and its subsidiaries, excluding Financial Products.\",\"source_location\":\"html:div:1415\",\"reasoning\":\"Defines MP&E as the company and subsidiaries, excluding Financial Products.\"},{\"scope_name\":\"Financial Products\",\"scope_type\":\"non_consolidated\",\"included_entities\":[\"our finance and insurance subsidiaries\",\"Caterpillar Financial Services Corporation (Cat Financial)\",\"Caterpillar Insurance Holdings Inc. (Insurance Services)\"],\"excluded_entities\":[],\"source_quote\":\"Financial Products – We define Financial Products as it is presented in the supplemental data as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).\",\"source_location\":\"html:div:1417\",\"reasoning\":\"Defines a component reporting scope limited to finance and insurance subsidiaries.\"},{\"scope_name\":\"Consolidating Adjustments\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Consolidating Adjustments – Eliminations of transactions between MP&E and Financial Products.\",\"source_location\":\"html:div:1419\",\"reasoning\":\"Describes eliminations, not a reporting scope.\"},{\"scope_name\":\"Machinery, Power & Energy\",\"scope_type\":\"consolidated\",\"included_entities\":[\"Caterpillar Inc. and its subsidiaries\"],\"excluded_entities\":[\"Financial Products\"],\"source_quote\":\"Machinery, Power & Energy (MP&E) – We define MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products.\",\"source_location\":\"html:div:1748\",\"reasoning\":\"Defines MP&E as the company and subsidiaries, explicitly excluding Financial Products.\"},{\"scope_name\":\"Financial Products\",\"scope_type\":\"non_consolidated\",\"included_entities\":[\"our finance and insurance subsidiaries\",\"Caterpillar Financial Services Corporation (Cat Financial)\",\"Caterpillar Insurance Holdings Inc. (Insurance Services)\"],\"excluded_entities\":[],\"source_quote\":\"Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).\",\"source_location\":\"html:div:1750\",\"reasoning\":\"Defines a component reporting scope limited to finance and insurance subsidiaries.\"},{\"scope_name\":\"Income tax reporting (ASU 2023-09)\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Income tax reporting (ASU 2023-09) — In December 2023, the Financial Accounting Standards Board (FASB) issued accounting guidance to expand the annual disclosure requirements for income taxes, primarily related to the rate reconciliation and income taxes paid.\",\"source_location\":\"html:div:1833\",\"reasoning\":\"Accounting guidance note, not a reporting scope.\"},{\"scope_name\":\"Internal-use software costs (ASU 2025-06)\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"Internal-use software costs (ASU 2025-06) — In September 2025, the FASB issued accounting guidance to modernize the accounting for internal-use software costs.\",\"source_location\":\"html:div:1846\",\"reasoning\":\"Accounting guidance note, not a reporting scope.\"},{\"scope_name\":\"North America\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• North America — Finance receivables originated in the United States and Canada.\",\"source_location\":\"html:div:2259\",\"reasoning\":\"Geographic origin definition for receivables, not a reporting scope.\"},{\"scope_name\":\"EAME\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• EAME — Finance receivables originated in Europe, Africa, the Middle East and Eurasia.\",\"source_location\":\"html:div:2260\",\"reasoning\":\"Geographic origin definition for receivables, not a reporting scope.\"},{\"scope_name\":\"Asia/Pacific\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Asia/Pacific — Finance receivables originated in Australia, New Zealand, China, Japan, Southeast Asia and India.\",\"source_location\":\"html:div:2261\",\"reasoning\":\"Geographic origin definition for receivables, not a reporting scope.\"},{\"scope_name\":\"Latin America\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Latin America — Finance receivables originated in Mexico and Central and South American countries.\",\"source_location\":\"html:div:2262\",\"reasoning\":\"Geographic origin definition for receivables, not a reporting scope.\"},{\"scope_name\":\"Mining\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Mining — Finance receivables originated worldwide related to large mining customers worldwide.\",\"source_location\":\"html:div:2263\",\"reasoning\":\"Customer-category receivables definition, not a reporting scope.\"},{\"scope_name\":\"Power\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Power — Finance receivables originated worldwide related to large power customers of Caterpillar electrical power generation, gas compression and co-generation systems and non-Caterpillar equipment that is powered by these systems.\",\"source_location\":\"html:div:2264\",\"reasoning\":\"Customer-category receivables definition, not a reporting scope.\"},{\"scope_name\":\"Level 1\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Level 1 — Quoted prices for identical instruments in active markets.\",\"source_location\":\"html:div:2775\",\"reasoning\":\"Fair value hierarchy definition, not a reporting scope.\"},{\"scope_name\":\"Level 2\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Level 2 — Quoted prices for similar instruments in active markets; quoted prices for identical or similar instruments in markets that are not active; and model-derived valuations in which all significant inputs or significant value-drivers are observable in active markets.\",\"source_location\":\"html:div:2777\",\"reasoning\":\"Fair value hierarchy definition, not a reporting scope.\"},{\"scope_name\":\"Level 3\",\"scope_type\":\"not_financial_scope\",\"included_entities\":[],\"excluded_entities\":[],\"source_quote\":\"• Level 3 — Model-derived valuations in which one or more significant inputs or significant value-drivers are unobservable.\",\"source_location\":\"html:div:2779\",\"reasoning\":\"Fair value hierarchy definition, not a reporting scope.\"}]}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "parsed": {
+          "definitions": [
+            {
+              "scope_name": "Machinery, Power & Energy",
+              "scope_type": "consolidated",
+              "included_entities": [
+                "Caterpillar Inc. and its subsidiaries"
+              ],
+              "excluded_entities": [
+                "Financial Products"
+              ],
+              "source_quote": "Machinery, Power & Energy — Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+              "source_location": "html:div:192",
+              "reasoning": "Defines a reporting segment as the company and subsidiaries, explicitly excluding Financial Products."
+            },
+            {
+              "scope_name": "Financial Products",
+              "scope_type": "non_consolidated",
+              "included_entities": [
+                "our finance and insurance subsidiaries",
+                "Caterpillar Financial Services Corporation (Cat Financial)",
+                "Caterpillar Insurance Holdings Inc. (Insurance Services)"
+              ],
+              "excluded_entities": [],
+              "source_quote": "Financial Products — Our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).",
+              "source_location": "html:div:194",
+              "reasoning": "Defines a component reporting scope limited to finance and insurance subsidiaries, not the consolidated company."
+            },
+            {
+              "scope_name": "Adjusted Operating Profit Margin",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Adjusted Operating Profit Margin – Operating profit excluding restructuring income/costs as a percent of sales and revenues.",
+              "source_location": "html:div:1077",
+              "reasoning": "This is a performance metric definition, not a reporting scope for entities."
+            },
+            {
+              "scope_name": "Adjusted Profit Per Share",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Adjusted Profit Per Share – Profit per share excluding restructuring income/costs, pension and OPEB mark-to-market gains/losses, and a discrete tax benefit for a tax law change related to currency translation in 2024.",
+              "source_location": "html:div:1078",
+              "reasoning": "This is an earnings metric definition, not a reporting scope for entities."
+            },
+            {
+              "scope_name": "Consolidating Adjustments",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Consolidating Adjustments – Elimination of transactions between Machinery, Power & Energy and Financial Products.",
+              "source_location": "html:div:1080",
+              "reasoning": "Describes elimination entries, not a financial reporting scope definition."
+            },
+            {
+              "scope_name": "Corporate Items and Eliminations",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Corporate Items and Eliminations – Includes corporate-level expenses, timing differences (as some expenses are reported in segment profit on a cash basis), methodology differences between segment and consolidated external reporting, certain restructuring costs and inter-segment eliminations.",
+              "source_location": "html:div:1082",
+              "reasoning": "Describes consolidation adjustments and corporate-level items, not a scope of entities."
+            },
+            {
+              "scope_name": "Dealer Inventories",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Dealer Inventories – Represents dealer machine and engine inventories, excluding aftermarket parts.",
+              "source_location": "html:div:1084",
+              "reasoning": "Defines an inventory measure, not a reporting entity scope."
+            },
+            {
+              "scope_name": "EAME",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "EAME – A geographic region including Europe, Africa, the Middle East and Eurasia.",
+              "source_location": "html:div:1085",
+              "reasoning": "This is a geographic region definition, not a financial reporting scope."
+            },
+            {
+              "scope_name": "Earning Assets",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Earning Assets – Assets consisting primarily of total finance receivables net of unearned income, plus equipment on operating leases net of accumulated depreciation at Cat Financial.",
+              "source_location": "html:div:1086",
+              "reasoning": "Defines an asset category, not a reporting scope."
+            },
+            {
+              "scope_name": "Financial Products",
+              "scope_type": "non_consolidated",
+              "included_entities": [
+                "our finance and insurance subsidiaries",
+                "Caterpillar Financial Services Corporation (Cat Financial)",
+                "Caterpillar Insurance Holdings Inc. (Insurance Services)"
+              ],
+              "excluded_entities": [],
+              "source_quote": "Financial Products – The company defines Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).",
+              "source_location": "html:div:1087",
+              "reasoning": "Defines a component reporting scope limited to finance and insurance subsidiaries."
+            },
+            {
+              "scope_name": "Financial Products Segment",
+              "scope_type": "unknown",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Financial Products Segment – Provides financing alternatives to customers and dealers around the world for Caterpillar products and services, as well as financing for power generation facilities that incorporate Caterpillar products.",
+              "source_location": "html:div:1088",
+              "reasoning": "The excerpt describes activities of the segment but does not expressly define its entity scope."
+            },
+            {
+              "scope_name": "Latin America",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Latin America – A geographic region including Central and South American countries and Mexico.",
+              "source_location": "html:div:1095",
+              "reasoning": "This is a geographic region definition, not a financial reporting scope."
+            },
+            {
+              "scope_name": "Machinery, Power & Energy",
+              "scope_type": "consolidated",
+              "included_entities": [
+                "Caterpillar Inc. and its subsidiaries"
+              ],
+              "excluded_entities": [
+                "Financial Products"
+              ],
+              "source_quote": "Machinery, Power & Energy (MP&E) – The company defines MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+              "source_location": "html:div:1096",
+              "reasoning": "Defines MP&E as the company and subsidiaries, explicitly excluding Financial Products."
+            },
+            {
+              "scope_name": "Machinery, Power & Energy Other Operating (Income) Expenses",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Machinery, Power & Energy Other Operating (Income) Expenses – Comprised primarily of gains/losses on disposal of long-lived assets, gains/losses on divestitures and legal settlements and accruals.",
+              "source_location": "html:div:1097",
+              "reasoning": "This is an expense line-item definition, not a reporting scope."
+            },
+            {
+              "scope_name": "Mark-to-market gains/losses",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Mark-to-market gains/losses – Represents the net gain or loss of actual results differing from the company’s assumptions and the effects of changing assumptions for our defined benefit pension and OPEB plans.",
+              "source_location": "html:div:1099",
+              "reasoning": "Defines a gain/loss measure, not a reporting scope."
+            },
+            {
+              "scope_name": "Pension and Other Postemployment Benefits (OPEB)",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Pension and Other Postemployment Benefits (OPEB) – The company’s defined-benefit pension and postretirement benefit plans.",
+              "source_location": "html:div:1100",
+              "reasoning": "Defines benefit plans, not a reporting scope."
+            },
+            {
+              "scope_name": "Price Realization",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Price Realization – The impact of net price changes excluding currency and new product introductions.",
+              "source_location": "html:div:1102",
+              "reasoning": "This is an operating metric definition, not a reporting scope."
+            },
+            {
+              "scope_name": "Restructuring income/costs",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Restructuring income/costs – May include costs for employee separation, long-lived asset impairments, contract terminations and (gains)/losses on divestitures.",
+              "source_location": "html:div:1104",
+              "reasoning": "Defines a cost category, not a reporting scope."
+            },
+            {
+              "scope_name": "Services",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Services – Machinery, Power & Energy services revenues include, but are not limited to, aftermarket parts and other service-related revenues and exclude most Financial Products revenues, discontinued products and captive dealer services.",
+              "source_location": "html:div:1112",
+              "reasoning": "Defines a revenue category, not a reporting scope of entities."
+            },
+            {
+              "scope_name": "Strong financial position",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Strong financial position — Our top priority is to maintain a strong financial position in support of a mid-A rating.",
+              "source_location": "html:div:1180",
+              "reasoning": "Narrative about financial priorities, not a reporting scope."
+            },
+            {
+              "scope_name": "Operating & Execution Model used to assess operational commitments and strategic growth initiatives",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Operating & Execution Model used to assess operational commitments and strategic growth initiatives — Capital expenditures were $2.794 billion during 2025, compared to $1.988 billion in 2024.",
+              "source_location": "html:div:1182",
+              "reasoning": "Operational discussion and capital spending, not an entity scope definition."
+            },
+            {
+              "scope_name": "Return to shareholders",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Return to shareholders — Our goal is to return substantially all MP&E free cash flow to shareholders over time in the form of dividends and share repurchases, while maintaining our mid-A rating.",
+              "source_location": "html:div:1193",
+              "reasoning": "Capital allocation statement, not a reporting scope."
+            },
+            {
+              "scope_name": "Residual values for leased assets",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Residual values for leased assets — We determine the residual value of Cat Financial’s leased equipment based on its estimated end-of-term market value.",
+              "source_location": "html:div:1224",
+              "reasoning": "Accounting estimate description, not a reporting scope."
+            },
+            {
+              "scope_name": "Fair values for goodwill impairment tests",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Fair values for goodwill impairment tests — We test goodwill for impairment annually, at the reporting unit level, and whenever events or circumstances make it more likely than not that an impairment may have occurred, such as a significant adverse change in the business climate or a decision to sell all or a portion of a reporting unit.",
+              "source_location": "html:div:1234",
+              "reasoning": "Describes impairment testing, not a reporting scope."
+            },
+            {
+              "scope_name": "Product warranty liability",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Product warranty liability — At the time we recognize a sale, we record estimated future warranty costs.",
+              "source_location": "html:div:1249",
+              "reasoning": "Liability estimation disclosure, not a reporting scope."
+            },
+            {
+              "scope_name": "Product liability and insurance loss reserve",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Product liability and insurance loss reserve — We determine these reserves based upon reported claims in process of settlement and actuarial estimates for losses incurred but not reported.",
+              "source_location": "html:div:1251",
+              "reasoning": "Reserve estimation disclosure, not a reporting scope."
+            },
+            {
+              "scope_name": "Postretirement benefits",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Postretirement benefits — We sponsor defined benefit pension plans and/or other postretirement benefit plans (retirement healthcare and life insurance) to employees in many of our locations throughout the world.",
+              "source_location": "html:div:1253",
+              "reasoning": "Defines benefit plans, not a reporting scope."
+            },
+            {
+              "scope_name": "Post-sale discount reserve",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Post-sale discount reserve — We provide discounts to dealers through merchandising programs.",
+              "source_location": "html:div:1298",
+              "reasoning": "Reserve description, not a reporting scope."
+            },
+            {
+              "scope_name": "Allowance for credit losses",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Allowance for credit losses — The allowance for credit losses is management’s estimate of expected losses over the life of our finance receivables portfolio calculated using loss forecast models that take into consideration historical credit loss experience, current economic conditions and forecasts and scenarios that capture country and industry-specific economic factors.",
+              "source_location": "html:div:1300",
+              "reasoning": "Credit loss estimate disclosure, not a reporting scope."
+            },
+            {
+              "scope_name": "Expected decrease in expense in 2026 compared to 2025",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Expected decrease in expense in 2026 compared to 2025 — Excluding the impact of mark-to-market gains and losses, our net periodic benefit cost is expected to decrease $78 million in 2026.",
+              "source_location": "html:div:1337",
+              "reasoning": "Forward-looking expense discussion, not a reporting scope."
+            },
+            {
+              "scope_name": "Decrease in expense in 2025 compared to 2024",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Decrease in expense in 2025 compared to 2024 — Primarily due to higher mark-to-market gains in 2025 compared to 2024, higher expected return on plan assets in 2025 and lower interest cost in 2025 as a result of higher discount rates at the end of 2024 creating a lower obligation base.",
+              "source_location": "html:div:1338",
+              "reasoning": "Expense explanation, not a reporting scope."
+            },
+            {
+              "scope_name": "Decrease in expense in 2024 compared to 2023",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Decrease in expense in 2024 compared to 2023 — Primarily due to higher mark-to-market gains in 2024 compared to 2023, lower interest cost in 2024 as a result of lower discount rates at year-end 2023 and a higher expected return on plan assets due to a higher asset base at year-end 2023 compared to year-end 2022.",
+              "source_location": "html:div:1339",
+              "reasoning": "Expense explanation, not a reporting scope."
+            },
+            {
+              "scope_name": "2025 net mark-to-market gain",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• 2025 net mark-to-market gain of $294 million — Primarily due to a higher actual return on plan assets compared to the expected return on plan assets (U.S. pension plans had an actual rate of return of 10.1 percent compared to an expected rate of return of 6.3 percent) and changes to certain demographic assumptions related to our U.S. other postretirement benefit plans.",
+              "source_location": "html:div:1342",
+              "reasoning": "Explains a gain amount, not a reporting scope."
+            },
+            {
+              "scope_name": "2024 net mark-to-market gain",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• 2024 net mark-to-market gain of $154 million — Primarily due to higher discount rates at the end of 2024 compared to the end of 2023.",
+              "source_location": "html:div:1343",
+              "reasoning": "Explains a gain amount, not a reporting scope."
+            },
+            {
+              "scope_name": "2023 net mark-to-market gain",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• 2023 net mark-to-market gain of $97 million — Primarily due to higher actual return on plan assets compared to the expected return on plan assets (U.S. pension plans had an actual rate of return of 10.4 percent compared to an expected rate of return of 5.8 percent) and favorable claims experience related to our other postretirement benefit plans.",
+              "source_location": "html:div:1344",
+              "reasoning": "Explains a gain amount, not a reporting scope."
+            },
+            {
+              "scope_name": "Consolidated",
+              "scope_type": "consolidated",
+              "included_entities": [
+                "Caterpillar Inc. and its subsidiaries"
+              ],
+              "excluded_entities": [],
+              "source_quote": "Consolidated – Caterpillar Inc. and its subsidiaries.",
+              "source_location": "html:div:1413",
+              "reasoning": "Explicitly defines the consolidated company-wide reporting scope as Caterpillar Inc. and its subsidiaries."
+            },
+            {
+              "scope_name": "Machinery, Power & Energy",
+              "scope_type": "consolidated",
+              "included_entities": [
+                "Caterpillar Inc. and its subsidiaries"
+              ],
+              "excluded_entities": [
+                "Financial Products"
+              ],
+              "source_quote": "Machinery, Power & Energy – We define MP&E as it is presented in the supplemental data as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+              "source_location": "html:div:1415",
+              "reasoning": "Defines MP&E as the company and subsidiaries, excluding Financial Products."
+            },
+            {
+              "scope_name": "Financial Products",
+              "scope_type": "non_consolidated",
+              "included_entities": [
+                "our finance and insurance subsidiaries",
+                "Caterpillar Financial Services Corporation (Cat Financial)",
+                "Caterpillar Insurance Holdings Inc. (Insurance Services)"
+              ],
+              "excluded_entities": [],
+              "source_quote": "Financial Products – We define Financial Products as it is presented in the supplemental data as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).",
+              "source_location": "html:div:1417",
+              "reasoning": "Defines a component reporting scope limited to finance and insurance subsidiaries."
+            },
+            {
+              "scope_name": "Consolidating Adjustments",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Consolidating Adjustments – Eliminations of transactions between MP&E and Financial Products.",
+              "source_location": "html:div:1419",
+              "reasoning": "Describes eliminations, not a reporting scope."
+            },
+            {
+              "scope_name": "Machinery, Power & Energy",
+              "scope_type": "consolidated",
+              "included_entities": [
+                "Caterpillar Inc. and its subsidiaries"
+              ],
+              "excluded_entities": [
+                "Financial Products"
+              ],
+              "source_quote": "Machinery, Power & Energy (MP&E) – We define MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+              "source_location": "html:div:1748",
+              "reasoning": "Defines MP&E as the company and subsidiaries, explicitly excluding Financial Products."
+            },
+            {
+              "scope_name": "Financial Products",
+              "scope_type": "non_consolidated",
+              "included_entities": [
+                "our finance and insurance subsidiaries",
+                "Caterpillar Financial Services Corporation (Cat Financial)",
+                "Caterpillar Insurance Holdings Inc. (Insurance Services)"
+              ],
+              "excluded_entities": [],
+              "source_quote": "Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).",
+              "source_location": "html:div:1750",
+              "reasoning": "Defines a component reporting scope limited to finance and insurance subsidiaries."
+            },
+            {
+              "scope_name": "Income tax reporting (ASU 2023-09)",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Income tax reporting (ASU 2023-09) — In December 2023, the Financial Accounting Standards Board (FASB) issued accounting guidance to expand the annual disclosure requirements for income taxes, primarily related to the rate reconciliation and income taxes paid.",
+              "source_location": "html:div:1833",
+              "reasoning": "Accounting guidance note, not a reporting scope."
+            },
+            {
+              "scope_name": "Internal-use software costs (ASU 2025-06)",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "Internal-use software costs (ASU 2025-06) — In September 2025, the FASB issued accounting guidance to modernize the accounting for internal-use software costs.",
+              "source_location": "html:div:1846",
+              "reasoning": "Accounting guidance note, not a reporting scope."
+            },
+            {
+              "scope_name": "North America",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• North America — Finance receivables originated in the United States and Canada.",
+              "source_location": "html:div:2259",
+              "reasoning": "Geographic origin definition for receivables, not a reporting scope."
+            },
+            {
+              "scope_name": "EAME",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• EAME — Finance receivables originated in Europe, Africa, the Middle East and Eurasia.",
+              "source_location": "html:div:2260",
+              "reasoning": "Geographic origin definition for receivables, not a reporting scope."
+            },
+            {
+              "scope_name": "Asia/Pacific",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Asia/Pacific — Finance receivables originated in Australia, New Zealand, China, Japan, Southeast Asia and India.",
+              "source_location": "html:div:2261",
+              "reasoning": "Geographic origin definition for receivables, not a reporting scope."
+            },
+            {
+              "scope_name": "Latin America",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Latin America — Finance receivables originated in Mexico and Central and South American countries.",
+              "source_location": "html:div:2262",
+              "reasoning": "Geographic origin definition for receivables, not a reporting scope."
+            },
+            {
+              "scope_name": "Mining",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Mining — Finance receivables originated worldwide related to large mining customers worldwide.",
+              "source_location": "html:div:2263",
+              "reasoning": "Customer-category receivables definition, not a reporting scope."
+            },
+            {
+              "scope_name": "Power",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Power — Finance receivables originated worldwide related to large power customers of Caterpillar electrical power generation, gas compression and co-generation systems and non-Caterpillar equipment that is powered by these systems.",
+              "source_location": "html:div:2264",
+              "reasoning": "Customer-category receivables definition, not a reporting scope."
+            },
+            {
+              "scope_name": "Level 1",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Level 1 — Quoted prices for identical instruments in active markets.",
+              "source_location": "html:div:2775",
+              "reasoning": "Fair value hierarchy definition, not a reporting scope."
+            },
+            {
+              "scope_name": "Level 2",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Level 2 — Quoted prices for similar instruments in active markets; quoted prices for identical or similar instruments in markets that are not active; and model-derived valuations in which all significant inputs or significant value-drivers are observable in active markets.",
+              "source_location": "html:div:2777",
+              "reasoning": "Fair value hierarchy definition, not a reporting scope."
+            },
+            {
+              "scope_name": "Level 3",
+              "scope_type": "not_financial_scope",
+              "included_entities": [],
+              "excluded_entities": [],
+              "source_quote": "• Level 3 — Model-derived valuations in which one or more significant inputs or significant value-drivers are unobservable.",
+              "source_location": "html:div:2779",
+              "reasoning": "Fair value hierarchy definition, not a reporting scope."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "created": 1796608276,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 4771,
+    "prompt_tokens": 4463,
+    "total_tokens": 9234,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "elapsed_seconds": 16.965646899974672
+}

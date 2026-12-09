@@ -1,0 +1,296 @@
+{
+  "attempt": 2,
+  "model": "gpt-5.4-mini",
+  "prompt_sha256": "e614302af195245e3b759e5ddc80eff636989e4fc9eeda8e2080a82e76d501fc",
+  "schema": {
+    "$defs": {
+      "PassageReview": {
+        "properties": {
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "relevance": {
+            "enum": [
+              "highly_relevant",
+              "context",
+              "irrelevant"
+            ],
+            "title": "Relevance",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "relevance",
+          "reason",
+          "limitation"
+        ],
+        "title": "PassageReview",
+        "type": "object"
+      },
+      "RequirementEvaluation": {
+        "properties": {
+          "requirement_id": {
+            "title": "Requirement Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "partial",
+              "unsupported",
+              "not_evaluated"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requirement_id",
+          "status",
+          "evidence_ids",
+          "reason"
+        ],
+        "title": "RequirementEvaluation",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "passages": {
+        "items": {
+          "$ref": "#/$defs/PassageReview"
+        },
+        "title": "Passages",
+        "type": "array"
+      },
+      "requirement_evaluations": {
+        "items": {
+          "$ref": "#/$defs/RequirementEvaluation"
+        },
+        "title": "Requirement Evaluations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "passages",
+      "requirement_evaluations"
+    ],
+    "title": "CombinedEvaluation",
+    "type": "object"
+  },
+  "configured_max_output_tokens": 1800,
+  "elapsed_seconds": 7.151,
+  "response_metadata": {
+    "token_usage": {
+      "completion_tokens": 1154,
+      "prompt_tokens": 2047,
+      "total_tokens": 3201,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 1920,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-EqY9apceT5zRZmPdOslpORjTCD6dq",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage": {
+    "input_tokens": 2047,
+    "output_tokens": 1154,
+    "total_tokens": 3201,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 1920
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "parse_error": null,
+  "expected_passage_ids": [
+    "0000829224-25-000114-t0026-r017",
+    "0000829224-25-000114-t0026-r023",
+    "0000829224-25-000114-t0026-r018",
+    "0000829224-25-000114-t0026-r020",
+    "0000829224-25-000114-t0026-r051",
+    "0000829224-25-000114-p0787",
+    "0000829224-25-000114-t0026-r021",
+    "0000829224-25-000114-p0452",
+    "0000829224-25-000114-t0026-r028",
+    "0000829224-25-000114-t0026-r029",
+    "0000829224-25-000114-t0026-r019",
+    "0000829224-25-000114-p0606",
+    "0000829224-25-000114-p0673",
+    "0000829224-25-000114-p0607",
+    "0000829224-25-000114-t0026-r022"
+  ],
+  "returned_passage_ids": [
+    "0000829224-25-000114-t0026-r017",
+    "0000829224-25-000114-t0026-r023",
+    "0000829224-25-000114-t0026-r018",
+    "0000829224-25-000114-t0026-r020",
+    "0000829224-25-000114-t0026-r051",
+    "0000829224-25-000114-p0787",
+    "0000829224-25-000114-t0026-r021",
+    "0000829224-25-000114-p0452",
+    "0000829224-25-000114-t0026-r028",
+    "0000829224-25-000114-t0026-r029",
+    "0000829224-25-000114-t0026-r019",
+    "0000829224-25-000114-p0606",
+    "0000829224-25-000114-p0673",
+    "0000829224-25-000114-p0607",
+    "0000829224-25-000114-t0026-r022"
+  ],
+  "missing_passage_ids": [],
+  "duplicate_passage_ids": [],
+  "parsed": {
+    "passages": [
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r017",
+        "relevance": "irrelevant",
+        "reason": "This is a cash flow statement movement for accounts receivable, not a current asset balance at the reporting date.",
+        "limitation": "Does not provide consolidated balance sheet current asset line item value."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r023",
+        "relevance": "irrelevant",
+        "reason": "This is a cash flow statement movement for other operating assets and liabilities, not a current asset balance on the balance sheet.",
+        "limitation": "Not a reporting-date current asset line item."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r018",
+        "relevance": "irrelevant",
+        "reason": "This is a cash flow statement movement for inventories, not the current assets balance on the reporting date.",
+        "limitation": "No balance sheet presentation or ending current asset value."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r020",
+        "relevance": "irrelevant",
+        "reason": "This is a cash flow statement movement for accounts payable, which is a current liability, not a current asset.",
+        "limitation": "Wrong balance sheet side and statement type."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r051",
+        "relevance": "context",
+        "reason": "Provides cash and cash equivalents at the reporting date, which is a current asset component, but only one component and not the full consolidated balance sheet current assets disclosure.",
+        "limitation": "Does not identify all main current asset line items."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0787",
+        "relevance": "irrelevant",
+        "reason": "General fair value disclosure about assets, not current assets at the reporting date or a consolidated balance sheet line item listing.",
+        "limitation": "No current asset amounts or reporting-date balance sheet context."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r021",
+        "relevance": "irrelevant",
+        "reason": "This is a cash flow statement movement for deferred revenue, which is a liability, not a current asset.",
+        "limitation": "Wrong account classification and statement."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0452",
+        "relevance": "context",
+        "reason": "Discusses cash and investments as of September 28, 2025 and includes a balance amount, but it is narrative liquidity disclosure rather than the consolidated balance sheet current assets section.",
+        "limitation": "Incomplete for all main current asset line items; not explicitly the consolidated balance sheet."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r028",
+        "relevance": "irrelevant",
+        "reason": "Investing cash flow item for maturities and calls of investments, not a current asset balance at the reporting date.",
+        "limitation": "No balance sheet current asset presentation."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r029",
+        "relevance": "irrelevant",
+        "reason": "Investing cash flow item for additions to property, plant and equipment, which is a noncurrent asset category, not current assets.",
+        "limitation": "Not a current asset disclosure."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r019",
+        "relevance": "irrelevant",
+        "reason": "This is a cash flow statement movement for income taxes payable, a current liability, not a current asset.",
+        "limitation": "Wrong classification and statement."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0606",
+        "relevance": "context",
+        "reason": "Section heading for cash and cash equivalents indicates a current asset category, but contains no amounts or balance sheet data.",
+        "limitation": "No reporting-date values or consolidated balance sheet context."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0673",
+        "relevance": "irrelevant",
+        "reason": "Section heading for other intangible assets, which are noncurrent assets, not current assets.",
+        "limitation": "Not relevant to current assets."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0607",
+        "relevance": "context",
+        "reason": "Defines cash equivalents and mentions receivables used in cash equivalents, but does not present the current assets balance sheet line items or amounts at the reporting date.",
+        "limitation": "No consolidated balance sheet disclosure or full current asset listing."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r022",
+        "relevance": "irrelevant",
+        "reason": "This is a cash flow statement movement for operating lease liability, which is a liability, not a current asset.",
+        "limitation": "Wrong account classification and statement."
+      }
+    ],
+    "requirement_evaluations": [
+      {
+        "requirement_id": "R1",
+        "status": "partial",
+        "evidence_ids": [
+          "0000829224-25-000114-t0026-r051",
+          "0000829224-25-000114-p0452"
+        ],
+        "reason": "The evidence identifies some current asset components, especially cash and cash equivalents, and references cash/investments, but it does not provide the full set of current asset line items and values at the reporting date."
+      },
+      {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_ids": [
+          "0000829224-25-000114-t0026-r051",
+          "0000829224-25-000114-p0452"
+        ],
+        "reason": "The evidence includes the correct reporting date, September 28, 2025, and one item is explicitly from the consolidated cash flow statement; however, none of the passages explicitly present the consolidated balance sheet current assets section needed to fully confirm the balance sheet basis."
+      }
+    ]
+  },
+  "raw_content": "{\"passages\":[{\"evidence_id\":\"0000829224-25-000114-t0026-r017\",\"relevance\":\"irrelevant\",\"reason\":\"This is a cash flow statement movement for accounts receivable, not a current asset balance at the reporting date.\",\"limitation\":\"Does not provide consolidated balance sheet current asset line item value.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r023\",\"relevance\":\"irrelevant\",\"reason\":\"This is a cash flow statement movement for other operating assets and liabilities, not a current asset balance on the balance sheet.\",\"limitation\":\"Not a reporting-date current asset line item.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r018\",\"relevance\":\"irrelevant\",\"reason\":\"This is a cash flow statement movement for inventories, not the current assets balance on the reporting date.\",\"limitation\":\"No balance sheet presentation or ending current asset value.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r020\",\"relevance\":\"irrelevant\",\"reason\":\"This is a cash flow statement movement for accounts payable, which is a current liability, not a current asset.\",\"limitation\":\"Wrong balance sheet side and statement type.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r051\",\"relevance\":\"context\",\"reason\":\"Provides cash and cash equivalents at the reporting date, which is a current asset component, but only one component and not the full consolidated balance sheet current assets disclosure.\",\"limitation\":\"Does not identify all main current asset line items.\"},{\"evidence_id\":\"0000829224-25-000114-p0787\",\"relevance\":\"irrelevant\",\"reason\":\"General fair value disclosure about assets, not current assets at the reporting date or a consolidated balance sheet line item listing.\",\"limitation\":\"No current asset amounts or reporting-date balance sheet context.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r021\",\"relevance\":\"irrelevant\",\"reason\":\"This is a cash flow statement movement for deferred revenue, which is a liability, not a current asset.\",\"limitation\":\"Wrong account classification and statement.\"},{\"evidence_id\":\"0000829224-25-000114-p0452\",\"relevance\":\"context\",\"reason\":\"Discusses cash and investments as of September 28, 2025 and includes a balance amount, but it is narrative liquidity disclosure rather than the consolidated balance sheet current assets section.\",\"limitation\":\"Incomplete for all main current asset line items; not explicitly the consolidated balance sheet.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r028\",\"relevance\":\"irrelevant\",\"reason\":\"Investing cash flow item for maturities and calls of investments, not a current asset balance at the reporting date.\",\"limitation\":\"No balance sheet current asset presentation.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r029\",\"relevance\":\"irrelevant\",\"reason\":\"Investing cash flow item for additions to property, plant and equipment, which is a noncurrent asset category, not current assets.\",\"limitation\":\"Not a current asset disclosure.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r019\",\"relevance\":\"irrelevant\",\"reason\":\"This is a cash flow statement movement for income taxes payable, a current liability, not a current asset.\",\"limitation\":\"Wrong classification and statement.\"},{\"evidence_id\":\"0000829224-25-000114-p0606\",\"relevance\":\"context\",\"reason\":\"Section heading for cash and cash equivalents indicates a current asset category, but contains no amounts or balance sheet data.\",\"limitation\":\"No reporting-date values or consolidated balance sheet context.\"},{\"evidence_id\":\"0000829224-25-000114-p0673\",\"relevance\":\"irrelevant\",\"reason\":\"Section heading for other intangible assets, which are noncurrent assets, not current assets.\",\"limitation\":\"Not relevant to current assets.\"},{\"evidence_id\":\"0000829224-25-000114-p0607\",\"relevance\":\"context\",\"reason\":\"Defines cash equivalents and mentions receivables used in cash equivalents, but does not present the current assets balance sheet line items or amounts at the reporting date.\",\"limitation\":\"No consolidated balance sheet disclosure or full current asset listing.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r022\",\"relevance\":\"irrelevant\",\"reason\":\"This is a cash flow statement movement for operating lease liability, which is a liability, not a current asset.\",\"limitation\":\"Wrong account classification and statement.\"}],\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"partial\",\"evidence_ids\":[\"0000829224-25-000114-t0026-r051\",\"0000829224-25-000114-p0452\"],\"reason\":\"The evidence identifies some current asset components, especially cash and cash equivalents, and references cash/investments, but it does not provide the full set of current asset line items and values at the reporting date.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_ids\":[\"0000829224-25-000114-t0026-r051\",\"0000829224-25-000114-p0452\"],\"reason\":\"The evidence includes the correct reporting date, September 28, 2025, and one item is explicitly from the consolidated cash flow statement; however, none of the passages explicitly present the consolidated balance sheet current assets section needed to fully confirm the balance sheet basis.\"}]}"
+}

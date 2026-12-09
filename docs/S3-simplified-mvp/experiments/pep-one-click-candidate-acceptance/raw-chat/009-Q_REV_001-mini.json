@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsUwG7QYG63JWtpATmiGYYsm81ojT",
+  "object": "chat.completion",
+  "created": 1796657348,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a date heading; no revenue explanation.\",\"limitation\":\"No driver or offset.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a period heading.\",\"limitation\":\"No revenue explanation.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Explains which years are discussed, but not revenue drivers.\",\"limitation\":\"No consolidated revenue change driver.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a period heading.\",\"limitation\":\"No revenue explanation.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Auditor opinion, not management’s revenue discussion.\",\"limitation\":\"No revenue driver or offset.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Refers to impairment and other charges, not revenue change.\",\"limitation\":\"Different topic.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Defines organic revenue performance and adjustments, which is background for revenue analysis but not a period-specific revenue change explanation.\",\"limitation\":\"Definition only.\"},\"p8\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct management explanation of a revenue increase with a driver.\",\"limitation\":\"Segment-level, not consolidated.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash activity note heading; unrelated to revenue.\",\"limitation\":\"Different measurement.\"},\"p10\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct management explanation of a revenue decrease with a driver and offset.\",\"limitation\":\"Segment-level, not consolidated.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Fair value disclosure; unrelated to revenue.\",\"limitation\":\"Different topic.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct management explanation of a revenue increase with drivers and an offset.\",\"limitation\":\"Segment-level, not consolidated.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Points to where revenue drivers are discussed, but does not itself explain the change.\",\"limitation\":\"Cross-reference only.\"},\"p14\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct management explanation of a revenue increase with a driver and offset.\",\"limitation\":\"Segment-level, not consolidated.\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct management explanation of a revenue increase with drivers and an offset.\",\"limitation\":\"Segment-level, not consolidated.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[8,10,12,14,15],\"reason\":\"The passages provide management explanations of net revenue changes with drivers and offsets, but they are segment-level disclosures rather than a consolidated revenue change explanation.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":8,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"Net revenue increased 2%, primarily reflecting effective net pricing.\",\"limitation\":\"Segment-level disclosure, not consolidated revenue.\"},{\"requirement_id\":\"R2\",\"evidence_index\":10,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"Net revenue decreased slightly, primarily reflecting a 5-percentage-point impact of unfavorable foreign exchange translation, partially offset by effective net pricing.\",\"limitation\":\"Segment-level disclosure, not consolidated revenue.\"},{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"Net revenue increased 8%, primarily reflecting effective net pricing and a 2.5-percentage-point impact of favorable foreign exchange translation, partially offset by an organic volume decline.\",\"limitation\":\"Segment-level disclosure, not consolidated revenue.\"},{\"requirement_id\":\"R2\",\"evidence_index\":14,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"Net revenue increased 2%, primarily reflecting organic volume growth, partially offset by unfavorable net pricing.\",\"limitation\":\"Segment-level disclosure, not consolidated revenue.\"},{\"requirement_id\":\"R2\",\"evidence_index\":15,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"Net revenue increased slightly, primarily driven by the favorable impact of acquisitions and effective net pricing, partially offset by a decrease in organic volume.\",\"limitation\":\"Segment-level disclosure, not consolidated revenue.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2285,
+    "completion_tokens": 864,
+    "total_tokens": 3149,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

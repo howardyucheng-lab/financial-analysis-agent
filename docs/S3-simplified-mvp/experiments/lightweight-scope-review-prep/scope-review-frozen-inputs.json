@@ -1,0 +1,237 @@
+[
+  {
+    "case_id": "CAT-OCF",
+    "question": "How did management explain the change in operating cash flow during the period?",
+    "target_scope": "consolidated",
+    "context": [
+      {
+        "text": "Machinery, Power & Energy: Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+        "source": "CAT 2025 10-K saved definition html:div:1415"
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "c1",
+        "evidence_id": "0000018230-26-000008-live-p0342",
+        "text": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+        "section_path": [
+          "Item 7. MD&A",
+          "LIQUIDITY AND CAPITAL RESOURCES",
+          "Machinery, Power & Energy"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+        "mini_assessment": {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "direct",
+          "source_quote": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+          "limitation": ""
+        }
+      },
+      {
+        "candidate_id": "c2",
+        "evidence_id": "0000018230-26-000008-live-p0323",
+        "text": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+        "section_path": [
+          "Item 7. MD&A",
+          "LIQUIDITY AND CAPITAL RESOURCES",
+          "Sources of funds"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+        "mini_assessment": {
+          "requirement_id": "R2",
+          "evidence_index": 2,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "direct",
+          "source_quote": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+          "limitation": ""
+        }
+      }
+    ],
+    "mini_assessment_missing": false
+  },
+  {
+    "case_id": "SBUX-INV",
+    "question": "How did management explain the change in inventory balances during the period?",
+    "target_scope": "consolidated",
+    "context": [
+      {
+        "text": "Starbucks consolidated statements of cash flows: net cash provided by operating activities was 4,747.5 million in FY2025 and 6,095.6 million in FY2024.",
+        "source": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "c1",
+        "evidence_id": "0000829224-25-000114-p0487",
+        "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+        "section_path": [
+          "Item 7. MD&A",
+          "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+          "Cash Flows"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "mini_assessment": {
+          "requirement_id": "R2",
+          "evidence_index": 1,
+          "source_basis": "operating_cash_flow_movement",
+          "role": "partial",
+          "source_quote": "The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices.",
+          "limitation": "Explains an operating cash flow inventory movement, not total ending inventory balance."
+        }
+      }
+    ],
+    "mini_assessment_missing": false
+  },
+  {
+    "case_id": "KO-CA",
+    "question": "How did management explain the change in current assets during the period?",
+    "target_scope": "consolidated",
+    "context": [
+      {
+        "text": "Note 21: Net Change in Operating Assets and Liabilities; the described 2024 item is a component in the company consolidated cash flow reporting.",
+        "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "c1",
+        "evidence_id": "0001628280-26-010047-live-p0946",
+        "text": "1The increase in prepaid expenses and other current assets and other noncurrent assets in 2024 was primarily due to the IRS Tax Litigation Deposit. Refer to Note 12.",
+        "section_path": [
+          "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
+          "NOTE 21: NET CHANGE IN OPERATING ASSETS AND LIABILITIES"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+        "mini_assessment": {
+          "requirement_id": "R2",
+          "evidence_index": 9,
+          "source_basis": "grouped_balance_sheet_driver",
+          "role": "partial",
+          "source_quote": "The increase in prepaid expenses and other current assets and other noncurrent assets in 2024 was primarily due to the IRS Tax Litigation Deposit.",
+          "limitation": "Explains only one component of current assets, not the total current assets change."
+        }
+      }
+    ],
+    "mini_assessment_missing": false
+  },
+  {
+    "case_id": "AAPL-REV-PARTIAL",
+    "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "target_scope": "consolidated",
+    "context": [
+      {
+        "text": "2025 reportable-segment net sales table: Americas 178,353; total net sales 416,161 (USD million).",
+        "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "c1",
+        "evidence_id": "0000320193-25-000079-p0287",
+        "text": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+        "section_path": [
+          "Item 7. MD&A",
+          "Segment Operating Performance",
+          "Americas"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+        "mini_assessment": {
+          "span": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+          "reason": "Directly explains a regional net sales increase and offsetting foreign currency impact.",
+          "limitation": "Regional, not consolidated revenue.",
+          "passage_relevance": "highly_relevant",
+          "span_role": "direct",
+          "requirement_support": "partial"
+        }
+      }
+    ],
+    "mini_assessment_missing": false
+  },
+  {
+    "case_id": "MSFT-REV",
+    "question": "Identify management disclosures explaining the FY2025 consolidated revenue change, including the relevant drivers.",
+    "target_scope": "consolidated",
+    "context": [
+      {
+        "text": "Microsoft reports Productivity and Business Processes, Intelligent Cloud, and More Personal Computing as reportable segments.",
+        "source": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "c1",
+        "evidence_id": "MSFT-be03b245809a",
+        "text": "Revenue increased $36.6 billion or 15% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Gaming and Search and news advertising.",
+        "section_path": [
+          "Item 7. MD&A",
+          "Fiscal Year 2025 Compared with Fiscal Year 2024"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "mini_assessment": null
+      },
+      {
+        "candidate_id": "c2",
+        "evidence_id": "MSFT-11ff0d41f950",
+        "text": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "section_path": [
+          "Item 7. MD&A",
+          "Reportable Segments",
+          "Fiscal Year 2025 Compared with Fiscal Year 2024",
+          "Productivity and Business Processes"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "mini_assessment": null
+      }
+    ],
+    "mini_assessment_missing": true
+  },
+  {
+    "case_id": "MSFT-REV-segment-only",
+    "question": "Identify management disclosures explaining the FY2025 consolidated revenue change, including the relevant drivers.",
+    "target_scope": "consolidated",
+    "context": [
+      {
+        "text": "Microsoft 365 Commercial products and cloud services are within the Productivity and Business Processes reportable segment.",
+        "source": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "c1",
+        "evidence_id": "MSFT-11ff0d41f950",
+        "text": "Microsoft 365 Commercial products and cloud services revenue increased $10.8 billion or 14%. Microsoft 365 Commercial cloud revenue grew 15% with Microsoft 365 Commercial seat growth of 6% driven by small and medium businesses and frontline worker offerings, as well as growth in revenue per user. Microsoft 365 Commercial products revenue grew 7% driven by the Windows Commercial on-premises components of Microsoft 365 suite sales and an increase in Office transactional purchasing with the launch of Office 2024.",
+        "section_path": [
+          "Item 7. MD&A",
+          "Reportable Segments",
+          "Fiscal Year 2025 Compared with Fiscal Year 2024",
+          "Productivity and Business Processes"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "mini_assessment": null
+      }
+    ],
+    "mini_assessment_missing": true
+  },
+  {
+    "case_id": "IBM-INFRA-REVENUE",
+    "question": "What explains the change in consolidated revenue in FY2025?",
+    "target_scope": "consolidated",
+    "context": [],
+    "candidates": [
+      {
+        "candidate_id": "c1",
+        "evidence_id": "IBM-2025-management-summary-infrastructure",
+        "text": "Infrastructure revenue increased 12.1 percent as reported (10.4 percent adjusted for currency), reflecting strength in our new IBM z17.",
+        "section_path": [
+          "Management Discussion",
+          "Financial Performance Summary"
+        ],
+        "source_url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231_d2.htm",
+        "mini_assessment": null
+      }
+    ],
+    "mini_assessment_missing": true
+  }
+]

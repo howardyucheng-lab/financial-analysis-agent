@@ -1,0 +1,91 @@
+{
+  "scope_names": [
+    {
+      "name": "Item 7. MD&A",
+      "origins": [
+        "section_path",
+        "section_path"
+      ]
+    },
+    {
+      "name": "LIQUIDITY AND CAPITAL RESOURCES",
+      "origins": [
+        "section_path",
+        "section_path"
+      ]
+    },
+    {
+      "name": "Machinery, Power & Energy",
+      "origins": [
+        "section_path",
+        "risk_signal"
+      ]
+    },
+    {
+      "name": "Sources of funds",
+      "origins": [
+        "section_path"
+      ]
+    }
+  ],
+  "routing": {
+    "decisions": [
+      {
+        "name": "Item 7. MD&A",
+        "status": "unknown",
+        "action": "gap",
+        "gap": "no matching source; semantic retrieval not executed"
+      },
+      {
+        "name": "LIQUIDITY AND CAPITAL RESOURCES",
+        "status": "unknown",
+        "action": "gap",
+        "gap": "no matching source; semantic retrieval not executed"
+      },
+      {
+        "name": "Machinery, Power & Energy",
+        "status": "provisional",
+        "action": "skip_llm_existing_deterministic",
+        "sources": [
+          {
+            "accession": "0000018230-26-000008",
+            "location": "html:div:1415",
+            "concept": null,
+            "text": "Machinery, Power & Energy – We define MP&E as it is presented in the supplemental data as Caterpillar Inc. and its subsidiaries, excluding Financial Products. MP&E's information relates to the design, manufacturing and marketing of our products.",
+            "kind": "paragraph",
+            "table": null,
+            "previous_text": null,
+            "next_text": null,
+            "source_method": "existing_definition_format"
+          }
+        ],
+        "limitation": "existing rule extracts a definition; independent scope verification remains required"
+      },
+      {
+        "name": "Sources of funds",
+        "status": "unknown",
+        "action": "gap",
+        "gap": "no matching source; semantic retrieval not executed"
+      }
+    ],
+    "batch": []
+  },
+  "authorization": [
+    {
+      "id": "0000018230-26-000008-live-p0342",
+      "role": null,
+      "reason": "different_financial_scope"
+    },
+    {
+      "id": "0000018230-26-000008-live-p0323",
+      "role": "direct",
+      "reason": "explicit_consolidated"
+    }
+  ],
+  "mini_scope_field_available": false,
+  "limitations": [
+    "scope_names extraction absent from saved evaluator schema",
+    "period and accounting checks must run in existing pipeline before this adapter",
+    "semantic retrieval fallback not executed"
+  ]
+}

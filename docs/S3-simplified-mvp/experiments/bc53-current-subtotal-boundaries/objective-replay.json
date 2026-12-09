@@ -1,0 +1,550 @@
+{
+  "Q_CA_001": {
+    "trace": [
+      "r1",
+      "retrieval",
+      "review_setup",
+      "r2_registry",
+      "registry_finalize",
+      "final_answer_gate",
+      "question_result"
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r004",
+              "0001628280-26-005345-t0090-r005",
+              "0001628280-26-005345-t0090-r006",
+              "0001628280-26-005345-t0090-r007",
+              "0001628280-26-005345-t0090-r008",
+              "0001628280-26-005345-t0090-r009"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r004",
+              "0001628280-26-005345-t0090-r005",
+              "0001628280-26-005345-t0090-r006",
+              "0001628280-26-005345-t0090-r007",
+              "0001628280-26-005345-t0090-r008",
+              "0001628280-26-005345-t0090-r009"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "evidence": [
+      {
+        "id": "0001628280-26-005345-t0090-r004",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Cash and cash equivalents | 2025-12-31: 2125000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r005",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Trade receivables, less allowance ($ 35 and $ 37 , respectively) | 2025-12-31: 3903000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r006",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Other receivables, less allowance ($ 35 and $ 37 , respectively) | 2025-12-31: 955000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r007",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Inventories | 2025-12-31: 4419000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r008",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Other current assets | 2025-12-31: 1549000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r009",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Total current assets | 2025-12-31: 12951000000 USD"
+      }
+    ],
+    "original_row_anchors": {
+      "0001628280-26-005345-t0090-r004": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-159",
+      "0001628280-26-005345-t0090-r005": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-163",
+      "0001628280-26-005345-t0090-r006": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-167",
+      "0001628280-26-005345-t0090-r007": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-169",
+      "0001628280-26-005345-t0090-r008": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-171",
+      "0001628280-26-005345-t0090-r009": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173"
+    },
+    "composer": {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "\u6d41\u52d5\u8cc7\u7522",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r004",
+              "0001628280-26-005345-t0090-r005",
+              "0001628280-26-005345-t0090-r006",
+              "0001628280-26-005345-t0090-r007",
+              "0001628280-26-005345-t0090-r008",
+              "0001628280-26-005345-t0090-r009"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r004",
+              "0001628280-26-005345-t0090-r005",
+              "0001628280-26-005345-t0090-r006",
+              "0001628280-26-005345-t0090-r007",
+              "0001628280-26-005345-t0090-r008",
+              "0001628280-26-005345-t0090-r009"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r004:2025-12-31",
+          "label": "Cash and cash equivalents",
+          "value": "2125000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-159"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r005:2025-12-31",
+          "label": "Trade receivables, less allowance ($ 35 and $ 37 , respectively)",
+          "value": "3903000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r005"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-163"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r006:2025-12-31",
+          "label": "Other receivables, less allowance ($ 35 and $ 37 , respectively)",
+          "value": "955000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-167"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r007:2025-12-31",
+          "label": "Inventories",
+          "value": "4419000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-169"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r008:2025-12-31",
+          "label": "Other current assets",
+          "value": "1549000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-171"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r009:2025-12-31",
+          "label": "Total current assets",
+          "value": "12951000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r009"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    }
+  },
+  "Q_CL_001": {
+    "trace": [
+      "r1",
+      "retrieval",
+      "review_setup",
+      "r2_registry",
+      "registry_finalize",
+      "final_answer_gate",
+      "question_result"
+    ],
+    "registry": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r020",
+              "0001628280-26-005345-t0090-r021",
+              "0001628280-26-005345-t0090-r022",
+              "0001628280-26-005345-t0090-r023",
+              "0001628280-26-005345-t0090-r024",
+              "0001628280-26-005345-t0090-r025",
+              "0001628280-26-005345-t0090-r026"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r020",
+              "0001628280-26-005345-t0090-r021",
+              "0001628280-26-005345-t0090-r022",
+              "0001628280-26-005345-t0090-r023",
+              "0001628280-26-005345-t0090-r024",
+              "0001628280-26-005345-t0090-r025",
+              "0001628280-26-005345-t0090-r026"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "evidence": [
+      {
+        "id": "0001628280-26-005345-t0090-r020",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Short-term borrowings | 2025-12-31: 2688000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r021",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Current portion of long-term debt | 2025-12-31: 1295000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r022",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Accounts payable | 2025-12-31: 10139000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r023",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Accrued marketing | 2025-12-31: 2787000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r024",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Accrued employment costs | 2025-12-31: 1000000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r025",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Other current liabilities | 2025-12-31: 3955000000 USD"
+      },
+      {
+        "id": "0001628280-26-005345-t0090-r026",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+        "text": "Total current liabilities | 2025-12-31: 21864000000 USD"
+      }
+    ],
+    "original_row_anchors": {
+      "0001628280-26-005345-t0090-r020": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-193",
+      "0001628280-26-005345-t0090-r021": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-195",
+      "0001628280-26-005345-t0090-r022": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-197",
+      "0001628280-26-005345-t0090-r023": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-199",
+      "0001628280-26-005345-t0090-r024": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-201",
+      "0001628280-26-005345-t0090-r025": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-203",
+      "0001628280-26-005345-t0090-r026": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205"
+    },
+    "composer": {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "\u6d41\u52d5\u8ca0\u50b5",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r020",
+              "0001628280-26-005345-t0090-r021",
+              "0001628280-26-005345-t0090-r022",
+              "0001628280-26-005345-t0090-r023",
+              "0001628280-26-005345-t0090-r024",
+              "0001628280-26-005345-t0090-r025",
+              "0001628280-26-005345-t0090-r026"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r020",
+              "0001628280-26-005345-t0090-r021",
+              "0001628280-26-005345-t0090-r022",
+              "0001628280-26-005345-t0090-r023",
+              "0001628280-26-005345-t0090-r024",
+              "0001628280-26-005345-t0090-r025",
+              "0001628280-26-005345-t0090-r026"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r020:2025-12-31",
+          "label": "Short-term borrowings",
+          "value": "2688000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r020"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-193"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r021:2025-12-31",
+          "label": "Current portion of long-term debt",
+          "value": "1295000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r021"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-195"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r022:2025-12-31",
+          "label": "Accounts payable",
+          "value": "10139000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r022"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-197"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r023:2025-12-31",
+          "label": "Accrued marketing",
+          "value": "2787000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r023"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-199"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r024:2025-12-31",
+          "label": "Accrued employment costs",
+          "value": "1000000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-201"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r025:2025-12-31",
+          "label": "Other current liabilities",
+          "value": "3955000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r025"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-203"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r026:2025-12-31",
+          "label": "Total current liabilities",
+          "value": "21864000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r026"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    }
+  }
+}

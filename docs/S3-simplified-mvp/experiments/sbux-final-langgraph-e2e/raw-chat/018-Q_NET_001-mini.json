@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsqRENZITNPCI7rm54S0HmTle4v6F",
+  "object": "chat.completion",
+  "created": 1796739992,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Discusses operating margin change, not net income.\",\"limitation\":\"No net income explanation.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement listing only.\",\"limitation\":\"No management explanation.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Date header only.\",\"limitation\":\"No explanation of net income change.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement listing only.\",\"limitation\":\"No management explanation.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting header only.\",\"limitation\":\"No net income explanation.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement listing only.\",\"limitation\":\"No management explanation.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Revenue change is relevant financial performance context but does not directly explain net income change.\",\"limitation\":\"No net income or expense bridge.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only.\",\"limitation\":\"No substantive explanation.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Explains impairment and disposition charges affecting earnings, but not directly net income change as a full management explanation.\",\"limitation\":\"No direct net income change statement.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Explains investing cash flow change, not net income.\",\"limitation\":\"Different metric.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Cover/date page only.\",\"limitation\":\"No explanation.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains a year-over-year change through tax rate drivers and offsets, preserving accounting scope.\",\"limitation\":\"Explains effective tax rate, not net income itself.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Balance sheet listing only.\",\"limitation\":\"No net income explanation.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Explains financing cash flow change, not net income.\",\"limitation\":\"Different metric.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Equity statement listing only.\",\"limitation\":\"No management explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[12],\"reason\":\"Only a tax-rate explanation tied to period-over-period results is provided; there is no direct management explanation of net income change.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).\",\"limitation\":\"Addresses effective tax rate drivers rather than net income directly.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2391,
+    "completion_tokens": 642,
+    "total_tokens": 3033,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

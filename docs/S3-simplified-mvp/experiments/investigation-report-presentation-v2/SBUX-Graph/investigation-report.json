@@ -1,0 +1,3312 @@
+{
+  "composer_version": 2,
+  "ticker": "SBUX",
+  "filing": {
+    "ticker": "SBUX",
+    "accession": "0000829224-25-000114",
+    "filing_date": "2025-11-14",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2025,
+      "period_end": "2025-09-28",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "September 28, 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-09-30"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2024,
+      "period_end": "2024-09-29",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922424000057/sbux-20240929.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "September 29, 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2023-10-02"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_OPM_001",
+      "question": "How did management explain the change in operating margin during the period?",
+      "signal_ids": [
+        "operating_margin_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業利益率",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating margin values and change for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0023-r007",
+              "0000829224-25-000114-t0023-r017"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r007:2025-09-28",
+          "label": "Total net revenues",
+          "value": "37184400000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": "2024-09-30",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r007:2024-09-29",
+          "label": "Total net revenues",
+          "value": "36176200000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": "2023-10-02",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r007:yoy",
+          "label": "Total net revenues YoY",
+          "value": "2.786915154162128692344690708",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r017:2025-09-28",
+          "label": "Operating income",
+          "value": "2936600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": "2024-09-30",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r017"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r017:2024-09-29",
+          "label": "Operating income",
+          "value": "5408800000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": "2023-10-02",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r017"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:2024-09-29",
+          "label": "Operating margin",
+          "value": "14.95126630215445513901404791",
+          "unit": "%",
+          "period": "2024-09-29",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007",
+            "0000829224-25-000114-t0023-r017"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:2025-09-28",
+          "label": "Operating margin",
+          "value": "7.897397833500069921795161412",
+          "unit": "%",
+          "period": "2025-09-28",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007",
+            "0000829224-25-000114-t0023-r017"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:percentage_point_change",
+          "label": "Operating margin change",
+          "value": "-7.053868468654385217218886498",
+          "unit": "percentage points",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007",
+            "0000829224-25-000114-t0023-r017"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "quote": "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 3,
+            "source_basis": "unknown",
+            "role": "direct",
+            "source_quote": "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+            "limitation": "Consolidated basis-point explanation only; does not include any offset beyond the stated drivers."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains consolidated operating margin contraction with drivers and basis points.",
+            "limitation": "Matches the requested consolidated scope."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+          "model_item": {
+            "index": 3,
+            "basis": "consolidated_operating_margin",
+            "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+            "period_matches": true,
+            "support": "direct",
+            "reason": "Management identifies the primary drivers of the fiscal 2025 versus fiscal 2024 consolidated operating margin contraction and gives each driver's approximate contribution in basis points."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000829224-25-000114-live-p0273",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "spans": [
+            "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+            "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0273",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "quote": "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 3,
+                "source_basis": "unknown",
+                "role": "direct",
+                "source_quote": "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+                "limitation": "Consolidated basis-point explanation only; does not include any offset beyond the stated drivers."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains consolidated operating margin contraction with drivers and basis points.",
+                "limitation": "Matches the requested consolidated scope."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000829224-25-000114-live-p0273",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "model_item": {
+                "index": 3,
+                "basis": "consolidated_operating_margin",
+                "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+                "period_matches": true,
+                "support": "direct",
+                "reason": "Management identifies the primary drivers of the fiscal 2025 versus fiscal 2024 consolidated operating margin contraction and gives each driver's approximate contribution in basis points."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0273",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                3
+              ],
+              "reason": "Passage 3 directly explains consolidated operating margin contraction with basis-point drivers."
+            }
+          ]
+        },
+        "sol": {
+          "status": "supported",
+          "reason": "Passage 3 directly explains the 710-basis-point consolidated decline. The listed contributions are approximate and describe the primary drivers, not a full reconciliation."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "question": "How did management explain the change in net margin during the period?",
+      "signal_ids": [
+        "net_margin_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利率",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net margin values and change for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-f-112",
+              "0000829224-25-000114-f-111",
+              "0000829224-25-000114-f-61",
+              "0000829224-25-000114-f-60"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-112",
+          "label": "Net income attributable to parent",
+          "value": "3760900000",
+          "unit": "USD",
+          "period": "2024-09-29",
+          "period_start": "2023-10-02",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000829224-25-000114-f-112"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-111",
+          "label": "Net income attributable to parent",
+          "value": "1856400000",
+          "unit": "USD",
+          "period": "2025-09-28",
+          "period_start": "2024-09-30",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000829224-25-000114-f-111"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-61",
+          "label": "Revenue",
+          "value": "36176200000",
+          "unit": "USD",
+          "period": "2024-09-29",
+          "period_start": "2023-10-02",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0000829224-25-000114-f-61"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-60",
+          "label": "Revenue",
+          "value": "37184400000",
+          "unit": "USD",
+          "period": "2025-09-28",
+          "period_start": "2024-09-30",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0000829224-25-000114-f-60"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NPM_001:margin:2024-09-29",
+          "label": "Net margin attributable to parent",
+          "value": "10.39606149899657786058237184",
+          "unit": "%",
+          "period": "2024-09-29",
+          "evidence_ids": [
+            "0000829224-25-000114-f-112",
+            "0000829224-25-000114-f-111",
+            "0000829224-25-000114-f-61",
+            "0000829224-25-000114-f-60"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NPM_001:margin:2025-09-28",
+          "label": "Net margin attributable to parent",
+          "value": "4.992416174524800722883789976",
+          "unit": "%",
+          "period": "2025-09-28",
+          "evidence_ids": [
+            "0000829224-25-000114-f-112",
+            "0000829224-25-000114-f-111",
+            "0000829224-25-000114-f-61",
+            "0000829224-25-000114-f-60"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NPM_001:net_margin_change",
+          "label": "Net margin change",
+          "value": "-5.403645324471777137698581864",
+          "unit": "percentage points",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-112",
+            "0000829224-25-000114-f-111",
+            "0000829224-25-000114-f-61",
+            "0000829224-25-000114-f-60"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 12,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+            "limitation": "Addresses operating margin, not net margin."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly addresses consolidated operating income and operating margin change with causes, which are the closest available calculation inputs, though not net margin specifically.",
+            "limitation": "Operating margin, not net margin."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "spans": [
+            "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0273",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 12,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+                "limitation": "Addresses operating margin, not net margin."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly addresses consolidated operating income and operating margin change with causes, which are the closest available calculation inputs, though not net margin specifically.",
+                "limitation": "Operating margin, not net margin."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [
+                12
+              ],
+              "reason": "The passages provide operating margin and related operating drivers, but no evidence specifically addresses net margin or its calculation inputs."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence",
+        "inventory_outgrows_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營收",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0023-r007"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r007:2025-09-28",
+          "label": "Total net revenues",
+          "value": "37184400000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": "2024-09-30",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r007:2024-09-29",
+          "label": "Total net revenues",
+          "value": "36176200000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": "2023-10-02",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0023-r007:yoy",
+          "label": "Total net revenues YoY",
+          "value": "2.786915154162128692344690708",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0023-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0272",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 3,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+            "limitation": ""
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "States the consolidated revenue change between fiscal 2025 and 2024.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0295",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 10,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+            "limitation": ""
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains North America revenue increase with drivers and offsets, including store growth, comparable sales decline, other revenue declines, and FX.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0266",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Overview"
+          ],
+          "quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 15,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees.",
+            "limitation": "Segment-specific, not consolidated."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains revenue increase for North America and U.S. market with drivers and offsets.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000829224-25-000114-live-p0272",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0295",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0266",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees.",
+          "section_path": [
+            "Item 7. MD&A",
+            "Overview"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0272",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "spans": [
+            "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0272",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 3,
+                "source_basis": "net_sales",
+                "role": "direct",
+                "source_quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+                "limitation": ""
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "States the consolidated revenue change between fiscal 2025 and 2024.",
+                "limitation": ""
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0272",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0295",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "spans": [
+            "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0295",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 10,
+                "source_basis": "net_sales",
+                "role": "direct",
+                "source_quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+                "limitation": ""
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains North America revenue increase with drivers and offsets, including store growth, comparable sales decline, other revenue declines, and FX.",
+                "limitation": ""
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0295",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0266",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Overview"
+          ],
+          "spans": [
+            "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0266",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Overview"
+              ],
+              "quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 15,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees.",
+                "limitation": "Segment-specific, not consolidated."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains revenue increase for North America and U.S. market with drivers and offsets.",
+                "limitation": ""
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0266",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Overview"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                3,
+                10,
+                15
+              ],
+              "reason": "Management disclosed the consolidated revenue increase and explained key drivers and offsets, with segment detail reinforcing the revenue discussion."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_OPI_001",
+      "question": "How did management explain the change in operating income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence",
+        "interest_coverage_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業利益",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-f-91",
+              "0000829224-25-000114-f-90"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000829224-25-000114-live-p0273"
+            ],
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-91",
+          "label": "Operating income",
+          "value": "5408800000",
+          "unit": "USD",
+          "period": "2024-09-29",
+          "period_start": "2023-10-02",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0000829224-25-000114-f-91"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-90",
+          "label": "Operating income",
+          "value": "2936600000",
+          "unit": "USD",
+          "period": "2025-09-28",
+          "period_start": "2024-09-30",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0000829224-25-000114-f-90"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_OPI_001:operating_income_change",
+          "label": "Operating income change",
+          "value": "-2472200000",
+          "unit": "USD",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-91",
+            "0000829224-25-000114-f-90"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_OPI_001:operating_income_change_rate",
+          "label": "Operating income change rate",
+          "value": "-45.70699600650791303061677267",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-91",
+            "0000829224-25-000114-f-90"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management reported that consolidated operating income decreased to $2.9 billion in fiscal 2025 from $5.4 billion in fiscal 2024.",
+            "evidence_ids": [
+              "0000829224-25-000114-live-p0273",
+              "0000829224-25-000114-f-90",
+              "0000829224-25-000114-f-91"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0000829224-25-000114-live-p0273",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "text": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "authorized_scope": [
+                {
+                  "index": 7,
+                  "basis": "consolidated_operating_margin",
+                  "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+                  "period_matches": true,
+                  "support": "partial",
+                  "reason": "Reports the consolidated operating income decline, but explicitly attributes the listed drivers to margin contraction, not to the dollar decline in operating income.",
+                  "limitation": "Scope: consolidated_operating_margin",
+                  "financial_scope_check": "explicit_consolidated"
+                }
+              ]
+            },
+            {
+              "id": "0000829224-25-000114-f-90",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90",
+              "text": "Operating income | 2025-09-28: 2936600000 USD"
+            },
+            {
+              "id": "0000829224-25-000114-f-91",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91",
+              "text": "Operating income | 2024-09-29: 5408800000 USD"
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 7,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+            "limitation": "Explains operating margin contraction rather than a separate operating-income bridge."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly states consolidated operating income decreased and explains the operating margin contraction with multiple drivers.",
+            "limitation": "Explains margin contraction as the basis for the operating income change; not a separate quantified operating income bridge."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0298",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 2,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+            "limitation": "Segment-only; not consolidated operating income."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains a segment operating income change with drivers, but it is International segment-only and not the consolidated result.",
+            "limitation": "Segment-only explanation."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0302",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 5,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+            "limitation": "Corporate and Other only; not consolidated operating income."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains Corporate and Other operating loss change and attributes it to restructuring costs, but this is segment-related rather than consolidated operating income.",
+            "limitation": "Segment/Corporate and Other only."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0296",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 13,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+            "limitation": "Segment-only; not consolidated operating income."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains North America segment operating income change with drivers, but this is segment-only rather than consolidated.",
+            "limitation": "Segment-only explanation."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+          "model_item": {
+            "index": 7,
+            "basis": "consolidated_operating_margin",
+            "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+            "period_matches": true,
+            "support": "partial",
+            "reason": "Reports the consolidated operating income decline, but explicitly attributes the listed drivers to margin contraction, not to the dollar decline in operating income."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000829224-25-000114-live-p0298",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+          "model_item": {
+            "index": 2,
+            "basis": "international_segment_operating_margin",
+            "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+            "period_matches": true,
+            "support": "partial",
+            "reason": "Identifies promotion and restructuring and impairment as drivers of International segment margin, not of consolidated operating income."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000829224-25-000114-live-p0302",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+          "model_item": {
+            "index": 5,
+            "basis": "corporate_and_other_operating_loss",
+            "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+            "period_matches": true,
+            "support": "partial",
+            "reason": "Explicitly attributes the increase in the Corporate and Other operating loss to restructuring, primarily severance. This attribution is limited to Corporate and Other."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000829224-25-000114-live-p0296",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+          "model_item": {
+            "index": 13,
+            "basis": "north_america_segment_operating_margin",
+            "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+            "period_matches": true,
+            "support": "partial",
+            "reason": "Identifies deleverage, restructuring, and largely labor-related investment as drivers of North America segment margin, not of consolidated operating income."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000829224-25-000114-live-p0298",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0302",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0296",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0273",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "spans": [
+            "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0273",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 7,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "direct",
+                "source_quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+                "limitation": "Explains operating margin contraction rather than a separate operating-income bridge."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly states consolidated operating income decreased and explains the operating margin contraction with multiple drivers.",
+                "limitation": "Explains margin contraction as the basis for the operating income change; not a separate quantified operating income bridge."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000829224-25-000114-live-p0273",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "model_item": {
+                "index": 7,
+                "basis": "consolidated_operating_margin",
+                "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+                "period_matches": true,
+                "support": "partial",
+                "reason": "Reports the consolidated operating income decline, but explicitly attributes the listed drivers to margin contraction, not to the dollar decline in operating income."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0273",
+              "role": "partial",
+              "reason": "explicit_consolidated",
+              "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0298",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "spans": [
+            "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0298",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 2,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+                "limitation": "Segment-only; not consolidated operating income."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains a segment operating income change with drivers, but it is International segment-only and not the consolidated result.",
+                "limitation": "Segment-only explanation."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000829224-25-000114-live-p0298",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+              "model_item": {
+                "index": 2,
+                "basis": "international_segment_operating_margin",
+                "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+                "period_matches": true,
+                "support": "partial",
+                "reason": "Identifies promotion and restructuring and impairment as drivers of International segment margin, not of consolidated operating income."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0298",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0302",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "spans": [
+            "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0302",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 5,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+                "limitation": "Corporate and Other only; not consolidated operating income."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains Corporate and Other operating loss change and attributes it to restructuring costs, but this is segment-related rather than consolidated operating income.",
+                "limitation": "Segment/Corporate and Other only."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000829224-25-000114-live-p0302",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+              "model_item": {
+                "index": 5,
+                "basis": "corporate_and_other_operating_loss",
+                "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+                "period_matches": true,
+                "support": "partial",
+                "reason": "Explicitly attributes the increase in the Corporate and Other operating loss to restructuring, primarily severance. This attribution is limited to Corporate and Other."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0302",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0000829224-25-000114-live-p0296",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+            "Segment Information"
+          ],
+          "spans": [
+            "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0296",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 13,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+                "limitation": "Segment-only; not consolidated operating income."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains North America segment operating income change with drivers, but this is segment-only rather than consolidated.",
+                "limitation": "Segment-only explanation."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000829224-25-000114-live-p0296",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+              "model_item": {
+                "index": 13,
+                "basis": "north_america_segment_operating_margin",
+                "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+                "period_matches": true,
+                "support": "partial",
+                "reason": "Identifies deleverage, restructuring, and largely labor-related investment as drivers of North America segment margin, not of consolidated operating income."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0296",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+                "Segment Information"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                7,
+                2,
+                5,
+                13
+              ],
+              "reason": "The passages include a direct management explanation for consolidated operating income change in p7, while p2, p5, and p13 provide segment-only drivers that should be distinguished from the consolidated explanation."
+            }
+          ]
+        },
+        "sol": {
+          "status": "partial",
+          "reason": "The filing reports the fiscal 2025 versus fiscal 2024 consolidated operating income decline and distinguishes consolidated margin drivers from segment and Corporate and Other drivers. It does not explicitly explain the dollar change in consolidated operating income."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+            "status": "partial",
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [
+          "The available management discussion passage is authorized only for consolidated operating margin, not for a full explanation of the dollar change in consolidated operating income. It does state that fiscal 2025 operating margin contraction was primarily due to restructuring costs tied to coffeehouse closures and support-organization simplification, deleverage, investments in Back to Starbucks largely in labor hours, and inflation, but this is not explicitly a management explanation of the operating income dollar decline."
+        ],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Partially Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-f-112",
+              "0000829224-25-000114-f-111"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-112",
+          "label": "Net income attributable to parent",
+          "value": "3760900000",
+          "unit": "USD",
+          "period": "2024-09-29",
+          "period_start": "2023-10-02",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000829224-25-000114-f-112"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-111",
+          "label": "Net income attributable to parent",
+          "value": "1856400000",
+          "unit": "USD",
+          "period": "2025-09-28",
+          "period_start": "2024-09-30",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000829224-25-000114-f-111"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change",
+          "label": "Net income attributable to parent change",
+          "value": "-1904500000",
+          "unit": "USD",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-112",
+            "0000829224-25-000114-f-111"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change_rate",
+          "label": "Net income attributable to parent change rate",
+          "value": "-50.63947459384721742136190805",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-112",
+            "0000829224-25-000114-f-111"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0293",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+          ],
+          "quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 12,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+            "limitation": "Addresses effective tax rate drivers rather than net income directly."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains a year-over-year change through tax rate drivers and offsets, preserving accounting scope.",
+            "limitation": "Explains effective tax rate, not net income itself."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000829224-25-000114-live-p0293",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+          ],
+          "quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+          "model_item": {
+            "index": 12,
+            "basis": "effective_tax_rate",
+            "quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Management explains the increase in the effective tax rate but does not link it to the change in consolidated net income."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0293",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+          ],
+          "spans": [
+            "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0293",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+              ],
+              "quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 12,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+                "limitation": "Addresses effective tax rate drivers rather than net income directly."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains a year-over-year change through tax rate drivers and offsets, preserving accounting scope.",
+                "limitation": "Explains effective tax rate, not net income itself."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000829224-25-000114-live-p0293",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+              ],
+              "quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+              "model_item": {
+                "index": 12,
+                "basis": "effective_tax_rate",
+                "quote": "The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Management explains the increase in the effective tax rate but does not link it to the change in consolidated net income."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                12
+              ],
+              "reason": "Only a tax-rate explanation tied to period-over-period results is provided; there is no direct management explanation of net income change."
+            }
+          ]
+        },
+        "sol": {
+          "status": "unresolved",
+          "reason": "The supplied passages cover fiscal 2025 versus fiscal 2024, but none explicitly explains any part of the change in consolidated net income."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "期末存貨餘額",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+          "label": "Inventories",
+          "value": "2185600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+          "label": "Inventories",
+          "value": "1777300000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+          "label": "Inventories YoY",
+          "value": "22.97304900692060991391436449",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0406",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 8. Financial Statements and Supplementary Data",
+            "NOTES TO CONSOLIDATED FINANCIAL STATEMENTS",
+            "Inventories"
+          ],
+          "quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 12,
+            "source_basis": "inventory_policy",
+            "role": "partial",
+            "source_quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+            "limitation": "Policy and reserve balance disclosure, not a direct explanation of the inventory balance change."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Direct inventory policy and reserve disclosure with comparative balances; addresses accounting scope and inventory reserves, though not a causal explanation of change in total ending inventory.",
+            "limitation": "Explains measurement and reserve basis, not the period-to-period change in total ending inventory."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0406",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 8. Financial Statements and Supplementary Data",
+            "NOTES TO CONSOLIDATED FINANCIAL STATEMENTS",
+            "Inventories"
+          ],
+          "spans": [
+            "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0406",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 8. Financial Statements and Supplementary Data",
+                "NOTES TO CONSOLIDATED FINANCIAL STATEMENTS",
+                "Inventories"
+              ],
+              "quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 12,
+                "source_basis": "inventory_policy",
+                "role": "partial",
+                "source_quote": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+                "limitation": "Policy and reserve balance disclosure, not a direct explanation of the inventory balance change."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Direct inventory policy and reserve disclosure with comparative balances; addresses accounting scope and inventory reserves, though not a causal explanation of change in total ending inventory.",
+                "limitation": "Explains measurement and reserve basis, not the period-to-period change in total ending inventory."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [
+                12
+              ],
+              "reason": "The only inventory-related passage describes policy and reserve amounts, but it does not directly explain the change in total ending inventory for the period."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Context Only"
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動資產",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r005",
+              "0000829224-25-000114-t0025-r006",
+              "0000829224-25-000114-t0025-r007",
+              "0000829224-25-000114-t0025-r008",
+              "0000829224-25-000114-t0025-r009",
+              "0000829224-25-000114-t0025-r010"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r005",
+              "0000829224-25-000114-t0025-r006",
+              "0000829224-25-000114-t0025-r007",
+              "0000829224-25-000114-t0025-r008",
+              "0000829224-25-000114-t0025-r009",
+              "0000829224-25-000114-t0025-r010"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r005:2025-09-28",
+          "label": "Cash and cash equivalents",
+          "value": "3219800000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r005"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-171"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r006:2025-09-28",
+          "label": "Short-term investments",
+          "value": "247200000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-173"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r007:2025-09-28",
+          "label": "Accounts receivable, net",
+          "value": "1277500000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-175"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+          "label": "Inventories",
+          "value": "2185600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r009:2025-09-28",
+          "label": "Prepaid expenses and other current assets",
+          "value": "452200000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r009"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-179"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r010:2025-09-28",
+          "label": "Total current assets",
+          "value": "7382300000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r010"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-181"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動負債",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r022",
+              "0000829224-25-000114-t0025-r023",
+              "0000829224-25-000114-t0025-r024",
+              "0000829224-25-000114-t0025-r026",
+              "0000829224-25-000114-t0025-r027",
+              "0000829224-25-000114-t0025-r029",
+              "0000829224-25-000114-t0025-r030"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r022",
+              "0000829224-25-000114-t0025-r023",
+              "0000829224-25-000114-t0025-r024",
+              "0000829224-25-000114-t0025-r026",
+              "0000829224-25-000114-t0025-r027",
+              "0000829224-25-000114-t0025-r029",
+              "0000829224-25-000114-t0025-r030"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r022:2025-09-28",
+          "label": "Accounts payable",
+          "value": "1852800000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r022"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-201"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r023:2025-09-28",
+          "label": "Accrued liabilities",
+          "value": "2359700000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r023"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-203"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r024:2025-09-28",
+          "label": "Accrued payroll and benefits",
+          "value": "1093900000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-205"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r026:2025-09-28",
+          "label": "Current portion of operating lease liability",
+          "value": "1564500000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r026"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-207"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r027:2025-09-28",
+          "label": "Stored value card liability and current portion of deferred revenue",
+          "value": "1840600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r027"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-209"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r029:2025-09-28",
+          "label": "Current portion of long-term debt",
+          "value": "1498900000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r029"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r030:2025-09-28",
+          "label": "Total current liabilities",
+          "value": "10210400000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r030"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-213"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_INT_001",
+      "question": "How did management explain the change in interest expense during the period?",
+      "signal_ids": [
+        "interest_coverage_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "利息費用",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify interest expense values for both periods and calculate the dollar and year-over-year percentage change, using the approved statement concept and original consolidated income statement citations.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-f-97",
+              "0000829224-25-000114-f-96"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of the interest expense change and retain its stated drivers.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of the interest expense change and retain its stated drivers."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-97",
+          "label": "Interest expense",
+          "value": "562000000",
+          "unit": "USD",
+          "period": "2024-09-29",
+          "period_start": "2023-10-02",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0000829224-25-000114-f-97"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-97"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-f-96",
+          "label": "Interest expense",
+          "value": "542600000",
+          "unit": "USD",
+          "period": "2025-09-28",
+          "period_start": "2024-09-30",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0000829224-25-000114-f-96"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_INT_001:interest_expense_change",
+          "label": "Interest expense change",
+          "value": "-19400000",
+          "unit": "USD",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-97",
+            "0000829224-25-000114-f-96"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-97",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_INT_001:interest_expense_change_rate",
+          "label": "Interest expense change rate",
+          "value": "-3.451957295373665480427046263",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-97",
+            "0000829224-25-000114-f-96"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-97",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0292",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+          ],
+          "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "unknown",
+            "role": "direct",
+            "source_quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+            "limitation": ""
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the change in interest expense and its drivers.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000829224-25-000114-live-p0292",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+          ],
+          "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+          "model_item": {
+            "index": 1,
+            "basis": "interest_expense",
+            "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+            "period_matches": true,
+            "support": "direct",
+            "reason": "The MD&A compares fiscal 2025 with fiscal 2024 and states the amount of the decrease, the primary driver, and the partial offset."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000829224-25-000114-live-p0292",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0292",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+          ],
+          "spans": [
+            "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0292",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+              ],
+              "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 1,
+                "source_basis": "unknown",
+                "role": "direct",
+                "source_quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+                "limitation": ""
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains the change in interest expense and its drivers.",
+                "limitation": ""
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000829224-25-000114-live-p0292",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+              ],
+              "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+              "model_item": {
+                "index": 1,
+                "basis": "interest_expense",
+                "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+                "period_matches": true,
+                "support": "direct",
+                "reason": "The MD&A compares fiscal 2025 with fiscal 2024 and states the amount of the decrease, the primary driver, and the partial offset."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0292",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Management explained the interest expense change and its causes."
+            }
+          ]
+        },
+        "sol": {
+          "status": "supported",
+          "reason": "Management directly explains the year-over-year change in interest expense and identifies both stated drivers."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of the interest expense change and retain its stated drivers.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of the interest expense change and retain its stated drivers.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "cash_flow_debt_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業現金流",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-t0026-r024"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of operating cash flow change, including stated drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0026-r024:2025-09-28",
+          "label": "Net cash provided by operating activities",
+          "value": "4747500000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": "2024-09-30",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0026-r024:2024-09-29",
+          "label": "Net cash provided by operating activities",
+          "value": "6095600000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": "2023-10-02",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0026-r024:yoy",
+          "label": "Net cash provided by operating activities YoY",
+          "value": "-22.11595249032088719732265897",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-25-000114-live-p0327",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 10,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+            "limitation": ""
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Direct management explanation of the change in operating cash flow with drivers and offsets.",
+            "limitation": ""
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000829224-25-000114-live-p0327",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0327",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "spans": [
+            "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-25-000114-live-p0327",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+                "Cash Flows"
+              ],
+              "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 10,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "direct",
+                "source_quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+                "limitation": ""
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Direct management explanation of the change in operating cash flow with drivers and offsets.",
+                "limitation": ""
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-25-000114-live-p0327",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+              "section_path": [
+                "Item 7. MD&A",
+                "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+                "Cash Flows"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                10
+              ],
+              "reason": "Management directly explains the change in operating cash flow and gives the stated drivers and offsets."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_DEBT_001",
+      "question": "How did management explain the change in long-term debt during the period?",
+      "signal_ids": [
+        "cash_flow_debt_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "長期債務",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-f-212",
+              "0000829224-25-000114-f-216",
+              "0000829224-25-000114-f-211",
+              "0000829224-25-000114-f-215"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R3",
+          "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000829224-25-000114-f-212",
+              "0000829224-25-000114-f-216",
+              "0000829224-25-000114-f-211",
+              "0000829224-25-000114-f-215",
+              "debt-mdna-issuance",
+              "debt-mdna-repayment"
+            ],
+            "reason": "Preliminary residual USD 7900000. Carrying-value adjustments and financing scope require reconciliation."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "debt-prior",
+          "label": "Long-term debt including current portion",
+          "value": "15568400000",
+          "unit": "USD",
+          "period": "2024-09-29",
+          "evidence_ids": [
+            "0000829224-25-000114-f-212",
+            "0000829224-25-000114-f-216"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-212",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-216"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "debt-current",
+          "label": "Long-term debt including current portion",
+          "value": "16074800000",
+          "unit": "USD",
+          "period": "2025-09-28",
+          "evidence_ids": [
+            "0000829224-25-000114-f-211",
+            "0000829224-25-000114-f-215"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-215"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "debt-change",
+          "label": "Change in long-term debt",
+          "value": "506400000",
+          "unit": "USD",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-212",
+            "0000829224-25-000114-f-216",
+            "0000829224-25-000114-f-211",
+            "0000829224-25-000114-f-215"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-212",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-216",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-215"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "debt-yoy",
+          "label": "Long-term debt YoY change",
+          "value": "3.252742735284293825955139899",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-f-212",
+            "0000829224-25-000114-f-216",
+            "0000829224-25-000114-f-211",
+            "0000829224-25-000114-f-215"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-212",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-216",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-215"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {
+        "debt_reconciliation": {
+          "status": "partial",
+          "residual_usd": "7900000",
+          "issuance_usd": 1748500000,
+          "repayment_usd": 1250000000,
+          "evidence": [
+            {
+              "id": "debt-mdna-issuance",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-348",
+              "text": "Net proceeds from issuance of long-term debt: 1748500000.0 USD, year ended 2025-09-28."
+            },
+            {
+              "id": "debt-mdna-repayment",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-351",
+              "text": "Repayments of long-term debt: -1250000000.0 USD, year ended 2025-09-28."
+            }
+          ],
+          "reason": "Preliminary residual USD 7900000. Carrying-value adjustments and financing scope require reconciliation."
+        }
+      },
+      "review_observations": [],
+      "evidence_cards": [
+        {
+          "id": "0000829224-25-000114-live-p0315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Credit Facilities and Commercial Paper"
+          ],
+          "spans": [
+            "See Note 9, Debt, to the consolidated financial statements included in Item 8 of Part II of this 10-K for details of the components of our long-term debt."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "quote": "See Note 9, Debt, to the consolidated financial statements included in Item 8 of Part II of this 10-K for details of the components of our long-term debt.",
+              "assessment": {
+                "relevance": "context",
+                "reason": "Points to Note 9 for debt details, but does not itself state debt issuance or repayments.",
+                "limitation": "Reference only; no current-period cash movement."
+              },
+              "model_item": {
+                "role": "context"
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "None of the passages identify current-period long-term debt issuance proceeds or repayments with periods, units, and signs."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+            "status": "partial",
+            "reason": "Preliminary residual USD 7900000. Carrying-value adjustments and financing scope require reconciliation.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Partial Reconciliation",
+      "evidence_status": "Context Only"
+    }
+  ]
+}

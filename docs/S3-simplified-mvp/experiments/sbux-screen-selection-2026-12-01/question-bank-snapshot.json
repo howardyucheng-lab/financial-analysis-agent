@@ -1,0 +1,224 @@
+{
+  "version": "s3-question-bank-draft-1",
+  "status": "draft_pending_review",
+  "description": "Initial shared question draft. Direct and conditional associations are proposals, not approved mandatory rules. Financial values and changes come from Python. No automatic conditional activation is implemented.",
+  "questions": {
+    "Q_REV_001": {
+      "question": "How did management explain the change in revenue during the period?",
+      "topic": "revenue",
+      "review_status": "draft_pending_review"
+    },
+    "Q_INV_001": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "topic": "inventory",
+      "review_status": "draft_pending_review"
+    },
+    "Q_INV_002": {
+      "question": "Did the company disclose inventory write-downs recognized during the period?",
+      "topic": "inventory",
+      "review_status": "draft_pending_review"
+    },
+    "Q_AR_001": {
+      "question": "How did management explain the change in receivables during the period?",
+      "topic": "receivables",
+      "review_status": "draft_pending_review"
+    },
+    "Q_OCF_001": {
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "topic": "operating_cash_flow",
+      "review_status": "draft_pending_review"
+    },
+    "Q_OCF_002": {
+      "question": "How did inventory changes affect operating cash flow during the period?",
+      "topic": "operating_cash_flow",
+      "review_status": "draft_pending_review"
+    },
+    "Q_OCF_003": {
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "topic": "operating_cash_flow",
+      "review_status": "draft_pending_review"
+    },
+    "Q_OPM_001": {
+      "question": "How did management explain the change in operating margin during the period?",
+      "topic": "operating_margin",
+      "review_status": "draft_pending_review"
+    },
+    "Q_OPI_001": {
+      "question": "How did management explain the change in operating income during the period?",
+      "topic": "operating_income",
+      "review_status": "draft_pending_review"
+    },
+    "Q_NPM_001": {
+      "question": "How did management explain the change in net margin during the period?",
+      "topic": "net_margin",
+      "review_status": "draft_pending_review"
+    },
+    "Q_NET_001": {
+      "question": "How did management explain the change in net income during the period?",
+      "topic": "net_income",
+      "review_status": "draft_pending_review"
+    },
+    "Q_CA_001": {
+      "question": "What were the main components of current assets at the reporting date?",
+      "topic": "current_assets",
+      "review_status": "draft_pending_review"
+    },
+    "Q_CA_002": {
+      "question": "How did management explain the change in current assets during the period?",
+      "topic": "current_assets",
+      "review_status": "draft_pending_review"
+    },
+    "Q_CL_001": {
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "topic": "current_liabilities",
+      "review_status": "draft_pending_review"
+    },
+    "Q_CL_002": {
+      "question": "How did management explain the change in current liabilities during the period?",
+      "topic": "current_liabilities",
+      "review_status": "draft_pending_review"
+    },
+    "Q_INT_001": {
+      "question": "How did management explain the change in interest expense during the period?",
+      "topic": "interest_expense",
+      "review_status": "draft_pending_review"
+    },
+    "Q_DEBT_001": {
+      "question": "How did management explain the change in long-term debt during the period?",
+      "topic": "long_term_debt",
+      "review_status": "draft_pending_review"
+    }
+  },
+  "signals": {
+    "operating_margin_deterioration": {
+      "direct_questions": [
+        "Q_OPM_001"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "net_margin_deterioration": {
+      "direct_questions": [
+        "Q_NPM_001"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "revenue_profit_divergence": {
+      "direct_questions": [
+        "Q_REV_001"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation",
+      "selection_rules": [
+        {
+          "question_id": "Q_OPI_001",
+          "condition": "Select only if the current period operating income declined and caused the triggered revenue-profit divergence."
+        },
+        {
+          "question_id": "Q_NET_001",
+          "condition": "Select only if the current period net income declined and caused the triggered revenue-profit divergence."
+        }
+      ],
+      "implementation_status": "selection_rule_pending"
+    },
+    "weak_cash_conversion": {
+      "direct_questions": [
+        "Q_OCF_003"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "cash_conversion_deterioration": {
+      "direct_questions": [
+        "Q_NET_001",
+        "Q_OCF_001",
+        "Q_OCF_003"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "income_cash_flow_divergence": {
+      "direct_questions": [
+        "Q_NET_001",
+        "Q_OCF_001",
+        "Q_OCF_003"
+      ],
+      "conditional_questions": [
+        {
+          "question_id": "Q_OCF_002",
+          "activation_guidance": "Candidate only: consider when a source for this company and period directly links inventory changes to operating cash flow; record the source and review the context."
+        }
+      ],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "receivables_outgrow_revenue": {
+      "direct_questions": [
+        "Q_AR_001",
+        "Q_REV_001"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "inventory_outgrows_revenue": {
+      "direct_questions": [
+        "Q_INV_001",
+        "Q_REV_001"
+      ],
+      "conditional_questions": [
+        {
+          "question_id": "Q_OCF_002",
+          "activation_guidance": "Candidate only: consider when a source for this company and period directly links inventory changes to operating cash flow; record the source and review the context."
+        },
+        {
+          "question_id": "Q_INV_002",
+          "activation_guidance": "Candidate only: consider when a source for this company and period directly identifies an inventory write-down concern; record the source and review the context."
+        }
+      ],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "low_current_ratio": {
+      "direct_questions": [
+        "Q_CA_001",
+        "Q_CL_001"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "current_ratio_deterioration": {
+      "direct_questions": [
+        "Q_CA_002",
+        "Q_CL_002"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "low_interest_coverage": {
+      "direct_questions": [],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation",
+      "implementation_status": "financial_observation_pending",
+      "required_financial_observation": [
+        "operating_income",
+        "interest_expense",
+        "interest_coverage_ratio"
+      ]
+    },
+    "interest_coverage_deterioration": {
+      "direct_questions": [
+        "Q_OPI_001",
+        "Q_INT_001"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    },
+    "cash_flow_debt_deterioration": {
+      "direct_questions": [
+        "Q_OCF_001",
+        "Q_DEBT_001"
+      ],
+      "conditional_questions": [],
+      "review_status": "mapping_confirmed_pending_implementation"
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "CAT": {
+    "status_counts": {
+      "unavailable": 11,
+      "not_triggered": 2
+    },
+    "missing_by_metric": {
+      "revenue": [
+        "inventory_outgrows_revenue",
+        "net_margin_deterioration",
+        "operating_margin_deterioration",
+        "receivables_outgrow_revenue",
+        "revenue_profit_divergence"
+      ],
+      "operating_income": [
+        "interest_coverage_deterioration",
+        "low_interest_coverage",
+        "operating_margin_deterioration",
+        "revenue_profit_divergence"
+      ],
+      "net_income": [
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence",
+        "net_margin_deterioration",
+        "revenue_profit_divergence",
+        "weak_cash_conversion"
+      ],
+      "interest_expense": [
+        "interest_coverage_deterioration",
+        "low_interest_coverage"
+      ],
+      "current_long_term_debt": [
+        "cash_flow_debt_deterioration"
+      ],
+      "noncurrent_long_term_debt": [
+        "cash_flow_debt_deterioration"
+      ]
+    },
+    "diagnostic_categories": {
+      "revenue": [
+        "candidate_not_found",
+        "concept_mismatch",
+        "statement_location_mismatch"
+      ],
+      "operating_income": [
+        "candidate_not_found",
+        "concept_mismatch",
+        "statement_location_mismatch"
+      ],
+      "noncurrent_long_term_debt": [
+        "candidate_not_found",
+        "concept_mismatch",
+        "statement_location_mismatch"
+      ],
+      "net_income": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ],
+      "current_long_term_debt": [
+        "candidate_not_found",
+        "concept_not_found"
+      ],
+      "interest_expense": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ]
+    },
+    "source_file": "s3-formal-run\\cat-holdout-recheck\\screening.json"
+  },
+  "PEP": {
+    "status_counts": {
+      "not_triggered": 5,
+      "triggered": 3,
+      "unavailable": 5
+    },
+    "missing_by_metric": {
+      "operating_cash_flow": [
+        "cash_conversion_deterioration",
+        "cash_flow_debt_deterioration",
+        "income_cash_flow_divergence",
+        "weak_cash_conversion"
+      ],
+      "accounts_receivable": [
+        "receivables_outgrow_revenue"
+      ],
+      "current_long_term_debt": [
+        "cash_flow_debt_deterioration"
+      ]
+    },
+    "diagnostic_categories": {
+      "operating_cash_flow": [
+        "candidate_not_found",
+        "concept_mismatch",
+        "statement_location_mismatch"
+      ],
+      "accounts_receivable": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ],
+      "current_long_term_debt": [
+        "candidate_not_found",
+        "concept_not_found"
+      ]
+    },
+    "source_file": "mvp-holdout-prep\\results\\PEP-offline.json"
+  },
+  "JNJ": {
+    "status_counts": {
+      "unavailable": 11,
+      "not_triggered": 2
+    },
+    "missing_by_metric": {
+      "revenue": [
+        "inventory_outgrows_revenue",
+        "net_margin_deterioration",
+        "operating_margin_deterioration",
+        "receivables_outgrow_revenue",
+        "revenue_profit_divergence"
+      ],
+      "operating_income": [
+        "interest_coverage_deterioration",
+        "low_interest_coverage",
+        "operating_margin_deterioration",
+        "revenue_profit_divergence"
+      ],
+      "net_income": [
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence",
+        "net_margin_deterioration",
+        "revenue_profit_divergence",
+        "weak_cash_conversion"
+      ],
+      "operating_cash_flow": [
+        "cash_conversion_deterioration",
+        "cash_flow_debt_deterioration",
+        "income_cash_flow_divergence",
+        "weak_cash_conversion"
+      ],
+      "interest_expense": [
+        "interest_coverage_deterioration",
+        "low_interest_coverage"
+      ],
+      "current_long_term_debt": [
+        "cash_flow_debt_deterioration"
+      ]
+    },
+    "diagnostic_categories": {
+      "net_income": [
+        "candidate_not_found",
+        "concept_mismatch",
+        "statement_location_mismatch"
+      ],
+      "operating_cash_flow": [
+        "candidate_not_found",
+        "concept_mismatch",
+        "statement_location_mismatch"
+      ],
+      "current_long_term_debt": [
+        "candidate_not_found",
+        "concept_mismatch",
+        "statement_location_mismatch"
+      ],
+      "revenue": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ],
+      "operating_income": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ],
+      "interest_expense": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ]
+    },
+    "source_file": "mvp-holdout-prep\\results\\JNJ-offline.json"
+  },
+  "INTC": {
+    "status_counts": {
+      "unavailable": 10,
+      "not_triggered": 3
+    },
+    "missing_by_metric": {
+      "revenue": [
+        "inventory_outgrows_revenue",
+        "net_margin_deterioration",
+        "operating_margin_deterioration",
+        "receivables_outgrow_revenue",
+        "revenue_profit_divergence"
+      ],
+      "interest_expense": [
+        "interest_coverage_deterioration",
+        "low_interest_coverage"
+      ],
+      "current_long_term_debt": [
+        "cash_flow_debt_deterioration"
+      ]
+    },
+    "diagnostic_categories": {
+      "current_long_term_debt": [
+        "concept_mismatch"
+      ],
+      "revenue": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ],
+      "interest_expense": [
+        "candidate_not_found",
+        "concept_not_found",
+        "label_aliases_not_configured"
+      ]
+    },
+    "source_file": "mvp-holdout-prep\\results\\INTC-offline.json"
+  },
+  "cat_rejected_candidate": [
+    {
+      "id": "0000018230-26-000008-live-p0342",
+      "reason": "different_financial_scope",
+      "quote_saved": true,
+      "section_saved": true,
+      "source_saved": true,
+      "shown_in_markdown_report": false,
+      "role": null
+    }
+  ],
+  "human_review_warning": "Stored JSON retention does not establish visibility in the user-facing report.",
+  "scope_synthetic_counterexample": {
+    "source": {
+      "section_path": [
+        "Regional Segment"
+      ]
+    },
+    "span": {
+      "quote": "Regional Segment revenue increased due to pricing. Consolidated revenue also increased.",
+      "support": "direct"
+    },
+    "actual_role": "direct",
+    "reason": "explicit_consolidated",
+    "limitation": "synthetic input; demonstrates deterministic risk, not a real filing failure; original Mini support is assumed"
+  }
+}

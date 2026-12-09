@@ -1,0 +1,1462 @@
+{
+  "source_run": "s3-full-live-2026-12-02",
+  "selected_questions": 11,
+  "evaluated_requirements": 23,
+  "llm_evaluated_questions": 7,
+  "requirement_results": [
+    {
+      "question_id": "Q_OPM_001",
+      "question": "How did management explain the change in operating margin during the period?",
+      "signal_ids": [
+        "operating_margin_deterioration"
+      ],
+      "evidence_classification": [
+        {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "relevance": "highly_relevant",
+          "reason": "Gives consolidated operating margin values for both fiscal 2025 and fiscal 2024, the basis-point change, and management’s explanation of the main drivers.",
+          "limitation": "Consolidated company-wide discussion only; does not break out all segment-level operating margin changes."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "context",
+          "reason": "States the overall decrease in operating margin of 710 basis points in fiscal 2025 versus fiscal 2024, which supports the change in margin direction and magnitude.",
+          "limitation": "No operating margin levels or driver explanation; supplemental only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0433",
+          "relevance": "context",
+          "reason": "Provides North America operating margin contraction and drivers, useful as supporting detail for one segment’s explanation of margin change.",
+          "limitation": "Segment-specific, not consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Provides International operating margin contraction and drivers, useful as supporting detail for one segment’s explanation of margin change.",
+          "limitation": "Segment-specific, not consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0445",
+          "relevance": "context",
+          "reason": "Provides Channel Development operating margin contraction and drivers, useful as supporting detail for one segment’s explanation of margin change.",
+          "limitation": "Segment-specific, not consolidated operating margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0385",
+          "relevance": "irrelevant",
+          "reason": "Only a heading for operating margin with no quantitative or explanatory content.",
+          "limitation": "No substantive information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0432",
+          "relevance": "irrelevant",
+          "reason": "Only a section heading for Operating Margin without figures or explanation.",
+          "limitation": "No substantive information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Filing section heading for MD&A, not information about operating margin change.",
+          "limitation": "No substantive information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0382",
+          "relevance": "irrelevant",
+          "reason": "General discussion of key metrics and strategy, not the period’s operating margin change or drivers.",
+          "limitation": "No period-specific operating margin data."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "irrelevant",
+          "reason": "Specific cost line item explanation, but not framed as operating margin change or consolidated margin drivers.",
+          "limitation": "Insufficient to establish operating margin change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "irrelevant",
+          "reason": "Explains store operating expenses, not operating margin change for the requested period.",
+          "limitation": "Not margin-level disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0415",
+          "relevance": "irrelevant",
+          "reason": "Explains other operating expenses, not operating margin change.",
+          "limitation": "Not margin-level disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Explains depreciation and amortization as a percentage of revenues, not operating margin change.",
+          "limitation": "Not margin-level disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0449",
+          "relevance": "irrelevant",
+          "reason": "Discusses corporate and other operating loss, not operating margin change.",
+          "limitation": "Not margin-level disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0408",
+          "relevance": "irrelevant",
+          "reason": "Explains company-operated store revenue drivers, not operating margin or margin change.",
+          "limitation": "Revenue-only discussion."
+        }
+      ],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating margin values and change for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0399",
+                "0000829224-25-000114-p0420"
+              ],
+              "reason": "The filing explicitly states fiscal 2025 operating margin was 7.9% versus 15.0% in fiscal 2024, with a 710 basis-point contraction."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0399"
+              ],
+              "reason": "Management explains consolidated operating margin drivers in basis-point terms: restructuring costs, deleverage, Back to Starbucks labor investments, and inflation, with approximate bp contributions that sum to the 710 bp contraction."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "final_answer_status": "fully_answered",
+      "unconfirmed": [],
+      "execution_status": "classification_complete"
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "question": "How did management explain the change in net margin during the period?",
+      "signal_ids": [
+        "net_margin_deterioration"
+      ],
+      "evidence_classification": [
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "context",
+          "reason": "Mentions the change in operating margin, which is related to margin discussion, but it is not net margin and gives no net margin values.",
+          "limitation": "Scope is net margin; this passage is operating margin only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "irrelevant",
+          "reason": "Gives a cost percentage input, but it does not address net margin or its change.",
+          "limitation": "No net margin metric or period-over-period margin change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Provides depreciation and amortization as a revenue percentage, but not net margin or its calculation inputs in a way that supports net margin change.",
+          "limitation": "Operating-cost detail only; not net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "irrelevant",
+          "reason": "Discusses store operating expenses and operating leverage, not net margin.",
+          "limitation": "Operating expense evidence alone is insufficient for net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Contains operating margin and operating income for a segment, with drivers of the change, but it is not net margin and is segment-specific.",
+          "limitation": "Does not provide consolidated net margin or net margin calculation inputs."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "relevance": "context",
+          "reason": "Gives consolidated operating margin for both periods and explains the change, but this is operating margin rather than net margin.",
+          "limitation": "No net margin values or net income-based calculation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0385",
+          "relevance": "irrelevant",
+          "reason": "Standalone heading only; no substantive data.",
+          "limitation": "No metric values."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Filing section header only; no margin data.",
+          "limitation": "No period or metric content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0433",
+          "relevance": "context",
+          "reason": "Provides segment operating margin contraction and drivers, but it is not net margin.",
+          "limitation": "Segment operating margin only; not sufficient for net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0445",
+          "relevance": "context",
+          "reason": "Provides segment operating margin contraction and drivers, but it is not net margin.",
+          "limitation": "Segment operating margin only; not sufficient for net margin."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0438",
+          "relevance": "irrelevant",
+          "reason": "Heading only; no data.",
+          "limitation": "No metric values."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0431",
+          "relevance": "irrelevant",
+          "reason": "Revenue discussion only; no margin metric.",
+          "limitation": "No net margin information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0387",
+          "relevance": "irrelevant",
+          "reason": "Revenue discussion only; no margin metric.",
+          "limitation": "No net margin information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r008",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation line unrelated to net margin.",
+          "limitation": "No margin metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0488",
+          "relevance": "irrelevant",
+          "reason": "Investing cash flow discussion unrelated to net margin.",
+          "limitation": "No margin metric."
+        }
+      ],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify net margin values and change for both periods.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "No passage provides net margin values for both periods or a change in net margin. The available evidence only discusses operating margin, segment margins, revenues, or costs."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "No passage specifically addresses net margin or a net-margin calculation input such as net income and net revenues. Operating margin evidence alone is insufficient, and no net margin evidence is present."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify net margin values and change for both periods.",
+            "status": "unsupported",
+            "reason": "No passage provides net margin values for both periods or a change in net margin. The available evidence only discusses operating margin, segment margins, revenues, or costs.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+            "status": "unsupported",
+            "reason": "No passage specifically addresses net margin or a net-margin calculation input such as net income and net revenues. Operating margin evidence alone is insufficient, and no net margin evidence is present.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net margin values and change for both periods.",
+          "status": "unsupported",
+          "reason": "No passage provides net margin values for both periods or a change in net margin. The available evidence only discusses operating margin, segment margins, revenues, or costs.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+          "status": "unsupported",
+          "reason": "No passage specifically addresses net margin or a net-margin calculation input such as net income and net revenues. Operating margin evidence alone is insufficient, and no net margin evidence is present.",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "classification_complete"
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence",
+        "inventory_outgrows_revenue"
+      ],
+      "evidence_classification": [],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify comparable consolidated revenue values for both periods.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify comparable consolidated revenue values for both periods.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "error"
+    },
+    {
+      "question_id": "Q_OPI_001",
+      "question": "How did management explain the change in operating income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence",
+        "interest_coverage_deterioration"
+      ],
+      "evidence_classification": [
+        {
+          "evidence_id": "0000829224-25-000114-p0399",
+          "relevance": "highly_relevant",
+          "reason": "Directly states consolidated operating income for fiscal 2025 and fiscal 2024, with the operating margin change and management’s explanation of the drivers.",
+          "limitation": "Uses fiscal-year comparison only; does not provide quarter-level detail."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0433",
+          "relevance": "context",
+          "reason": "Provides an operating income change and explanation, but only for North America segment, not consolidated results.",
+          "limitation": "Segment-specific; cannot by itself answer the consolidated operating income question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0449",
+          "relevance": "context",
+          "reason": "Provides operating income/loss change explanation for Corporate and Other, which is part of the overall operating result discussion but not consolidated operating income.",
+          "limitation": "Single segment/line item only; not the consolidated figure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0439",
+          "relevance": "context",
+          "reason": "Gives operating income change and drivers for International segment, useful as supporting context but not consolidated operating income.",
+          "limitation": "Segment-only and not the consolidated measure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "irrelevant",
+          "reason": "Mentions an overall operating margin decrease, but does not identify operating income values or provide a specific explanation tied to the consolidated operating income change.",
+          "limitation": "No operating income figures; margin-only statement."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0414",
+          "relevance": "irrelevant",
+          "reason": "Discusses store operating expenses, not operating income change or management’s consolidated explanation.",
+          "limitation": "Expense line-item detail only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0385",
+          "relevance": "irrelevant",
+          "reason": "Section heading only, with no substantive information.",
+          "limitation": "No financial metric or explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Filing section header for MD&A; does not address operating income change.",
+          "limitation": "No substantive content."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0415",
+          "relevance": "irrelevant",
+          "reason": "Mentions other operating expenses, not operating income or its change.",
+          "limitation": "Expense detail only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r023",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement item unrelated to operating income or MD&A explanation.",
+          "limitation": "Different statement and metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r022",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement item unrelated to operating income or MD&A explanation.",
+          "limitation": "Different statement and metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r021",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement item unrelated to operating income or MD&A explanation.",
+          "limitation": "Different statement and metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r008",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation item unrelated to operating income or MD&A explanation.",
+          "limitation": "Different statement and metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0024-r015",
+          "relevance": "irrelevant",
+          "reason": "Other comprehensive income item unrelated to operating income or MD&A explanation.",
+          "limitation": "Different statement and metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r014",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation item unrelated to operating income or MD&A explanation.",
+          "limitation": "Different statement and metric."
+        }
+      ],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating income values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0399"
+              ],
+              "reason": "The passage explicitly gives consolidated operating income for fiscal 2025 ($2.9 billion) and fiscal 2024 ($5.4 billion)."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0399"
+              ],
+              "reason": "The passage explains the consolidated operating income change as driven primarily by restructuring costs, deleverage, Back to Starbucks labor-hour investments, and inflation, and it is clearly consolidated rather than segment-only."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": true,
+        "unconfirmed": [],
+        "validation_issues": []
+      },
+      "final_answer_status": "fully_answered",
+      "unconfirmed": [],
+      "execution_status": "classification_complete"
+    },
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "evidence_classification": [
+        {
+          "evidence_id": "0000829224-25-000114-t0024-r003",
+          "relevance": "highly_relevant",
+          "reason": "Contains the current and prior-period net earnings figures needed to verify the change in net income.",
+          "limitation": "Shows net earnings including noncontrolling interests in the statements of comprehensive income, not a narrative explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r004",
+          "relevance": "highly_relevant",
+          "reason": "Also provides the current and prior-period net earnings figures in the cash flow reconciliation, confirming the amounts used in the period-over-period change.",
+          "limitation": "Accounting presentation is net earnings including noncontrolling interests; no management rationale is included."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0423",
+          "relevance": "context",
+          "reason": "Provides management commentary on a line item affecting earnings—interest income and other, net decreased due to lower cash balances and lower interest rates.",
+          "limitation": "Does not directly explain the change in net income overall or quantify the net income bridge."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0420",
+          "relevance": "context",
+          "reason": "Gives a management explanation for operating margin deterioration, which is part of operating performance context relevant to earnings change.",
+          "limitation": "Addresses operating margin, not net income specifically."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "context",
+          "reason": "Explains a cost driver (product and distribution costs) increasing as a percentage of revenues, which can affect earnings.",
+          "limitation": "Not a direct explanation of net income change and no net income figures are provided."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "context",
+          "reason": "Notes increased depreciation and amortization expense as a percentage of revenues, offering earnings context.",
+          "limitation": "Not specific to net income change and lacks the requested period-over-period net income explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; it identifies MD&A but provides no substantive information.",
+          "limitation": "No financial data or explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0556",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; it identifies the statements of comprehensive income without amounts or analysis.",
+          "limitation": "No usable evidence for the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r008",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation item for income earned from equity method investees; not net income itself.",
+          "limitation": "Not the requested net income metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r015",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation item for other adjustments, not net income.",
+          "limitation": "Not the requested net income metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r014",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation item for loss on disposal/impairment, not net income.",
+          "limitation": "Not the requested net income metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r007",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation item for deferred income taxes, not net income.",
+          "limitation": "Not the requested net income metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r012",
+          "relevance": "irrelevant",
+          "reason": "Cash flow reconciliation item for stock-based compensation, not net income.",
+          "limitation": "Not the requested net income metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0024-r015",
+          "relevance": "irrelevant",
+          "reason": "Other comprehensive income/(loss), not net income.",
+          "limitation": "Different accounting metric than required."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0024-r016",
+          "relevance": "irrelevant",
+          "reason": "Comprehensive income including noncontrolling interests, not net income.",
+          "limitation": "Different accounting metric than required."
+        }
+      ],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify net income values for both periods.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-t0024-r003",
+                "0000829224-25-000114-t0026-r004"
+              ],
+              "reason": "These passages provide net earnings figures for both the current and prior periods, allowing verification of the change in net income."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "llm_evaluation": {
+              "status": "partial",
+              "evidence_ids": [
+                "0000829224-25-000114-p0423",
+                "0000829224-25-000114-p0420",
+                "0000829224-25-000114-p0413",
+                "0000829224-25-000114-p0416"
+              ],
+              "reason": "The supplied passages include management explanations for some earnings-related drivers, but none directly explain the overall net income change in a complete bridge or explicitly tie all drivers to net income for the period. The accounting scope is also mixed across operating margin and line-item expense commentary rather than a net income-specific explanation."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "status": "partial",
+            "reason": "The supplied passages include management explanations for some earnings-related drivers, but none directly explain the overall net income change in a complete bridge or explicitly tie all drivers to net income for the period. The accounting scope is also mixed across operating margin and line-item expense commentary rather than a net income-specific explanation.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "status": "partial",
+          "reason": "The supplied passages include management explanations for some earnings-related drivers, but none directly explain the overall net income change in a complete bridge or explicitly tie all drivers to net income for the period. The accounting scope is also mixed across operating margin and line-item expense commentary rather than a net income-specific explanation.",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "classification_complete"
+    },
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "evidence_classification": [
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r018",
+          "relevance": "context",
+          "reason": "Shows the cash flow statement change in inventories for the periods, which helps quantify movement during the year but is not a period-end inventory balance.",
+          "limitation": "No ending inventory balance is provided; only cash flow impact."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0648",
+          "relevance": "highly_relevant",
+          "reason": "Provides inventory accounting basis and the period-end inventory reserve balances as of September 28, 2025 and September 29, 2024, directly relevant to inventory balance assessment.",
+          "limitation": "Gives reserve amounts, not gross total inventory balances or a narrative explanation for the change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0647",
+          "relevance": "irrelevant",
+          "reason": "Section heading only; contains no substantive inventory balance or explanation data.",
+          "limitation": "No usable financial information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r017",
+          "relevance": "irrelevant",
+          "reason": "Addresses accounts receivable, not inventory.",
+          "limitation": "Different balance sheet item."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0192",
+          "relevance": "irrelevant",
+          "reason": "Generic risk disclosure about inventory issues, not period-specific balance change explanation.",
+          "limitation": "No period-end balances or change discussion."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0487",
+          "relevance": "highly_relevant",
+          "reason": "Management directly explains the fiscal 2025 increase in inventories as primarily driven by green and roasted coffee, largely due to elevated coffee prices, matching the requested period and topic.",
+          "limitation": "Explains the year-over-year change in inventories, but not the exact period-end balance amounts."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0375",
+          "relevance": "irrelevant",
+          "reason": "Section heading for MD&A only; no inventory content.",
+          "limitation": "No substantive disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r020",
+          "relevance": "irrelevant",
+          "reason": "Addresses accounts payable, not inventory.",
+          "limitation": "Different balance sheet item."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0488",
+          "relevance": "irrelevant",
+          "reason": "Discusses investing cash flows and capital expenditures, not inventory balances or changes.",
+          "limitation": "No inventory-related disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r021",
+          "relevance": "irrelevant",
+          "reason": "Addresses deferred revenue, not inventory.",
+          "limitation": "Different balance sheet item."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r023",
+          "relevance": "irrelevant",
+          "reason": "Addresses other operating assets and liabilities, not inventory.",
+          "limitation": "Different balance sheet item."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r048",
+          "relevance": "irrelevant",
+          "reason": "Discusses net change in cash and equivalents, not inventory.",
+          "limitation": "No inventory information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0413",
+          "relevance": "irrelevant",
+          "reason": "Discusses product and distribution costs, not inventory balances or their change.",
+          "limitation": "No inventory disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0777",
+          "relevance": "irrelevant",
+          "reason": "Fair value disclosure unrelated to inventory balances.",
+          "limitation": "No inventory disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r033",
+          "relevance": "irrelevant",
+          "reason": "Addresses investing activities other line item, not inventory.",
+          "limitation": "No inventory information."
+        }
+      ],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates.",
+            "llm_evaluation": {
+              "status": "partial",
+              "evidence_ids": [
+                "0000829224-25-000114-p0648"
+              ],
+              "reason": "The filing provides period-end inventory reserve balances for September 28, 2025 and September 29, 2024, but not the full ending inventory balances requested. The cash flow line for inventories is not a period-end balance."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "llm_evaluation": {
+              "status": "supported",
+              "evidence_ids": [
+                "0000829224-25-000114-p0487"
+              ],
+              "reason": "Management directly explains the fiscal 2025 inventory increase as primarily driven by green and roasted coffee, largely due to elevated coffee prices, which matches the period and inventory scope."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [
+          {
+            "constraint_id": "inventory_balance_vs_cash_flow_scope",
+            "status": "scope_mismatch",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "Cash-flow inventory movement does not bridge to ending inventory balance change."
+          }
+        ],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates.",
+            "status": "partial",
+            "reason": "The filing provides period-end inventory reserve balances for September 28, 2025 and September 29, 2024, but not the full ending inventory balances requested. The cash flow line for inventories is not a period-end balance.",
+            "python_issues": []
+          },
+          {
+            "type": "python_constraint",
+            "constraint_id": "inventory_balance_vs_cash_flow_scope",
+            "status": "scope_mismatch",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "Cash-flow inventory movement does not bridge to ending inventory balance change."
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "status": "partial",
+          "reason": "The filing provides period-end inventory reserve balances for September 28, 2025 and September 29, 2024, but not the full ending inventory balances requested. The cash flow line for inventories is not a period-end balance.",
+          "python_issues": []
+        },
+        {
+          "type": "python_constraint",
+          "constraint_id": "inventory_balance_vs_cash_flow_scope",
+          "status": "scope_mismatch",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ],
+          "reason": "Cash-flow inventory movement does not bridge to ending inventory balance change."
+        }
+      ],
+      "execution_status": "classification_complete"
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "evidence_classification": [],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current asset line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current asset line items and values at the reporting date.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "error"
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "evidence_classification": [
+        {
+          "evidence_id": "0000829224-25-000114-p0923",
+          "relevance": "irrelevant",
+          "reason": "Restructuring-plan liabilities are not the current liabilities breakdown on the consolidated balance sheet.",
+          "limitation": "No current liability line items or reporting-date balance sheet totals are provided."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0485",
+          "relevance": "irrelevant",
+          "reason": "Describes other long-term liabilities, not current liabilities.",
+          "limitation": "Wrong liability class for the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0471",
+          "relevance": "irrelevant",
+          "reason": "Refers to long-term debt note details, not current liabilities at the reporting date.",
+          "limitation": "No balance sheet current liability information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r020",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement line for accounts payable; not the consolidated balance sheet current liabilities section.",
+          "limitation": "Does not identify total current liabilities or the balance sheet context."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r022",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement line for operating lease liability; not the current liabilities balance sheet presentation.",
+          "limitation": "No current liability classification or balance sheet date context."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0846",
+          "relevance": "context",
+          "reason": "Mentions that approximately $1.6 billion of certain amounts was current as of Sept. 28, 2025 and Sept. 29, 2024, which is balance-sheet-adjacent but not the actual current liabilities line items.",
+          "limitation": "Does not specify the components or values of current liabilities."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r038",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement item for short-term debt repayments; not current liabilities on the balance sheet.",
+          "limitation": "Not a balance sheet disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r040",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement item for long-term debt repayments; irrelevant to current liabilities.",
+          "limitation": "Wrong liability class and statement."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r019",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement line for income taxes payable; does not provide the current liabilities section of the consolidated balance sheet.",
+          "limitation": "No balance sheet current liabilities context."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0790",
+          "relevance": "irrelevant",
+          "reason": "Fair value discussion of long-term debt, not current liabilities.",
+          "limitation": "Wrong note and metric."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0787",
+          "relevance": "irrelevant",
+          "reason": "General fair value disclosure unrelated to current liabilities.",
+          "limitation": "No current liability items or reporting-date values."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0895",
+          "relevance": "irrelevant",
+          "reason": "Section heading for commitments and contingencies only.",
+          "limitation": "No liability line items or amounts."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r017",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement line for accounts receivable, not liabilities.",
+          "limitation": "No current liabilities disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0786",
+          "relevance": "irrelevant",
+          "reason": "Section heading on fair value measurement, unrelated to current liabilities.",
+          "limitation": "No balance sheet current liabilities information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r037",
+          "relevance": "irrelevant",
+          "reason": "Cash flow statement line for short-term debt proceeds; not the current liabilities section.",
+          "limitation": "Does not identify current liabilities or reporting-date balances."
+        }
+      ],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current liability line items and values at the reporting date.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "None of the supplied passages provide the consolidated balance sheet current liability line items and their amounts at the reporting date."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "No supplied passage explicitly presents the consolidated balance sheet current liabilities section for the correct reporting date (2025-09-28)."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current liability line items and values at the reporting date.",
+            "status": "unsupported",
+            "reason": "None of the supplied passages provide the consolidated balance sheet current liability line items and their amounts at the reporting date.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "status": "unsupported",
+            "reason": "No supplied passage explicitly presents the consolidated balance sheet current liabilities section for the correct reporting date (2025-09-28).",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "status": "unsupported",
+          "reason": "None of the supplied passages provide the consolidated balance sheet current liability line items and their amounts at the reporting date.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "status": "unsupported",
+          "reason": "No supplied passage explicitly presents the consolidated balance sheet current liabilities section for the correct reporting date (2025-09-28).",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "classification_complete"
+    },
+    {
+      "question_id": "Q_INT_001",
+      "question": "How did management explain the change in interest expense during the period?",
+      "signal_ids": [
+        "interest_coverage_deterioration"
+      ],
+      "evidence_classification": [],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify interest expense values for both periods.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of the interest expense change and retain its stated drivers.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify interest expense values for both periods.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of the interest expense change and retain its stated drivers.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify interest expense values for both periods.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of the interest expense change and retain its stated drivers.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "error"
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "cash_flow_debt_deterioration"
+      ],
+      "evidence_classification": [],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating cash flow values for both periods.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "llm_evaluation": {
+              "status": "not_evaluated",
+              "evidence_ids": [],
+              "reason": "The question classification did not complete, so requirements were not evaluated."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify operating cash flow values for both periods.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "status": "not_evaluated",
+            "reason": "The question classification did not complete, so requirements were not evaluated.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "status": "not_evaluated",
+          "reason": "The question classification did not complete, so requirements were not evaluated.",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "error"
+    },
+    {
+      "question_id": "Q_DEBT_001",
+      "question": "How did management explain the change in long-term debt during the period?",
+      "signal_ids": [
+        "cash_flow_debt_deterioration"
+      ],
+      "evidence_classification": [
+        {
+          "evidence_id": "0000829224-25-000114-p0507",
+          "relevance": "context",
+          "reason": "Mentions long-term debt as a topic heading but provides no amounts or explanation of changes.",
+          "limitation": "No period-end balances, movement, or current portion data."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0471",
+          "relevance": "context",
+          "reason": "Directs the reader to Note 9 for debt components, which may contain the needed detail, but this passage itself has no figures.",
+          "limitation": "Not the underlying debt note; no balances or changes stated."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0508",
+          "relevance": "context",
+          "reason": "States that Note 9 contains long-term debt details as of September 28, 2025, but gives no quantitative reconciliation.",
+          "limitation": "Only a pointer to other note disclosure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r040",
+          "relevance": "highly_relevant",
+          "reason": "Shows repayments of long-term debt for each period, including the current period ended 2025-09-28, with units and signs.",
+          "limitation": "Cash flow repayment amounts do not by themselves reconcile carrying value or show period-end balances."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r039",
+          "relevance": "highly_relevant",
+          "reason": "Shows net proceeds from issuance of long-term debt for each period, including the current period ended 2025-09-28, with units and signs.",
+          "limitation": "Cash flow issuance amounts do not by themselves provide period-end carrying balances or explain all changes."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r038",
+          "relevance": "irrelevant",
+          "reason": "Short-term debt, not long-term debt.",
+          "limitation": "Different debt category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r037",
+          "relevance": "irrelevant",
+          "reason": "Short-term debt issuance, not long-term debt.",
+          "limitation": "Different debt category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0424",
+          "relevance": "context",
+          "reason": "Explains part of the change in interest expense due to refinanced long-term debt, but not the change in long-term debt balance itself.",
+          "limitation": "Expense discussion only; no debt carrying amounts or financing reconciliation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0790",
+          "relevance": "context",
+          "reason": "Refers to fair value of long-term debt, which is related but not the carrying amount or period movement asked for.",
+          "limitation": "Fair value, not carrying balance or change explanation."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0821",
+          "relevance": "irrelevant",
+          "reason": "Short-term debt section heading, not long-term debt.",
+          "limitation": "Wrong debt category."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0472",
+          "relevance": "context",
+          "reason": "Discusses covenant compliance related to long-term notes, but not the debt balance change during the period.",
+          "limitation": "No balances, issuance, or repayments."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0416",
+          "relevance": "irrelevant",
+          "reason": "Operational expense ratio discussion unrelated to long-term debt.",
+          "limitation": "No debt information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0753",
+          "relevance": "context",
+          "reason": "Discusses fair value hedges for fixed-rate debt and refers to long-term debt, but does not quantify debt changes.",
+          "limitation": "Hedging discussion only; no carrying balance movement."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-p0923",
+          "relevance": "irrelevant",
+          "reason": "Restructuring liabilities table heading, unrelated to long-term debt.",
+          "limitation": "No long-term debt information."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r045",
+          "relevance": "irrelevant",
+          "reason": "Other financing cash flow item, not long-term debt.",
+          "limitation": "No direct link to long-term debt."
+        }
+      ],
+      "requirement_evaluation": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "No supplied passage provides both period-end long-term debt carrying balances and current portion amounts for both periods."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+            "llm_evaluation": {
+              "status": "partial",
+              "evidence_ids": [
+                "0000829224-25-000114-t0026-r039",
+                "0000829224-25-000114-t0026-r040"
+              ],
+              "reason": "The cash flow statement supplies current-period long-term debt issuance proceeds and repayments with units and signs, but only as cash flow amounts, not the full debt note context or period-end balances."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+            "llm_evaluation": {
+              "status": "unsupported",
+              "evidence_ids": [],
+              "reason": "No supplied passage reconciles financing cash flows to the change in long-term debt carrying amount; the difference remains unresolved from the provided evidence."
+            },
+            "python_validation": {
+              "valid": true,
+              "issues": []
+            }
+          }
+        ],
+        "python_constraints": [],
+        "fully_answered": false,
+        "unconfirmed": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+            "status": "unsupported",
+            "reason": "No supplied passage provides both period-end long-term debt carrying balances and current portion amounts for both periods.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+            "status": "partial",
+            "reason": "The cash flow statement supplies current-period long-term debt issuance proceeds and repayments with units and signs, but only as cash flow amounts, not the full debt note context or period-end balances.",
+            "python_issues": []
+          },
+          {
+            "requirement_id": "R3",
+            "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+            "status": "unsupported",
+            "reason": "No supplied passage reconciles financing cash flows to the change in long-term debt carrying amount; the difference remains unresolved from the provided evidence.",
+            "python_issues": []
+          }
+        ],
+        "validation_issues": []
+      },
+      "final_answer_status": "incomplete_or_not_evaluated",
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+          "status": "unsupported",
+          "reason": "No supplied passage provides both period-end long-term debt carrying balances and current portion amounts for both periods.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+          "status": "partial",
+          "reason": "The cash flow statement supplies current-period long-term debt issuance proceeds and repayments with units and signs, but only as cash flow amounts, not the full debt note context or period-end balances.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R3",
+          "description": "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+          "status": "unsupported",
+          "reason": "No supplied passage reconciles financing cash flows to the change in long-term debt carrying amount; the difference remains unresolved from the provided evidence.",
+          "python_issues": []
+        }
+      ],
+      "execution_status": "classification_complete"
+    }
+  ]
+}

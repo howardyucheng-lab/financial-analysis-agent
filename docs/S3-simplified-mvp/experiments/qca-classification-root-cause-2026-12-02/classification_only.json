@@ -1,0 +1,166 @@
+{
+  "case": "classification_only",
+  "model": "gpt-5.4-mini",
+  "configured_max_output_tokens": 1800,
+  "elapsed_seconds": 6.818,
+  "usage": {
+    "input_tokens": 1822,
+    "output_tokens": 888,
+    "total_tokens": 2710,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "response_metadata": {
+    "token_usage": {
+      "completion_tokens": 888,
+      "prompt_tokens": 1822,
+      "total_tokens": 2710,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "system_fingerprint": null,
+    "id": "chatcmpl-EqXtVtQFTg1Fmxwz10SfmfASyaQAp",
+    "service_tier": "default",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "parsed": {
+    "passages": [
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r051",
+        "relevance": "context",
+        "reason": "Gives cash and cash equivalents at 2025-09-28, which is one current asset component, but does not provide the full set of current asset line items on the consolidated balance sheet.",
+        "limitation": "Only identifies cash and cash equivalents, not all current assets."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0452",
+        "relevance": "context",
+        "reason": "States total cash and investments as of September 28, 2025 and describes composition of cash/investments, but it is not the consolidated balance sheet current assets breakdown.",
+        "limitation": "Does not list current asset line items or confirm the balance sheet presentation."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r017",
+        "relevance": "irrelevant",
+        "reason": "Shows changes in accounts receivable in the cash flow statement, not current assets on the consolidated balance sheet.",
+        "limitation": "Indirect operating cash flow item only."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r023",
+        "relevance": "irrelevant",
+        "reason": "Shows changes in other operating assets and liabilities in the cash flow statement, not a current asset balance sheet line item.",
+        "limitation": "No balance sheet current asset amount."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r018",
+        "relevance": "irrelevant",
+        "reason": "Shows inventory movements in the cash flow statement rather than current assets on the consolidated balance sheet.",
+        "limitation": "No ending current asset balance shown."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r020",
+        "relevance": "irrelevant",
+        "reason": "Accounts payable is a current liability, not a current asset.",
+        "limitation": "Wrong balance sheet side."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0787",
+        "relevance": "irrelevant",
+        "reason": "Discusses fair value measurement of certain assets generally, not current assets at the reporting date.",
+        "limitation": "No current asset line items or date-specific balance sheet data."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r021",
+        "relevance": "irrelevant",
+        "reason": "Deferred revenue is a current liability cash flow adjustment, not a current asset line item.",
+        "limitation": "Not relevant to current assets."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r028",
+        "relevance": "irrelevant",
+        "reason": "Investing activity cash flow item, not a current asset balance sheet line item.",
+        "limitation": "No current assets breakdown."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r029",
+        "relevance": "irrelevant",
+        "reason": "Capital expenditures cash flow item, not a current asset line item.",
+        "limitation": "No current assets information."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r019",
+        "relevance": "irrelevant",
+        "reason": "Income taxes payable is a current liability, not a current asset.",
+        "limitation": "Wrong balance sheet side."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0606",
+        "relevance": "irrelevant",
+        "reason": "A section heading only, with no amounts or balance sheet line items.",
+        "limitation": "No substantive evidence."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0673",
+        "relevance": "irrelevant",
+        "reason": "A section heading for other intangible assets, which are noncurrent and not a current asset breakdown.",
+        "limitation": "No amounts or current asset data."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-p0607",
+        "relevance": "context",
+        "reason": "Defines what the company considers cash equivalents, supporting classification of one current asset component, but it still does not provide the consolidated balance sheet current assets line items or amounts.",
+        "limitation": "Definition only; no reported current asset totals."
+      },
+      {
+        "evidence_id": "0000829224-25-000114-t0026-r022",
+        "relevance": "irrelevant",
+        "reason": "Operating lease liability is a current/noncurrent liability item in cash flow adjustments, not a current asset.",
+        "limitation": "Not applicable to current assets."
+      }
+    ]
+  },
+  "raw_content": "{\"passages\":[{\"evidence_id\":\"0000829224-25-000114-t0026-r051\",\"relevance\":\"context\",\"reason\":\"Gives cash and cash equivalents at 2025-09-28, which is one current asset component, but does not provide the full set of current asset line items on the consolidated balance sheet.\",\"limitation\":\"Only identifies cash and cash equivalents, not all current assets.\"},{\"evidence_id\":\"0000829224-25-000114-p0452\",\"relevance\":\"context\",\"reason\":\"States total cash and investments as of September 28, 2025 and describes composition of cash/investments, but it is not the consolidated balance sheet current assets breakdown.\",\"limitation\":\"Does not list current asset line items or confirm the balance sheet presentation.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r017\",\"relevance\":\"irrelevant\",\"reason\":\"Shows changes in accounts receivable in the cash flow statement, not current assets on the consolidated balance sheet.\",\"limitation\":\"Indirect operating cash flow item only.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r023\",\"relevance\":\"irrelevant\",\"reason\":\"Shows changes in other operating assets and liabilities in the cash flow statement, not a current asset balance sheet line item.\",\"limitation\":\"No balance sheet current asset amount.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r018\",\"relevance\":\"irrelevant\",\"reason\":\"Shows inventory movements in the cash flow statement rather than current assets on the consolidated balance sheet.\",\"limitation\":\"No ending current asset balance shown.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r020\",\"relevance\":\"irrelevant\",\"reason\":\"Accounts payable is a current liability, not a current asset.\",\"limitation\":\"Wrong balance sheet side.\"},{\"evidence_id\":\"0000829224-25-000114-p0787\",\"relevance\":\"irrelevant\",\"reason\":\"Discusses fair value measurement of certain assets generally, not current assets at the reporting date.\",\"limitation\":\"No current asset line items or date-specific balance sheet data.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r021\",\"relevance\":\"irrelevant\",\"reason\":\"Deferred revenue is a current liability cash flow adjustment, not a current asset line item.\",\"limitation\":\"Not relevant to current assets.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r028\",\"relevance\":\"irrelevant\",\"reason\":\"Investing activity cash flow item, not a current asset balance sheet line item.\",\"limitation\":\"No current assets breakdown.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r029\",\"relevance\":\"irrelevant\",\"reason\":\"Capital expenditures cash flow item, not a current asset line item.\",\"limitation\":\"No current assets information.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r019\",\"relevance\":\"irrelevant\",\"reason\":\"Income taxes payable is a current liability, not a current asset.\",\"limitation\":\"Wrong balance sheet side.\"},{\"evidence_id\":\"0000829224-25-000114-p0606\",\"relevance\":\"irrelevant\",\"reason\":\"A section heading only, with no amounts or balance sheet line items.\",\"limitation\":\"No substantive evidence.\"},{\"evidence_id\":\"0000829224-25-000114-p0673\",\"relevance\":\"irrelevant\",\"reason\":\"A section heading for other intangible assets, which are noncurrent and not a current asset breakdown.\",\"limitation\":\"No amounts or current asset data.\"},{\"evidence_id\":\"0000829224-25-000114-p0607\",\"relevance\":\"context\",\"reason\":\"Defines what the company considers cash equivalents, supporting classification of one current asset component, but it still does not provide the consolidated balance sheet current assets line items or amounts.\",\"limitation\":\"Definition only; no reported current asset totals.\"},{\"evidence_id\":\"0000829224-25-000114-t0026-r022\",\"relevance\":\"irrelevant\",\"reason\":\"Operating lease liability is a current/noncurrent liability item in cash flow adjustments, not a current asset.\",\"limitation\":\"Not applicable to current assets.\"}]}",
+  "parse_error": null,
+  "expected_passage_ids": [
+    "0000829224-25-000114-t0026-r017",
+    "0000829224-25-000114-t0026-r023",
+    "0000829224-25-000114-t0026-r018",
+    "0000829224-25-000114-t0026-r020",
+    "0000829224-25-000114-t0026-r051",
+    "0000829224-25-000114-p0787",
+    "0000829224-25-000114-t0026-r021",
+    "0000829224-25-000114-p0452",
+    "0000829224-25-000114-t0026-r028",
+    "0000829224-25-000114-t0026-r029",
+    "0000829224-25-000114-t0026-r019",
+    "0000829224-25-000114-p0606",
+    "0000829224-25-000114-p0673",
+    "0000829224-25-000114-p0607",
+    "0000829224-25-000114-t0026-r022"
+  ],
+  "returned_count": 15,
+  "missing_ids": [],
+  "extra_ids": [],
+  "complete_unique_id_coverage": true,
+  "requirement_count": 0,
+  "returned_requirement_count": 0
+}

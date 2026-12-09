@@ -126,6 +126,8 @@
 
 ### BC-33｜營業現金流題漏掉管理階層說明【候選解法已驗證｜待擴大驗證】
 
+- **跨公司驗收新觀察**：PEP 合併營業利益原因 `p0276` 未進本題 Top 15；JNJ 合併營收收購／出售部分影響 `p0224` 未進該題 Top 15。系統均保留資訊缺口；這是同類檢索遺漏，不代表財報未揭露，也不證明沒有其他有效段落。本輪未更動檢索策略。[結果](../experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
+
 - **發生什麼事**：Q_OCF_001 的原始 Top 15 全被同一張現金流量表的表格列占滿。兩期金額列 t0026-r024 排第 2，但管理階層說明 p0487 排第 37，原因因此沒有進入證據評估。
 - **已確認原因**：p0487 已收錄且正文完整。它在純敘述段落中排第 4，和表格合併排序才落到第 37。只在向量輸入補上原文標題，名次升到第 16，仍差一名。 [段落診斷](../experiments/bc33-chunk-diagnosis-2026-12-02/README.zh-TW.md)
 - **候選解法**：先各自依相似度挑選敘述段落和表格列，再合併成 Top 15。T1（5／10）、T2（8／7）、T3（10／5）分別把 p0487 提到第 14、11、9 名，兩期金額列仍排第 2。利息費用題的兩筆人工核對證據也都保留，兩題合計從 3/4 提升至 4/4。 [配額實驗](../experiments/bc33-type-aware/README.zh-TW.md)
@@ -242,4 +244,94 @@ Q_CA_002 引用 p0946 的 FY2024 稅務押金敘述來說明 FY2025 變動。原
 
 ### BC-44｜CAT 合併與部門 OCF 變動混用【驗收阻擋】
 
+- **candidate_id 後續實驗**：Sol 使用固定索引返回有效來源及逐字引用，Python 還原來源；模型仍回 unknown，並未升格 verified。CAT 的離線授權回放維持 p0342 排除及 p0323 保留；擴充 Schema、語意備援及正式端到端尚未整合，BC-44 不關閉。[隔離紀錄](../experiments/hybrid-scope-extraction-2026-12-07/SCOPE-FLOW-V3.zh-TW.md)
+
+
+- **按需辨識隔離回放**：保存的 Mini 輸出與 section_path 可經非對稱授權排除 p0342，並保留 p0323；但 Mini Schema 沒有範圍名稱欄位，尚未接入正式 Evaluator 或語意備援。Sol 按需測試將 accession 與原位置合併成不同的來源 ID，Validator 拒絕並保留 unknown。候選解法是固定索引由 Python 還原來源，但尚未驗證；維持未解決。[實驗](../experiments/hybrid-scope-extraction-2026-12-07/EVALUATOR-ON-DEMAND.zh-TW.md)
+
+- **Hybrid Scope Extraction 與 Sol 對照（2026-12-07，隔離實驗）**：CAT 原文定義 MP&E 包含 Caterpillar 與子公司，但排除 Financial Products。Mini 四筆均錯判為合併範圍；Sol medium 四筆均判為非合併範圍。Sol 另有兩段引文不逐字一致，已由 Python 引文驗證拒絕。固定 p0342 回放中，兩種方法都未授權：Mini 因範圍不明，Sol 因範圍不符。這是候選與授權的局部測試，不是完整端到端驗收；Apple、Walmart 的定義候選不足，跨公司泛化未驗證。
+- **改善方向與限制**：保留每份財報的 Scope Dictionary、定義原文與來源，先改善跨 HTML 格式的候選擷取；由 LLM 解讀範圍，Python 驗證 Schema、逐字引用與來源。模型分類仍需以原文或人工覆核確認，未確認不得升格為已驗證；引用錯誤須保留缺口，不能自動修正。現行授權機制的實際下游效果仍須回歸。Sol 的 CAT 單次結果屬可行方向，尚未證明普遍可靠，BC-44 維持驗收阻擋。
+- **成本考量**：Scope Dictionary 預期每份財報建立一次，供所有查核題共用，不是每題重新建立。基於此，專案開發者認為 Sol 的成本仍有接受空間；本次三份財報 Mini 與 Sol 估算合計分別 USD 0.0296 與 USD 0.1055，僅供比較，實際每份成本仍隨候選數量、token、重試與費率而異，不代表實際帳單。 [實驗與 Sol 對照](../experiments/hybrid-scope-extraction-2026-12-07/SOL-AB.zh-TW.md)
+
 CAT 固定題 Q_OCF_001 使用 p0323 的合併現金流下降敘述，同時使用 p0342（原位於 Machinery, Power & Energy）作為當期 OCF 上升解釋。Python 合併現金流正確，生成結果混用範圍且互相矛盾。需保留段落所屬範圍或驗證與題目一致，才可讓兩種證據各自支持正確的主張。此次只記錄新阻擋。 [重驗結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
+
+- **章節 Metadata 控制重測（2026-12-06）**：p0342 已取得 Item 7. MD&A、Liquidity and Capital Resources、Machinery, Power & Energy 路徑，Top 15 與原文保持一致。Mini 仍將 p0342、p0323 皆標 direct，B2 未觸發，回答仍同時引用合併下降和部門上升，BC-44 維持驗收阻擋。R1 指標及來源完全一致。2 次 Mini，估算 USD 0.00830025。 [實際重驗資料](../experiments/bc44-cat-scope-diagnosis/metadata-recheck.json)
+
+- **Scope Alignment 提示隔離重測**：固定含 section_path 的 CAT Top 15，新增兩句後，p0342 與 p0323 仍均 direct 且獲授權，B2 未觸發，最終答案仍混用範圍。部門證據可保留，但部門控制組暴露合併 R1 數值被誤套。提示未採用，BC-44 維持驗收阻擋。 [控制重測](../experiments/bc44-scope-alignment/README.zh-TW.md)
+
+- **Scope-aware Authorization 回歸**：CAT 定向即時重驗已由原表定義辨識 MP&E，p0342 排除、p0323 和合併 R1 保留，答案只引用合併資料。人工標示的虛構貢獻測試僅驗證授權及 partial。其他格式無法辨識時保留缺口，跨公司辨識待驗證。 [重驗](../experiments/bc44-cat-scope-diagnosis/SCOPE-AUTHORIZATION.zh-TW.md)
+
+### BC-45｜Sol 混淆財務範圍與回答完整性【待解決】【非急迫】
+
+- **問題**：KO 的文字屬合併財報，但只解釋部分科目與前期，Sol 將範圍標成 partial；IBM 的局部營收段落沒有明示對合併營收的貢獻，Sol 卻回 partial。兩者分別與本輪凍結預期 aligned、unknown 不同。
+- **影響**：若把範圍分類直接當成能否授權，可能誤解資料或擴大局部貢獻。KO 的期間及會計口徑限制仍須獨立生效；IBM 沒有保存的 Mini，尚不能判定正式流程是否會誤授權。
+- **現階段處理**：不接入此 Sol Scope Review；維持 Python 原有範圍、期間及 Accounting Basis 防護，無法確認時保留缺口。四筆可比較授權回放中 A、B 均未改善 Baseline 的一筆誤拒，保留後續評估，不反覆調整 Prompt。
+- **驗證限制**：七組九筆、單次模型測試；分類 7/9 符合凍結預期，非完整 E2E 或跨公司準確率。[原文、輸出與回放](../experiments/lightweight-scope-review-prep/limited-scope-review-v2/RESULTS-v2.zh-TW.md)
+
+### BC-46｜淨利息及其他項目被當成利息費用【PEP／KO 離線修正通過｜跨公司待驗證】【急迫】
+
+- **2026-12-07 修正**：原表驗證新增保守利息費用列名檢查；PEP 兩期淨額被拒並顯示列名與原表錨點，兩項利息保障改為 unavailable，Q_INT 不再由該訊號選出。KO 原表為獨立利息費用的已核准案例仍通過。正式專案 155 項測試通過；其他合法列名可能仍需核對，跨公司尚未全面驗證。[修正與回歸](../experiments/mvp-cross-company-holdout-preflight/BC46-INTEREST-FIX.zh-TW.md)
+
+- **問題與證據**：PepsiCo FY2024、FY2025 原表分別為 USD 919M、1,121M，科目名稱為「Net interest expense and other」；原表 iXBRL 將數字標為 `us-gaap:InterestExpense`。現行流程因 Concept 與數值通過匹配，作為 `interest_expense` 帶入利息保障倍數與惡化訊號。原財報指出該科目變化也受現金餘額利率與規模影響。[PepsiCo 原始 10-K](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm)
+- **影響**：單靠 Concept 與數值一致不足以證明原表的淨額及其他項目等於題目所需的利息費用；由此得到的 14.02× → 10.26× 和 Q_INT_001 觸發不得視為已驗證。這是潛在 Release Blocker；實際會計等價性與是否影響其他公司仍待人員核對。
+- **現階段處理**：停止受影響的利息題及訊號驗收，保留原表來源與數據缺口；未修改映射、公式或模型。後續需核對利息費用定義與原表口徑，使用可重現的共通驗證防護，並覆蓋相同 Concept、不同 Label 的跨公司案例。
+- **驗證狀態**：離線已重現原表標籤、iXBRL `f-111`／`f-112`、兩期數值與計算路徑；尚未完成修正、人工會計核准或跨公司驗證。[樣本外驗收準備](../experiments/mvp-cross-company-holdout-preflight/HOLDOUT-PREFLIGHT.zh-TW.md)
+
+- **口徑確認**：原表說明該淨額的變化受現金餘額利率及規模影響，與未經調節的獨立利息費用不同。原 Concept／數值吻合不足以放行兩個利息保障訊號；修復與跨公司回歸仍未執行。[離線診斷](../experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
+
+### BC-47｜被拒絕的證據未顯示在人工查核報告【Scope 階段離線修正通過｜其他過濾待檢查】【急迫】
+
+- **2026-12-07 修正**：報告讀取 `scope_authorization` 的未授權項目，顯示原文、來源、章節及原因，並標示不可作為已支持結論；CAT、PEP、JNJ 保存案例離線重製通過，正式 pytest 159 passed。未變更 Final Answer 證據；被 Accounting Basis、Period 等更早關卡排除且未建立 Scope 記錄者仍待檢查。[修正紀錄](../experiments/mvp-cross-company-holdout-preflight/bc47-scope-review-report/BC47-REPORT-FIX.zh-TW.md)
+
+- **跨公司再次出現**：PEP 營收五段、營業利益一段及 JNJ 現金流一段被記於題目 JSON 的 `scope_authorization`，但各自 Markdown 報告未列出原文與拒絕原因；未改正式程式，維持待解決。[結果](../experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
+
+- **問題**：CAT 實際執行時，p0342 的原文、來源、章節與 `different_financial_scope` 拒絕原因保存在題目 JSON，但最終 Markdown 報告沒有列出該筆；只看報告的人無法直接了解被排除的資料。
+- **影響與處理**：這筆證據沒有進入 Final Answer，授權防護在該次生效；但不符合報告中顯示待覆核事項的 Human Review 要求。本輪只記錄，不修改正式報告；後續應保留拒絕原因與可追溯原文並標示未獲授權，再用真實執行結果回歸。
+- **驗證狀態**：已對同一次 `bc44-scope-e2e/Q_OCF_001.json` 與 `report.md` 核對，尚未修復。[診斷](../experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
+
+### BC-48｜局部原因旁有合併字樣時可能被當成直接支持【特定反例離線修正｜泛化待驗證】【急迫】
+
+- **2026-12-07 有限驗證與修正**：模擬段落經真實 Mini 提名 partial 後，原授權因合併字樣放行；真實 Final Answer 沒有直接把部門定價寫成合併成長原因，但 R2 已過早標為 partial。現有授權新增無映射局部範圍的保守檢查；保存 Mini 輸出重播後保留 unknown 缺口、無 Final payload，明示貢獻控制仍 partial。正式 pytest 167 passed；尚未證明任意公司／寫法均可靠。[驗證與修正](../experiments/mvp-cross-company-holdout-preflight/bc48-validation/BC48-VALIDATION.zh-TW.md)
+
+- **問題**：模擬段落先說某區域營收因定價上升，再說合併營收也上升；現行 `authorization_role()` 因段落包含合併營收文字回 `direct`，但兩句未明示局部原因造成合併變化。
+- **影響與處理**：此結果顯示單靠合併字樣不足以保證範圍和因果正確；本次是**模擬輸入並假設 Mini 提名 direct**，尚未證明真實公司發生錯誤授權。應保留人工覆核並調查共通防護；本輪依指示不改 Python、Prompt 或 Router。
+- **驗證狀態**：已重現現行函式輸出，尚未做真實來源驗收或修復。[診斷](../experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
+
+### BC-49｜同層財報章節錯誤繼承前一個部門【四公司離線通過｜其他格式待驗證】【急迫】
+
+- **2026-12-07 修正**：現有 Parser 在可核對目錄錨點與縮排時使用來源層級，PEP `p0294` 與 `p0346` 不再繼承錯誤部門；CAT、Apple、JNJ 指定路徑不變，四家完整段落 ID／文字雜湊不變。PEP 共 484 筆路徑改變，尚未逐筆人工核對。9 筆保存授權決策離線角色不變，正式 pytest 173 passed；舊快取 metadata 不會自動更新。[修正紀錄](../experiments/mvp-cross-company-holdout-preflight/bc49-section-metadata/BC49-SECTION-FIX.zh-TW.md)
+
+- **問題**：PEP 的 `IB Franchise` 和 `PBNA` 是分開事業群，但輸出的 `p0294` section_path 卻包含 `PBNA → IB Franchise`；合併現金流討論 `p0346` 也留下前一節 `EMEA`。
+- **影響**：模型與授權可能收到錯誤範圍背景。本次 `p0346` 沒有被授權為原因，尚無證據顯示已產生錯誤主張，不可把潛在風險描述為已發生的錯誤授權。
+- **最小處理**：先核對標題層級並修正同層／上層切換，保存原文與位置，再對其他財報、短標題及有效 partial 回歸；本輪按要求未修改正式 Parser。
+- **驗證狀態**：已依 PEP 原始 SEC 10-K 與本次模型候選的 section_path 對照，跨公司及修復尚未完成。[結果](../experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
+### BC-50｜Sol 確認合併餘額範圍後錯放因果證據【故障注入重現｜不整合】【急迫】
+
+- **問題**：Caterpillar FY2025 10-K 的 MD&A p0322 並列局部正營業現金流與集團期末現金增加。隔離實驗只將保存 Mini 的 Partial 連結角色改成 Direct。真實 Sol 回 Aligned 並重複逐字摘錄，模擬 Override 放行為 Scope Direct。
+- **影響**：Sol 確認餘額屬於合併口徑。原文仍缺少將局部活動連到合併現金增加的因果說明，這個範圍判斷無法支持因果主張。
+- **處理與狀態**：現行正式 Python 維持拒絕。已停止測試，未生成 Final Answer。Mini Direct 為注入故障，錯誤授權發生於隔離實驗。[逐筆比較](../experiments/sol-scope-override-fault-injection/RESULTS.zh-TW.md)
+- **結案決策**：不採用本方案。此案例作為架構決策證據，未進入正式流程的 Bug 修復清單。根因是把財務範圍相符當成足以支持因果主張。[架構決策](../experiments/final-answer-step5/SCOPE-DECISION.zh-TW.md)
+### BC-51｜Sol 摘錄省略合併主詞，營業利益率有效證據被拒【已重現｜待人工覆核】
+
+- **問題**：同一 Starbucks FY2025 p0273 仍入榜第 3，Sol 保持 Direct。Graph 實跑的摘錄從比較兩期營業利益率開始，省略前一句「Consolidated operating income」。現行 Scope 回 unconfirmed，原可回答的 Q_OPM_001 留下缺口。
+- **根因與影響**：用同一個 Python Scope Gate 重播兩份逐字摘錄，營業利益率段落、候選與期間均相同。保留開頭的合併字樣即可得 Direct，縮短摘錄後被拒。本次未生成 OPM Final Answer，未出現錯誤因果主張。
+- **處理**：保留正式 Scope 防護與已保存原文，依驗收限制完成紀錄並停止。未放寬授權、修改模型提示或重跑。[差分重播](../experiments/sbux-final-langgraph-e2e/claim-and-scope-review.json)
+### BC-52｜Mini 把合併營收事實與區域原因合評為 Supported【P2｜待跨公司驗收】
+
+- **實際**：Starbucks Graph E2E Q_REV_001 中，p0272 只述整體增幅，p0295、p0266 只述北美或美國原因。Mini 依序提名 Direct、Direct、Partial，整體 R2 升為 Supported。
+- **預期**：整體變動事實與局部原因須分開。兩段未明示部分合併貢獻，該批候選的合併原因 R2 維持 Unsupported。已知合併原因 p0279 未進 Top 15。
+- **根因及攔截**：保存理由顯示把沒有合併連結的局部原因使用在整體評估，但未確立是哪段提示造成。Python 三筆均回 unconfirmed_financial_scope，正式 R2 Unsupported，沒有 Final Answer。與 BC-34、44、48、50 共用範圍及證據支持風險，本案發生於 Mini 提名及整體聚合。
+- **處理**：P2，等五家未見公司驗收再評估 Prompt，保留全部安全條件。[診斷紀錄](../experiments/q-rev-mini-support-diagnosis/RESULTS.zh-TW.md)
+### BC-53｜MDLZ 主表沒有獨立流動科目段首，CA／CL 組成未取出【已修正｜已凍結，待正式 E2E】
+
+- **2026-12-09 離線修正**：缺少專用段首時，以既有合併主表大標及唯一的流動小計界定連續組成。逐列驗證並勾稽後，MDLZ 兩道原表題通過。不明分組、重複小計、期間或單位錯配依舊排除。尚未重新凍結候選版或重跑 E2E。[離線紀錄](../experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
+
+原始 E2E 中，第 90 表已定位，原表有 ASSETS／LIABILITIES 大標、流動組成及各自小計。當時程式須先找到 Current Assets／Current Liabilities 段首才能收集表列，因此兩題留缺口，原表總額仍可用於訊號。未發生錯誤授權。[MDLZ 驗收](../experiments/mdlz-holdout-e2e/RESULTS.zh-TW.md)
+
+- **2026-12-09 複核修正**：區間內整列無文字且無數值標記才可略過。其他欄有分組文字時保留缺口。MDLZ 的兩題經 Question Graph 離線重播及 Composer 組裝均為 Answered。[複核結果](../experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
+- **2026-12-09 凍結**：Claude 第二輪覆核通過，專案開發者同意以 runtime SHA-256 `db64f0fd…` 凍結。目前只有離線驗證，尚待正式 E2E。已知限制：
+  - 以 Total 開頭的重複小計會讓整段改留缺口，不會被排除後再加總。
+  - 非流動科目的攔截主要靠組成加總須與原表小計一致。
+  - 表頭含不換行空白時，兩條路徑都可能留下缺口。
+  
+  以上限制只會造成缺口，不會錯誤納入。[凍結指紋](../experiments/bc53-current-subtotal-boundaries/reviewed-candidate-fingerprint.json)

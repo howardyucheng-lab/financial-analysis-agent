@@ -1,0 +1,79 @@
+{
+  "p0487": {
+    "status": "passed",
+    "answer": {
+      "financial_context": {
+        "inventory_balances": [
+          {
+            "ticker": "SBUX",
+            "fiscal_year": 2024,
+            "name": "inventory",
+            "value": 1777300000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2024-09-29",
+            "accession": "0000829224-25-000114",
+            "filed": "2025-11-14",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+          },
+          {
+            "ticker": "SBUX",
+            "fiscal_year": 2025,
+            "name": "inventory",
+            "value": 2185600000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-09-28",
+            "accession": "0000829224-25-000114",
+            "filed": "2025-11-14",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000829224.json"
+          }
+        ],
+        "inventory_yoy_growth": 0.2297304900692061,
+        "growth_method": "existing screen_with_details balance_growth",
+        "currency": "USD",
+        "limitations": [
+          "Saved source-selected SEC facts; not independently rechecked in this run.",
+          "Cash-flow inventory adjustment is not the balance-sheet inventory change."
+        ]
+      },
+      "disclosures": [
+        {
+          "text": "In its operating cash flow discussion, Starbucks attributed the inventory movement discussed there to green and roasted coffee and elevated coffee prices.",
+          "evidence_id": "0000829224-25-000114-p0487",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+          "relevance": "highly_relevant",
+          "reason": "Management explicitly says operating cash flow change was driven in part by a net increase of $451.2 million in inventories, primarily green and roasted coffee, largely due to elevated coffee prices; this is directly related to inventory movement during the period.",
+          "limitation": "MD&A Cash Flows, p.37. Cash-flow inventory movement; no explicit bridge to the change in the balance-sheet period-end inventory balance."
+        }
+      ],
+      "unconfirmed": [
+        "Management's explanation of the period-end inventory balance change remains unconfirmed in this experiment."
+      ]
+    }
+  },
+  "p0648": {
+    "expected_relevance": "context",
+    "actual_relevance": "highly_relevant",
+    "classification": {
+      "evidence_id": "0000829224-25-000114-p0648",
+      "relevance": "highly_relevant",
+      "reason": "This is the note-specific inventory accounting disclosure for the FY2025 and FY2024 year-end balances, stating reserves at September 28, 2025 and September 29, 2024 and the factors used to estimate them.",
+      "limitation": "It explains inventory reserve policy and comparative reserve amounts, but not management’s narrative for the change in the overall ending inventory balance."
+    },
+    "status": "failed",
+    "reason": "Answer cell requires p0487 and cannot render this evidence."
+  },
+  "synthetic_direct": {
+    "fixture": {
+      "evidence_id": "SIM-END-001",
+      "relevance": "highly_relevant",
+      "reason": "Synthetic management disclosure: FY2025 ending inventory increased due to higher quantities of unroasted coffee.",
+      "limitation": "Synthetic fixture; not Starbucks evidence."
+    },
+    "status": "failed",
+    "reason": "Answer cell requires p0487 and cannot render this evidence."
+  },
+  "new_api_calls": 0,
+  "new_tokens": 0
+}

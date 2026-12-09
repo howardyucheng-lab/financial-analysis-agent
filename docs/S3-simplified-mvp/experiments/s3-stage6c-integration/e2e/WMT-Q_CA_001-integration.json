@@ -1,0 +1,528 @@
+{
+  "selected": [
+    "0000104169-25-000021-t0052-r006",
+    "0000104169-25-000021-t0052-r007",
+    "0000104169-25-000021-t0052-r008",
+    "0000104169-25-000021-t0052-r009",
+    "0000104169-25-000021-t0052-r010",
+    "0000104169-25-000021-p0571",
+    "0000104169-25-000021-p0727",
+    "0000104169-25-000021-p0610",
+    "0000104169-25-000021-p0603",
+    "0000104169-25-000021-p0443",
+    "0000104169-25-000021-p0731",
+    "0000104169-25-000021-p0693",
+    "0000104169-25-000021-p0747",
+    "0000104169-25-000021-p0804",
+    "0000104169-25-000021-p0703"
+  ],
+  "r1_verified_rows_retained": [
+    "0000104169-25-000021-t0052-r006",
+    "0000104169-25-000021-t0052-r007",
+    "0000104169-25-000021-t0052-r008",
+    "0000104169-25-000021-t0052-r009",
+    "0000104169-25-000021-t0052-r010"
+  ],
+  "r1_verified_rows_missing": [],
+  "final_answer": {
+    "items": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r006:2025-01-31",
+        "label": "Cash and cash equivalents",
+        "value": "9037000000",
+        "period": "2025-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r006"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-177"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r007:2025-01-31",
+        "label": "Receivables, net",
+        "value": "9975000000",
+        "period": "2025-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r007"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-179"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r008:2025-01-31",
+        "label": "Inventories",
+        "value": "56435000000",
+        "period": "2025-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r009:2025-01-31",
+        "label": "Prepaid expenses and other",
+        "value": "4011000000",
+        "period": "2025-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r009"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-183"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000104169-25-000021-t0052-r010:2025-01-31",
+        "label": "Total current assets",
+        "value": "79458000000",
+        "period": "2025-01-31",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000104169-25-000021-t0052-r010"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-185"
+        ]
+      }
+    ],
+    "unresolved_items": [],
+    "used_evidence_ids": [
+      "0000104169-25-000021-t0052-r006",
+      "0000104169-25-000021-t0052-r007",
+      "0000104169-25-000021-t0052-r008",
+      "0000104169-25-000021-t0052-r009",
+      "0000104169-25-000021-t0052-r010"
+    ],
+    "numeric_discrepancies": []
+  },
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current asset line items and values at the reporting date.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r006",
+            "0000104169-25-000021-t0052-r007",
+            "0000104169-25-000021-t0052-r008",
+            "0000104169-25-000021-t0052-r009",
+            "0000104169-25-000021-t0052-r010"
+          ],
+          "reason": "The passages list the main current asset line items and total current assets at the reporting date."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-p0571",
+            "0000104169-25-000021-p0443"
+          ],
+          "reason": "The evidence is tied to the consolidated financial statements/balance sheets and includes the January 31, 2025 reporting date."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 3.0008436001371592,
+  "diagnostics": {
+    "payload": {
+      "question": "What were the main components of current assets at the reporting date?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "balance | current assets | Cash and cash equivalents | 2025-01-31: 9037000000 USD"
+        },
+        {
+          "index": 2,
+          "text": "balance | current assets | Receivables, net | 2025-01-31: 9975000000 USD"
+        },
+        {
+          "index": 3,
+          "text": "balance | current assets | Inventories | 2025-01-31: 56435000000 USD"
+        },
+        {
+          "index": 4,
+          "text": "balance | current assets | Prepaid expenses and other | 2025-01-31: 4011000000 USD"
+        },
+        {
+          "index": 5,
+          "text": "balance | current assets | Total current assets | 2025-01-31: 79458000000 USD"
+        },
+        {
+          "index": 6,
+          "text": "The Consolidated Financial Statements have been prepared in conformity with U.S. generally accepted accounting principles (\"GAAP\"). Those principles require management to make estimates and assumptions that affect the reported amounts of assets and liabilities. Management's estimates and assumptions also affect the disclosure of contingent assets and liabilities at the date of the financial statements and the reported amounts of revenues and expenses during the reporting period. Actual results may differ from those estimates."
+        },
+        {
+          "index": 7,
+          "text": "The Company also has derivatives recorded at fair value. Derivative fair values are the estimated amounts the Company would receive or pay upon termination of the related derivative agreements as of the reporting dates. The fair values have been measured using the income approach and Level 2 inputs, which include the relevant interest rate and foreign currency forward curves. As of January 31, 2025 and January 31, 2024, the notional amounts and fair values of these derivatives were as follows:"
+        },
+        {
+          "index": 8,
+          "text": "Investments in debt securities classified as trading are reported at fair value and included in other long-term assets in the Consolidated Balance Sheets, and adjustments in fair value are recorded within other gains and losses in the Consolidated Statements of Income. The Company had debt securities classified as trading of $1.2 billion as of both January 31, 2025 and January 31, 2024, the majority of which is mandatorily redeemable in fiscal 2029, related to its retained investment in Asda, the Company's former retail operations in the U.K. The fair value of this investment is primarily estimated (generally using Level 3 inputs in the fair value hierarchy) by discounting the future cash flows over the remaining period until the mandatory redemption date at an appropriate discount rate reflecting Asda’s credit risk."
+        },
+        {
+          "index": 9,
+          "text": "Intangible assets are recorded in other long-term assets in the Company's Consolidated Balance Sheets. As of January 31, 2025 and 2024, the Company had $4.5 billion and $4.1 billion, respectively, in indefinite-lived intangible assets which primarily consists of acquired trade names. There were no significant impairment charges related to intangible assets for fiscal 2025, 2024 or 2023."
+        },
+        {
+          "index": 10,
+          "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+        },
+        {
+          "index": 11,
+          "text": "The Company did not have any material assets or liabilities resulting in nonrecurring fair value measurements as of January 31, 2025 and January 31, 2024."
+        },
+        {
+          "index": 12,
+          "text": "The Company's accrued liabilities consist of the following as of January 31, 2025 and 2024:"
+        },
+        {
+          "index": 13,
+          "text": "The Company had valuation allowances of approximately $7.4 billion and $7.5 billion as of January 31, 2025 and 2024, respectively, on deferred tax assets associated primarily with the net operating loss carryforwards."
+        },
+        {
+          "index": 14,
+          "text": "Total revenues and long-lived assets, consisting primarily of net property and equipment and lease right-of-use assets, aggregated by the Company's U.S. and non-U.S. operations, are as follows:"
+        },
+        {
+          "index": 15,
+          "text": "The Company's long-term debt, which includes the fair value instruments further discussed in Note 8, consists of the following as of January 31, 2025 and 2024:"
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000104169-25-000021-t0052-r006",
+      "2": "0000104169-25-000021-t0052-r007",
+      "3": "0000104169-25-000021-t0052-r008",
+      "4": "0000104169-25-000021-t0052-r009",
+      "5": "0000104169-25-000021-t0052-r010",
+      "6": "0000104169-25-000021-p0571",
+      "7": "0000104169-25-000021-p0727",
+      "8": "0000104169-25-000021-p0610",
+      "9": "0000104169-25-000021-p0603",
+      "10": "0000104169-25-000021-p0443",
+      "11": "0000104169-25-000021-p0731",
+      "12": "0000104169-25-000021-p0693",
+      "13": "0000104169-25-000021-p0747",
+      "14": "0000104169-25-000021-p0804",
+      "15": "0000104169-25-000021-p0703"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1704,
+      "output_tokens": 640,
+      "total_tokens": 2344,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 640,
+        "prompt_tokens": 1704,
+        "total_tokens": 2344,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWUMn4jTUZtACWenuLuxFDZlVCU",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"States a current asset line item and value at the reporting date.\",\"limitation\":\"Does not by itself show the consolidated balance sheet context.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"States a current asset line item and value at the reporting date.\",\"limitation\":\"Does not by itself show the consolidated balance sheet context.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"States a current asset line item and value at the reporting date.\",\"limitation\":\"Does not by itself show the consolidated balance sheet context.\"},\"p4\":{\"relevance\":\"highly_relevant\",\"reason\":\"States a current asset line item and value at the reporting date.\",\"limitation\":\"Does not by itself show the consolidated balance sheet context.\"},\"p5\":{\"relevance\":\"highly_relevant\",\"reason\":\"States total current assets at the reporting date.\",\"limitation\":\"Does not break down the individual current asset components.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Identifies the financial statements as consolidated and under U.S. GAAP.\",\"limitation\":\"Does not provide current asset line items or values.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Refers to reporting dates and company financial disclosures.\",\"limitation\":\"Concerns derivatives, not current assets.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Mentions Consolidated Balance Sheets and a reporting date, but for long-term assets.\",\"limitation\":\"Does not address current assets.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses intangible assets in other long-term assets.\",\"limitation\":\"Not about current assets.\"},\"p10\":{\"relevance\":\"highly_relevant\",\"reason\":\"Confirms cash and cash equivalents at January 31, 2025 and explains the working capital deficit using total current assets.\",\"limitation\":\"Only one current asset line item is explicitly listed.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"About nonrecurring fair value measurements.\",\"limitation\":\"Not about current assets.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"About accrued liabilities, not assets.\",\"limitation\":\"Not about current assets.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"About deferred tax asset valuation allowances.\",\"limitation\":\"Not current asset line items.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"About revenues and long-lived assets by geography.\",\"limitation\":\"Not about current assets.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"About long-term debt.\",\"limitation\":\"Not about current assets.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1,2,3,4,5],\"reason\":\"The passages list the main current asset line items and total current assets at the reporting date.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[6,10],\"reason\":\"The evidence is tied to the consolidated financial statements/balance sheets and includes the January 31, 2025 reporting date.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        "p3": {
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        "p4": {
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        "p5": {
+          "relevance": "highly_relevant",
+          "reason": "States total current assets at the reporting date.",
+          "limitation": "Does not break down the individual current asset components."
+        },
+        "p6": {
+          "relevance": "context",
+          "reason": "Identifies the financial statements as consolidated and under U.S. GAAP.",
+          "limitation": "Does not provide current asset line items or values."
+        },
+        "p7": {
+          "relevance": "context",
+          "reason": "Refers to reporting dates and company financial disclosures.",
+          "limitation": "Concerns derivatives, not current assets."
+        },
+        "p8": {
+          "relevance": "context",
+          "reason": "Mentions Consolidated Balance Sheets and a reporting date, but for long-term assets.",
+          "limitation": "Does not address current assets."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Discusses intangible assets in other long-term assets.",
+          "limitation": "Not about current assets."
+        },
+        "p10": {
+          "relevance": "highly_relevant",
+          "reason": "Confirms cash and cash equivalents at January 31, 2025 and explains the working capital deficit using total current assets.",
+          "limitation": "Only one current asset line item is explicitly listed."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "About nonrecurring fair value measurements.",
+          "limitation": "Not about current assets."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "About accrued liabilities, not assets.",
+          "limitation": "Not about current assets."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "About deferred tax asset valuation allowances.",
+          "limitation": "Not current asset line items."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "About revenues and long-lived assets by geography.",
+          "limitation": "Not about current assets."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "About long-term debt.",
+          "limitation": "Not about current assets."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "reason": "The passages list the main current asset line items and total current assets at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            6,
+            10
+          ],
+          "reason": "The evidence is tied to the consolidated financial statements/balance sheets and includes the January 31, 2025 reporting date."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r006",
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r007",
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r008",
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r009",
+          "relevance": "highly_relevant",
+          "reason": "States a current asset line item and value at the reporting date.",
+          "limitation": "Does not by itself show the consolidated balance sheet context."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-t0052-r010",
+          "relevance": "highly_relevant",
+          "reason": "States total current assets at the reporting date.",
+          "limitation": "Does not break down the individual current asset components."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0571",
+          "relevance": "context",
+          "reason": "Identifies the financial statements as consolidated and under U.S. GAAP.",
+          "limitation": "Does not provide current asset line items or values."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0727",
+          "relevance": "context",
+          "reason": "Refers to reporting dates and company financial disclosures.",
+          "limitation": "Concerns derivatives, not current assets."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0610",
+          "relevance": "context",
+          "reason": "Mentions Consolidated Balance Sheets and a reporting date, but for long-term assets.",
+          "limitation": "Does not address current assets."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0603",
+          "relevance": "irrelevant",
+          "reason": "Discusses intangible assets in other long-term assets.",
+          "limitation": "Not about current assets."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0443",
+          "relevance": "highly_relevant",
+          "reason": "Confirms cash and cash equivalents at January 31, 2025 and explains the working capital deficit using total current assets.",
+          "limitation": "Only one current asset line item is explicitly listed."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0731",
+          "relevance": "irrelevant",
+          "reason": "About nonrecurring fair value measurements.",
+          "limitation": "Not about current assets."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0693",
+          "relevance": "irrelevant",
+          "reason": "About accrued liabilities, not assets.",
+          "limitation": "Not about current assets."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0747",
+          "relevance": "irrelevant",
+          "reason": "About deferred tax asset valuation allowances.",
+          "limitation": "Not current asset line items."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0804",
+          "relevance": "irrelevant",
+          "reason": "About revenues and long-lived assets by geography.",
+          "limitation": "Not about current assets."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0703",
+          "relevance": "irrelevant",
+          "reason": "About long-term debt.",
+          "limitation": "Not about current assets."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "The passages list the main current asset line items and total current assets at the reporting date.",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r006",
+            "0000104169-25-000021-t0052-r007",
+            "0000104169-25-000021-t0052-r008",
+            "0000104169-25-000021-t0052-r009",
+            "0000104169-25-000021-t0052-r010"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "The evidence is tied to the consolidated financial statements/balance sheets and includes the January 31, 2025 reporting date.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0571",
+            "0000104169-25-000021-p0443"
+          ]
+        }
+      ]
+    }
+  }
+}

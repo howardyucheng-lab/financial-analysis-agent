@@ -1,0 +1,448 @@
+{
+  "selected": [
+    "0000829224-25-000114-t0025-r010",
+    "0000829224-25-000114-t0025-r019",
+    "0000829224-25-000114-t0025-r016",
+    "0000829224-25-000114-t0025-r005",
+    "0000829224-25-000114-t0025-r007",
+    "0000829224-25-000114-t0025-r006",
+    "0000829224-25-000114-t0025-r009",
+    "0000829224-25-000114-t0025-r017",
+    "0000829224-25-000114-t0025-r013",
+    "0000829224-25-000114-t0025-r011",
+    "0000829224-25-000114-t0025-r012",
+    "0000829224-25-000114-t0025-r015",
+    "0000829224-25-000114-t0025-r008",
+    "0000829224-25-000114-t0025-r014",
+    "0000829224-25-000114-t0025-r018"
+  ],
+  "r1_verified_rows_retained": [
+    "0000829224-25-000114-t0025-r005",
+    "0000829224-25-000114-t0025-r006",
+    "0000829224-25-000114-t0025-r007",
+    "0000829224-25-000114-t0025-r008",
+    "0000829224-25-000114-t0025-r009",
+    "0000829224-25-000114-t0025-r010"
+  ],
+  "r1_verified_rows_missing": [],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify current asset line items and values at the reporting date.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r005",
+            "0000829224-25-000114-t0025-r007",
+            "0000829224-25-000114-t0025-r006",
+            "0000829224-25-000114-t0025-r009",
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "reason": "These passages identify the main current asset line items and their 2025-09-28 values."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r010",
+            "0000829224-25-000114-t0025-r005",
+            "0000829224-25-000114-t0025-r007",
+            "0000829224-25-000114-t0025-r006",
+            "0000829224-25-000114-t0025-r009",
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "reason": "Passage 1 explicitly states the consolidated balance sheets and reporting date; the item passages provide the matching date values."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 2.9624434001743793,
+  "diagnostics": {
+    "payload": {
+      "question": "What were the main components of current assets at the reporting date?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Total current assets: period ended 2025-09-28: 7,382.3 USD millions; period ended 2024-09-29: 6,847.4 USD millions"
+        },
+        {
+          "index": 2,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. TOTAL ASSETS: period ended 2025-09-28: 32,019.7 USD millions; period ended 2024-09-29: 31,339.3 USD millions"
+        },
+        {
+          "index": 3,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Other long-term assets: period ended 2025-09-28: 752.5 USD millions; period ended 2024-09-29: 617.0 USD millions"
+        },
+        {
+          "index": 4,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Cash and cash equivalents: period ended 2025-09-28: 3,219.8 USD millions; period ended 2024-09-29: 3,286.2 USD millions"
+        },
+        {
+          "index": 5,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Accounts receivable, net: period ended 2025-09-28: 1,277.5 USD millions; period ended 2024-09-29: 1,213.8 USD millions"
+        },
+        {
+          "index": 6,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Short-term investments: period ended 2025-09-28: 247.2 USD millions; period ended 2024-09-29: 257.0 USD millions"
+        },
+        {
+          "index": 7,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Prepaid expenses and other current assets: period ended 2025-09-28: 452.2 USD millions; period ended 2024-09-29: 313.1 USD millions"
+        },
+        {
+          "index": 8,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Other intangible assets: period ended 2025-09-28: 166.8 USD millions; period ended 2024-09-29: 100.9 USD millions"
+        },
+        {
+          "index": 9,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Property, plant and equipment, net: period ended 2025-09-28: 8,493.5 USD millions; period ended 2024-09-29: 8,665.5 USD millions"
+        },
+        {
+          "index": 10,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Long-term investments: period ended 2025-09-28: 246.9 USD millions; period ended 2024-09-29: 276.0 USD millions"
+        },
+        {
+          "index": 11,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Equity investments: period ended 2025-09-28: 466.2 USD millions; period ended 2024-09-29: 463.9 USD millions"
+        },
+        {
+          "index": 12,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Deferred income taxes, net: period ended 2025-09-28: 1,826.9 USD millions; period ended 2024-09-29: 1,766.7 USD millions"
+        },
+        {
+          "index": 13,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Inventories: period ended 2025-09-28: 2,185.6 USD millions; period ended 2024-09-29: 1,777.3 USD millions"
+        },
+        {
+          "index": 14,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Operating lease, right-of-use asset: period ended 2025-09-28: 9,315.7 USD millions; period ended 2024-09-29: 9,286.2 USD millions"
+        },
+        {
+          "index": 15,
+          "text": "CONSOLIDATED BALANCE SHEETS. Current assets. Goodwill: period ended 2025-09-28: 3,368.9 USD millions; period ended 2024-09-29: 3,315.7 USD millions"
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-t0025-r010",
+      "2": "0000829224-25-000114-t0025-r019",
+      "3": "0000829224-25-000114-t0025-r016",
+      "4": "0000829224-25-000114-t0025-r005",
+      "5": "0000829224-25-000114-t0025-r007",
+      "6": "0000829224-25-000114-t0025-r006",
+      "7": "0000829224-25-000114-t0025-r009",
+      "8": "0000829224-25-000114-t0025-r017",
+      "9": "0000829224-25-000114-t0025-r013",
+      "10": "0000829224-25-000114-t0025-r011",
+      "11": "0000829224-25-000114-t0025-r012",
+      "12": "0000829224-25-000114-t0025-r015",
+      "13": "0000829224-25-000114-t0025-r008",
+      "14": "0000829224-25-000114-t0025-r014",
+      "15": "0000829224-25-000114-t0025-r018"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1589,
+      "output_tokens": 635,
+      "total_tokens": 2224,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 635,
+        "prompt_tokens": 1589,
+        "total_tokens": 2224,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWK4Ki6UkzxxzOjvEdJuw6ON4M0",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"States total current assets on the consolidated balance sheet at the reporting dates.\",\"limitation\":\"Does not list individual current asset components.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Gives total assets, not current assets.\",\"limitation\":\"Not a current asset line item.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Long-term assets are not current assets.\",\"limitation\":\"Wrong asset classification.\"},\"p4\":{\"relevance\":\"highly_relevant\",\"reason\":\"Current asset component with value at 2025-09-28 and prior year.\",\"limitation\":\"Single line item only.\"},\"p5\":{\"relevance\":\"highly_relevant\",\"reason\":\"Current asset component with value at 2025-09-28 and prior year.\",\"limitation\":\"Single line item only.\"},\"p6\":{\"relevance\":\"highly_relevant\",\"reason\":\"Current asset component with value at 2025-09-28 and prior year.\",\"limitation\":\"Single line item only.\"},\"p7\":{\"relevance\":\"highly_relevant\",\"reason\":\"Current asset component with value at 2025-09-28 and prior year.\",\"limitation\":\"Single line item only.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Intangible assets are not current assets here.\",\"limitation\":\"Wrong asset category for current assets.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Property, plant and equipment is non-current.\",\"limitation\":\"Not a current asset.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Long-term investments are non-current.\",\"limitation\":\"Not a current asset.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Equity investments are not current asset components here.\",\"limitation\":\"Classification does not match current assets.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Deferred income taxes, net is not a current asset line item in this context.\",\"limitation\":\"Does not answer current asset composition.\"},\"p13\":{\"relevance\":\"highly_relevant\",\"reason\":\"Current asset component with value at 2025-09-28 and prior year.\",\"limitation\":\"Single line item only.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating lease right-of-use asset is typically non-current and not a current asset component here.\",\"limitation\":\"Not part of current assets.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Goodwill is non-current.\",\"limitation\":\"Not a current asset.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[4,5,6,7,13],\"reason\":\"These passages identify the main current asset line items and their 2025-09-28 values.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,4,5,6,7,13],\"reason\":\"Passage 1 explicitly states the consolidated balance sheets and reporting date; the item passages provide the matching date values.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "States total current assets on the consolidated balance sheet at the reporting dates.",
+          "limitation": "Does not list individual current asset components."
+        },
+        "p2": {
+          "relevance": "irrelevant",
+          "reason": "Gives total assets, not current assets.",
+          "limitation": "Not a current asset line item."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Long-term assets are not current assets.",
+          "limitation": "Wrong asset classification."
+        },
+        "p4": {
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        "p5": {
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        "p6": {
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        "p7": {
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Intangible assets are not current assets here.",
+          "limitation": "Wrong asset category for current assets."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Property, plant and equipment is non-current.",
+          "limitation": "Not a current asset."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Long-term investments are non-current.",
+          "limitation": "Not a current asset."
+        },
+        "p11": {
+          "relevance": "irrelevant",
+          "reason": "Equity investments are not current asset components here.",
+          "limitation": "Classification does not match current assets."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Deferred income taxes, net is not a current asset line item in this context.",
+          "limitation": "Does not answer current asset composition."
+        },
+        "p13": {
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Operating lease right-of-use asset is typically non-current and not a current asset component here.",
+          "limitation": "Not part of current assets."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Goodwill is non-current.",
+          "limitation": "Not a current asset."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            4,
+            5,
+            6,
+            7,
+            13
+          ],
+          "reason": "These passages identify the main current asset line items and their 2025-09-28 values."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            13
+          ],
+          "reason": "Passage 1 explicitly states the consolidated balance sheets and reporting date; the item passages provide the matching date values."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r010",
+          "relevance": "highly_relevant",
+          "reason": "States total current assets on the consolidated balance sheet at the reporting dates.",
+          "limitation": "Does not list individual current asset components."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r019",
+          "relevance": "irrelevant",
+          "reason": "Gives total assets, not current assets.",
+          "limitation": "Not a current asset line item."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r016",
+          "relevance": "irrelevant",
+          "reason": "Long-term assets are not current assets.",
+          "limitation": "Wrong asset classification."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r005",
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r007",
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r006",
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r009",
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r017",
+          "relevance": "irrelevant",
+          "reason": "Intangible assets are not current assets here.",
+          "limitation": "Wrong asset category for current assets."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r013",
+          "relevance": "irrelevant",
+          "reason": "Property, plant and equipment is non-current.",
+          "limitation": "Not a current asset."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r011",
+          "relevance": "irrelevant",
+          "reason": "Long-term investments are non-current.",
+          "limitation": "Not a current asset."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r012",
+          "relevance": "irrelevant",
+          "reason": "Equity investments are not current asset components here.",
+          "limitation": "Classification does not match current assets."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r015",
+          "relevance": "irrelevant",
+          "reason": "Deferred income taxes, net is not a current asset line item in this context.",
+          "limitation": "Does not answer current asset composition."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r008",
+          "relevance": "highly_relevant",
+          "reason": "Current asset component with value at 2025-09-28 and prior year.",
+          "limitation": "Single line item only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r014",
+          "relevance": "irrelevant",
+          "reason": "Operating lease right-of-use asset is typically non-current and not a current asset component here.",
+          "limitation": "Not part of current assets."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0025-r018",
+          "relevance": "irrelevant",
+          "reason": "Goodwill is non-current.",
+          "limitation": "Not a current asset."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "These passages identify the main current asset line items and their 2025-09-28 values.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r005",
+            "0000829224-25-000114-t0025-r007",
+            "0000829224-25-000114-t0025-r006",
+            "0000829224-25-000114-t0025-r009",
+            "0000829224-25-000114-t0025-r008"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Passage 1 explicitly states the consolidated balance sheets and reporting date; the item passages provide the matching date values.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r010",
+            "0000829224-25-000114-t0025-r005",
+            "0000829224-25-000114-t0025-r007",
+            "0000829224-25-000114-t0025-r006",
+            "0000829224-25-000114-t0025-r009",
+            "0000829224-25-000114-t0025-r008"
+          ]
+        }
+      ]
+    }
+  }
+}

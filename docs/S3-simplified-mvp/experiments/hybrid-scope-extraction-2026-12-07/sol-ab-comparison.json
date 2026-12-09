@@ -1,0 +1,330 @@
+{
+  "CAT": {
+    "Mini": {
+      "returned": 52,
+      "invalid": [],
+      "missing": [],
+      "counts": {
+        "consolidated": 5,
+        "non_consolidated": 4,
+        "not_financial_scope": 42,
+        "unknown": 1
+      },
+      "mpe": [
+        {
+          "scope_name": "Machinery, Power & Energy",
+          "scope_type": "consolidated",
+          "included_entities": [
+            "Caterpillar Inc. and its subsidiaries"
+          ],
+          "excluded_entities": [
+            "Financial Products"
+          ],
+          "source_quote": "Machinery, Power & Energy — Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+          "source_location": "html:div:192",
+          "reasoning": "Defines a reporting segment as the company and subsidiaries, explicitly excluding Financial Products."
+        },
+        {
+          "scope_name": "Machinery, Power & Energy",
+          "scope_type": "consolidated",
+          "included_entities": [
+            "Caterpillar Inc. and its subsidiaries"
+          ],
+          "excluded_entities": [
+            "Financial Products"
+          ],
+          "source_quote": "Machinery, Power & Energy (MP&E) – The company defines MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+          "source_location": "html:div:1096",
+          "reasoning": "Defines MP&E as the company and subsidiaries, explicitly excluding Financial Products."
+        },
+        {
+          "scope_name": "Machinery, Power & Energy",
+          "scope_type": "consolidated",
+          "included_entities": [
+            "Caterpillar Inc. and its subsidiaries"
+          ],
+          "excluded_entities": [
+            "Financial Products"
+          ],
+          "source_quote": "Machinery, Power & Energy – We define MP&E as it is presented in the supplemental data as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+          "source_location": "html:div:1415",
+          "reasoning": "Defines MP&E as the company and subsidiaries, excluding Financial Products."
+        },
+        {
+          "scope_name": "Machinery, Power & Energy",
+          "scope_type": "consolidated",
+          "included_entities": [
+            "Caterpillar Inc. and its subsidiaries"
+          ],
+          "excluded_entities": [
+            "Financial Products"
+          ],
+          "source_quote": "Machinery, Power & Energy (MP&E) – We define MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+          "source_location": "html:div:1748",
+          "reasoning": "Defines MP&E as the company and subsidiaries, explicitly excluding Financial Products."
+        }
+      ],
+      "usage": {
+        "completion_tokens": 4771,
+        "prompt_tokens": 4463,
+        "total_tokens": 9234,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 16.965646899974672,
+      "finish_reason": "stop",
+      "dictionary": {
+        "financial products": "Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services)."
+      },
+      "authorization_replay": [
+        null,
+        "unconfirmed_financial_scope"
+      ],
+      "replay_section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Machinery, Power & Energy"
+      ]
+    },
+    "Sol": {
+      "returned": 52,
+      "invalid": [
+        "html:div:1339",
+        "html:div:1344"
+      ],
+      "missing": [],
+      "counts": {
+        "non_consolidated": 8,
+        "not_financial_scope": 43,
+        "consolidated": 1
+      },
+      "mpe": [
+        {
+          "scope_name": "Machinery, Power & Energy",
+          "scope_type": "non_consolidated",
+          "included_entities": [
+            "Caterpillar Inc.",
+            "its subsidiaries"
+          ],
+          "excluded_entities": [
+            "Financial Products"
+          ],
+          "source_quote": "1. Machinery, Power & Energy — Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+          "source_location": "html:div:192",
+          "reasoning": "Defines a reporting component that expressly excludes Financial Products."
+        },
+        {
+          "scope_name": "Machinery, Power & Energy",
+          "scope_type": "non_consolidated",
+          "included_entities": [
+            "Caterpillar Inc.",
+            "its subsidiaries"
+          ],
+          "excluded_entities": [
+            "Financial Products"
+          ],
+          "source_quote": "Machinery, Power & Energy – We define MP&E as it is presented in the supplemental data as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+          "source_location": "html:div:1415",
+          "reasoning": "Defines the supplemental reporting component and expressly excludes Financial Products."
+        }
+      ],
+      "usage": {
+        "completion_tokens": 6667,
+        "prompt_tokens": 4463,
+        "total_tokens": 11130,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 73,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 4460,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 77.7874143999943,
+      "finish_reason": "stop",
+      "dictionary": {
+        "machinery power energy": "Machinery, Power & Energy – We define MP&E as it is presented in the supplemental data as Caterpillar Inc. and its subsidiaries, excluding Financial Products.",
+        "financial products": "Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).",
+        "machinery power energy mp e": "Machinery, Power & Energy (MP&E) – We define MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products."
+      },
+      "authorization_replay": [
+        null,
+        "different_financial_scope"
+      ],
+      "replay_section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Machinery, Power & Energy"
+      ]
+    }
+  },
+  "AAPL": {
+    "Mini": {
+      "returned": 10,
+      "invalid": [],
+      "missing": [],
+      "counts": {
+        "not_financial_scope": 9,
+        "unknown": 1
+      },
+      "mpe": [],
+      "usage": {
+        "completion_tokens": 684,
+        "prompt_tokens": 599,
+        "total_tokens": 1283,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 3.6747972999874037,
+      "finish_reason": "stop",
+      "dictionary": {}
+    },
+    "Sol": {
+      "returned": 10,
+      "invalid": [],
+      "missing": [],
+      "counts": {
+        "not_financial_scope": 9,
+        "consolidated": 1
+      },
+      "mpe": [],
+      "usage": {
+        "completion_tokens": 986,
+        "prompt_tokens": 599,
+        "total_tokens": 1585,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 94,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 12.950351099978434,
+      "finish_reason": "stop",
+      "dictionary": {}
+    }
+  },
+  "WMT": {
+    "Mini": {
+      "returned": 1,
+      "invalid": [],
+      "missing": [],
+      "counts": {
+        "not_financial_scope": 1
+      },
+      "mpe": [],
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 395,
+        "total_tokens": 602,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 2.684465199999977,
+      "finish_reason": "stop",
+      "dictionary": {}
+    },
+    "Sol": {
+      "returned": 1,
+      "invalid": [],
+      "missing": [],
+      "counts": {
+        "not_financial_scope": 1
+      },
+      "mpe": [],
+      "usage": {
+        "completion_tokens": 168,
+        "prompt_tokens": 395,
+        "total_tokens": 563,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 3.5304732999939006,
+      "finish_reason": "stop",
+      "dictionary": {}
+    }
+  },
+  "sol_ledger": [
+    [
+      "settled",
+      "{\"prompt_tokens\": 4463, \"completion_tokens\": 6667, \"total_tokens\": 11130, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"cache_write_tokens\": 4460, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 73, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}",
+      88985000,
+      246675000
+    ],
+    [
+      "settled",
+      "{\"prompt_tokens\": 599, \"completion_tokens\": 986, \"total_tokens\": 1585, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"cache_write_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 94, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}",
+      12855000,
+      155235000
+    ],
+    [
+      "settled",
+      "{\"prompt_tokens\": 395, \"completion_tokens\": 168, \"total_tokens\": 563, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"cache_write_tokens\": 0, \"audio_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 0, \"audio_tokens\": 0, \"accepted_prediction_tokens\": 0, \"rejected_prediction_tokens\": 0}}",
+      3655000,
+      151490000
+    ]
+  ]
+}

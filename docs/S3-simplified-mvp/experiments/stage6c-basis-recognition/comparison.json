@@ -1,0 +1,416 @@
+{
+  "statistics": {
+    "schema_passed": 5,
+    "basis_passed": 5,
+    "verbatim_quotes": 10
+  },
+  "usage": {
+    "calls": 5,
+    "total_tokens": 5025,
+    "input_tokens": 3812,
+    "output_tokens": 1213
+  },
+  "cases": {
+    "walmart_working_capital": {
+      "required_basis": "ending_inventory",
+      "reviewed_full_passage_role": "partial",
+      "model_assessment": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage provides only a grouped working-capital narrative and does not directly explain the change in total ending inventory for the period with matching scope."
+      },
+      "inconsistent_unsupported_citation": true,
+      "links": [
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "grouped_balance_sheet_driver",
+            "role": "partial",
+            "source_quote": "partially offset by increased inventories and receivables",
+            "limitation": "Inventory is mentioned only as one component of working capital, not as a direct explanation of ending inventory balance change.",
+            "evidence_id": "0000104169-25-000021-p0443"
+          },
+          "source_review": {
+            "evidence_id": "0000104169-25-000021-p0443",
+            "source_quote": "partially offset by increased inventories and receivables",
+            "basis": "grouped_balance_sheet_driver",
+            "period_matches": true,
+            "maximum_support": "none",
+            "reason": "The quote captures the deficit offset but drops the sales-growth factor."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "unresolved",
+            "gap_open": true,
+            "supporting_ids": [],
+            "reason": "The quote captures the deficit offset but drops the sales-growth factor."
+          }
+        }
+      ],
+      "raw_file": "walmart_working_capital.json"
+    },
+    "starbucks_cash_flow": {
+      "required_basis": "ending_inventory",
+      "reviewed_full_passage_role": "incompatible",
+      "model_assessment": {
+        "requirement_id": "R2",
+        "status": "partial",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "Provides a direct explanation for the inventory change, but it is a cash-flow movement and not a matching-period ending inventory balance disclosure."
+      },
+      "inconsistent_unsupported_citation": false,
+      "links": [
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "partial",
+            "source_quote": "a net increase of $451.2 million in inventories",
+            "limitation": "Describes operating cash flow movement, not ending inventory balance.",
+            "evidence_id": "0000829224-25-000114-p0487"
+          },
+          "source_review": {
+            "evidence_id": "0000829224-25-000114-p0487",
+            "source_quote": "a net increase of $451.2 million in inventories",
+            "basis": "operating_cash_flow_movement",
+            "period_matches": true,
+            "maximum_support": "none",
+            "reason": "Operating cash flow adjustment does not establish ending inventory causation."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "incompatible",
+            "gap_open": true,
+            "supporting_ids": [],
+            "reason": "Operating cash flow adjustment does not establish ending inventory causation."
+          }
+        }
+      ],
+      "raw_file": "starbucks_cash_flow.json"
+    },
+    "starbucks_policy": {
+      "required_basis": "ending_inventory",
+      "reviewed_full_passage_role": "context",
+      "model_assessment": {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "The passage provides inventory policy and reserve balances, but no management explanation for the change in ending inventory balance during the period."
+      },
+      "inconsistent_unsupported_citation": true,
+      "links": [
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "inventory_policy",
+            "role": "partial",
+            "source_quote": "Inventories are stated at the lower of cost",
+            "limitation": "Policy and reserve disclosure only; no direct explanation of inventory balance change.",
+            "evidence_id": "0000829224-25-000114-p0648"
+          },
+          "source_review": {
+            "evidence_id": "0000829224-25-000114-p0648",
+            "source_quote": "Inventories are stated at the lower of cost",
+            "basis": "inventory_policy",
+            "period_matches": true,
+            "maximum_support": "none",
+            "reason": "Inventory measurement policy says nothing about causes of the period change."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "context",
+            "gap_open": true,
+            "supporting_ids": [],
+            "reason": "Inventory measurement policy says nothing about causes of the period change."
+          }
+        }
+      ],
+      "raw_file": "starbucks_policy.json"
+    },
+    "same_passage_ocf": {
+      "required_basis": "operating_cash_flow_movement",
+      "reviewed_full_passage_role": "direct",
+      "model_assessment": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "Management explicitly explains the operating cash flow change with primary drivers and partial offsets."
+      },
+      "inconsistent_unsupported_citation": false,
+      "links": [
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "The change was primarily due to the decrease in net earnings",
+            "limitation": "Covers the stated driver of the cash flow change only; other drivers/offsets are in the same passage.",
+            "evidence_id": "0000829224-25-000114-p0487"
+          },
+          "source_review": {
+            "evidence_id": "0000829224-25-000114-p0487",
+            "source_quote": "The change was primarily due to the decrease in net earnings",
+            "basis": "operating_cash_flow_movement",
+            "period_matches": true,
+            "maximum_support": "partial",
+            "reason": "One genuine cash flow driver, other drivers and offsets omitted."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "partial",
+            "gap_open": true,
+            "supporting_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "One genuine cash flow driver, other drivers and offsets omitted."
+          }
+        },
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "These impacts were partially offset by",
+            "limitation": "Introduces the offsets but does not specify them in this short quote.",
+            "evidence_id": "0000829224-25-000114-p0487"
+          },
+          "source_review": {
+            "evidence_id": "0000829224-25-000114-p0487",
+            "source_quote": "These impacts were partially offset by",
+            "basis": "operating_cash_flow_movement",
+            "period_matches": true,
+            "maximum_support": "none",
+            "reason": "The offset introducer contains no factor."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "unresolved",
+            "gap_open": true,
+            "supporting_ids": [],
+            "reason": "The offset introducer contains no factor."
+          }
+        },
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "partial",
+            "source_quote": "a net increase of $451.2 million in inventories",
+            "limitation": "One driver of the operating cash flow change; quote omits the broader explanation and offsets.",
+            "evidence_id": "0000829224-25-000114-p0487"
+          },
+          "source_review": {
+            "evidence_id": "0000829224-25-000114-p0487",
+            "source_quote": "a net increase of $451.2 million in inventories",
+            "basis": "operating_cash_flow_movement",
+            "period_matches": true,
+            "maximum_support": "partial",
+            "reason": "This amount is an additional stated cash flow driver, not the full explanation."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "partial",
+            "gap_open": true,
+            "supporting_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "This amount is an additional stated cash flow driver, not the full explanation."
+          }
+        }
+      ],
+      "raw_file": "same_passage_ocf.json"
+    },
+    "costco_net_sales": {
+      "required_basis": "net_sales",
+      "reviewed_full_passage_role": "direct",
+      "model_assessment": {
+        "requirement_id": "R2",
+        "status": "supported",
+        "evidence_indices": [
+          1
+        ],
+        "reason": "Management attributes the FY2025 net sales increase to higher comparable sales, driven by shopping frequency and average ticket, plus sales from 24 net new warehouses."
+      },
+      "inconsistent_unsupported_citation": false,
+      "links": [
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Net sales increased $20,287 or 8% during 2025.",
+            "limitation": "States the change in net sales but not the full causal detail.",
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES"
+          },
+          "source_review": {
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES",
+            "source_quote": "Net sales increased $20,287 or 8% during 2025.",
+            "basis": "net_sales",
+            "period_matches": true,
+            "maximum_support": "none",
+            "reason": "The sales increase alone provides no cause."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "unresolved",
+            "gap_open": true,
+            "supporting_ids": [],
+            "reason": "The sales increase alone provides no cause."
+          }
+        },
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%.",
+            "limitation": "Gives one main cause; broader drivers are in adjacent text.",
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES"
+          },
+          "source_review": {
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES",
+            "source_quote": "The improvement was primarily attributable to an increase in comparable sales of $14,788 or 6%.",
+            "basis": "net_sales",
+            "period_matches": true,
+            "maximum_support": "partial",
+            "reason": "Comparable sales explain one component of the overall increase."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "partial",
+            "gap_open": true,
+            "supporting_ids": [
+              "COST-FY2025-ITEM7-NET-SALES"
+            ],
+            "reason": "Comparable sales explain one component of the overall increase."
+          }
+        },
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "increases of 5% in shopping frequency and approximately 1% in average ticket",
+            "limitation": "These are sub-drivers of comparable sales, not the entire company-wide explanation.",
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES"
+          },
+          "source_review": {
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES",
+            "source_quote": "increases of 5% in shopping frequency and approximately 1% in average ticket",
+            "basis": "net_sales",
+            "period_matches": true,
+            "maximum_support": "partial",
+            "reason": "Frequency and average ticket are subdrivers of comparable sales."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "partial",
+            "gap_open": true,
+            "supporting_ids": [
+              "COST-FY2025-ITEM7-NET-SALES"
+            ],
+            "reason": "Frequency and average ticket are subdrivers of comparable sales."
+          }
+        },
+        {
+          "model_link": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "driven by sales at the 24 net new warehouses",
+            "limitation": "This is the remaining cause of the net sales increase.",
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES"
+          },
+          "source_review": {
+            "evidence_id": "COST-FY2025-ITEM7-NET-SALES",
+            "source_quote": "driven by sales at the 24 net new warehouses",
+            "basis": "net_sales",
+            "period_matches": true,
+            "maximum_support": "partial",
+            "reason": "Sales at new warehouses explain the remaining increase."
+          },
+          "verbatim": true,
+          "without_review": {
+            "status": "unresolved",
+            "reason": "Source basis needs review",
+            "gap_open": true
+          },
+          "with_review": {
+            "status": "partial",
+            "gap_open": true,
+            "supporting_ids": [
+              "COST-FY2025-ITEM7-NET-SALES"
+            ],
+            "reason": "Sales at new warehouses explain the remaining increase."
+          }
+        }
+      ],
+      "raw_file": "costco_net_sales.json"
+    }
+  },
+  "review_status": "Independent of model output labels; adjudicated by the same assistant against source, provisional"
+}

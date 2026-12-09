@@ -1,0 +1,62 @@
+{
+  "id": "chatcmpl-EsJp4DvVNxozLTPP4guq5uS5PQbR7",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"definitions\": [\n    {\n      \"scope_name\": \"Financial Products\",\n      \"scope_type\": \"unknown\",\n      \"included_entities\": [\n        \"Caterpillar Financial Services Corporation (Cat Financial)\",\n        \"Caterpillar Insurance Holdings Inc. (Insurance Services)\"\n      ],\n      \"excluded_entities\": [],\n      \"source_quote\": \"Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).\",\n      \"candidate_id\": \"c2\",\n      \"reasoning\": \"The definition names two primary entities but does not state whether Financial Products is reported on a consolidated basis or identify any excluded entities.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": [],
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "parsed": {
+          "definitions": [
+            {
+              "scope_name": "Financial Products",
+              "scope_type": "unknown",
+              "included_entities": [
+                "Caterpillar Financial Services Corporation (Cat Financial)",
+                "Caterpillar Insurance Holdings Inc. (Insurance Services)"
+              ],
+              "excluded_entities": [],
+              "source_quote": "Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services).",
+              "candidate_id": "c2",
+              "reasoning": "The definition names two primary entities but does not state whether Financial Products is reported on a consolidated basis or identify any excluded entities."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "created": 1796614618,
+  "model": "gpt-6.2-sol",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 157,
+    "prompt_tokens": 440,
+    "total_tokens": 597,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "elapsed_seconds": 4.5446242000034545
+}

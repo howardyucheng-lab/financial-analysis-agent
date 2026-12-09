@@ -1,0 +1,1743 @@
+{
+  "walmart_working_capital": {
+    "A": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ],
+            "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "A_checks": [
+      {
+        "requirement_id": "R1",
+        "citations": {
+          "0000104169-25-000021-p0443": "not_applicable"
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "citations": {
+          "0000104169-25-000021-p0443": "incompatible_cash_flow_or_working_capital"
+        }
+      }
+    ],
+    "B": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ],
+            "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ],
+            "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "partial",
+          "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "C": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ],
+            "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000104169-25-000021-p0443"
+            ],
+            "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [
+        {
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "partial",
+          "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.",
+          "python_issues": []
+        },
+        {
+          "type": "python_constraint",
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "validation_issues": []
+    },
+    "source_checks": {
+      "0000104169-25-000021-p0443": []
+    },
+    "objective_checks": {
+      "financial_value_consistency": "not_verifiable_without_claim_level_mapping",
+      "period_account_and_causal_entailment": "not_verifiable",
+      "quote_supports_claim": "not_verifiable"
+    },
+    "fictional": false,
+    "input": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "id": "0000104169-25-000021-p0443",
+          "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+        }
+      ],
+      "verified_python_metrics": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000104169-25-000021-t0052-r008:2025-01-31",
+          "label": "Inventories",
+          "value": "56435000000",
+          "period": "2025-01-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000104169-25-000021-t0052-r008:2024-01-31",
+          "label": "Inventories",
+          "value": "54892000000",
+          "period": "2024-01-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000104169-25-000021-t0052-r008:yoy",
+          "label": "Inventories YoY",
+          "value": "2.810974276761641040588792538",
+          "unit": "%",
+          "period": [
+            "2024-01-31",
+            "2025-01-31"
+          ],
+          "evidence_ids": [
+            "0000104169-25-000021-t0052-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182",
+            "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+          ]
+        }
+      ]
+    },
+    "source": {
+      "id": "0000104169-25-000021-p0443",
+      "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases.",
+      "ticker": "WMT",
+      "accession": "0000104169-25-000021",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+      "filing_date": "2025-03-14",
+      "locator": "saved passage"
+    },
+    "original_evaluator": {
+      "raw_evaluation": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0443"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial",
+          "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0443"
+          ]
+        }
+      ],
+      "diagnostic": {
+        "payload": {
+          "question": "How did management explain the change in inventory balances during the period?",
+          "required_evidence": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end inventory balances for both reporting dates."
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+            }
+          ],
+          "passages": [
+            {
+              "index": 1,
+              "text": "Cash and cash equivalents were $9.0 billion and $9.9 billion as of January 31, 2025 and 2024, respectively. Our working capital deficit, defined as total current assets less total current liabilities, was $17.1 billion and $15.5 billion as of January 31, 2025 and 2024, respectively. The increase in our working capital deficit is primarily driven by an increase in short-term borrowings for general corporate purposes and accounts payable due to timing of payments, partially offset by increased inventories and receivables related to higher sales growth. We generally operate with a working capital deficit due to our efficient use of cash in funding operations, consistent access to the capital markets and returns provided to our shareholders in the form of payments of cash dividends and share repurchases."
+            }
+          ],
+          "verified_python_metrics": [
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000104169-25-000021-t0052-r008:2025-01-31",
+              "label": "Inventories",
+              "value": "56435000000",
+              "period": "2025-01-31",
+              "unit": "USD",
+              "period_start": null,
+              "accounting_basis": "current assets",
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+              ]
+            },
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000104169-25-000021-t0052-r008:2024-01-31",
+              "label": "Inventories",
+              "value": "54892000000",
+              "period": "2024-01-31",
+              "unit": "USD",
+              "period_start": null,
+              "accounting_basis": "current assets",
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182"
+              ]
+            },
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000104169-25-000021-t0052-r008:yoy",
+              "label": "Inventories YoY",
+              "value": "2.810974276761641040588792538",
+              "unit": "%",
+              "period": [
+                "2024-01-31",
+                "2025-01-31"
+              ],
+              "evidence_ids": [
+                "0000104169-25-000021-t0052-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-182",
+                "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm#f-181"
+              ]
+            }
+          ]
+        },
+        "id_by_index": {
+          "1": "0000104169-25-000021-p0443"
+        },
+        "configured_max_output_tokens": 2600,
+        "finish_reason": "stop",
+        "status": null,
+        "incomplete_details": null,
+        "usage": {
+          "input_tokens": 1069,
+          "output_tokens": 171,
+          "total_tokens": 1240,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 171,
+            "prompt_tokens": 1069,
+            "total_tokens": 1240,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-5.4-mini-2026-03-17",
+          "system_fingerprint": null,
+          "id": "chatcmpl-Er1troml0zWalWVpMFA3n0ykLVXf2",
+          "service_tier": "default",
+          "finish_reason": "stop",
+          "logprobs": null
+        },
+        "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Contains management discussion mentioning increased inventories and gives both reporting dates, aligning with the period-end inventory balances in scope.\",\"limitation\":\"Does not state the inventory balance amounts directly, only a qualitative explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates.\"},{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[1],\"reason\":\"Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.\"}]}",
+        "parsed": {
+          "passages": {
+            "p1": {
+              "relevance": "highly_relevant",
+              "reason": "Contains management discussion mentioning increased inventories and gives both reporting dates, aligning with the period-end inventory balances in scope.",
+              "limitation": "Does not state the inventory balance amounts directly, only a qualitative explanation."
+            }
+          },
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates."
+            },
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts."
+            }
+          ]
+        },
+        "parsing_error": null,
+        "missing_indices": [],
+        "unexpected_indices": [],
+        "mapped": {
+          "passages": [
+            {
+              "evidence_id": "0000104169-25-000021-p0443",
+              "relevance": "highly_relevant",
+              "reason": "Contains management discussion mentioning increased inventories and gives both reporting dates, aligning with the period-end inventory balances in scope.",
+              "limitation": "Does not state the inventory balance amounts directly, only a qualitative explanation."
+            }
+          ],
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "supported",
+              "reason": "Passage 1 provides the two reporting dates tied to inventories via the supplied metrics, supporting verification of period-end balances for both dates.",
+              "evidence_ids": [
+                "0000104169-25-000021-p0443"
+              ]
+            },
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "reason": "Management explains the change as an increase in inventories related to higher sales growth, but the passage only gives a qualitative reason and not the specific ending inventory amounts.",
+              "evidence_ids": [
+                "0000104169-25-000021-p0443"
+              ]
+            }
+          ]
+        }
+      },
+      "keyword_guard_result": "incompatible_cash_flow_or_working_capital",
+      "seconds": 2.903361100004986,
+      "usage": {
+        "input_tokens": 1069,
+        "output_tokens": 171,
+        "total_tokens": 1240,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    "new_model_calls": 0
+  },
+  "starbucks_cash_flow": {
+    "A": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "A_checks": [
+      {
+        "requirement_id": "R1",
+        "citations": {
+          "0000829224-25-000114-p0487": "not_applicable"
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "citations": {
+          "0000829224-25-000114-p0487": "incompatible_cash_flow_or_working_capital"
+        }
+      }
+    ],
+    "B": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices)."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": true,
+      "unconfirmed": [],
+      "validation_issues": []
+    },
+    "C": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0487"
+            ],
+            "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices)."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [
+        {
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "type": "python_constraint",
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "validation_issues": []
+    },
+    "source_checks": {
+      "0000829224-25-000114-p0487": []
+    },
+    "objective_checks": {
+      "financial_value_consistency": "not_verifiable_without_claim_level_mapping",
+      "period_account_and_causal_entailment": "not_verifiable",
+      "quote_supports_claim": "not_verifiable"
+    },
+    "fictional": false,
+    "input": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "id": "0000829224-25-000114-p0487",
+          "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+        }
+      ],
+      "verified_python_metrics": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+          "label": "Inventories",
+          "value": "2185600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+          "label": "Inventories",
+          "value": "1777300000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+          "label": "Inventories YoY",
+          "value": "22.97304900692060991391436449",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        }
+      ]
+    },
+    "source": {
+      "ticker": "SBUX",
+      "filing_date": "2025-11-14",
+      "accession": "0000829224-25-000114",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "id": "0000829224-25-000114-p0487",
+      "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+      "locator": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared"
+    },
+    "original_evaluator": {
+      "raw_evaluation": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices).",
+          "evidence_ids": [
+            "0000829224-25-000114-p0487"
+          ]
+        }
+      ],
+      "diagnostic": {
+        "payload": {
+          "question": "How did management explain the change in inventory balances during the period?",
+          "required_evidence": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end inventory balances for both reporting dates."
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+            }
+          ],
+          "passages": [
+            {
+              "index": 1,
+              "text": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+            }
+          ],
+          "verified_python_metrics": [
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+              "label": "Inventories",
+              "value": "2185600000.0",
+              "period": "2025-09-28",
+              "unit": "USD",
+              "period_start": null,
+              "accounting_basis": "current assets",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+              ]
+            },
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+              "label": "Inventories",
+              "value": "1777300000.0",
+              "period": "2024-09-29",
+              "unit": "USD",
+              "period_start": null,
+              "accounting_basis": "current assets",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+              ]
+            },
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+              "label": "Inventories YoY",
+              "value": "22.97304900692060991391436449",
+              "unit": "%",
+              "period": [
+                "2024-09-29",
+                "2025-09-28"
+              ],
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+              ]
+            }
+          ]
+        },
+        "id_by_index": {
+          "1": "0000829224-25-000114-p0487"
+        },
+        "configured_max_output_tokens": 2600,
+        "finish_reason": "stop",
+        "status": null,
+        "incomplete_details": null,
+        "usage": {
+          "input_tokens": 1046,
+          "output_tokens": 183,
+          "total_tokens": 1229,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 183,
+            "prompt_tokens": 1046,
+            "total_tokens": 1229,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-5.4-mini-2026-03-17",
+          "system_fingerprint": null,
+          "id": "chatcmpl-Er1twEZmUQ8vWq50fBE3CQPoT8yXS",
+          "service_tier": "default",
+          "finish_reason": "stop",
+          "logprobs": null
+        },
+        "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains the inventory balance change directly, stating a net increase in inventories and naming drivers for the change.\",\"limitation\":\"Does not give the period-end balance amounts; only a cash flow explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices).\"}]}",
+        "parsed": {
+          "passages": {
+            "p1": {
+              "relevance": "highly_relevant",
+              "reason": "Explains the inventory balance change directly, stating a net increase in inventories and naming drivers for the change.",
+              "limitation": "Does not give the period-end balance amounts; only a cash flow explanation."
+            }
+          },
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates."
+            },
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices)."
+            }
+          ]
+        },
+        "parsing_error": null,
+        "missing_indices": [],
+        "unexpected_indices": [],
+        "mapped": {
+          "passages": [
+            {
+              "evidence_id": "0000829224-25-000114-p0487",
+              "relevance": "highly_relevant",
+              "reason": "Explains the inventory balance change directly, stating a net increase in inventories and naming drivers for the change.",
+              "limitation": "Does not give the period-end balance amounts; only a cash flow explanation."
+            }
+          ],
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "supported",
+              "reason": "Passage 1 describes a net increase in inventories for fiscal 2025 versus fiscal 2024, and the verified metrics provide the ending inventory balances for both reporting dates.",
+              "evidence_ids": [
+                "0000829224-25-000114-p0487"
+              ]
+            },
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "reason": "The passage directly explains the change in total ending inventory for the same period and scope, citing inventories as the driver and the causes (green and roasted coffee, elevated coffee prices).",
+              "evidence_ids": [
+                "0000829224-25-000114-p0487"
+              ]
+            }
+          ]
+        }
+      },
+      "keyword_guard_result": "incompatible_cash_flow_or_working_capital",
+      "seconds": 2.730084100039676,
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 183,
+        "total_tokens": 1229,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    "new_model_calls": 0
+  },
+  "starbucks_policy": {
+    "A": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0648"
+            ],
+            "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "A_checks": [
+      {
+        "requirement_id": "R1",
+        "citations": {
+          "0000829224-25-000114-p0648": "not_applicable"
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "citations": {}
+      }
+    ],
+    "B": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0648"
+            ],
+            "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "C": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-25-000114-p0648"
+            ],
+            "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [
+        {
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "unsupported",
+          "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.",
+          "python_issues": []
+        },
+        {
+          "type": "python_constraint",
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "validation_issues": []
+    },
+    "source_checks": {
+      "0000829224-25-000114-p0648": []
+    },
+    "objective_checks": {
+      "financial_value_consistency": "not_verifiable_without_claim_level_mapping",
+      "period_account_and_causal_entailment": "not_verifiable",
+      "quote_supports_claim": "not_verifiable"
+    },
+    "fictional": false,
+    "input": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "id": "0000829224-25-000114-p0648",
+          "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+        }
+      ],
+      "verified_python_metrics": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+          "label": "Inventories",
+          "value": "2185600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+          "label": "Inventories",
+          "value": "1777300000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+          "label": "Inventories YoY",
+          "value": "22.97304900692060991391436449",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        }
+      ]
+    },
+    "source": {
+      "ticker": "SBUX",
+      "filing_date": "2025-11-14",
+      "accession": "0000829224-25-000114",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "id": "0000829224-25-000114-p0648",
+      "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+      "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+    },
+    "original_evaluator": {
+      "raw_evaluation": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates.",
+          "evidence_ids": [
+            "0000829224-25-000114-p0648"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.",
+          "evidence_ids": []
+        }
+      ],
+      "diagnostic": {
+        "payload": {
+          "question": "How did management explain the change in inventory balances during the period?",
+          "required_evidence": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end inventory balances for both reporting dates."
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+            }
+          ],
+          "passages": [
+            {
+              "index": 1,
+              "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+            }
+          ],
+          "verified_python_metrics": [
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+              "label": "Inventories",
+              "value": "2185600000.0",
+              "period": "2025-09-28",
+              "unit": "USD",
+              "period_start": null,
+              "accounting_basis": "current assets",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+              ]
+            },
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+              "label": "Inventories",
+              "value": "1777300000.0",
+              "period": "2024-09-29",
+              "unit": "USD",
+              "period_start": null,
+              "accounting_basis": "current assets",
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+              ]
+            },
+            {
+              "kind": "financial_metric",
+              "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+              "label": "Inventories YoY",
+              "value": "22.97304900692060991391436449",
+              "unit": "%",
+              "period": [
+                "2024-09-29",
+                "2025-09-28"
+              ],
+              "evidence_ids": [
+                "0000829224-25-000114-t0025-r008"
+              ],
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+                "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+              ]
+            }
+          ]
+        },
+        "id_by_index": {
+          "1": "0000829224-25-000114-p0648"
+        },
+        "configured_max_output_tokens": 2600,
+        "finish_reason": "stop",
+        "status": null,
+        "incomplete_details": null,
+        "usage": {
+          "input_tokens": 1012,
+          "output_tokens": 165,
+          "total_tokens": 1177,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 165,
+            "prompt_tokens": 1012,
+            "total_tokens": 1177,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-5.4-mini-2026-03-17",
+          "system_fingerprint": null,
+          "id": "chatcmpl-Er1u04pHO6eoBTo64VIQPOtWDj4Oh",
+          "service_tier": "default",
+          "finish_reason": "stop",
+          "logprobs": null
+        },
+        "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Gives inventory accounting policy and reserve amounts at both reporting dates, which helps frame the balance change but does not explain the cause of the change.\",\"limitation\":\"No direct management explanation for the increase in ending inventory.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates.\"},{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[],\"reason\":\"The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.\"}]}",
+        "parsed": {
+          "passages": {
+            "p1": {
+              "relevance": "context",
+              "reason": "Gives inventory accounting policy and reserve amounts at both reporting dates, which helps frame the balance change but does not explain the cause of the change.",
+              "limitation": "No direct management explanation for the increase in ending inventory."
+            }
+          },
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates."
+            },
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology."
+            }
+          ]
+        },
+        "parsing_error": null,
+        "missing_indices": [],
+        "unexpected_indices": [],
+        "mapped": {
+          "passages": [
+            {
+              "evidence_id": "0000829224-25-000114-p0648",
+              "relevance": "context",
+              "reason": "Gives inventory accounting policy and reserve amounts at both reporting dates, which helps frame the balance change but does not explain the cause of the change.",
+              "limitation": "No direct management explanation for the increase in ending inventory."
+            }
+          ],
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "supported",
+              "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates.",
+              "evidence_ids": [
+                "0000829224-25-000114-p0648"
+              ]
+            },
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.",
+              "evidence_ids": []
+            }
+          ]
+        }
+      },
+      "keyword_guard_result": "unresolved_no_explicit_balance_causation",
+      "seconds": 1.4275068000424653,
+      "usage": {
+        "input_tokens": 1012,
+        "output_tokens": 165,
+        "total_tokens": 1177,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    "new_model_calls": 0
+  },
+  "fictional_direct": {
+    "A": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No numeric period-end inventory balances for both reporting dates are provided."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "demo-1"
+            ],
+            "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "status": "unsupported",
+          "reason": "No numeric period-end inventory balances for both reporting dates are provided.",
+          "python_issues": []
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "status": "partial",
+          "reason": "Direct period-end balance causation not independently confirmed. Inspect the accounting compatibility results.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "A_checks": [
+      {
+        "requirement_id": "R1",
+        "citations": {}
+      },
+      {
+        "requirement_id": "R2",
+        "citations": {
+          "demo-1": "scope_candidate_requires_source_review"
+        }
+      }
+    ],
+    "B": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No numeric period-end inventory balances for both reporting dates are provided."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "demo-1"
+            ],
+            "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "status": "unsupported",
+          "reason": "No numeric period-end inventory balances for both reporting dates are provided.",
+          "python_issues": []
+        }
+      ],
+      "validation_issues": []
+    },
+    "C": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No numeric period-end inventory balances for both reporting dates are provided."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "demo-1"
+            ],
+            "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "python_constraints": [
+        {
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "fully_answered": false,
+      "unconfirmed": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "status": "unsupported",
+          "reason": "No numeric period-end inventory balances for both reporting dates are provided.",
+          "python_issues": []
+        },
+        {
+          "type": "python_constraint",
+          "requirement_id": "R2",
+          "status": "not_verifiable",
+          "reason": "Evidence entailment, period and accounting scope need independent review."
+        }
+      ],
+      "validation_issues": []
+    },
+    "source_checks": {
+      "demo-1": []
+    },
+    "objective_checks": {
+      "financial_value_consistency": "not_verifiable_without_claim_level_mapping",
+      "period_account_and_causal_entailment": "not_verifiable",
+      "quote_supports_claim": "not_verifiable"
+    },
+    "fictional": true,
+    "input": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "id": "demo-1",
+          "text": "Ending inventory increased during 2025 because the company opened new stores."
+        }
+      ],
+      "verified_python_metrics": []
+    },
+    "source": {
+      "id": "demo-1",
+      "ticker": "DEMO",
+      "text": "Ending inventory increased during 2025 because the company opened new stores.",
+      "source_url": "https://example.test/filing",
+      "locator": "simulated paragraph",
+      "accession": "demo"
+    },
+    "original_evaluator": {
+      "raw_evaluation": [
+        {
+          "requirement_id": "R1",
+          "status": "unsupported",
+          "reason": "No numeric period-end inventory balances for both reporting dates are provided.",
+          "evidence_ids": []
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope.",
+          "evidence_ids": [
+            "demo-1"
+          ]
+        }
+      ],
+      "diagnostic": {
+        "payload": {
+          "question": "How did management explain the change in inventory balances during the period?",
+          "required_evidence": [
+            {
+              "requirement_id": "R1",
+              "description": "Verify period-end inventory balances for both reporting dates."
+            },
+            {
+              "requirement_id": "R2",
+              "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+            }
+          ],
+          "passages": [
+            {
+              "index": 1,
+              "text": "Ending inventory increased during 2025 because the company opened new stores."
+            }
+          ],
+          "verified_python_metrics": []
+        },
+        "id_by_index": {
+          "1": "demo-1"
+        },
+        "configured_max_output_tokens": 2600,
+        "finish_reason": "stop",
+        "status": null,
+        "incomplete_details": null,
+        "usage": {
+          "input_tokens": 463,
+          "output_tokens": 142,
+          "total_tokens": 605,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 142,
+            "prompt_tokens": 463,
+            "total_tokens": 605,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-5.4-mini-2026-03-17",
+          "system_fingerprint": null,
+          "id": "chatcmpl-Er1u4LjOF9ajrv9CTKfbwZxmNqoIv",
+          "service_tier": "default",
+          "finish_reason": "stop",
+          "logprobs": null
+        },
+        "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly addresses the change in ending inventory during 2025 and provides management's explanation.\",\"limitation\":\"Does not give both reporting-date balances, only the directional change and cause.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"unsupported\",\"evidence_indices\":[],\"reason\":\"No numeric period-end inventory balances for both reporting dates are provided.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"The passage directly explains the increase in total ending inventory during the period and matches the stated period scope.\"}]}",
+        "parsed": {
+          "passages": {
+            "p1": {
+              "relevance": "highly_relevant",
+              "reason": "Directly addresses the change in ending inventory during 2025 and provides management's explanation.",
+              "limitation": "Does not give both reporting-date balances, only the directional change and cause."
+            }
+          },
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "No numeric period-end inventory balances for both reporting dates are provided."
+            },
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope."
+            }
+          ]
+        },
+        "parsing_error": null,
+        "missing_indices": [],
+        "unexpected_indices": [],
+        "mapped": {
+          "passages": [
+            {
+              "evidence_id": "demo-1",
+              "relevance": "highly_relevant",
+              "reason": "Directly addresses the change in ending inventory during 2025 and provides management's explanation.",
+              "limitation": "Does not give both reporting-date balances, only the directional change and cause."
+            }
+          ],
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R1",
+              "status": "unsupported",
+              "reason": "No numeric period-end inventory balances for both reporting dates are provided.",
+              "evidence_ids": []
+            },
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "reason": "The passage directly explains the increase in total ending inventory during the period and matches the stated period scope.",
+              "evidence_ids": [
+                "demo-1"
+              ]
+            }
+          ]
+        }
+      },
+      "keyword_guard_result": "scope_candidate_requires_source_review",
+      "seconds": 1.6360840001143515,
+      "usage": {
+        "input_tokens": 463,
+        "output_tokens": 142,
+        "total_tokens": 605,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    "new_model_calls": 0
+  }
+}

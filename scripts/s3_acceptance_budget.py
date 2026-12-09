@@ -88,7 +88,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--ledger",type=Path,required=True)
     parser.add_argument("--stage",required=True)
-    parser.add_argument("target",choices=("mvp","one-click"))
+    parser.add_argument("target",choices=("mvp","graph","one-click"))
     parser.add_argument("args",nargs=argparse.REMAINDER)
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
@@ -97,19 +97,27 @@ def main():
         def send(self,request,**kwargs):
             return gated_send(httpx.Client.send,ledger,args.stage,self,request,**kwargs)
     def child(command,**kwargs):
-        expected=root/"scripts/run_s3_mvp.py"
+        expected=root/"scripts/run_s3_graph.py"
         if Path(command[1]).resolve()!=expected:
             raise BudgetStop("Unexpected child command")
         return original_run([sys.executable,str(Path(__file__).resolve()),"--ledger",str(args.ledger.resolve()),
-                             "--stage",args.stage,"mvp",*command[2:]],**kwargs)
+                             "--stage",args.stage,"graph",*command[2:]],**kwargs)
     original_run=subprocess.run
-    entry=root/"scripts"/("run_s3_mvp.py" if args.target=="mvp" else "run_s3_one_click.py")
+    entry=root/"scripts"/{"mvp":"run_s3_mvp.py","graph":"run_s3_graph.py","one-click":"run_s3_one_click.py"}[args.target]
     sys.argv=[str(entry),*args.args]
     sys.path.insert(0,str(entry.parent))
     try:
         if args.target=="one-click":
             with patch.object(subprocess,"run",child):
                 runpy.run_path(str(entry),run_name="__main__")
+        elif args.target=="graph":
+            import run_s3_graph
+            import run_s3_mvp as engine
+            sdk,chat=engine.OpenAI,engine.ChatOpenAI
+            with MeteredClient(timeout=90,follow_redirects=False) as transport, patch.object(
+                engine,"OpenAI",lambda **kw:sdk(http_client=transport,**kw)
+            ), patch.object(engine,"ChatOpenAI",lambda **kw:chat(http_client=transport,**kw)):
+                run_s3_graph.main()
         else:
             main=runpy.run_path(str(entry))["main"]
             scope=main.__globals__

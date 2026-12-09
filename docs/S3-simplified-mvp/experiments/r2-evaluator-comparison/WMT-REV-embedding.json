@@ -1,0 +1,427 @@
+{
+  "status": "completed",
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify comparable consolidated revenue values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-p0410"
+          ],
+          "reason": "Passage 1 provides consolidated revenue changes for both fiscal 2025 and 2024, satisfying the comparable revenue requirement."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000104169-25-000021-p0410",
+            "0000104169-25-000021-p0432"
+          ],
+          "reason": "Passage 1 explains the main revenue drivers (sales growth, currency effects, membership income), and passage 6 adds detail on membership and other income growth and an offset from a promotional offering."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "r2": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "reason": "Passage 1 explains the main revenue drivers (sales growth, currency effects, membership income), and passage 6 adds detail on membership and other income growth and an offset from a promotional offering.",
+    "evidence_ids": [
+      "0000104169-25-000021-p0410",
+      "0000104169-25-000021-p0432"
+    ]
+  },
+  "cited_provisional_labels": {
+    "0000104169-25-000021-p0410": "direct",
+    "0000104169-25-000021-p0432": "partial"
+  },
+  "selected_ids": [
+    "0000104169-25-000021-p0410",
+    "0000104169-25-000021-p0425",
+    "0000104169-25-000021-p0794",
+    "0000104169-25-000021-p0420",
+    "0000104169-25-000021-p0422",
+    "0000104169-25-000021-p0432",
+    "0000104169-25-000021-p0421",
+    "0000104169-25-000021-p0412",
+    "0000104169-25-000021-p0386",
+    "0000104169-25-000021-p0806",
+    "0000104169-25-000021-p0411",
+    "0000104169-25-000021-p0092",
+    "0000104169-25-000021-p0427",
+    "0000104169-25-000021-p0385",
+    "0000104169-25-000021-p0435"
+  ],
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in revenue during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Our total revenues increased $32.9 billion or 5.1% and $36.8 billion or 6.0% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. These increases in revenues were primarily due to increases in net sales, which increased $31.9 billion or 5.0% and $36.8 billion or 6.1% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases were primarily due to strong positive comparable sales across our U.S. segments and international markets, driven primarily by growth in transactions and unit volumes, which included strength in eCommerce as well as strong sales in grocery, and health and wellness. Net sales were negatively impacted by $3.2 billion and positively impacted by $3.0 billion of fluctuations in currency exchange rates during fiscal 2025 and 2024, respectively. Membership and other income increased $1.0 billion and $0.1 billion for fiscal 2025 and fiscal 2024, primarily driven by growth in membership fee income globally."
+        },
+        {
+          "index": 2,
+          "text": "Gross profit rate increased 20 basis points for both fiscal 2025 and 2024 when compared to the previous fiscal year. For fiscal 2025, the increase was primarily due to improved eCommerce margin and business mix changes, partially offset by ongoing channel and format mix changes. For fiscal 2024, the increase was primarily driven by supply chain efficiencies partially offset by ongoing channel and format mix shifts."
+        },
+        {
+          "index": 3,
+          "text": "Note 12. Segments and Disaggregated Revenue"
+        },
+        {
+          "index": 4,
+          "text": "Gross profit rate increased 47 and 20 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase in fiscal 2025 gross profit rate was primarily driven by managing prices aligned to our competitive historic price gaps and growth in higher margin businesses, partially offset by mix shifts into lower margin merchandise categories. The increase in fiscal 2024 gross profit rate was primarily due to managing prices aligned to our competitive historic price gaps and lapping higher net markdowns incurred in the prior year, partially offset by product mix shifts into lower margin categories."
+        },
+        {
+          "index": 5,
+          "text": "As a result of the factors discussed above, segment operating income increased $1.7 billion and $1.5 billion for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        },
+        {
+          "index": 6,
+          "text": "Membership and other income increased 13.3% and 7.5% for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. For fiscal 2025 and 2024, the increases were primarily due to growth in membership base and Plus penetration. Fiscal 2025 and 2024 were also positively impacted by the expiration of a promotional offering offsetting membership fee increases during the fourth quarter of fiscal 2024."
+        },
+        {
+          "index": 7,
+          "text": "Operating expenses as a percentage of segment net sales increased 44 and 9 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to increased marketing expenses, higher variable pay as a result of exceeding planned performance and increased depreciation expenses. For fiscal 2024, the increase was driven by higher variable pay relative to the prior year as a result of exceeding our planned performance."
+        },
+        {
+          "index": 8,
+          "text": "Our operating expenses as a percentage of net sales increased 36 and decreased 60 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to higher variable pay as a result of exceeding planned performance, increased marketing and higher depreciation expenses. The decrease for fiscal 2024 was primarily due to lapping charges of $3.3 billion related to opioid-related legal settlements and $0.8 billion related to the reorganization and restructuring of certain businesses in the Walmart International segment in the prior year."
+        },
+        {
+          "index": 9,
+          "text": "Operating income as a percentage of net sales increased 15 and 83 basis points for fiscal 2025 and 2024, respectively, due to the factors described above, as well as from strong growth in membership income globally."
+        },
+        {
+          "index": 10,
+          "text": "Disaggregated Revenues"
+        },
+        {
+          "index": 11,
+          "text": "Our gross profit rate increased 40 and 27 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increases were primarily driven by the Walmart U.S. segment, due to managing prices aligned to our competitive historic price gaps, as well as growth in higher margin businesses globally, partially offset by mix shifts into lower margin merchandise categories. Additionally, the increase in fiscal 2024 benefited from lapping higher markdowns incurred in the prior year."
+        },
+        {
+          "index": 12,
+          "text": "Periodically, revisions are made to the categorization of the components comprising our strategic merchandise units. When revisions are made, the previous periods' presentation is adjusted to maintain comparability."
+        },
+        {
+          "index": 13,
+          "text": "As a result of the factors discussed above, segment operating income increased $0.6 billion and $1.9 billion for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        },
+        {
+          "index": 14,
+          "text": "Operating expenses as a percentage of net sales increased 36 and decreased 60 basis points for fiscal 2025 and 2024, respectively, when compared to the previous fiscal year. The increase for fiscal 2025 was primarily due to higher variable pay as a result of exceeding planned performance, increased marketing and higher depreciation expenses. The decrease for fiscal 2024 was primarily due to lapping charges of $3.3 billion related to opioid-related legal settlements and $0.8 billion related to the reorganization and restructuring of certain businesses in the Walmart International segment in the prior year."
+        },
+        {
+          "index": 15,
+          "text": "As a result of the factors discussed above, segment operating income increased $0.2 billion for both fiscal 2025 and 2024, respectively, when compared to the previous fiscal year."
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000104169-25-000021-p0410",
+      "2": "0000104169-25-000021-p0425",
+      "3": "0000104169-25-000021-p0794",
+      "4": "0000104169-25-000021-p0420",
+      "5": "0000104169-25-000021-p0422",
+      "6": "0000104169-25-000021-p0432",
+      "7": "0000104169-25-000021-p0421",
+      "8": "0000104169-25-000021-p0412",
+      "9": "0000104169-25-000021-p0386",
+      "10": "0000104169-25-000021-p0806",
+      "11": "0000104169-25-000021-p0411",
+      "12": "0000104169-25-000021-p0092",
+      "13": "0000104169-25-000021-p0427",
+      "14": "0000104169-25-000021-p0385",
+      "15": "0000104169-25-000021-p0435"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 1982,
+      "output_tokens": 601,
+      "total_tokens": 2583,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 601,
+        "prompt_tokens": 1982,
+        "total_tokens": 2583,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-Eqym0AyXCwQLWSkPscb1BLkzm5oF8",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"States consolidated total revenues for both fiscal 2025 and 2024 and quantifies the year-over-year change.\",\"limitation\":\"No separate table of comparable base-period figures beyond narrative percentages.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses gross profit rate, not revenue.\",\"limitation\":\"No revenue amount or revenue driver disclosure.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only.\",\"limitation\":\"No substantive disclosure.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Gross profit rate discussion, not revenue.\",\"limitation\":\"Does not address revenue change.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment operating income change, not revenue.\",\"limitation\":\"No consolidated revenue figures or explanation.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains membership and other income changes, which is a revenue component and a possible offset to consolidated revenue growth.\",\"limitation\":\"Does not give total consolidated revenue values.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating expense discussion, not revenue.\",\"limitation\":\"No revenue change explanation.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating expense discussion, not revenue.\",\"limitation\":\"No revenue change explanation.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating income margin discussion, not revenue.\",\"limitation\":\"No revenue figures or drivers.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only.\",\"limitation\":\"No substantive disclosure.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Provides revenue-related business drivers affecting gross profit, but it is about margin rather than consolidated revenue change.\",\"limitation\":\"Indirect at best for revenue explanation.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Accounting policy note on classification changes, not revenue performance.\",\"limitation\":\"No period revenue comparison.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment operating income change, not revenue.\",\"limitation\":\"No consolidated revenue figures or explanation.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating expense discussion, not revenue.\",\"limitation\":\"No revenue change explanation.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment operating income change, not revenue.\",\"limitation\":\"No consolidated revenue figures or explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides consolidated revenue changes for both fiscal 2025 and 2024, satisfying the comparable revenue requirement.\"},{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,6],\"reason\":\"Passage 1 explains the main revenue drivers (sales growth, currency effects, membership income), and passage 6 adds detail on membership and other income growth and an offset from a promotional offering.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "States consolidated total revenues for both fiscal 2025 and 2024 and quantifies the year-over-year change.",
+          "limitation": "No separate table of comparable base-period figures beyond narrative percentages."
+        },
+        "p2": {
+          "relevance": "irrelevant",
+          "reason": "Discusses gross profit rate, not revenue.",
+          "limitation": "No revenue amount or revenue driver disclosure."
+        },
+        "p3": {
+          "relevance": "irrelevant",
+          "reason": "Section heading only.",
+          "limitation": "No substantive disclosure."
+        },
+        "p4": {
+          "relevance": "irrelevant",
+          "reason": "Gross profit rate discussion, not revenue.",
+          "limitation": "Does not address revenue change."
+        },
+        "p5": {
+          "relevance": "irrelevant",
+          "reason": "Segment operating income change, not revenue.",
+          "limitation": "No consolidated revenue figures or explanation."
+        },
+        "p6": {
+          "relevance": "context",
+          "reason": "Explains membership and other income changes, which is a revenue component and a possible offset to consolidated revenue growth.",
+          "limitation": "Does not give total consolidated revenue values."
+        },
+        "p7": {
+          "relevance": "irrelevant",
+          "reason": "Operating expense discussion, not revenue.",
+          "limitation": "No revenue change explanation."
+        },
+        "p8": {
+          "relevance": "irrelevant",
+          "reason": "Operating expense discussion, not revenue.",
+          "limitation": "No revenue change explanation."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Operating income margin discussion, not revenue.",
+          "limitation": "No revenue figures or drivers."
+        },
+        "p10": {
+          "relevance": "irrelevant",
+          "reason": "Section heading only.",
+          "limitation": "No substantive disclosure."
+        },
+        "p11": {
+          "relevance": "context",
+          "reason": "Provides revenue-related business drivers affecting gross profit, but it is about margin rather than consolidated revenue change.",
+          "limitation": "Indirect at best for revenue explanation."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Accounting policy note on classification changes, not revenue performance.",
+          "limitation": "No period revenue comparison."
+        },
+        "p13": {
+          "relevance": "irrelevant",
+          "reason": "Segment operating income change, not revenue.",
+          "limitation": "No consolidated revenue figures or explanation."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Operating expense discussion, not revenue.",
+          "limitation": "No revenue change explanation."
+        },
+        "p15": {
+          "relevance": "irrelevant",
+          "reason": "Segment operating income change, not revenue.",
+          "limitation": "No consolidated revenue figures or explanation."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            1
+          ],
+          "reason": "Passage 1 provides consolidated revenue changes for both fiscal 2025 and 2024, satisfying the comparable revenue requirement."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "evidence_indices": [
+            1,
+            6
+          ],
+          "reason": "Passage 1 explains the main revenue drivers (sales growth, currency effects, membership income), and passage 6 adds detail on membership and other income growth and an offset from a promotional offering."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000104169-25-000021-p0410",
+          "relevance": "highly_relevant",
+          "reason": "States consolidated total revenues for both fiscal 2025 and 2024 and quantifies the year-over-year change.",
+          "limitation": "No separate table of comparable base-period figures beyond narrative percentages."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0425",
+          "relevance": "irrelevant",
+          "reason": "Discusses gross profit rate, not revenue.",
+          "limitation": "No revenue amount or revenue driver disclosure."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0794",
+          "relevance": "irrelevant",
+          "reason": "Section heading only.",
+          "limitation": "No substantive disclosure."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0420",
+          "relevance": "irrelevant",
+          "reason": "Gross profit rate discussion, not revenue.",
+          "limitation": "Does not address revenue change."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0422",
+          "relevance": "irrelevant",
+          "reason": "Segment operating income change, not revenue.",
+          "limitation": "No consolidated revenue figures or explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0432",
+          "relevance": "context",
+          "reason": "Explains membership and other income changes, which is a revenue component and a possible offset to consolidated revenue growth.",
+          "limitation": "Does not give total consolidated revenue values."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0421",
+          "relevance": "irrelevant",
+          "reason": "Operating expense discussion, not revenue.",
+          "limitation": "No revenue change explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0412",
+          "relevance": "irrelevant",
+          "reason": "Operating expense discussion, not revenue.",
+          "limitation": "No revenue change explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0386",
+          "relevance": "irrelevant",
+          "reason": "Operating income margin discussion, not revenue.",
+          "limitation": "No revenue figures or drivers."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0806",
+          "relevance": "irrelevant",
+          "reason": "Section heading only.",
+          "limitation": "No substantive disclosure."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0411",
+          "relevance": "context",
+          "reason": "Provides revenue-related business drivers affecting gross profit, but it is about margin rather than consolidated revenue change.",
+          "limitation": "Indirect at best for revenue explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0092",
+          "relevance": "irrelevant",
+          "reason": "Accounting policy note on classification changes, not revenue performance.",
+          "limitation": "No period revenue comparison."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0427",
+          "relevance": "irrelevant",
+          "reason": "Segment operating income change, not revenue.",
+          "limitation": "No consolidated revenue figures or explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0385",
+          "relevance": "irrelevant",
+          "reason": "Operating expense discussion, not revenue.",
+          "limitation": "No revenue change explanation."
+        },
+        {
+          "evidence_id": "0000104169-25-000021-p0435",
+          "relevance": "irrelevant",
+          "reason": "Segment operating income change, not revenue.",
+          "limitation": "No consolidated revenue figures or explanation."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 1 provides consolidated revenue changes for both fiscal 2025 and 2024, satisfying the comparable revenue requirement.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0410"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "supported",
+          "reason": "Passage 1 explains the main revenue drivers (sales growth, currency effects, membership income), and passage 6 adds detail on membership and other income growth and an offset from a promotional offering.",
+          "evidence_ids": [
+            "0000104169-25-000021-p0410",
+            "0000104169-25-000021-p0432"
+          ]
+        }
+      ]
+    }
+  },
+  "seconds": 2.8477274999022484
+}

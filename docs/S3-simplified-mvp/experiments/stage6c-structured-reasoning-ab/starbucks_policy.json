@@ -1,0 +1,442 @@
+{
+  "case": "starbucks_policy",
+  "A": {
+    "raw_evaluation": [
+      {
+        "requirement_id": "R1",
+        "status": "supported",
+        "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates.",
+        "evidence_ids": [
+          "0000829224-25-000114-p0648"
+        ]
+      },
+      {
+        "requirement_id": "R2",
+        "status": "unsupported",
+        "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.",
+        "evidence_ids": []
+      }
+    ],
+    "diagnostic": {
+      "payload": {
+        "question": "How did management explain the change in inventory balances during the period?",
+        "required_evidence": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify period-end inventory balances for both reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          }
+        ],
+        "passages": [
+          {
+            "index": 1,
+            "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+          }
+        ],
+        "verified_python_metrics": [
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+            "label": "Inventories",
+            "value": "2185600000.0",
+            "period": "2025-09-28",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+            "label": "Inventories",
+            "value": "1777300000.0",
+            "period": "2024-09-29",
+            "unit": "USD",
+            "period_start": null,
+            "accounting_basis": "current assets",
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+            ]
+          },
+          {
+            "kind": "financial_metric",
+            "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+            "label": "Inventories YoY",
+            "value": "22.97304900692060991391436449",
+            "unit": "%",
+            "period": [
+              "2024-09-29",
+              "2025-09-28"
+            ],
+            "evidence_ids": [
+              "0000829224-25-000114-t0025-r008"
+            ],
+            "source_urls": [
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+              "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+            ]
+          }
+        ]
+      },
+      "id_by_index": {
+        "1": "0000829224-25-000114-p0648"
+      },
+      "configured_max_output_tokens": 2600,
+      "finish_reason": "stop",
+      "status": null,
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 1012,
+        "output_tokens": 165,
+        "total_tokens": 1177,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 165,
+          "prompt_tokens": 1012,
+          "total_tokens": 1177,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-5.4-mini-2026-03-17",
+        "system_fingerprint": null,
+        "id": "chatcmpl-Er1u04pHO6eoBTo64VIQPOtWDj4Oh",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null
+      },
+      "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Gives inventory accounting policy and reserve amounts at both reporting dates, which helps frame the balance change but does not explain the cause of the change.\",\"limitation\":\"No direct management explanation for the increase in ending inventory.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates.\"},{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[],\"reason\":\"The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.\"}]}",
+      "parsed": {
+        "passages": {
+          "p1": {
+            "relevance": "context",
+            "reason": "Gives inventory accounting policy and reserve amounts at both reporting dates, which helps frame the balance change but does not explain the cause of the change.",
+            "limitation": "No direct management explanation for the increase in ending inventory."
+          }
+        },
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "supported",
+            "evidence_indices": [
+              1
+            ],
+            "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "unsupported",
+            "evidence_indices": [],
+            "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology."
+          }
+        ]
+      },
+      "parsing_error": null,
+      "missing_indices": [],
+      "unexpected_indices": [],
+      "mapped": {
+        "passages": [
+          {
+            "evidence_id": "0000829224-25-000114-p0648",
+            "relevance": "context",
+            "reason": "Gives inventory accounting policy and reserve amounts at both reporting dates, which helps frame the balance change but does not explain the cause of the change.",
+            "limitation": "No direct management explanation for the increase in ending inventory."
+          }
+        ],
+        "requirement_evaluations": [
+          {
+            "requirement_id": "R1",
+            "status": "supported",
+            "reason": "Passage 1 provides inventory reserve balances as of September 28, 2025 and September 29, 2024, matching the two reporting dates.",
+            "evidence_ids": [
+              "0000829224-25-000114-p0648"
+            ]
+          },
+          {
+            "requirement_id": "R2",
+            "status": "unsupported",
+            "reason": "The passage does not state why total ending inventory changed; it only describes inventory valuation and reserve methodology.",
+            "evidence_ids": []
+          }
+        ]
+      }
+    },
+    "keyword_guard_result": "unresolved_no_explicit_balance_causation",
+    "seconds": 1.4275068000424653,
+    "usage": {
+      "input_tokens": 1012,
+      "output_tokens": 165,
+      "total_tokens": 1177,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  },
+  "B": {
+    "payload": {
+      "question": "How did management explain the change in inventory balances during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+        }
+      ],
+      "verified_python_metrics": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+          "label": "Inventories",
+          "value": "2185600000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+          "label": "Inventories",
+          "value": "1777300000.0",
+          "period": "2024-09-29",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+          "label": "Inventories YoY",
+          "value": "22.97304900692060991391436449",
+          "unit": "%",
+          "period": [
+            "2024-09-29",
+            "2025-09-28"
+          ],
+          "evidence_ids": [
+            "0000829224-25-000114-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+          ]
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-p0648"
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Passage gives inventory accounting policy and reserves at two reporting dates, which matches the requested inventory balance period-end facts and context for the change.\",\"limitation\":\"It does not state the total inventory balances themselves or explain the drivers of the year-over-year change in ending inventory.\",\"accounting_alignment\":{\"question_target\":\"Total ending inventory balances for Sep. 28, 2025 and Sep. 29, 2024, and management's explanation for the change during the period\",\"evidence_basis\":\"Inventory reserves under lower of cost or NRV, stated for Sep. 28, 2025 and Sep. 29, 2024; reserves only, not total inventory balances; accrual/policy disclosure\",\"relationship\":\"partial\",\"sufficiency\":\"partial\",\"reason\":\"Contains period-end reserve amounts and inventory policy, but not the total inventory balances or a direct explanation of the change in ending inventory.\"}}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"unsupported\",\"evidence_indices\":[],\"reason\":\"The passage states inventory reserves at both dates, but not the period-end inventory balances for both reporting dates.\"},{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[],\"reason\":\"No management disclosure directly explains the change in total ending inventory; this is only an inventory policy and reserve note.\"}]}",
+    "metadata": {
+      "token_usage": {
+        "completion_tokens": 297,
+        "prompt_tokens": 1258,
+        "total_tokens": 1555,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-Er2CIyWqybrOfbTTK5ijatGrL9zDv",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "usage": {
+      "input_tokens": 1258,
+      "output_tokens": 297,
+      "total_tokens": 1555,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "parse_error": null,
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "highly_relevant",
+          "reason": "Passage gives inventory accounting policy and reserves at two reporting dates, which matches the requested inventory balance period-end facts and context for the change.",
+          "limitation": "It does not state the total inventory balances themselves or explain the drivers of the year-over-year change in ending inventory.",
+          "accounting_alignment": {
+            "question_target": "Total ending inventory balances for Sep. 28, 2025 and Sep. 29, 2024, and management's explanation for the change during the period",
+            "evidence_basis": "Inventory reserves under lower of cost or NRV, stated for Sep. 28, 2025 and Sep. 29, 2024; reserves only, not total inventory balances; accrual/policy disclosure",
+            "relationship": "partial",
+            "sufficiency": "partial",
+            "reason": "Contains period-end reserve amounts and inventory policy, but not the total inventory balances or a direct explanation of the change in ending inventory."
+          }
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "unsupported",
+          "reason": "The passage states inventory reserves at both dates, but not the period-end inventory balances for both reporting dates.",
+          "evidence_ids": []
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "reason": "No management disclosure directly explains the change in total ending inventory; this is only an inventory policy and reserve note.",
+          "evidence_ids": []
+        }
+      ]
+    }
+  },
+  "B_seconds": 2.764055399922654,
+  "input": {
+    "question": "How did management explain the change in inventory balances during the period?",
+    "required_evidence": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify period-end inventory balances for both reporting dates."
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+      }
+    ],
+    "passages": [
+      {
+        "id": "0000829224-25-000114-p0648",
+        "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively."
+      }
+    ],
+    "verified_python_metrics": [
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0025-r008:2025-09-28",
+        "label": "Inventories",
+        "value": "2185600000.0",
+        "period": "2025-09-28",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0025-r008:2024-09-29",
+        "label": "Inventories",
+        "value": "1777300000.0",
+        "period": "2024-09-29",
+        "unit": "USD",
+        "period_start": null,
+        "accounting_basis": "current assets",
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+        ]
+      },
+      {
+        "kind": "financial_metric",
+        "metric_id": "0000829224-25-000114-t0025-r008:yoy",
+        "label": "Inventories YoY",
+        "value": "22.97304900692060991391436449",
+        "unit": "%",
+        "period": [
+          "2024-09-29",
+          "2025-09-28"
+        ],
+        "evidence_ids": [
+          "0000829224-25-000114-t0025-r008"
+        ],
+        "source_urls": [
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+          "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "ticker": "SBUX",
+    "filing_date": "2025-11-14",
+    "accession": "0000829224-25-000114",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+    "id": "0000829224-25-000114-p0648",
+    "text": "Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.",
+    "locator": "Inventories are stated at the lower of cost (primarily moving average cost)"
+  }
+}

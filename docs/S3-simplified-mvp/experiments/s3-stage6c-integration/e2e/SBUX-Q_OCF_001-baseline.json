@@ -1,0 +1,451 @@
+{
+  "selected": [
+    "0000829224-25-000114-t0026-r023",
+    "0000829224-25-000114-t0026-r024",
+    "0000829224-25-000114-t0026-r021",
+    "0000829224-25-000114-t0026-r017",
+    "0000829224-25-000114-t0026-r022",
+    "0000829224-25-000114-t0026-r018",
+    "0000829224-25-000114-t0026-r020",
+    "0000829224-25-000114-t0026-r015",
+    "0000829224-25-000114-t0026-r048",
+    "0000829224-25-000114-t0026-r008",
+    "0000829224-25-000114-t0026-r019",
+    "0000829224-25-000114-t0026-r045",
+    "0000829224-25-000114-t0026-r014",
+    "0000829224-25-000114-t0026-r046",
+    "0000829224-25-000114-t0026-r013"
+  ],
+  "r1_verified_rows_retained": [
+    "0000829224-25-000114-t0026-r024"
+  ],
+  "r1_verified_rows_missing": [],
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify operating cash flow values for both periods.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r024"
+          ],
+          "reason": "Passage 2 gives net cash provided by operating activities for 2025-09-28 and 2024-09-29."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+        "llm_evaluation": {
+          "status": "unsupported",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r021",
+            "0000829224-25-000114-t0026-r017",
+            "0000829224-25-000114-t0026-r022",
+            "0000829224-25-000114-t0026-r018",
+            "0000829224-25-000114-t0026-r020",
+            "0000829224-25-000114-t0026-r015",
+            "0000829224-25-000114-t0026-r008",
+            "0000829224-25-000114-t0026-r019",
+            "0000829224-25-000114-t0026-r014",
+            "0000829224-25-000114-t0026-r013"
+          ],
+          "reason": "The passages provide operating cash flow components and reconciling items, but no management narrative explaining the change, including stated drivers and offsets."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R2",
+        "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+        "status": "unsupported",
+        "reason": "The passages provide operating cash flow components and reconciling items, but no management narrative explaining the change, including stated drivers and offsets.",
+        "python_issues": []
+      }
+    ],
+    "validation_issues": []
+  },
+  "r2_source_review": "Unresolved",
+  "status": "Partial",
+  "seconds": 3.225901600206271,
+  "diagnostics": {
+    "payload": {
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "required_evidence": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods."
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets."
+        }
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Other operating assets and liabilities: period ended 2025-09-28: 336.3 USD millions; period ended 2024-09-29: 291.0 USD millions; period ended 2023-10-01: -93.7 USD millions"
+        },
+        {
+          "index": 2,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Net cash provided by operating activities: period ended 2025-09-28: 4,747.5 USD millions; period ended 2024-09-29: 6,095.6 USD millions; period ended 2023-10-01: 6,008.7 USD millions"
+        },
+        {
+          "index": 3,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Deferred revenue: period ended 2025-09-28: -120.7 USD millions; period ended 2024-09-29: -72.2 USD millions; period ended 2023-10-01: -110.8 USD millions"
+        },
+        {
+          "index": 4,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Accounts receivable: period ended 2025-09-28: -89.7 USD millions; period ended 2024-09-29: 18.4 USD millions; period ended 2023-10-01: -4.1 USD millions"
+        },
+        {
+          "index": 5,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Operating lease liability: period ended 2025-09-28: -1,576.7 USD millions; period ended 2024-09-29: -1,294.9 USD millions; period ended 2023-10-01: -1,443.8 USD millions"
+        },
+        {
+          "index": 6,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Inventories: period ended 2025-09-28: -408.4 USD millions; period ended 2024-09-29: 42.8 USD millions; period ended 2023-10-01: 366.4 USD millions"
+        },
+        {
+          "index": 7,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Accounts payable: period ended 2025-09-28: 261.0 USD millions; period ended 2024-09-29: 28.0 USD millions; period ended 2023-10-01: 100.1 USD millions"
+        },
+        {
+          "index": 8,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Adjustments to reconcile net earnings to net cash provided by operating activities. Other: period ended 2025-09-28: 17.3 USD millions; period ended 2024-09-29: 31.9 USD millions; period ended 2023-10-01: 26.8 USD millions"
+        },
+        {
+          "index": 9,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. FINANCING ACTIVITIES. Net increase/(decrease) in cash and cash equivalents: period ended 2025-09-28: -66.4 USD millions; period ended 2024-09-29: -265.3 USD millions; period ended 2023-10-01: 733.1 USD millions"
+        },
+        {
+          "index": 10,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Adjustments to reconcile net earnings to net cash provided by operating activities. Income earned from equity method investees, net: period ended 2025-09-28: -274.2 USD millions; period ended 2024-09-29: -306.4 USD millions; period ended 2023-10-01: -301.8 USD millions"
+        },
+        {
+          "index": 11,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Cash provided by/(used in) changes in operating assets and liabilities. Income taxes payable: period ended 2025-09-28: 103.8 USD millions; period ended 2024-09-29: -61.9 USD millions; period ended 2023-10-01: 52.5 USD millions"
+        },
+        {
+          "index": 12,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. FINANCING ACTIVITIES. Other: period ended 2025-09-28: -9.3 USD millions; period ended 2024-09-29: -10.6 USD millions; period ended 2023-10-01: -11.1 USD millions"
+        },
+        {
+          "index": 13,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Adjustments to reconcile net earnings to net cash provided by operating activities. Loss on disposal, impairment, and accelerated amortization of assets: period ended 2025-09-28: 834.7 USD millions; period ended 2024-09-29: 121.5 USD millions; period ended 2023-10-01: 101.4 USD millions"
+        },
+        {
+          "index": 14,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. FINANCING ACTIVITIES. Net cash used in financing activities: period ended 2025-09-28: -2,298.0 USD millions; period ended 2024-09-29: -3,718.2 USD millions; period ended 2023-10-01: -2,990.6 USD millions"
+        },
+        {
+          "index": 15,
+          "text": "CONSOLIDATED STATEMENTS OF CASH FLOWS. Adjustments to reconcile net earnings to net cash provided by operating activities. Non-cash lease costs: period ended 2025-09-28: 1,513.8 USD millions; period ended 2024-09-29: 1,314.9 USD millions; period ended 2023-10-01: 1,365.9 USD millions"
+        }
+      ]
+    },
+    "id_by_index": {
+      "1": "0000829224-25-000114-t0026-r023",
+      "2": "0000829224-25-000114-t0026-r024",
+      "3": "0000829224-25-000114-t0026-r021",
+      "4": "0000829224-25-000114-t0026-r017",
+      "5": "0000829224-25-000114-t0026-r022",
+      "6": "0000829224-25-000114-t0026-r018",
+      "7": "0000829224-25-000114-t0026-r020",
+      "8": "0000829224-25-000114-t0026-r015",
+      "9": "0000829224-25-000114-t0026-r048",
+      "10": "0000829224-25-000114-t0026-r008",
+      "11": "0000829224-25-000114-t0026-r019",
+      "12": "0000829224-25-000114-t0026-r045",
+      "13": "0000829224-25-000114-t0026-r014",
+      "14": "0000829224-25-000114-t0026-r046",
+      "15": "0000829224-25-000114-t0026-r013"
+    },
+    "configured_max_output_tokens": 2600,
+    "finish_reason": "stop",
+    "status": null,
+    "incomplete_details": null,
+    "usage": {
+      "input_tokens": 2013,
+      "output_tokens": 706,
+      "total_tokens": 2719,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 0
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 706,
+        "prompt_tokens": 2013,
+        "total_tokens": 2719,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "gpt-5.4-mini-2026-03-17",
+      "system_fingerprint": null,
+      "id": "chatcmpl-EquWEvVnGE8q53BfoI3MGt4tacbLt",
+      "service_tier": "default",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "raw": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Shows an operating cash flow-related component for two periods, but not total operating cash flow or management explanation.\",\"limitation\":\"Does not answer the change explanation by itself.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"States net cash provided by operating activities for both periods, enabling the period-to-period change in operating cash flow to be verified.\",\"limitation\":\"No explanation of drivers or offsets.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Operating cash flow adjustment line item for both periods; could be part of drivers behind the change.\",\"limitation\":\"No narrative explanation and only one component.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Operating cash flow component that may help identify a driver of the change between periods.\",\"limitation\":\"No management discussion; component only.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Operating cash flow component related to lease liabilities, relevant to change analysis.\",\"limitation\":\"No management explanation or overall operating cash flow total.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Operating cash flow component that changed materially across periods and may be a driver.\",\"limitation\":\"No narrative explanation; component only.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Operating cash flow component that could offset other changes in operating cash flow.\",\"limitation\":\"No management explanation; not the total cash flow figure.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Reconciling adjustment within operating cash flow, potentially part of the explanation for the change.\",\"limitation\":\"No narrative explanation and not the total operating cash flow.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Financing cash flow, not operating cash flow.\",\"limitation\":\"Outside the requested operating cash flow scope.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Reconciling item within operating cash flow; may inform the change in operating cash flow.\",\"limitation\":\"No management narrative and no total cash flow figure.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Operating cash flow component involving taxes payable, relevant to change analysis.\",\"limitation\":\"No explanation of the overall operating cash flow change.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Financing activity, not operating cash flow.\",\"limitation\":\"Outside the scope of the question.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Large operating cash flow adjustment that may explain a period change.\",\"limitation\":\"No narrative explanation; single adjustment only.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Financing cash flow, not operating cash flow.\",\"limitation\":\"Outside the requested scope.\"},\"p15\":{\"relevance\":\"context\",\"reason\":\"Operating cash flow adjustment line item that can contribute to the change analysis.\",\"limitation\":\"No management explanation and not the total operating cash flow.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R1\",\"status\":\"supported\",\"evidence_indices\":[2],\"reason\":\"Passage 2 gives net cash provided by operating activities for 2025-09-28 and 2024-09-29.\"},{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[3,4,5,6,7,8,10,11,13,15],\"reason\":\"The passages provide operating cash flow components and reconciling items, but no management narrative explaining the change, including stated drivers and offsets.\"}]}",
+    "parsed": {
+      "passages": {
+        "p1": {
+          "relevance": "context",
+          "reason": "Shows an operating cash flow-related component for two periods, but not total operating cash flow or management explanation.",
+          "limitation": "Does not answer the change explanation by itself."
+        },
+        "p2": {
+          "relevance": "highly_relevant",
+          "reason": "States net cash provided by operating activities for both periods, enabling the period-to-period change in operating cash flow to be verified.",
+          "limitation": "No explanation of drivers or offsets."
+        },
+        "p3": {
+          "relevance": "context",
+          "reason": "Operating cash flow adjustment line item for both periods; could be part of drivers behind the change.",
+          "limitation": "No narrative explanation and only one component."
+        },
+        "p4": {
+          "relevance": "context",
+          "reason": "Operating cash flow component that may help identify a driver of the change between periods.",
+          "limitation": "No management discussion; component only."
+        },
+        "p5": {
+          "relevance": "context",
+          "reason": "Operating cash flow component related to lease liabilities, relevant to change analysis.",
+          "limitation": "No management explanation or overall operating cash flow total."
+        },
+        "p6": {
+          "relevance": "context",
+          "reason": "Operating cash flow component that changed materially across periods and may be a driver.",
+          "limitation": "No narrative explanation; component only."
+        },
+        "p7": {
+          "relevance": "context",
+          "reason": "Operating cash flow component that could offset other changes in operating cash flow.",
+          "limitation": "No management explanation; not the total cash flow figure."
+        },
+        "p8": {
+          "relevance": "context",
+          "reason": "Reconciling adjustment within operating cash flow, potentially part of the explanation for the change.",
+          "limitation": "No narrative explanation and not the total operating cash flow."
+        },
+        "p9": {
+          "relevance": "irrelevant",
+          "reason": "Financing cash flow, not operating cash flow.",
+          "limitation": "Outside the requested operating cash flow scope."
+        },
+        "p10": {
+          "relevance": "context",
+          "reason": "Reconciling item within operating cash flow; may inform the change in operating cash flow.",
+          "limitation": "No management narrative and no total cash flow figure."
+        },
+        "p11": {
+          "relevance": "context",
+          "reason": "Operating cash flow component involving taxes payable, relevant to change analysis.",
+          "limitation": "No explanation of the overall operating cash flow change."
+        },
+        "p12": {
+          "relevance": "irrelevant",
+          "reason": "Financing activity, not operating cash flow.",
+          "limitation": "Outside the scope of the question."
+        },
+        "p13": {
+          "relevance": "context",
+          "reason": "Large operating cash flow adjustment that may explain a period change.",
+          "limitation": "No narrative explanation; single adjustment only."
+        },
+        "p14": {
+          "relevance": "irrelevant",
+          "reason": "Financing cash flow, not operating cash flow.",
+          "limitation": "Outside the requested scope."
+        },
+        "p15": {
+          "relevance": "context",
+          "reason": "Operating cash flow adjustment line item that can contribute to the change analysis.",
+          "limitation": "No management explanation and not the total operating cash flow."
+        }
+      },
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "evidence_indices": [
+            2
+          ],
+          "reason": "Passage 2 gives net cash provided by operating activities for 2025-09-28 and 2024-09-29."
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "evidence_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            13,
+            15
+          ],
+          "reason": "The passages provide operating cash flow components and reconciling items, but no management narrative explaining the change, including stated drivers and offsets."
+        }
+      ]
+    },
+    "parsing_error": null,
+    "missing_indices": [],
+    "unexpected_indices": [],
+    "mapped": {
+      "passages": [
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r023",
+          "relevance": "context",
+          "reason": "Shows an operating cash flow-related component for two periods, but not total operating cash flow or management explanation.",
+          "limitation": "Does not answer the change explanation by itself."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r024",
+          "relevance": "highly_relevant",
+          "reason": "States net cash provided by operating activities for both periods, enabling the period-to-period change in operating cash flow to be verified.",
+          "limitation": "No explanation of drivers or offsets."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r021",
+          "relevance": "context",
+          "reason": "Operating cash flow adjustment line item for both periods; could be part of drivers behind the change.",
+          "limitation": "No narrative explanation and only one component."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r017",
+          "relevance": "context",
+          "reason": "Operating cash flow component that may help identify a driver of the change between periods.",
+          "limitation": "No management discussion; component only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r022",
+          "relevance": "context",
+          "reason": "Operating cash flow component related to lease liabilities, relevant to change analysis.",
+          "limitation": "No management explanation or overall operating cash flow total."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r018",
+          "relevance": "context",
+          "reason": "Operating cash flow component that changed materially across periods and may be a driver.",
+          "limitation": "No narrative explanation; component only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r020",
+          "relevance": "context",
+          "reason": "Operating cash flow component that could offset other changes in operating cash flow.",
+          "limitation": "No management explanation; not the total cash flow figure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r015",
+          "relevance": "context",
+          "reason": "Reconciling adjustment within operating cash flow, potentially part of the explanation for the change.",
+          "limitation": "No narrative explanation and not the total operating cash flow."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r048",
+          "relevance": "irrelevant",
+          "reason": "Financing cash flow, not operating cash flow.",
+          "limitation": "Outside the requested operating cash flow scope."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r008",
+          "relevance": "context",
+          "reason": "Reconciling item within operating cash flow; may inform the change in operating cash flow.",
+          "limitation": "No management narrative and no total cash flow figure."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r019",
+          "relevance": "context",
+          "reason": "Operating cash flow component involving taxes payable, relevant to change analysis.",
+          "limitation": "No explanation of the overall operating cash flow change."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r045",
+          "relevance": "irrelevant",
+          "reason": "Financing activity, not operating cash flow.",
+          "limitation": "Outside the scope of the question."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r014",
+          "relevance": "context",
+          "reason": "Large operating cash flow adjustment that may explain a period change.",
+          "limitation": "No narrative explanation; single adjustment only."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r046",
+          "relevance": "irrelevant",
+          "reason": "Financing cash flow, not operating cash flow.",
+          "limitation": "Outside the requested scope."
+        },
+        {
+          "evidence_id": "0000829224-25-000114-t0026-r013",
+          "relevance": "context",
+          "reason": "Operating cash flow adjustment line item that can contribute to the change analysis.",
+          "limitation": "No management explanation and not the total operating cash flow."
+        }
+      ],
+      "requirement_evaluations": [
+        {
+          "requirement_id": "R1",
+          "status": "supported",
+          "reason": "Passage 2 gives net cash provided by operating activities for 2025-09-28 and 2024-09-29.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r024"
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "status": "unsupported",
+          "reason": "The passages provide operating cash flow components and reconciling items, but no management narrative explaining the change, including stated drivers and offsets.",
+          "evidence_ids": [
+            "0000829224-25-000114-t0026-r021",
+            "0000829224-25-000114-t0026-r017",
+            "0000829224-25-000114-t0026-r022",
+            "0000829224-25-000114-t0026-r018",
+            "0000829224-25-000114-t0026-r020",
+            "0000829224-25-000114-t0026-r015",
+            "0000829224-25-000114-t0026-r008",
+            "0000829224-25-000114-t0026-r019",
+            "0000829224-25-000114-t0026-r014",
+            "0000829224-25-000114-t0026-r013"
+          ]
+        }
+      ]
+    }
+  }
+}

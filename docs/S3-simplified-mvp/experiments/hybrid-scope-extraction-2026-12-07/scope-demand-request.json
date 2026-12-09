@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "max_completion_tokens": 12000,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Use only supplied sources. For each requested scope, return the source definition and verbatim quote, or unknown. Never infer missing information."
+    },
+    {
+      "role": "user",
+      "content": "[{\"scope_name\": \"Financial Products\", \"candidates\": [{\"accession\": \"0000018230-26-000008\", \"location\": \"id:f-476-1/event:3\", \"concept\": \"us-gaap:OrganizationConsolidationAndPresentationOfFinancialStatementsDisclosureAndSignificantAccountingPoliciesTextBlock\", \"text\": \"Machinery, Power & Energy (MP&E) – We define MP&E as Caterpillar Inc. and its subsidiaries, excluding Financial Products. MP&E's information relates to the design, manufacturing and marketing of our products.\", \"source_method\": \"ixbrl_textblock\"}, {\"accession\": \"0000018230-26-000008\", \"location\": \"id:f-476-1/event:4\", \"concept\": \"us-gaap:OrganizationConsolidationAndPresentationOfFinancialStatementsDisclosureAndSignificantAccountingPoliciesTextBlock\", \"text\": \"Financial Products – We define Financial Products as our finance and insurance subsidiaries, primarily Caterpillar Financial Services Corporation (Cat Financial) and Caterpillar Insurance Holdings Inc. (Insurance Services). Financial Products’ information relates to the financing to customers and dealers for the purchase and lease of Caterpillar and other equipment.\", \"source_method\": \"ixbrl_textblock\"}, {\"accession\": \"0000018230-26-000008\", \"location\": \"id:f-476-1/event:8\", \"concept\": \"us-gaap:OrganizationConsolidationAndPresentationOfFinancialStatementsDisclosureAndSignificantAccountingPoliciesTextBlock\", \"text\": \"The Financial Products line of business also conducts operations under highly competitive conditions. Financing for users of Caterpillar products is available through a variety of competitive sources, principally commercial banks and finance and leasing companies. We offer various financing, insurance and risk management products designed to support sales of our products and generate financing income for our company. We conduct a significant portion of Financial Products activity in North America, with additional offices in Latin America, Asia/Pacific, Europe and Africa.\", \"source_method\": \"ixbrl_textblock\"}], \"remaining_candidate_count\": 21, \"status\": \"unknown\"}]"
+    }
+  ],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "schema": {
+        "$defs": {
+          "Scope": {
+            "properties": {
+              "scope_name": {
+                "title": "Scope Name",
+                "type": "string"
+              },
+              "scope_type": {
+                "enum": [
+                  "consolidated",
+                  "non_consolidated",
+                  "not_financial_scope",
+                  "unknown"
+                ],
+                "title": "Scope Type",
+                "type": "string"
+              },
+              "included_entities": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Included Entities",
+                "type": "array"
+              },
+              "excluded_entities": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Excluded Entities",
+                "type": "array"
+              },
+              "source_quote": {
+                "title": "Source Quote",
+                "type": "string"
+              },
+              "source_location": {
+                "title": "Source Location",
+                "type": "string"
+              },
+              "reasoning": {
+                "title": "Reasoning",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope_name",
+              "scope_type",
+              "included_entities",
+              "excluded_entities",
+              "source_quote",
+              "source_location",
+              "reasoning"
+            ],
+            "title": "Scope",
+            "type": "object",
+            "additionalProperties": false
+          }
+        },
+        "properties": {
+          "definitions": {
+            "items": {
+              "$ref": "#/$defs/Scope"
+            },
+            "title": "Definitions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "definitions"
+        ],
+        "title": "Result",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "Result",
+      "strict": true
+    }
+  }
+}
