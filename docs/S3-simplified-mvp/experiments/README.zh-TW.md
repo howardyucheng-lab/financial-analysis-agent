@@ -368,4 +368,4 @@ Original Paragraph Top 10 包含 p0487（第 4），Requirement Query 前十未�
 - [執行前預測登記](final-e2e-preregistration/PREDICTIONS.zh-TW.md)
 - [五家 E2E](final-e2e/RESULTS.zh-TW.md)：runtime `bb9bd377`。
 - [評分框架與核准](scoring-framework/)：方法論 v1.1、三個版本的重評、修改紀錄。
-- [交付文件](../mvp-v1-deliverables/)
+- [交付文件](../mvp-v1-deliverables/)（技術 Benchmark 01–09）；[專案成果報告](../mvp-v1-deliverables/PROJECT-IMPACT-REPORT.zh-TW.md)（以回答品質為核心，給非技術讀者）
