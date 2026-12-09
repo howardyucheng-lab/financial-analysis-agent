@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et7GBBRMDEurzCS9Aw8h1ffkoOEqH",
+  "object": "chat.completion",
+  "created": 1796804655,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Introduces the period being discussed but does not explain net income change.\",\"limitation\":\"References prior-year MD&A only.\"},\"p2\":{\"relevance\":\"highly_relevant\",\"reason\":\"States the comparison period for results of operations, which frames the management explanation of income changes.\",\"limitation\":\"Does not itself explain the change in net income.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains change in operating cash flow, not net income.\",\"limitation\":\"Different metric.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses internal control over financial reporting, not net income.\",\"limitation\":\"No earnings explanation.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Explains operating income change, which may relate to earnings, but not net income specifically.\",\"limitation\":\"Operating income is not net income.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Describes accumulated other comprehensive earnings/losses reclassifications, not net income change explanation.\",\"limitation\":\"Different statement component.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Only identifies the fiscal year heading.\",\"limitation\":\"No substantive explanation.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Explains operating income margin changes and drivers, which are related but not net income.\",\"limitation\":\"No net income measure.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Introduces currency-related non-GAAP measures, not net income change.\",\"limitation\":\"No direct net income explanation.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Gives postemployment cost amounts, not a management explanation of net income change.\",\"limitation\":\"No change analysis.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Audit opinion on financial statements and internal control, not management explanation of net income change.\",\"limitation\":\"Not MD&A explanation.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly states the adjusted EPS decline was driven by operating declines, higher interest and other expense, higher income taxes, and lower benefit plan non-service income, with offsets.\",\"limitation\":\"Explains adjusted EPS, not net income, though it is earnings-related.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains financing cash flow changes, not net income.\",\"limitation\":\"Different measurement.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Restructuring liability activity note, not net income change explanation.\",\"limitation\":\"No earnings discussion.\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains a results-of-operations increase in net revenues, but not net income.\",\"limitation\":\"Revenue explanation only; does not address net income.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[2,12],\"reason\":\"The passages provide earnings-related management discussion for the period, but none directly explains net income change; the closest support is the adjusted EPS driver explanation and the general results-of-operations comparison context.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":2,\"source_basis\":\"unknown\",\"role\":\"context\",\"source_quote\":\"The following discussion compares our consolidated results of operations for 2025 with 2024.\",\"limitation\":\"Sets context only; does not explain net income change.\"},{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Adjusted EPS decreased in 2025, driven by operating declines, higher interest and other expense, higher income taxes and lower benefit plan non-service income, partially offset by fewer shares outstanding, favorable currency-related items and the impact from an acquisition.\",\"limitation\":\"Explains adjusted EPS rather than net income, though it addresses earnings drivers.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2532,
+    "completion_tokens": 792,
+    "total_tokens": 3324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

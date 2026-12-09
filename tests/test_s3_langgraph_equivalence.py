@@ -17,7 +17,7 @@ import run_s3_one_click as one_click
 
 EX = ROOT / "docs/S3-simplified-mvp/experiments"
 RUNS = {
-    "SBUX": EX / "sbux-source-replay-e2e/live-01",
+    "SBUX": EX / "bc56-company-level-scope/sbux-rerecord/live-01",  # re-recorded on BC-56 candidate
     "PEP": EX / "pep-one-click-candidate-acceptance/live-01",
     "KO": EX / "ko-e2e-retrieval-evaluation/live-01",
 }

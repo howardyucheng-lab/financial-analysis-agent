@@ -1,5 +1,15 @@
 # S3 Development Records
 
+### 2026-12-09 | BC-56 修正、凍結與三家重跑
+
+- `s3_scope.py` 新增公司層級 MD&A 章節授權。離線重播 8/8 改善，錯誤授權 0/14。SBUX 付費重錄 USD 0.13，重播測試改用新的重錄輸出。完整 pytest 228 項通過。
+- 專案開發者同意凍結 `ac22c780…`，三家 E2E 重跑合計 USD 0.1192，敘事回答由 2/8 升到 3/8，數值與訊號維持全對。由 Claude 實作與檢查，未經獨立覆核。[結果](experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
+
+### 2026-12-09 | 三家 E2E Evaluation Scorecard
+
+- 從保存輸出離線計算，API 0 次。財務數值 36/36、訊號判定 15/15、客觀原表題 6/6；敘事回答覆蓋 2/8，更正前一版的 2/9。
+- 沒有回答的 6 題中，授權漏判 1 題（BC-56）、切塊或檢索漏檢 1 題、結構化資料缺口 1 題、原文可能本來就沒有直接解釋 3 題。檢索指標只有 2 個判準案例，屬 provisional。[Scorecard](experiments/three-company-frozen-e2e/SCORECARD.zh-TW.md)
+
 ### 2026-12-09 | 三家凍結版正式 E2E
 
 - 經專案開發者核准，在 `ddeed15d…` 依序執行 MDLZ、UNP、ORCL，三家都 completed，判準事實 12/12、訊號 5/5，合計 USD 0.1026。回答內容尚未人工評分。（[三家 E2E](experiments/three-company-frozen-e2e/RESULTS.zh-TW.md)）

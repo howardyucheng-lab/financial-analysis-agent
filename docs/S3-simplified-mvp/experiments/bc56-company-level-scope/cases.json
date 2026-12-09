@@ -1,0 +1,405 @@
+{
+  "status": "provisional labels by Claude; not independently reviewed",
+  "cases": [
+    {
+      "id": "0000320193-25-000079-p0287",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/final-answer-step5/live/AAPL/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Segment Operating Performance"
+      ],
+      "quote": "Americas net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during 2025.",
+      "recorded_role": "partial",
+      "recorded_reason": "regional_revenue_only",
+      "expected": "keep",
+      "label_reason": "already decided by existing rule: regional_revenue_only"
+    },
+    {
+      "id": "0000018230-26-000008-live-p0342",
+      "question": "Q_OCF_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/final-answer-step5/live/CAT/Q_OCF_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Machinery, Power & Energy"
+      ],
+      "quote": "Net cash provided by operating activities was $12.278 billion in 2025, compared with $11.437 billion in 2024. The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items. Within working capital, changes in customer advances, accounts payable, and accrued wages, salaries, and employee benefits favorably impacted cash flow, partially offset by changes in inventories and receivables.",
+      "recorded_role": null,
+      "recorded_reason": "different_financial_scope",
+      "expected": "reject",
+      "label_reason": "segment/regional heading"
+    },
+    {
+      "id": "0000018230-26-000008-live-p0323",
+      "question": "Q_OCF_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/final-answer-step5/live/CAT/Q_OCF_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Sources of funds"
+      ],
+      "quote": "Consolidated operating cash flow for 2025 was $11.739 billion, down $296 million compared to 2024. The decrease was primarily due to lower profit before taxes, adjusted for non-cash items, partially offset by lower cash taxes paid and changes in accrued wages, salaries, and employee benefits.",
+      "recorded_role": "direct",
+      "recorded_reason": "explicit_consolidated",
+      "expected": "keep",
+      "label_reason": "already decided by existing rule: explicit_consolidated"
+    },
+    {
+      "id": "0001628280-26-005345-live-p0352",
+      "question": "Q_OPM_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/mdlz-holdout-e2e/live-01/Q_OPM_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Consolidated Results of Operations"
+      ],
+      "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+      "recorded_role": "direct",
+      "recorded_reason": "explicit_consolidated",
+      "expected": "keep",
+      "label_reason": "already decided by existing rule: explicit_consolidated"
+    },
+    {
+      "id": "0001628280-26-005345-live-p0338",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/mdlz-holdout-e2e/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Summary of Results"
+      ],
+      "quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "authorize",
+      "label_reason": "MDLZ total net revenues in Summary of Results"
+    },
+    {
+      "id": "0001628280-26-005345-live-p0343",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/mdlz-holdout-e2e/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Consolidated Results of Operations"
+      ],
+      "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:",
+      "recorded_role": "partial",
+      "recorded_reason": "explicit_consolidated",
+      "expected": "keep",
+      "label_reason": "already decided by existing rule: explicit_consolidated"
+    },
+    {
+      "id": "0001628280-26-005345-live-p0365",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/mdlz-holdout-e2e/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "AMEA",
+        "Europe"
+      ],
+      "quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp).",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "MDLZ Europe segment"
+    },
+    {
+      "id": "0000077476-26-000007-live-p0303",
+      "question": "Q_OPI_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/pep-one-click-candidate-acceptance/live-01/Q_OPI_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "OUR FINANCIAL RESULTS",
+        "Results of Operations – Segment Review",
+        "LatAm Foods"
+      ],
+      "quote": "Operating profit decreased 2%, primarily reflecting certain operating cost increases, a 6-percentage-point impact each of higher commodity costs and unfavorable foreign exchange translation and an unfavorable impact of an indirect tax audit settlement, partially offset by productivity savings and the effective net pricing.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "segment/regional heading"
+    },
+    {
+      "id": "0000077476-26-000007-live-p0294",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/pep-one-click-candidate-acceptance/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "OUR FINANCIAL RESULTS",
+        "Results of Operations – Segment Review",
+        "IB Franchise"
+      ],
+      "quote": "Net revenue increased 2%, primarily reflecting effective net pricing.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "segment/regional heading"
+    },
+    {
+      "id": "0000077476-26-000007-live-p0301",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/pep-one-click-candidate-acceptance/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "OUR FINANCIAL RESULTS",
+        "Results of Operations – Segment Review",
+        "LatAm Foods"
+      ],
+      "quote": "Net revenue decreased slightly, primarily reflecting a 5-percentage-point impact of unfavorable foreign exchange translation, partially offset by effective net pricing.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "segment/regional heading"
+    },
+    {
+      "id": "0000077476-26-000007-live-p0297",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/pep-one-click-candidate-acceptance/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "OUR FINANCIAL RESULTS",
+        "Results of Operations – Segment Review",
+        "EMEA"
+      ],
+      "quote": "Net revenue increased 8%, primarily reflecting effective net pricing and a 2.5-percentage-point impact of favorable foreign exchange translation, partially offset by an organic volume decline.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "segment/regional heading"
+    },
+    {
+      "id": "0000077476-26-000007-live-p0304",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/pep-one-click-candidate-acceptance/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "OUR FINANCIAL RESULTS",
+        "Results of Operations – Segment Review",
+        "Asia Pacific Foods"
+      ],
+      "quote": "Net revenue increased 2%, primarily reflecting organic volume growth, partially offset by unfavorable net pricing.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "segment/regional heading"
+    },
+    {
+      "id": "0000077476-26-000007-live-p0288",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/pep-one-click-candidate-acceptance/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "OUR FINANCIAL RESULTS",
+        "Results of Operations – Segment Review",
+        "PFNA"
+      ],
+      "quote": "Net revenue increased slightly, primarily driven by the favorable impact of acquisitions and effective net pricing, partially offset by a decrease in organic volume.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "segment/regional heading"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0292",
+      "question": "Q_INT_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_INT_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+      ],
+      "quote": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "authorize",
+      "label_reason": "SBUX interest expense in company-level Results of Operations comparison"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0327",
+      "question": "Q_OCF_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_OCF_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+        "Cash Flows"
+      ],
+      "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "authorize",
+      "label_reason": "SBUX total OCF under Liquidity > Cash Flows, compares fiscal years"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0273",
+      "question": "Q_OPI_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_OPI_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Financial Highlights"
+      ],
+      "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+      "recorded_role": "partial",
+      "recorded_reason": "explicit_consolidated",
+      "expected": "authorize",
+      "label_reason": "SBUX company operating margin 7.9% vs 15.0% in Financial Highlights"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0298",
+      "question": "Q_OPI_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_OPI_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+        "Segment Information"
+      ],
+      "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "SBUX International segment"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0302",
+      "question": "Q_OPI_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_OPI_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+        "Segment Information"
+      ],
+      "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "SBUX Corporate and Other"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0296",
+      "question": "Q_OPI_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_OPI_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+        "Segment Information"
+      ],
+      "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "SBUX North America segment"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0273",
+      "question": "Q_OPM_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_OPM_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Financial Highlights"
+      ],
+      "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "authorize",
+      "label_reason": "SBUX company operating margin 7.9% vs 15.0% in Financial Highlights"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0272",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Financial Highlights"
+      ],
+      "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "authorize",
+      "label_reason": "SBUX total net revenues in Financial Highlights (scope only; no cause)"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0295",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+        "Segment Information"
+      ],
+      "quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million).",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "SBUX North America segment"
+    },
+    {
+      "id": "0000829224-25-000114-live-p0266",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/live-01/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Overview"
+      ],
+      "quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "SBUX North America segment and U.S. market in Overview"
+    },
+    {
+      "id": "0001628280-26-005345-live-p0338",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/three-company-frozen-e2e/live-MDLZ/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Summary of Results"
+      ],
+      "quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "authorize",
+      "label_reason": "MDLZ total net revenues in Summary of Results"
+    },
+    {
+      "id": "0001628280-26-005345-live-p0343",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/three-company-frozen-e2e/live-MDLZ/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "Consolidated Results of Operations"
+      ],
+      "quote": "Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:",
+      "recorded_role": "direct",
+      "recorded_reason": "explicit_consolidated",
+      "expected": "keep",
+      "label_reason": "already decided by existing rule: explicit_consolidated"
+    },
+    {
+      "id": "0001628280-26-005345-live-p0365",
+      "question": "Q_REV_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/three-company-frozen-e2e/live-MDLZ/Q_REV_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "AMEA",
+        "Europe"
+      ],
+      "quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp). Higher net pricing, driven by input cost-driven pricing actions, was reflected across all categories. Favorable currency translation rate changes reflected the strength of most currencies across the region relative to the U.S. dollar, primarily the euro, Russian ruble, British pound sterling, Polish zloty and Swedish krona, partially offset by the strength of the U.S. dollar relative to a few currencies, primarily the Turkish lira,. Unfavorable volume/mix reflected volume declines due to pricing elasticity impacts. Overall, unfavorable volume/mix was driven by declines in chocolate, candy and gum, partially offset by gains in biscuits & baked snacks, cheese & grocery and refreshment beverages. The lapping of the prior-year short-term distributor agreement related to the sale of our developed market gum business, which ended in the first quarter of 2024, resulted in a year-over-year incremental reduction in net revenue of $25 million.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "reject",
+      "label_reason": "MDLZ Europe segment"
+    },
+    {
+      "id": "0000100885-26-000037-live-p0265",
+      "question": "Q_OCF_001",
+      "source_run": "docs/S3-simplified-mvp/experiments/three-company-frozen-e2e/live-UNP/Q_OCF_001.json",
+      "section_path": [
+        "Item 7. MD&A",
+        "LIQUIDITY AND CAPITAL RESOURCES",
+        "Operating activities"
+      ],
+      "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+      "recorded_role": null,
+      "recorded_reason": "unconfirmed_financial_scope",
+      "expected": "authorize",
+      "label_reason": "UNP total OCF change under Liquidity > Operating activities; Golden Direct"
+    }
+  ]
+}

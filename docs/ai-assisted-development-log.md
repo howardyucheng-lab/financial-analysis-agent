@@ -1882,3 +1882,7 @@ runtime 未變動，API 0 次。
 API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)。
 
 2026-12-09：經專案開發者核准，Claude 以共用執行程式在凍結版 `ddeed15d…` 上依序完成 MDLZ、UNP、ORCL 正式 E2E。三家都 completed，判準事實與訊號全部一致，合計 USD 0.1026。結果為部分達成：回答內容尚待人工評分，也未經獨立覆核。[結果](S3-simplified-mvp/experiments/three-company-frozen-e2e/RESULTS.zh-TW.md)。
+
+2026-12-09：Claude 從保存的三家 E2E 輸出離線補齊 Evaluation Scorecard，並逐題追查敘事題沒有回答的原因。找到授權規則漏判（BC-56），並更正敘事題數為 2/8。結果為部分達成：主張正確率待人工評分，檢索樣本小，也未經獨立覆核。[Scorecard](S3-simplified-mvp/experiments/three-company-frozen-e2e/SCORECARD.zh-TW.md)
+
+2026-12-09：Claude 依專案開發者指示實作 BC-56，在 `s3_scope.py` 加入公司層級 MD&A 章節授權，並建立正反例離線重播：8/8 改善，錯誤授權 0/14。專案開發者選擇以付費重錄 SBUX（USD 0.13）處理重播測試，之後同意凍結 `ac22c780…` 並重跑三家（USD 0.1192）。敘事回答 2/8→3/8，數值與訊號全對。結果為部分達成：判準由實作者自標，未經獨立覆核，人工評分未完成。[結果](S3-simplified-mvp/experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)

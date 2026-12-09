@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et6wWALxEcFU3kmibxMpcRrZqTk54",
+  "object": "chat.completion",
+  "created": 1796803436,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statements list only; no operating cash flow explanation.\",\"limitation\":\"\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses operating margin, not operating cash flow.\",\"limitation\":\"\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Section header only.\",\"limitation\":\"\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains investing cash flow, not operating cash flow.\",\"limitation\":\"\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting intro only; no cash flow explanation.\",\"limitation\":\"\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains financing cash flow, not operating cash flow.\",\"limitation\":\"\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statements list only; no operating cash flow explanation.\",\"limitation\":\"\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Date header only; no cash flow explanation.\",\"limitation\":\"\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statements list only; no operating cash flow explanation.\",\"limitation\":\"\"},\"p10\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the change in cash provided by operating activities and gives drivers and offsets.\",\"limitation\":\"\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Balance sheet title only; no operating cash flow explanation.\",\"limitation\":\"\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"Discusses dividends and cash returned to shareholders, not operating cash flow change.\",\"limitation\":\"\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment operating loss, not operating cash flow.\",\"limitation\":\"\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statements list only; no operating cash flow explanation.\",\"limitation\":\"\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Reference to prior MD&A, not the operating cash flow explanation itself.\",\"limitation\":\"\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[10],\"reason\":\"Management explains the operating cash flow change with specific drivers and partial offsets.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":10,\"source_basis\":\"operating_cash_flow_movement\",\"role\":\"direct\",\"source_quote\":\"Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.\",\"limitation\":\"\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2414,
+    "completion_tokens": 633,
+    "total_tokens": 3047,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

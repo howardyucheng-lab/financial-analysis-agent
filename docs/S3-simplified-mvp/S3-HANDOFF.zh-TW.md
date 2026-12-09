@@ -4,6 +4,8 @@
 
 ## 目前基準與驗收狀態
 
+**2026-12-09 最新凍結版：runtime SHA-256 `ac22c7802be3cf6a4e77a2445e7b73c8a80771291b2684faa571c4b687b0e7c9`（BC-56，專案開發者同意）**，取代 `ddeed15d…`，差異只有 `scripts/s3_scope.py` 的公司層級 MD&A 章節授權。完整 pytest 228 項通過。三家正式 E2E 都已完成：判準事實各 12/12、訊號各 5/5，敘事回答 3/8，合計 USD 0.1192。待辦：人工評分、獨立覆核、`s3-mvp-v1` Tag。[三家 E2E](experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
+
 **2026-12-09 三家正式 E2E 已完成**：MDLZ、UNP、ORCL 都在凍結版 `ddeed15d…` 上完成，判準事實各 12/12、訊號各 5/5，題目全部 completed，合計 USD 0.1026。待辦：回答內容的人工判讀與 Scorecard，以及 `s3-mvp-v1` Tag。（[三家 E2E](experiments/three-company-frozen-e2e/RESULTS.zh-TW.md)）
 
 **目前凍結版為 runtime SHA-256 `ddeed15dfcf3ca2d49253c409972cefc3515fa1ffbc3c772cf203d049ca9e4ad`（2026-12-09，專案開發者同意）**，MDLZ、UNP、ORCL 三家正式驗收統一使用此版。它取代含 BC-53 的 `db64f0fd…`，差異只有 `scripts/s3_concept_discovery.py`：營收同值等義 Concept 自動採用（BC-55）。驗證範圍為離線：完整 pytest 212 項通過；UNP、MDLZ、SBUX、PEP 的前半段 A/B 重播結果完全相同；ORCL 兩期營收自動採用，選題不變。由 Claude 實作與檢查，未經獨立覆核，尚未執行正式 E2E。[BC-55 驗證](experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md) · [凍結指紋](experiments/bc55-equivalent-concepts/candidate-fingerprint.json)

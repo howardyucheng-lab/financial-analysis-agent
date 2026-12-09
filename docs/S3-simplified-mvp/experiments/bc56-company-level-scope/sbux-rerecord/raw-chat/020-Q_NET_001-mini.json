@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et6w6oNYBnaZsnra8XBFgAzPVqSs1",
+  "object": "chat.completion",
+  "created": 1796803410,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Addresses operating margin change, not net income.\",\"limitation\":\"No direct net income explanation.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement listing only.\",\"limitation\":\"No explanation of results.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Date caption only.\",\"limitation\":\"No explanation of results.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement listing only.\",\"limitation\":\"No explanation of results.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting context only.\",\"limitation\":\"No net income discussion.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Financial statement listing only.\",\"limitation\":\"No explanation of results.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Revenue trend is related but does not explain net income change directly.\",\"limitation\":\"Net income not addressed.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Section heading only.\",\"limitation\":\"No substantive explanation.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Discusses impairment and disposition charges, which may affect earnings, but does not directly explain net income change in the requested form.\",\"limitation\":\"No explicit net income change linkage.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow from investing activities, not net income.\",\"limitation\":\"Different measure.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Cover page date only.\",\"limitation\":\"No explanation.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains a period-over-period change in a profitability measure via tax rate drivers; the closest management explanation of earnings change in the passages.\",\"limitation\":\"Addresses effective tax rate, not net income explicitly.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Balance sheet listing only.\",\"limitation\":\"No explanation of results.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow from financing activities, not net income.\",\"limitation\":\"Different measure.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Equity statement listing only.\",\"limitation\":\"No explanation of results.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[12],\"reason\":\"Only one passage provides a direct management explanation of a period change in earnings-related results, but it explains the effective tax rate rather than net income itself.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"The effective tax rate for fiscal 2025 was 25.9% compared to 24.3% for fiscal 2024.The increase was primarily due to the discrete impact of changes in indefinite reinvestment assertions for certain foreign entities in the third quarter of fiscal 2025 (approximately 290 basis points), partially offset by the discrete impact of a tax status change for a certain foreign entity in the first quarter of fiscal 2025 (approximately 120 basis points).\",\"limitation\":\"Explains the change in effective tax rate, not net income explicitly.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2391,
+    "completion_tokens": 652,
+    "total_tokens": 3043,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et6vfRtePBZUr79IsR2vnQQYVSWWK",
+  "object": "chat.completion",
+  "created": 1796803383,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Discusses an overall decrease in operating margin, but not net margin.\",\"limitation\":\"Operating margin only; does not address net margin or its calculation inputs.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a filing date note.\",\"limitation\":\"No margin discussion.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow movement, not margin.\",\"limitation\":\"No margin discussion.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Only identifies consolidated statements.\",\"limitation\":\"No margin explanation.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting intro only.\",\"limitation\":\"No margin explanation.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains a segment operating margin change, but not net margin.\",\"limitation\":\"Operating margin only; no net margin or calculation inputs.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue growth statement only.\",\"limitation\":\"No margin discussion.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Impairment and disposition charges discussion, not margin change explanation.\",\"limitation\":\"No direct net margin linkage.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Only identifies statements of comprehensive income.\",\"limitation\":\"No margin explanation.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue drivers only.\",\"limitation\":\"No margin discussion.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading only.\",\"limitation\":\"No substantive content.\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the 710 basis-point margin contraction with explicit drivers.\",\"limitation\":\"Speaks to operating margin, not net margin.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Only identifies cash flow statements.\",\"limitation\":\"No margin explanation.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Describes expense ratio increases and drivers, which are related inputs to margin changes but not net margin specifically.\",\"limitation\":\"Expense ratios only; not net margin.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue overview only.\",\"limitation\":\"No margin discussion.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[12],\"reason\":\"The passages provide operating margin explanations, but none specifically address net margin or its calculation inputs.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).\",\"limitation\":\"Directly explains operating margin change, but the requirement asks for net margin or its calculation inputs.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2709,
+    "completion_tokens": 652,
+    "total_tokens": 3361,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

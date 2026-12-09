@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et6wGS15kfeone29hf9aN3ATLGspP",
+  "object": "chat.completion",
+  "created": 1796803420,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Only identifies balance sheet dates; no inventory change explanation.\",\"limitation\":\"\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Only states fiscal year dates; no inventory disclosure.\",\"limitation\":\"\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow statement heading only; not inventory balances.\",\"limitation\":\"\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Comprehensive income heading only; unrelated to inventory.\",\"limitation\":\"\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Section heading for MD&A; no inventory explanation.\",\"limitation\":\"\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Earnings statement heading only; unrelated to inventory.\",\"limitation\":\"\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Operating margin discussion, not inventory.\",\"limitation\":\"\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash used in financing activities; unrelated to inventory balances.\",\"limitation\":\"\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash used in investing activities; unrelated to inventory balances.\",\"limitation\":\"\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Standalone filing date heading; no inventory content.\",\"limitation\":\"\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Equity statement heading only; unrelated to inventory.\",\"limitation\":\"\"},\"p12\":{\"relevance\":\"highly_relevant\",\"reason\":\"Direct inventory accounting and reserve disclosure for the same fiscal dates, with ending reserve balances and measurement basis.\",\"limitation\":\"Explains inventory reserves, not the total ending inventory change itself.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Goodwill impairment discussion; unrelated to inventory.\",\"limitation\":\"\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Impairments discussion; unrelated to inventory.\",\"limitation\":\"\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting header only; no inventory explanation.\",\"limitation\":\"\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[12],\"reason\":\"The only inventory-related disclosure is about inventory reserves and accounting policy, not a direct explanation of the change in total ending inventory balance.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":12,\"source_basis\":\"inventory_policy\",\"role\":\"partial\",\"source_quote\":\"Inventories are stated at the lower of cost (primarily moving average cost) or net realizable value. We record inventory reserves for obsolete and slow-moving inventory and for estimated shrinkage between physical inventory counts. Inventory reserves are based on inventory obsolescence trends, historical experience, and application of the specific identification method. As of September 28, 2025, and September 29, 2024, inventory reserves were $56.6 million and $58.0 million, respectively.\",\"limitation\":\"States reserve policy and reserve balances, but does not explain the change in total ending inventory balance.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2287,
+    "completion_tokens": 629,
+    "total_tokens": 2916,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

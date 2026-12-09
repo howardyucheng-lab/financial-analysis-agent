@@ -1,0 +1,99 @@
+{
+  "scope": "MDLZ, UNP, ORCL formal E2E on runtime ddeed15d; offline computation from saved outputs; Golden provisional",
+  "retrieval_provisional": [
+    {
+      "company": "MDLZ",
+      "question": "Q_REV_001",
+      "strict_recall@15": "N/A (no Direct in Golden)",
+      "inclusive_recall@15": "0/1",
+      "precision@15": "0/15",
+      "hit@15": 0,
+      "mrr@15": 0,
+      "evidence": [
+        {
+          "id": "p0345",
+          "expected": "Partial",
+          "rank": null,
+          "mini": null,
+          "authorized_role": "not linked"
+        },
+        {
+          "id": "p0365",
+          "expected": "Reject as consolidated",
+          "rank": 13,
+          "mini": "highly_relevant",
+          "authorized_role": null
+        }
+      ]
+    },
+    {
+      "company": "UNP",
+      "question": "Q_OCF_001",
+      "strict_recall@15": "1/1",
+      "inclusive_recall@15": "1/1",
+      "precision@15": "1/15",
+      "hit@15": 1,
+      "mrr@15": 0.5,
+      "evidence": [
+        {
+          "id": "p0265",
+          "expected": "Direct",
+          "rank": 2,
+          "mini": "highly_relevant",
+          "authorized_role": null
+        },
+        {
+          "id": "p0268",
+          "expected": "Reject as operating cash flow",
+          "rank": 6,
+          "mini": "irrelevant",
+          "authorized_role": "not linked"
+        }
+      ]
+    },
+    {
+      "company": "ORCL",
+      "question": "Q_REV_001",
+      "status": "N/A: not selected (no revenue signal triggered)"
+    }
+  ],
+  "evidence_classification_provisional": "2/3",
+  "requirements": {
+    "supported": 21,
+    "unsupported": 5,
+    "not_evaluated": 2
+  },
+  "narrative_coverage": "2/8",
+  "final_answer_calls": 2,
+  "stage_usage": {
+    "embedding": {
+      "calls": 30,
+      "tokens": 174369,
+      "usd": 0.0035,
+      "seconds": 21.1
+    },
+    "mini": {
+      "calls": 7,
+      "tokens": 26066,
+      "usd": 0.0401,
+      "seconds": 30.6
+    },
+    "sol": {
+      "calls": 3,
+      "tokens": 8565,
+      "usd": 0.0522,
+      "seconds": 31.4
+    },
+    "final": {
+      "calls": 2,
+      "tokens": 6461,
+      "usd": 0.0067,
+      "seconds": 4.0
+    }
+  },
+  "elapsed_seconds": {
+    "MDLZ": 79,
+    "UNP": 32,
+    "ORCL": 43
+  }
+}

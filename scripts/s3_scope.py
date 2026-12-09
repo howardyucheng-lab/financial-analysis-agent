@@ -91,7 +91,36 @@ def authorization_role(source, span, target, definitions, *, regional_revenue=Fa
         for x in path
     ):
         return (span["support"], "explicit_consolidated") if target == "consolidated" else (None, "different_financial_scope")
+    if target == "consolidated" and company_level_section(path, quote, definitions):
+        return span["support"], "company_level_section"
     return None, "unconfirmed_financial_scope"
+
+
+# BC-56: MD&A headings that discuss the whole company. Only the deepest heading counts,
+# so a segment or region nested below one of these is never inherited.
+COMPANY_LEVEL_HEADING = re.compile(
+    r"(?:summary of results|financial highlights|results of operations(?: fiscal \d{4} compared to fiscal \d{4}"
+    r"| \d{4} compared (?:to|with) \d{4})?|liquidity and capital resources|financial condition liquidity and capital resources"
+    r"|cash flows?|operating activities)"
+)
+LOCAL_SCOPE_TERM = re.compile(
+    r"\b(?:segments?|divisions?|business units?|regions?|regional|reportable|international|domestic|corporate and other"
+    r"|north america|latin america|latam|americas|europe|emea|amea|asia|pacific|china|japan|u\.?s\.? market|united states"
+    r"|subsidiar\w+|franchise\w*)\b",
+    re.I,
+)
+
+
+def company_level_section(path, quote, definitions):
+    """Accept a company-wide MD&A heading only when the quote names no local scope."""
+    if len(path) < 2 or not re.search(r"\bitem 7\b|\bmd a\b", path[0]):
+        return False
+    if not COMPANY_LEVEL_HEADING.fullmatch(path[-1]):
+        return False
+    if LOCAL_SCOPE_TERM.search(quote) or REGIONAL_REVENUE.search(quote):
+        return False
+    normalized_quote = " " + normalize(quote) + " "
+    return not any(" " + name + " " in normalized_quote for name in definitions)
 
 
 def ocf_direction(quote):

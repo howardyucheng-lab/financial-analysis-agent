@@ -16,6 +16,8 @@
 
 - [BC-53 流動科目區塊](bc53-current-subtotal-boundaries/RESULTS.zh-TW.md) 保存跨欄分組防護、MDLZ 原表題下游離線重播及待複核候選快照。
 - [UNP、ORCL 離線預檢](unp-orcl-offline-preflight/RESULTS.zh-TW.md) 保存補齊的 SEC 來源、凍結版正式前半段重播、BC-54 判定及 BC-55 待核可營收。
+- [BC-56 公司層級章節授權](bc56-company-level-scope/RESULTS.zh-TW.md) 保存正反例、離線重播、SBUX 重錄與凍結指紋 `ac22c780…`。
+- [三家 BC-56 E2E](three-company-bc56-e2e/RESULTS.zh-TW.md) 保存在 `ac22c780…` 上的三家正式執行，取代 `ddeed15d…` 那一輪。
 - [三家凍結版 E2E](three-company-frozen-e2e/RESULTS.zh-TW.md) 保存 MDLZ、UNP、ORCL 在 `ddeed15d…` 上的正式執行與核對。
 - [BC-55 等義 Concept](bc55-equivalent-concepts/RESULTS.zh-TW.md) 保存營收同值等義 Concept 自動採用的規則、A/B 重播及目前凍結版 `ddeed15d…` 指紋。
 

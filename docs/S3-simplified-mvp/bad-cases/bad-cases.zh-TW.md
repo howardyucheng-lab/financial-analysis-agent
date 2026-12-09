@@ -352,3 +352,10 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **處理選項**：專案開發者可在正式 E2E 前核可這兩筆候選，以 `--concept-mappings` 帶入，程式不需修改；或接受三項訊號 unavailable，列為 MVP 限制。[前半段重播](../experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
 - **2026-12-09 人工核可**：專案開發者核可兩筆候選，紀錄存於 `unp-orcl-offline-preflight/approvals/ORCL-concept-mappings.json`。
 - **2026-12-09 通用修正**：`s3_concept_discovery.py` 新增營收同值等義 Concept 的自動採用，使用封閉白名單，要求唯一候選、兩個 Concept 在 Company Facts 同值，且不覆蓋人工決定。專案開發者決定採用並重新凍結。ORCL 不帶核可檔重播時，兩期營收自動採用，草案事實 12/12、訊號 5/5，選題不變。另以前半段 A/B 重播確認 UNP、MDLZ、SBUX、PEP 結果完全相同，完整 pytest 212 項通過。專案開發者同意以 `ddeed15d…` 凍結，取代 `db64f0fd…`，人工核可檔不再需要。[驗證紀錄](../experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)
+
+### BC-56｜單一事業公司的 MD&A 未寫「consolidated」，正確證據被範圍授權拒絕【已修正｜已凍結於 ac22c780…，三家 E2E 已驗證】
+
+- **現象**：在凍結版 `ddeed15d…` 的 UNP 正式 E2E 中，營業現金流題（Q_OCF_001）的正確段落 p0265 排在檢索第 2 名，Mini 也判為 supported，最後卻沒有回答。判準草案把這段標為 Direct。
+- **原因**：`scripts/s3_scope.py` 的 `authorization_role` 只有在引文含「consolidated」、或章節標題是 consolidated 開頭時，才授權合併範圍。UNP 只有單一事業，MD&A 原文沒有這個字，所以被判為 `unconfirmed_financial_scope`。
+- **影響**：至少 1 題敘事題被漏授權。沒有錯誤授權。修正要調整授權規則，因此需要重新凍結。[Scorecard](../experiments/three-company-frozen-e2e/SCORECARD.zh-TW.md)
+- **2026-12-09 修正**：MD&A 中最深一層標題屬於封閉的公司層級清單、且引文沒有提到任何局部範圍時，才授權合併範圍。離線重播 8/8 改善，部門或地區反例 14/14 維持拒絕。SBUX 重錄後 Q_OCF_001、Q_INT_001 有了回答。三家 E2E 中 UNP Q_OCF_001 已有回答，MDLZ Q_REV_001 多了原因。[驗證](../experiments/bc56-company-level-scope/RESULTS.zh-TW.md) · [三家 E2E](../experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
