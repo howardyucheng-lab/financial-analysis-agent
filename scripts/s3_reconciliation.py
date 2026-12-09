@@ -23,8 +23,20 @@ def reconciliation(html, filing, current, cik, structured):
     units={u.get("id") for u in soup.find_all("xbrli:unit")
            if [structured.normalized(x).lower() for x in u.find_all("xbrli:measure")]==["iso4217:usd"]}
     rows=structured.table_rows(table)
-    start=[i for i,r in enumerate(rows) if any(t.get("name","").lower()=="us-gaap:profitloss" and
-           contexts.get(t.get("contextref"),(None,None))[1]==current for t in r.find_all("ix:nonfraction"))]
+    def rows_with(concept):
+        return [i for i,r in enumerate(rows) if any(t.get("name","").lower()==concept and
+                contexts.get(t.get("contextref"),(None,None))[1]==current for t in r.find_all("ix:nonfraction"))]
+    names={t.get("name","").lower() for t in table.find_all("ix:nonfraction")}
+    start=rows_with("us-gaap:profitloss")
+    start_concept=None  # recorded only when the BC-57 fallback is used
+    # BC-57: NetIncomeLoss starts the reconciliation only when the statement has no ProfitLoss
+    # and no noncontrolling-interest fact, so net income equals consolidated profit.
+    if not start and "us-gaap:profitloss" not in names:
+        if any("noncontrollinginterest" in n for n in names):
+            return {"status":"data_unavailable","reason":"NetIncomeLoss fallback refused: noncontrolling interest appears in the cash flow statement."}
+        start=rows_with("us-gaap:netincomeloss")
+        start_concept={"expected":"us-gaap:ProfitLoss","used":"us-gaap:NetIncomeLoss",
+            "fallback_reason":"Cash flow statement has no ProfitLoss and no noncontrolling-interest fact."}
     end=[i for i,r in enumerate(rows) if any(t.get("name","").lower()=="us-gaap:netcashprovidedbyusedinoperatingactivities" and
          contexts.get(t.get("contextref"),(None,None))[1]==current for t in r.find_all("ix:nonfraction"))]
     if len(start)!=1 or len(end)!=1 or start[0]>=end[0]:
@@ -67,7 +79,7 @@ def reconciliation(html, filing, current, cik, structured):
         return {"status":"data_unavailable","reason":"Rendered reconciliation items do not sum exactly to operating cash flow.",
                 "calculated":str(total),"reported":extracted[-1]["value"]}
     return {"status":"verified","statement":"Consolidated statement of cash flows",
-            "period_start":extracted[0]["period_start"],"period_end":current,"rows":extracted,
+            "period_start":extracted[0]["period_start"],"period_end":current,"rows":extracted,**({"start_concept":start_concept} if start_concept else {}),
             "sum_usd":str(total),"reason":"Original consolidated statement rows, presentation signs, USD, annual context and sum verified."}
 
 def validate_facts(html,cik,facts,structured,filing_url=None):
