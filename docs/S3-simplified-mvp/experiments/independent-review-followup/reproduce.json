@@ -1,0 +1,88 @@
+{
+  "bc61_mixed_quote": {
+    "quote": "Net income attributable to Verizon rose, while net income declined.",
+    "named": [
+      "parent",
+      "unqualified"
+    ],
+    "role_after": "direct",
+    "reason": null,
+    "result": "aligned",
+    "reproduced": true
+  },
+  "bc61_mixed_quote_saved_exposure": [],
+  "bc61_unit_check_present": false,
+  "bc62_adjusted_margin": {
+    "metrics_named": [
+      "adjusted_operating_income"
+    ],
+    "is_trigger": true,
+    "by_question": {
+      "Q_OPM_001": [
+        null,
+        "financial_metric_mismatch"
+      ],
+      "Q_OPI_001": [
+        null,
+        "financial_metric_mismatch"
+      ],
+      "Q_REV_001": [
+        null,
+        "financial_metric_mismatch"
+      ]
+    }
+  },
+  "bc62_quote_names_target": {
+    "quote": "Higher revenue increased operating income.",
+    "role_after": "direct",
+    "reason": null,
+    "basis": "quote_names_question_metric",
+    "reproduced": true
+  },
+  "bc62_saved_leads": [
+    {
+      "filing": "bc61-final-e2e/live-MDLZ",
+      "id": "0001628280-26-005345-live-p0347",
+      "metrics": [
+        "adjusted_operating_income",
+        "operating_income"
+      ],
+      "adjusted_margin_text": false,
+      "sentence": "Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to "
+    }
+  ],
+  "bc62_saved_kept_only_by_quote": [],
+  "bc57_nci_only_in_income_statement": {
+    "baseline": {
+      "status": "verified",
+      "start_concept": {
+        "expected": "us-gaap:ProfitLoss",
+        "used": "us-gaap:NetIncomeLoss",
+        "fallback_reason": "Cash flow statement has no ProfitLoss and no noncontrolling-interest fact."
+      }
+    },
+    "mutated": {
+      "status": "verified",
+      "start_concept": {
+        "expected": "us-gaap:ProfitLoss",
+        "used": "us-gaap:NetIncomeLoss",
+        "fallback_reason": "Cash flow statement has no ProfitLoss and no noncontrolling-interest fact."
+      },
+      "rows": 10,
+      "residual_zero": true
+    },
+    "reproduced": true
+  },
+  "bc57_saved_fallback_uses": [
+    {
+      "run": "bc61-final-e2e/live-UNP",
+      "status": "verified",
+      "income_statement_basis": "unknown"
+    },
+    {
+      "run": "final-e2e/live-UNP",
+      "status": "verified",
+      "income_statement_basis": null
+    }
+  ]
+}
