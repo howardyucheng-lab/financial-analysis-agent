@@ -364,6 +364,7 @@ Held-out 另有 1 題（VZ Q_NET_001）生成了回答，但會計口徑錯誤�
 | 2026-12-09 | SHW、VZ Held-out 判準 | 核准並凍結 | [approval.json](../experiments/held-out-shw-vz/approval.json) |
 | 2026-12-09 | 淨利類不作答 | 三題改評 N/A | [SCORING-CHANGELOG](../experiments/scoring-framework/SCORING-CHANGELOG.zh-TW.md) |
 | 2026-12-09 | runtime `bb9bd377` 凍結與付費 E2E | 核准執行 | [candidate-fingerprint.json](../experiments/final-e2e/candidate-fingerprint.json) |
+| 2026-12-09 | Exit Criteria 第 5 條 | 接受 BC-61（Held-out 錯誤授權 1 次，已記錄、不修正）為已處理 | [EXIT-CRITERIA](EXIT-CRITERIA.zh-TW.md) |
 | 2026-12-09 | 最終評分核准包 | A、B 原則同意；VZ Q_NET_001 改評 ✗；C 同意；D1 選甲 | [HUMAN-APPROVAL](../experiments/scoring-framework/HUMAN-APPROVAL.zh-TW.md)、[approved-scores.json](../experiments/scoring-framework/approved-scores.json) |
 
 ## 獨立覆核
