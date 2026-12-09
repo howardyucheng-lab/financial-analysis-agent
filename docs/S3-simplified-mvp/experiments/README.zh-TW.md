@@ -372,3 +372,4 @@ Original Paragraph Top 10 包含 p0487（第 4），Requirement Query 前十未�
 - [獨立覆核後續](independent-review-followup/ASSESSMENT.zh-TW.md)：BC-57、61、62 反例重現與影響評估。
 - [Sol 語意覆核實驗](semantic-adjudication-pilot/RESULTS.zh-TW.md)：15 案、48 次呼叫、USD 0.27，B1 達標。
 - [B1 整合與 BC-57 修正](b1-integration/RESULTS.zh-TW.md)：候選 runtime `60da5a12`，330/330，離線重播 0 改變；[MDLZ 營收題 E2E 計畫](b1-integration/E2E-PLAN.zh-TW.md)（待核准）。
+- [MDLZ 營收題 E2E（`60da5a12`）](b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)：通過，USD 0.0108；之後凍結 runtime `60da5a12`（[freeze.json](b1-integration/freeze.json)）。

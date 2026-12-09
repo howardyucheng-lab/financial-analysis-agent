@@ -14,7 +14,16 @@
 | 2026-12-09 | BC-62 方案 A | 核准；只重跑 MDLZ | [BC-62 方案](../experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md) |
 | 2026-12-09 | MDLZ 第 2 次 E2E | 核准，單次預留上限 USD 0.60；第 1 次中止紀錄保留 | [candidate-fingerprint.json](../experiments/bc62-mdlz-e2e-attempt2/candidate-fingerprint.json) |
 | 2026-12-09 | 最終評分（`mvp-final-scores.json`）與 E3 | 核准：29/29、7/7、錯誤授權 0、✓3 △2；接受 Final Composite Evaluation；Organic Net Revenue 未標示非 GAAP 選甲（揭露限制，不改分）；E3 核准並保留 p0349 錯誤授權 | [覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)、[mvp-final-approval.json](../experiments/scoring-framework/mvp-final-approval.json) |
+| 2026-12-09 | 獨立覆核後續 | BC-61、BC-62 的純 Python 修正暫緩，先做 Sol 語意覆核實驗；BC-57 依 Python 方案修正 | [評估](../experiments/independent-review-followup/ASSESSMENT.zh-TW.md) |
+| 2026-12-09 | Sol 語意覆核實驗 | 核准（USD 1.50 上限、獨立帳本）；S05 改判拒絕；Golden 在執行前鎖定 | [實驗結果](../experiments/semantic-adjudication-pilot/RESULTS.zh-TW.md) |
+| 2026-12-09 | B1 架構整合與 BC-57 修正 | 核准：沿用既有 Sol prompt，不採用 B2；F1、F3 交由 Sol；F3b 直接拒絕；Sol 不得推翻確定性否決 | [整合結果](../experiments/b1-integration/RESULTS.zh-TW.md) |
+| 2026-12-09 | MDLZ 營收題 E2E 與凍結 | 核准單次 E2E（上限 USD 0.30），通過後凍結 `60da5a12`。E2E 完成、錯誤授權 0、USD 0.0108、新路由未觸發 | [E2E 結果](../experiments/b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)、[freeze.json](../experiments/b1-integration/freeze.json) |
 
 ## 獨立覆核
 
-**尚未完成**。BC-57、BC-58、BC-61、BC-62、評分框架與交付文件都是由 Claude 實作並自我檢查。覆核範圍與檢查清單見 [REVIEW-REQUEST](REVIEW-REQUEST.zh-TW.md)，完成後在此補上結果。
+- **第一輪（HEAD `12d889f`，離線，ChatGPT）**：結論為「不是無條件通過」。
+  - BC-57、BC-61、BC-62 各有反例，Claude 全部重現成立；保存輸出中都沒有實際發生。
+  - BC-58 與凍結檢查通過。
+  - 覆核環境缺少依賴，無法自行重跑 pytest。
+  - 處理方式：B1 架構與 BC-57 修正，凍結為 `60da5a12`（[評估](../experiments/independent-review-followup/ASSESSMENT.zh-TW.md)）。
+- **`60da5a12` 尚未經獨立覆核**。B1、BC-57 修正、測試、重播與 E2E 都是由 Claude 實作並自我檢查。覆核範圍與檢查清單見 [REVIEW-REQUEST](REVIEW-REQUEST.zh-TW.md)。

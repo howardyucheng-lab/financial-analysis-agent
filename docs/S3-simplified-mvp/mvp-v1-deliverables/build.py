@@ -428,10 +428,19 @@ def render(data):
 | 2026-12-09 | BC-62 方案 A | 核准；只重跑 MDLZ | [BC-62 方案](../experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md) |
 | 2026-12-09 | MDLZ 第 2 次 E2E | 核准，單次預留上限 USD 0.60；第 1 次中止紀錄保留 | [candidate-fingerprint.json](../experiments/bc62-mdlz-e2e-attempt2/candidate-fingerprint.json) |
 | 2026-12-09 | 最終評分（`mvp-final-scores.json`）與 E3 | 核准：29/29、7/7、錯誤授權 0、✓3 △2；接受 Final Composite Evaluation；Organic Net Revenue 未標示非 GAAP 選甲（揭露限制，不改分）；E3 核准並保留 p0349 錯誤授權 | [覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)、[mvp-final-approval.json](../experiments/scoring-framework/mvp-final-approval.json) |
+| 2026-12-09 | 獨立覆核後續 | BC-61、BC-62 的純 Python 修正暫緩，先做 Sol 語意覆核實驗；BC-57 依 Python 方案修正 | [評估](../experiments/independent-review-followup/ASSESSMENT.zh-TW.md) |
+| 2026-12-09 | Sol 語意覆核實驗 | 核准（USD 1.50 上限、獨立帳本）；S05 改判拒絕；Golden 在執行前鎖定 | [實驗結果](../experiments/semantic-adjudication-pilot/RESULTS.zh-TW.md) |
+| 2026-12-09 | B1 架構整合與 BC-57 修正 | 核准：沿用既有 Sol prompt，不採用 B2；F1、F3 交由 Sol；F3b 直接拒絕；Sol 不得推翻確定性否決 | [整合結果](../experiments/b1-integration/RESULTS.zh-TW.md) |
+| 2026-12-09 | MDLZ 營收題 E2E 與凍結 | 核准單次 E2E（上限 USD 0.30），通過後凍結 `60da5a12`。E2E 完成、錯誤授權 0、USD 0.0108、新路由未觸發 | [E2E 結果](../experiments/b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)、[freeze.json](../experiments/b1-integration/freeze.json) |
 
 ## 獨立覆核
 
-**尚未完成**。BC-57、BC-58、BC-61、BC-62、評分框架與交付文件都是由 Claude 實作並自我檢查。覆核範圍與檢查清單見 [REVIEW-REQUEST](REVIEW-REQUEST.zh-TW.md)，完成後在此補上結果。
+- **第一輪（HEAD `12d889f`，離線，ChatGPT）**：結論為「不是無條件通過」。
+  - BC-57、BC-61、BC-62 各有反例，Claude 全部重現成立；保存輸出中都沒有實際發生。
+  - BC-58 與凍結檢查通過。
+  - 覆核環境缺少依賴，無法自行重跑 pytest。
+  - 處理方式：B1 架構與 BC-57 修正，凍結為 `60da5a12`（[評估](../experiments/independent-review-followup/ASSESSMENT.zh-TW.md)）。
+- **`60da5a12` 尚未經獨立覆核**。B1、BC-57 修正、測試、重播與 E2E 都是由 Claude 實作並自我檢查。覆核範圍與檢查清單見 [REVIEW-REQUEST](REVIEW-REQUEST.zh-TW.md)。
 """
     docs["07-KNOWN-LIMITATIONS.zh-TW.md"] = """# 07｜Known Limitations
 
@@ -441,6 +450,8 @@ def render(data):
 | --- | --- | --- | --- |
 | BC-61 | 範圍授權不比對會計口徑（歸母淨利 vs 含非控制權益的合併淨利） | **Held-out（`bb9bd377`）錯誤授權 1 次**，正式結果保留 | `1c7a5f6b` 起由 Python 否決；VZ 改為正確拒答（Regression Case） |
 | BC-62 | 因果引言後的段落解釋的是另一個財務指標 | `1c7a5f6b` Development 錯誤授權 1 次（MDLZ 營收題） | `da2f8ed9` 起依文件結構由 Python 否決 |
+| 覆核反例（BC-61、BC-62） | 歸母與不明口徑淨利混在同一段（F1）；引文寫出題目指標，但引言講的是另一個指標（F3）；多指標引言的段落（F3b） | 沒有實際發生（保存輸出暴露 0） | `60da5a12` 起：F1、F3 送 Sol 覆核，只有 Sol 確認才授權，失敗即拒絕；F3b 由 Python 拒絕 |
+| 覆核反例（BC-57） | 非控制權益只出現在損益表時，仍以 NetIncomeLoss 起算對帳 | 沒有實際發生；數值本來就受「加總等於營業現金流」保護 | `60da5a12` 起：損益表有非控制權益時拒用 fallback，理由照實揭露 |
 
 ## 未解決的問題
 
@@ -453,6 +464,8 @@ def render(data):
 | BC-62 殘留 | Mini 的 `source_basis` 沒有營業利益選項；營收題標為 `net_sales` 時不送 Sol | 模型可能誤標，靠 Python 否決攔下 | 正確性（已有防線） |
 | Non-GAAP 揭露 | 系統尚未保證所有非 GAAP 指標都附有性質標示。例：MDLZ 營收答案引用 Organic Net Revenue，數值與原因都沒有和 GAAP 營收混用，但答案沒有寫出 non-GAAP（原文以註腳標示） | 讀者需回到原文才知道指標性質；不影響原文支持、數值正確或歸因（專案開發者裁定，不改分、不另開開發任務） | 揭露完整性 |
 | ORCL 調節 | 現金流量表的呈現值不明確 | ORCL Q_OCF_003 無法驗證 | 覆蓋 |
+| F2（覆核） | BC-61 讀取損益表時沒有檢查 USD 單位 | 只用來比較同一張表上兩個數字是否相等；美國申報公司以 USD 申報，出錯時偏向拒絕 | 正確性（低風險） |
+| F4（覆核） | 「調整後營業利益率」被標成調整後營業利益 | 標籤不準確，但結果一律為拒絕 | 審查說明準確度 |
 | BC-40 | KO 長債勾稽有差額 | 標為 deferred | 覆蓋 |
 
 ## 沒有測到的部分
@@ -464,6 +477,11 @@ def render(data):
 - **BC-57 的 `ProfitLoss` 優先規則**：VZ 的現金流訊號沒有觸發，E2E 沒有測到，只有離線測試。
 - **模型的非決定性**：每家每版只跑一次。MDLZ 營收題在不同次執行選了不同證據，沒有估計變異。
 - **組合結果**：最終 runtime 的結果由 MDLZ（`da2f8ed9`）與其他四家（`1c7a5f6b`）組成。
+- **凍結程式與評分證據的版本不同**：
+  - 凍結的程式是 `60da5a12`（B1＋BC-57），但 Benchmark 與評分的 E2E 證據仍來自 `da2f8ed9` 和 `1c7a5f6b`。
+  - `60da5a12` 經 137 筆保存紀錄重播，授權、對帳與路由都沒有改變。
+  - 另外只多跑了一次 MDLZ 營收題 E2E（通過）。
+- **B1 新路由的真實模型觸發**：F1／F3 送 Sol 的路徑沒有真實 E2E 證據，只有不呼叫 API 的整合測試和 48 次 Sol 語意實驗（8 案 × 3 輪 × 2 方案）。MDLZ 營收題 E2E 沒有觸發，依指示不重跑。
 
 ## 合理拒答的邊界
 

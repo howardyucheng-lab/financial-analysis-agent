@@ -1,0 +1,19 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "60da5a12f7f534aa136e7280cc7840e3f7115d58cc46eabb5ad36508a4cf4375",
+  "replaces": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+  "approval": "Project developer, 2026-12-09: freeze if the approved MDLZ Q_REV_001 E2E passes with no new erroneous claim (conditional approval recorded in the conversation; E2E approval in b1-mdlz-revenue-e2e/approval.json).",
+  "candidate_fingerprint_sha256": "1a3345679c6f068acd36a460a1b0b0dc1af9d2da481e96200d754018a6966d78",
+  "evidence": {
+    "regression": "b1-integration/regression.xml (330/330)",
+    "replay": "b1-integration/replay.json (0 changes)",
+    "e2e": "b1-mdlz-revenue-e2e/summary.json (completed, 0 false authorizations, USD 0.0108, new route not triggered)",
+    "e2e_summary_sha256": "5cebca15f11e4202efe37331073673c768b314e8c73572f9bec54569e37d5bc8"
+  },
+  "scope_of_evidence": "Final scores and Benchmark remain from da2f8ed9 (MDLZ) and 1c7a5f6b (UNP, ORCL, SHW, VZ); Held-out official result remains bb9bd377. 60da5a12 is shown equivalent on all saved outputs by offline replay.",
+  "open_limitations": [
+    "New F1/F3 Sol route has no real-model trigger evidence (offline stub tests and the 48-call pilot only)",
+    "Independent review of 60da5a12 not done; the earlier offline review (HEAD 12d889f) was not an unconditional pass",
+    "F2 (no USD unit check in the BC-61 income statement reading) and F4 (adjusted operating margin labelled adjusted_operating_income; veto direction) are recorded limitations"
+  ]
+}
