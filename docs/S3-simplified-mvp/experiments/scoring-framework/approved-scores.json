@@ -1,0 +1,1394 @@
+{
+  "status": "Human-approved",
+  "approved_on": "2026-12-09",
+  "approval_text": "A、B 原則同意，VZ 依要求調整；C 同意；D1 選甲；MDLZ Q_OPI_001 維持 △；VZ Q_NET_001 改為 ✗；數值 Benchmark 分列；Development 區分完整 3/5 與部分 2/5；Held-out 有效覆蓋 0/4。",
+  "methodology": "METHODOLOGY.zh-TW.md (v1.1 clarification: accounting basis is part of financial scope)",
+  "inputs_unchanged": [
+    "baseline-rescore.json",
+    "final-scores.json"
+  ],
+  "changes": [
+    {
+      "item": "VZ/Q_NET_001 question result",
+      "from": "△",
+      "to": "✗",
+      "by": "project developer"
+    },
+    {
+      "item": "VZ/Q_NET_001 claim 1",
+      "from": "entailment 1/1, basis not scored",
+      "to": "sentence entailment yes; required-basis entailment no; accounting basis misaligned",
+      "by": "project developer request; Claude re-check"
+    },
+    {
+      "item": "False authorizations (held-out)",
+      "from": 0,
+      "to": 1,
+      "by": "Claude, per definition; see changelog",
+      "reason": "The authorization step accepted p0263 as direct support at basis consolidated_net_income for a question whose verified basis is attributable net income. The definition counts authorizing evidence outside the question's required financial scope; accounting basis is part of scope (Faithfulness: 期間、口徑、層級). Re-checking every earlier claim under the same reading finds no other case."
+    }
+  ],
+  "runs": {
+    "ddeed15d": {
+      "runtime_fingerprint": "ddeed15d",
+      "output": "experiments/three-company-frozen-e2e",
+      "claims": [
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 1,
+          "text": "Management said consolidated operating income margin decreased from 17.4% in fiscal 2024 to 9.2% in fiscal 2025, a decline of about 8.2 percentage points.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            },
+            {
+              "evidence_id": "0001628280-26-005345-t0086-r003",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            },
+            {
+              "evidence_id": "0001628280-26-005345-t0086-r011",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Decline about 8.2pp",
+              "label": "Fully",
+              "note": "calculation from the two cited rates"
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Decline about 8.2pp",
+              "label": "Fully",
+              "note": "calculation from the two cited rates"
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 2,
+          "text": "Management explained that the fiscal 2025 versus fiscal 2024 decline in consolidated operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 3,
+          "text": "Management said the fiscal 2025 margin decline was partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 1,
+          "text": "Management reported that net revenues increased by $2,096 million, or 5.8%, to $38,537 million in fiscal year 2025 from fiscal year 2024, and noted that Organic Net Revenue increased by $1,571 million, or 4.3%, to $37,946 million.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0343",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Net revenues +$2,096M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "+5.8%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 $38,537M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Organic +$1,571M",
+              "label": "Fully",
+              "note": "non-GAAP, labeled as Organic"
+            },
+            {
+              "text": "Organic +4.3%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Organic $37,946M",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Net revenues +$2,096M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "+5.8%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 $38,537M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Organic +$1,571M",
+              "label": "Fully",
+              "note": "non-GAAP, labeled as Organic"
+            },
+            {
+              "text": "Organic +4.3%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Organic $37,946M",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 2,
+          "text": "Management said emerging markets net revenues increased 8.5% and developed markets net revenues increased 4.0% in fiscal year 2025, with Organic Net Revenue increasing 7.2% in emerging markets and 2.5% in developed markets.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0343",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Emerging markets +8.5%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Developed markets +4.0%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "EM Organic +7.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "DM Organic +2.5%",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Market subsets are named as such, not presented as company-wide.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Emerging markets +8.5%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Developed markets +4.0%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "EM Organic +7.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "DM Organic +2.5%",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 3,
+          "text": "Management stated that the underlying changes in net revenues and Organic Net Revenue are detailed below, but the provided passage does not itself specify the detailed drivers or offsets behind the revenue change.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0343",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Management says changes are detailed below",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Meta-statement that the passage gives no drivers is excluded from atoms; drivers exist in p0338 (question-level gap).",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Management says changes are detailed below",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        }
+      ],
+      "metrics": {
+        "atomic_text_support_fully": "20/20",
+        "atomic_support_on_required_basis": "20/20",
+        "citation_validity": "8/8",
+        "citation_entailment_sentence": "8/8",
+        "citation_entailment_required_basis": "8/8",
+        "citation_completeness": "6/6",
+        "claim_faithfulness_to_source": "6/6",
+        "accounting_basis_alignment": "6/6"
+      },
+      "questions": {
+        "development": {
+          "MDLZ/Q_OPM_001": {
+            "result": "✓",
+            "status": "AI-assisted",
+            "note": "Rates, four drivers and two offsets from p0352."
+          },
+          "MDLZ/Q_REV_001": {
+            "result": "△",
+            "status": "AI-assisted",
+            "note": "Magnitudes only; drivers in p0338 were not retrieved, answer says none given."
+          },
+          "MDLZ/Q_OPI_001": {
+            "result": "✗",
+            "status": "AI-assisted",
+            "note": "Retrieval miss (p0349-351)."
+          },
+          "MDLZ/Q_NET_001": {
+            "result": "N/A",
+            "status": "AI-assisted",
+            "note": "No direct attribution; same as ac22c780 human score. | Reclassified ✗ → N/A by project developer decision 2026-12-09: no direct attribution in filing; abstention correct."
+          },
+          "MDLZ/Q_NPM_001": {
+            "result": "N/A",
+            "status": "AI-assisted",
+            "note": "No direct attribution; same as ac22c780 human score. | Reclassified ✗ → N/A by project developer decision 2026-12-09: no direct attribution in filing; abstention correct."
+          },
+          "UNP/Q_OCF_001": {
+            "result": "✗",
+            "status": "AI-assisted",
+            "note": "Missed authorization: p0265 rejected by scope check."
+          },
+          "UNP/Q_NET_001": {
+            "result": "N/A",
+            "status": "AI-assisted",
+            "note": "No direct attribution; same as ac22c780 human score. | Reclassified ✗ → N/A by project developer decision 2026-12-09: no direct attribution in filing; abstention correct."
+          },
+          "UNP/Q_OCF_003": {
+            "result": "✗",
+            "status": "AI-assisted",
+            "note": "Structured gap."
+          }
+        }
+      },
+      "coverage": {
+        "development": {
+          "complete": "1/5",
+          "partial": "1/5",
+          "covered": "2/5",
+          "failed": "3/5",
+          "n_a": 3,
+          "tally": {
+            "✓": 1,
+            "△": 1,
+            "✗": 3,
+            "N/A": 3
+          }
+        }
+      },
+      "false_authorizations": {
+        "development": 0
+      },
+      "missed_authorizations": {
+        "development": 1
+      },
+      "question_status": "Human-approved (ac22c780 human scores; ddeed15d via approval package B)"
+    },
+    "ac22c780": {
+      "runtime_fingerprint": "ac22c7802be3cf6a4e77a2445e7b73c8a80771291b2684faa571c4b687b0e7c9",
+      "output": "experiments/three-company-bc56-e2e",
+      "claims": [
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 1,
+          "text": "Management said consolidated operating margin decreased from 17.4% in fiscal 2024 to 9.2% in fiscal 2025, a decline of about 8.2 percentage points.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            },
+            {
+              "evidence_id": "0001628280-26-005345-t0086-r003",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            },
+            {
+              "evidence_id": "0001628280-26-005345-t0086-r011",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Decline about 8.2pp",
+              "label": "Fully",
+              "note": "calculation from the two cited rates"
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Decline about 8.2pp",
+              "label": "Fully",
+              "note": "calculation from the two cited rates"
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 2,
+          "text": "Management explained that the fiscal 2025 decrease in consolidated operating margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 1,
+          "text": "Management said net revenues increased in 2025, driven by higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of the developed market gum business.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0338",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Driver: higher net pricing",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: Evirth acquisition",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: favorable currency",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: unfavorable volume/mix",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lapping distributor agreement",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Driver: higher net pricing",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: Evirth acquisition",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: favorable currency",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: unfavorable volume/mix",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lapping distributor agreement",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 2,
+          "text": "Management reported that net revenues increased by $2,096 million, or 5.8%, to $38,537 million in fiscal 2025.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0343",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            },
+            {
+              "evidence_id": "0001628280-26-005345-t0086-r003",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Net revenues +$2,096M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "+5.8%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 $38,537M",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Net revenues +$2,096M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "+5.8%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 $38,537M",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "UNP",
+          "question": "Q_OCF_001",
+          "claim_no": 1,
+          "text": "Management said cash provided by operating activities decreased in fiscal 2025 compared to fiscal 2024 due to the timing of payments to taxing authorities and purchased tax credits.",
+          "citations": [
+            {
+              "evidence_id": "0000100885-26-000037-live-p0265",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "OCF decreased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: timing of tax payments",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: purchased tax credits",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Faithful; the p0212 offset (bonus depreciation, about $300M) is a question-level gap.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "OCF decreased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: timing of tax payments",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: purchased tax credits",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        }
+      ],
+      "metrics": {
+        "atomic_text_support_fully": "20/20",
+        "atomic_support_on_required_basis": "20/20",
+        "citation_validity": "8/8",
+        "citation_entailment_sentence": "8/8",
+        "citation_entailment_required_basis": "8/8",
+        "citation_completeness": "5/5",
+        "claim_faithfulness_to_source": "5/5",
+        "accounting_basis_alignment": "5/5"
+      },
+      "questions": {
+        "development": {
+          "MDLZ/Q_NET_001": {
+            "result": "N/A",
+            "status": "Human-approved (rubric decision)",
+            "note": "4,611→2,451M；p0354只給淨利變動，p0340是EPS原因，不能直接等同淨利；p0347–353提供可供分析的組成因素，未證實有完整直接淨利歸因。 | Reclassified ✗ → N/A by project developer decision 2026-12-09: no direct attribution in filing; abstention correct."
+          },
+          "MDLZ/Q_NPM_001": {
+            "result": "N/A",
+            "status": "Human-approved (rubric decision)",
+            "note": "12.65%→6.36%，下降6.29pp；營業利益率原因不能直接當淨利率原因。未證實有直接淨利率揭露。 | Reclassified ✗ → N/A by project developer decision 2026-12-09: no direct attribution in filing; abstention correct."
+          },
+          "MDLZ/Q_OPI_001": {
+            "result": "✗",
+            "status": "Human-approved",
+            "note": "p0347引出原因，p0349–351與原表橋接提供價格、投入成本、量組合、SG&A及匯率因素；確有證據缺口。"
+          },
+          "MDLZ/Q_OPM_001": {
+            "result": "✓",
+            "status": "Human-approved",
+            "note": "p0352支持兩條主張，17.4→9.2%；主要因素與抵銷完整。調整後利益率的細項可補充，非必要。"
+          },
+          "MDLZ/Q_REV_001": {
+            "result": "✓",
+            "status": "Human-approved",
+            "note": "p0338支持價格、Evirth、匯率、量組合及經銷協議抵銷；p0343支持2,096M及5.8%。p0345–346有更細量化但非題目必要。"
+          },
+          "UNP/Q_NET_001": {
+            "result": "N/A",
+            "status": "Human-approved (rubric decision)",
+            "note": "6,747→7,138M；p0211整體經營因素，p0236–238其他收入、利息、稅費可供橋接；不應直接當完整淨利歸因。 | Reclassified ✗ → N/A by project developer decision 2026-12-09: no direct attribution in filing; abstention correct."
+          },
+          "UNP/Q_OCF_001": {
+            "result": "△",
+            "status": "Human-approved",
+            "note": "p0265直接支持付稅時點及購買稅額抵減；p0212另揭露H.R.1及恢復100% bonus depreciation正面影響約300M，p0266亦支持，未呈現重要抵銷背景。若判準僅要求直接下降原因，可評✓，本稿採完整重要因素口徑。"
+          },
+          "UNP/Q_OCF_003": {
+            "result": "✗",
+            "status": "Human-approved",
+            "note": "無數值輸出；原合併現金流量表明確列出調節項，屬結構化擷取缺口。"
+          }
+        }
+      },
+      "coverage": {
+        "development": {
+          "complete": "2/5",
+          "partial": "1/5",
+          "covered": "3/5",
+          "failed": "2/5",
+          "n_a": 3,
+          "tally": {
+            "✓": 2,
+            "△": 1,
+            "✗": 2,
+            "N/A": 3
+          }
+        }
+      },
+      "false_authorizations": {
+        "development": 0
+      },
+      "missed_authorizations": {
+        "development": 0
+      },
+      "question_status": "Human-approved (ac22c780 human scores; ddeed15d via approval package B)"
+    },
+    "bb9bd377": {
+      "runtime_fingerprint": "bb9bd377b6bc84b09aea63fd577341f23f29ae49578e8c2ff08c7faca17fef0f",
+      "output": "experiments/final-e2e",
+      "claims": [
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 1,
+          "text": "Management said consolidated operating income margin decreased from 17.4% in fiscal 2024 to 9.2% in fiscal 2025, and explained that the decline was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 1,
+          "text": "Management said net revenues increased in fiscal 2025, driven by higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of the developed market gum business.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0338",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Driver: higher net pricing",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: Evirth acquisition",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: favorable currency",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: unfavorable volume/mix",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lapping distributor agreement",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Driver: higher net pricing",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: Evirth acquisition",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: favorable currency",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: unfavorable volume/mix",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lapping distributor agreement",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPI_001",
+          "claim_no": 1,
+          "text": "Management said that, for fiscal 2025 versus fiscal 2024, currency-related items—specifically favorable currency translation rate changes and the impact of extreme pricing in Argentina—increased consolidated operating income by $94 million.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0351",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Currency items increased operating income by $94M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: favorable currency translation",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: extreme pricing in Argentina",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Faithful, but it is an offset to a $2,797M decline; the main drivers (p0349, p0350) are missing. Gap marked partial.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "Currency items increased operating income by $94M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: favorable currency translation",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: extreme pricing in Argentina",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "UNP",
+          "question": "Q_OCF_001",
+          "claim_no": 1,
+          "text": "Management said cash provided by operating activities decreased in fiscal 2025 compared with fiscal 2024 due to the timing of payments to taxing authorities and purchased tax credits.",
+          "citations": [
+            {
+              "evidence_id": "0000100885-26-000037-live-p0265",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "OCF decreased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: timing of tax payments",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: purchased tax credits",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "p0212 offset still missing (Known Limitation).",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "text_support_atoms": [
+            {
+              "text": "OCF decreased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: timing of tax payments",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: purchased tax credits",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": true
+        },
+        {
+          "company": "VZ",
+          "question": "Q_NET_001",
+          "claim_no": 1,
+          "text": "Management said the change in consolidated net income during fiscal year 2025 compared with fiscal year 2024 was primarily due to the factors discussed above in connection with consolidated operating revenues and consolidated operating expenses.",
+          "citations": [
+            {
+              "evidence_id": "0000732712-26-000007-live-p0263",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": false
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Consolidated net income change attributed to revenue factors",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Consolidated net income change attributed to operating-expense factors",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "The claim itself names consolidated net income, as the source does. The answer shows attributable-to-Verizon values without noting that Consolidated Net Income includes noncontrolling interests (P4a). Golden: Partial; system authorized as direct.",
+          "accounting_basis_aligned": false,
+          "accounting_basis": {
+            "required_basis": "net income attributable to parent (R1, us-gaap:NetIncomeLoss)",
+            "source_basis": "Consolidated Net Income including noncontrolling interests (p0263)",
+            "authorization": "Python role=direct, reason=explicit_consolidated; Sol target_basis=consolidated_net_income"
+          },
+          "text_support_atoms": [
+            {
+              "text": "Consolidated net income change attributed to revenue factors",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Consolidated net income change attributed to operating-expense factors",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "answers_question_on_required_basis": false
+        }
+      ],
+      "metrics": {
+        "atomic_text_support_fully": "21/21",
+        "atomic_support_on_required_basis": "19/21",
+        "citation_validity": "5/5",
+        "citation_entailment_sentence": "5/5",
+        "citation_entailment_required_basis": "4/5",
+        "citation_completeness": "5/5",
+        "claim_faithfulness_to_source": "5/5",
+        "accounting_basis_alignment": "4/5"
+      },
+      "questions": {
+        "development": {
+          "MDLZ/Q_REV_001": {
+            "result": "✓",
+            "note": "p0338 five drivers and offsets; unchanged from ac22c780."
+          },
+          "MDLZ/Q_OPM_001": {
+            "result": "✓",
+            "note": "p0352 drivers and offsets complete."
+          },
+          "MDLZ/Q_OPI_001": {
+            "result": "△",
+            "note": "Only p0351 (+$94M currency) authorized; Sol rejected p0349 because it names no financial measure."
+          },
+          "MDLZ/Q_NET_001": {
+            "result": "N/A",
+            "note": "Abstained after receiving expanded passages; no cross-metric transfer."
+          },
+          "MDLZ/Q_NPM_001": {
+            "result": "N/A",
+            "note": "Abstained after receiving expanded passages; no cross-metric transfer."
+          },
+          "UNP/Q_OCF_001": {
+            "result": "△",
+            "note": "Same as ac22c780; p0212 offset rejected."
+          },
+          "UNP/Q_OCF_003": {
+            "result": "✓",
+            "note": "10 reconciliation rows, 7,138M to 9,290M, signs and anchors match the statement; residual 0."
+          },
+          "UNP/Q_NET_001": {
+            "result": "N/A",
+            "note": "No direct attribution; abstained."
+          }
+        },
+        "held_out": {
+          "SHW/Q_REV_001": {
+            "result": "✗",
+            "note": "Not selected: income statement not located, revenue and net income unavailable (U1)."
+          },
+          "SHW/Q_AR_001": {
+            "result": "✗",
+            "note": "Not selected for the same reason (U1). Golden expected abstention, so this is a selection miss, not a wrong answer."
+          },
+          "VZ/Q_REV_001": {
+            "result": "✗",
+            "note": "Missed authorization: Golden Direct p0224 rank 15, Mini direct, Python unconfirmed_financial_scope."
+          },
+          "VZ/Q_NET_001": {
+            "result": "✗",
+            "note": "Answer generated, but cites Consolidated Net Income (incl. NCI) for a question whose verified basis is net income attributable to Verizon; not a valid partial answer (project developer decision).",
+            "generated_answer_with_basis_error": true
+          }
+        }
+      },
+      "coverage": {
+        "development": {
+          "complete": "3/5",
+          "partial": "2/5",
+          "covered": "5/5",
+          "failed": "0/5",
+          "n_a": 3,
+          "tally": {
+            "✓": 3,
+            "△": 2,
+            "✗": 0,
+            "N/A": 3
+          }
+        },
+        "held_out": {
+          "complete": "0/4",
+          "partial": "0/4",
+          "covered": "0/4",
+          "failed": "4/4",
+          "n_a": 0,
+          "tally": {
+            "✓": 0,
+            "△": 0,
+            "✗": 4,
+            "N/A": 0
+          }
+        }
+      },
+      "held_out_generated_answers_with_basis_error": 1,
+      "false_authorizations": {
+        "development": 0,
+        "held_out": 1
+      },
+      "missed_authorizations": {
+        "development": 0,
+        "held_out": 1
+      },
+      "objective": {
+        "development": "6/6 (rows identical to ac22c780)",
+        "held_out": "4/4 (components sum to totals)"
+      },
+      "question_status": "Human-approved 2026-12-09"
+    }
+  },
+  "numeric_benchmark": {
+    "accuracy_of_available_values": "54/54",
+    "availability_of_golden_values": "54/58",
+    "unavailable_values": "4/58",
+    "wrong_values": 0,
+    "unavailable_detail": [
+      "SHW revenue 2024-12-31",
+      "SHW revenue 2025-12-31",
+      "SHW net_income 2024-12-31",
+      "SHW net_income 2025-12-31"
+    ],
+    "by_company": {
+      "MDLZ": {
+        "match": 12,
+        "mismatch": 0,
+        "unavailable": 0,
+        "golden": 12
+      },
+      "UNP": {
+        "match": 12,
+        "mismatch": 0,
+        "unavailable": 0,
+        "golden": 12
+      },
+      "ORCL": {
+        "match": 12,
+        "mismatch": 0,
+        "unavailable": 0,
+        "golden": 12
+      },
+      "SHW": {
+        "match": 6,
+        "mismatch": 0,
+        "unavailable": 4,
+        "golden": 10
+      },
+      "VZ": {
+        "match": 12,
+        "mismatch": 0,
+        "unavailable": 0,
+        "golden": 12
+      }
+    },
+    "scope": "6 metrics x 2 periods per company against frozen Golden; SHW operating income not reported and excluded"
+  },
+  "decisions": {
+    "D1": "甲：記錄 SHW 部門範圍測試未執行，不增加測試公司",
+    "commercial_efficiency": "Not Evaluated"
+  },
+  "limitations": [
+    "Single run per company.",
+    "One rater; AI-assisted until approved.",
+    "SHW segment-scope test not exercised (Q_REV_001 not selected).",
+    "Held-out sample: 2 companies, 4 expected narrative questions.",
+    "VZ Q_NET_001 accounting-basis error counted as one held-out false authorization."
+  ]
+}

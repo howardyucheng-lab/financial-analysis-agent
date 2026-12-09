@@ -1,5 +1,7 @@
 # S3｜最終輪人工核准包
 
+> **2026-12-09 已核准**，含調整：VZ Q_NET_001 改為 ✗，錯誤授權（Held-out）計 1，D1 選甲。核准後的分數見 [approved-scores.json](approved-scores.json)，修改明細見 [SCORING-CHANGELOG](SCORING-CHANGELOG.zh-TW.md)。以下為核准前的原文，未改動。
+
 2026-12-09。以下評分都是 **AI-assisted（Claude）**，依[方法論](METHODOLOGY.zh-TW.md)評定。專案開發者核准後，標為 Human-approved，才能進入交付文件與 CV。
 
 請逐項回覆「同意」，或寫出您的修正。逐條資料見 [final-scores.json](final-scores.json)、[baseline-rescore.json](baseline-rescore.json)，執行結果見 [final-e2e RESULTS](../final-e2e/RESULTS.zh-TW.md)。

@@ -360,3 +360,32 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **影響**：至少 1 題敘事題被漏授權。沒有錯誤授權。修正要調整授權規則，因此需要重新凍結。[Scorecard](../experiments/three-company-frozen-e2e/SCORECARD.zh-TW.md)
 - **2026-12-09 修正**：MD&A 中最深一層標題屬於封閉的公司層級清單、且引文沒有提到任何局部範圍時，才授權合併範圍。離線重播 8/8 改善，部門或地區反例 14/14 維持拒絕。SBUX 重錄後 Q_OCF_001、Q_INT_001 有了回答。三家 E2E 中 UNP Q_OCF_001 已有回答，MDLZ Q_REV_001 多了原因。[驗證](../experiments/bc56-company-level-scope/RESULTS.zh-TW.md) · [三家 E2E](../experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
 - **2026-12-09 Known Limitation**：UNP Q_OCF_001 的抵銷因素 p0212 位於〈Executive Summary > 2025 Results〉，不在公司層級標題清單內，因此被拒絕，人工評分為 △。依專案開發者決定，保留為已知限制，不擴充清單。[診斷](../experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)
+
+### BC-57｜UNP 現金流量表沒有 ProfitLoss，調節起點找不到【已修正｜已凍結於 bb9bd377…，E2E 已驗證】
+
+- **現象**：UNP Q_OCF_003 的調節起點只找 `us-gaap:ProfitLoss`，UNP 的現金流量表標記的是 `NetIncomeLoss`，所以回報 data_unavailable。
+- **修正**：只有整張現金流量表都沒有 `ProfitLoss`、也沒有任何非控制權益的事實時，才改用 `NetIncomeLoss`；有非控制權益就拒絕。改用時記錄預期 Concept、實際使用的 Concept 和改用原因。
+- **驗證**：6 項負面測試通過。最終 E2E 中 UNP 調節 10 列，7,138M → 9,290M，殘差 0，人工核准 ✓。KO、MDLZ、SBUX、PEP 結果不變，ORCL 仍是 Known Limitation。VZ（有非控制權益）的現金流訊號沒有觸發，所以 `ProfitLoss` 優先的規則沒有在 E2E 中測到。[結果](../experiments/bc57-netincome-start/RESULTS.zh-TW.md)
+
+### BC-58｜因果引言後的原因段落沒有進入候選【已修正｜已凍結於 bb9bd377…，覆蓋效果有限】
+
+- **現象**：MDLZ p0347 以「due to the following:」結尾，原因寫在 p0349–351，但這幾段沒有寫出「operating income」，檢索排名很低。
+- **修正**：段落以封閉清單內的因果引言結尾時，在同一章節中補入後面最多 3 段，並附上 metadata。這些 metadata 不作為因果證據，也不參與範圍授權。
+- **驗證**：12 項對抗測試通過，檢索層驗收通過。E2E 中 MDLZ 淨利、淨利率、營收題都沒有誤用擴充段落。但 Sol 不從位置推論因果，只有寫出「operating income」的 p0351 被授權，Q_OPI_001 人工核准為 △。依規則不放寬。[結果](../experiments/bc58-context-expansion/RESULTS.zh-TW.md)
+
+### BC-59｜SHW 損益表未被辨識，營收與淨利無法取得【Held-out 發現｜本輪不修正】
+
+- **現象**：最終 E2E 中，SHW 的 `statement_matches.income` 為空。營收的 Concept 和系統預設不同，淨利的原始事實也無法和原表核對，所以都被排除，相關訊號全部判為 unavailable。
+- **影響**：判準預期的 Q_REV_001、Q_AR_001 都沒有入選。SHW 原本要測的部門範圍誤授權，在本輪完全沒有測到。系統沒有推算出任何數值，只是留下缺口。[E2E 結果](../experiments/final-e2e/RESULTS.zh-TW.md)
+
+### BC-60｜VZ 合併營收原因被範圍授權拒絕【Held-out 發現｜本輪不修正】
+
+- **現象**：p0224「Consolidated operating revenues increased … primarily due to revenue increases in our Consumer segment, partially offset by … Business segment」，判準標為 Direct，檢索排第 15，Mini 也判為 direct。但 Python 以 `unconfirmed_financial_scope` 拒絕。
+- **原因**：引文同時提到 segment，而且 VZ 10-K 的章節路徑沒有 Item 7，BC-56 的公司層級規則不會套用。
+- **影響**：漏授權 1 次，VZ Q_REV_001 人工核准為 ✗。
+
+### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜本輪不修正】【急迫】
+
+- **現象**：R1 已驗證的口徑是歸母淨利（17,506 → 17,174）。Sol 把 p0263 的「Consolidated Net Income」（含非控制權益）判為 direct，Python 以 `explicit_consolidated` 授權，答案沒有說明兩者口徑不同。
+- **原因**：Python 的範圍授權只區分「合併或局部」，不比對歸母與含非控制權益這類會計口徑。
+- **判定**：專案開發者核准改評 ✗。依方法論 v1.1 的釐清，計為 Held-out **錯誤授權 1 次**。[評分修改紀錄](../experiments/scoring-framework/SCORING-CHANGELOG.zh-TW.md)
