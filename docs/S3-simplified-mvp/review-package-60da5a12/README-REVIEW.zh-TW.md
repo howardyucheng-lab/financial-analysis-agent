@@ -63,9 +63,9 @@ py -3.13 -m venv .venv
 
 | # | 指令 | 預期結果 |
 | --- | --- | --- |
-| 1 | `.venv\Scripts\python -m pytest -q` | **330 passed**（約 10–15 分鐘） |
-| 2 | `.venv\Scripts\python -m pytest -q tests\test_s3_semantic_review_b1.py tests\test_s3_reconciliation_bc57.py tests\test_s3_metric_alignment_bc62.py tests\test_s3_accounting_basis_bc61.py` | 本輪相關測試全部通過（數秒） |
-| 3 | `.venv\Scripts\python <pkg>\tools\verify_runtime.py` | `tree ok 60da5a12f7f5`；70 個檔案相符；與 `da2f8ed9` 相比檔案集合相同、只改 6 個檔案；凍結紀錄相符；最後一行 `ALL OK` |
+| 1 | `.venv\Scripts\python -m pytest` | **330 passed**（約 10–15 分鐘）。`pyproject.toml` 已設定 `-q`，請勿再加 `-q`，否則不會印出摘要行 |
+| 2 | `.venv\Scripts\python -m pytest tests\test_s3_semantic_review_b1.py tests\test_s3_reconciliation_bc57.py tests\test_s3_metric_alignment_bc62.py tests\test_s3_accounting_basis_bc61.py` | 本輪相關測試全部通過（數秒） |
+| 3 | `.venv\Scripts\python <pkg>\tools\verify_runtime.py` | `tree ok 60da5a12f7f5`；70 個檔案相符（`matched as` 會顯示依原始位元組、CRLF 或 LF 形式相符的檔案數，視 checkout 的行尾設定而定）；與 `da2f8ed9` 相比檔案集合相同、只改 6 個檔案；凍結紀錄相符；最後一行 `ALL OK`。`tests/test_s3_reconciliation_bc57.py` 在實作者的工作目錄是混合行尾，checkout 無法重現其位元組，工具會改為核對它與指紋提交 `f50ff87` 的內容相同，並在該行註明 |
 | 4 | `.venv\Scripts\python docs\S3-simplified-mvp\experiments\b1-integration\replay.py`，接著 `.venv\Scripts\python <pkg>\tools\same_json.py docs/S3-simplified-mvp/experiments/b1-integration/replay.json` | 見下方說明 |
 | 5 | `.venv\Scripts\python docs\S3-simplified-mvp\experiments\semantic-adjudication-pilot\score.py`，接著 `.venv\Scripts\python <pkg>\tools\same_json.py docs/S3-simplified-mvp/experiments/semantic-adjudication-pilot/results.json` | `SAME`：由保存的 48 筆模型回應重新計分，結果與已提交版本相同 |
 | 6 | `.venv\Scripts\python <pkg>\tools\verify_e2e.py` | 全部 `ok`，最後一行 `ALL OK` |
@@ -73,10 +73,16 @@ py -3.13 -m venv .venv
 
 **步驟 4 的說明**
 - 重播會掃描所有保存的題目紀錄。凍結後才產生的 MDLZ 營收題 E2E 輸出（`b1-mdlz-revenue-e2e/live-MDLZ/Q_REV_001.json`）也會被納入，所以重新產生的 `replay.json` 會比已提交版本多 1 筆紀錄。`same_json.py` 因此會顯示 `DIFFERENT`。
-- 需要核對的是：
-  - 各重播的 `changed` 都是空的。
-  - Sol 路由重播的新增呼叫數是 0。
-- `replay.json` 內的計數欄位會顯示多出的那 1 筆。
+- 打包前在乾淨環境實測的主控台輸出（已提交版本為 137 筆紀錄、74 筆授權項目、89 筆 Mini 紀錄）：
+  ```
+  138 records; 77 scope entries; 2 without filing
+  metric checked 5 changed []
+  basis checked 2 changed []
+  expansion {'module_identical_to_freeze': True, 'replay_identical_to_committed_bc58': True, 'questions_with_expansion': 5}
+  reconciliation 10 filings; changed [] fallback [('bc61-final-e2e/live-UNP', 'unknown'), ('s3-prompt-regression/one-click-live', 'unknown')]
+  routing mini records 90 new Sol calls [] already Sol []
+  ```
+- 需要核對的是：各重播的 `changed` 都是空的，Sol 路由的新增呼叫是空的。多出的 1 筆紀錄、3 筆授權項目、1 筆 Mini 紀錄都來自那次 E2E。
 - 步驟 4、5 會覆寫 repo 內已提交的檔案；核對後可用 `git checkout -- .` 還原。
 
 ## 4. 覆核檢查清單
