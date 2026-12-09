@@ -432,6 +432,7 @@ def render(data):
 | 2026-12-09 | Sol 語意覆核實驗 | 核准（USD 1.50 上限、獨立帳本）；S05 改判拒絕；Golden 在執行前鎖定 | [實驗結果](../experiments/semantic-adjudication-pilot/RESULTS.zh-TW.md) |
 | 2026-12-09 | B1 架構整合與 BC-57 修正 | 核准：沿用既有 Sol prompt，不採用 B2；F1、F3 交由 Sol；F3b 直接拒絕；Sol 不得推翻確定性否決 | [整合結果](../experiments/b1-integration/RESULTS.zh-TW.md) |
 | 2026-12-09 | MDLZ 營收題 E2E 與凍結 | 核准單次 E2E（上限 USD 0.30），通過後凍結 `60da5a12`。E2E 完成、錯誤授權 0、USD 0.0108、新路由未觸發 | [E2E 結果](../experiments/b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)、[freeze.json](../experiments/b1-integration/freeze.json) |
+| 2026-12-10 | `60da5a12` 差異覆核結果 | 有條件通過，沒有阻擋項。收尾：修正語意實驗評分的跨平台行尾驗證；記錄覆核環境限制；保留既有 benchmark、Held-out 與版本對應限制 | [差異覆核資料包](../review-package-60da5a12/README-REVIEW.zh-TW.md) |
 
 ## 獨立覆核
 
@@ -440,7 +441,12 @@ def render(data):
   - BC-58 與凍結檢查通過。
   - 覆核環境缺少依賴，無法自行重跑 pytest。
   - 處理方式：B1 架構與 BC-57 修正，凍結為 `60da5a12`（[評估](../experiments/independent-review-followup/ASSESSMENT.zh-TW.md)）。
-- **`60da5a12` 尚未經獨立覆核**。B1、BC-57 修正、測試、重播與 E2E 都是由 Claude 實作並自我檢查。覆核範圍與檢查清單見 [REVIEW-REQUEST](REVIEW-REQUEST.zh-TW.md)。
+- **第二輪：`60da5a12` 差異覆核（2026-12-10，離線）**：結論為**有條件通過**，核心程式沒有新的阻擋項。
+  - 範圍只限上一輪之後新增或修改的內容（[資料包說明](../review-package-60da5a12/README-REVIEW.zh-TW.md)），沒有重新審查整體架構。
+  - 已核對：資料包完整性、runtime 指紋、6 個 runtime 檔案的差異、MDLZ 營收題 E2E 的保存結果、語意實驗重新計分、交付文件檢查。
+  - **覆核環境的限制**：缺少 `langchain_openai`、`langgraph`、`openai` 等依賴，只成功執行部分測試（41 項通過）。**完整 330 項測試與歷史重播都還沒有獨立重現**；目前只有 Claude 在乾淨環境中的實測（330 通過、重播 0 筆改變）。
+  - 條件一：語意實驗的 `score.py` 以 Windows 行尾鎖定 Golden 雜湊，在 LF 的 checkout 會驗證失敗。已改為先統一成 CRLF 再計算雜湊；Golden 標籤、鎖定檔、歷史評分與 runtime 都沒有修改。竄改 Golden 時仍會驗證失敗。
+  - 評分本身（01–05、08、09）沒有被重新獨立評分，維持 Human-approved。
 """
     docs["07-KNOWN-LIMITATIONS.zh-TW.md"] = """# 07｜Known Limitations
 
@@ -467,6 +473,7 @@ def render(data):
 | F2（覆核） | BC-61 讀取損益表時沒有檢查 USD 單位 | 只用來比較同一張表上兩個數字是否相等；美國申報公司以 USD 申報，出錯時偏向拒絕 | 正確性（低風險） |
 | F4（覆核） | 「調整後營業利益率」被標成調整後營業利益 | 標籤不準確，但結果一律為拒絕 | 審查說明準確度 |
 | BC-40 | KO 長債勾稽有差額 | 標為 deferred | 覆蓋 |
+| BC-63 | `scripts/s3_debt.py` 的 `except (ValueError, InvalidOperation)` 沒有匯入 `InvalidOperation`（2026-12-10 整理 CI 時由 lint 發現，存在於凍結 runtime） | 長債標籤探索在交叉核對 `LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities` 時，若遇到非數字的 iXBRL 值（例如以破折號表示零），會以 NameError 中止整家公司的執行，不會產生錯誤數字；保存的 E2E 都沒有觸發 | 穩定性 |
 
 ## 沒有測到的部分
 
@@ -481,6 +488,8 @@ def render(data):
   - 凍結的程式是 `60da5a12`（B1＋BC-57），但 Benchmark 與評分的 E2E 證據仍來自 `da2f8ed9` 和 `1c7a5f6b`。
   - `60da5a12` 經 137 筆保存紀錄重播，授權、對帳與路由都沒有改變。
   - 另外只多跑了一次 MDLZ 營收題 E2E（通過）。
+- **完整測試與歷史重播的獨立重現**：第二輪差異覆核的環境缺少依賴，只執行了 41 項測試；330 項測試與重播只有 Claude 的實測結果。
+- **CI 沒有保存資料**：保存的財報與模型輸出不在版本控制內，在 CI 上 35 項測試會跳過，包括 BC-57 的對帳測試與覆核反例 R5。
 - **B1 新路由的真實模型觸發**：F1／F3 送 Sol 的路徑沒有真實 E2E 證據，只有不呼叫 API 的整合測試和 48 次 Sol 語意實驗（8 案 × 3 輪 × 2 方案）。MDLZ 營收題 E2E 沒有觸發，依指示不重跑。
 
 ## 合理拒答的邊界

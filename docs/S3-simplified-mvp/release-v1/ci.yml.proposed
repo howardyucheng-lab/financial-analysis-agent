@@ -1,0 +1,54 @@
+# Proposed replacement for .github/workflows/ci.yml (not active). See CI-PLAN.zh-TW.md.
+# Offline: no API key, no SEC access, no saved data; 35 saved-data tests skip by design.
+# build.py --check, the semantic pilot rescoring and the replays need saved data: run them in a later optional job
+# that restores saved-data from private storage (see CI-PLAN.zh-TW.md).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      OPENAI_API_KEY: ""
+      SEC_USER_AGENT: ""
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: docs/S3-simplified-mvp/release-v1/requirements-ci.txt
+
+      - name: Install
+        run: |
+          python -m pip install -r docs/S3-simplified-mvp/release-v1/requirements-ci.txt
+          python -m pip install -e . --no-deps
+
+      - name: Syntax and undefined names
+        run: |
+          python -m pip install ruff==0.17.4
+          python -m ruff check --select E9,F63,F7,F82 src scripts tests
+
+      - name: Runtime fingerprint
+        run: python docs/S3-simplified-mvp/review-package-60da5a12/tools/verify_runtime.py
+
+      - name: Offline tests
+        run: python -m pytest -rs --junitxml=pytest.xml
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-${{ matrix.os }}
+          path: pytest.xml

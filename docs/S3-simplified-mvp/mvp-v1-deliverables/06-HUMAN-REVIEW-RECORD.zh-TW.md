@@ -18,6 +18,7 @@
 | 2026-12-09 | Sol 語意覆核實驗 | 核准（USD 1.50 上限、獨立帳本）；S05 改判拒絕；Golden 在執行前鎖定 | [實驗結果](../experiments/semantic-adjudication-pilot/RESULTS.zh-TW.md) |
 | 2026-12-09 | B1 架構整合與 BC-57 修正 | 核准：沿用既有 Sol prompt，不採用 B2；F1、F3 交由 Sol；F3b 直接拒絕；Sol 不得推翻確定性否決 | [整合結果](../experiments/b1-integration/RESULTS.zh-TW.md) |
 | 2026-12-09 | MDLZ 營收題 E2E 與凍結 | 核准單次 E2E（上限 USD 0.30），通過後凍結 `60da5a12`。E2E 完成、錯誤授權 0、USD 0.0108、新路由未觸發 | [E2E 結果](../experiments/b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)、[freeze.json](../experiments/b1-integration/freeze.json) |
+| 2026-12-10 | `60da5a12` 差異覆核結果 | 有條件通過，沒有阻擋項。收尾：修正語意實驗評分的跨平台行尾驗證；記錄覆核環境限制；保留既有 benchmark、Held-out 與版本對應限制 | [差異覆核資料包](../review-package-60da5a12/README-REVIEW.zh-TW.md) |
 
 ## 獨立覆核
 
@@ -26,4 +27,9 @@
   - BC-58 與凍結檢查通過。
   - 覆核環境缺少依賴，無法自行重跑 pytest。
   - 處理方式：B1 架構與 BC-57 修正，凍結為 `60da5a12`（[評估](../experiments/independent-review-followup/ASSESSMENT.zh-TW.md)）。
-- **`60da5a12` 尚未經獨立覆核**。B1、BC-57 修正、測試、重播與 E2E 都是由 Claude 實作並自我檢查。覆核範圍與檢查清單見 [REVIEW-REQUEST](REVIEW-REQUEST.zh-TW.md)。
+- **第二輪：`60da5a12` 差異覆核（2026-12-10，離線）**：結論為**有條件通過**，核心程式沒有新的阻擋項。
+  - 範圍只限上一輪之後新增或修改的內容（[資料包說明](../review-package-60da5a12/README-REVIEW.zh-TW.md)），沒有重新審查整體架構。
+  - 已核對：資料包完整性、runtime 指紋、6 個 runtime 檔案的差異、MDLZ 營收題 E2E 的保存結果、語意實驗重新計分、交付文件檢查。
+  - **覆核環境的限制**：缺少 `langchain_openai`、`langgraph`、`openai` 等依賴，只成功執行部分測試（41 項通過）。**完整 330 項測試與歷史重播都還沒有獨立重現**；目前只有 Claude 在乾淨環境中的實測（330 通過、重播 0 筆改變）。
+  - 條件一：語意實驗的 `score.py` 以 Windows 行尾鎖定 Golden 雜湊，在 LF 的 checkout 會驗證失敗。已改為先統一成 CRLF 再計算雜湊；Golden 標籤、鎖定檔、歷史評分與 runtime 都沒有修改。竄改 Golden 時仍會驗證失敗。
+  - 評分本身（01–05、08、09）沒有被重新獨立評分，維持 Human-approved。

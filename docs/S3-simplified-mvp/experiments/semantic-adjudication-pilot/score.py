@@ -8,7 +8,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 lock = json.loads((HERE / "golden-lock.json").read_bytes())
-assert hashlib.sha256((HERE / "cases.json").read_bytes()).hexdigest() == lock["cases.json"], "Golden changed after lock"
+# The lock hashed the Windows working-tree bytes (CRLF). A checkout on Linux/macOS has LF, so hash the CRLF form:
+# line endings are the only normalization, so any change to the Golden content still fails the check.
+_crlf = (HERE / "cases.json").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+assert hashlib.sha256(_crlf).hexdigest() == lock["cases.json"], "Golden changed after lock"
 cases = {c["id"]: c for c in json.loads((HERE / "cases.json").read_bytes())["cases"]}
 base = json.loads((HERE / "baseline.json").read_bytes())
 rows = {r["id"]: r for r in base["rows"]}
