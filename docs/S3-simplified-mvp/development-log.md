@@ -1,5 +1,9 @@
 # S3 Development Records
 
+### 2026-12-09 | 三家凍結版正式 E2E
+
+- 經專案開發者核准，在 `ddeed15d…` 依序執行 MDLZ、UNP、ORCL，三家都 completed，判準事實 12/12、訊號 5/5，合計 USD 0.1026。回答內容尚未人工評分。（[三家 E2E](experiments/three-company-frozen-e2e/RESULTS.zh-TW.md)）
+
 ### 2026-12-09 | BC-55 等義 Concept 自動採用與重新凍結
 
 - 營收匯入 Concept 未通過原表核對時，若候選 Concept 屬封閉白名單、該期間只有一個候選、在 Company Facts 中兩個 Concept 同值，且沒有人工決定紀錄，就自動採用候選，並留下診斷紀錄。

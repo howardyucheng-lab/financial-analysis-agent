@@ -1880,3 +1880,5 @@ runtime 未變動，API 0 次。
 - 本工作階段核對指紋、確認 runtime 檔案一致，並同步交接、紀錄、索引與 Bad Case。另外停止一個寫入同一路徑的重複回歸，以免覆寫已記錄雜湊的 regression.xml。
 
 API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)。
+
+2026-12-09：經專案開發者核准，Claude 以共用執行程式在凍結版 `ddeed15d…` 上依序完成 MDLZ、UNP、ORCL 正式 E2E。三家都 completed，判準事實與訊號全部一致，合計 USD 0.1026。結果為部分達成：回答內容尚待人工評分，也未經獨立覆核。[結果](S3-simplified-mvp/experiments/three-company-frozen-e2e/RESULTS.zh-TW.md)。

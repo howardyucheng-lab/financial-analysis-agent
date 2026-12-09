@@ -4,6 +4,8 @@
 
 ## 目前基準與驗收狀態
 
+**2026-12-09 三家正式 E2E 已完成**：MDLZ、UNP、ORCL 都在凍結版 `ddeed15d…` 上完成，判準事實各 12/12、訊號各 5/5，題目全部 completed，合計 USD 0.1026。待辦：回答內容的人工判讀與 Scorecard，以及 `s3-mvp-v1` Tag。（[三家 E2E](experiments/three-company-frozen-e2e/RESULTS.zh-TW.md)）
+
 **目前凍結版為 runtime SHA-256 `ddeed15dfcf3ca2d49253c409972cefc3515fa1ffbc3c772cf203d049ca9e4ad`（2026-12-09，專案開發者同意）**，MDLZ、UNP、ORCL 三家正式驗收統一使用此版。它取代含 BC-53 的 `db64f0fd…`，差異只有 `scripts/s3_concept_discovery.py`：營收同值等義 Concept 自動採用（BC-55）。驗證範圍為離線：完整 pytest 212 項通過；UNP、MDLZ、SBUX、PEP 的前半段 A/B 重播結果完全相同；ORCL 兩期營收自動採用，選題不變。由 Claude 實作與檢查，未經獨立覆核，尚未執行正式 E2E。[BC-55 驗證](experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md) · [凍結指紋](experiments/bc55-equivalent-concepts/candidate-fingerprint.json)
 
 前一版：含 BC-53 的候選版已於 2026-12-09 經 Claude 兩輪唯讀覆核，並由專案開發者同意凍結。凍結範圍為離線驗證，尚未執行正式 E2E。凍結指紋為 runtime SHA-256 `db64f0fd29ce1b56c9c26222d80ac681adbf58a582ea098480b16a9ed59d64c2`，相對 MDLZ 已驗收候選版只改原表解析檔。快照可由保存的 runtime 原始碼逐檔重建；舊候選版解析檔僅有雜湊，無法逐位元還原。[複核紀錄](experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md) · [凍結指紋](experiments/bc53-current-subtotal-boundaries/reviewed-candidate-fingerprint.json)

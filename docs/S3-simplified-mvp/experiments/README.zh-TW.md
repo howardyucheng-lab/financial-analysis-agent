@@ -16,6 +16,7 @@
 
 - [BC-53 流動科目區塊](bc53-current-subtotal-boundaries/RESULTS.zh-TW.md) 保存跨欄分組防護、MDLZ 原表題下游離線重播及待複核候選快照。
 - [UNP、ORCL 離線預檢](unp-orcl-offline-preflight/RESULTS.zh-TW.md) 保存補齊的 SEC 來源、凍結版正式前半段重播、BC-54 判定及 BC-55 待核可營收。
+- [三家凍結版 E2E](three-company-frozen-e2e/RESULTS.zh-TW.md) 保存 MDLZ、UNP、ORCL 在 `ddeed15d…` 上的正式執行與核對。
 - [BC-55 等義 Concept](bc55-equivalent-concepts/RESULTS.zh-TW.md) 保存營收同值等義 Concept 自動採用的規則、A/B 重播及目前凍結版 `ddeed15d…` 指紋。
 
 - 選題與缺項從 [選題實驗模組](../../../src/financial_analysis_agent/agent/experiments/s3_question_selection.py) 及 [對應測試](../../../tests/test_s3_question_selection.py) 開始。查詢批次輸出時，先看 [離線回放入口](s3-triggered-selection-replay/s3_selected_batch.py)。
