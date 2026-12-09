@@ -19,6 +19,7 @@
 | 2026-12-09 | B1 架構整合與 BC-57 修正 | 核准：沿用既有 Sol prompt，不採用 B2；F1、F3 交由 Sol；F3b 直接拒絕；Sol 不得推翻確定性否決 | [整合結果](../experiments/b1-integration/RESULTS.zh-TW.md) |
 | 2026-12-09 | MDLZ 營收題 E2E 與凍結 | 核准單次 E2E（上限 USD 0.30），通過後凍結 `60da5a12`。E2E 完成、錯誤授權 0、USD 0.0108、新路由未觸發 | [E2E 結果](../experiments/b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)、[freeze.json](../experiments/b1-integration/freeze.json) |
 | 2026-12-10 | `60da5a12` 差異覆核結果 | 有條件通過，沒有阻擋項。收尾：修正語意實驗評分的跨平台行尾驗證；記錄覆核環境限制；保留既有 benchmark、Held-out 與版本對應限制 | [差異覆核資料包](../review-package-60da5a12/README-REVIEW.zh-TW.md) |
+| 2026-12-10 | BC-63 與最小重構 | 先修正 BC-63；核准最小重構：正式程式改由 `scripts/s3_components/` 提供，不再依賴實驗目錄與家目錄，不改業務邏輯、Prompt、模型路由與檢索策略。發版候選 runtime 為 `382dd147`，發版前需再次確認 | [方案](../release-v1/REFACTOR-PROPOSAL.zh-TW.md)、[驗收結果](../experiments/s3-components-refactor/RESULTS.zh-TW.md) |
 
 ## 獨立覆核
 
@@ -33,3 +34,4 @@
   - **覆核環境的限制**：缺少 `langchain_openai`、`langgraph`、`openai` 等依賴，只成功執行部分測試（41 項通過）。**完整 330 項測試與歷史重播都還沒有獨立重現**；目前只有 Claude 在乾淨環境中的實測（330 通過、重播 0 筆改變）。
   - 條件一：語意實驗的 `score.py` 以 Windows 行尾鎖定 Golden 雜湊，在 LF 的 checkout 會驗證失敗。已改為先統一成 CRLF 再計算雜湊；Golden 標籤、鎖定檔、歷史評分與 runtime 都沒有修改。竄改 Golden 時仍會驗證失敗。
   - 評分本身（01–05、08、09）沒有被重新獨立評分，維持 Human-approved。
+- **發版候選 `382dd147`（BC-63＋最小重構）尚未經獨立覆核**，差異覆核資料包見 [review-package-382dd147](../review-package-382dd147/README-REVIEW.zh-TW.md)。

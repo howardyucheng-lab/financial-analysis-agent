@@ -76,3 +76,20 @@ py -3.13 -m venv .venv-ci
 - 把 `saved-data` 以加密壓縮檔存放在私有位置，例如 Azure Blob，並附上 `MANIFEST.sha256`。
 - 由手動觸發的 job 下載、核對雜湊，再執行上述檢查。
 - 保存資料只有 SEC 公開財報和模型輸出，不含金鑰；打包工具 `build_package.py` 會在發現 `.env` 中的值時中止打包。
+
+## 5. 重構後的實測（runtime `382dd147`）
+
+2026-12-10，最小重構與 BC-63 完成後，以相同方式重測：
+- 從 bundle 建立新的 repo，依 `requirements-ci.txt` 安裝。
+- **家目錄改到別處**，不提供金鑰與保存資料。
+
+| 項目 | 結果 |
+| --- | --- |
+| pytest | **293 passed, 47 skipped, 0 failed**，約 14 秒 |
+| `ruff check --select E9,F63,F7,F82 src scripts tests` | 全部通過（BC-63 已修正） |
+| `fingerprint.py --check`、`derive.py --check` | 通過 |
+| 只含 `src/`、`scripts/`、`pyproject.toml` 的副本 | 三個入口都能匯入，`run_s3_one_click.py --help` 正常 |
+
+- 第 2 節的 295／35 是在舊的家目錄下測得的，那時有 12 項測試透過寫死的家目錄路徑讀到原本 repo 的保存資料；重構後這些測試會正確跳過，所以跳過數變成 47。
+- [ci.yml.proposed](ci.yml.proposed) 的指紋步驟已改為 `s3-components-refactor/fingerprint.py --check` 與 `derive.py --check`。
+- Linux 仍未實測。

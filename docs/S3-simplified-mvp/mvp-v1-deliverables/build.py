@@ -433,6 +433,7 @@ def render(data):
 | 2026-12-09 | B1 架構整合與 BC-57 修正 | 核准：沿用既有 Sol prompt，不採用 B2；F1、F3 交由 Sol；F3b 直接拒絕；Sol 不得推翻確定性否決 | [整合結果](../experiments/b1-integration/RESULTS.zh-TW.md) |
 | 2026-12-09 | MDLZ 營收題 E2E 與凍結 | 核准單次 E2E（上限 USD 0.30），通過後凍結 `60da5a12`。E2E 完成、錯誤授權 0、USD 0.0108、新路由未觸發 | [E2E 結果](../experiments/b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)、[freeze.json](../experiments/b1-integration/freeze.json) |
 | 2026-12-10 | `60da5a12` 差異覆核結果 | 有條件通過，沒有阻擋項。收尾：修正語意實驗評分的跨平台行尾驗證；記錄覆核環境限制；保留既有 benchmark、Held-out 與版本對應限制 | [差異覆核資料包](../review-package-60da5a12/README-REVIEW.zh-TW.md) |
+| 2026-12-10 | BC-63 與最小重構 | 先修正 BC-63；核准最小重構：正式程式改由 `scripts/s3_components/` 提供，不再依賴實驗目錄與家目錄，不改業務邏輯、Prompt、模型路由與檢索策略。發版候選 runtime 為 `382dd147`，發版前需再次確認 | [方案](../release-v1/REFACTOR-PROPOSAL.zh-TW.md)、[驗收結果](../experiments/s3-components-refactor/RESULTS.zh-TW.md) |
 
 ## 獨立覆核
 
@@ -447,6 +448,7 @@ def render(data):
   - **覆核環境的限制**：缺少 `langchain_openai`、`langgraph`、`openai` 等依賴，只成功執行部分測試（41 項通過）。**完整 330 項測試與歷史重播都還沒有獨立重現**；目前只有 Claude 在乾淨環境中的實測（330 通過、重播 0 筆改變）。
   - 條件一：語意實驗的 `score.py` 以 Windows 行尾鎖定 Golden 雜湊，在 LF 的 checkout 會驗證失敗。已改為先統一成 CRLF 再計算雜湊；Golden 標籤、鎖定檔、歷史評分與 runtime 都沒有修改。竄改 Golden 時仍會驗證失敗。
   - 評分本身（01–05、08、09）沒有被重新獨立評分，維持 Human-approved。
+- **發版候選 `382dd147`（BC-63＋最小重構）尚未經獨立覆核**，差異覆核資料包見 [review-package-382dd147](../review-package-382dd147/README-REVIEW.zh-TW.md)。
 """
     docs["07-KNOWN-LIMITATIONS.zh-TW.md"] = """# 07｜Known Limitations
 
@@ -458,6 +460,8 @@ def render(data):
 | BC-62 | 因果引言後的段落解釋的是另一個財務指標 | `1c7a5f6b` Development 錯誤授權 1 次（MDLZ 營收題） | `da2f8ed9` 起依文件結構由 Python 否決 |
 | 覆核反例（BC-61、BC-62） | 歸母與不明口徑淨利混在同一段（F1）；引文寫出題目指標，但引言講的是另一個指標（F3）；多指標引言的段落（F3b） | 沒有實際發生（保存輸出暴露 0） | `60da5a12` 起：F1、F3 送 Sol 覆核，只有 Sol 確認才授權，失敗即拒絕；F3b 由 Python 拒絕 |
 | 覆核反例（BC-57） | 非控制權益只出現在損益表時，仍以 NetIncomeLoss 起算對帳 | 沒有實際發生；數值本來就受「加總等於營業現金流」保護 | `60da5a12` 起：損益表有非控制權益時拒用 fallback，理由照實揭露 |
+| BC-63 | `s3_debt.py` 的 `except (ValueError, InvalidOperation)` 沒有匯入 `InvalidOperation`（2026-12-10 由 lint 發現） | 長債交叉核對遇到非數字的 iXBRL 值（例如以破折號表示零）時，會以 NameError 中止整家公司的執行，不會產生錯誤數字；保存的 E2E 都沒有觸發 | `382dd147` 起：補上 import，改為跳過該值；新增 3 項回歸測試 |
+| 家目錄路徑 | 正式程式從 `Path.home()/"Desktop/financial-analysis-agent"` 匯入實驗檔案；6 個測試也寫死這個路徑（2026-12-10 評估重構時發現） | 在其他機器、容器、CI 上無法載入，7 個測試檔在收集階段出錯；被匯入的檔案不在 runtime 指紋內。第二輪覆核只跑通 41 項很可能與此有關 | `382dd147` 起：正式程式改由 `scripts/s3_components/` 提供，不再引用 `docs/` 與家目錄 |
 
 ## 未解決的問題
 
@@ -473,7 +477,6 @@ def render(data):
 | F2（覆核） | BC-61 讀取損益表時沒有檢查 USD 單位 | 只用來比較同一張表上兩個數字是否相等；美國申報公司以 USD 申報，出錯時偏向拒絕 | 正確性（低風險） |
 | F4（覆核） | 「調整後營業利益率」被標成調整後營業利益 | 標籤不準確，但結果一律為拒絕 | 審查說明準確度 |
 | BC-40 | KO 長債勾稽有差額 | 標為 deferred | 覆蓋 |
-| BC-63 | `scripts/s3_debt.py` 的 `except (ValueError, InvalidOperation)` 沒有匯入 `InvalidOperation`（2026-12-10 整理 CI 時由 lint 發現，存在於凍結 runtime） | 長債標籤探索在交叉核對 `LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities` 時，若遇到非數字的 iXBRL 值（例如以破折號表示零），會以 NameError 中止整家公司的執行，不會產生錯誤數字；保存的 E2E 都沒有觸發 | 穩定性 |
 
 ## 沒有測到的部分
 
@@ -485,11 +488,11 @@ def render(data):
 - **模型的非決定性**：每家每版只跑一次。MDLZ 營收題在不同次執行選了不同證據，沒有估計變異。
 - **組合結果**：最終 runtime 的結果由 MDLZ（`da2f8ed9`）與其他四家（`1c7a5f6b`）組成。
 - **凍結程式與評分證據的版本不同**：
-  - 凍結的程式是 `60da5a12`（B1＋BC-57），但 Benchmark 與評分的 E2E 證據仍來自 `da2f8ed9` 和 `1c7a5f6b`。
-  - `60da5a12` 經 137 筆保存紀錄重播，授權、對帳與路由都沒有改變。
-  - 另外只多跑了一次 MDLZ 營收題 E2E（通過）。
+  - 發版候選的程式是 `382dd147`（`60da5a12`＋BC-63＋最小重構），但 Benchmark 與評分的 E2E 證據仍來自 `da2f8ed9` 和 `1c7a5f6b`。
+  - `60da5a12` 經 137 筆保存紀錄重播，授權、對帳與路由都沒有改變；另外只多跑了一次 MDLZ 營收題 E2E（通過）。
+  - `382dd147` 沒有新的 E2E：以逐字複製與 AST 核對、SBUX／PEP／KO 共 5 組保存輸出等價重播、138 筆歷史重播證明與 `60da5a12` 行為相同。
 - **完整測試與歷史重播的獨立重現**：第二輪差異覆核的環境缺少依賴，只執行了 41 項測試；330 項測試與重播只有 Claude 的實測結果。
-- **CI 沒有保存資料**：保存的財報與模型輸出不在版本控制內，在 CI 上 35 項測試會跳過，包括 BC-57 的對帳測試與覆核反例 R5。
+- **CI 沒有保存資料**：保存的財報與模型輸出不在版本控制內，在 CI 上 47 項測試會跳過，包括 BC-57 的對帳測試、覆核反例 R5 與 LangGraph 保存輸出等價測試。乾淨環境 CI 只在 Windows 上實測過，Linux 尚未實測。
 - **B1 新路由的真實模型觸發**：F1／F3 送 Sol 的路徑沒有真實 E2E 證據，只有不呼叫 API 的整合測試和 48 次 Sol 語意實驗（8 案 × 3 輪 × 2 方案）。MDLZ 營收題 E2E 沒有觸發，依指示不重跑。
 
 ## 合理拒答的邊界

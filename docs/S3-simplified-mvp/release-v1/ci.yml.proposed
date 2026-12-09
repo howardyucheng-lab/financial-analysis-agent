@@ -1,5 +1,5 @@
 # Proposed replacement for .github/workflows/ci.yml (not active). See CI-PLAN.zh-TW.md.
-# Offline: no API key, no SEC access, no saved data; 35 saved-data tests skip by design.
+# Offline: no API key, no SEC access, no saved data; 47 saved-data tests skip by design (runtime 382dd147).
 # build.py --check, the semantic pilot rescoring and the replays need saved data: run them in a later optional job
 # that restores saved-data from private storage (see CI-PLAN.zh-TW.md).
 name: CI
@@ -41,8 +41,10 @@ jobs:
           python -m pip install ruff==0.17.4
           python -m ruff check --select E9,F63,F7,F82 src scripts tests
 
-      - name: Runtime fingerprint
-        run: python docs/S3-simplified-mvp/review-package-60da5a12/tools/verify_runtime.py
+      - name: Runtime fingerprint and derived components
+        run: |
+          python docs/S3-simplified-mvp/experiments/s3-components-refactor/fingerprint.py --check
+          python docs/S3-simplified-mvp/experiments/s3-components-refactor/derive.py --check
 
       - name: Offline tests
         run: python -m pytest -rs --junitxml=pytest.xml
