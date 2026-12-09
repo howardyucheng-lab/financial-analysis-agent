@@ -270,20 +270,6 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 4. **兩類錯誤歸因（會計口徑、指標錯置）改由固定規則否決**：最終版本 Development 錯誤授權 0；歷史上 Held-out 的 1 次錯誤保留揭露。
 5. **Development 敘事題有效回答 2/5 → 5/5**：沒有放寬證據標準；其中完整回答 3/5。附帶說明 Held-out 為 0/4。
 
-## 附錄 B｜英文 CV 成果描述
-
-- Built an AI-assisted financial review agent that reads SEC 10-K filings and verifies every figure against the original iXBRL statements. In a 5-company end-to-end benchmark, 54 of 54 extracted values matched the human-verified answer key, with 0 wrong values; 54 of 58 target values were extracted.
-- Designed evidence controls that let the language model suggest evidence but let only deterministic rules authorize it. The rules check entity scope, accounting basis and financial metric. On the final development set, 29 of 29 atomic claims were source-supported on the required basis, with 0 false authorizations (small sample; human-approved, not yet independently reviewed).
-- Ran a pre-registered held-out test on 2 unseen companies and disclosed weak results: 0 of 4 narrative answers and 1 accounting-basis error. I fixed that error class and a newly found metric-misattribution class with veto-only rules, keeping the original held-out result unchanged.
-
-## 附錄 C｜約 60 秒英文面試介紹
-
-"S3 is an AI assistant for financial review. You give it a US ticker. It pulls the last two 10-K filings, checks the key numbers against the original statements, flags changes worth asking about, and looks for management's explanation, with a citation for every sentence.
-
-What I focused on wasn't how much the AI could write. It was whether each sentence holds up. The model can suggest evidence, but fixed rules decide whether it can be used: it has to be about the whole company, on the same accounting basis, and about the same financial metric. When the evidence is thin, the system gives a partial answer or declines, and hands the open items to a human reviewer.
-
-On a five-company test, all 54 figures it extracted were correct. On the final development set, every claim was supported by the filing, with no false attributions. But on two held-out companies it only answered zero of four narrative questions, and made one accounting-basis error. I kept that result on the record, fixed the error class, and treat closing that generalization gap as the next step."
-
 ---
 
 **資料來源**：[01 Scorecard](01-FINAL-SCORECARD.zh-TW.md)、[03 Before/After](03-BEFORE-AFTER.zh-TW.md)、[07 Known Limitations](07-KNOWN-LIMITATIONS.zh-TW.md)、[Exit Criteria](EXIT-CRITERIA.zh-TW.md)、[04-benchmark.json](04-benchmark.json)、[approved-scores.json](../experiments/scoring-framework/approved-scores.json)（已核准）、[mvp-final-scores.json](../experiments/scoring-framework/mvp-final-scores.json)（已核准，[核准紀錄](../experiments/scoring-framework/mvp-final-approval.json)、[人工覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)）、[BC-61 E2E](../experiments/bc61-final-e2e/RESULTS.zh-TW.md)、[BC-62 MDLZ E2E](../experiments/bc62-mdlz-e2e-attempt2/RESULTS.zh-TW.md)。
