@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et9XPCLyKlr2uuf2hJd67njfA7sAF",
+  "object": "chat.completion",
+  "created": 1796813411,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a period header; no revenue change explanation.\",\"limitation\":\"No explanatory content.\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Explains a segment revenue change for 2024 vs 2023, not consolidated revenue.\",\"limitation\":\"Segment-level only.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Explains an 'Other revenue' change for 2025 vs 2024, not consolidated revenue.\",\"limitation\":\"Line item only.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Links changes in consolidated income/EBITDA to operating revenue and expense factors, but not the revenue change itself.\",\"limitation\":\"Indirect and not revenue-specific.\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Segment operating income/EBITDA discussion referencing operating revenues and expenses, not consolidated revenue.\",\"limitation\":\"Not consolidated revenue.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Period header only.\",\"limitation\":\"No explanatory content.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense-only heading; no explanation provided.\",\"limitation\":\"No revenue content.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense-only heading; no explanation provided.\",\"limitation\":\"No revenue content.\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"States business segment revenue decreases and an offsetting increase, but not consolidated revenue.\",\"limitation\":\"Segment-level only.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Forward reference to other sections and prior-year discussion, not a revenue explanation itself.\",\"limitation\":\"No current-period revenue driver.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Explains a segment revenue increase with drivers and an offset, but not consolidated revenue.\",\"limitation\":\"Segment-level only.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense-only heading; no explanation provided.\",\"limitation\":\"No revenue content.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Explains service revenue increase driven by wireless service revenue, but not consolidated revenue.\",\"limitation\":\"Line item only.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Explains 'Other revenue' increase with drivers, but not consolidated revenue.\",\"limitation\":\"Line item only.\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains consolidated operating revenues increase and the offsetting segment effects.\",\"limitation\":\"Does not quantify the revenue change.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[15],\"reason\":\"One passage directly explains the consolidated revenue change with a driver and offset, but the record does not provide a fuller consolidated revenue bridge.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":15,\"source_basis\":\"net_sales\",\"role\":\"direct\",\"source_quote\":\"Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.\",\"limitation\":\"No quantified revenue bridge or additional consolidated drivers.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1964,
+    "completion_tokens": 643,
+    "total_tokens": 2607,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

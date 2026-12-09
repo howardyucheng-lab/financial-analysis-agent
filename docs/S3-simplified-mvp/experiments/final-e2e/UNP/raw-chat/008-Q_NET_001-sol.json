@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Et9T66vuYqqZ8vK7nVwVaQYXvJcPL",
+  "object": "chat.completion",
+  "created": 1796813144,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target_basis\": \"net_income\",\n  \"status\": \"unresolved\",\n  \"claims\": [\n    {\n      \"index\": 3,\n      \"basis\": \"net_income\",\n      \"quote\": \"Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The passage reports 2025 net income and gives an 8% year-over-year improvement in diluted earnings per share. The preceding discussion describes overall financial results without explicitly attributing a change in net income to those drivers.\"\n    },\n    {\n      \"index\": 8,\n      \"basis\": \"other_income_net\",\n      \"quote\": \"Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"Management explains the change in other income, net, but does not explicitly link it to the change in net income.\"\n    }\n  ],\n  \"reason\": \"The supplied passages do not identify a management explanation that directly addresses the change in net income from 2024 to 2025.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1855,
+    "completion_tokens": 435,
+    "total_tokens": 2290,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1852,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 147,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

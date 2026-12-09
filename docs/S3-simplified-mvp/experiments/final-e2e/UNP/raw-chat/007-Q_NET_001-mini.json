@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Et9T2wG69VxcEPPlWytoXuFlUiOFv",
+  "object": "chat.completion",
+  "created": 1796813140,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"General MD&A framing and period scope, but no explanation of net income change.\",\"limitation\":\"Does not address net income drivers.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Other comprehensive income/loss note, not net income change.\",\"limitation\":\"Different measure.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains net income performance and related operating factors for the period.\",\"limitation\":\"Mentions net income level and improvement, but not a detailed bridge from prior-year net income.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Title/date only.\",\"limitation\":\"No explanatory content.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Balance sheet note heading only.\",\"limitation\":\"No net income discussion.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Tax footnote line in comprehensive income, not management explanation of net income change.\",\"limitation\":\"Not a management discussion of net income.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Other income note heading only.\",\"limitation\":\"No change explanation.\"},\"p8\":{\"relevance\":\"highly_relevant\",\"reason\":\"Management explains a period-over-period change in other income, which affects net income.\",\"limitation\":\"Explains only one component of net income, not net income as a whole.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow movement, not net income.\",\"limitation\":\"Different measurement basis.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Investing cash flow movement, not net income.\",\"limitation\":\"Different measurement basis.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains operating expenses, but not net income change directly.\",\"limitation\":\"Only one expense component.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Stock award rollforward, not net income.\",\"limitation\":\"No income statement explanation.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"PBO and plan assets rollforward, not net income.\",\"limitation\":\"No income statement explanation.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Tax benefit liability rollforward, not net income change explanation.\",\"limitation\":\"Different note and measure.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Financing cash flow movement, not net income.\",\"limitation\":\"Different measurement basis.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[3,8],\"reason\":\"Management gives a direct overall result for net income in p3 and a component explanation in p8, but no full net income bridge or detailed accounting scope beyond those items.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":3,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"Financial results – Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.\",\"limitation\":\"States net income improved and identifies broad operating drivers, but does not isolate net income change itself.\"},{\"requirement_id\":\"R2\",\"evidence_index\":8,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Other income, net – Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.\",\"limitation\":\"Explains one income component affecting net income, not the full net income change.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2303,
+    "completion_tokens": 828,
+    "total_tokens": 3131,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}
