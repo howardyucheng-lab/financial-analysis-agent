@@ -1,5 +1,11 @@
 # S3 Development Records
 
+### 2026-12-09 | Q_OCF_003 與 Q_OPI_001 診斷
+
+- UNP Q_OCF_003：根因是調節起點列只接受 ProfitLoss。暫存副本模擬改為「沒有 ProfitLoss 時才用 NetIncomeLoss」後，UNP 10 列調節殘差為 0，其他 5 家結果不變或在更後面的檢查停止。
+- MDLZ Q_OPI_001：「due to the following:」後接橋接表，表後說明段落沒有寫出 operating income，未進 Top 15。方案是檢索端同章節鄰段擴充。
+- 兩項都沒有修改 runtime，API 0 次，`ac22c780…` 維持基準。[診斷](experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)
+
 ### 2026-12-09 | 三家 E2E 人工評分
 
 - 專案開發者完成 14 題評分：數值 13/13，引用 3/3 題（5/5 主張），錯誤授權 0，原表題覆蓋 6/6，敘事題 ✓2、△1、✗5。

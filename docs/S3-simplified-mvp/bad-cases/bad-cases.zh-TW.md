@@ -359,3 +359,4 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **原因**：`scripts/s3_scope.py` 的 `authorization_role` 只有在引文含「consolidated」、或章節標題是 consolidated 開頭時，才授權合併範圍。UNP 只有單一事業，MD&A 原文沒有這個字，所以被判為 `unconfirmed_financial_scope`。
 - **影響**：至少 1 題敘事題被漏授權。沒有錯誤授權。修正要調整授權規則，因此需要重新凍結。[Scorecard](../experiments/three-company-frozen-e2e/SCORECARD.zh-TW.md)
 - **2026-12-09 修正**：MD&A 中最深一層標題屬於封閉的公司層級清單、且引文沒有提到任何局部範圍時，才授權合併範圍。離線重播 8/8 改善，部門或地區反例 14/14 維持拒絕。SBUX 重錄後 Q_OCF_001、Q_INT_001 有了回答。三家 E2E 中 UNP Q_OCF_001 已有回答，MDLZ Q_REV_001 多了原因。[驗證](../experiments/bc56-company-level-scope/RESULTS.zh-TW.md) · [三家 E2E](../experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
+- **2026-12-09 Known Limitation**：UNP Q_OCF_001 的抵銷因素 p0212 位於〈Executive Summary > 2025 Results〉，不在公司層級標題清單內，因此被拒絕，人工評分為 △。依專案開發者決定，保留為已知限制，不擴充清單。[診斷](../experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)

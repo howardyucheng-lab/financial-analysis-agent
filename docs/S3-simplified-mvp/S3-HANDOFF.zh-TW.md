@@ -4,7 +4,7 @@
 
 ## 目前基準與驗收狀態
 
-**2026-12-09 最新凍結版：runtime SHA-256 `ac22c7802be3cf6a4e77a2445e7b73c8a80771291b2684faa571c4b687b0e7c9`（BC-56，專案開發者同意）**，取代 `ddeed15d…`，差異只有 `scripts/s3_scope.py` 的公司層級 MD&A 章節授權。完整 pytest 228 項通過。三家正式 E2E 都已完成：判準事實各 12/12、訊號各 5/5，敘事回答 3/8，合計 USD 0.1192。人工評分已完成：數值 13/13，引用 5/5 主張，錯誤授權 0，敘事覆蓋 ✓2／△1／✗5（[Scorecard](experiments/three-company-bc56-e2e/SCORECARD.zh-TW.md)）。待辦：獨立覆核（資料包 `S3_independent_review.zip`）、`s3-mvp-v1` Tag。[三家 E2E](experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
+**2026-12-09 最新凍結版：runtime SHA-256 `ac22c7802be3cf6a4e77a2445e7b73c8a80771291b2684faa571c4b687b0e7c9`（BC-56，專案開發者同意）**，取代 `ddeed15d…`，差異只有 `scripts/s3_scope.py` 的公司層級 MD&A 章節授權。完整 pytest 228 項通過。三家正式 E2E 都已完成：判準事實各 12/12、訊號各 5/5，敘事回答 3/8，合計 USD 0.1192。人工評分已完成：數值 13/13，引用 5/5 主張，錯誤授權 0，敘事覆蓋 ✓2／△1／✗5（[Scorecard](experiments/three-company-bc56-e2e/SCORECARD.zh-TW.md)）。`ac22c780…` 保留為修正前的穩定基準，暫不合併 main、暫不建立 Tag。已完成兩項診斷：UNP Q_OCF_003 的起點列限定為 ProfitLoss，修正後經離線模擬殘差為 0；MDLZ Q_OPI_001 的原因段落被橋接表與引言拆開。兩項都只提出方案，尚未修改。UNP p0212 列為 Known Limitation，淨利類題目維持不作答。專案開發者已核准最終計畫，Held-out 公司選定 SHW、VZ。待辦依[最終計畫](MVP-FINAL-PLAN.zh-TW.md)進行。[診斷](experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)[三家 E2E](experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
 
 **2026-12-09 三家正式 E2E 已完成**：MDLZ、UNP、ORCL 都在凍結版 `ddeed15d…` 上完成，判準事實各 12/12、訊號各 5/5，題目全部 completed，合計 USD 0.1026。待辦：回答內容的人工判讀與 Scorecard，以及 `s3-mvp-v1` Tag。（[三家 E2E](experiments/three-company-frozen-e2e/RESULTS.zh-TW.md)）
 
