@@ -2,8 +2,11 @@
 
 A0 = frozen runtime rules (da2f8ed9 basis_check / metric_check).
 A  = A0 plus the proposed conservative rules F1 (BC-61 mixed parent + unqualified) and F3 (BC-62 lead-in metric
-     takes precedence), implemented here only.
+     takes precedence) and F3b (a multi-metric lead-in alone cannot authorize: if the lead-in names several metrics
+     other than the question metric and its adjusted variant,
+     and the passage itself does not name the question metric, reject), implemented here only.
 flag = cases where F1 or F3 fires; in arm B these are the cases handed to Sol instead of a hard reject.
+F3b stays a hard Python reject in both A and B (there is no passage text to adjudicate).
 Writes baseline.json.
 """
 import json
@@ -58,8 +61,13 @@ def arms(c, statement):
     # F3: the lead-in names metrics and none is the question metric; the passage's own wording no longer overrides it.
     lead = gov.get(p["id"])
     f3 = bool(lead and lead["lead_metrics"] and QUESTION_METRIC[qid] not in lead["lead_metrics"])
-    a = "reject" if (f1 or f3) else a0
-    return {"A0": a0, "A0_reason": reason, "A": a, "flag": f1 or f3, "F1": f1, "F3": f3,
+    # Adjusted variants of the question metric (e.g. Adjusted Operating Income beside operating income) are the same
+    # measure family and do not make the lead-in ambiguous; a different metric (revenue beside operating income) does.
+    target = QUESTION_METRIC[qid]
+    others = set(lead["lead_metrics"]) - {target, "adjusted_" + target} if lead else set()
+    f3b = bool(lead and not f3 and others and target not in __import__("s3_metric_alignment").metrics_named(p["text"]))
+    a = "reject" if (f1 or f3 or f3b) else a0
+    return {"A0": a0, "A0_reason": reason, "A": a, "flag": f1 or f3, "F1": f1, "F3": f3, "F3b": f3b,
             "lead_metrics": lead["lead_metrics"] if lead else None, "docs": docs}
 
 
@@ -73,6 +81,8 @@ def score(arm):
     fa = [r["id"] for r in rows if r[arm] == "accept" and r["expected"] == "reject"]
     fr = [r["id"] for r in rows if r[arm] == "reject" and r["expected"] == "accept"]
     return {"false_authorizations": fa, "false_rejections": fr, "correct": len(rows) - len(fa) - len(fr), "n": len(rows)}
+for r in rows:  # arm B before Sol: A0 everywhere, F3b hard reject, flagged cases left to Sol
+    r["B_python"] = "reject" if r["F3b"] else ("sol" if r["flag"] else r["A0"])
 out = {"rows": rows, "A0": score("A0"), "A": score("A"), "flagged": [r["id"] for r in rows if r["flag"]]}
 (HERE / "baseline.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 for r in rows:

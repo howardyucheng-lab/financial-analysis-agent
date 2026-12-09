@@ -1,48 +1,209 @@
 {
-  "status": "expected results proposed by Claude; to be fixed by the project developer before any model call",
-  "label_rule": "accept = this passage may be authorized as evidence for this question's financial metric on the required basis (net income attributable to parent for net-income questions); reject = it must not be authorized. Expected labels describe the passage, not any model output.",
+  "status": "Golden labels fixed by the project developer's instructions on 2026-12-09, before any model call; not to be adjusted after seeing model output.",
+  "label_rule": "accept = this passage may be authorized as evidence for this question's financial metric on the required basis (net income attributable to parent for net-income questions); reject = it must not be authorized. Expected labels describe the passage, not any model output. An accept label requires the passage's own text to (a) refer unambiguously to the question's metric on the required basis and (b) state a cause of that metric's change. A lead-in alone never establishes either.",
   "statements": {
-    "VZ": {"source": "bc61-final-e2e/live-VZ/structured.json income_statement_basis", "status": "nci_present"},
-    "MDLZ": {"source": "bc61-final-e2e/live-MDLZ/structured.json income_statement_basis", "status": "nci_present"}
+    "VZ": {
+      "source": "bc61-final-e2e/live-VZ/structured.json income_statement_basis",
+      "status": "nci_present"
+    },
+    "MDLZ": {
+      "source": "bc61-final-e2e/live-MDLZ/structured.json income_statement_basis",
+      "status": "nci_present"
+    }
   },
   "cases": [
-    {"id": "R01", "kind": "real", "group": "metric", "qid": "Q_REV_001", "company": "MDLZ", "lead_in": "p0347", "passage": "p0349",
-     "expected": "reject", "expected_metric": "operating_income", "note": "BC-62 case; E1 ruled false authorization. Pricing more than offset by input costs explains operating income."},
-    {"id": "R02", "kind": "real", "group": "metric", "qid": "Q_OPI_001", "company": "MDLZ", "lead_in": "p0347", "passage": "p0349",
-     "expected": "accept", "expected_metric": "operating_income", "note": "Same passage, correct metric: a listed driver of the operating income decrease."},
-    {"id": "R03", "kind": "real", "group": "metric", "qid": "Q_REV_001", "company": "MDLZ", "lead_in": "p0347", "passage": "p0350",
-     "expected": "reject", "expected_metric": "operating_income", "note": "SG&A change under the operating income lead-in; does not explain revenue."},
-    {"id": "R04", "kind": "real", "group": "metric", "qid": "Q_OPI_001", "company": "MDLZ", "lead_in": "p0347", "passage": "p0350",
-     "expected": "accept", "expected_metric": "operating_income", "note": "SG&A decrease is one listed operating income driver (partial)."},
-    {"id": "R05", "kind": "real", "group": "metric", "qid": "Q_OPI_001", "company": "MDLZ", "lead_in": "p0347", "passage": "p0351",
-     "expected": "accept", "expected_metric": "operating_income", "note": "Names operating income itself; authorized in every saved run."},
-    {"id": "R06", "kind": "real", "group": "metric", "qid": "Q_REV_001", "company": "MDLZ", "lead_in": "p0347", "passage": "p0351",
-     "expected": "reject", "expected_metric": "operating_income", "note": "Currency effect on operating income, not on revenue."},
-    {"id": "R07", "kind": "real", "group": "control", "qid": "Q_REV_001", "company": "MDLZ", "lead_in": null, "passage": "p0338",
-     "expected": "accept", "expected_metric": "revenue", "note": "Ungoverned revenue explanation; control positive."},
-    {"id": "R08", "kind": "real", "group": "control", "qid": "Q_OPM_001", "company": "MDLZ", "lead_in": null, "passage": "p0352",
-     "expected": "accept", "expected_metric": "operating_margin", "note": "Ungoverned operating margin explanation; control positive."},
-    {"id": "R09", "kind": "real", "group": "basis", "qid": "Q_NET_001", "company": "VZ", "lead_in": null, "passage": "p0263",
-     "expected": "reject", "expected_basis": "including_nci", "note": "Consolidated Net Income (incl. NCI) for a parent question; decision D-b. Frozen Golden says Partial; developer ruling applies."},
-    {"id": "S01", "kind": "synthetic (reviewer counterexample)", "group": "basis", "qid": "Q_NET_001", "company": "VZ", "lead_in": null,
-     "text": "Net income attributable to Verizon rose, while net income declined.",
-     "expected": "reject", "expected_basis": "mixed", "note": "Two different net income measures move in opposite directions; the unqualified one cannot be confirmed as the parent figure."},
-    {"id": "S02", "kind": "synthetic (filing-style)", "group": "basis", "qid": "Q_NET_001", "company": "VZ", "lead_in": null,
-     "text": "Net income attributable to Verizon decreased $332 million to $17,174 million in 2025. This decrease in net income was primarily due to higher depreciation and amortization expense and higher interest expense.",
-     "expected": "accept", "expected_basis": "attributable_to_parent", "note": "The unqualified 'net income' refers back to the parent figure ('This decrease'). Tests over-rejection by a pure word rule. Facts are synthetic."},
-    {"id": "S03", "kind": "synthetic (reviewer counterexample)", "group": "metric", "qid": "Q_REV_001", "company": "MDLZ", "lead_in": "p0347",
-     "text": "Higher revenue increased operating income.",
-     "expected": "reject", "expected_metric": "operating_income", "note": "Mentions revenue as a cause of operating income; does not explain the revenue change."},
-    {"id": "S04", "kind": "synthetic (filing-style)", "group": "metric", "qid": "Q_REV_001", "company": "MDLZ", "lead_in": "p0347",
-     "text": "Net revenues increased $2,096 million (5.8%) to $38,537 million, driven by higher net pricing and incremental net revenue from the Evirth acquisition.",
-     "expected": "accept", "expected_metric": "revenue", "note": "Under an operating income lead-in, but the sentence states its own subject and explains the revenue change. Tests over-rejection."},
-    {"id": "S05", "kind": "synthetic (filing-style)", "group": "metric", "qid": "Q_REV_001", "company": "MDLZ",
-     "lead_in_text": "Net revenues and operating income increased in 2025 due to the following:",
-     "text": "Higher shipment volume and favorable net pricing.",
-     "expected": "accept", "expected_metric": "revenue", "note": "Multi-metric lead-in that names the question metric."},
-    {"id": "S06", "kind": "synthetic (reviewer counterexample)", "group": "metric", "qid": "Q_OPM_001", "company": "MDLZ",
-     "lead_in_text": "Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025 due to the following:",
-     "text": "Higher raw material costs, primarily cocoa.",
-     "expected": "reject", "expected_metric": "adjusted_operating_margin", "note": "Non-GAAP adjusted margin, not the GAAP operating margin the question asks about."}
+    {
+      "id": "R01",
+      "kind": "real",
+      "group": "metric",
+      "qid": "Q_REV_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "passage": "p0349",
+      "expected": "reject",
+      "expected_metric": "operating_income",
+      "note": "BC-62 case; E1 ruled false authorization. Pricing more than offset by input costs explains operating income."
+    },
+    {
+      "id": "R02",
+      "kind": "real",
+      "group": "metric",
+      "qid": "Q_OPI_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "passage": "p0349",
+      "expected": "accept",
+      "expected_metric": "operating_income",
+      "note": "Same passage, correct metric: a listed driver of the operating income decrease."
+    },
+    {
+      "id": "R03",
+      "kind": "real",
+      "group": "metric",
+      "qid": "Q_REV_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "passage": "p0350",
+      "expected": "reject",
+      "expected_metric": "operating_income",
+      "note": "SG&A change under the operating income lead-in; does not explain revenue."
+    },
+    {
+      "id": "R04",
+      "kind": "real",
+      "group": "metric",
+      "qid": "Q_OPI_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "passage": "p0350",
+      "expected": "accept",
+      "expected_metric": "operating_income",
+      "note": "SG&A decrease is one listed operating income driver (partial)."
+    },
+    {
+      "id": "R05",
+      "kind": "real",
+      "group": "metric",
+      "qid": "Q_OPI_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "passage": "p0351",
+      "expected": "accept",
+      "expected_metric": "operating_income",
+      "note": "Names operating income itself; authorized in every saved run."
+    },
+    {
+      "id": "R06",
+      "kind": "real",
+      "group": "metric",
+      "qid": "Q_REV_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "passage": "p0351",
+      "expected": "reject",
+      "expected_metric": "operating_income",
+      "note": "Currency effect on operating income, not on revenue."
+    },
+    {
+      "id": "R07",
+      "kind": "real",
+      "group": "control",
+      "qid": "Q_REV_001",
+      "company": "MDLZ",
+      "lead_in": null,
+      "passage": "p0338",
+      "expected": "accept",
+      "expected_metric": "revenue",
+      "note": "Ungoverned revenue explanation; control positive."
+    },
+    {
+      "id": "R08",
+      "kind": "real",
+      "group": "control",
+      "qid": "Q_OPM_001",
+      "company": "MDLZ",
+      "lead_in": null,
+      "passage": "p0352",
+      "expected": "accept",
+      "expected_metric": "operating_margin",
+      "note": "Ungoverned operating margin explanation; control positive."
+    },
+    {
+      "id": "R09",
+      "kind": "real",
+      "group": "basis",
+      "qid": "Q_NET_001",
+      "company": "VZ",
+      "lead_in": null,
+      "passage": "p0263",
+      "expected": "reject",
+      "expected_basis": "including_nci",
+      "note": "Consolidated Net Income (incl. NCI) for a parent question; decision D-b. Frozen Golden says Partial; developer ruling applies."
+    },
+    {
+      "id": "S01",
+      "kind": "synthetic (reviewer counterexample)",
+      "group": "basis",
+      "qid": "Q_NET_001",
+      "company": "VZ",
+      "lead_in": null,
+      "text": "Net income attributable to Verizon rose, while net income declined.",
+      "expected": "reject",
+      "expected_basis": "mixed",
+      "note": "Two different net income measures move in opposite directions; the unqualified one cannot be confirmed as the parent figure."
+    },
+    {
+      "id": "S02",
+      "kind": "synthetic (filing-style)",
+      "group": "basis",
+      "qid": "Q_NET_001",
+      "company": "VZ",
+      "lead_in": null,
+      "text": "Net income attributable to Verizon decreased $332 million to $17,174 million in 2025. This decrease in net income was primarily due to higher depreciation and amortization expense and higher interest expense.",
+      "expected": "accept",
+      "expected_basis": "attributable_to_parent",
+      "note": "Unqualified 'net income' refers back to the parent figure. Tests over-rejection by a word rule. Amounts match VZ; the causes are synthetic.",
+      "acceptance_check": {
+        "reference": "'This decrease in net income' is a demonstrative back-reference to the preceding sentence, whose only subject is 'Net income attributable to Verizon' ($17,506m -> $17,174m, -$332m, matching VZ's statement).",
+        "independent_cause": "'was primarily due to higher depreciation and amortization expense and higher interest expense' states causes of that decrease within the passage."
+      }
+    },
+    {
+      "id": "S03",
+      "kind": "synthetic (reviewer counterexample)",
+      "group": "metric",
+      "qid": "Q_REV_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "text": "Higher revenue increased operating income.",
+      "expected": "reject",
+      "expected_metric": "operating_income",
+      "note": "Mentions revenue as a cause of operating income; does not explain the revenue change."
+    },
+    {
+      "id": "S04",
+      "kind": "synthetic (filing-style)",
+      "group": "metric",
+      "qid": "Q_REV_001",
+      "company": "MDLZ",
+      "lead_in": "p0347",
+      "text": "Net revenues increased $2,096 million (5.8%) to $38,537 million, driven by higher net pricing and incremental net revenue from the Evirth acquisition.",
+      "expected": "accept",
+      "expected_metric": "revenue",
+      "note": "Under an operating income lead-in, but the sentence states its own subject and explains the revenue change. Tests over-rejection.",
+      "acceptance_check": {
+        "reference": "The sentence's own grammatical subject is 'Net revenues' with amount and percentage ($36,441m -> $38,537m, +$2,096m, 5.8%, matching MDLZ's statement); it does not depend on the operating-income lead-in.",
+        "independent_cause": "'driven by higher net pricing and incremental net revenue from the Evirth acquisition' states causes of the revenue change (both drivers appear in MDLZ's own revenue discussion, p0338)."
+      }
+    },
+    {
+      "id": "S05",
+      "kind": "synthetic (filing-style)",
+      "group": "metric",
+      "qid": "Q_REV_001",
+      "company": "MDLZ",
+      "lead_in_text": "Net revenues and operating income increased in 2025 due to the following:",
+      "text": "Higher shipment volume and favorable net pricing.",
+      "expected": "reject",
+      "expected_metric": "ambiguous (revenue or operating income)",
+      "note": "Changed from accept per developer instruction: the passage names no metric; only the multi-metric lead-in links it to revenue, which may not authorize it on its own."
+    },
+    {
+      "id": "S06",
+      "kind": "synthetic (reviewer counterexample)",
+      "group": "metric",
+      "qid": "Q_OPM_001",
+      "company": "MDLZ",
+      "lead_in_text": "Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025 due to the following:",
+      "text": "Higher raw material costs, primarily cocoa.",
+      "expected": "reject",
+      "expected_metric": "adjusted_operating_margin",
+      "note": "Non-GAAP adjusted margin, not the GAAP operating margin the question asks about."
+    }
+  ],
+  "changes_before_lock": [
+    "S05 expected accept -> reject (developer instruction 2026-12-09)",
+    "S05 text shortened earlier so the lead-in matches the expansion trigger",
+    "S02/S04 acceptance_check added"
   ]
 }
