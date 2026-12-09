@@ -1,0 +1,76 @@
+{
+  "scope": {
+    "ticker": "UNP",
+    "previous_year": 2024,
+    "current_year": 2025
+  },
+  "questions": [
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "income_cash_flow_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "income_cash_flow_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_OCF_003",
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "signal_ids": [
+        "income_cash_flow_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    }
+  ],
+  "financial_observations": [],
+  "unavailable_signals": [
+    {
+      "signal_id": "inventory_outgrows_revenue",
+      "missing": [
+        "2024:inventory",
+        "2025:inventory"
+      ]
+    },
+    {
+      "signal_id": "low_interest_coverage",
+      "missing": [
+        "2025:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "interest_coverage_deterioration",
+      "missing": [
+        "2024:interest_expense",
+        "2025:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "cash_flow_debt_deterioration",
+      "missing": [
+        "2024:current_long_term_debt",
+        "2024:noncurrent_long_term_debt",
+        "2025:current_long_term_debt",
+        "2025:noncurrent_long_term_debt"
+      ]
+    }
+  ]
+}

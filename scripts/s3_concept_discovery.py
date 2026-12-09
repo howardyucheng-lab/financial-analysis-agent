@@ -8,6 +8,44 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from financial_analysis_agent.ingestion import FinancialFact
 
+# Closed whitelist of interchangeable us-gaap concepts per metric (BC-55). Substitution
+# is automatic only when the filer reports the same value under both concepts.
+EQUIVALENT_CONCEPTS={
+    "revenue":frozenset({"us-gaap:Revenues","us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                         "us-gaap:SalesRevenueNet"}),
+}
+
+def full_concept(concept):
+    return concept if ":" in concept else "us-gaap:"+concept
+
+def company_facts_values(company_facts,concept,fact):
+    prefix,name=concept.split(":",1)
+    rows=company_facts.get("facts",{}).get(prefix,{}).get(name,{}).get("units",{}).get(fact.unit,[])
+    return {Decimal(str(r.get("val"))) for r in rows
+            if r.get("accn")==fact.accession and r.get("form") in ("10-K","10-K/A")
+            and r.get("start")==fact.period_start and r.get("end")==fact.period_end}
+
+def equivalent_substitution(fact,matches,company_facts):
+    """Return the validated candidate when it is a same-value whitelisted synonym, else None."""
+    group=EQUIVALENT_CONCEPTS.get(fact.name)
+    original=full_concept(fact.concept)
+    if not group or original not in group or len(matches)!=1:
+        return None
+    record,item=matches[0]
+    if record.get("status")!="pending_approval":
+        return None  # A recorded human decision is never overridden.
+    candidate=record["candidate_concept"]
+    if candidate not in group or candidate==original or item is None:
+        return None
+    amount=Decimal(str(fact.value))
+    # Both concepts must carry exactly this value for the same filing and period in Company Facts.
+    if (company_facts_values(company_facts,original,fact)!={amount} or
+            company_facts_values(company_facts,candidate,fact)!={amount}):
+        return None
+    if Decimal(str(item.value))!=amount or item.period_start!=fact.period_start or item.period_end!=fact.period_end:
+        return None
+    return item
+
 def key(fact,concept,filing_url):
     value="|".join((fact.ticker,str(fact.cik),fact.accession,fact.name,fact.period_start or "",
                     fact.period_end,str(fact.value),concept,filing_url))
@@ -136,6 +174,7 @@ def process(html,cik,facts,structured,filing_url,company_facts,existing=None):
                       r.get("period_end")==fact.period_end and r.get("category")=="accounting_scope_mismatch"]
         diagnostics.extend(scope_issues)
         found=set()
+        validated={}
         for tag in soup.find_all("ix:nonfraction"):
             name=tag.get("name","")
             original=fact.concept if ":" in fact.concept else "us-gaap:"+fact.concept
@@ -171,7 +210,20 @@ def process(html,cik,facts,structured,filing_url,company_facts,existing=None):
                         "taxonomy":{"label":taxonomy.get("label"),"description":taxonomy.get("description")}}
                 old=next((r for r in existing if r.get("candidate_id")==record["candidate_id"]),None)
                 pending.append(old or record)
+                validated[record["candidate_id"]]=item
         matches=[r for r in pending if r["metric"]==fact.name and r["period_end"]==fact.period_end]
+        adopted=None if scope_issues else equivalent_substitution(
+            fact,[(r,validated.get(r["candidate_id"])) for r in matches],company_facts)
+        if adopted is not None:
+            pending[:]=[r for r in pending if r not in matches]
+            verified.append(adopted)
+            diagnostics.append({"name":fact.name,"period_end":fact.period_end,
+                                "category":"equivalent_concept_substitution",
+                                "original_concept":full_concept(fact.concept),"adopted_concept":adopted.concept,
+                                "source_url":adopted.source_url,
+                                "reason":"Original Concept is not tagged on the statement; a whitelisted synonym "
+                                         "with the identical Company Facts value passed original-statement checks."})
+            continue
         if not scope_issues:
             diagnostics.append({"name":fact.name,"period_end":fact.period_end,"category":"concept_mismatch",
                                 "reason":"Original mapped fact failed statement verification."})

@@ -1,5 +1,17 @@
 # S3 Development Records
 
+### 2026-12-09 | BC-55 等義 Concept 自動採用與重新凍結
+
+- 營收匯入 Concept 未通過原表核對時，若候選 Concept 屬封閉白名單、該期間只有一個候選、在 Company Facts 中兩個 Concept 同值，且沒有人工決定紀錄，就自動採用候選，並留下診斷紀錄。
+- 新增測試 5 項，完整 pytest 212 項通過。前半段 A/B 重播中，UNP、MDLZ、SBUX、PEP 結果完全相同；ORCL 兩期營收自動採用，草案事實 12/12、訊號 5/5，選題不變。
+- 專案開發者同意凍結 `ddeed15d…`，取代 `db64f0fd…`，三家正式驗收都改用此版。API 0 次，未經獨立覆核。[驗證](experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)
+
+### 2026-12-09 | UNP、ORCL 補齊來源與正式前半段重播
+
+- Codex 完成 HTML-only 預檢後暫時無法使用，由 Claude 接手。經專案開發者同意，從 SEC 下載兩家的 Company Facts、submissions 及 FY2024 10-K，並記錄雜湊。
+- 用凍結版離線重播正式 Company Graph，從取得來源到自動選題，不呼叫模型。兩家財年標籤均為 verified，結構化原表列全部通過。UNP 判準草案事實 12/12、五項訊號 5/5 一致，選出 5 題。ORCL 事實 10/12，兩期營收待人工核可（BC-55），選出 2 題。
+- BC-54 不影響正式路徑，不修改程式、不重新凍結。本輪尚未經獨立覆核。[預檢與重播](experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
+
 ### 2026-12-09 | BC-53 候選版凍結
 
 - 專案開發者同意凍結含 BC-53 的候選版，runtime SHA-256 為 `db64f0fd…`。下方「未更新候選版本指紋」是修正當時的狀態，現已由凍結指紋取代。

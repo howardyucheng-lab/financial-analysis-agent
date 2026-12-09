@@ -1867,3 +1867,16 @@ Stage 6C 句子索引試驗：AI 依授權重跑同五題，5/5 逐字摘錄、�
 - 經專案開發者同意，根目錄 `ai-assisted-development-log.md` 的 2026-12-02 紀錄已原文併入本檔，之後移除該檔。根目錄 `diagnose_qca_output.py` 與實驗目錄副本逐位元組相同，也已移除。
 
 runtime 未變動，API 0 次。
+
+2026-12-09：Codex 暫時無法使用，依專案開發者指示由 Claude 接手 UNP、ORCL 預檢，結果為部分達成：
+- 經專案開發者同意，下載兩家的 SEC Company Facts、submissions 及 FY2024 10-K，記錄網址與雜湊；User-Agent 未寫入檔案。
+- 以凍結版 `db64f0fd…` 離線重播正式前半段，模型與 Embedding 呼叫 0 次。UNP 全部達成：事實 12/12、訊號 5/5、選出 5 題，BC-54 判定為不影響正式路徑。ORCL 部分達成：營收 Concept 不同，兩期候選待人工核可（BC-55），3 項訊號 unavailable，選題不受影響。
+- 修正 Codex 報告的「12/12」說法，並把 BC-54 移到 BC-53 之後。
+
+同一位 AI 實作，未經獨立覆核。[結果](S3-simplified-mvp/experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)。
+
+2026-12-09：專案開發者先核可 ORCL 兩筆營收候選，接著採用 BC-55 營收同值等義 Concept 自動採用並重新凍結為 `ddeed15d…`。結果為達成：
+- 實作、A/B 重播與凍結由另一個 Claude 工作階段完成：完整 pytest 212 項通過；UNP、MDLZ、SBUX、PEP 前半段結果完全相同；ORCL 兩期營收自動採用。
+- 本工作階段核對指紋、確認 runtime 檔案一致，並同步交接、紀錄、索引與 Bad Case。另外停止一個寫入同一路徑的重複回歸，以免覆寫已記錄雜湊的 regression.xml。
+
+API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)。

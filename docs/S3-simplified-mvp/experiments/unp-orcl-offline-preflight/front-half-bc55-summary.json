@@ -1,0 +1,132 @@
+{
+  "runtime_tree_sha256": "ddeed15dfcf3ca2d49253c409972cefc3515fa1ffbc3c772cf203d049ca9e4ad",
+  "model_calls": 0,
+  "companies": {
+    "UNP": {
+      "requests_served_from_saved_files": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0000100885.json",
+        "https://data.sec.gov/submissions/CIK0000100885.json",
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088525000042/unp-20241231.htm"
+      ],
+      "fiscal_metadata": {
+        "target": {
+          "fiscal_year": 2025,
+          "period_end": "2025-12-31",
+          "status": "verified",
+          "issue": null
+        },
+        "prior": {
+          "fiscal_year": 2024,
+          "period_end": "2024-12-31",
+          "status": "verified",
+          "issue": null
+        }
+      },
+      "structured_status": {
+        "Q_OCF_001": "Pass",
+        "Q_REV_001": "Pass",
+        "Q_OPM_001": "Pass",
+        "Q_INV_001": "Unresolved",
+        "Q_CA_001": "Pass",
+        "Q_CL_001": "Pass"
+      },
+      "structured_unresolved": [],
+      "signals": {
+        "operating_margin_deterioration": "not_triggered",
+        "net_margin_deterioration": "not_triggered",
+        "revenue_profit_divergence": "not_triggered",
+        "weak_cash_conversion": "not_triggered",
+        "cash_conversion_deterioration": "not_triggered",
+        "income_cash_flow_divergence": "triggered",
+        "receivables_outgrow_revenue": "not_triggered",
+        "inventory_outgrows_revenue": "unavailable",
+        "low_current_ratio": "triggered",
+        "current_ratio_deterioration": "not_triggered",
+        "low_interest_coverage": "unavailable",
+        "interest_coverage_deterioration": "unavailable",
+        "cash_flow_debt_deterioration": "unavailable"
+      },
+      "questions": [
+        "Q_NET_001",
+        "Q_OCF_001",
+        "Q_OCF_003",
+        "Q_CA_001",
+        "Q_CL_001"
+      ],
+      "selected_facts": 14,
+      "missing": [
+        "revenue",
+        "inventory",
+        "current_long_term_debt",
+        "noncurrent_long_term_debt",
+        "interest_expense",
+        "revenue",
+        "inventory",
+        "current_long_term_debt",
+        "noncurrent_long_term_debt",
+        "interest_expense"
+      ],
+      "concept_diagnostics": 20
+    },
+    "ORCL": {
+      "requests_served_from_saved_files": [
+        "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm",
+        "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+        "https://data.sec.gov/submissions/CIK0001341439.json",
+        "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm"
+      ],
+      "fiscal_metadata": {
+        "target": {
+          "fiscal_year": 2025,
+          "period_end": "2025-05-31",
+          "status": "verified",
+          "issue": null
+        },
+        "prior": {
+          "fiscal_year": 2024,
+          "period_end": "2024-05-31",
+          "status": "verified",
+          "issue": null
+        }
+      },
+      "structured_status": {
+        "Q_OCF_001": "Pass",
+        "Q_REV_001": "Pass",
+        "Q_OPM_001": "Pass",
+        "Q_INV_001": "Unresolved",
+        "Q_CA_001": "Pass",
+        "Q_CL_001": "Pass"
+      },
+      "structured_unresolved": [],
+      "signals": {
+        "operating_margin_deterioration": "not_triggered",
+        "net_margin_deterioration": "not_triggered",
+        "revenue_profit_divergence": "not_triggered",
+        "weak_cash_conversion": "not_triggered",
+        "cash_conversion_deterioration": "not_triggered",
+        "income_cash_flow_divergence": "not_triggered",
+        "receivables_outgrow_revenue": "not_triggered",
+        "inventory_outgrows_revenue": "unavailable",
+        "low_current_ratio": "triggered",
+        "current_ratio_deterioration": "not_triggered",
+        "low_interest_coverage": "not_triggered",
+        "interest_coverage_deterioration": "not_triggered",
+        "cash_flow_debt_deterioration": "unavailable"
+      },
+      "questions": [
+        "Q_CA_001",
+        "Q_CL_001"
+      ],
+      "selected_facts": 16,
+      "missing": [
+        "current_long_term_debt",
+        "noncurrent_long_term_debt",
+        "current_long_term_debt",
+        "noncurrent_long_term_debt"
+      ],
+      "concept_diagnostics": 16
+    }
+  },
+  "concept_mappings": {}
+}

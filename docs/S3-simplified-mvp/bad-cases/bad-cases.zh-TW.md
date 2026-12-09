@@ -329,9 +329,26 @@ CAT 固定題 Q_OCF_001 使用 p0323 的合併現金流下降敘述，同時使�
 原始 E2E 中，第 90 表已定位，原表有 ASSETS／LIABILITIES 大標、流動組成及各自小計。當時程式須先找到 Current Assets／Current Liabilities 段首才能收集表列，因此兩題留缺口，原表總額仍可用於訊號。未發生錯誤授權。[MDLZ 驗收](../experiments/mdlz-holdout-e2e/RESULTS.zh-TW.md)
 
 - **2026-12-09 複核修正**：區間內整列無文字且無數值標記才可略過。其他欄有分組文字時保留缺口。MDLZ 的兩題經 Question Graph 離線重播及 Composer 組裝均為 Answered。[複核結果](../experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
+
 - **2026-12-09 凍結**：Claude 第二輪覆核通過，專案開發者同意以 runtime SHA-256 `db64f0fd…` 凍結。目前只有離線驗證，尚待正式 E2E。已知限制：
   - 以 Total 開頭的重複小計會讓整段改留缺口，不會被排除後再加總。
   - 非流動科目的攔截主要靠組成加總須與原表小計一致。
   - 表頭含不換行空白時，兩條路徑都可能留下缺口。
   
   以上限制只會造成缺口，不會錯誤納入。[凍結指紋](../experiments/bc53-current-subtotal-boundaries/reviewed-candidate-fingerprint.json)
+
+### BC-54｜UNP 合併主表複合欄頭使 HTML 備援無法核對原表列【正式路徑不受影響｜列為 HTML 備援限制】
+
+UNP FY2025 三張合併主表及 CA／CL 表頭均可定位。但單位與月日寫在同一格表頭，年份放在隔壁欄，現行適配辨識不出來，三張主表都沒有產出 HTML 備援列。缺少 Company Facts 時，CA／CL、營收、營業利益及 OCF 的結構化列都會留下缺口。[離線預檢](../experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
+
+- **2026-12-09 補齊來源後重播**：以保存的 Company Facts 與 FY2024 10-K 重播正式前半段後，UNP 全部結構化列都與 Company Facts 核對通過，CA／CL 兩題 Pass，0 筆未解決。正式路徑不依賴這條 HTML 備援，因此不修改程式、不重新凍結。只有在 Company Facts 缺少某一列時才會再出現缺口，列為已知限制。
+
+### BC-55｜ORCL 營收 Concept 與原表標記不同，兩期營收待人工核可【已修正｜已凍結於 ddeed15d…，待正式 E2E】
+
+ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExcludingAssessedTax` 揭露相同的兩期營收，現行匯入選用前者。原表合併損益表的「Total revenues」標記的是後者，因此匯入的營收未通過原表核對，被排除在訊號計算之外。
+
+- **影響**：營業利益率惡化、淨利率惡化、營收與利益背離三項訊號變成 unavailable，ORCL 可計算訊號降為 7／13。依判準草案，這三項本來都不會觸發，所以自動選題不受影響，仍為 Q_CA_001、Q_CL_001。
+- **系統行為**：同值反查已找到兩期正確候選（USD 52,961M、57,399M），錨點與判準草案一致，所有檢查都通過。候選標記為 `pending_approval`，未自動進入計算。這是既有的人工核可流程，沒有發生錯誤授權。
+- **處理選項**：專案開發者可在正式 E2E 前核可這兩筆候選，以 `--concept-mappings` 帶入，程式不需修改；或接受三項訊號 unavailable，列為 MVP 限制。[前半段重播](../experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
+- **2026-12-09 人工核可**：專案開發者核可兩筆候選，紀錄存於 `unp-orcl-offline-preflight/approvals/ORCL-concept-mappings.json`。
+- **2026-12-09 通用修正**：`s3_concept_discovery.py` 新增營收同值等義 Concept 的自動採用，使用封閉白名單，要求唯一候選、兩個 Concept 在 Company Facts 同值，且不覆蓋人工決定。專案開發者決定採用並重新凍結。ORCL 不帶核可檔重播時，兩期營收自動採用，草案事實 12/12、訊號 5/5，選題不變。另以前半段 A/B 重播確認 UNP、MDLZ、SBUX、PEP 結果完全相同，完整 pytest 212 項通過。專案開發者同意以 `ddeed15d…` 凍結，取代 `db64f0fd…`，人工核可檔不再需要。[驗證紀錄](../experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)
