@@ -374,3 +374,18 @@
   - VZ 為 Regression Case。
   - 最終結果為 Composite Evaluation。
   - 獨立覆核尚未完成。
+
+## 核准結果（2026-12-09）
+
+專案開發者核准，紀錄見 [mvp-final-approval.json](mvp-final-approval.json)。
+
+| 項目 | 決定 |
+| --- | --- |
+| A | 核准：29/29、7/7、6/6、錯誤授權 0 |
+| B | 核准：✓3、△2、N/A 3；有效回答 5/5 |
+| C | **甲**。Organic Net Revenue 未標示 non-GAAP 屬於財務資訊揭露完整性問題，不是原文支持、數值正確或歸因錯誤；不改分，新增 Non-GAAP Disclosure Limitation，不另開開發任務 |
+| D | 未另行表示；核准的 29/29 已包含 F3、F4 的「consolidated」措辭，視為接受 |
+| E | E3 核准，保留 p0349 錯誤授權 |
+| 評估方式 | 接受 Final Composite Evaluation |
+
+上方核准欄保留原樣，作為核准前的紀錄。

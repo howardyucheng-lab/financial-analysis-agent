@@ -31,7 +31,7 @@ RUNS = {
 }
 FINAL, HELD_RUN = "da2f8ed9", "bb9bd377"
 APPROVED = "Human-approved 2026-12-09"
-PENDING = "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+PENDING = "Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)"  # name kept; was AI-assisted before approval
 PERIODS = {"MDLZ": "FY2024→FY2025 (2025-12-31)", "UNP": "FY2024→FY2025 (2025-12-31)",
            "ORCL": "FY2024→FY2025 (2025-05-31)", "SHW": "FY2024→FY2025 (2025-12-31)", "VZ": "FY2024→FY2025 (2025-12-31)"}
 DEV, HELD = ["MDLZ", "UNP", "ORCL"], ["SHW", "VZ"]
@@ -251,7 +251,7 @@ def build():
                         int(rx["tests"]) - int(rx["failures"]) - int(rx["errors"]), int(rx["tests"]), "test", DEV, run, "Machine result",
                         "skipped=" + rx.get("skipped", "0"), "regression"))
     data = {"title": "S3 MVP v1 Benchmark", "generated_by": "mvp-v1-deliverables/build.py",
-            "sources": ["experiments/scoring-framework/approved-scores.json", "experiments/scoring-framework/mvp-final-scores.json",
+            "sources": ["experiments/scoring-framework/approved-scores.json", "experiments/scoring-framework/mvp-final-scores.json", "experiments/scoring-framework/mvp-final-approval.json",
                         "experiments/scoring-framework/baseline-rescore.json", "experiments/scoring-framework/final-scores.json",
                         "experiments/final-e2e/summary.json", "experiments/bc61-final-e2e/summary.json",
                         "experiments/bc62-mdlz-e2e-attempt2/summary.json"],
@@ -285,7 +285,7 @@ def render(data):
     F, HR = FINAL, HELD_RUN
     docs = {}
     std = "所有數字都附分子、分母、runtime 與輸出位置，詳見 [04-benchmark.json](04-benchmark.json)。樣本小，每家公司只跑一次，**不代表系統整體準確率**。"
-    pend = ("最終 runtime `da2f8ed9` 的評分為 **AI-assisted（Claude），待專案開發者核准**；"
+    pend = ("最終 runtime `da2f8ed9` 的評分（含 E3 歷史評分）由 Claude 協助評分，經專案開發者以[人工覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)逐項確認，**Human-approved 2026-12-09**；尚未完成獨立覆核。"
             "Held-out 正式結果維持 `bb9bd377`（Human-approved），不因後續修正而改寫。")
     docs["01-FINAL-SCORECARD.zh-TW.md"] = f"""# 01｜S3 MVP v1 Final Benchmark Scorecard
 
@@ -427,7 +427,7 @@ def render(data):
 | 2026-12-09 | E1（BC-62） | 判為錯誤授權（方法論 v1.2），`1c7a5f6b` Development 錯誤授權計 1 | [BC61-APPROVAL](../experiments/scoring-framework/BC61-APPROVAL.zh-TW.md) |
 | 2026-12-09 | BC-62 方案 A | 核准；只重跑 MDLZ | [BC-62 方案](../experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md) |
 | 2026-12-09 | MDLZ 第 2 次 E2E | 核准，單次預留上限 USD 0.60；第 1 次中止紀錄保留 | [candidate-fingerprint.json](../experiments/bc62-mdlz-e2e-attempt2/candidate-fingerprint.json) |
-| — | 最終評分（`mvp-final-scores.json`）與 E3 | **待核准** | [mvp-final-scores.json](../experiments/scoring-framework/mvp-final-scores.json) |
+| 2026-12-09 | 最終評分（`mvp-final-scores.json`）與 E3 | 核准：29/29、7/7、錯誤授權 0、✓3 △2；接受 Final Composite Evaluation；Organic Net Revenue 未標示非 GAAP 選甲（揭露限制，不改分）；E3 核准並保留 p0349 錯誤授權 | [覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)、[mvp-final-approval.json](../experiments/scoring-framework/mvp-final-approval.json) |
 
 ## 獨立覆核
 
@@ -451,6 +451,7 @@ def render(data):
 | BC-58 | Sol 不從位置推論因果，擴充段落只有寫出指標名稱的才被授權 | MDLZ Q_OPI_001 為 △ | 覆蓋 |
 | BC-56 | 公司層級標題清單不含〈Executive Summary〉 | UNP Q_OCF_001 為 △（漏 p0212） | 覆蓋 |
 | BC-62 殘留 | Mini 的 `source_basis` 沒有營業利益選項；營收題標為 `net_sales` 時不送 Sol | 模型可能誤標，靠 Python 否決攔下 | 正確性（已有防線） |
+| Non-GAAP 揭露 | 系統尚未保證所有非 GAAP 指標都附有性質標示。例：MDLZ 營收答案引用 Organic Net Revenue，數值與原因都沒有和 GAAP 營收混用，但答案沒有寫出 non-GAAP（原文以註腳標示） | 讀者需回到原文才知道指標性質；不影響原文支持、數值正確或歸因（專案開發者裁定，不改分、不另開開發任務） | 揭露完整性 |
 | ORCL 調節 | 現金流量表的呈現值不明確 | ORCL Q_OCF_003 無法驗證 | 覆蓋 |
 | BC-40 | KO 長債勾稽有差額 | 標為 deferred | 覆蓋 |
 
@@ -473,7 +474,7 @@ def render(data):
 """
     docs["08-CV-METRICS.zh-TW.md"] = f"""# 08｜CV-ready Verified Metrics
 
-只列實測數字，每項都寫明分母與限制。**不可描述為系統整體準確率。** 最終 runtime 的數字在專案開發者核准前為 AI-assisted；Held-out 數字為 Human-approved。
+只列實測數字，每項都寫明分母與限制。**不可描述為系統整體準確率。** 所有數字均為 Human-approved；尚未完成獨立覆核。
 
 - 在 5 家公司、FY2024→FY2025 的 10-K E2E 中，系統產出的財務數值 **{v(f'B.{F}.accuracy_of_available_values')} 與人工判準一致，錯誤數值 {v(f'B.{F}.wrong_values')}**，判準數值取得率 {v(f'B.{F}.availability_of_golden_values')}。
 - 最終 runtime 的 Development 主張共 {parse(v(f'A.{F}.atomic_text_support_fully'))[1]} 個原子主張，全部被原文支持，並在題目要求的口徑與指標上被支持（{v(f'A.{F}.atomic_support_on_required_basis')}）；引用 ID 有效 {v(f'A.{F}.citation_validity')}。
@@ -485,7 +486,7 @@ def render(data):
 """
     docs["09-README-SUMMARY.zh-TW.md"] = f"""# 09｜README Benchmark Summary
 
-**S3 MVP v1**（最終 runtime `da2f8ed9`，2026-12-09；評分待專案開發者核准，Held-out 為 `bb9bd377` Human-approved）
+**S3 MVP v1**（最終 runtime `da2f8ed9`，2026-12-09，Human-approved；Held-out 正式結果為 `bb9bd377`；尚未完成獨立覆核）
 
 | | Development（3 家），`da2f8ed9` | Held-out（2 家），`bb9bd377` |
 | --- | --- | --- |

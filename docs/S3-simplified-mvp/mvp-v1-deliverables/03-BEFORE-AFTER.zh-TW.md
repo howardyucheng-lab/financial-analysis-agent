@@ -1,6 +1,6 @@
 # 03｜Before / After Comparison（Development：MDLZ、UNP、ORCL）
 
-同樣的公司、題目、財務期間與判準。前三版依方法論 v1.1 評分，後兩版依 v1.2（財務指標屬於範圍）評分。最終 runtime `da2f8ed9` 的評分為 **AI-assisted（Claude），待專案開發者核准**；Held-out 正式結果維持 `bb9bd377`（Human-approved），不因後續修正而改寫。所有數字都附分子、分母、runtime 與輸出位置，詳見 [04-benchmark.json](04-benchmark.json)。樣本小，每家公司只跑一次，**不代表系統整體準確率**。
+同樣的公司、題目、財務期間與判準。前三版依方法論 v1.1 評分，後兩版依 v1.2（財務指標屬於範圍）評分。最終 runtime `da2f8ed9` 的評分（含 E3 歷史評分）由 Claude 協助評分，經專案開發者以[人工覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)逐項確認，**Human-approved 2026-12-09**；尚未完成獨立覆核。Held-out 正式結果維持 `bb9bd377`（Human-approved），不因後續修正而改寫。所有數字都附分子、分母、runtime 與輸出位置，詳見 [04-benchmark.json](04-benchmark.json)。樣本小，每家公司只跑一次，**不代表系統整體準確率**。
 
 | 項目 | ddeed15d | ac22c780 | bb9bd377 | 1c7a5f6b（BC-61） | da2f8ed9（最終，BC-62） |
 | --- | --- | --- | --- | --- | --- |

@@ -16,6 +16,7 @@
 | BC-58 | Sol 不從位置推論因果，擴充段落只有寫出指標名稱的才被授權 | MDLZ Q_OPI_001 為 △ | 覆蓋 |
 | BC-56 | 公司層級標題清單不含〈Executive Summary〉 | UNP Q_OCF_001 為 △（漏 p0212） | 覆蓋 |
 | BC-62 殘留 | Mini 的 `source_basis` 沒有營業利益選項；營收題標為 `net_sales` 時不送 Sol | 模型可能誤標，靠 Python 否決攔下 | 正確性（已有防線） |
+| Non-GAAP 揭露 | 系統尚未保證所有非 GAAP 指標都附有性質標示。例：MDLZ 營收答案引用 Organic Net Revenue，數值與原因都沒有和 GAAP 營收混用，但答案沒有寫出 non-GAAP（原文以註腳標示） | 讀者需回到原文才知道指標性質；不影響原文支持、數值正確或歸因（專案開發者裁定，不改分、不另開開發任務） | 揭露完整性 |
 | ORCL 調節 | 現金流量表的呈現值不明確 | ORCL Q_OCF_003 無法驗證 | 覆蓋 |
 | BC-40 | KO 長債勾稽有差額 | 標為 deferred | 覆蓋 |
 

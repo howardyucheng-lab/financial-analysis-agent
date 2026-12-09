@@ -1,6 +1,6 @@
 # 02｜Citation Quality Evaluation
 
-5 個 runtime 共 29 條主張，逐主張、逐引用、逐原子主張評分。評分時核對原始財報，不依賴模型的自評結果。最終 runtime `da2f8ed9` 的評分為 **AI-assisted（Claude），待專案開發者核准**；Held-out 正式結果維持 `bb9bd377`（Human-approved），不因後續修正而改寫。所有數字都附分子、分母、runtime 與輸出位置，詳見 [04-benchmark.json](04-benchmark.json)。樣本小，每家公司只跑一次，**不代表系統整體準確率**。
+5 個 runtime 共 29 條主張，逐主張、逐引用、逐原子主張評分。評分時核對原始財報，不依賴模型的自評結果。最終 runtime `da2f8ed9` 的評分（含 E3 歷史評分）由 Claude 協助評分，經專案開發者以[人工覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)逐項確認，**Human-approved 2026-12-09**；尚未完成獨立覆核。Held-out 正式結果維持 `bb9bd377`（Human-approved），不因後續修正而改寫。所有數字都附分子、分母、runtime 與輸出位置，詳見 [04-benchmark.json](04-benchmark.json)。樣本小，每家公司只跑一次，**不代表系統整體準確率**。
 
 **錨點說明**：原表列的引用有 iXBRL 錨點（`#f-NNN`）。MD&A 段落沒有原生錨點，以段落 ID（`{accession}-live-pNNNN`）加上 section_path 定位，可以用保存的 `*-passages.json` 或解析器重現。
 
@@ -251,7 +251,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：Same content as bb9bd377 claim 1 (p0338).
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### 1c7a5f6b/MDLZ/Q_REV_001/C2
 
@@ -264,7 +264,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✗
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✗｜錯誤授權：是
 - 理由：p0349 follows p0347 'Operating income decreased ... due to the following:' and explains operating income, not revenue. It entered the revenue question through BC-58 context expansion; Mini (Sol not routed) labeled it net_sales partial and Python authorized it via the 'Consolidated Results of Operations' heading. Every sentence is in the source, but 'more than offset by increased input costs' and the cost atoms do not explain the revenue change. 'driven mainly by' adds 'mainly' to 'driven by'; minor.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### 1c7a5f6b/MDLZ/Q_OPM_001/C1
 
@@ -277,7 +277,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：Same as bb9bd377.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### 1c7a5f6b/MDLZ/Q_OPI_001/C1
 
@@ -294,7 +294,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：New numeric claim citing R1 facts f-97 and f-96.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### 1c7a5f6b/MDLZ/Q_OPI_001/C2
 
@@ -307,7 +307,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：Same as bb9bd377; the main drivers are still missing.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### 1c7a5f6b/UNP/Q_OCF_001/C1
 
@@ -320,7 +320,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：New numeric claim citing R1 row r015.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### 1c7a5f6b/UNP/Q_OCF_001/C2
 
@@ -333,7 +333,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：Same as bb9bd377; p0212 offset still missing (not proposed by Sol this run).
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### da2f8ed9/MDLZ/Q_REV_001/C1
 
@@ -346,7 +346,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：Same content as bb9bd377 claim 1 (p0338).
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### da2f8ed9/MDLZ/Q_REV_001/C2
 
@@ -363,7 +363,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：p0343 states every figure; r003 confirms $38,537M. Organic Net Revenue is the filing's non-GAAP term, named as in the source.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### da2f8ed9/MDLZ/Q_OPI_001/C1
 
@@ -376,7 +376,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：Same as bb9bd377; p0351 passed the BC-62 check (quote names operating income). Main drivers still missing.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### da2f8ed9/MDLZ/Q_OPM_001/C1
 
@@ -389,7 +389,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：Same as bb9bd377.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### da2f8ed9/UNP/Q_OCF_001/C1
 
@@ -402,7 +402,7 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：1c7a5f6b output; R1 row r015 (#f-224).
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)
 
 ### da2f8ed9/UNP/Q_OCF_001/C2
 
@@ -415,4 +415,4 @@
   - Validity：✓｜Entailment（句子）：✓｜Entailment（要求口徑）：✓
 - Completeness：✓｜Faithfulness：✓｜口徑一致：✓｜錯誤授權：否
 - 理由：1c7a5f6b output; p0212 offset still missing.
-- 狀態：AI-assisted (Claude) 2026-12-09; pending project developer approval
+- 狀態：Human-approved 2026-12-09 (FINAL-REVIEW-SHEET, mvp-final-approval.json)

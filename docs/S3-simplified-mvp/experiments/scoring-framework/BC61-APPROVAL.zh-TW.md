@@ -54,5 +54,5 @@ Claude 依方法論 v1.1 逐條核對最終主張，結果在 [bc61-scores.json]
 ## 決定紀錄
 
 - **2026-12-09｜E1**：專案開發者同意把 BC-62 判為錯誤授權，方法論新增 v1.2 釐清。依此，`1c7a5f6b` 的 Development 錯誤授權為 **1**，MDLZ Q_REV_001 評 △。`bc61-scores.json` 保留原樣，不覆寫，正式數字會在最終核准檔中套用。
-- **E2**：同意進行最小修正。但實作前要先比較 Python 與 LLM 的分工，見 [BC-62 方案](../bc62-metric-alignment/PROPOSAL.zh-TW.md)，待核准。
-- **E3**：待核准。最終核對會在 BC-62 修正、MDLZ 重跑後一併進行。
+- **E2**：同意進行最小修正。比較 Python 與 LLM 的分工後，專案開發者核准方案 A（[BC-62 方案](../bc62-metric-alignment/PROPOSAL.zh-TW.md)），已實作於 `47d2864`、runtime `da2f8ed9`。
+- **2026-12-09｜E3**：經[人工覆核表](FINAL-REVIEW-SHEET.zh-TW.md)第二部分逐項確認後核准，保留 p0349 的錯誤授權紀錄。紀錄見 [mvp-final-approval.json](mvp-final-approval.json)；`bc61-scores.json` 不覆寫。

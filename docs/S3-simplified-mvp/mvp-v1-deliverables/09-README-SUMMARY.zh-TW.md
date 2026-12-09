@@ -1,6 +1,6 @@
 # 09｜README Benchmark Summary
 
-**S3 MVP v1**（最終 runtime `da2f8ed9`，2026-12-09；評分待專案開發者核准，Held-out 為 `bb9bd377` Human-approved）
+**S3 MVP v1**（最終 runtime `da2f8ed9`，2026-12-09，Human-approved；Held-out 正式結果為 `bb9bd377`；尚未完成獨立覆核）
 
 | | Development（3 家），`da2f8ed9` | Held-out（2 家），`bb9bd377` |
 | --- | --- | --- |

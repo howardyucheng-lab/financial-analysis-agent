@@ -4,7 +4,7 @@
 
 > **閱讀前請注意**
 > - **樣本很小**：Development 3 家公司、Held-out 2 家公司，每家每個版本只跑一次。所有百分比都只代表這個測試範圍，**不是系統整體準確率**。
-> - **評分狀態**：標有「待核准」的數字，是最終版本（`da2f8ed9`）由 AI 協助評分、尚待專案開發者核准的結果。標有「已核准」的數字，已由專案開發者人工核准。
+> - **評分狀態**：所有數字都已由專案開發者人工核准（2026-12-09）。最終版本（`da2f8ed9`）的評分先由 AI 協助評分，再由專案開發者以[人工覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)逐項確認。
 > - **尚未完成**：獨立覆核尚未進行，正式版本尚未凍結發布。
 
 ---
@@ -24,8 +24,8 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 這個專案的核心不是「AI 能寫出多少分析」，而是「**AI 寫出的每一句分析，是否都站得住腳**」。最重要的成果如下：
 
 - **數字正確**：5 家公司中，系統取得的 54 筆財務數字，全部與人工判準一致，錯誤 0 筆（已核准）。
-- **說法有據**：最終版本的 6 條分析主張拆成 29 個細項，每一項都找得到原文支持，而且財務指標與會計口徑都正確（待核准）。
-- **不亂歸因**：開發過程中發現 2 種「引用真實、但解釋錯了對象」的錯誤，都已用固定規則攔下。最終版本的 Development 評估中沒有再發現錯誤授權（待核准）。
+- **說法有據**：最終版本的 6 條分析主張拆成 29 個細項，每一項都找得到原文支持，而且財務指標與會計口徑都正確（已核准）。
+- **不亂歸因**：開發過程中發現 2 種「引用真實、但解釋錯了對象」的錯誤，都已用固定規則攔下。最終版本的 Development 評估中沒有再發現錯誤授權（已核准）。
 - **資訊不足就不硬答**：證據不夠時，系統只回答有證據支持的部分，或者明確拒答，交給專業人員覆核。
 
 同時必須說明：在事先凍結判準的 2 家未見公司（Held-out）上，系統的敘事題有效回答是 **0/4**，並出現 **1 次會計口徑錯誤**。這是目前最主要的限制。
@@ -85,11 +85,11 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 
 | 排名 | 品質指標 | 測試成果 | 測試範圍 | 狀態 |
 | --- | --- | --- | --- | --- |
-| 1 | 分析內容有原文支持，且指標、口徑正確 | **29/29** 個分析細項（6 條主張） | 最終版本，Development 3 家 | 待核准 |
-| 2 | 引用的證據確實支持該句結論 | **7/7** 筆引用 | 同上 | 待核准 |
-| 3 | 錯誤歸因防護 | 最終版本 Development **0** 次錯誤授權 | 同上；歷史上另有 2 次，見下 | 待核准 |
+| 1 | 分析內容有原文支持，且指標、口徑正確 | **29/29** 個分析細項（6 條主張） | 最終版本，Development 3 家 | 已核准 |
+| 2 | 引用的證據確實支持該句結論 | **7/7** 筆引用 | 同上 | 已核准 |
+| 3 | 錯誤歸因防護 | 最終版本 Development **0** 次錯誤授權 | 同上；歷史上另有 2 次，見下 | 已核准 |
 | 4 | 財務數字正確性 | 已取得 **54/54** 正確、錯誤 0；取得率 **54/58（93.1%）** | 5 家，每家 6 個科目 × 2 年 | 已核准 |
-| 5 | 有效回答能力改善 | **2/5 → 5/5**（40% → 100%）；完整回答 1/5 → 3/5 | Development 3 家，5 題敘事題 | 前三版已核准，最終版待核准 |
+| 5 | 有效回答能力改善 | **2/5 → 5/5**（40% → 100%）；完整回答 1/5 → 3/5 | Development 3 家，5 題敘事題 | 已核准 |
 | 6 | 客觀財務問題（流動資產、流動負債組成） | **10/10** 題 | Development 6 題，Held-out 4 題（`bb9bd377`） | 已核准 |
 
 ### 4.1 分析內容有原文支持，且指標、口徑正確：29/29
@@ -98,7 +98,7 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 - **為什麼重要**：一句話裡只要有一個細節是編的，整句就不能用。逐項核對可以避免「大致正確」掩蓋具體錯誤。
 - **結果**：最終版本 Development 的 6 條主張、29 個細項，全部有原文支持，而且指標與口徑都正確。
 - **能證明**：在這個測試範圍內，系統寫出的分析沒有捏造或錯置。
-- **不能證明**：無法保證其他公司或其他題目同樣正確。樣本只有 6 條主張，而且尚待人工核准。歷史比較：前一個人工核准版本（`bb9bd377`）的 21 個細項都有原文支持，但只有 19/21 符合題目要求的口徑，錯誤來自 Held-out 的會計口徑問題。
+- **不能證明**：無法保證其他公司或其他題目同樣正確。樣本只有 6 條主張，只有一位人工評分者。歷史比較：前一個人工核准版本（`bb9bd377`）的 21 個細項都有原文支持，但只有 19/21 符合題目要求的口徑，錯誤來自 Held-out 的會計口徑問題。
 
 ### 4.2 引用的證據確實支持結論：7/7
 
@@ -107,7 +107,7 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
   - **支持性**：該段原文是否真的支持這句話，並且是同一個指標與口徑。7/7。
 - **為什麼重要**：查核人員最常遇到的問題，是「附了出處，但出處說的是另一件事」。
 - **能證明**：最終版本的每一筆引用，都能解釋它所附的那句話。
-- **不能證明**：支持性由 AI 協助判斷，尚待人工核准；樣本只有 7 筆。
+- **不能證明**：支持性先由 AI 協助判斷、再經人工逐筆確認，只有一位評分者；樣本只有 7 筆。
 
 ### 4.3 錯誤歸因防護：最終 Development 0 次錯誤授權
 
@@ -119,7 +119,7 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 | --- | --- | --- |
 | `ddeed15d`、`ac22c780`、`bb9bd377` | 0、0、0 | `bb9bd377`：**1**（會計口徑，正式結果保留） |
 | `1c7a5f6b`（修正會計口徑後） | **1**（指標錯置，修正後才發現） | 不適用（VZ 改為 Regression Case） |
-| `da2f8ed9`（最終） | **0**（待核准） | 不適用 |
+| `da2f8ed9`（最終） | **0** | 不適用 |
 
 - **能證明**：已發現的兩類錯誤，都已用固定規則攔下，並以歷史紀錄重播驗證。
 - **不能證明**：0 次不代表不會發生。兩類錯誤都是在測試中才被發現；指標錯置的防護在最終這次執行中沒有實際觸發，只經過離線驗證。
@@ -174,11 +174,12 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
    - 讀者會以為營收受到成本壓力拖累，但 MDLZ 的營收其實增加了 5.8%。
    - 引用是真的，所以很難察覺錯誤。
 4. **改善後的處理**：系統依年報的段落結構判斷，凡是落在「某指標變動原因如下」引言之後的段落，只能用來解釋引言所點名的指標。這段文字對營收題會被否決，並列為人工覆核事項。對營業利益題則仍然可以使用。
-5. **最終答案**（`da2f8ed9`，待核准，評為完整回答）：
+5. **最終答案**（`da2f8ed9`，已核准，評為完整回答）：
    - 營收增加 2,096 百萬美元（5.8%），達 38,537 百萬美元。數字與財報損益表一致。
    - 主要原因：提高售價、2024 年 11 月收購 Evirth 帶來的營收、有利的匯率。
    - 抵銷因素：不利的銷量與產品組合，以及前一年短期經銷協議營收的基期因素。
    - 每一項都出自年報 MD&A 中「Net Revenues」段落的原文。
+   - 補充資訊：Organic Net Revenue 增加 1,571 百萬美元（4.3%），達 37,946 百萬美元。這是財報定義的非 GAAP 指標，答案與 GAAP 營收分開列示、沒有混用數值或原因，但沒有寫出「non-GAAP」字樣（見第 7 節第 7 點）。
 
 > 註：最終這次執行中，AI 沒有再選到那段營業利益的文字，所以新規則沒有在付費執行中實際觸發。它的效果由離線測試與 126 筆歷史紀錄重播驗證：重播時只有原本出錯的那一筆被改為否決，其他結果都不變。
 
@@ -241,9 +242,10 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 3. **Regression Case 不是新的 Held-out 成果**：修正後 VZ 淨利題改為正確拒答，只能證明修正有效。Held-out 的正式紀錄仍是 0/4、1 次錯誤授權。
 4. **最終結果是組合評估，不是一次完整的五家 E2E**：最終版本只重跑了 MDLZ。UNP、ORCL、SHW、VZ 沿用前一版本（`1c7a5f6b`）的輸出。兩版的差異只在指標錯置防護，這四家年報沒有相關結構，重播結果也不變。
 5. **仍有部分回答與拒答**：Development 有 2 題只能部分回答，3 題因財報沒有直接說明而不作答。
-6. **待人工核准的項目**：最終版本的主張、引用支持性、口徑一致性與有效回答評分（第 4.1–4.3 節，以及 4.5 節的最終版本）都是 AI 協助評分，尚待專案開發者核准。獨立覆核也尚未進行。
-7. **商業效率未驗證**：沒有實測查核人員實際使用時節省多少時間，或錯誤是否減少。
-8. **無法重播的早期紀錄**：兩筆早期實驗紀錄沒有保存年報，無法用新規則重新檢查。
+6. **尚未完成獨立覆核**：所有評分都由 AI 協助評分、再由同一位專案開發者核准，尚未經過第二位獨立覆核者檢查。
+7. **非 GAAP 指標揭露限制（Non-GAAP Disclosure Limitation）**：系統目前**尚未保證所有非 GAAP 指標都附有適當的性質標示**。例如案例 A 的最終答案同時寫出 GAAP 營收與 Organic Net Revenue（財報定義的非 GAAP 指標），兩者的數值與變動原因都沒有混用，但答案沒有寫出「non-GAAP」，讀者需回到原文註腳才能得知。專案開發者裁定這屬於財務資訊揭露完整性的問題，不是原文支持、數值正確或財務歸因錯誤，因此不影響評分；本階段也不為此另開開發任務。
+8. **商業效率未驗證**：沒有實測查核人員實際使用時節省多少時間，或錯誤是否減少。
+9. **無法重播的早期紀錄**：兩筆早期實驗紀錄沒有保存年報，無法用新規則重新檢查。
 
 ---
 
@@ -252,7 +254,7 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 在 5 家公司的小樣本測試中，S3 證明了以下四點：
 
 - **財務數字可以做到取得即正確**：54/54，取不到時留白，不猜。
-- **分析主張可以做到逐項有據**：最終版本 29/29 個細項有原文支持，指標與口徑一致（待核准）。
+- **分析主張可以做到逐項有據**：最終版本 29/29 個細項有原文支持，指標與口徑一致（已核准）。
 - **錯誤歸因可以被系統性地攔下**：開發中發現的兩類「引用真實、但解釋錯了對象」的錯誤，都改由固定規則否決，不依賴 AI 自律。
 - **資訊不足時，系統會部分回答或拒答**，並把需要人工判斷的事項明確交出來。
 
@@ -263,15 +265,15 @@ S3 是一套 **AI 財務查核輔助工具**。使用者輸入美國上市公司
 ## 附錄 A｜最值得對外展示的五項成果（依重要性排序）
 
 1. **財務數字 54/54 正確、錯誤 0**：5 家公司、各 6 個科目 × 2 年；取得率 54/58（93.1%）。已核准。
-2. **分析細項 29/29 有原文支持，且指標與口徑正確**：最終版本 Development 3 家、6 條主張。待核准。
-3. **引用 7/7 確實支持結論**：同時檢查出處存在與內容相符。最終版本 Development。待核准。
+2. **分析細項 29/29 有原文支持，且指標與口徑正確**：最終版本 Development 3 家、6 條主張。已核准。
+3. **引用 7/7 確實支持結論**：同時檢查出處存在與內容相符。最終版本 Development。已核准。
 4. **兩類錯誤歸因（會計口徑、指標錯置）改由固定規則否決**：最終版本 Development 錯誤授權 0；歷史上 Held-out 的 1 次錯誤保留揭露。
 5. **Development 敘事題有效回答 2/5 → 5/5**：沒有放寬證據標準；其中完整回答 3/5。附帶說明 Held-out 為 0/4。
 
 ## 附錄 B｜英文 CV 成果描述
 
 - Built an AI-assisted financial review agent that reads SEC 10-K filings and verifies every figure against the original iXBRL statements. In a 5-company end-to-end benchmark, 54 of 54 extracted values matched the human-verified answer key, with 0 wrong values; 54 of 58 target values were extracted.
-- Designed evidence controls that let the language model suggest evidence but let only deterministic rules authorize it. The rules check entity scope, accounting basis and financial metric. On the final development set, 29 of 29 atomic claims were source-supported on the required basis, with 0 false authorizations (small sample, pending human approval).
+- Designed evidence controls that let the language model suggest evidence but let only deterministic rules authorize it. The rules check entity scope, accounting basis and financial metric. On the final development set, 29 of 29 atomic claims were source-supported on the required basis, with 0 false authorizations (small sample; human-approved, not yet independently reviewed).
 - Ran a pre-registered held-out test on 2 unseen companies and disclosed weak results: 0 of 4 narrative answers and 1 accounting-basis error. I fixed that error class and a newly found metric-misattribution class with veto-only rules, keeping the original held-out result unchanged.
 
 ## 附錄 C｜約 60 秒英文面試介紹
@@ -284,4 +286,4 @@ On a five-company test, all 54 figures it extracted were correct. On the final d
 
 ---
 
-**資料來源**：[01 Scorecard](01-FINAL-SCORECARD.zh-TW.md)、[03 Before/After](03-BEFORE-AFTER.zh-TW.md)、[07 Known Limitations](07-KNOWN-LIMITATIONS.zh-TW.md)、[Exit Criteria](EXIT-CRITERIA.zh-TW.md)、[04-benchmark.json](04-benchmark.json)、[approved-scores.json](../experiments/scoring-framework/approved-scores.json)（已核准）、[mvp-final-scores.json](../experiments/scoring-framework/mvp-final-scores.json)（待核准）、[BC-61 E2E](../experiments/bc61-final-e2e/RESULTS.zh-TW.md)、[BC-62 MDLZ E2E](../experiments/bc62-mdlz-e2e-attempt2/RESULTS.zh-TW.md)。
+**資料來源**：[01 Scorecard](01-FINAL-SCORECARD.zh-TW.md)、[03 Before/After](03-BEFORE-AFTER.zh-TW.md)、[07 Known Limitations](07-KNOWN-LIMITATIONS.zh-TW.md)、[Exit Criteria](EXIT-CRITERIA.zh-TW.md)、[04-benchmark.json](04-benchmark.json)、[approved-scores.json](../experiments/scoring-framework/approved-scores.json)（已核准）、[mvp-final-scores.json](../experiments/scoring-framework/mvp-final-scores.json)（已核准，[核准紀錄](../experiments/scoring-framework/mvp-final-approval.json)、[人工覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)）、[BC-61 E2E](../experiments/bc61-final-e2e/RESULTS.zh-TW.md)、[BC-62 MDLZ E2E](../experiments/bc62-mdlz-e2e-attempt2/RESULTS.zh-TW.md)。

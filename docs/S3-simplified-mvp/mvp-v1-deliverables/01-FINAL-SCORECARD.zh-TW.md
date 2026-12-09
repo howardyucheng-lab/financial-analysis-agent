@@ -1,6 +1,6 @@
 # 01｜S3 MVP v1 Final Benchmark Scorecard
 
-最終 runtime `da2f8ed9…`（freeze commit `1ef25b0`）＝ `bb9bd377` 加上 BC-61（會計口徑否決）與 BC-62（財務指標否決）。2026-12-09。最終 runtime `da2f8ed9` 的評分為 **AI-assisted（Claude），待專案開發者核准**；Held-out 正式結果維持 `bb9bd377`（Human-approved），不因後續修正而改寫。所有數字都附分子、分母、runtime 與輸出位置，詳見 [04-benchmark.json](04-benchmark.json)。樣本小，每家公司只跑一次，**不代表系統整體準確率**。
+最終 runtime `da2f8ed9…`（freeze commit `1ef25b0`）＝ `bb9bd377` 加上 BC-61（會計口徑否決）與 BC-62（財務指標否決）。2026-12-09。最終 runtime `da2f8ed9` 的評分（含 E3 歷史評分）由 Claude 協助評分，經專案開發者以[人工覆核表](../experiments/scoring-framework/FINAL-REVIEW-SHEET.zh-TW.md)逐項確認，**Human-approved 2026-12-09**；尚未完成獨立覆核。Held-out 正式結果維持 `bb9bd377`（Human-approved），不因後續修正而改寫。所有數字都附分子、分母、runtime 與輸出位置，詳見 [04-benchmark.json](04-benchmark.json)。樣本小，每家公司只跑一次，**不代表系統整體準確率**。
 
 **結果組成**：MDLZ 在 `da2f8ed9` 上重跑；UNP、ORCL、SHW、VZ 沿用 `1c7a5f6b` 的輸出。兩版只差 BC-62 的否決，這四家的財報沒有因果引言，離線重播顯示授權不變。
 
