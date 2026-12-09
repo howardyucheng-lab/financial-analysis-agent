@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S3 Financial Analysis Workbench</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#1F4E79}a:hover{color:#123456}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{text-align:left;font-weight:600;color:#5A6472;font-size:12px;padding:8px 10px;border-bottom:1px solid #D9DDE3;background:#F8F9FB}
+.t td{padding:8px 10px;border-bottom:1px solid #EBEEF2;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:none}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+textarea,input[type=text],input[type=password]{font:inherit;font-size:13px;border:1px solid #C4CAD3;border-radius:4px;padding:8px;box-sizing:border-box;width:100%;background:#fff;color:#1B2430}
+</style>
+</helmet>
+<div style="min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#1B2430;font-size:14px;line-height:1.45">
+
+<header style="background:#1B2430;color:#fff;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+  <div style="display:flex;flex-direction:column">
+    <span style="font-weight:700;font-size:15px;letter-spacing:.2px">S3 Workbench</span>
+    <span style="font-size:11px;color:#AEB7C4">Financial Analysis · Evidence Review</span>
+  </div>
+  <div style="display:flex;flex-direction:column;padding-left:16px;border-left:1px solid #3A4554">
+    <span style="font-size:11px;color:#AEB7C4">Company</span>
+    <span style="font-weight:600">MDLZ · Mondelez International, Inc.</span>
+  </div>
+  <div style="display:flex;flex-direction:column">
+    <span style="font-size:11px;color:#AEB7C4">Periods</span>
+    <span class="mono" style="font-size:13px">FY2025 vs FY2024</span>
+  </div>
+  <div role="group" aria-label="Data source" style="display:flex;border:1px solid #4A5566;border-radius:5px;overflow:hidden;margin-left:auto">
+    <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+      <button type="button" onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end">
+    <span style="font-size:11px;color:#AEB7C4">Run status</span>
+    <span style="font-size:13px;font-weight:600">{{runStatus}}</span>
+  </div>
+</header>
+
+<div style="background:#FBF6EA;border-bottom:1px solid #E8D9B5;color:#5B4300;font-size:12.5px;padding:7px 24px">
+  Review aid only — figures and interpretations require analyst review. Screening signals select questions to investigate; they are not confirmed financial risks. No credit decision is made by this system.
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start">
+  <nav aria-label="Primary" style="flex:1 1 200px;max-width:220px;padding:20px 12px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+    <sc-for list="{{pages}}" as="p" hint-placeholder-count="4">
+      <button type="button" onClick="{{p.pick}}" style="{{p.style}}">
+        <span style="display:block;font-weight:600">{{p.label}}</span>
+        <span style="display:block;font-size:12px;color:#5A6472">{{p.sub}}</span>
+      </button>
+    </sc-for>
+    <div style="margin-top:24px;padding-top:12px;border-top:1px solid #D9DDE3">
+      <div style="font-size:11px;font-weight:600;color:#5A6472;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Prototype: screen state</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">
+        <sc-for list="{{previews}}" as="s" hint-placeholder-count="4">
+          <button type="button" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+      <p style="font-size:11.5px;color:#5A6472;margin:8px 0 0">Evidence Insufficient uses real data: open Q_NPM_001 or Q_NET_001 in Investigation.</p>
+    </div>
+  </nav>
+
+  <main style="flex:999 1 560px;min-width:0;padding:20px 24px 48px;box-sizing:border-box;max-width:1240px">
+
+  <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:24px">
+      <h1 style="font-size:18px;margin:0 0 4px">Live analysis in progress · MDLZ</h1>
+      <p style="margin:0 0 16px;color:#5A6472;font-size:13px">Step 6 of 9 · question_subgraph · Q_REV_001 · elapsed 41 s. Other pages stay usable; results appear when the run completes.</p>
+      <div style="height:6px;background:#E6E9EE;border-radius:3px;overflow:hidden;margin-bottom:16px"><div style="width:62%;height:100%;background:#1F4E79"></div></div>
+      <table class="t" style="max-width:640px">
+        <thead><tr><th scope="col" style="width:55%">Control</th><th scope="col" style="width:45%">Current</th></tr></thead>
+        <tbody>
+          <tr><td>This run — committed spend (hard cap)</td><td class="mono">USD 0.031 of 0.200</td></tr>
+          <tr><td>Today, all users (hard cap)</td><td class="mono">USD 0.142 of 1.000</td></tr>
+          <tr><td>SEC requests (≤ 5 per second, cached by filing)</td><td class="mono">4 (2 from cache)</td></tr>
+          <tr><td>Concurrent live runs</td><td class="mono">1 of 1 — new submissions refused</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <sc-for list="{{skeleton}}" as="k" hint-placeholder-count="3"><div style="flex:1;height:64px;background:#EEF0F3;border-radius:4px"></div></sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px dashed #C4CAD3;border-radius:6px;padding:40px;text-align:center">
+      <h1 style="font-size:18px;margin:0 0 6px">No analysis open</h1>
+      <p style="margin:0 auto 16px;color:#5A6472;max-width:520px">Open a saved Cached Demo run (no API calls, no cost) or start a controlled Live Analysis if your operator has enabled it.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button type="button" onClick="{{openDemo}}" style="background:#1F4E79;color:#fff;border:none;border-radius:4px;padding:10px 16px;min-height:44px">Open Cached Demo</button>
+        <button type="button" onClick="{{openReports}}" style="background:#fff;color:#1F4E79;border:1px solid #1F4E79;border-radius:4px;padding:10px 16px;min-height:44px">Browse analysis history</button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+    <section style="background:#fff;border:1px solid #D9B3B3;border-radius:6px;padding:24px">
+      <div style="font-size:11px;font-weight:700;color:#A33A3A;text-transform:uppercase;letter-spacing:.5px">Execution failed</div>
+      <h1 style="font-size:18px;margin:4px 0 8px">Live analysis stopped · MDLZ · budget stop</h1>
+      <p style="margin:0 0 12px;max-width:760px">The per-run hard cap would have been exceeded by the next model request (USD 0.071 committed; next request reserved USD 0.150). That request was not sent. Outputs for the 5 completed questions are kept; 2 questions are marked not run.</p>
+      <table class="t" style="max-width:760px">
+        <thead><tr><th scope="col" style="width:30%">Item</th><th scope="col" style="width:70%">Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Analysis status</td><td>Incomplete — not eligible for report approval</td></tr>
+          <tr><td>Kept outputs</td><td>report.md (marked Execution failed), 5 question records, workflow trace</td></tr>
+          <tr><td>Other failure types</td><td>SEC filing not found · ticker ambiguous · runtime fingerprint mismatch (Live disabled) · model or network error</td></tr>
+          <tr><td>Audit Trail</td><td>run.failed recorded with run ID, reason and runtime fingerprint 382dd147</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <button type="button" onClick="{{openReports}}" style="background:#1F4E79;color:#fff;border:none;border-radius:4px;padding:10px 16px;min-height:44px">View partial outputs</button>
+        <button type="button" onClick="{{openDemo}}" style="background:#fff;color:#1F4E79;border:1px solid #1F4E79;border-radius:4px;padding:10px 16px;min-height:44px">Back to Overview</button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{showOverview}}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
+        <div>
+          <h1 style="font-size:22px;margin:0">Overview</h1>
+          <p style="margin:2px 0 0;color:#5A6472;font-size:13px">Filing, key figures, screening signals and run status.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px">
+          <span style="background:#E8EFF6;color:#1F4E79;padding:3px 8px;border-radius:3px;font-weight:600">DATA · verified figures</span>
+          <span style="background:#EFECF6;color:#4E3F7E;padding:3px 8px;border-radius:3px;font-weight:600">AI · model analysis</span>
+          <span style="background:#E6F1EC;color:#255C49;padding:3px 8px;border-radius:3px;font-weight:600">HUMAN · reviewer decision</span>
+        </div>
+      </div>
+
+      <sc-if value="{{isLive}}" hint-placeholder-val="{{ false }}">
+        <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:20px">
+          <h2 style="font-size:15px;margin:0 0 4px">Live Analysis · controlled</h2>
+          <p style="margin:0 0 14px;font-size:13px;color:#5A6472">Enabled by the operator only. Each run calls paid model APIs and SEC EDGAR. This prototype makes no calls.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:20px">
+            <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:12px;font-weight:600">Ticker<div style="margin-top:4px;border:1px solid #C4CAD3;border-radius:4px;padding:8px;background:#F8F9FB;font-weight:400;font-size:13px">MDLZ</div></div>
+              <div style="font-size:12px;font-weight:600">Questions<div style="margin-top:4px;border:1px solid #C4CAD3;border-radius:4px;padding:8px;background:#F8F9FB;font-weight:400;font-size:13px">Automatic (signal-based selection)</div></div>
+              <label style="font-size:12px;font-weight:600">Operator access code<input type="password" placeholder="Required for live runs" style="margin-top:4px"></label>
+              <button type="button" disabled style="background:#9AA6B5;color:#fff;border:none;border-radius:4px;padding:10px 16px;min-height:44px;align-self:flex-start">Start live analysis</button>
+              <span style="font-size:12px;color:#5A6472">Disabled in this prototype. In V1 it is also disabled while any live run is active, and an identical submission within 10 minutes is refused.</span>
+            </div>
+            <div style="flex:1 1 320px">
+              <table class="t">
+                <thead><tr><th scope="col" style="width:40%">Budget control</th><th scope="col" style="width:38%">Kind</th><th scope="col" style="width:22%">Value</th></tr></thead>
+                <tbody>
+                  <tr><td>Per-run cap</td><td><strong>Hard cap</strong> — a request that would exceed it is not sent</td><td class="mono">USD 0.20</td></tr>
+                  <tr><td>Daily cap, all users</td><td><strong>Hard cap</strong></td><td class="mono">USD 1.00</td></tr>
+                  <tr><td>Remaining today</td><td>From the ledger</td><td class="mono">USD 0.858</td></tr>
+                  <tr><td>Expected cost, MDLZ</td><td>Estimate from saved runs</td><td class="mono">USD 0.09–0.11</td></tr>
+                  <tr><td>Pre-run check</td><td>Estimate control</td><td>Start only if remaining today ≥ per-run cap</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </sc-if>
+
+      <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:24px">
+        <div style="flex:2 1 360px">
+          <div style="font-size:11px;font-weight:700;color:#1F4E79;letter-spacing:.5px">FILING · DATA</div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:8px;font-size:13px">
+            <div><div style="color:#5A6472;font-size:12px">Form / Accession</div><div class="mono">10-K · {{filing.accession}}</div></div>
+            <div><div style="color:#5A6472;font-size:12px">Filed</div><div class="mono">{{filing.filing_date}}</div></div>
+            <div><div style="color:#5A6472;font-size:12px">Target period</div><div class="mono">FY{{fiscal.target.fy}} · ended {{fiscal.target.end}}</div></div>
+            <div><div style="color:#5A6472;font-size:12px">Comparison period</div><div class="mono">FY{{fiscal.prior.fy}} · ended {{fiscal.prior.end}}</div></div>
+          </div>
+          <a href="{{filing.source_url}}" style="font-size:13px;display:inline-block;margin-top:8px">Open filing on SEC EDGAR ↗</a>
+        </div>
+        <div style="flex:1 1 260px;border-left:1px solid #EBEEF2;padding-left:20px">
+          <div style="font-size:11px;font-weight:700;color:#5A6472;letter-spacing:.5px">RESULT PROVENANCE</div>
+          <p style="margin:8px 0 4px;font-size:13px"><strong>Cached Demo</strong> · Development set</p>
+          <p style="margin:0;font-size:12.5px;color:#5A6472">Produced by runtime <span class="mono">da2f8ed9</span> (Final Composite Evaluation). Released runtime <span class="mono">382dd147</span> reproduces it in offline replay. Viewing makes no API calls.</p>
+        </div>
+      </section>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <section style="flex:1 1 420px;background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+          <h2 style="font-size:15px;margin:0">Key figures</h2>
+          <p style="margin:2px 0 10px;font-size:12px;color:#5A6472">USD million unless noted · SEC XBRL facts verified against the filing</p>
+          <table class="t">
+            <thead><tr><th scope="col" style="width:40%">Metric</th><th scope="col" style="width:20%;text-align:right">FY2024</th><th scope="col" style="width:20%;text-align:right">FY2025</th><th scope="col" style="width:20%;text-align:right">Change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style="font-weight:500">Revenue</th><td class="mono" style="text-align:right">36,441</td><td class="mono" style="text-align:right">38,537</td><td class="mono" style="text-align:right">+5.8%</td></tr>
+              <tr><th scope="row" style="font-weight:500">Operating income</th><td class="mono" style="text-align:right">6,345</td><td class="mono" style="text-align:right">3,548</td><td class="mono" style="text-align:right">−44.1%</td></tr>
+              <tr><th scope="row" style="font-weight:500">Net income</th><td class="mono" style="text-align:right">4,611</td><td class="mono" style="text-align:right">2,451</td><td class="mono" style="text-align:right">−46.8%</td></tr>
+              <tr><th scope="row" style="font-weight:500">Operating margin</th><td class="mono" style="text-align:right">17.4%</td><td class="mono" style="text-align:right">9.2%</td><td class="mono" style="text-align:right">−8.2 pp</td></tr>
+              <tr><th scope="row" style="font-weight:500">Net margin</th><td class="mono" style="text-align:right">12.7%</td><td class="mono" style="text-align:right">6.4%</td><td class="mono" style="text-align:right">−6.3 pp</td></tr>
+              <tr><th scope="row" style="font-weight:500">Operating cash flow</th><td class="mono" style="text-align:right">4,910</td><td class="mono" style="text-align:right">4,514</td><td class="mono" style="text-align:right">−8.1%</td></tr>
+              <tr><th scope="row" style="font-weight:500">Current ratio (x)</th><td class="mono" style="text-align:right">0.68</td><td class="mono" style="text-align:right">0.59</td><td class="mono" style="text-align:right">−0.09</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section style="flex:1 1 320px;background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+          <h2 style="font-size:15px;margin:0">Run status</h2>
+          <table class="t" style="margin-top:10px">
+            <thead><tr><th scope="col" style="width:45%">Stage</th><th scope="col" style="width:55%">Status</th></tr></thead>
+            <tbody>
+              <tr><td>AI analysis</td><td><strong style="color:#255C49">Complete</strong> · 7 of 7 questions</td></tr>
+              <tr><td>Model calls · cost · time</td><td class="mono">23 · USD 0.087 · 85 s</td></tr>
+              <tr><td>Human review</td><td>{{reviewProgress}}</td></tr>
+              <tr><td>Report approval</td><td>{{reportStatusText}}</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:12px;color:#5A6472;margin-top:10px">Pipeline: SEC acquisition → financial validation → signal screening → question selection → document index → 7 question subgraphs → report composer</div>
+        </section>
+      </div>
+
+      <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline">
+          <h2 style="font-size:15px;margin:0">Screening signals</h2>
+          <span style="font-size:12px;color:#5A6472">{{counts.triggered}} flagged for investigation · {{counts.not_triggered}} not flagged · {{counts.unavailable}} not computable</span>
+        </div>
+        <p style="margin:2px 0 10px;font-size:12px;color:#5A6472">Rule-based screens on verified figures. A flag means "investigate", not "risk confirmed".</p>
+        <div style="overflow-x:auto">
+        <table class="t">
+          <thead><tr><th scope="col" style="width:30%">Signal</th><th scope="col" style="width:26%">Rule</th><th scope="col" style="width:26%">Observed</th><th scope="col" style="width:18%">Result</th></tr></thead>
+          <tbody>
+            <sc-for list="{{signals}}" as="s" hint-placeholder-count="13">
+              <tr><td class="mono" style="font-size:12px">{{s.name}}</td><td style="font-size:12px;color:#5A6472">{{s.rule}}</td><td class="mono" style="font-size:12px">{{s.value}}</td><td><span style="{{s.chipStyle}}">{{s.chip}}</span></td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showInvestigation}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <h1 style="font-size:22px;margin:0">Investigation</h1>
+        <p style="margin:2px 0 0;color:#5A6472;font-size:13px">Each question was selected by a flagged signal. AI answers cite filing passages; unauthorized candidates are kept apart.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <div style="flex:1 1 250px;max-width:300px;background:#fff;border:1px solid #D9DDE3;border-radius:6px;overflow:hidden">
+          <sc-for list="{{qlist}}" as="q" hint-placeholder-count="7">
+            <button type="button" onClick="{{q.pick}}" style="{{q.rowStyle}}">
+              <span style="display:flex;justify-content:space-between;gap:6px"><span class="mono" style="font-size:12px;font-weight:500">{{q.id}}</span><span style="{{q.chipStyle}}">{{q.statusLabel}}</span></span>
+              <span style="display:block;font-size:12.5px;margin-top:2px">{{q.short}}</span>
+              <span style="display:block;font-size:11.5px;color:#5A6472;margin-top:2px">Review: {{q.decisionLabel}}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+            <div class="mono" style="font-size:12px;color:#5A6472">{{cur.id}}</div>
+            <h2 style="font-size:17px;margin:2px 0 8px">{{cur.q}}</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px">
+              <span>Selected because <span class="mono" style="background:#F1F3F6;padding:2px 6px;border-radius:3px;font-size:12px">{{cur.signalText}}</span> was flagged</span>
+              <span>AI answer: <span style="{{cur.chipStyle}}">{{cur.statusLabel}}</span></span>
+              <span>Human review: <strong>{{cur.decisionLabel}}</strong></span>
+            </div>
+            <table class="t" style="margin-top:12px">
+              <thead><tr><th scope="col" style="width:8%">Req.</th><th scope="col" style="width:72%">Requirement</th><th scope="col" style="width:20%">AI evaluation</th></tr></thead>
+              <tbody>
+                <sc-for list="{{cur.reqs}}" as="r" hint-placeholder-count="2">
+                  <tr><td class="mono">{{r.id}}</td><td>{{r.desc}}</td><td>{{r.status}}</td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </section>
+
+          <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+            <div style="font-size:11px;font-weight:700;color:#1F4E79;letter-spacing:.5px">DATA · VERIFIED FINANCIAL FIGURES</div>
+            <div style="overflow-x:auto;margin-top:8px">
+            <table class="t">
+              <thead><tr><th scope="col" style="width:42%">Item</th><th scope="col" style="width:22%">Period</th><th scope="col" style="width:24%;text-align:right">Value</th><th scope="col" style="width:12%">Source</th></tr></thead>
+              <tbody>
+                <sc-for list="{{cur.findings}}" as="f" hint-placeholder-count="4">
+                  <tr><td>{{f.label}}</td><td class="mono" style="font-size:12px">{{f.period}}</td><td class="mono" style="text-align:right">{{f.value}}</td><td><a href="{{f.src}}">iXBRL ↗</a></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+            <div style="font-size:11px;font-weight:700;color:#4E3F7E;letter-spacing:.5px">AI · AUTHORIZED EXPLANATIONS</div>
+            <sc-if value="{{cur.hasExplanations}}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{cur.explanations}}" as="e" hint-placeholder-count="1">
+                <div style="margin-top:10px;padding:10px 12px;background:#F7F6FB;border-radius:4px">
+                  <p style="margin:0 0 6px">{{e.claim}}</p>
+                  <a href="{{e.url}}" class="mono" style="font-size:12px">Cited passage {{e.short}} ↗</a>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{cur.insufficient}}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:10px;padding:12px;border:1px solid #D9DDE3;border-radius:4px;background:#F8F9FB">
+                <div style="font-weight:600">Evidence insufficient — no authorized explanation</div>
+                <p style="margin:4px 0 0;font-size:13px;color:#3A4554">The filing passages retrieved did not establish management's explanation for this question. This describes the available evidence; it is not a system error and not a finding that no explanation exists.</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{cur.objectiveOnly}}" hint-placeholder-val="{{ false }}">
+              <p style="margin:10px 0 0;font-size:13px;color:#3A4554">Objective table question — answered from the verified figures above; no narrative explanation is required.</p>
+            </sc-if>
+          </section>
+
+          <sc-if value="{{cur.hasPending}}" hint-placeholder-val="{{ true }}">
+            <section style="background:#fff;border:1px solid #E8D9B5;border-radius:6px;padding:16px 20px">
+              <div style="font-size:11px;font-weight:700;color:#7A4A00;letter-spacing:.5px">CANDIDATE EVIDENCE · NOT AUTHORIZED</div>
+              <p style="margin:4px 0 0;font-size:12.5px;color:#5B4300">Not a supported conclusion. The model rated these passages relevant, but the authorization checks did not confirm them for this question's metric, scope or period. Shown for analyst follow-up.</p>
+              <sc-for list="{{cur.pending}}" as="c" hint-placeholder-count="2">
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F0E6CF">
+                  <div style="font-size:12px;color:#5A6472">{{c.section}} · <span class="mono">{{c.short}}</span></div>
+                  <blockquote style="margin:4px 0;font-size:13px;color:#3A4554">“{{c.quote}}”</blockquote>
+                  <div style="font-size:12px;color:#5A6472">Model judgments: {{c.rolesText}}</div>
+                </div>
+              </sc-for>
+            </section>
+          </sc-if>
+
+          <sc-if value="{{cur.hasContext}}" hint-placeholder-val="{{ false }}">
+            <details style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:12px 20px">
+              <summary style="cursor:pointer;font-weight:600;font-size:13px">Context leads ({{cur.contextCount}}) — background only</summary>
+              <sc-for list="{{cur.context}}" as="c" hint-placeholder-count="1">
+                <div style="margin-top:8px;font-size:12.5px"><span style="color:#5A6472">{{c.section}}</span> — “{{c.quote}}”</div>
+              </sc-for>
+            </details>
+          </sc-if>
+
+          <sc-if value="{{cur.hasGaps}}" hint-placeholder-val="{{ false }}">
+            <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+              <div style="font-size:11px;font-weight:700;color:#5A6472;letter-spacing:.5px">GAPS &amp; FOLLOW-UP</div>
+              <ul style="margin:6px 0 0;padding-left:18px;font-size:13px">
+                <sc-for list="{{cur.gaps}}" as="g" hint-placeholder-count="1"><li>{{g.text}}</li></sc-for>
+              </ul>
+            </section>
+          </sc-if>
+
+          <div style="display:flex;justify-content:flex-end">
+            <button type="button" onClick="{{reviewThis}}" style="background:#1F4E79;color:#fff;border:none;border-radius:4px;padding:10px 16px;min-height:44px">Review this question →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showReview}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <h1 style="font-size:22px;margin:0">Review Center</h1>
+        <p style="margin:2px 0 0;color:#5A6472;font-size:13px">Decide each question, then decide the report. Decisions are stored separately and never change the AI output.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <section style="flex:1 1 420px;background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+          <h2 style="font-size:15px;margin:0 0 8px">Review queue</h2>
+          <div style="overflow-x:auto">
+          <table class="t">
+            <thead><tr><th scope="col" style="width:22%">Question</th><th scope="col" style="width:30%">AI answer</th><th scope="col" style="width:28%">Decision</th><th scope="col" style="width:20%">Reviewer</th></tr></thead>
+            <tbody>
+              <sc-for list="{{qlist}}" as="q" hint-placeholder-count="7">
+                <tr style="{{q.trStyle}}"><td><button type="button" onClick="{{q.pick}}" class="mono" style="background:none;border:none;padding:0;color:#1F4E79;text-decoration:underline;font-size:12px;min-height:28px">{{q.id}}</button></td><td><span style="{{q.chipStyle}}">{{q.statusLabel}}</span></td><td><span style="{{q.decStyle}}">{{q.decisionLabel}}</span></td><td style="font-size:12px">{{q.reviewer}}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+          </div>
+        </section>
+
+        <section style="flex:1 1 360px;background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+          <div style="font-size:11px;font-weight:700;color:#255C49;letter-spacing:.5px">HUMAN · QUESTION DECISION</div>
+          <h2 style="font-size:15px;margin:4px 0 2px"><span class="mono">{{cur.id}}</span> · {{cur.short}}</h2>
+          <p style="margin:0 0 10px;font-size:12.5px;color:#5A6472">AI answer: {{cur.statusLabel}} · {{cur.explanationCount}} authorized explanation(s) · {{cur.pendingCount}} unauthorized candidate(s) · <button type="button" onClick="{{openInvestigation}}" style="background:none;border:none;padding:0;color:#1F4E79;text-decoration:underline;font-size:12.5px">Open evidence</button></p>
+          <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+            <legend style="font-size:12px;font-weight:600;margin-bottom:4px">Decision</legend>
+            <sc-for list="{{decisionOptions}}" as="o" hint-placeholder-count="3">
+              <label style="{{o.style}}"><input type="radio" name="decision" checked="{{o.checked}}" onChange="{{o.pick}}"> <span><strong>{{o.label}}</strong><span style="display:block;font-size:12px;color:#5A6472">{{o.help}}</span></span></label>
+            </sc-for>
+          </fieldset>
+          <label style="display:block;font-size:12px;font-weight:600;margin-top:10px">Reviewer notes {{noteHint}}
+            <textarea rows="3" value="{{draftNote}}" onChange="{{onNote}}" placeholder="What you checked, what is missing, what to investigate next" style="margin-top:4px"></textarea>
+          </label>
+          <label style="display:block;font-size:12px;font-weight:600;margin-top:10px">Reviewer (self-declared — identity not verified)
+            <input type="text" value="{{reviewer}}" onChange="{{onReviewer}}" placeholder="Your name" style="margin-top:4px">
+          </label>
+          <sc-if value="{{hasFormError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="color:#A33A3A;font-size:12.5px;margin:8px 0 0">{{formError}}</p></sc-if>
+          <button type="button" onClick="{{saveDecision}}" style="margin-top:12px;background:#255C49;color:#fff;border:none;border-radius:4px;padding:10px 16px;min-height:44px">Save decision</button>
+          <p style="font-size:11.5px;color:#5A6472;margin:8px 0 0">Saved to persistent review storage and the Audit Trail. A later decision supersedes an earlier one; neither is deleted.</p>
+        </section>
+      </div>
+
+      <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+        <h2 style="font-size:15px;margin:0 0 4px">Report Approval Gate</h2>
+        <p style="margin:0 0 10px;font-size:12.5px;color:#5A6472">Report-level decision for MDLZ · run demo-mdlz-da2f8ed9. Approve needs every question approved; Reject or Further Investigation needs every question decided.</p>
+        <ul style="list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:4px;font-size:13px">
+          <sc-for list="{{gate}}" as="g" hint-placeholder-count="4">
+            <li style="display:flex;gap:8px"><span style="{{g.markStyle}}">{{g.mark}}</span><span>{{g.text}}</span></li>
+          </sc-for>
+        </ul>
+        <label style="display:flex;gap:8px;font-size:13px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" checked="{{ack}}" onChange="{{toggleAck}}" style="margin-top:3px"> <span>I confirm this records a human review of the AI output. It does not certify the analysis as correct and is not a credit decision.</span></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" onClick="{{approveReport}}" disabled="{{approveDisabled}}" style="{{approveStyle}}">Approve report</button>
+          <button type="button" onClick="{{rejectReport}}" disabled="{{otherDisabled}}" style="{{otherStyle}}">Reject report</button>
+          <button type="button" onClick="{{fiReport}}" disabled="{{otherDisabled}}" style="{{otherStyle}}">Further investigation required</button>
+        </div>
+        <p style="margin:10px 0 0;font-size:13px"><strong>Report status:</strong> {{reportStatusText}}</p>
+      </section>
+
+      <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline">
+          <h2 style="font-size:15px;margin:0">Audit Trail</h2>
+          <span style="font-size:12px;color:#5A6472">Append-only · hash-chained · run demo-mdlz-da2f8ed9 · runtime fingerprint 382dd147</span>
+        </div>
+        <div style="overflow-x:auto;margin-top:8px">
+        <table class="t">
+          <thead><tr><th scope="col" style="width:15%">Time (UTC)</th><th scope="col" style="width:21%">Event</th><th scope="col" style="width:12%">Question</th><th scope="col" style="width:18%">Decision</th><th scope="col" style="width:16%">Reviewer</th><th scope="col" style="width:18%">Hash</th></tr></thead>
+          <tbody>
+            <sc-for list="{{audit}}" as="a" hint-placeholder-count="3">
+              <tr><td class="mono" style="font-size:12px">{{a.ts}}</td><td class="mono" style="font-size:12px">{{a.event}}</td><td class="mono" style="font-size:12px">{{a.q}}</td><td style="font-size:12px">{{a.decision}}</td><td style="font-size:12px">{{a.reviewer}}</td><td class="mono" style="font-size:11px;color:#5A6472">{{a.hash}}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showReports}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <h1 style="font-size:22px;margin:0">Reports</h1>
+        <p style="margin:2px 0 0;color:#5A6472;font-size:13px">Full report, completion status, history and downloads.</p>
+      </div>
+      <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+        <h2 style="font-size:15px;margin:0 0 10px">MDLZ · FY2025 vs FY2024 · demo-mdlz-da2f8ed9</h2>
+        <table class="t" style="max-width:820px">
+          <thead><tr><th scope="col" style="width:28%">Completion</th><th scope="col" style="width:24%">Status</th><th scope="col" style="width:48%">Detail</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AI analysis</strong></td><td><span style="background:#EFECF6;color:#4E3F7E;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:600">Complete</span></td><td style="font-size:12.5px">7 questions · runtime da2f8ed9 · output unchanged since generation</td></tr>
+            <tr><td><strong>Human approval</strong></td><td><span style="{{reportChipStyle}}">{{reportChip}}</span></td><td style="font-size:12.5px">{{reportStatusText}}</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" onClick="{{download}}" style="background:#fff;color:#1F4E79;border:1px solid #1F4E79;border-radius:4px;padding:10px 14px;min-height:44px">Markdown report{{mdSuffix}}</button>
+          <button type="button" onClick="{{download}}" style="background:#fff;color:#1F4E79;border:1px solid #1F4E79;border-radius:4px;padding:10px 14px;min-height:44px">AI output (JSON, unchanged)</button>
+          <button type="button" onClick="{{download}}" disabled="{{pkgDisabled}}" style="{{pkgStyle}}">Review package (.zip)</button>
+        </div>
+        <p style="font-size:12px;color:#5A6472;margin:8px 0 0">{{downloadNote}}</p>
+      </section>
+
+      <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+        <h2 style="font-size:15px;margin:0 0 2px">Report contents</h2>
+        <p style="margin:0 0 10px;font-size:12px;color:#5A6472">Each question shows the AI answer status and, separately, the human decision. The full report expands each question as in Investigation.</p>
+        <sc-for list="{{qlist}}" as="q" hint-placeholder-count="3">
+          <div style="padding:8px 0;border-top:1px solid #EBEEF2;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline">
+            <span class="mono" style="font-size:12px;width:84px">{{q.id}}</span>
+            <span style="flex:1 1 300px">{{q.q}}</span>
+            <span style="{{q.chipStyle}}">AI: {{q.statusLabel}}</span>
+            <span style="{{q.decStyle}}">Human: {{q.decisionLabel}}</span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
+        <h2 style="font-size:15px;margin:0 0 2px">Analysis history</h2>
+        <p style="margin:0 0 10px;font-size:12px;color:#5A6472">Held-out results are labelled by runtime version. A post-fix rerun never replaces the original official Held-out result.</p>
+        <div style="overflow-x:auto">
+        <table class="t">
+          <thead><tr><th scope="col" style="width:20%">Run</th><th scope="col" style="width:9%">Company</th><th scope="col" style="width:11%">Runtime</th><th scope="col" style="width:32%">Role</th><th scope="col" style="width:12%">AI analysis</th><th scope="col" style="width:16%">Human review</th></tr></thead>
+          <tbody>
+            <tr><td class="mono" style="font-size:12px">demo-mdlz-da2f8ed9</td><td>MDLZ</td><td class="mono">da2f8ed9</td><td>Development · Final Composite Evaluation</td><td>Complete</td><td>{{reportChip}}</td></tr>
+            <tr><td class="mono" style="font-size:12px">demo-unp-1c7a5f6b</td><td>UNP</td><td class="mono">1c7a5f6b</td><td>Development · Final Composite Evaluation</td><td>Complete</td><td>Not started</td></tr>
+            <tr><td class="mono" style="font-size:12px">demo-orcl-1c7a5f6b</td><td>ORCL</td><td class="mono">1c7a5f6b</td><td>Development · Final Composite Evaluation</td><td>Complete</td><td>Not started</td></tr>
+            <tr><td class="mono" style="font-size:12px">demo-shw-bb9bd377</td><td>SHW</td><td class="mono">bb9bd377</td><td><strong>Held-out · original official result</strong></td><td>Complete</td><td>Not started</td></tr>
+            <tr><td class="mono" style="font-size:12px">demo-vz-bb9bd377</td><td>VZ</td><td class="mono">bb9bd377</td><td><strong>Held-out · original official result</strong></td><td>Complete</td><td>Not started</td></tr>
+            <tr><td class="mono" style="font-size:12px">demo-shw-1c7a5f6b</td><td>SHW</td><td class="mono">1c7a5f6b</td><td>Held-out company · post-fix rerun — not the official Held-out result</td><td>Complete</td><td>Not started</td></tr>
+            <tr><td class="mono" style="font-size:12px">demo-vz-1c7a5f6b</td><td>VZ</td><td class="mono">1c7a5f6b</td><td>Held-out company · post-fix rerun — not the official Held-out result</td><td>Complete</td><td>Not started</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:#5A6472">Official Held-out result (bb9bd377): 0 of 4 effective answers, 1 false authorization — kept on record.</p>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="margin-top:16px;background:#1B2430;color:#fff;padding:10px 14px;border-radius:4px;font-size:13px">{{toast}}</div>
+  </sc-if>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startPage":{"editor":"enum","options":["overview","investigation","review","reports"],"default":"overview"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { page: null, mode: 'demo', preview: 'normal', sel: 'Q_OPI_001', draftDecision: null, draftNote: '', reviewer: '', decisions: {}, report: null, ack: false, formError: '', toast: '', audit: [
+      { ts: 'saved run', event: 'run.created', q: '—', decision: '—', reviewer: 'system', hash: 'a41c…e07' },
+      { ts: 'saved run', event: 'analysis.completed', q: '—', decision: 'AI: 7 of 7 complete', reviewer: 'system', hash: '9f02…3bd' },
+      { ts: 'session', event: 'report.opened', q: '—', decision: '—', reviewer: '(not set)', hash: '61d8…a90' }
+    ] };
+  }
+  now() { return new Date().toISOString().slice(0, 16).replace('T', ' '); }
+  hash() { return Math.random().toString(16).slice(2, 6) + '…' + Math.random().toString(16).slice(2, 5); }
+  log(e) { this.setState((s) => ({ audit: [...s.audit, { ts: this.now(), hash: this.hash(), q: '—', decision: '—', reviewer: s.reviewer || '(not set)', ...e }] })); }
+  renderVals() {
+    const D = DATA;
+    const s = this.state;
+    const page = s.page || this.props.startPage || 'overview';
+    const chip = (bg, fg) => `background:${bg};color:${fg};padding:2px 7px;border-radius:3px;font-size:11.5px;font-weight:600;white-space:nowrap`;
+    const STATUS = { 'Answered': ['Answered', chip('#E3F0EA', '#255C49')], 'Partially Answered': ['Partially answered', chip('#FBF1E2', '#7A4A00')], 'Insufficient Evidence': ['Evidence insufficient', chip('#ECEEF1', '#3A4554')], 'Pending Financial Scope Verification': ['Scope pending', chip('#FBF1E2', '#7A4A00')], 'Partial Reconciliation': ['Partial reconciliation', chip('#FBF1E2', '#7A4A00')], 'Undetermined': ['Undetermined', chip('#F6E3E3', '#A33A3A')] };
+    const DEC = { approve: ['Approved', chip('#E3F0EA', '#255C49')], reject: ['Rejected', chip('#F6E3E3', '#A33A3A')], further: ['Further investigation', chip('#FBF1E2', '#7A4A00')] };
+    const SHORT = { Q_OPM_001: 'Operating margin change', Q_NPM_001: 'Net margin change', Q_REV_001: 'Revenue change', Q_OPI_001: 'Operating income change', Q_NET_001: 'Net income change', Q_CA_001: 'Current assets components', Q_CL_001: 'Current liabilities components' };
+    const qlist = D.questions.map((q) => {
+      const d = s.decisions[q.id];
+      const st = STATUS[q.status] || [q.status, chip('#ECEEF1', '#3A4554')];
+      const dec = d ? DEC[d.decision] : ['Not reviewed', chip('#F1F3F6', '#5A6472')];
+      const active = q.id === s.sel;
+      return { ...q, short: SHORT[q.id] || q.id, signalText: q.signals.join(', '), statusLabel: st[0], chipStyle: st[1], decisionLabel: dec[0], decStyle: dec[1], reviewer: d ? d.reviewer : '—',
+        pick: () => this.setState({ sel: q.id, draftDecision: d ? d.decision : null, draftNote: d ? d.note : '', formError: '' }),
+        rowStyle: `display:block;width:100%;text-align:left;border:none;border-bottom:1px solid #EBEEF2;padding:10px 12px;background:${active ? '#EEF3F8' : '#fff'};box-shadow:${active ? 'inset 3px 0 0 #1F4E79' : 'none'}`,
+        trStyle: active ? 'background:#EEF3F8' : '' };
+    });
+    const c = qlist.find((q) => q.id === s.sel);
+    const pending = c.cards.filter((x) => x.state === 'Pending Review').map((x) => ({ ...x, short: x.id.split('-').pop(), rolesText: x.roles.join(' · ') }));
+    const context = c.cards.filter((x) => x.state === 'Context Only').map((x) => ({ ...x, quote: x.quote.slice(0, 200) + '…' }));
+    const objective = c.reqs.length > 0 && c.reqs.every((r) => r.status === 'supported') && !c.explanations.length;
+    const cur = { ...c, explanations: c.explanations.map((e) => ({ ...e, short: e.src.split('-').pop() })),
+      hasExplanations: c.explanations.length > 0, insufficient: !c.explanations.length && !objective, objectiveOnly: objective,
+      pending, hasPending: pending.length > 0, pendingCount: pending.length, explanationCount: c.explanations.length,
+      context, hasContext: context.length > 0, contextCount: context.length,
+      gaps: c.gaps.map((g) => ({ text: g })), hasGaps: c.gaps.length > 0 };
+    const decided = Object.keys(s.decisions).length;
+    const total = D.questions.length;
+    const allApproved = decided === total && Object.values(s.decisions).every((d) => d.decision === 'approve');
+    const notesOk = Object.values(s.decisions).every((d) => d.decision === 'approve' || d.note);
+    const gateRows = [
+      [decided === total, `Every question has a decision (${decided} of ${total})`],
+      [notesOk, 'Every Reject / Further Investigation decision has notes'],
+      [!!s.reviewer.trim(), 'Reviewer name entered (self-declared, not verified)'],
+      [s.ack, 'Reviewer confirmation checked']
+    ];
+    const gateOk = gateRows.every((g) => g[0]);
+    const btn = (on, bg) => `background:${on ? bg : '#C9CFD8'};color:#fff;border:none;border-radius:4px;padding:10px 16px;min-height:44px`;
+    const REP = { approved: 'Approved', rejected: 'Rejected', further: 'Further investigation required' };
+    const reportStatusText = s.report ? `${REP[s.report.decision]} by ${s.report.reviewer} (self-declared) at ${s.report.ts} UTC` : (decided ? `In review — ${decided} of ${total} questions decided` : 'Not started');
+    const reportChip = s.report ? REP[s.report.decision] : (decided ? 'In review' : 'Not started');
+    const reportChipStyle = s.report && s.report.decision === 'approved' ? chip('#E3F0EA', '#255C49') : s.report ? chip('#FBF1E2', '#7A4A00') : chip('#F1F3F6', '#5A6472');
+    const reportAct = (decision) => () => {
+      this.setState({ report: { decision, reviewer: s.reviewer.trim(), ts: this.now() }, toast: `Report decision recorded: ${REP[decision]}` });
+      this.log({ event: 'report.' + decision, decision: REP[decision] });
+    };
+    const opts = [['approve', 'Approve', 'The AI answer and its cited evidence are acceptable for this question'], ['reject', 'Reject', 'The AI answer is not acceptable — say why in the notes'], ['further', 'Further Investigation Required', 'More evidence or follow-up is needed — describe next steps']];
+    const needNote = !!s.draftDecision && s.draftDecision !== 'approve';
+    const nav = [['overview', 'Overview', 'Filing, figures, signals'], ['investigation', 'Investigation', 'Questions and evidence'], ['review', 'Review Center', `${decided} of ${total} decided`], ['reports', 'Reports', 'Status, history, downloads']];
+    const preview = s.preview;
+    const normal = preview === 'normal';
+    return {
+      filing: D.filing, fiscal: D.fiscal, counts: D.counts,
+      modes: [['demo', 'Cached Demo'], ['live', 'Live Analysis']].map(([k, l]) => ({ label: l, pick: () => this.setState({ mode: k, page: 'overview', preview: 'normal' }), style: `border:none;padding:8px 14px;min-height:36px;font-size:13px;background:${s.mode === k ? '#fff' : 'transparent'};color:${s.mode === k ? '#1B2430' : '#D5DBE3'};font-weight:${s.mode === k ? 600 : 400}` })),
+      runStatus: preview === 'loading' ? 'Running · 62%' : preview === 'error' ? 'Failed · budget stop' : preview === 'empty' ? 'No analysis open' : (s.mode === 'live' ? 'Live idle · cached result shown' : 'AI complete · review ' + reportChip.toLowerCase()),
+      pages: nav.map(([k, l, sub]) => ({ label: l, sub, pick: () => this.setState({ page: k, preview: 'normal', toast: '' }), style: `text-align:left;border:none;border-radius:4px;padding:8px 10px;min-height:44px;background:${page === k && normal ? '#E3E8EF' : 'transparent'};color:#1B2430` })),
+      previews: [['normal', 'Normal'], ['loading', 'Loading'], ['empty', 'Empty'], ['error', 'Error']].map(([k, l]) => ({ label: l, pick: () => this.setState({ preview: k }), style: `border:1px solid ${preview === k ? '#1F4E79' : '#C4CAD3'};background:${preview === k ? '#1F4E79' : '#fff'};color:${preview === k ? '#fff' : '#1B2430'};border-radius:3px;padding:4px 8px;font-size:12px;min-height:32px` })),
+      isLoading: preview === 'loading', isEmpty: preview === 'empty', isError: preview === 'error',
+      showOverview: normal && page === 'overview', showInvestigation: normal && page === 'investigation', showReview: normal && page === 'review', showReports: normal && page === 'reports',
+      isLive: s.mode === 'live', skeleton: [1, 2, 3],
+      openDemo: () => this.setState({ preview: 'normal', page: 'overview', mode: 'demo' }),
+      openReports: () => this.setState({ preview: 'normal', page: 'reports' }),
+      openInvestigation: () => this.setState({ page: 'investigation' }),
+      reviewThis: () => this.setState({ page: 'review' }),
+      signals: D.signals.map((x) => { const m = { triggered: ['Flagged for review', chip('#FBF1E2', '#7A4A00')], not_triggered: ['Not flagged', chip('#F1F3F6', '#5A6472')], unavailable: ['Not computable', chip('#FFFFFF', '#5A6472') + ';border:1px dashed #9AA6B5'] }[x.status]; return { ...x, chip: m[0], chipStyle: m[1] }; }),
+      qlist, cur,
+      reviewProgress: `${decided} of ${total} questions decided`,
+      decisionOptions: opts.map(([k, l, h]) => ({ label: l, help: h, checked: s.draftDecision === k, pick: () => this.setState({ draftDecision: k, formError: '' }), style: `display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid ${s.draftDecision === k ? '#255C49' : '#D9DDE3'};border-radius:4px;font-size:13px;cursor:pointer` })),
+      draftNote: s.draftNote, noteHint: needNote ? '(required for this decision)' : '(optional for Approve)',
+      onNote: (e) => this.setState({ draftNote: e.target.value }),
+      reviewer: s.reviewer, onReviewer: (e) => this.setState({ reviewer: e.target.value }),
+      hasFormError: !!s.formError, formError: s.formError,
+      saveDecision: () => {
+        if (!s.draftDecision) return this.setState({ formError: 'Choose a decision.' });
+        if (needNote && !s.draftNote.trim()) return this.setState({ formError: 'Notes are required for Reject and Further Investigation Required.' });
+        if (!s.reviewer.trim()) return this.setState({ formError: 'Enter the reviewer name.' });
+        const d = { decision: s.draftDecision, note: s.draftNote.trim(), reviewer: s.reviewer.trim(), ts: this.now() };
+        const superseded = !!s.report;
+        this.setState((st) => ({ decisions: { ...st.decisions, [st.sel]: d }, report: null, formError: '', toast: `Saved ${st.sel}: ${DEC[d.decision][0]}` + (superseded ? ' — the earlier report decision is superseded; decide the report again.' : '') }));
+        this.log({ event: 'question.decision', q: s.sel, decision: DEC[d.decision][0], reviewer: d.reviewer });
+        if (superseded) this.log({ event: 'report.decision_superseded' });
+      },
+      gate: gateRows.map(([ok, t]) => ({ text: t, mark: ok ? 'Met' : 'Open', markStyle: chip(ok ? '#E3F0EA' : '#F1F3F6', ok ? '#255C49' : '#5A6472') + ';min-width:38px;text-align:center' })),
+      ack: s.ack, toggleAck: () => this.setState({ ack: !s.ack }),
+      approveDisabled: !(gateOk && allApproved), approveStyle: btn(gateOk && allApproved, '#255C49'),
+      otherDisabled: !gateOk, otherStyle: btn(gateOk, '#5A6472'),
+      approveReport: reportAct('approved'), rejectReport: reportAct('rejected'), fiReport: reportAct('further'),
+      reportStatusText, reportChip, reportChipStyle,
+      audit: [...s.audit].reverse(),
+      mdSuffix: s.report && s.report.decision === 'approved' ? ' (approved)' : ' (UNREVIEWED)',
+      pkgDisabled: !s.report, pkgStyle: btn(!!s.report, '#1F4E79'),
+      downloadNote: s.report ? 'Review package: AI report (unchanged), reviewer decisions and notes, Audit Trail, runtime fingerprint and freeze record.' : 'Until a report decision is recorded, downloads are marked UNREVIEWED and the review package is unavailable.',
+      download: () => { this.setState({ toast: 'Prototype: no file is generated. In V1 this downloads the file and records report.downloaded in the Audit Trail.' }); this.log({ event: 'report.downloaded' }); },
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+const DATA = {"filing": {"ticker": "MDLZ", "accession": "0001628280-26-005345", "filing_date": "2026-02-04", "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"}, "fiscal": {"target": {"fy": 2025, "end": "2025-12-31"}, "prior": {"fy": 2024, "end": "2024-12-31"}}, "signals": [{"name": "operating_margin_deterioration", "status": "triggered", "value": "17.4% → 9.2%", "rule": "lte -0.02 (margin_change)"}, {"name": "net_margin_deterioration", "status": "triggered", "value": "12.7% → 6.4%", "rule": "lte -0.02 (margin_change)"}, {"name": "revenue_profit_divergence", "status": "triggered", "value": "Revenue up, operating & net income down", "rule": "revenue rises and operating income or net income falls"}, {"name": "weak_cash_conversion", "status": "not_triggered", "value": "OCF / NI 1.84", "rule": "lt 0.8 (ratio)"}, {"name": "cash_conversion_deterioration", "status": "not_triggered", "value": "1.06 → 1.84", "rule": "lte -0.25 (ratio_change)"}, {"name": "income_cash_flow_divergence", "status": "not_triggered", "value": "NI and OCF both down", "rule": "net income rises and operating cash flow falls"}, {"name": "receivables_outgrow_revenue", "status": "not_triggered", "value": "Gap -5.0%", "rule": "gte 0.1 (growth_rate_gap)"}, {"name": "inventory_outgrows_revenue", "status": "not_triggered", "value": "Gap 9.7%", "rule": "gte 0.1 (growth_rate_gap)"}, {"name": "low_current_ratio", "status": "triggered", "value": "Current ratio 0.59", "rule": "lt 1.0 (ratio)"}, {"name": "current_ratio_deterioration", "status": "not_triggered", "value": "0.68 → 0.59", "rule": "lte -0.15 (ratio_change)"}, {"name": "low_interest_coverage", "status": "unavailable", "value": "Missing: 2025:interest_expense", "rule": "lt 3.0 (ratio)"}, {"name": "interest_coverage_deterioration", "status": "unavailable", "value": "Missing: 2024:interest_expense, 2025:interest_expense", "rule": "lte -0.25 (relative_change)"}, {"name": "cash_flow_debt_deterioration", "status": "unavailable", "value": "Missing: 2024:current_long_term_debt, 2024:noncurrent_long_term_debt, 2025:current_long_term_debt, 2025:noncurrent_long_term_debt", "rule": "lte -0.2 (relative_change)"}], "questions": [{"id": "Q_OPM_001", "q": "How did management explain the change in operating margin during the period?", "signals": ["operating_margin_deterioration"], "status": "Answered", "evidence": "Authorized", "findings": [{"label": "Net revenues", "period": "FY2025（2025-12-31）", "value": "38,537.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"}, {"label": "Net revenues", "period": "FY2024（2024-12-31）", "value": "36,441.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"}, {"label": "Net revenues YoY", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "5.75 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"}, {"label": "Operating income", "period": "FY2025（2025-12-31）", "value": "3,548.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"}, {"label": "Operating income", "period": "FY2024（2024-12-31）", "value": "6,345.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"}, {"label": "Operating margin", "period": "FY2024（2024-12-31）", "value": "17.41 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"}, {"label": "Operating margin", "period": "FY2025（2025-12-31）", "value": "9.21 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"}, {"label": "Operating margin change", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "-8.20 percentage points", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"}], "explanations": [{"claim": "Management said consolidated operating income margin decreased from 17.4% in 2024 to 9.2% in 2025, and explained that the decrease was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.", "src": "0001628280-26-005345-live-p0352", "url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"}], "cards": [{"state": "Authorized", "id": "0001628280-26-005345-live-p0352", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year chan", "roles": ["MINI: direct", "SCOPE_AUTHORIZATION: explicit_consolidated", "SOL: direct"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0350", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental o", "roles": ["MINI: partial", "SOL: none"]}, {"state": "Context Only", "id": "0001628280-26-005345-live-p0349", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all re", "roles": ["MINI: partial", "SOL: none"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0351", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russi", "roles": ["MINI: partial", "SOL: none"]}], "reqs": [{"id": "R1", "desc": "Verify operating margin values and change for both periods.", "status": "supported"}, {"id": "R2", "desc": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.", "status": "supported"}], "gaps": []}, {"id": "Q_NPM_001", "q": "How did management explain the change in net margin during the period?", "signals": ["net_margin_deterioration"], "status": "Insufficient Evidence", "evidence": "Pending Review", "findings": [{"label": "Net income attributable to parent", "period": "FY2024（2024-12-31）", "value": "4,611.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"}, {"label": "Net income attributable to parent", "period": "FY2025（2025-12-31）", "value": "2,451.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"}, {"label": "Revenue", "period": "FY2024（2024-12-31）", "value": "36,441.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"}, {"label": "Revenue", "period": "FY2025（2025-12-31）", "value": "38,537.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"}, {"label": "Net margin attributable to parent", "period": "FY2024（2024-12-31）", "value": "12.65 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"}, {"label": "Net margin attributable to parent", "period": "FY2025（2025-12-31）", "value": "6.36 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"}, {"label": "Net margin change", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "-6.29 percentage points", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"}], "explanations": [], "cards": [{"state": "Pending Review", "id": "0001628280-26-005345-live-p0352", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year chan", "roles": ["MINI: partial"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0338", "section": "Item 7. MD&A › Summary of Results", "quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies w", "roles": ["MINI: partial"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0343", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% ", "roles": ["MINI: partial"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0345", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "The net revenue increase of 5.8% was driven by our underlying Organic Net Revenue growth of 4.3%, the impact of an acquisition and favorable currency-related items, partially offset by lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business. Organi", "roles": ["MINI: partial"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0349", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all re", "roles": ["MINI: partial"]}], "reqs": [{"id": "R1", "desc": "Verify net margin values and change for both periods.", "status": "supported"}, {"id": "R2", "desc": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.", "status": "unsupported"}], "gaps": ["The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."]}, {"id": "Q_REV_001", "q": "How did management explain the change in revenue during the period?", "signals": ["revenue_profit_divergence"], "status": "Answered", "evidence": "Authorized", "findings": [{"label": "Net revenues", "period": "FY2025（2025-12-31）", "value": "38,537.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"}, {"label": "Net revenues", "period": "FY2024（2024-12-31）", "value": "36,441.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"}, {"label": "Net revenues YoY", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "5.75 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"}], "explanations": [{"claim": "Management explained that net revenues increased in fiscal 2025 versus fiscal 2024 due to higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of the developed market gum business.", "src": "0001628280-26-005345-live-p0338", "url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"}, {"claim": "Management also reported that net revenues increased by $2,096 million, or 5.8%, to $38,537 million in fiscal 2025, and that Organic Net Revenue increased by $1,571 million, or 4.3%, to $37,946 million.", "src": "0001628280-26-005345-live-p0343", "url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"}], "cards": [{"state": "Authorized", "id": "0001628280-26-005345-live-p0338", "section": "Item 7. MD&A › Summary of Results", "quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfav", "roles": ["MINI: direct", "SCOPE_AUTHORIZATION: company_level_section"]}, {"state": "Authorized", "id": "0001628280-26-005345-live-p0343", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).", "roles": ["MINI: direct", "SCOPE_AUTHORIZATION: explicit_consolidated"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0365", "section": "Item 7. MD&A › AMEA › Europe", "quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp).", "roles": ["MINI: partial"]}], "reqs": [{"id": "R1", "desc": "Verify comparable consolidated revenue values for both periods.", "status": "supported"}, {"id": "R2", "desc": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.", "status": "supported"}], "gaps": []}, {"id": "Q_OPI_001", "q": "How did management explain the change in operating income during the period?", "signals": ["revenue_profit_divergence"], "status": "Partially Answered", "evidence": "Authorized", "findings": [{"label": "Operating income", "period": "FY2024（2024-12-31）", "value": "6,345.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"}, {"label": "Operating income", "period": "FY2025（2025-12-31）", "value": "3,548.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"}, {"label": "Operating income change", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "-2,797.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"}, {"label": "Operating income change rate", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "-44.08 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"}], "explanations": [{"claim": "Management explained that for fiscal year 2025, currency-related items increased consolidated operating income by $94 million, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina.", "src": "0001628280-26-005345-live-p0351", "url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"}], "cards": [{"state": "Pending Review", "id": "0001628280-26-005345-live-p0347", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating Income on a constant currency basis decreased $916 million (15.5%) to $4,980 million due to the following:", "roles": ["MINI: direct", "SOL: none"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0352", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP ", "roles": ["MINI: direct", "SOL: none"]}, {"state": "Pending Review", "id": "0001628280-26-005345-live-p0349", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all re", "roles": ["MINI: partial", "SOL: none"]}, {"state": "Authorized", "id": "0001628280-26-005345-live-p0351", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russi", "roles": ["MINI: partial", "SCOPE_AUTHORIZATION: explicit_consolidated", "SOL: partial"]}, {"state": "Context Only", "id": "0001628280-26-005345-live-p0350", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental o", "roles": ["MINI: context", "SOL: none"]}, {"state": "Context Only", "id": "0001628280-26-005345-live-p0362", "section": "Item 7. MD&A › Latin America", "quote": "Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remea", "roles": ["SOL: none"]}, {"state": "Context Only", "id": "0001628280-26-005345-live-p0366", "section": "Item 7. MD&A › AMEA › Europe", "quote": "Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries.", "roles": ["SOL: none"]}], "reqs": [{"id": "R1", "desc": "Verify operating income values for both periods.", "status": "supported"}, {"id": "R2", "desc": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.", "status": "partial"}], "gaps": ["Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."]}, {"id": "Q_NET_001", "q": "How did management explain the change in net income during the period?", "signals": ["revenue_profit_divergence"], "status": "Insufficient Evidence", "evidence": "Context Only", "findings": [{"label": "Net income attributable to parent", "period": "FY2024（2024-12-31）", "value": "4,611.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"}, {"label": "Net income attributable to parent", "period": "FY2025（2025-12-31）", "value": "2,451.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"}, {"label": "Net income attributable to parent change", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "-2,160.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"}, {"label": "Net income attributable to parent change rate", "period": "FY2024（2024-12-31） → FY2025（2025-12-31）", "value": "-46.84 %", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"}], "explanations": [], "cards": [{"state": "Context Only", "id": "0001628280-26-005345-live-p0342", "section": "Item 7. MD&A › Consolidated Results of Operations", "quote": "The following discussion compares our consolidated results of operations for 2025 with 2024.", "roles": ["MINI: context"]}], "reqs": [{"id": "R1", "desc": "Verify net income values for both periods.", "status": "supported"}, {"id": "R2", "desc": "Identify management explanation that directly addresses net income change and preserve accounting scope.", "status": "unsupported"}], "gaps": ["The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."]}, {"id": "Q_CA_001", "q": "What were the main components of current assets at the reporting date?", "signals": ["low_current_ratio"], "status": "Answered", "evidence": "Authorized", "findings": [{"label": "Cash and cash equivalents", "period": "FY2025（2025-12-31）", "value": "2,125.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-159"}, {"label": "Trade receivables, less allowance ($ 35 and $ 37 , respectively)", "period": "FY2025（2025-12-31）", "value": "3,903.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-163"}, {"label": "Other receivables, less allowance ($ 35 and $ 37 , respectively)", "period": "FY2025（2025-12-31）", "value": "955.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-167"}, {"label": "Inventories", "period": "FY2025（2025-12-31）", "value": "4,419.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-169"}, {"label": "Other current assets", "period": "FY2025（2025-12-31）", "value": "1,549.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-171"}, {"label": "Total current assets", "period": "FY2025（2025-12-31）", "value": "12,951.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173"}], "explanations": [], "cards": [], "reqs": [{"id": "R1", "desc": "Identify current asset line items and values at the reporting date.", "status": "supported"}, {"id": "R2", "desc": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.", "status": "supported"}], "gaps": []}, {"id": "Q_CL_001", "q": "What were the main components of current liabilities at the reporting date?", "signals": ["low_current_ratio"], "status": "Answered", "evidence": "Authorized", "findings": [{"label": "Short-term borrowings", "period": "FY2025（2025-12-31）", "value": "2,688.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-193"}, {"label": "Current portion of long-term debt", "period": "FY2025（2025-12-31）", "value": "1,295.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-195"}, {"label": "Accounts payable", "period": "FY2025（2025-12-31）", "value": "10,139.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-197"}, {"label": "Accrued marketing", "period": "FY2025（2025-12-31）", "value": "2,787.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-199"}, {"label": "Accrued employment costs", "period": "FY2025（2025-12-31）", "value": "1,000.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-201"}, {"label": "Other current liabilities", "period": "FY2025（2025-12-31）", "value": "3,955.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-203"}, {"label": "Total current liabilities", "period": "FY2025（2025-12-31）", "value": "21,864.00 USD million", "src": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205"}], "explanations": [], "cards": [], "reqs": [{"id": "R1", "desc": "Identify current liability line items and values at the reporting date.", "status": "supported"}, {"id": "R2", "desc": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.", "status": "supported"}], "gaps": []}], "counts": {"triggered": 4, "not_triggered": 6, "unavailable": 3}};
+</script>
+</body>
+</html>
