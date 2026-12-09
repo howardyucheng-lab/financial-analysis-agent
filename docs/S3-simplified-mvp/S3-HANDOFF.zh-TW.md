@@ -26,7 +26,7 @@
 
 ## 分工與下一個決策
 
-1. BC-53 覆核已完成，候選版已凍結。說明文字仍有兩處過度描述留待下一輪修正：一是「已知相鄰重複小計」實際上只在列名不以 Total 開頭時適用，二是非流動科目的排除主要依賴組成加總須與小計一致。
+1. BC-53 已覆核並凍結，commit `6182636` 位於分支 `s3/bc53-freeze`，尚未併入 `main`。RESULTS 與 Bad Case 已改寫重複小計及非流動科目的說明。指紋另有換行正規化雜湊，可在 `core.autocrlf` 不同的環境驗證。根目錄兩個誤放檔案已移除：紀錄已併入 [AI 協作開發紀錄](../ai-assisted-development-log.md)，診斷程式保留在 `qca-classification-root-cause-2026-12-02`。
 2. 每項任務先指定一位實作者與一位覆核者。回報觸及檔案、實際測試、未驗證範圍與待決事項。若需同時修改，先劃分檔案或使用獨立 worktree，並明確交付目前基準。保留既有變更與原始驗收產物。
 3. 專案開發者接著決定凍結候選版的下一家正式驗收對象及授權金額。付費執行由單一負責人確認本次授權、保守估算與當下帳本餘額。獨立 E2E 帳本總上限 USD 2.00，MDLZ 單輪 USD 0.50 授權只適用已完成該輪。[E2E 帳本](experiments/pep-one-click-candidate-acceptance/e2e-budget.sqlite) · [MDLZ 執行紀錄](experiments/mdlz-holdout-e2e/execution.json) · [預算閘門](../../scripts/s3_acceptance_budget.py)
 4. 沿用目前正式 R1／R2 分流、Dense Top 15、Mini、條件式 Sol、Python Authorization 與 Composer。Scope Override、Dynamic Scope Dictionary、Hybrid Retrieval 與分析型表格自動授權的歷史產物維持實驗用途。報告沿用 AGENTS.md 的 Evaluation Scorecard，保留分子、分母、適用範圍、provisional 與 N/A。

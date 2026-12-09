@@ -324,7 +324,7 @@ CAT 固定題 Q_OCF_001 使用 p0323 的合併現金流下降敘述，同時使�
 - **處理**：P2，等五家未見公司驗收再評估 Prompt，保留全部安全條件。[診斷紀錄](../experiments/q-rev-mini-support-diagnosis/RESULTS.zh-TW.md)
 ### BC-53｜MDLZ 主表沒有獨立流動科目段首，CA／CL 組成未取出【已修正｜已凍結，待正式 E2E】
 
-- **2026-12-09 離線修正**：缺少專用段首時，以既有合併主表大標及唯一的流動小計界定連續組成。逐列驗證並勾稽後，MDLZ 兩道原表題通過。不明分組、重複小計、期間或單位錯配依舊排除。尚未重新凍結候選版或重跑 E2E。[離線紀錄](../experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
+- **2026-12-09 離線修正**：缺少專用段首時，以既有合併主表大標及唯一的流動小計界定連續組成。逐列驗證並勾稽後，MDLZ 兩道原表題通過。遇到不明分組、以 Total 開頭的中間小計、重複總計列、期間或單位錯配時，整段保留缺口。非流動科目主要靠組成加總須與小計一致來攔截。尚未重新凍結候選版或重跑 E2E。[離線紀錄](../experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
 
 原始 E2E 中，第 90 表已定位，原表有 ASSETS／LIABILITIES 大標、流動組成及各自小計。當時程式須先找到 Current Assets／Current Liabilities 段首才能收集表列，因此兩題留缺口，原表總額仍可用於訊號。未發生錯誤授權。[MDLZ 驗收](../experiments/mdlz-holdout-e2e/RESULTS.zh-TW.md)
 

@@ -1502,6 +1502,22 @@ BC-25 已移出 S3 Bad Case 清單。這是分類輸出漏段及格式檢查的�
 - 2026-12-02: Cleanup verification passed. All 129 offline tests passed; removed paths remain absent, both vector caches are present at their audited sizes, and all S3 experiment README links resolve. See docs/repository-cleanup.zh-TW.md.
 
 
+### 2026-12-02 | BC-30 Python metric assembly
+
+- Expected: Python remains authoritative for metric labels, values, units, periods and IDs; management explanations are separate evidence-linked items.
+- Actual: added deterministic assembly and three saved-data regressions. Revenue preserves 2.79% alongside the separate reviewed approximately 3% filing statement; inventory keeps p0487's cash-flow limitation and unresolved cause; debt preserves seven metrics and cited financing rows. All three passed. Zero LLM/API calls.
+- Evidence: docs/S3-simplified-mvp/experiments/bc30-summary-python-assembly/.
+- Remaining gap: regression checks assembly and provenance wiring, not independently verified source facts or semantic correctness of the reviewed management explanation.
+- （2026-12-09 自根目錄誤放紀錄併入，原文未改。）
+
+### 2026-12-02｜上游觸發選題批次回放
+
+- 預期：批次入口直接讀取 Python 篩選與選題結果，逐題回放保存的 RAG 結果；缺少歷史結果的題目明確標示待執行。
+- 實際：7 個觸發訊號產生 11 道不重複問題；4 道有保存結果並完成回放，7 道標示待執行。共用營收題保留兩個來源訊號。
+- 驗證：離線回放，0 API 呼叫。
+- 限制：本次沒有為 7 道新題執行檢索與分類。結果存於 experiments/s3-upstream-selection-replay/。
+- （2026-12-09 自根目錄誤放紀錄併入，原文未改。）
+
 ### 2026-12-02 | Focused development and offline checks
 
 - Expected: document scoped reads, compact output, targeted tests and offline replay in the existing workflow.
@@ -1569,6 +1585,13 @@ BC-25 已移出 S3 Bad Case 清單。這是分類輸出漏段及格式檢查的�
 - 12 targeted offline tests passed. API batch used 31,185 LLM tokens. Full status is in the S3 experiment README and requirement-gap-registry-and-final-output.json.
 - Remaining: improve structured-output completeness/recovery for the 4 failed questions, validate Python constraints for more question types, and independently review model judgments before treating fully_answered as substantively correct.
 
+
+### 2026-12-02 | Record BC-31 and BC-32
+
+- Recorded BC-31 after the full 11-question S3 batch. Evidence classifications included p0487 as highly relevant for ending inventory and p0399 for net margin although their scope may not match. Debt retrieval used the cache without later table chunks. One-company result remains under human review.
+
+- Created BC-32 for incomplete per-passage classifications in Requirement Evaluation. Four question outputs were rejected by ID coverage validation; requirements remain not_evaluated and gaps are preserved. Cause undetermined.
+- （2026-12-09 自根目錄誤放紀錄併入，原文未改。）
 
 ### 2026-12-02 | BC-32 root cause diagnosis
 
@@ -1837,3 +1860,10 @@ Stage 6C 句子索引試驗：AI 依授權重跑同五題，5/5 逐字摘錄、�
 - 67 個 runtime 檔案、壓縮快照及樹雜湊逐一吻合。
 
 專案開發者同意凍結 runtime SHA-256 `db64f0fd…` 並指派 Claude 執行。Claude 只更新指紋狀態、記錄驗收產物雜湊及同步交接文件；runtime 檔案未變動，正式 E2E 未驗證，API 0 次。[凍結指紋](S3-simplified-mvp/experiments/bc53-current-subtotal-boundaries/reviewed-candidate-fingerprint.json)。
+
+2026-12-09：依專案開發者要求，Claude 完成 BC-53 收尾，結果為達成：
+- 指紋新增 67 個換行正規化雜湊及其樹雜湊 `8c593f08…`。這些雜湊已逐檔與 Git blob 核對一致，凍結識別 `db64f0fd…` 不變。
+- RESULTS 與 Bad Case 改寫了重複小計及非流動科目的說明。
+- 經專案開發者同意，根目錄 `ai-assisted-development-log.md` 的 2026-12-02 紀錄已原文併入本檔，之後移除該檔。根目錄 `diagnose_qca_output.py` 與實驗目錄副本逐位元組相同，也已移除。
+
+runtime 未變動，API 0 次。
