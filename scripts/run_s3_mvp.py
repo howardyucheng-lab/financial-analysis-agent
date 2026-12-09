@@ -27,6 +27,7 @@ from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from openai import OpenAI
 from s3_context_expansion import expand as expand_context
+from s3_accounting_basis import basis_check, income_statement_basis
 from financial_analysis_agent.agent.evidence import EvidenceAnswer, check_citation_ids, deduplicate_ranked, rank_passages
 from financial_analysis_agent.agent.experiments.s3_requirements import validate_and_register_requirements
 from financial_analysis_agent.agent.experiments.s3_summary import build_final_summary
@@ -486,8 +487,15 @@ def question_authorization(ctx):
             continue
         role,scope_reason=authorization_role(source,l,target_scope,scope_definitions,
             regional_revenue=qid=="Q_REV_001")
+        basis=None
+        if "net_income" in SIX_R1_INPUTS.get(qid,()):
+            # BC-61: veto only; never raises support or re-authorizes rejected evidence.
+            role,basis_reason,basis=basis_check(role,l["quote"],source.get("section_path",[]),
+                ctx.company.get("income_statement_basis") or {"status":"unknown"})
+            scope_reason=basis_reason or scope_reason
         scope_review.append({"id":source["id"],"role":role,"reason":scope_reason,
-            "quote":l["quote"],"section_path":source.get("section_path",[]),"source_url":source["source_url"]})
+            "quote":l["quote"],"section_path":source.get("section_path",[]),"source_url":source["source_url"],
+            **({"accounting_basis_check":basis} if basis else {})})
         if role:
             approved={**l,"support":role,"financial_scope_check":scope_reason}
             causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(approved)
@@ -712,6 +720,8 @@ def company_validation(ctx):
     company["requirements"]=structured.evaluate(company)
     company["cash_flow_reconciliation"]=reconciliation((out/f"{args.ticker}.html").read_bytes(),
         company["filing"],args.current,args.cik,structured)
+    company["income_statement_basis"]=income_statement_basis(  # BC-61
+        BeautifulSoup((out/f"{args.ticker}.html").read_bytes(),"html.parser"),args.cik,[args.prior,args.current],structured)
     import os
     current_url=company["filing"]["source_url"]
     try:
