@@ -1,0 +1,262 @@
+# S3 Workbench V1｜UI/UX 設計方案（待核准）
+
+2026-12-10，Claude 撰寫，分支 `feature/web-ui`。**這是設計方案，核准後才開始正式頁面開發。** 尚未撰寫任何 Streamlit 程式碼。
+
+- **可操作原型**：[S3 Financial Analysis Workbench — UI/UX Prototype](https://claude.ai/artifact/AUnsYrVGy523zdevdaEBp1)（私人，只有專案開發者可見）。原始檔在 [prototype/](prototype/)。
+- 原型使用 MDLZ 的真實保存輸出（`bc62-mdlz-e2e-attempt2/live-MDLZ`，runtime `da2f8ed9`；公開 SEC 資料）。
+- 功能範圍與驗收標準依已核准的 [Streamlit V1 方案](STREAMLIT-V1-PLAN.zh-TW.md)，本文只處理介面與操作。
+
+## 1. 產品定位與設計原則
+
+**Financial Analysis Workbench，不是 Chatbot。**
+- 沒有對話框、不能自由提問。
+- 介面圍繞「一次分析（Run）」：檔案資訊 → 篩選訊號 → 調查題 → 證據 → 人工決策 → 報告。
+
+**使用者**：財務分析師、授信查核人員、資淺審計人員。要能快速核對數字、追到原文、留下決策紀錄。
+
+| 原則 | 在介面上的做法 |
+| --- | --- |
+| 三種資訊分層 | 每個區塊標示來源層級：**DATA**（已驗證財務數值，深藍）、**AI**（模型分析，低飽和紫）、**HUMAN**（覆核決策，墨綠）。同一個畫面上永遠看得出哪些是事實、哪些是推論、哪些是人的判斷 |
+| 訊號不等於風險 | 篩選訊號只顯示「Flagged for review」「Not flagged」「Not computable」，不使用「High risk」或紅色警示；頁首固定聲明 |
+| 未授權證據隔離 | 未授權候選使用獨立的琥珀色區塊與「NOT AUTHORIZED」標題，固定說明「Not a supported conclusion」；背景線索預設收合 |
+| 證據不足不是錯誤 | 「Evidence insufficient」使用中性灰色，說明這是證據狀態，不是系統錯誤，也不是「沒有原因」 |
+| AI 完成與人工核准分開 | 報告與執行狀態一律分兩列呈現：AI analysis 和 Human approval |
+| 低裝飾 | 白底、細框線、表格為主；沒有漸層、圖示裝飾或圖表；數字用等寬字型、靠右對齊 |
+| 英文介面 | UI 文字為英文；財報原文維持原樣 |
+| 桌面優先 | 以 1280–1440 px 為主；窄螢幕時側欄移到上方，表格可水平捲動 |
+
+## 2. 對初步頁面方向的評估
+
+四頁架構合理，與 JSON 結構相符。調整如下：
+
+| 原方向 | 調整 | 理由 |
+| --- | --- | --- |
+| Overview 的「公司選擇」「Cached Demo / Live 切換」 | 移到**全域頁首** | 這兩者決定所有頁面顯示哪一次分析，應在每一頁都看得到，避免在 Investigation 時忘記自己看的是哪家、哪個版本 |
+| Overview 的「財務摘要」 | 保留，但資料來自 `screening.json` 的訊號數值與 `selected_facts` | 引擎沒有獨立的「財務摘要」輸出；UI 只做呈現，不新增財務計算。變動百分比由已驗證數值直接相除，表上註明 |
+| Investigation 的「問題與訊號對應」 | 題目清單只顯示狀態；對應關係放在題目詳情第一行「Selected because … was flagged」 | 一題可能對應多個訊號、一個訊號可能產生多題（MDLZ 的 `revenue_profit_divergence` 產生 3 題）；放在詳情中比矩陣好讀 |
+| Investigation 的「回答完整度」 | 直接使用組裝模組既有的 `display_status`（Answered／Partially answered／Evidence insufficient／Scope pending／Partial reconciliation／Undetermined），加上逐項需求 R1、R2 的評估 | 不另創新的完整度分數，避免與 Benchmark 的定義不一致 |
+| Review Center 的 Audit Trail | 保留在 Review Center，Reports 只顯示摘要並可下載 | 覆核者需要在決策當下看到紀錄 |
+| Reports 的「歷史分析紀錄」 | 保留；Held-out 依 runtime 版本分列 | 使用者要求區分原始 Held-out 與修正後結果 |
+
+## 3. 資訊架構
+
+```text
+Global header ── Company / periods · Data source (Cached Demo | Live Analysis) · Run status
+Disclaimer bar ── review aid only; signals ≠ confirmed risk; no credit decision
+├── Overview
+│   ├── (Live mode) Live Analysis panel: form, access code, budget table, concurrency
+│   ├── Filing (DATA) + Result provenance (runtime, role, equivalence note)
+│   ├── Key figures (DATA)
+│   ├── Run status (AI analysis / human review / report approval)
+│   └── Screening signals (rule, observed, result)
+├── Investigation
+│   ├── Question list (ID, short name, AI status, review status)
+│   └── Question detail
+│       ├── Header: question, triggering signal, AI status, human status, requirements R1/R2
+│       ├── Verified financial figures (DATA) with iXBRL links
+│       ├── Authorized explanations (AI) with cited passage links | Evidence insufficient | Objective-only note
+│       ├── Candidate evidence — NOT AUTHORIZED (pending review)
+│       ├── Context leads (collapsed)
+│       ├── Gaps & follow-up
+│       └── "Review this question →"
+├── Review Center
+│   ├── Review queue (all questions: AI status, decision, reviewer)
+│   ├── Question decision form (HUMAN): Approve / Reject / Further Investigation Required, notes, reviewer
+│   ├── Report Approval Gate: conditions, confirmation, three report decisions
+│   └── Audit Trail
+└── Reports
+    ├── Completion: AI analysis vs Human approval
+    ├── Downloads: Markdown (UNREVIEWED until decided), AI JSON (unchanged), Review package
+    ├── Report contents (per question: AI status + human decision)
+    └── Analysis history (demo + live runs; Held-out by runtime version)
+```
+
+## 4. 使用者流程
+
+**A. 用 Cached Demo 覆核一份報告**（主要流程）
+1. 開啟應用程式 → 預設顯示 Cached Demo 的 Overview。
+2. 看財務摘要與訊號，確認有哪些項目被標記。
+3. 進入 Investigation → 依清單逐題查看數值、引用原文、未授權候選與缺口。
+4. 在題目詳情按「Review this question」→ 進入 Review Center，該題已選取。
+5. 選擇決策、填寫 Notes（Reject 與 Further Investigation 必填）、填寫覆核者名稱 → Save decision。寫入持久化儲存與 Audit Trail。
+6. 七題都決定後，Approval Gate 條件滿足 → 勾選確認聲明 → 對報告做出決定。
+7. 到 Reports 下載。未決定前檔名與內文標示 UNREVIEWED；決定後可下載覆核包。
+
+**B. 受控 Live Analysis**
+1. 頁首切到 Live Analysis。Live 必須由操作者開啟，且 runtime 指紋相符，否則面板只顯示停用原因。
+2. 輸入 ticker、題目（預設自動選題）、操作者存取碼。
+3. 執行前檢查：
+   - 今日剩餘額度至少要有單次上限 USD 0.20（估算控制）；
+   - 沒有其他執行中的 Live；
+   - 10 分鐘內沒有相同的送出。
+   - 不通過時按鈕停用，並說明原因。
+4. 執行中：頁首顯示進度，Overview 顯示步驟、已花費與硬性上限、SEC 請求數；其他頁面仍可使用。
+5. 完成後進入流程 A 的第 2 步。失敗時顯示 Error 狀態，保留已完成的輸出，該次分析不能核准。
+
+**C. 修改已做出的決策**
+- 重新選擇某一題並儲存，會產生新的紀錄並取代舊決策；舊紀錄保留在 Audit Trail。
+- 如果報告已有決定，該決定自動失效（`report.decision_superseded`），需要重新決定報告。
+
+## 5. 頁面 Wireframe
+
+**互動原型就是 wireframe**，四頁與各種狀態都能操作：
+- 左側導覽切換頁面；
+- 頁首切換 Cached Demo 與 Live；
+- 左下「Prototype: screen state」切換 Loading、Empty、Error。
+
+版面骨架：
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ S3 Workbench │ MDLZ · Mondelez │ FY2025 vs FY2024 │ [Cached Demo|Live] │ Run │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Review aid only — … signals are not confirmed risks … no credit decision     │
+├────────────┬─────────────────────────────────────────────────────────────────┤
+│ Overview   │  Page title · one-line purpose                     DATA AI HUMAN │
+│ Investig.  │  ┌──────────────────────────────┐ ┌──────────────────────────┐  │
+│ Review 3/7 │  │ primary table / detail       │ │ secondary panel           │  │
+│ Reports    │  └──────────────────────────────┘ └──────────────────────────┘  │
+│            │  ┌──────────────────────────────────────────────────────────┐   │
+│ (proto     │  │ full-width table (signals / audit trail / history)       │   │
+│  states)   │  └──────────────────────────────────────────────────────────┘   │
+└────────────┴─────────────────────────────────────────────────────────────────┘
+```
+
+Investigation 是左右兩欄：左邊題目清單（約 280 px），右邊題目詳情。詳情由上而下是：
+1. 題目與狀態
+2. DATA
+3. AI
+4. 未授權候選
+5. 背景線索
+6. 缺口
+7. 前往覆核
+
+## 6. UI 元件與互動方式
+
+| 元件 | 用途 | Streamlit 實作 |
+| --- | --- | --- |
+| 全域頁首 | 公司、期間、資料來源切換、執行狀態 | `st.columns` 加自訂 CSS；切換用 `st.segmented_control` |
+| 側欄導覽 | 四個頁面，Review 顯示進度 | `st.navigation`／`st.Page`（多頁應用） |
+| 層級標籤 | DATA／AI／HUMAN／NOT AUTHORIZED | `st.markdown` 加固定 CSS class |
+| 狀態徽章 | AI 回答狀態、覆核決策、訊號結果 | 同上；顏色同時以明暗區分，不只靠色相 |
+| 數值表 | 財務數值、訊號、需求 | `st.markdown` 輸出 HTML 表格（等寬數字、靠右、iXBRL 連結）；長清單用 `st.dataframe` 加 `LinkColumn` |
+| 引用連結 | 原文段落、iXBRL 數值 | 外部連結，新分頁開啟 SEC 原文 |
+| 未授權候選 | 摘錄、章節、模型判斷、拒絕原因 | 獨立容器 `st.container(border=True)` 加琥珀色 CSS |
+| 背景線索 | 只供定位的段落 | `st.expander`，預設收合 |
+| 決策表單 | 三選一、Notes、覆核者 | `st.form`：`st.radio`、`st.text_area`、`st.text_input`；送出時驗證 |
+| Approval Gate | 條件清單、確認、三個報告決定 | 條件即時計算；按鈕依條件 `disabled` |
+| Audit Trail | 事件表 | `st.dataframe`，最新在上；可下載 JSONL |
+| 下載 | Markdown、JSON、覆核包 | `st.download_button`；點擊時寫入 `report.downloaded` |
+| Live 進度 | 步驟、花費、SEC 請求 | `st.status` 加 `st.fragment(run_every=2s)` 讀取 `workflow-trace.json` 與帳本 |
+| Toast | 儲存與錯誤回饋 | `st.toast` |
+
+## 7. 頁面欄位與 JSON 的對應
+
+所有路徑都相對於一次執行的輸出資料夾。覆核資料（`var/reviews.sqlite`、`var/audit/<run_id>.jsonl`）是 UI 新增的儲存，不寫入引擎輸出資料夾。
+
+**全域與 Overview**
+
+| 畫面欄位 | 來源 |
+| --- | --- |
+| Company、ticker | `composer/investigation-report.json` → `ticker`；公司全名：`screening.json` → `selected_facts[].company` |
+| Periods | `fiscal-metadata.json` → `target`、`prior` 的 `fiscal_year`、`period_end` |
+| Accession、Filed、SEC 連結 | `investigation-report.json` → `filing.accession`、`filing_date`、`source_url` |
+| Result provenance | Cached Demo：`app/demo-data/catalog.json`（runtime、角色、評分用途）；Live：執行當下的 runtime 指紋 |
+| Key figures | `screening.json` → `screening.signals[].values`：營收、營業利益、淨利取自 `revenue_profit_divergence`；利潤率取自兩個 margin 訊號；營業現金流取自 `income_cash_flow_divergence`；流動比率取自兩個 current ratio 訊號。來源連結：`signals[].sources[].source_url`。訊號為 `unavailable` 時顯示「Not available」與 `missing` |
+| Run status | 題數與狀態：`workflow-trace.json` → `questions[].status`；花費與呼叫數：Live 取自帳本，Demo 取自 catalog 中保存的 summary |
+| Screening signals | `screening.json` → `screening.signals[]`：`name`、`rule`、`values`、`status`、`missing`；統計：`screening.counts` |
+
+**Investigation**
+
+| 畫面欄位 | 來源（`investigation-report.json` → `questions[]`） |
+| --- | --- |
+| 題目清單、題目文字 | `question_id`、`question` |
+| Selected because | `signal_ids`（與 `selection.json` 相同） |
+| AI answer 狀態 | `display_status`，使用組裝模組既有的 `STATUS_LABELS` 定義 |
+| 需求 R1、R2 | `requirements[].requirement_id`、`description`、`llm_evaluation.status` |
+| Verified figures | `verified_findings[]`：`label`、`period`（以 `period_text` 轉成 FY）、`value`、`unit`（以 `formatted` 轉成 USD million）、`source_urls` |
+| Authorized explanations | `authorized_explanations[]`：`claim.claim`、`sources[].id`、`source_url` |
+| Evidence insufficient | 沒有 `authorized_explanations`，且不是全部需求都 `supported` |
+| Objective-only | 全部需求 `supported`，且沒有敘事解釋（例如 Q_CA_001、Q_CL_001） |
+| 未授權候選 | `evidence_cards[]` 中 `state == "Pending Review"`：`section_path`、`spans`、`records[].stage`、模型角色、`reason`（拒絕原因文字沿用 `reject_text`／`SCOPE_REVIEW_REASONS`） |
+| Context leads | `evidence_cards[]` 中 `state == "Context Only"` |
+| Gaps & follow-up | `limitations_follow_up.information_gaps`、`open_questions`、`execution_error`、`untraceable_saved_claims` |
+| 技術細節（展開） | `model_review`；完整紀錄只在需要時從 `Q_*.json` 擷取 |
+
+**Review Center 與 Reports**
+
+| 畫面欄位 | 來源 |
+| --- | --- |
+| 題目決策 | `var/reviews.sqlite` → `decisions`：run_id、question_id、decision（approve／reject／further_investigation）、note、reviewer、`identity_verified=false`、時間戳、`report_sha256`（決策時報告的雜湊） |
+| 報告決策 | `var/reviews.sqlite` → `report_decisions`；有任何題目決策比它新時自動失效 |
+| Audit Trail | `var/audit/<run_id>.jsonl`：seq、時間戳、run_id、runtime 指紋、事件、question_id、decision、reviewer、`identity_verified`、`prev_hash`、`hash` |
+| 完整報告 | `composer/investigation-report.md`（原樣）；UI 另外產生一段「人工覆核狀態」附在下載檔前面，不修改原檔 |
+| 歷史紀錄 | `app/demo-data/catalog.json` 加 `var/runs/` 下的 Live 執行，各自的覆核狀態 |
+
+## 8. 狀態設計
+
+| 狀態 | 何時出現 | 呈現（原型可切換） |
+| --- | --- | --- |
+| Loading | Live 執行中 | 步驟與進度條；本次與今日的已花費及硬性上限；SEC 請求數；併發狀態。其他頁面可用 |
+| Empty | 沒有開啟任何分析（Live 模式首次進入、清單為空） | 說明加兩個入口：開啟 Cached Demo、瀏覽歷史 |
+| Error | Live 失敗：預算停止、SEC 找不到申報、ticker 不唯一、指紋不符、模型或網路錯誤 | 錯誤類型與原因、保留了哪些輸出、該次分析不能核准、Audit Trail 已記錄 |
+| Evidence Insufficient | 題目沒有授權解釋 | 中性灰色說明區塊，加缺口清單；候選證據仍分開顯示（原型：Q_NPM_001、Q_NET_001） |
+| Partially answered | 部分需求有支持 | 琥珀色狀態，加缺口（原型：Q_OPI_001） |
+| Scope pending／Partial reconciliation／Undetermined | 組裝模組的其他狀態 | 同一套徽章，文字沿用組裝模組的說明 |
+| Signal not computable | 缺少財務事實 | 虛線框徽章，加缺少的欄位 |
+| Live 停用 | 未開啟、未提供存取碼、指紋不符、今日額度不足、已有執行中、重複送出 | 面板只顯示停用原因，按鈕停用 |
+| 表單錯誤 | 未選決策、Reject／Further 未填 Notes、未填覆核者 | 表單下方以 `role="alert"` 顯示，不清除已輸入內容 |
+| 決策被取代 | 報告決定後又修改題目決策 | Toast 加 Audit Trail 事件，報告狀態回到 In review |
+
+## 9. 視覺規格
+
+| 項目 | 值 |
+| --- | --- |
+| 字型 | Inter（介面），IBM Plex Mono（數字、ID、雜湊；tabular-nums） |
+| 底色／面板／框線 | `#F4F5F7`／`#FFFFFF`／`#D9DDE3` |
+| 文字／次要文字 | `#1B2430`／`#5A6472`（白底對比度 ≥ 4.5:1） |
+| DATA／AI／HUMAN | `#1F4E79` on `#E8EFF6`／`#4E3F7E` on `#EFECF6`／`#255C49` on `#E6F1EC` |
+| 未授權／待覆核 | `#7A4A00` on `#FBF1E2` |
+| 錯誤 | `#A33A3A`，只用於執行失敗與 Reject |
+| 互動目標 | 主要按鈕高度 ≥ 44 px |
+
+## 10. Streamlit 可行性
+
+**可以直接做到**
+- 多頁導覽、表單、下載、展開區塊、狀態元件；
+- 定時刷新的進度（`st.fragment`）；
+- 以 HTML 表格加 CSS 做出原型的視覺層級。
+
+**限制與對策**
+
+| 限制 | 對策 |
+| --- | --- |
+| 每次互動都會重新執行整個腳本 | 報告解析用 `st.cache_data` 依檔案雜湊快取；決策與稽核紀錄寫在 SQLite 與 JSONL，不依賴 Session State |
+| 內建元件的樣式有限 | 只用少量全域 CSS 與 `st.markdown` HTML 表格；不依賴 Streamlit 內部 class 名稱，避免升級後失效 |
+| 沒有真正的路由與瀏覽器返回 | 用 `st.navigation`；目前題目放在 query params（`?run=…&q=Q_OPI_001`），可分享連結、重新整理後不遺失 |
+| 長時間任務 | 以子程序執行，UI 只讀取狀態檔；不引入工作佇列 |
+| 多人同時使用 | SQLite 使用 WAL 模式加寫入鎖；稽核紀錄以檔案鎖保證只追加 |
+| 身分驗證 | V1 為自填名稱並標示未驗證；部署 Azure 時改用 Container Apps 內建的 Entra ID 驗證 |
+
+**原型與正式版的差異**
+- 原型的決策只存在瀏覽器記憶體；雜湊是示意值；下載不產生檔案；Live 不會執行。
+- 正式版依 [V1 方案](STREAMLIT-V1-PLAN.zh-TW.md)：決策持久化、雜湊鏈可驗證、硬性預算由帳本執行。
+
+## 11. 預估工時（Claude 實作，含測試與文件）
+
+| 里程碑 | 內容 | 預估 |
+| --- | --- | --- |
+| M1 | 版面骨架、全域頁首、Overview、Investigation、Cached Demo（含資料打包與敏感資訊檢查）、啟動時的指紋核對 | 12–16 小時 |
+| M2 | Review Center（題目決策、Notes、Approval Gate）、SQLite 持久化、Audit Trail 雜湊鏈、Reports 與下載 | 12–16 小時 |
+| M3 | 受控 Live（存取碼、硬性與估算預算、防止重複送出、併發限制、SEC 節流與快取、進度、錯誤狀態），全部以模擬測試 | 10–14 小時 |
+| 視覺調整 | CSS、窄螢幕、無障礙檢查 | 4–6 小時 |
+| M4 | MDLZ 真實 Live 驗收（另行申請付費核准） | 1–2 小時 |
+
+這些時間是估計值，不包含等待專案開發者核准的時間。
+
+## 12. 需要專案開發者確認
+
+1. 四頁架構與第 2 節的調整：公司與模式切換移到全域頁首；財務摘要沿用訊號數值，不新增計算。
+2. 報告層級的規則：Approve 需要全部題目都 Approve；Reject 或 Further Investigation 需要全部題目都已決定。
+3. 視覺方向：低飽和企業配色，以 DATA／AI／HUMAN 三種標籤區分資訊來源。
+4. **打包範例資料時發現**：`settings.json` 的 `output` 欄位含有開發機的本機絕對路徑（包含使用者名稱）。建議打包時移除這個欄位，並列入敏感資訊檢查規則。
