@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EtAXYppLlmnc3OWfqfNNF33qsd9C9",
+  "object": "chat.completion",
+  "created": 1796817264,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target_basis\": \"consolidated_net_income\",\n  \"status\": \"unresolved\",\n  \"claims\": [\n    {\n      \"index\": 3,\n      \"basis\": \"operating_cash_flow\",\n      \"quote\": \"The reduction in net cash provided by operating activities in 2025 was primarily due to a lower cash-basis net earnings combined with slightly unfavorable year-over-year working capital movements.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"This explains the decline in operating cash flow. It cites lower cash-basis net earnings but does not explain why consolidated net income changed.\"\n    },\n    {\n      \"index\": 5,\n      \"basis\": \"consolidated_operating_income\",\n      \"quote\": \"Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"This reports a change in operating income, not a cause of the change in consolidated net income.\"\n    },\n    {\n      \"index\": 6,\n      \"basis\": \"aoci_reclassifications_to_net_earnings\",\n      \"quote\": \"Amounts reclassified from accumulated other comprehensive earnings/(losses) to net earnings (net of tax) were net losses of $411 million in 2025, $21 million in 2024 and $84 million in 2023.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The note quantifies reclassifications into net earnings but does not identify them as a reason for the year-over-year change in consolidated net income.\"\n    },\n    {\n      \"index\": 8,\n      \"basis\": \"consolidated_operating_income_margin\",\n      \"quote\": \"Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"Management explicitly attributes these drivers to operating income margin, not consolidated net income.\"\n    },\n    {\n      \"index\": 12,\n      \"basis\": \"adjusted_eps\",\n      \"quote\": \"Adjusted EPS decreased in 2025, driven by operating declines, higher interest and other expense, higher income taxes and lower benefit plan non-service income, partially offset by fewer shares outstanding, favorable currency-related items and the impact from an acquisition.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"This explains a non-GAAP per-share measure, which incorporates adjustments and changes in shares outstanding. It does not attribute the change in consolidated net income to those drivers.\"\n    }\n  ],\n  \"reason\": \"The relevant reporting period is fiscal 2025 compared with fiscal 2024. No supplied passage explicitly explains the year-over-year change in consolidated net income.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2770,
+    "completion_tokens": 1034,
+    "total_tokens": 3804,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2767,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 350,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

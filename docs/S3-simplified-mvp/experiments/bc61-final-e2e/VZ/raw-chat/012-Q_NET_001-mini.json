@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EtAa3LTfB4dWRvxV1Snmp0GWfg5Da",
+  "object": "chat.completion",
+  "created": 1796817419,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the change in consolidated net income and links it to operating revenues and expenses.\",\"limitation\":\"High-level explanation; does not detail the specific factors.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a period heading, no substantive explanation.\",\"limitation\":\"No management explanation.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Explains a component affecting net income, but not the overall net income change.\",\"limitation\":\"Addresses other income, net rather than net income.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Indicates a driver of selling, general and administrative expense, which may affect net income indirectly.\",\"limitation\":\"Only a partial expense driver and no net income statement effect.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Refers to other discussions and prior-year comparisons, not the requested net income change explanation.\",\"limitation\":\"No direct explanation of net income change.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains free cash flow change, not net income.\",\"limitation\":\"Different metric than net income.\"},\"p7\":{\"relevance\":\"context\",\"reason\":\"Explains net periodic benefit cost and pre-tax income effects, not net income change.\",\"limitation\":\"Not a direct net income explanation.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Introduces an expense change but gives no actual explanation in the quoted span.\",\"limitation\":\"Incomplete without the listed causes.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a date heading.\",\"limitation\":\"No substantive content.\"},\"p10\":{\"relevance\":\"context\",\"reason\":\"Introduces an expense increase but gives no actual explanation in the quoted span.\",\"limitation\":\"Incomplete without the listed causes.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Revenue change for a business segment, not the requested net income change.\",\"limitation\":\"Different subject.\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"States the changes were due to business operating revenues and expenses, but applies to segment operating income/EBITDA rather than net income.\",\"limitation\":\"Not the consolidated net income measure.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Explains operating cash flow change, not net income.\",\"limitation\":\"Different accounting measure.\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Explains actuarial gain, which may affect income, but not the requested net income change.\",\"limitation\":\"Not stated as net income change.\"},\"p15\":{\"relevance\":\"context\",\"reason\":\"Explains a pension and benefits credit in other income, not the overall net income change.\",\"limitation\":\"Component-level explanation only.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1],\"reason\":\"Management directly explained the change in consolidated net income as primarily resulting from factors described in connection with consolidated operating revenues and operating expenses.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.\",\"limitation\":\"High-level driver statement; the specific underlying factors are not in this span.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2465,
+    "completion_tokens": 712,
+    "total_tokens": 3177,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

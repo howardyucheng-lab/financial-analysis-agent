@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EtAYG7iTbzS0ZUd0xHDWmLdNefIoG",
+  "object": "chat.completion",
+  "created": 1796817308,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target_basis\": \"consolidated_net_income\",\n  \"status\": \"unresolved\",\n  \"claims\": [\n    {\n      \"index\": 3,\n      \"basis\": \"consolidated_financial_results\",\n      \"quote\": \"Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"Management attributes overall financial results to these drivers but does not explicitly link them to the change in consolidated net income. The 8% improvement refers to diluted earnings per share.\"\n    },\n    {\n      \"index\": 8,\n      \"basis\": \"other_income_net\",\n      \"quote\": \"Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"This explains the change in non-operating other income, not the change in consolidated net income.\"\n    },\n    {\n      \"index\": 11,\n      \"basis\": \"operating_expenses\",\n      \"quote\": \"Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"This explains the change in operating expenses, not the change in consolidated net income.\"\n    }\n  ],\n  \"reason\": \"The passages cover the fiscal 2025 versus 2024 comparison, but none explicitly explains why consolidated net income changed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1862,
+    "completion_tokens": 620,
+    "total_tokens": 2482,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1859,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 142,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

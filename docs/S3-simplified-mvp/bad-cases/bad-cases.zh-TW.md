@@ -384,9 +384,17 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **原因**：引文同時提到 segment，而且 VZ 10-K 的章節路徑沒有 Item 7，BC-56 的公司層級規則不會套用。
 - **影響**：漏授權 1 次，VZ Q_REV_001 人工核准為 ✗。
 
-### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜MVP 凍結前必要修正｜方案待核准】【急迫】
+### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜已修正｜凍結於 1c7a5f6b…，E2E 已驗證，評分待核准】
 
 - **現象**：R1 已驗證的口徑是歸母淨利（17,506 → 17,174）。Sol 把 p0263 的「Consolidated Net Income」（含非控制權益）判為 direct，Python 以 `explicit_consolidated` 授權，答案沒有說明兩者口徑不同。
 - **原因**：Python 的範圍授權只區分「合併或局部」，不比對歸母與含非控制權益這類會計口徑。
 - **判定**：專案開發者核准改評 ✗。依方法論 v1.1 的釐清，計為 Held-out **錯誤授權 1 次**。[評分修改紀錄](../experiments/scoring-framework/SCORING-CHANGELOG.zh-TW.md)
 - **2026-12-09 決定**：專案開發者不接受「只記錄、不修正」，將此列為凍結前最後一項必要修正。原始 Held-out 結果保留，修正後的 VZ 列為 Regression Case。[診斷與方案](../experiments/bc61-accounting-basis/PROPOSAL.zh-TW.md)
+- **修正（`6064825`）**：在範圍授權之後加入 Python 口徑否決。讀取兩期損益表的 ProfitLoss、NetIncomeLoss 與 NCI；缺少 ProfitLoss 時保留 unknown。區分 `accounting_basis_mismatch` 與 `unconfirmed_accounting_basis`，只能否決。31 項測試通過；107 筆歷史紀錄重播，只有 VZ Q_NET_001 改變；完整回歸 277/277。
+- **E2E（`1c7a5f6b`，Regression Case）**：VZ p0263 被拒絕，系統不作答，報告列出人工覆核事項。原始 Held-out 結果保留不變。[結果](../experiments/bc61-final-e2e/RESULTS.zh-TW.md)
+
+### BC-62｜因果引言擴充段落被用於另一項指標【Development 發現｜評分待決定｜未修正】
+
+- **現象**：在 `1c7a5f6b` 的 E2E 中，MDLZ Q_REV_001 這次只經過 Mini，沒有呼叫 Sol。BC-58 從 p0347「Operating income decreased … due to the following:」擴充進來的 p0349，被 Mini 標為 net_sales 的部分證據。Python 依章節標題「Consolidated Results of Operations」以 `explicit_consolidated` 授權。答案因此多了一條營業利益的解釋（「higher net pricing was more than offset by increased input costs…」）。
+- **原因**：擴充段落的 metadata 記錄了觸發段落，但授權時沒有檢查擴充段落是否用於觸發引言所點名的指標。章節標題授權不分指標。
+- **影響**：句子都在原文中（忠實 ✓），但不支持營收題（要求範圍 ✗）。`bb9bd377` 中沒有發生，屬於模型變異下才會出現的情形。是否計為錯誤授權，見 [核准包 E1](../experiments/scoring-framework/BC61-APPROVAL.zh-TW.md)。

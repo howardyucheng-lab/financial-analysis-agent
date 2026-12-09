@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EtAYD3cA8QYkksU9tL5k6kCXXOtVJ",
+  "object": "chat.completion",
+  "created": 1796817305,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"Provides period framing for the MD&A discussion but does not explain net income change.\",\"limitation\":\"No net income explanation.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Covers other comprehensive income/loss, not net income.\",\"limitation\":\"Different financial measure.\"},\"p3\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the change in net income with operational drivers and offsets.\",\"limitation\":\"States net income improved but does not quantify the change beyond the percent improvement.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Only states the fiscal year, no explanation.\",\"limitation\":\"No substantive content.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Balance sheet status note, not net income.\",\"limitation\":\"Different accounting area.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Comprehensive income tax note, not net income change.\",\"limitation\":\"Different measure.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Heading only, no explanation.\",\"limitation\":\"No substantive content.\"},\"p8\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains the change in other income, which is part of results of operations affecting net income, and includes the offset.\",\"limitation\":\"Addresses other income rather than net income directly.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow from operations, not net income.\",\"limitation\":\"Different statement and measure.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow from investing activities, not net income.\",\"limitation\":\"Different statement and measure.\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Explains operating expense changes that affect earnings, but it is not a direct net income explanation.\",\"limitation\":\"Indirect contributor only.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Stock award activity note, not net income.\",\"limitation\":\"Different accounting area.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"PBO and plan assets note, not net income.\",\"limitation\":\"Different accounting area.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Income tax liability reconciliation note, not net income change explanation.\",\"limitation\":\"Different measure.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Financing cash flows, not net income.\",\"limitation\":\"Different statement and measure.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[3,8,11],\"reason\":\"Management directly explained net income with operating drivers in the executive summary, and related results items provided additional context on other income and operating expenses, but no single passage fully isolates a net income bridge.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":3,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"Financial results – Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.\",\"limitation\":\"Direct net income explanation, but not a detailed reconciliation.\"},{\"requirement_id\":\"R2\",\"evidence_index\":8,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Other income, net – Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.\",\"limitation\":\"Explains a component affecting net income rather than net income itself.\"},{\"requirement_id\":\"R2\",\"evidence_index\":11,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices. In addition, the year-over-year comparison was negatively impacted by a gain on the sale of intermodal equipment in 2024 and higher crew staffing agreement ratification charges in 2025 as we reached agreements in both years.\",\"limitation\":\"Explains an earnings driver, not net income directly.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2303,
+    "completion_tokens": 949,
+    "total_tokens": 3252,
+    "prompt_tokens_details": {
+      "cached_tokens": 2176,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

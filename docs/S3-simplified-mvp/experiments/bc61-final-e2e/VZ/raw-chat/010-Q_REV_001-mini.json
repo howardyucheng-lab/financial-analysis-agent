@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EtAa0kf9Ni9HHki1UyVeNIlgW29UP",
+  "object": "chat.completion",
+  "created": 1796817416,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Title only; no revenue change explanation.\",\"limitation\":\"\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Describes a segment revenue change, not consolidated revenue.\",\"limitation\":\"\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Explains one component of revenue change, not the consolidated total.\",\"limitation\":\"\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"References changes in income/EBITDA from operating revenue and expense factors, but not the revenue change itself.\",\"limitation\":\"\"},\"p5\":{\"relevance\":\"context\",\"reason\":\"Segment-level operating income/EBITDA discussion, not consolidated revenue.\",\"limitation\":\"\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Date heading only; no explanation.\",\"limitation\":\"\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense discussion, not revenue.\",\"limitation\":\"\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense discussion, not revenue.\",\"limitation\":\"\"},\"p9\":{\"relevance\":\"context\",\"reason\":\"Explains business segment revenue changes, not consolidated revenue.\",\"limitation\":\"\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Cross-reference note only; no revenue explanation.\",\"limitation\":\"\"},\"p11\":{\"relevance\":\"context\",\"reason\":\"Explains segment revenue change, not consolidated revenue.\",\"limitation\":\"\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Expense discussion, not revenue.\",\"limitation\":\"\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Explains service revenue change, not consolidated revenue.\",\"limitation\":\"\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Explains another revenue component change, not the consolidated total.\",\"limitation\":\"\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Directly explains the consolidated revenue change with a principal driver and offset.\",\"limitation\":\"\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[15],\"reason\":\"The passage gives management's explanation for consolidated operating revenues increasing in 2025 versus 2024 and states the main driver and offset.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":15,\"source_basis\":\"net_sales\",\"role\":\"direct\",\"source_quote\":\"Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.\",\"limitation\":\"Explains the consolidated revenue change for 2025 versus 2024 only.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1964,
+    "completion_tokens": 545,
+    "total_tokens": 2509,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -9,7 +9,7 @@
 - Held-out：有效回答 0/4，錯誤授權 1（BC-61，會計口徑）。
 - 數值：已取得數值正確率 54/54，判準數值取得率 54/58，錯誤數值 0。
 
-九份交付文件在 [mvp-v1-deliverables](mvp-v1-deliverables/)。[Exit Criteria](mvp-v1-deliverables/EXIT-CRITERIA.zh-TW.md) 10/11。第 5 條未通過：專案開發者將 BC-61 列為凍結前最後一項必要修正，[診斷與方案](experiments/bc61-accounting-basis/PROPOSAL.zh-TW.md)待核准，核准前不實作。獨立覆核待執行。尚未合併 main，也尚未建立 `s3-mvp-v1` Tag。核心 Agent 功能不再擴充。
+九份交付文件在 [mvp-v1-deliverables](mvp-v1-deliverables/)。BC-61 已修正（`6064825`），新 runtime `1c7a5f6b`（freeze `e33cb5d`）的五家 E2E 已完成，USD 0.1652，[結果](experiments/bc61-final-e2e/RESULTS.zh-TW.md)。VZ 改為正確拒答（Regression Case）。新發現 BC-62：MDLZ 營收題引用了營業利益的解釋。AI-assisted 評分待核准（[核准包](experiments/scoring-framework/BC61-APPROVAL.zh-TW.md)，決策 E1–E3）。交付文件仍是 `bb9bd377` 版本，核准後更新。[Exit Criteria](mvp-v1-deliverables/EXIT-CRITERIA.zh-TW.md) 第 5 條待決定。獨立覆核待執行。尚未合併 main，也尚未建立 `s3-mvp-v1` Tag。核心 Agent 功能不再擴充。
 
 **前一版**：runtime SHA-256 `ac22c7802be3cf6a4e77a2445e7b73c8a80771291b2684faa571c4b687b0e7c9`（BC-56，專案開發者同意）**，取代 `ddeed15d…`，差異只有 `scripts/s3_scope.py` 的公司層級 MD&A 章節授權。完整 pytest 228 項通過。三家正式 E2E 都已完成：判準事實各 12/12、訊號各 5/5，敘事回答 3/8，合計 USD 0.1192。人工評分已完成：數值 13/13，引用 5/5 主張，錯誤授權 0，敘事覆蓋 ✓2／△1／✗5（[Scorecard](experiments/three-company-bc56-e2e/SCORECARD.zh-TW.md)）。`ac22c780…` 保留為修正前的穩定基準，暫不合併 main、暫不建立 Tag。已完成兩項診斷：UNP Q_OCF_003 的起點列限定為 ProfitLoss，修正後經離線模擬殘差為 0；MDLZ Q_OPI_001 的原因段落被橋接表與引言拆開。兩項都只提出方案，尚未修改。UNP p0212 列為 Known Limitation，淨利類題目維持不作答。專案開發者已核准最終計畫，Held-out 公司選定 SHW、VZ。BC-57（`3eba249`）、BC-58（`91799a8`）已提交，完整回歸 246/246；SHW、VZ 判準已核准並凍結（[approval.json](experiments/held-out-shw-vz/approval.json)）。下一步：階段 C 評分框架。待辦依[最終計畫](MVP-FINAL-PLAN.zh-TW.md)進行。[診斷](experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)[三家 E2E](experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
 
