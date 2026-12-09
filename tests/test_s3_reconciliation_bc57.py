@@ -1,5 +1,4 @@
 """BC-57: NetIncomeLoss starts the cash-flow reconciliation only when ProfitLoss and NCI are absent."""
-import importlib.util
 import json
 import re
 import sys
@@ -22,9 +21,7 @@ RUN = EX / "three-company-bc56-e2e/live-UNP"
 def unp():
     if not HTML.exists() or not (RUN / "structured.json").exists():
         pytest.skip("Saved UNP sources unavailable")
-    spec = importlib.util.spec_from_file_location("bc57_structured", EX / "stage7-costco-holdout/prototype.py")
-    structured = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(structured)
+    from s3_components import verified_rows as structured
     filing = json.loads((RUN / "structured.json").read_bytes())["filing"]
     return HTML.read_bytes().decode("utf-8-sig"), filing, structured
 

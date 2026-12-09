@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import pytest
 
-ROOT=Path.home()/'Desktop/financial-analysis-agent'
+ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from s3_delivery_report import generate,append_unapproved_scope_evidence
 

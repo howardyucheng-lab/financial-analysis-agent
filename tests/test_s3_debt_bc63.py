@@ -4,7 +4,6 @@ Before the fix, `except (ValueError, InvalidOperation)` referenced a name that w
 as an em dash raised NameError and stopped the whole company. The fix only adds the import; label discovery and
 the corroboration rule (sum of the two debt rows equals the including-current-maturities tag) are unchanged.
 """
-import importlib.util
 import sys
 from pathlib import Path
 
@@ -12,10 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from s3_debt import discover_labels  # noqa: E402
 
-spec = importlib.util.spec_from_file_location(
-    "bc63_structured", ROOT / "docs/S3-simplified-mvp/experiments/stage7-costco-holdout/prototype.py")
-structured = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(structured)
+from s3_components import verified_rows as structured  # noqa: E402
 
 CIK, END = 1234567, "2025-12-31"
 COMPANY = {"cik": CIK, "filing": {"ticker": "TEST", "accession": "0000000000-25-000001", "filing_date": "2026-02-01",

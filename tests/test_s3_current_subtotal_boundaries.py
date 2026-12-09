@@ -1,4 +1,3 @@
-import importlib.util
 import json
 from pathlib import Path
 
@@ -8,10 +7,9 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "docs/S3-simplified-mvp/experiments"
-path = EX / "stage7-costco-holdout/prototype.py"
-spec = importlib.util.spec_from_file_location("current_subtotal_boundaries", path)
-structured = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(structured)
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+from s3_components import verified_rows as structured  # noqa: E402
 END = "2025-12-31"
 
 

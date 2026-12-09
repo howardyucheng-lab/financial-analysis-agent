@@ -1,12 +1,11 @@
 """Offline Coca-Cola interest-coverage regression using the archived 2025 10-K."""
-import importlib.util
 import json
 import sys
 from pathlib import Path
 
 import pytest
 
-ROOT = Path.home() / "Desktop/financial-analysis-agent"
+ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENTS = ROOT / "docs/S3-simplified-mvp/experiments"
 FIXTURE = EXPERIMENTS / "s3-question-coverage-integration/live"
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -17,11 +16,8 @@ from financial_analysis_agent.ingestion import FinancialFact
 from financial_analysis_agent.tools.signal_details import screen_with_details
 
 def load_prototype():
-    path = EXPERIMENTS / "stage7-costco-holdout/prototype.py"
-    spec = importlib.util.spec_from_file_location("ko_original_prototype", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    from s3_components import verified_rows
+    return verified_rows
 
 @pytest.fixture(scope="module")
 def data():

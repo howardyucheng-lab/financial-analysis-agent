@@ -1,10 +1,10 @@
 """Original-statement regression: broad net interest is not standalone expense."""
-import importlib.util,json,sys
+import json,sys
 from pathlib import Path
 from zipfile import ZipFile
 import pytest
 
-ROOT=Path.home()/'Desktop/financial-analysis-agent'
+ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from s3_reconciliation import standalone_interest_label,validate_facts
 from s3_concept_discovery import process
@@ -33,9 +33,7 @@ def pep():
         html=z.read('PEP.html'); companyfacts=json.loads(z.read('PEP.json'))
     data=json.loads((folder/'results/PEP-offline.json').read_text(encoding='utf8'))
     facts=[FinancialFact(**r) for r in data['selected_facts']]
-    path=ROOT/'docs/S3-simplified-mvp/experiments/stage7-costco-holdout/prototype.py'
-    spec=importlib.util.spec_from_file_location('interest_scope_structured',path)
-    structured=importlib.util.module_from_spec(spec);spec.loader.exec_module(structured)
+    from s3_components import verified_rows as structured
     return html,companyfacts,facts,structured,data['filing']['source_url']
 
 def test_pep_rejected_without_disrupting_other_facts(pep):

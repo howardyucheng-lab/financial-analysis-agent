@@ -1,7 +1,5 @@
 """Run the Stage 6C S3 MVP on a fresh SEC filing; the existing S3 scripts remain rollback entry points."""
 import argparse
-import ast
-import importlib.util
 import json
 import re
 import sys
@@ -37,31 +35,19 @@ from financial_analysis_agent.ingestion.sec import SecCompanyFactsClient
 from financial_analysis_agent.tools.signal_details import screen_with_details
 
 ROOT = Path(__file__).resolve().parents[1]
-# A staged copy in the workspace can use the project sources without changing production.
-if not (ROOT / "docs/S3-simplified-mvp").is_dir():
-    ROOT = Path.home() / "Desktop/financial-analysis-agent"
-EX = ROOT / "docs/S3-simplified-mvp/experiments"
 sys.path.insert(0,str(ROOT/"scripts"))
 from run_investigation import EVIDENCE_PROMPT
 
-def module(name, path):
-    spec=importlib.util.spec_from_file_location(name,path)
-    loaded=importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(loaded)
-    return loaded
+# Production components formerly loaded by file path from experiment folders (s3_components/derive.py).
+from s3_components import QUESTION_BANK
+from s3_components import verified_rows as structured
+from s3_components import numeric_assembly as adapter
+from s3_components import routing_rules as router
+from s3_components import evaluator_schema as span
+from s3_components import semantic_review as semantic
+from s3_components.final_rules import RULES as FINAL_RULES
 
-structured=module("s3_verified_rows",EX/"stage7-costco-holdout/prototype.py")
-adapter=module("s3_numeric_assembly",EX/"s3-stage6c-integration/stage6c_adapter.py")
-router=module("s3_b2_rules",EX/"stage6c-router-holdout/frozen.py")
-span=module("s3_evaluator_schema",EX/"stage6c-model-ab/run.py")
-semantic=module("s3_semantic_review",EX/"stage6c-semantic-review/run.py")
-
-def literal(path, name):
-    tree=ast.parse(path.read_text(encoding="utf8"))
-    return next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
-                and any(isinstance(t,ast.Name) and t.id==name for t in n.targets))
-
-FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+literal(EX/"stage6c-final-output-refinement/run.py","rules")
+FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+FINAL_RULES
 MINI="gpt-5.4-mini-2026-03-17"
 SOL="gpt-6.2-sol"
 EMBED="text-embedding-3-small"
@@ -895,7 +881,7 @@ def company_selection(ctx):
         original_mismatches=ctx.original_mismatches
         recovered_revenue=ctx.recovered_revenue
         screening=ctx.screening
-        question_bank=json.loads((EX.parent/"question-bank-s3-draft.json").read_text(encoding="utf8"))
+        question_bank=json.loads(QUESTION_BANK.read_text(encoding="utf8"))
         selection=build_s3_question_selection(screening,question_bank) if automatic else None
         dump(out/"screening.json",{"screening":screening,"selection":selection,"selected_facts":[asdict(f) for f in selected_facts],
              "source":"SEC Company Facts selected for the same 10-K, dates and matched to original consolidated iXBRL",
@@ -919,7 +905,7 @@ def company_index(ctx):
     company["financial_scope_definitions"]=filing_scope_definitions(source_html)
     dump(out/"structured.json",company)
     docs=paragraphs(source_html,company["filing"])
-    bank=json.loads((EX.parent/"question-bank-s3-draft.json").read_text(encoding="utf8"))["questions"]
+    bank=json.loads(QUESTION_BANK.read_text(encoding="utf8"))["questions"]
     client=OpenAI(timeout=60,max_retries=0)
     vectors=embed(client,[d["text"] for d in docs],info.setdefault("filing_embeddings",{}))
     info["passages"]=len(docs)

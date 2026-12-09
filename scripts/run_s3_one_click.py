@@ -11,8 +11,6 @@ from urllib.request import Request, urlopen
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
-if not (ROOT / "docs/S3-simplified-mvp").is_dir():
-    ROOT = Path.home() / "Desktop/financial-analysis-agent"
 
 def get_json(url, agent):
     with urlopen(Request(url, headers={"User-Agent": agent}), timeout=40) as response:

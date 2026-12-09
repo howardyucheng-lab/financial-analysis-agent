@@ -10,7 +10,7 @@ from financial_analysis_agent.tools.profitability_screening import screen_profit
 from financial_analysis_agent.tools.working_capital_screening import screen_working_capital
 from financial_analysis_agent.agent.experiments.s3_question_selection import build_s3_question_selection
 
-ROOT = Path.home() / 'Desktop' / 'financial-analysis-agent'
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture

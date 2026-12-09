@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 import pytest
-sys.path.insert(0,str(Path.home()/'Desktop/financial-analysis-agent/scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from s3_scope import authorization_role
 
 @pytest.mark.parametrize('scope',['Regional Segment','Consumer Division','Northern Business Unit'])

@@ -1,6 +1,5 @@
 """BC-55: same-value whitelisted concept synonyms are adopted automatically, nothing else is."""
 import copy
-import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -26,10 +25,7 @@ ADOPTED = "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
 def orcl():
     if not HTML.exists() or not FACTS.exists():
         pytest.skip("Saved ORCL sources unavailable")
-    spec = importlib.util.spec_from_file_location(
-        "bc55_structured", EX / "stage7-costco-holdout/prototype.py")
-    structured = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(structured)
+    from s3_components import verified_rows as structured
     return HTML.read_bytes().decode("utf-8-sig"), json.loads(FACTS.read_bytes()), structured
 
 

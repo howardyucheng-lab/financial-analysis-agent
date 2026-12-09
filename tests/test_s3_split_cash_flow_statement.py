@@ -1,15 +1,12 @@
-import importlib.util
 from pathlib import Path
 
 import pytest
 from bs4 import BeautifulSoup
 
 
-PROTOTYPE = (Path(__file__).resolve().parents[1] /
-             "docs/S3-simplified-mvp/experiments/stage7-costco-holdout/prototype.py")
-spec = importlib.util.spec_from_file_location("split_cash_flow_structured", PROTOTYPE)
-structured = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(structured)
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from s3_components import verified_rows as structured  # noqa: E402
 
 
 def split_statement(heading, financing_context):

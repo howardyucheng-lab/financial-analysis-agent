@@ -2,7 +2,6 @@
 
 Synthetic iXBRL income statements; excerpts are real filing wording where noted. The check may only veto.
 """
-import importlib.util
 import sys
 from pathlib import Path
 
@@ -16,9 +15,7 @@ from s3_accounting_basis import basis_check, income_statement_basis, named_bases
 EX = ROOT / "docs/S3-simplified-mvp/experiments"
 CIK = 1234
 PRIOR, CURRENT = "2024-12-31", "2025-12-31"
-spec = importlib.util.spec_from_file_location("bc61_structured", EX / "stage7-costco-holdout/prototype.py")
-structured = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(structured)
+from s3_components import verified_rows as structured  # noqa: E402
 
 VZ_P0263 = ("The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above "
             "during 2025 compared to 2024 were primarily a result of the factors described above in connection with "

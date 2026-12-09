@@ -5,7 +5,7 @@ from zipfile import ZipFile
 import pytest
 from bs4 import BeautifulSoup
 
-ROOT=Path.home()/'Desktop/financial-analysis-agent'
+ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from run_s3_mvp import paragraphs,toc_heading_paths,indexed_heading_path
 
