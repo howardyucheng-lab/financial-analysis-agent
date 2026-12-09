@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EtB0o9qoRjivUkNXJyXr9YGdzJ5DO",
+  "object": "chat.completion",
+  "created": 1796819078,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target_basis\": \"consolidated_operating_income\",\n  \"status\": \"partial\",\n  \"claims\": [\n    {\n      \"index\": 1,\n      \"basis\": \"consolidated_operating_income\",\n      \"quote\": \"Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"This establishes the size of the 2025 decline, but the passage stops before giving its causes.\"\n    },\n    {\n      \"index\": 17,\n      \"basis\": \"consolidated_operating_income\",\n      \"quote\": \"Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.\",\n      \"period_matches\": true,\n      \"support\": \"partial\",\n      \"reason\": \"In the consolidated 2025-versus-2024 discussion, management explicitly identifies a $94 million favorable offset to the decline. It does not explain the overall decline.\"\n    },\n    {\n      \"index\": 3,\n      \"basis\": \"consolidated_operating_income_margin\",\n      \"quote\": \"The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"Management explicitly attributes these drivers to the change in margin, not to the change in consolidated operating income dollars.\"\n    },\n    {\n      \"index\": 9,\n      \"basis\": \"adjusted_operating_income\",\n      \"quote\": \"Adjusted Operating Income: Favorable currency-related items of $94 million were driven by favorable currency translation rate changes of $86 million and extreme pricing of $8 million.\",\n      \"period_matches\": false,\n      \"support\": \"none\",\n      \"reason\": \"The breakdown is labeled Adjusted Operating Income and does not independently establish the reporting period.\"\n    },\n    {\n      \"index\": 15,\n      \"basis\": \"consolidated_selling_general_and_administrative_expenses\",\n      \"quote\": \"Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The passage explains a change in selling, general and administrative expenses without explicitly linking it to the consolidated operating income decline.\"\n    },\n    {\n      \"index\": 16,\n      \"basis\": \"unknown\",\n      \"quote\": \"During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The passage describes pricing, costs, and mix in 2025 but does not name the financial measure those factors explain.\"\n    },\n    {\n      \"index\": 10,\n      \"basis\": \"latin_america_segment_operating_income\",\n      \"quote\": \"Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remeasurement of net monetary position in highly inflationary countries.\",\n      \"period_matches\": false,\n      \"support\": \"none\",\n      \"reason\": \"These drivers explain a Latin America segment increase, not the consolidated decline. The passage does not establish the comparison period.\"\n    },\n    {\n      \"index\": 12,\n      \"basis\": \"europe_segment_operating_income\",\n      \"quote\": \"Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries.\",\n      \"period_matches\": false,\n      \"support\": \"none\",\n      \"reason\": \"These drivers explain a Europe segment decline, not the consolidated decline. The passage does not establish the comparison period.\"\n    }\n  ],\n  \"reason\": \"Consolidated operating income fell $2,797 million in 2025 versus 2024. The supplied passages explicitly identify a $94 million favorable currency-related offset, but do not establish the main causes of the dollar decline. The margin explanation and the Latin America and Europe segment explanations apply to different measures.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3021,
+    "completion_tokens": 1344,
+    "total_tokens": 4365,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3018,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 343,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

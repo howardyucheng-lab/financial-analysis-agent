@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EtB0dNA3zWt9aqUei6RmQmd8GKZP1",
+  "object": "chat.completion",
+  "created": 1796819067,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passages\":{\"p1\":{\"relevance\":\"context\",\"reason\":\"States the comparison period for consolidated results but does not explain revenue change.\",\"limitation\":\"No driver details.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Directs the reader to a prior filing for 2024 versus 2023, not the current period's revenue change.\",\"limitation\":\"Different period.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a heading/date line with no explanatory content.\",\"limitation\":\"No substantive disclosure.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses internal control changes, not revenue.\",\"limitation\":\"Unrelated subject.\"},\"p5\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains the consolidated net revenue increase with material drivers and offsets.\",\"limitation\":\"Uses net revenues rather than a generic revenue label.\"},\"p6\":{\"relevance\":\"highly_relevant\",\"reason\":\"States the consolidated net revenue increase and points to the underlying changes section.\",\"limitation\":\"No drivers in the sentence itself.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Introduces currency-related non-GAAP items, not consolidated revenue change.\",\"limitation\":\"Not a revenue explanation.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Addresses operating income, not revenue, though it is in the same MD&A section.\",\"limitation\":\"Wrong financial measure.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Restructuring liability activity is unrelated to revenue change.\",\"limitation\":\"Different account.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses operating cash flow, not revenue.\",\"limitation\":\"Different measure.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Audit opinion paragraph with no management explanation of revenue.\",\"limitation\":\"No MD&A disclosure.\"},\"p12\":{\"relevance\":\"context\",\"reason\":\"Explains operating income margin changes, not revenue change.\",\"limitation\":\"Different measure.\"},\"p13\":{\"relevance\":\"highly_relevant\",\"reason\":\"Explains the net revenue increase with drivers and offsets, including pricing, currency, volume/mix, and lapping distributor agreement.\",\"limitation\":\"Region-specific discussion rather than consolidated results.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Segment reporting table lead-in, not an explanation of revenue change.\",\"limitation\":\"No driver disclosure.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains SG&A expense changes, not revenue.\",\"limitation\":\"Different line item.\"},\"p16\":{\"relevance\":\"context\",\"reason\":\"Discusses pricing, costs, and volume/mix, but as operating commentary rather than consolidated revenue change.\",\"limitation\":\"Not framed as revenue; mixed with cost factors.\"},\"p17\":{\"relevance\":\"context\",\"reason\":\"Explains operating income effects from currency-related items, not revenue change.\",\"limitation\":\"Different measure.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[5,6,13],\"reason\":\"Management disclosed the consolidated net revenue change and its main drivers and offsets: higher net pricing, acquisition revenue, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year distributor revenue.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":5,\"source_basis\":\"net_sales\",\"role\":\"direct\",\"source_quote\":\"Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.\",\"limitation\":\"Uses net revenues rather than a generic revenue label.\"},{\"requirement_id\":\"R2\",\"evidence_index\":6,\"source_basis\":\"net_sales\",\"role\":\"direct\",\"source_quote\":\"Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).\",\"limitation\":\"The sentence states the change but not the drivers.\"},{\"requirement_id\":\"R2\",\"evidence_index\":13,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp).\",\"limitation\":\"Region-level disclosure, not consolidated results.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3243,
+    "completion_tokens": 1003,
+    "total_tokens": 4246,
+    "prompt_tokens_details": {
+      "cached_tokens": 3072,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}
