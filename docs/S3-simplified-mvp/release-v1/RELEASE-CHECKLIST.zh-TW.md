@@ -49,7 +49,7 @@
 | D3 | `PROJECT-IMPACT-REPORT` 附錄 B、C 的刪除 | 確認是專案開發者的修改：Claude 列出 14 行內容後，開發者回覆「提交刪除」，提交為 `f6a652a` |
 | D4 | 指紋 `382dd147`、Benchmark、Golden Cases、Held-out 結果不變 | 見第 5 節 |
 | D5 | 機密檢查 | 追蹤檔案與資料包中沒有 API key、`.env` 值或 SEC 聯絡資訊 |
-| D6 | 發版確認 | **等待專案開發者核准** |
+| D6 | 發版確認 | **2026-12-10 專案開發者核准**；見 [Release Summary](RELEASE-SUMMARY.zh-TW.md) |
 
 ## 2. 發版步驟（取得確認後執行）
 

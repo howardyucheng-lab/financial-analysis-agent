@@ -1,0 +1,29 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "382dd147be40aea6b12dbafcf078cda55cb877286516a778385f50423bfba366",
+  "replaces": "60da5a12f7f534aa136e7280cc7840e3f7115d58cc46eabb5ad36508a4cf4375",
+  "approval": "Project developer, 2026-12-10: release approved (freeze 382dd147, fast-forward main, annotated tag s3-mvp-v1), after the third independent differential review (conditional pass) and its close-out (5dcb125).",
+  "release_tag": "s3-mvp-v1 (annotated; points to the commit that adds this file)",
+  "candidate_fingerprint_sha256_lf": "7aff7fb38f2ab9697f9e0c86620f27e875cf57213c9c4581af02ad9953b08ef9",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF (60da5a12 and earlier: raw Windows working-tree bytes)",
+  "evidence": {
+    "independently_verified": "third review (HEAD f7c3e23, Linux, Python 3.13.5, offline): package manifest, fingerprint.py --check, derive.py --check incl. AST, BC-63 diff and its 3 tests, import change, pilot rescoring SAME, build.py --check, no change to Benchmark/scores/Held-out/freeze records since 331364b",
+    "developer_only": "full regression 340/340 (s3-components-refactor/regression.xml); 138-record replay 0 changes (replay-b1.json); LangGraph saved-output equivalence SBUX/PEP/KO; runtime-only copy imports; clean-environment CI on Windows only 293 passed / 47 skipped",
+    "not_independently_reproduced": "reviewer could not install requirements-ci.txt versions; partial Linux pytest 244 passed / 33 skipped / 2 failed / 9 collection errors, all from missing dependencies; full run with saved data timed out. This is not a Linux CI acceptance."
+  },
+  "scope_of_evidence": "Final scores and Benchmark remain from da2f8ed9 (MDLZ) and 1c7a5f6b (UNP, ORCL, SHW, VZ); Held-out official result remains bb9bd377. 382dd147 has no new E2E; it is shown equivalent to 60da5a12 by verbatim derivation, saved-output replay and historical replay.",
+  "version_mapping": {
+    "bb9bd377": "Held-out official result (b381786)",
+    "1c7a5f6b": "Final Composite Evaluation UNP/ORCL/SHW/VZ (e33cb5d)",
+    "da2f8ed9": "Final Composite Evaluation MDLZ (1ef25b0)",
+    "60da5a12": "B1 + BC-57 (331364b)",
+    "382dd147": "BC-63 + minimal refactor; released as s3-mvp-v1"
+  },
+  "open_limitations": [
+    "Full regression, replay and saved-output equivalence not independently reproduced",
+    "CI verified on Windows only by the developer; Windows and Linux runners must actually pass when CI is enabled",
+    "New F1/F3 Sol route has no real-model trigger evidence",
+    "Scores not independently re-scored",
+    "07-KNOWN-LIMITATIONS.zh-TW.md"
+  ]
+}

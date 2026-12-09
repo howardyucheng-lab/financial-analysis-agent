@@ -20,6 +20,7 @@
 | 2026-12-09 | MDLZ 營收題 E2E 與凍結 | 核准單次 E2E（上限 USD 0.30），通過後凍結 `60da5a12`。E2E 完成、錯誤授權 0、USD 0.0108、新路由未觸發 | [E2E 結果](../experiments/b1-mdlz-revenue-e2e/RESULTS.zh-TW.md)、[freeze.json](../experiments/b1-integration/freeze.json) |
 | 2026-12-10 | `60da5a12` 差異覆核結果 | 有條件通過，沒有阻擋項。收尾：修正語意實驗評分的跨平台行尾驗證；記錄覆核環境限制；保留既有 benchmark、Held-out 與版本對應限制 | [差異覆核資料包](../review-package-60da5a12/README-REVIEW.zh-TW.md) |
 | 2026-12-10 | BC-63 與最小重構 | 先修正 BC-63；核准最小重構：正式程式改由 `scripts/s3_components/` 提供，不再依賴實驗目錄與家目錄，不改業務邏輯、Prompt、模型路由與檢索策略。發版候選 runtime 為 `382dd147`，發版前需再次確認 | [方案](../release-v1/REFACTOR-PROPOSAL.zh-TW.md)、[驗收結果](../experiments/s3-components-refactor/RESULTS.zh-TW.md) |
+| 2026-12-10 | **正式發版核准** | 第三輪差異覆核（有條件通過）的收尾完成後核准發版：凍結 runtime `382dd147`、`s3/bc53-freeze` 快進合併至 main、建立 annotated tag `s3-mvp-v1`。保留獨立覆核的驗證限制：完整回歸、重播與保存輸出等價只有開發者實測，不屬於獨立驗證；本次發版不代表已完成 Linux CI 驗收。不修改核心邏輯、不新增實驗、不呼叫付費 API、不刪除歷史檔案 | [freeze.json](../experiments/s3-components-refactor/freeze.json)、[Release Summary](../release-v1/RELEASE-SUMMARY.zh-TW.md) |
 
 ## 獨立覆核
 
