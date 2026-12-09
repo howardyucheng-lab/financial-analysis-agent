@@ -393,7 +393,7 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **修正（`6064825`）**：在範圍授權之後加入 Python 口徑否決。讀取兩期損益表的 ProfitLoss、NetIncomeLoss 與 NCI；缺少 ProfitLoss 時保留 unknown。區分 `accounting_basis_mismatch` 與 `unconfirmed_accounting_basis`，只能否決。31 項測試通過；107 筆歷史紀錄重播，只有 VZ Q_NET_001 改變；完整回歸 277/277。
 - **E2E（`1c7a5f6b`，Regression Case）**：VZ p0263 被拒絕，系統不作答，報告列出人工覆核事項。原始 Held-out 結果保留不變。[結果](../experiments/bc61-final-e2e/RESULTS.zh-TW.md)
 
-### BC-62｜因果引言擴充段落被用於另一項指標【Development 發現｜錯誤授權｜MVP 凍結前必要修正｜方案待核准】
+### BC-62｜因果引言擴充段落被用於另一項指標【Development 發現｜錯誤授權｜已修正（`47d2864`，runtime `da2f8ed9`）】
 
 - **現象**：在 `1c7a5f6b` 的 E2E 中，MDLZ Q_REV_001 這次只經過 Mini，沒有呼叫 Sol。BC-58 從 p0347「Operating income decreased … due to the following:」擴充進來的 p0349，被 Mini 標為 net_sales 的部分證據。Python 依章節標題「Consolidated Results of Operations」以 `explicit_consolidated` 授權。答案因此多了一條營業利益的解釋（「higher net pricing was more than offset by increased input costs…」）。
 - **原因**：擴充段落的 metadata 記錄了觸發段落，但授權時沒有檢查擴充段落是否用於觸發引言所點名的指標。章節標題授權不分指標。
@@ -403,4 +403,8 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
   - Mini 的 `source_basis` 沒有營業利益這個值，標成 `net_sales` 後路由不會送 Sol。
   - 同一引言管轄的 p0350 在 18 筆紀錄中直接進入 Top 15，只限制擴充段落會被繞過。
   - 8 份財報只有 1 個引言。
-- [診斷與方案比較](../experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md)：推薦方案 A，由 Python 依文件結構否決。
+- [診斷與方案比較](../experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md)：推薦方案 A，由 Python 依文件結構否決。專案開發者核准方案 A。
+- **修正**（`47d2864`）：`scripts/s3_metric_alignment.py`。只要段落落在因果引言管轄範圍內（與 BC-58 共用停止條件），不論它是 Top 15 還是擴充進來的，都比對引言點名的指標與題目指標。不符為 `financial_metric_mismatch`，無法辨識為 `unconfirmed_financial_metric`，報告列出人工覆核事項。只能否決。營業利益、營業利益率、調整後營業利益分開比對。
+- **離線驗收**：新增測試涵蓋正向、反向、多指標、主題轉換、指標不明與只否決；126 筆保存紀錄重播只有 `1c7a5f6b` MDLZ Q_REV_001 的 p0349 改變；BC-58 重播不變；完整回歸 299/299。`final-answer-step5` 的 AAPL、CAT 兩筆早期紀錄沒有保存財報，無法重播，列為限制。
+- **E2E（`da2f8ed9`，只跑 MDLZ）**：第 1 次因預留上限設定不足而中止（USD 0.0841，紀錄保留於 `bc62-mdlz-e2e`）；第 2 次完成（USD 0.0874，[結果](../experiments/bc62-mdlz-e2e-attempt2/RESULTS.zh-TW.md)）。Mini 沒有再提出 p0349，所以否決沒有在 E2E 觸發；p0351 對營業利益題仍被授權（正向路徑已在 E2E 確認）。
+- **殘留限制**：Mini 的 `source_basis` 沒有營業利益選項，營收題標為 `net_sales` 時不送 Sol；改由 Python 否決攔下，不修改 schema 與路由。

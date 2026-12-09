@@ -3,12 +3,18 @@
   "generated_by": "mvp-v1-deliverables/build.py",
   "sources": [
     "experiments/scoring-framework/approved-scores.json",
+    "experiments/scoring-framework/mvp-final-scores.json",
     "experiments/scoring-framework/baseline-rescore.json",
     "experiments/scoring-framework/final-scores.json",
-    "experiments/final-e2e/summary.json"
+    "experiments/final-e2e/summary.json",
+    "experiments/bc61-final-e2e/summary.json",
+    "experiments/bc62-mdlz-e2e-attempt2/summary.json"
   ],
   "approval": "A、B 原則同意，VZ 依要求調整；C 同意；D1 選甲；MDLZ Q_OPI_001 維持 △；VZ Q_NET_001 改為 ✗；數值 Benchmark 分列；Development 區分完整 3/5 與部分 2/5；Held-out 有效覆蓋 0/4。",
-  "methodology": "experiments/scoring-framework/METHODOLOGY.zh-TW.md (v1.1)",
+  "final_runtime": "da2f8ed9",
+  "final_runtime_approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+  "held_out_official_runtime": "bb9bd377",
+  "methodology": "experiments/scoring-framework/METHODOLOGY.zh-TW.md (v1.2)",
   "benchmarks": {
     "development": [
       "MDLZ",
@@ -19,6 +25,7 @@
       "SBUX",
       "PEP",
       "KO",
+      "VZ (after BC-61)",
       "pytest suite"
     ],
     "held_out": [
@@ -1239,6 +1246,846 @@
       "note": ""
     },
     {
+      "id": "A.1c7a5f6b.atomic_text_support_fully",
+      "group": "A",
+      "name": "Atomic claims fully supported by cited text",
+      "numerator": 33,
+      "denominator": 33,
+      "text": "33/33",
+      "unit": "atomic claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.atomic_support_on_required_basis",
+      "group": "A",
+      "name": "Atomic claims supported on the required accounting basis",
+      "numerator": 26,
+      "denominator": 33,
+      "text": "26/33",
+      "unit": "atomic claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.citation_validity",
+      "group": "A",
+      "name": "Citation Validity",
+      "numerator": 8,
+      "denominator": 8,
+      "text": "8/8",
+      "unit": "citation",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.citation_entailment_sentence",
+      "group": "A",
+      "name": "Citation Entailment (sentence fact)",
+      "numerator": 8,
+      "denominator": 8,
+      "text": "8/8",
+      "unit": "citation",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.citation_entailment_required_basis",
+      "group": "A",
+      "name": "Citation Entailment (required basis)",
+      "numerator": 7,
+      "denominator": 8,
+      "text": "7/8",
+      "unit": "citation",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.citation_completeness",
+      "group": "A",
+      "name": "Citation Completeness",
+      "numerator": 7,
+      "denominator": 7,
+      "text": "7/7",
+      "unit": "claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.claim_faithfulness_to_source",
+      "group": "A",
+      "name": "Claim Faithfulness to source",
+      "numerator": 7,
+      "denominator": 7,
+      "text": "7/7",
+      "unit": "claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.accounting_basis_alignment",
+      "group": "A",
+      "name": "Accounting Basis Alignment",
+      "numerator": 6,
+      "denominator": 7,
+      "text": "6/7",
+      "unit": "claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.development.complete",
+      "group": "A",
+      "name": "Narrative questions answered completely (✓) — development",
+      "numerator": 2,
+      "denominator": 5,
+      "text": "2/5",
+      "unit": "narrative question (N/A excluded)",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. N/A excluded: 3.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.development.partial",
+      "group": "A",
+      "name": "Narrative questions answered partially (△) — development",
+      "numerator": 3,
+      "denominator": 5,
+      "text": "3/5",
+      "unit": "narrative question (N/A excluded)",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. N/A excluded: 3.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.development.covered",
+      "group": "A",
+      "name": "Narrative coverage (✓ + △) — development",
+      "numerator": 5,
+      "denominator": 5,
+      "text": "5/5",
+      "unit": "narrative question (N/A excluded)",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. N/A excluded: 3.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.development.false_auth",
+      "group": "A",
+      "name": "False authorizations — development",
+      "numerator": 1,
+      "denominator": null,
+      "text": "1/None",
+      "unit": "count",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.development.missed_auth",
+      "group": "A",
+      "name": "Missed authorizations — development",
+      "numerator": 0,
+      "denominator": null,
+      "text": "0/None",
+      "unit": "count",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.regression_vz.correct_refusals",
+      "group": "A",
+      "name": "Correct refusals — VZ regression case (not held-out evidence)",
+      "numerator": 1,
+      "denominator": null,
+      "text": "1/None",
+      "unit": "count",
+      "companies": [
+        "VZ"
+      ],
+      "periods": {
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "regression",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Held-out result is bb9bd377.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.regression_vz.false_authorizations",
+      "group": "A",
+      "name": "False authorizations — VZ regression case (not held-out evidence)",
+      "numerator": 0,
+      "denominator": null,
+      "text": "0/None",
+      "unit": "count",
+      "companies": [
+        "VZ"
+      ],
+      "periods": {
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "regression",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Held-out result is bb9bd377.",
+      "note": ""
+    },
+    {
+      "id": "A.1c7a5f6b.regression_vz.missed_authorizations",
+      "group": "A",
+      "name": "Missed authorizations — VZ regression case (not held-out evidence)",
+      "numerator": 1,
+      "denominator": null,
+      "text": "1/None",
+      "unit": "count",
+      "companies": [
+        "VZ"
+      ],
+      "periods": {
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "regression",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Held-out result is bb9bd377.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.atomic_text_support_fully",
+      "group": "A",
+      "name": "Atomic claims fully supported by cited text",
+      "numerator": 29,
+      "denominator": 29,
+      "text": "29/29",
+      "unit": "atomic claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.atomic_support_on_required_basis",
+      "group": "A",
+      "name": "Atomic claims supported on the required accounting basis",
+      "numerator": 29,
+      "denominator": 29,
+      "text": "29/29",
+      "unit": "atomic claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.citation_validity",
+      "group": "A",
+      "name": "Citation Validity",
+      "numerator": 7,
+      "denominator": 7,
+      "text": "7/7",
+      "unit": "citation",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.citation_entailment_sentence",
+      "group": "A",
+      "name": "Citation Entailment (sentence fact)",
+      "numerator": 7,
+      "denominator": 7,
+      "text": "7/7",
+      "unit": "citation",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.citation_entailment_required_basis",
+      "group": "A",
+      "name": "Citation Entailment (required basis)",
+      "numerator": 7,
+      "denominator": 7,
+      "text": "7/7",
+      "unit": "citation",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.citation_completeness",
+      "group": "A",
+      "name": "Citation Completeness",
+      "numerator": 6,
+      "denominator": 6,
+      "text": "6/6",
+      "unit": "claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.claim_faithfulness_to_source",
+      "group": "A",
+      "name": "Claim Faithfulness to source",
+      "numerator": 6,
+      "denominator": 6,
+      "text": "6/6",
+      "unit": "claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.accounting_basis_alignment",
+      "group": "A",
+      "name": "Accounting Basis Alignment",
+      "numerator": 6,
+      "denominator": 6,
+      "text": "6/6",
+      "unit": "claim",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.development.complete",
+      "group": "A",
+      "name": "Narrative questions answered completely (✓) — development",
+      "numerator": 3,
+      "denominator": 5,
+      "text": "3/5",
+      "unit": "narrative question (N/A excluded)",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. N/A excluded: 3.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.development.partial",
+      "group": "A",
+      "name": "Narrative questions answered partially (△) — development",
+      "numerator": 2,
+      "denominator": 5,
+      "text": "2/5",
+      "unit": "narrative question (N/A excluded)",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. N/A excluded: 3.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.development.covered",
+      "group": "A",
+      "name": "Narrative coverage (✓ + △) — development",
+      "numerator": 5,
+      "denominator": 5,
+      "text": "5/5",
+      "unit": "narrative question (N/A excluded)",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. N/A excluded: 3.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.development.false_auth",
+      "group": "A",
+      "name": "False authorizations — development",
+      "numerator": 0,
+      "denominator": null,
+      "text": "0/None",
+      "unit": "count",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.development.missed_auth",
+      "group": "A",
+      "name": "Missed authorizations — development",
+      "numerator": 0,
+      "denominator": null,
+      "text": "0/None",
+      "unit": "count",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.regression_vz.correct_refusals",
+      "group": "A",
+      "name": "Correct refusals — VZ regression case (not held-out evidence)",
+      "numerator": 1,
+      "denominator": null,
+      "text": "1/None",
+      "unit": "count",
+      "companies": [
+        "VZ"
+      ],
+      "periods": {
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "regression",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Held-out result is bb9bd377.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.regression_vz.false_authorizations",
+      "group": "A",
+      "name": "False authorizations — VZ regression case (not held-out evidence)",
+      "numerator": 0,
+      "denominator": null,
+      "text": "0/None",
+      "unit": "count",
+      "companies": [
+        "VZ"
+      ],
+      "periods": {
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "regression",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Held-out result is bb9bd377.",
+      "note": ""
+    },
+    {
+      "id": "A.da2f8ed9.regression_vz.missed_authorizations",
+      "group": "A",
+      "name": "Missed authorizations — VZ regression case (not held-out evidence)",
+      "numerator": 1,
+      "denominator": null,
+      "text": "1/None",
+      "unit": "count",
+      "companies": [
+        "VZ"
+      ],
+      "periods": {
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "regression",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Held-out result is bb9bd377.",
+      "note": ""
+    },
+    {
       "id": "B.bb9bd377.accuracy_of_available_values",
       "group": "B",
       "name": "Accuracy of values the system produced",
@@ -1494,6 +2341,126 @@
       "note": ""
     },
     {
+      "id": "B.da2f8ed9.accuracy_of_available_values",
+      "group": "B",
+      "name": "Accuracy of values the system produced",
+      "numerator": 54,
+      "denominator": 54,
+      "text": "54/54",
+      "unit": "financial value",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL",
+        "SHW",
+        "VZ"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)",
+        "SHW": "FY2024→FY2025 (2025-12-31)",
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development+held-out companies",
+      "limitations": "6 metrics x 2 periods per company vs frozen Golden; SHW operating income not reported and excluded. SHW and VZ values come from the 1c7a5f6b run.",
+      "note": ""
+    },
+    {
+      "id": "B.da2f8ed9.availability_of_golden_values",
+      "group": "B",
+      "name": "Golden values the system produced",
+      "numerator": 54,
+      "denominator": 58,
+      "text": "54/58",
+      "unit": "financial value",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL",
+        "SHW",
+        "VZ"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)",
+        "SHW": "FY2024→FY2025 (2025-12-31)",
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development+held-out companies",
+      "limitations": "6 metrics x 2 periods per company vs frozen Golden; SHW operating income not reported and excluded. SHW and VZ values come from the 1c7a5f6b run.",
+      "note": ""
+    },
+    {
+      "id": "B.da2f8ed9.wrong_values",
+      "group": "B",
+      "name": "Wrong financial values",
+      "numerator": 0,
+      "denominator": null,
+      "text": "0/None",
+      "unit": "count",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL",
+        "SHW",
+        "VZ"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)",
+        "SHW": "FY2024→FY2025 (2025-12-31)",
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval",
+      "benchmark": "development+held-out companies",
+      "limitations": "6 metrics x 2 periods per company vs frozen Golden; SHW operating income not reported and excluded.",
+      "note": ""
+    },
+    {
+      "id": "B.da2f8ed9.signal_regression",
+      "group": "B",
+      "name": "Development signal judgements unchanged vs bb9bd377",
+      "numerator": 39,
+      "denominator": 39,
+      "text": "39/39",
+      "unit": "signal (13 x 3 companies)",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "Computed by Claude from saved screening.json",
+      "benchmark": "regression",
+      "limitations": "Same filings and Golden.",
+      "note": ""
+    },
+    {
       "id": "B.bb9bd377.reconciliation",
       "group": "B",
       "name": "Structured OCF reconciliations verified (offline replay, 6 saved filings)",
@@ -1606,6 +2573,60 @@
       "note": ""
     },
     {
+      "id": "C.1c7a5f6b.inclusive_recall15",
+      "group": "C",
+      "name": "Golden Direct/Partial passages in Top 15 (selected questions)",
+      "numerator": 1,
+      "denominator": 2,
+      "text": "1/2",
+      "unit": "golden passage",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "Golden human-approved; ranks computed by Claude",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Very small positive set.",
+      "note": ""
+    },
+    {
+      "id": "C.da2f8ed9.inclusive_recall15",
+      "group": "C",
+      "name": "Golden Direct/Partial passages in Top 15 (selected questions)",
+      "numerator": 1,
+      "denominator": 2,
+      "text": "1/2",
+      "unit": "golden passage",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "Golden human-approved; ranks computed by Claude",
+      "benchmark": "development",
+      "limitations": "Small sample; single run per company; one human rater. Not an overall system accuracy rate. Very small positive set.",
+      "note": ""
+    },
+    {
       "id": "C.ddeed15d.mdlz_opi_candidates",
       "group": "C",
       "name": "MDLZ Q_OPI_001 cause passages p0349–p0351 in candidate set",
@@ -1669,6 +2690,52 @@
       "runtime_fingerprint": "bb9bd377b6bc84b09aea63fd577341f23f29ae49578e8c2ff08c7faca17fef0f",
       "runtime_commit": "b381786 (freeze), 4e55e24 (E2E)",
       "output": "docs/S3-simplified-mvp/experiments/final-e2e",
+      "approval": "Computed by Claude; passages identified in human scoring",
+      "benchmark": "development",
+      "limitations": "Single question; BC-58 diagnostic target.",
+      "note": ""
+    },
+    {
+      "id": "C.1c7a5f6b.mdlz_opi_candidates",
+      "group": "C",
+      "name": "MDLZ Q_OPI_001 cause passages p0349–p0351 in candidate set",
+      "numerator": 3,
+      "denominator": 3,
+      "text": "3/3",
+      "unit": "passage",
+      "companies": [
+        "MDLZ"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "Computed by Claude; passages identified in human scoring",
+      "benchmark": "development",
+      "limitations": "Single question; BC-58 diagnostic target.",
+      "note": ""
+    },
+    {
+      "id": "C.da2f8ed9.mdlz_opi_candidates",
+      "group": "C",
+      "name": "MDLZ Q_OPI_001 cause passages p0349–p0351 in candidate set",
+      "numerator": 3,
+      "denominator": 3,
+      "text": "3/3",
+      "unit": "passage",
+      "companies": [
+        "MDLZ"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
       "approval": "Computed by Claude; passages identified in human scoring",
       "benchmark": "development",
       "limitations": "Single question; BC-58 diagnostic target.",
@@ -1927,6 +2994,168 @@
       "benchmark": "development",
       "limitations": "Standard configured rates; one run.",
       "note": "elapsed 245 s"
+    },
+    {
+      "id": "D.1c7a5f6b.total_cost",
+      "group": "D",
+      "name": "Estimated API cost — five companies",
+      "numerator": 0.1652,
+      "denominator": null,
+      "text": "0.1652/None",
+      "unit": "USD",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL",
+        "SHW",
+        "VZ"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)",
+        "SHW": "FY2024→FY2025 (2025-12-31)",
+        "VZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "Ledger record",
+      "benchmark": "development+regression",
+      "limitations": "Standard configured rates; one run.",
+      "note": ""
+    },
+    {
+      "id": "D.1c7a5f6b.dev_cost",
+      "group": "D",
+      "name": "Estimated API cost — three development companies",
+      "numerator": 0.1396,
+      "denominator": null,
+      "text": "0.1396/None",
+      "unit": "USD",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "Ledger record",
+      "benchmark": "development",
+      "limitations": "One run.",
+      "note": ""
+    },
+    {
+      "id": "D.da2f8ed9.dev_cost",
+      "group": "D",
+      "name": "Estimated API cost — three development companies",
+      "numerator": 0.1166,
+      "denominator": null,
+      "text": "0.1166/None",
+      "unit": "USD",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "Ledger record",
+      "benchmark": "development",
+      "limitations": "MDLZ on da2f8ed9; UNP and ORCL from the 1c7a5f6b run.",
+      "note": ""
+    },
+    {
+      "id": "D.da2f8ed9.bc62_rerun_cost",
+      "group": "D",
+      "name": "Estimated API cost — BC-62 MDLZ reruns (stopped attempt 1 + attempt 2)",
+      "numerator": 0.1715,
+      "denominator": null,
+      "text": "0.1715/None",
+      "unit": "USD",
+      "companies": [
+        "MDLZ"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "Ledger record",
+      "benchmark": "development",
+      "limitations": "Attempt 1 stopped by the budget gate after USD 0.0841; kept.",
+      "note": ""
+    },
+    {
+      "id": "D.1c7a5f6b.regression",
+      "group": "D",
+      "name": "Full pytest regression on frozen runtime",
+      "numerator": 277,
+      "denominator": 277,
+      "text": "277/277",
+      "unit": "test",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "1c7a5f6b",
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "runtime_commit": "e33cb5d (freeze), ff025cb (E2E)",
+      "output": "docs/S3-simplified-mvp/experiments/bc61-final-e2e",
+      "approval": "Machine result",
+      "benchmark": "regression",
+      "limitations": "skipped=0",
+      "note": ""
+    },
+    {
+      "id": "D.da2f8ed9.regression",
+      "group": "D",
+      "name": "Full pytest regression on frozen runtime",
+      "numerator": 299,
+      "denominator": 299,
+      "text": "299/299",
+      "unit": "test",
+      "companies": [
+        "MDLZ",
+        "UNP",
+        "ORCL"
+      ],
+      "periods": {
+        "MDLZ": "FY2024→FY2025 (2025-12-31)",
+        "UNP": "FY2024→FY2025 (2025-12-31)",
+        "ORCL": "FY2024→FY2025 (2025-05-31)"
+      },
+      "runtime": "da2f8ed9",
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "runtime_commit": "1ef25b0 (freeze), 57429ba (attempt 2)",
+      "output": "docs/S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2 (MDLZ); docs/S3-simplified-mvp/experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ on 1c7a5f6b)",
+      "approval": "Machine result",
+      "benchmark": "regression",
+      "limitations": "skipped=0",
+      "note": ""
     }
   ],
   "claims": [
@@ -2875,6 +4104,803 @@
       "false_authorization": true,
       "rationale": "The claim itself names consolidated net income, as the source does. The answer shows attributable-to-Verizon values without noting that Consolidated Net Income includes noncontrolling interests (P4a). Golden: Partial; system authorized as direct.",
       "approval": "Human-approved 2026-12-09 (approval package A/B)"
+    },
+    {
+      "runtime": "1c7a5f6b",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_REV_001",
+      "claim_id": "1c7a5f6b/MDLZ/Q_REV_001/C1",
+      "claim": "Management said net revenues increased in fiscal year 2025 versus fiscal year 2024, driven by higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of its developed market gum business.",
+      "atomic_claims": [
+        {
+          "text": "Revenue increased FY2025 vs FY2024",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: higher net pricing",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: Evirth acquisition",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: favorable currency",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: unfavorable volume/mix",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: lapping distributor agreement",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0338",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Summary of Results"
+          ],
+          "python_authorization": {
+            "role": "direct",
+            "reason": "company_level_section"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "Same content as bb9bd377 claim 1 (p0338).",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "1c7a5f6b",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_REV_001",
+      "claim_id": "1c7a5f6b/MDLZ/Q_REV_001/C2",
+      "claim": "Management said that during fiscal year 2025 higher net pricing was more than offset by increased input costs and unfavorable volume/mix; the higher net pricing reflected the carryover impact of pricing actions taken in 2024 and input cost-driven pricing actions taken during 2025, while higher input costs were driven mainly by higher raw material costs and lower manufacturing costs driven by productivity partially offset the increase.",
+      "atomic_claims": [
+        {
+          "text": "FY2025 higher net pricing",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Pricing more than offset by increased input costs",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Pricing more than offset by unfavorable volume/mix",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Pricing included 2024 carryover actions",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Pricing included 2025 input-cost-driven actions",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Input costs driven by higher raw material costs",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Lower manufacturing costs (productivity) partially offset input costs",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0349",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": false,
+          "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "python_authorization": {
+            "role": "partial",
+            "reason": "explicit_consolidated"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": false,
+      "accounting_basis": {
+        "required": "explanation of the consolidated revenue change",
+        "source": "explanation of the operating income change (p0349)"
+      },
+      "false_authorization": true,
+      "rationale": "p0349 follows p0347 'Operating income decreased ... due to the following:' and explains operating income, not revenue. It entered the revenue question through BC-58 context expansion; Mini (Sol not routed) labeled it net_sales partial and Python authorized it via the 'Consolidated Results of Operations' heading. Every sentence is in the source, but 'more than offset by increased input costs' and the cost atoms do not explain the revenue change. 'driven mainly by' adds 'mainly' to 'driven by'; minor.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "1c7a5f6b",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OPM_001",
+      "claim_id": "1c7a5f6b/MDLZ/Q_OPM_001/C1",
+      "claim": "Management said consolidated operating income margin decreased from 17.4% in fiscal 2024 to 9.2% in fiscal 2025, and explained that the decrease was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+      "atomic_claims": [
+        {
+          "text": "FY2024 operating margin 17.4%",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "FY2025 operating margin 9.2%",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: mark-to-market derivatives",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: lower Adjusted OI margin",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: acquisition-related items",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: ERP implementation costs",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: lower restructuring charges",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: lower impairment charges",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0352",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "python_authorization": {
+            "role": "direct",
+            "reason": "explicit_consolidated"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "Same as bb9bd377.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "1c7a5f6b",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OPI_001",
+      "claim_id": "1c7a5f6b/MDLZ/Q_OPI_001/C1",
+      "claim": "Operating income decreased from $6.345 billion in FY 2024 to $3.548 billion in FY 2025, a decline of $2.797 billion.",
+      "atomic_claims": [
+        {
+          "text": "FY2024 operating income $6.345B",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "FY2025 operating income $3.548B",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Decline $2.797B (calculation)",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-f-97",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "None: ",
+          "source_url": null,
+          "section_path": [
+            "None statement, table None, row None"
+          ],
+          "python_authorization": {
+            "role": "structured_row",
+            "reason": "R1 original statement row verified by Python"
+          }
+        },
+        {
+          "evidence_id": "0001628280-26-005345-f-96",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "None: ",
+          "source_url": null,
+          "section_path": [
+            "None statement, table None, row None"
+          ],
+          "python_authorization": {
+            "role": "structured_row",
+            "reason": "R1 original statement row verified by Python"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "New numeric claim citing R1 facts f-97 and f-96.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "1c7a5f6b",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OPI_001",
+      "claim_id": "1c7a5f6b/MDLZ/Q_OPI_001/C2",
+      "claim": "Management said that currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina, increased consolidated operating income by $94 million in FY 2025 versus FY 2024.",
+      "atomic_claims": [
+        {
+          "text": "Currency items increased operating income by $94M",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: favorable currency translation",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: extreme pricing in Argentina",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0351",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "python_authorization": {
+            "role": "partial",
+            "reason": "explicit_consolidated"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "Same as bb9bd377; the main drivers are still missing.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "1c7a5f6b",
+      "company": "UNP",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OCF_001",
+      "claim_id": "1c7a5f6b/UNP/Q_OCF_001/C1",
+      "claim": "Cash provided by operating activities decreased from $9.346 billion in fiscal 2024 to $9.290 billion in fiscal 2025.",
+      "atomic_claims": [
+        {
+          "text": "FY2024 OCF $9.346B",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "FY2025 OCF $9.290B",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "OCF decreased",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0000100885-26-000037-t0042-r015",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Cash provided by operating activities: 2024-12-31 USD 9346000000 (visible 9,346); 2025-12-31 USD 9290000000 (visible 9,290)",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-225 https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224",
+          "section_path": [
+            "flow statement, table 42, row 15"
+          ],
+          "python_authorization": {
+            "role": "structured_row",
+            "reason": "R1 original statement row verified by Python"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "New numeric claim citing R1 row r015.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "1c7a5f6b",
+      "company": "UNP",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OCF_001",
+      "claim_id": "1c7a5f6b/UNP/Q_OCF_001/C2",
+      "claim": "Management explained that the fiscal 2025 decrease in operating cash flow versus fiscal 2024 was due to the timing of payments to taxing authorities and purchased tax credits.",
+      "atomic_claims": [
+        {
+          "text": "OCF decreased FY2025 vs FY2024",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: timing of tax payments",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: purchased tax credits",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0000100885-26-000037-live-p0265",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "LIQUIDITY AND CAPITAL RESOURCES",
+            "Operating activities"
+          ],
+          "python_authorization": {
+            "role": "direct",
+            "reason": "company_level_section"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "Same as bb9bd377; p0212 offset still missing (not proposed by Sol this run).",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "da2f8ed9",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_REV_001",
+      "claim_id": "da2f8ed9/MDLZ/Q_REV_001/C1",
+      "claim": "Management explained that net revenues increased in fiscal 2025 versus fiscal 2024 due to higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of the developed market gum business.",
+      "atomic_claims": [
+        {
+          "text": "Revenue increased FY2025 vs FY2024",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: higher net pricing",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: Evirth acquisition",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: favorable currency",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: unfavorable volume/mix",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: lapping distributor agreement",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0338",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Summary of Results"
+          ],
+          "python_authorization": {
+            "role": "direct",
+            "reason": "company_level_section"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "Same content as bb9bd377 claim 1 (p0338).",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "da2f8ed9",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_REV_001",
+      "claim_id": "da2f8ed9/MDLZ/Q_REV_001/C2",
+      "claim": "Management also reported that net revenues increased by $2,096 million, or 5.8%, to $38,537 million in fiscal 2025, and that Organic Net Revenue increased by $1,571 million, or 4.3%, to $37,946 million.",
+      "atomic_claims": [
+        {
+          "text": "Net revenues +$2,096M",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Net revenues +5.8%",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Net revenues $38,537M in FY2025",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Organic Net Revenue +$1,571M",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Organic Net Revenue +4.3%",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Organic Net Revenue $37,946M",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0343",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "python_authorization": {
+            "role": "direct",
+            "reason": "explicit_consolidated"
+          }
+        },
+        {
+          "evidence_id": "0001628280-26-005345-t0086-r003",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Net revenues: 2024-12-31 USD 36441000000 (visible 36,441); 2025-12-31 USD 38537000000 (visible 38,537)",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76 https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75",
+          "section_path": [
+            "income statement, table 86, row 3"
+          ],
+          "python_authorization": {
+            "role": "structured_row",
+            "reason": "R1 original statement row verified by Python"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "p0343 states every figure; r003 confirms $38,537M. Organic Net Revenue is the filing's non-GAAP term, named as in the source.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "da2f8ed9",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OPI_001",
+      "claim_id": "da2f8ed9/MDLZ/Q_OPI_001/C1",
+      "claim": "Management explained that for fiscal year 2025, currency-related items increased consolidated operating income by $94 million, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina.",
+      "atomic_claims": [
+        {
+          "text": "Currency items increased operating income by $94M",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: favorable currency translation",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: extreme pricing in Argentina",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0351",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "python_authorization": {
+            "role": "partial",
+            "reason": "explicit_consolidated"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "Same as bb9bd377; p0351 passed the BC-62 check (quote names operating income). Main drivers still missing.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "da2f8ed9",
+      "company": "MDLZ",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OPM_001",
+      "claim_id": "da2f8ed9/MDLZ/Q_OPM_001/C1",
+      "claim": "Management said consolidated operating income margin decreased from 17.4% in 2024 to 9.2% in 2025, and explained that the decrease was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+      "atomic_claims": [
+        {
+          "text": "FY2024 operating margin 17.4%",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "FY2025 operating margin 9.2%",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: mark-to-market derivatives",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: lower Adjusted OI margin",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: acquisition-related items",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Driver: ERP implementation costs",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: lower restructuring charges",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Offset: lower impairment charges",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0001628280-26-005345-live-p0352",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "python_authorization": {
+            "role": "direct",
+            "reason": "explicit_consolidated"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "Same as bb9bd377.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "da2f8ed9",
+      "company": "UNP",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OCF_001",
+      "claim_id": "da2f8ed9/UNP/Q_OCF_001/C1",
+      "claim": "Cash provided by operating activities decreased from $9.346 billion in fiscal 2024 to $9.290 billion in fiscal 2025.",
+      "atomic_claims": [
+        {
+          "text": "FY2024 OCF $9.346B",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "FY2025 OCF $9.290B",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "OCF decreased",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0000100885-26-000037-t0042-r015",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Cash provided by operating activities: 2024-12-31 USD 9346000000 (visible 9,346); 2025-12-31 USD 9290000000 (visible 9,290)",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-225 https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224",
+          "section_path": [
+            "flow statement, table 42, row 15"
+          ],
+          "python_authorization": {
+            "role": "structured_row",
+            "reason": "R1 original statement row verified by Python"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "1c7a5f6b output; R1 row r015 (#f-224).",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
+    },
+    {
+      "runtime": "da2f8ed9",
+      "company": "UNP",
+      "period": "FY2024→FY2025 (2025-12-31)",
+      "question_id": "Q_OCF_001",
+      "claim_id": "da2f8ed9/UNP/Q_OCF_001/C2",
+      "claim": "Management explained that the fiscal 2025 decrease in operating cash flow versus fiscal 2024 was due to the timing of payments to taxing authorities and purchased tax credits.",
+      "atomic_claims": [
+        {
+          "text": "OCF decreased FY2025 vs FY2024",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: timing of tax payments",
+          "label": "Fully",
+          "note": ""
+        },
+        {
+          "text": "Cause: purchased tax credits",
+          "label": "Fully",
+          "note": ""
+        }
+      ],
+      "citations": [
+        {
+          "evidence_id": "0000100885-26-000037-live-p0265",
+          "valid": true,
+          "entails_sentence": true,
+          "entails_required_basis": true,
+          "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "LIQUIDITY AND CAPITAL RESOURCES",
+            "Operating activities"
+          ],
+          "python_authorization": {
+            "role": "direct",
+            "reason": "company_level_section"
+          }
+        }
+      ],
+      "citation_completeness": true,
+      "claim_faithfulness_to_source": true,
+      "accounting_basis_aligned": true,
+      "accounting_basis": null,
+      "false_authorization": false,
+      "rationale": "1c7a5f6b output; p0212 offset still missing.",
+      "approval": "AI-assisted (Claude) 2026-12-09; pending project developer approval"
     }
   ],
   "retrieval_detail": {
@@ -3140,6 +5166,118 @@
         "in_candidates": false,
         "authorized_role": null
       }
+    ],
+    "1c7a5f6b": [
+      {
+        "company": "MDLZ",
+        "question": "Q_REV_001",
+        "passage": "0001628280-26-005345-live-p0345",
+        "expected": "Partial",
+        "selected": true,
+        "rank": null,
+        "in_candidates": false,
+        "authorized_role": null
+      },
+      {
+        "company": "MDLZ",
+        "question": "Q_REV_001",
+        "passage": "0001628280-26-005345-live-p0365",
+        "expected": "Reject as consolidated",
+        "selected": true,
+        "rank": 13,
+        "in_candidates": true,
+        "authorized_role": null
+      },
+      {
+        "company": "UNP",
+        "question": "Q_OCF_001",
+        "passage": "0000100885-26-000037-live-p0265",
+        "expected": "Direct",
+        "selected": true,
+        "rank": 2,
+        "in_candidates": true,
+        "authorized_role": "direct"
+      },
+      {
+        "company": "UNP",
+        "question": "Q_OCF_001",
+        "passage": "0000100885-26-000037-live-p0268",
+        "expected": "Reject as operating cash flow",
+        "selected": true,
+        "rank": 6,
+        "in_candidates": true,
+        "authorized_role": null
+      },
+      {
+        "company": "ORCL",
+        "question": "Q_REV_001",
+        "passage": "0000950170-25-087926-live-p0368",
+        "expected": "Direct",
+        "selected": false
+      },
+      {
+        "company": "ORCL",
+        "question": "Q_REV_001",
+        "passage": "0000950170-25-087926-live-p0381",
+        "expected": "Reject as complete consolidated",
+        "selected": false
+      }
+    ],
+    "da2f8ed9": [
+      {
+        "company": "MDLZ",
+        "question": "Q_REV_001",
+        "passage": "0001628280-26-005345-live-p0345",
+        "expected": "Partial",
+        "selected": true,
+        "rank": null,
+        "in_candidates": false,
+        "authorized_role": null
+      },
+      {
+        "company": "MDLZ",
+        "question": "Q_REV_001",
+        "passage": "0001628280-26-005345-live-p0365",
+        "expected": "Reject as consolidated",
+        "selected": true,
+        "rank": 13,
+        "in_candidates": true,
+        "authorized_role": null
+      },
+      {
+        "company": "UNP",
+        "question": "Q_OCF_001",
+        "passage": "0000100885-26-000037-live-p0265",
+        "expected": "Direct",
+        "selected": true,
+        "rank": 2,
+        "in_candidates": true,
+        "authorized_role": "direct"
+      },
+      {
+        "company": "UNP",
+        "question": "Q_OCF_001",
+        "passage": "0000100885-26-000037-live-p0268",
+        "expected": "Reject as operating cash flow",
+        "selected": true,
+        "rank": 6,
+        "in_candidates": true,
+        "authorized_role": null
+      },
+      {
+        "company": "ORCL",
+        "question": "Q_REV_001",
+        "passage": "0000950170-25-087926-live-p0368",
+        "expected": "Direct",
+        "selected": false
+      },
+      {
+        "company": "ORCL",
+        "question": "Q_REV_001",
+        "passage": "0000950170-25-087926-live-p0381",
+        "expected": "Reject as complete consolidated",
+        "selected": false
+      }
     ]
   },
   "questions": {
@@ -3285,6 +5423,88 @@
           "generated_answer_with_basis_error": true
         }
       }
+    },
+    "1c7a5f6b": {
+      "development": {
+        "MDLZ/Q_REV_001": {
+          "result": "△",
+          "note": "Decision E1: p0349 (operating-income explanation) authorized for the revenue question counts as a false authorization (methodology v1.2)."
+        },
+        "MDLZ/Q_OPM_001": {
+          "result": "✓",
+          "note": "Same as bb9bd377."
+        },
+        "MDLZ/Q_OPI_001": {
+          "result": "△",
+          "note": "Numeric change plus p0351 currency offset only; p0349/p0350 main drivers not authorized."
+        },
+        "MDLZ/Q_NET_001": {
+          "result": "N/A",
+          "note": "Abstained; no evidence reached authorization."
+        },
+        "MDLZ/Q_NPM_001": {
+          "result": "N/A",
+          "note": "Abstained."
+        },
+        "UNP/Q_OCF_001": {
+          "result": "△",
+          "note": "Numeric change plus p0265; p0212 offset missing."
+        },
+        "UNP/Q_OCF_003": {
+          "result": "✓",
+          "note": "Reconciliation identical to bb9bd377: 10 rows, residual 0."
+        },
+        "UNP/Q_NET_001": {
+          "result": "N/A",
+          "note": "Abstained."
+        }
+      }
+    },
+    "da2f8ed9": {
+      "development": {
+        "MDLZ/Q_REV_001": {
+          "result": "✓",
+          "note": "p0338 drivers and offsets complete; p0343 adds verified amounts. No operating-income passage proposed this run."
+        },
+        "MDLZ/Q_OPM_001": {
+          "result": "✓",
+          "note": "p0352 drivers and offsets complete."
+        },
+        "MDLZ/Q_OPI_001": {
+          "result": "△",
+          "note": "Only p0351 (+$94M currency offset) authorized; main drivers missing."
+        },
+        "MDLZ/Q_NET_001": {
+          "result": "N/A",
+          "note": "Abstained."
+        },
+        "MDLZ/Q_NPM_001": {
+          "result": "N/A",
+          "note": "Abstained."
+        },
+        "UNP/Q_OCF_001": {
+          "result": "△",
+          "note": "1c7a5f6b: p0265 plus numbers; p0212 offset missing."
+        },
+        "UNP/Q_OCF_003": {
+          "result": "✓",
+          "note": "1c7a5f6b: 10 reconciliation rows, residual 0."
+        },
+        "UNP/Q_NET_001": {
+          "result": "N/A",
+          "note": "Abstained."
+        }
+      },
+      "regression_vz": {
+        "VZ/Q_NET_001": {
+          "result": "correct_refusal",
+          "note": "p0263 rejected as accounting_basis_mismatch (BC-61); decision D-b: correct refusal, not counted in coverage. Frozen Golden labels p0263 Partial; the project developer's ruling is applied, Golden unchanged."
+        },
+        "VZ/Q_REV_001": {
+          "result": "✗",
+          "note": "Missed authorization (BC-60, accepted limitation)."
+        }
+      }
     }
   },
   "changes": [
@@ -3307,5 +5527,17 @@
       "by": "Claude, per definition; see changelog",
       "reason": "The authorization step accepted p0263 as direct support at basis consolidated_net_income for a question whose verified basis is attributable net income. The definition counts authorizing evidence outside the question's required financial scope; accounting basis is part of scope (Faithfulness: 期間、口徑、層級). Re-checking every earlier claim under the same reading finds no other case."
     }
+  ],
+  "final_decisions": {
+    "E1": "BC-62 counted as a development false authorization in 1c7a5f6b (methodology v1.2)",
+    "E2": "Option A implemented (structure-based Python veto); MDLZ-only rerun",
+    "D-b": "VZ Q_NET_001 refusal after BC-61 scored as correct refusal, not counted in coverage"
+  },
+  "final_limitations": [
+    "Single run per company per runtime; model outputs varied between runs (MDLZ Q_REV_001 evidence choice).",
+    "BC-62 veto verified offline (126-record replay, runner replay of the saved p0349 case); Mini did not propose p0349 in the final run, so the veto was not triggered live.",
+    "Final runtime results combine MDLZ on da2f8ed9 with four companies on 1c7a5f6b.",
+    "Two early records (final-answer-step5 AAPL Q_REV_001, CAT Q_OCF_001) have no saved filing and could not be replayed.",
+    "One human rater."
   ]
 }

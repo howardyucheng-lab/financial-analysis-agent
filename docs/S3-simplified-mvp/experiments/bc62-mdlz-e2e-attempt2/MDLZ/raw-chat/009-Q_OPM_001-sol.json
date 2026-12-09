@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EtB4YpEJceowsbJcOfUyHM3tOwllN",
+  "object": "chat.completion",
+  "created": 1796819310,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target_basis\": \"consolidated_operating_margin\",\n  \"status\": \"supported\",\n  \"claims\": [\n    {\n      \"index\": 1,\n      \"basis\": \"consolidated_operating_margin\",\n      \"quote\": \"Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.\",\n      \"period_matches\": true,\n      \"support\": \"direct\",\n      \"reason\": \"Management explicitly explains the 2025 versus 2024 decline in consolidated reported operating margin. The disclosed margins imply an 820-basis-point reported decline and a separate 300-basis-point adjusted decline; the passage does not quantify individual drivers in basis points.\"\n    },\n    {\n      \"index\": 11,\n      \"basis\": \"consolidated_sga_expense\",\n      \"quote\": \"Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"This explains a change in SG&A expense dollars, not a change in operating margin.\"\n    },\n    {\n      \"index\": 16,\n      \"basis\": \"unknown\",\n      \"quote\": \"During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The passage describes pricing, costs, and volume/mix in the 2025 comparison but does not identify the measure those factors explain or explicitly link them to operating margin.\"\n    },\n    {\n      \"index\": 17,\n      \"basis\": \"consolidated_operating_income_dollars\",\n      \"quote\": \"Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.\",\n      \"period_matches\": true,\n      \"support\": \"none\",\n      \"reason\": \"The $94 million impact is on operating income dollars, not operating margin, and cannot be treated as a basis-point contribution.\"\n    }\n  ],\n  \"reason\": \"Passage 1 directly answers the question. The 820-basis-point decline is for reported consolidated operating margin; the 300-basis-point decline is for adjusted operating margin and is not a quantified contribution to the reported decline.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2716,
+    "completion_tokens": 786,
+    "total_tokens": 3502,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2713,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 127,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

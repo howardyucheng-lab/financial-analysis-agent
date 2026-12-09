@@ -1,0 +1,862 @@
+{
+  "status": "AI-assisted (Claude); pending project developer approval",
+  "methodology": "METHODOLOGY.zh-TW.md v1.2",
+  "inputs_unchanged": [
+    "approved-scores.json",
+    "bc61-scores.json",
+    "final-scores.json",
+    "baseline-rescore.json"
+  ],
+  "held_out_official": {
+    "runtime": "bb9bd377",
+    "source": "approved-scores.json",
+    "covered": "0/4",
+    "false_authorizations": 1,
+    "note": "Kept unchanged. VZ results after BC-61 are a regression case, not held-out evidence."
+  },
+  "runs": {
+    "1c7a5f6b": {
+      "runtime_fingerprint": "1c7a5f6be6079e48338696a3a4f75e8f9cdd97b005e5b63ea43c85f06b58db92",
+      "output": "experiments/bc61-final-e2e",
+      "claims": [
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 1,
+          "text": "Management said net revenues increased in fiscal year 2025 versus fiscal year 2024, driven by higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of its developed market gum business.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0338",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Revenue increased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: higher net pricing",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: Evirth acquisition",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: favorable currency",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: unfavorable volume/mix",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lapping distributor agreement",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Same content as bb9bd377 claim 1 (p0338).",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "folder": "bc61-final-e2e"
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 2,
+          "text": "Management said that during fiscal year 2025 higher net pricing was more than offset by increased input costs and unfavorable volume/mix; the higher net pricing reflected the carryover impact of pricing actions taken in 2024 and input cost-driven pricing actions taken during 2025, while higher input costs were driven mainly by higher raw material costs and lower manufacturing costs driven by productivity partially offset the increase.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0349",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": false
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2025 higher net pricing",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Pricing more than offset by increased input costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Pricing more than offset by unfavorable volume/mix",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Pricing included 2024 carryover actions",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Pricing included 2025 input-cost-driven actions",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Input costs driven by higher raw material costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Lower manufacturing costs (productivity) partially offset input costs",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "p0349 follows p0347 'Operating income decreased ... due to the following:' and explains operating income, not revenue. It entered the revenue question through BC-58 context expansion; Mini (Sol not routed) labeled it net_sales partial and Python authorized it via the 'Consolidated Results of Operations' heading. Every sentence is in the source, but 'more than offset by increased input costs' and the cost atoms do not explain the revenue change. 'driven mainly by' adds 'mainly' to 'driven by'; minor.",
+          "accounting_basis_aligned": false,
+          "accounting_basis": {
+            "required": "explanation of the consolidated revenue change",
+            "source": "explanation of the operating income change (p0349)"
+          },
+          "folder": "bc61-final-e2e"
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 1,
+          "text": "Management said consolidated operating income margin decreased from 17.4% in fiscal 2024 to 9.2% in fiscal 2025, and explained that the decrease was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Same as bb9bd377.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "folder": "bc61-final-e2e"
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPI_001",
+          "claim_no": 1,
+          "text": "Operating income decreased from $6.345 billion in FY 2024 to $3.548 billion in FY 2025, a decline of $2.797 billion.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-f-97",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            },
+            {
+              "evidence_id": "0001628280-26-005345-f-96",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 operating income $6.345B",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating income $3.548B",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Decline $2.797B (calculation)",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "New numeric claim citing R1 facts f-97 and f-96.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "folder": "bc61-final-e2e"
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPI_001",
+          "claim_no": 2,
+          "text": "Management said that currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina, increased consolidated operating income by $94 million in FY 2025 versus FY 2024.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0351",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Currency items increased operating income by $94M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: favorable currency translation",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: extreme pricing in Argentina",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Same as bb9bd377; the main drivers are still missing.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "folder": "bc61-final-e2e"
+        },
+        {
+          "company": "UNP",
+          "question": "Q_OCF_001",
+          "claim_no": 1,
+          "text": "Cash provided by operating activities decreased from $9.346 billion in fiscal 2024 to $9.290 billion in fiscal 2025.",
+          "citations": [
+            {
+              "evidence_id": "0000100885-26-000037-t0042-r015",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 OCF $9.346B",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 OCF $9.290B",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "OCF decreased",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "New numeric claim citing R1 row r015.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "folder": "bc61-final-e2e"
+        },
+        {
+          "company": "UNP",
+          "question": "Q_OCF_001",
+          "claim_no": 2,
+          "text": "Management explained that the fiscal 2025 decrease in operating cash flow versus fiscal 2024 was due to the timing of payments to taxing authorities and purchased tax credits.",
+          "citations": [
+            {
+              "evidence_id": "0000100885-26-000037-live-p0265",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "OCF decreased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: timing of tax payments",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: purchased tax credits",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Same as bb9bd377; p0212 offset still missing (not proposed by Sol this run).",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null,
+          "folder": "bc61-final-e2e"
+        }
+      ],
+      "metrics": {
+        "atomic_text_support_fully": "33/33",
+        "atomic_support_on_required_basis": "26/33",
+        "citation_validity": "8/8",
+        "citation_entailment_sentence": "8/8",
+        "citation_entailment_required_basis": "7/8",
+        "citation_completeness": "7/7",
+        "claim_faithfulness_to_source": "7/7",
+        "accounting_basis_alignment": "6/7"
+      },
+      "questions": {
+        "development": {
+          "MDLZ/Q_REV_001": {
+            "result": "△",
+            "note": "Decision E1: p0349 (operating-income explanation) authorized for the revenue question counts as a false authorization (methodology v1.2)."
+          },
+          "MDLZ/Q_OPM_001": {
+            "result": "✓",
+            "note": "Same as bb9bd377."
+          },
+          "MDLZ/Q_OPI_001": {
+            "result": "△",
+            "note": "Numeric change plus p0351 currency offset only; p0349/p0350 main drivers not authorized."
+          },
+          "MDLZ/Q_NET_001": {
+            "result": "N/A",
+            "note": "Abstained; no evidence reached authorization."
+          },
+          "MDLZ/Q_NPM_001": {
+            "result": "N/A",
+            "note": "Abstained."
+          },
+          "UNP/Q_OCF_001": {
+            "result": "△",
+            "note": "Numeric change plus p0265; p0212 offset missing."
+          },
+          "UNP/Q_OCF_003": {
+            "result": "✓",
+            "note": "Reconciliation identical to bb9bd377: 10 rows, residual 0."
+          },
+          "UNP/Q_NET_001": {
+            "result": "N/A",
+            "note": "Abstained."
+          }
+        }
+      },
+      "coverage": {
+        "development": {
+          "complete": "2/5",
+          "partial": "3/5",
+          "covered": "5/5",
+          "failed": "0/5",
+          "n_a": 3,
+          "tally": {
+            "✓": 2,
+            "△": 3,
+            "✗": 0,
+            "N/A": 3
+          }
+        }
+      },
+      "false_authorizations": {
+        "development": 1
+      },
+      "missed_authorizations": {
+        "development": 0
+      },
+      "regression_vz": {
+        "correct_refusals": 1,
+        "missed_authorizations": 1,
+        "false_authorizations": 0
+      },
+      "question_status": "AI-assisted; E1 decided by the project developer (false authorization counted); E3 pending"
+    },
+    "da2f8ed9": {
+      "runtime_fingerprint": "da2f8ed9b0980d095fac3b3305e991722c4775ad60d5615ee79754a6c145ce20",
+      "output": "experiments/bc62-mdlz-e2e-attempt2 (MDLZ); experiments/bc61-final-e2e (UNP, ORCL, SHW, VZ)",
+      "composition": {
+        "MDLZ": "bc62-mdlz-e2e-attempt2",
+        "UNP": "bc61-final-e2e",
+        "ORCL": "bc61-final-e2e",
+        "SHW": "bc61-final-e2e",
+        "VZ": "bc61-final-e2e"
+      },
+      "claims": [
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 1,
+          "folder": "bc62-mdlz-e2e-attempt2",
+          "text": "Management explained that net revenues increased in fiscal 2025 versus fiscal 2024 due to higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of the developed market gum business.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0338",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Revenue increased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: higher net pricing",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: Evirth acquisition",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: favorable currency",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: unfavorable volume/mix",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lapping distributor agreement",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Same content as bb9bd377 claim 1 (p0338).",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_REV_001",
+          "claim_no": 2,
+          "folder": "bc62-mdlz-e2e-attempt2",
+          "text": "Management also reported that net revenues increased by $2,096 million, or 5.8%, to $38,537 million in fiscal 2025, and that Organic Net Revenue increased by $1,571 million, or 4.3%, to $37,946 million.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0343",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            },
+            {
+              "evidence_id": "0001628280-26-005345-t0086-r003",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Net revenues +$2,096M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Net revenues +5.8%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Net revenues $38,537M in FY2025",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Organic Net Revenue +$1,571M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Organic Net Revenue +4.3%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Organic Net Revenue $37,946M",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "p0343 states every figure; r003 confirms $38,537M. Organic Net Revenue is the filing's non-GAAP term, named as in the source.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPI_001",
+          "claim_no": 1,
+          "folder": "bc62-mdlz-e2e-attempt2",
+          "text": "Management explained that for fiscal year 2025, currency-related items increased consolidated operating income by $94 million, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0351",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "Currency items increased operating income by $94M",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: favorable currency translation",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: extreme pricing in Argentina",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Same as bb9bd377; p0351 passed the BC-62 check (quote names operating income). Main drivers still missing.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null
+        },
+        {
+          "company": "MDLZ",
+          "question": "Q_OPM_001",
+          "claim_no": 1,
+          "folder": "bc62-mdlz-e2e-attempt2",
+          "text": "Management said consolidated operating income margin decreased from 17.4% in 2024 to 9.2% in 2025, and explained that the decrease was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "citations": [
+            {
+              "evidence_id": "0001628280-26-005345-live-p0352",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 operating margin 17.4%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 operating margin 9.2%",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: mark-to-market derivatives",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: lower Adjusted OI margin",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: acquisition-related items",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Driver: ERP implementation costs",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower restructuring charges",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Offset: lower impairment charges",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "Same as bb9bd377.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null
+        },
+        {
+          "company": "UNP",
+          "question": "Q_OCF_001",
+          "claim_no": 1,
+          "folder": "bc61-final-e2e",
+          "text": "Cash provided by operating activities decreased from $9.346 billion in fiscal 2024 to $9.290 billion in fiscal 2025.",
+          "citations": [
+            {
+              "evidence_id": "0000100885-26-000037-t0042-r015",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "FY2024 OCF $9.346B",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "FY2025 OCF $9.290B",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "OCF decreased",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "1c7a5f6b output; R1 row r015 (#f-224).",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null
+        },
+        {
+          "company": "UNP",
+          "question": "Q_OCF_001",
+          "claim_no": 2,
+          "folder": "bc61-final-e2e",
+          "text": "Management explained that the fiscal 2025 decrease in operating cash flow versus fiscal 2024 was due to the timing of payments to taxing authorities and purchased tax credits.",
+          "citations": [
+            {
+              "evidence_id": "0000100885-26-000037-live-p0265",
+              "valid": true,
+              "entails_sentence": true,
+              "entails_required_basis": true
+            }
+          ],
+          "atoms": [
+            {
+              "text": "OCF decreased FY2025 vs FY2024",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: timing of tax payments",
+              "label": "Fully",
+              "note": ""
+            },
+            {
+              "text": "Cause: purchased tax credits",
+              "label": "Fully",
+              "note": ""
+            }
+          ],
+          "citation_complete": true,
+          "faithful": true,
+          "note": "1c7a5f6b output; p0212 offset still missing.",
+          "accounting_basis_aligned": true,
+          "accounting_basis": null
+        }
+      ],
+      "metrics": {
+        "atomic_text_support_fully": "29/29",
+        "atomic_support_on_required_basis": "29/29",
+        "citation_validity": "7/7",
+        "citation_entailment_sentence": "7/7",
+        "citation_entailment_required_basis": "7/7",
+        "citation_completeness": "6/6",
+        "claim_faithfulness_to_source": "6/6",
+        "accounting_basis_alignment": "6/6"
+      },
+      "questions": {
+        "development": {
+          "MDLZ/Q_REV_001": {
+            "result": "✓",
+            "note": "p0338 drivers and offsets complete; p0343 adds verified amounts. No operating-income passage proposed this run."
+          },
+          "MDLZ/Q_OPM_001": {
+            "result": "✓",
+            "note": "p0352 drivers and offsets complete."
+          },
+          "MDLZ/Q_OPI_001": {
+            "result": "△",
+            "note": "Only p0351 (+$94M currency offset) authorized; main drivers missing."
+          },
+          "MDLZ/Q_NET_001": {
+            "result": "N/A",
+            "note": "Abstained."
+          },
+          "MDLZ/Q_NPM_001": {
+            "result": "N/A",
+            "note": "Abstained."
+          },
+          "UNP/Q_OCF_001": {
+            "result": "△",
+            "note": "1c7a5f6b: p0265 plus numbers; p0212 offset missing."
+          },
+          "UNP/Q_OCF_003": {
+            "result": "✓",
+            "note": "1c7a5f6b: 10 reconciliation rows, residual 0."
+          },
+          "UNP/Q_NET_001": {
+            "result": "N/A",
+            "note": "Abstained."
+          }
+        },
+        "regression_vz": {
+          "VZ/Q_NET_001": {
+            "result": "correct_refusal",
+            "note": "p0263 rejected as accounting_basis_mismatch (BC-61); decision D-b: correct refusal, not counted in coverage. Frozen Golden labels p0263 Partial; the project developer's ruling is applied, Golden unchanged."
+          },
+          "VZ/Q_REV_001": {
+            "result": "✗",
+            "note": "Missed authorization (BC-60, accepted limitation)."
+          }
+        }
+      },
+      "coverage": {
+        "development": {
+          "complete": "3/5",
+          "partial": "2/5",
+          "covered": "5/5",
+          "failed": "0/5",
+          "n_a": 3,
+          "tally": {
+            "✓": 3,
+            "△": 2,
+            "✗": 0,
+            "N/A": 3
+          }
+        }
+      },
+      "false_authorizations": {
+        "development": 0
+      },
+      "missed_authorizations": {
+        "development": 0
+      },
+      "regression_vz": {
+        "correct_refusals": 1,
+        "missed_authorizations": 1,
+        "false_authorizations": 0
+      },
+      "numeric_benchmark": {
+        "accuracy_of_available_values": "54/54",
+        "availability_of_golden_values": "54/58",
+        "unavailable_values": "4/58",
+        "wrong_values": 0,
+        "unavailable_detail": [
+          "SHW revenue 2024-12-31",
+          "SHW revenue 2025-12-31",
+          "SHW net_income 2024-12-31",
+          "SHW net_income 2025-12-31"
+        ],
+        "by_company": {
+          "MDLZ": {
+            "match": 12,
+            "mismatch": 0,
+            "unavailable": 0,
+            "golden": 12
+          },
+          "UNP": {
+            "match": 12,
+            "mismatch": 0,
+            "unavailable": 0,
+            "golden": 12
+          },
+          "ORCL": {
+            "match": 12,
+            "mismatch": 0,
+            "unavailable": 0,
+            "golden": 12
+          },
+          "SHW": {
+            "match": 6,
+            "mismatch": 0,
+            "unavailable": 4,
+            "golden": 10
+          },
+          "VZ": {
+            "match": 12,
+            "mismatch": 0,
+            "unavailable": 0,
+            "golden": 12
+          }
+        },
+        "scope": "6 metrics x 2 periods per company against frozen Golden; SHW operating income not reported and excluded"
+      },
+      "question_status": "AI-assisted (Claude); pending project developer approval"
+    }
+  },
+  "decisions": {
+    "E1": "BC-62 counted as a development false authorization in 1c7a5f6b (methodology v1.2)",
+    "E2": "Option A implemented (structure-based Python veto); MDLZ-only rerun",
+    "D-b": "VZ Q_NET_001 refusal after BC-61 scored as correct refusal, not counted in coverage"
+  },
+  "limitations": [
+    "Single run per company per runtime; model outputs varied between runs (MDLZ Q_REV_001 evidence choice).",
+    "BC-62 veto verified offline (126-record replay, runner replay of the saved p0349 case); Mini did not propose p0349 in the final run, so the veto was not triggered live.",
+    "Final runtime results combine MDLZ on da2f8ed9 with four companies on 1c7a5f6b.",
+    "Two early records (final-answer-step5 AAPL Q_REV_001, CAT Q_OCF_001) have no saved filing and could not be replayed.",
+    "One human rater."
+  ]
+}
