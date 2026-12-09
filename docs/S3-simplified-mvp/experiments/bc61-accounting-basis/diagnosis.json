@@ -1,0 +1,362 @@
+{
+  "income_statement_nci": {
+    "MDLZ": {
+      "income_statement_table": 86,
+      "current_period_end": "2025-12-31",
+      "values": {
+        "ProfitLoss": "2,466",
+        "NCI": "15",
+        "NetIncomeLoss": "2,451"
+      },
+      "bases_differ": true
+    },
+    "UNP": {
+      "income_statement_table": 39,
+      "current_period_end": "2025-12-31",
+      "values": {
+        "NetIncomeLoss": "7,138"
+      },
+      "bases_differ": false
+    },
+    "ORCL": {
+      "income_statement_table": 36,
+      "current_period_end": "2025-05-31",
+      "values": {
+        "NetIncomeLoss": "12,443"
+      },
+      "bases_differ": false
+    },
+    "SHW": {
+      "income_statement": null,
+      "note": "income statement not located"
+    },
+    "VZ": {
+      "income_statement_table": 79,
+      "current_period_end": "2025-12-31",
+      "values": {
+        "ProfitLoss": "17,608",
+        "NCI": "434",
+        "NetIncomeLoss": "17,174"
+      },
+      "bases_differ": true
+    },
+    "SBUX": {
+      "income_statement_table": 23,
+      "current_period_end": "2025-09-28",
+      "values": {
+        "ProfitLoss": "1,856.7",
+        "NCI": "0.3",
+        "NetIncomeLoss": "1,856.4"
+      },
+      "bases_differ": true
+    },
+    "PEP": {
+      "income_statement_table": 27,
+      "current_period_end": "2025-12-27",
+      "values": {
+        "ProfitLoss": "8,295",
+        "NCI": "55",
+        "NetIncomeLoss": "8,240"
+      },
+      "bases_differ": true
+    },
+    "KO": {
+      "income_statement_table": 24,
+      "current_period_end": "2025-12-31",
+      "values": {
+        "ProfitLoss": "13,137",
+        "NCI": "30",
+        "NetIncomeLoss": "13,107"
+      },
+      "bases_differ": true
+    }
+  },
+  "net_income_records": [
+    {
+      "record": "bc56-company-level-scope/sbux-rerecord/live-01/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": "net_income",
+      "sol_claim_basis": [
+        "effective_tax_rate"
+      ],
+      "python": []
+    },
+    {
+      "record": "bc56-company-level-scope/sbux-rerecord/live-01/Q_NPM_001.json",
+      "r1_basis": [
+        "consolidated statement",
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "final-e2e/live-MDLZ/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "final-e2e/live-MDLZ/Q_NPM_001.json",
+      "r1_basis": [
+        "consolidated statement",
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "net_sales",
+        "net_sales",
+        "net_sales",
+        "net_sales",
+        "unknown"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "final-e2e/live-UNP/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "unknown"
+      ],
+      "sol_target_basis": "net_income",
+      "sol_claim_basis": [
+        "net_income",
+        "other_income_net"
+      ],
+      "python": []
+    },
+    {
+      "record": "final-e2e/live-VZ/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": "consolidated_net_income",
+      "sol_claim_basis": [
+        "consolidated_net_income"
+      ],
+      "python": [
+        [
+          "direct",
+          "explicit_consolidated"
+        ]
+      ]
+    },
+    {
+      "record": "mdlz-holdout-e2e/live-01/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": "consolidated_net_income",
+      "sol_claim_basis": [
+        "adjusted_eps",
+        "aoci_reclassifications_to_net_earnings"
+      ],
+      "python": []
+    },
+    {
+      "record": "mdlz-holdout-e2e/live-01/Q_NPM_001.json",
+      "r1_basis": [
+        "consolidated statement",
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "net_sales",
+        "net_sales"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "pep-one-click-candidate-acceptance/live-01/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "sbux-final-langgraph-e2e/live-01/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": "consolidated_net_income",
+      "sol_claim_basis": [
+        "effective_tax_rate"
+      ],
+      "python": []
+    },
+    {
+      "record": "sbux-final-langgraph-e2e/live-01/Q_NPM_001.json",
+      "r1_basis": [
+        "consolidated statement",
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "sbux-source-replay-e2e/live-01/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": "consolidated_net_income",
+      "sol_claim_basis": [
+        "consolidated_effective_tax_rate"
+      ],
+      "python": []
+    },
+    {
+      "record": "sbux-source-replay-e2e/live-01/Q_NPM_001.json",
+      "r1_basis": [
+        "consolidated statement",
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "three-company-bc56-e2e/live-MDLZ/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "unknown"
+      ],
+      "sol_target_basis": "consolidated_net_income",
+      "sol_claim_basis": [
+        "consolidated_results_of_operations",
+        "aoci_reclassifications_to_net_earnings",
+        "adjusted_eps"
+      ],
+      "python": []
+    },
+    {
+      "record": "three-company-bc56-e2e/live-MDLZ/Q_NPM_001.json",
+      "r1_basis": [
+        "consolidated statement",
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "unknown",
+        "net_sales",
+        "net_sales"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "three-company-bc56-e2e/live-UNP/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "net_sales",
+        "unknown",
+        "unknown"
+      ],
+      "sol_target_basis": "net_income",
+      "sol_claim_basis": [
+        "overall_financial_results",
+        "other_income_net",
+        "operating_expenses"
+      ],
+      "python": []
+    },
+    {
+      "record": "three-company-frozen-e2e/live-MDLZ/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "three-company-frozen-e2e/live-MDLZ/Q_NPM_001.json",
+      "r1_basis": [
+        "consolidated statement",
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "net_sales",
+        "net_sales",
+        "net_sales",
+        "net_sales"
+      ],
+      "sol_target_basis": null,
+      "sol_claim_basis": [],
+      "python": []
+    },
+    {
+      "record": "three-company-frozen-e2e/live-UNP/Q_NET_001.json",
+      "r1_basis": [
+        "consolidated statement; net income attributable to parent"
+      ],
+      "mini_source_basis": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "sol_target_basis": "consolidated_net_income",
+      "sol_claim_basis": [
+        "consolidated_financial_results",
+        "other_income_net",
+        "operating_expenses"
+      ],
+      "python": []
+    }
+  ]
+}

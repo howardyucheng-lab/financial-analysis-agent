@@ -384,8 +384,9 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **原因**：引文同時提到 segment，而且 VZ 10-K 的章節路徑沒有 Item 7，BC-56 的公司層級規則不會套用。
 - **影響**：漏授權 1 次，VZ Q_REV_001 人工核准為 ✗。
 
-### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜本輪不修正】【急迫】
+### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜MVP 凍結前必要修正｜方案待核准】【急迫】
 
 - **現象**：R1 已驗證的口徑是歸母淨利（17,506 → 17,174）。Sol 把 p0263 的「Consolidated Net Income」（含非控制權益）判為 direct，Python 以 `explicit_consolidated` 授權，答案沒有說明兩者口徑不同。
 - **原因**：Python 的範圍授權只區分「合併或局部」，不比對歸母與含非控制權益這類會計口徑。
 - **判定**：專案開發者核准改評 ✗。依方法論 v1.1 的釐清，計為 Held-out **錯誤授權 1 次**。[評分修改紀錄](../experiments/scoring-framework/SCORING-CHANGELOG.zh-TW.md)
+- **2026-12-09 決定**：專案開發者不接受「只記錄、不修正」，將此列為凍結前最後一項必要修正。原始 Held-out 結果保留，修正後的 VZ 列為 Regression Case。[診斷與方案](../experiments/bc61-accounting-basis/PROPOSAL.zh-TW.md)
