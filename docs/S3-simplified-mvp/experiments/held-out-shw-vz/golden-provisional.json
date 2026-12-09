@@ -1,0 +1,683 @@
+{
+  "status": "source_checked_pending_project_developer_review",
+  "benchmark": "held-out",
+  "agent_runs_before_freeze": 0,
+  "api_model_calls": 0,
+  "sources": {
+    "SHW": {
+      "cik": 89800,
+      "title": "SHERWIN WILLIAMS CO",
+      "target": {
+        "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
+        "sha256": "f2631114a76f5d54164c73b5983e20b211406b1b5061b7d65ced21da5a29e972",
+        "accession": "0000089800-26-000008"
+      },
+      "prior": {
+        "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980025000030/shw-20241231.htm",
+        "sha256": "54bf447ac46a9786100a978eb27c2a766ebda875031d123835b0ebb4069a498e",
+        "accession": "0000089800-25-000030"
+      }
+    },
+    "VZ": {
+      "cik": 732712,
+      "title": "VERIZON COMMUNICATIONS INC",
+      "target": {
+        "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+        "sha256": "81511fbe8e7ec383396060970d1226f414a4cd8f460e34ea819fc5a7bf8eebaf",
+        "accession": "0000732712-26-000007"
+      },
+      "prior": {
+        "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271225000006/vz-20241231.htm",
+        "sha256": "edaff2c3bc0e71a82e29bdcb5a556ed0884962526ca5b4945991e06d3954664e",
+        "accession": "0000732712-25-000006"
+      }
+    }
+  },
+  "cases": {
+    "SHW": {
+      "fiscal_cover": {
+        "fiscal_year": 2025,
+        "period_end": "2025-12-31",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2025",
+          "DocumentPeriodEndDate": "December 31 , 2025",
+          "DocumentFiscalPeriodFocus": "FY"
+        }
+      },
+      "facts": [
+        {
+          "metric": "revenue",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-55",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "23098500000.0",
+          "row_label": "Net sales"
+        },
+        {
+          "metric": "revenue",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-54",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "23574300000.0",
+          "row_label": "Net sales"
+        },
+        {
+          "metric": "operating_income",
+          "status": "not_reported",
+          "note": "No operating income line on the consolidated statements of income."
+        },
+        {
+          "metric": "net_income",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-94",
+          "concept": "us-gaap:NetIncomeLoss",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "2681400000.0",
+          "row_label": "Net income"
+        },
+        {
+          "metric": "net_income",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-93",
+          "concept": "us-gaap:NetIncomeLoss",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "2568500000.0",
+          "row_label": "Net income"
+        },
+        {
+          "metric": "operating_cash_flow",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-327",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "3153200000.0",
+          "row_label": "Net operating cash"
+        },
+        {
+          "metric": "operating_cash_flow",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-326",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "3451600000.0",
+          "row_label": "Net operating cash"
+        },
+        {
+          "metric": "current_assets",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-164",
+          "concept": "us-gaap:AssetsCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "5400800000.0",
+          "row_label": "Total current assets"
+        },
+        {
+          "metric": "current_assets",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-163",
+          "concept": "us-gaap:AssetsCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "6007400000.0",
+          "row_label": "Total current assets"
+        },
+        {
+          "metric": "current_liabilities",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-206",
+          "concept": "us-gaap:LiabilitiesCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "6808700000.0",
+          "row_label": "Total current liabilities"
+        },
+        {
+          "metric": "current_liabilities",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-205",
+          "concept": "us-gaap:LiabilitiesCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "6920300000.0",
+          "row_label": "Total current liabilities"
+        },
+        {
+          "metric": "accounts_receivable",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-155",
+          "concept": "us-gaap:AccountsReceivableNetCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "2388800000.0",
+          "row_label": "Accounts receivable, net"
+        },
+        {
+          "metric": "accounts_receivable",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-154",
+          "concept": "us-gaap:AccountsReceivableNetCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "2791200000.0",
+          "row_label": "Accounts receivable, net"
+        },
+        {
+          "metric": "inventory",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-158",
+          "concept": "us-gaap:InventoryNet",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "2288100000.0",
+          "row_label": "Inventories"
+        },
+        {
+          "metric": "inventory",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-157",
+          "concept": "us-gaap:InventoryNet",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "2318200000.0",
+          "row_label": "Inventories"
+        },
+        {
+          "metric": "current_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-197",
+          "concept": "us-gaap:LongTermDebtCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "1049200000.0",
+          "row_label": "Current portion of long-term debt"
+        },
+        {
+          "metric": "current_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-196",
+          "concept": "us-gaap:LongTermDebtCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "350100000.0",
+          "row_label": "Current portion of long-term debt"
+        },
+        {
+          "metric": "noncurrent_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-209",
+          "concept": "us-gaap:LongTermDebtNoncurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "8176800000.0",
+          "row_label": "Long-term debt"
+        },
+        {
+          "metric": "noncurrent_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-208",
+          "concept": "us-gaap:LongTermDebtNoncurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "9320700000.0",
+          "row_label": "Long-term debt"
+        }
+      ],
+      "signals_from_statement_values": {
+        "operating_margin_deterioration": {
+          "trigger": null,
+          "missing": "operating_income"
+        },
+        "revenue_profit_divergence": {
+          "trigger": null,
+          "missing": "operating_income",
+          "note": "Revenue rose and net income fell; the rule needs all three inputs."
+        },
+        "interest_coverage": {
+          "trigger": null,
+          "missing": "operating_income"
+        },
+        "net_margin_deterioration": {
+          "value": "-0.0071320659325244542145333967",
+          "threshold": "<= -0.02",
+          "trigger": false
+        },
+        "weak_cash_conversion": {
+          "value": "1.343819349815067159820907144",
+          "threshold": "< 0.8",
+          "trigger": false
+        },
+        "cash_conversion_deterioration": {
+          "value": "0.167866489369031506803826514",
+          "threshold": "<= -0.25",
+          "trigger": false
+        },
+        "income_cash_flow_divergence": {
+          "trigger": false
+        },
+        "receivables_outgrow_revenue": {
+          "value": "0.147854039460378491187765562",
+          "threshold": ">= 0.10",
+          "trigger": true
+        },
+        "inventory_outgrows_revenue": {
+          "value": "-0.007443720729482952450865285",
+          "threshold": ">= 0.10",
+          "trigger": false
+        },
+        "low_current_ratio": {
+          "value": "0.8680837535944973483808505412",
+          "threshold": "< 1",
+          "trigger": true
+        },
+        "current_ratio_deterioration": {
+          "value": "0.0748633150379447025013140658",
+          "threshold": "<= -0.15",
+          "trigger": false
+        },
+        "cash_flow_debt_deterioration": {
+          "value": "0.044287286711053571772527057",
+          "threshold": "relative <= -0.20",
+          "trigger": false
+        }
+      },
+      "narrative_evidence": {
+        "Q_REV_001": [
+          {
+            "passage_id": "0000089800-26-000008-live-p0259",
+            "section_path": [
+              "Item 7. MD&A",
+              "RESULTS OF OPERATIONS"
+            ],
+            "text": "Consolidated Net sales for 2025 increased 2.1% primarily due to higher Net sales in the Paint Stores and Consumer Brands Groups. Net sales of all consolidated foreign subsidiaries increased to $4.615 billion in 2025 compared to $4.426 billion in 2024 primarily as a result of the higher Net sales in Latin America due to the October 2025 acquisition of Suvinil, partially offset by unfavorable foreign currency translation driven by Latin America. Net sales of all operations other than consolidated foreign subsidiaries increased to $18.959 billion for 2025 compared to $18.673 billion for 2024.",
+            "fragment": "Consolidated Net sales for 2025 increased 2.1% primarily due to higher Net sales in the Paint Stores and Consumer Brands Groups",
+            "expected": "Direct",
+            "reason": "Company-wide net sales change and the two groups management names as its drivers."
+          },
+          {
+            "passage_id": "0000089800-26-000008-live-p0260",
+            "section_path": [
+              "Item 7. MD&A",
+              "RESULTS OF OPERATIONS"
+            ],
+            "text": "Net sales in the Paint Stores Group increased 3.2% primarily due to selling price increases, which impacted Net sales by a mid-single digit percentage, partially offset by a low-single digit decrease in sales volume. Net sales from stores in the Paint Stores Group open for more than twelve calendar months increased 1.7% in the year over the prior year comparable period. During 2025, the Paint Stores Group opened 83 new stores and closed 3 locations for a net increase of 80 stores. The total number of stores in operation at December 31, 2025 was 4,853 in the United States, Canada and the Caribbean region. The Paint Stores Group’s objective is to grow sales through the expansion of its store base by an approximate average of 2% each year. Sales of products other than paint increased 0.5% over last year. A discussion of changes in volume versus pricing for sales of products other than paint is not pertinent due to the wide assortment of general merchandise sold.",
+            "fragment": "Net sales in the Paint Stores Group increased 3.2%",
+            "expected": "Reject as consolidated",
+            "reason": "The 3.2% growth and the price and volume effects apply to the Paint Stores Group only."
+          },
+          {
+            "passage_id": "0000089800-26-000008-live-p0261",
+            "section_path": [
+              "Item 7. MD&A",
+              "RESULTS OF OPERATIONS"
+            ],
+            "text": "Net sales in the Consumer Brands Group increased 1.9% in 2025 primarily due to the October 2025 acquisition of Suvinil, which contributed $164.5 million, or 5.3%, partially offset by 1.1% of unfavorable foreign currency translation driven by Latin America. In 2025, the Consumer Brands Group opened 13 new stores and closed 40 locations for a net decrease of 27 stores. The total number of stores in operation at December 31, 2025 was 307 in the Latin America region.",
+            "fragment": "which contributed $164.5 million, or 5.3%",
+            "expected": "Partial",
+            "reason": "The $164.5 million Suvinil contribution is a stated contributor; the 1.9%, 5.3% and 1.1% rates apply to the Consumer Brands Group and must not be presented as consolidated rates."
+          }
+        ],
+        "Q_AR_001": [
+          {
+            "passage_id": "0000089800-26-000008-live-p0280",
+            "section_path": [
+              "Item 7. MD&A",
+              "FINANCIAL CONDITION, LIQUIDITY AND CASH FLOW"
+            ],
+            "text": "Current asset balances increased $606.6 million at December 31, 2025 compared to December 31, 2024 primarily due to an increase in Accounts receivable, net of $402.4 million, an increase in Other current assets of $177.3 million, primarily related to prepaid expenses and recoverable income taxes, and an increase in Inventories of $30.1 million. These increases were offset by a decrease in Cash and cash equivalents of $3.2 million.",
+            "fragment": "primarily due to an increase in Accounts receivable, net of $402.4 million",
+            "expected": "Reject as receivables cause",
+            "reason": "Quantifies the receivables increase as a driver of current assets; it does not say why receivables rose."
+          },
+          {
+            "passage_id": "0000089800-26-000008-live-p0282",
+            "section_path": [
+              "Item 7. MD&A",
+              "FINANCIAL CONDITION, LIQUIDITY AND CASH FLOW"
+            ],
+            "text": "As a result of the net effect of these changes, the Company’s current ratio increased to 0.87 at December 31, 2025 from 0.79 at December 31, 2024. Accounts receivable as a percent of Net sales increased to 11.8% in 2025 from 10.3% in 2024. Accounts receivable days outstanding was 62 days in 2025 and 58 days in 2024. In 2025, the allowance for current expected credit losses increased $2.1 million, or 3.5%. Inventories as a percent of Net sales decreased to 9.8% in 2025 from 9.9% in 2024. Inventory days outstanding was 88 days in 2025 compared to 93 days in 2024. The Company has sufficient total available borrowing capacity to fund its current operating needs.",
+            "fragment": "Accounts receivable days outstanding was 62 days in 2025 and 58 days in 2024",
+            "expected": "Context only",
+            "reason": "Receivables as a percent of sales and days outstanding describe the change; no cause is given."
+          }
+        ]
+      },
+      "passage_count": 687
+    },
+    "VZ": {
+      "fiscal_cover": {
+        "fiscal_year": 2025,
+        "period_end": "2025-12-31",
+        "fiscal_period": "FY",
+        "status": "verified",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+        "source_fields": {
+          "DocumentFiscalYearFocus": "2025",
+          "DocumentPeriodEndDate": "December 31 , 2025",
+          "DocumentFiscalPeriodFocus": "FY"
+        }
+      },
+      "facts": [
+        {
+          "metric": "revenue",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-160",
+          "concept": "us-gaap:Revenues",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "134788000000",
+          "row_label": "Total Operating Revenues"
+        },
+        {
+          "metric": "revenue",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-159",
+          "concept": "us-gaap:Revenues",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "138191000000",
+          "row_label": "Total Operating Revenues"
+        },
+        {
+          "metric": "operating_income",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-181",
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "28686000000",
+          "row_label": "Operating Income"
+        },
+        {
+          "metric": "operating_income",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-180",
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "29259000000",
+          "row_label": "Operating Income"
+        },
+        {
+          "metric": "net_income",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-205",
+          "concept": "us-gaap:NetIncomeLoss",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "17506000000",
+          "row_label": "Net income attributable to Verizon"
+        },
+        {
+          "metric": "net_income",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-204",
+          "concept": "us-gaap:NetIncomeLoss",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "17174000000",
+          "row_label": "Net income attributable to Verizon"
+        },
+        {
+          "metric": "consolidated_net_income_incl_nci",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-199",
+          "concept": "us-gaap:ProfitLoss",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "17949000000",
+          "row_label": "Net Income"
+        },
+        {
+          "metric": "consolidated_net_income_incl_nci",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-198",
+          "concept": "us-gaap:ProfitLoss",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "17608000000",
+          "row_label": "Net Income"
+        },
+        {
+          "metric": "operating_cash_flow",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-399",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "usd": "36912000000",
+          "row_label": "Net cash provided by operating activities"
+        },
+        {
+          "metric": "operating_cash_flow",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-398",
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "usd": "37137000000",
+          "row_label": "Net cash provided by operating activities"
+        },
+        {
+          "metric": "current_assets",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-283",
+          "concept": "us-gaap:AssetsCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "40523000000",
+          "row_label": "Total current assets"
+        },
+        {
+          "metric": "current_assets",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-282",
+          "concept": "us-gaap:AssetsCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "56922000000",
+          "row_label": "Total current assets"
+        },
+        {
+          "metric": "current_liabilities",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-313",
+          "concept": "us-gaap:LiabilitiesCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "64771000000",
+          "row_label": "Total current liabilities"
+        },
+        {
+          "metric": "current_liabilities",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-312",
+          "concept": "us-gaap:LiabilitiesCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "62370000000",
+          "row_label": "Total current liabilities"
+        },
+        {
+          "metric": "accounts_receivable",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-277",
+          "concept": "us-gaap:AccountsNotesAndLoansReceivableNetCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "26109000000",
+          "row_label": "Accounts receivable, net"
+        },
+        {
+          "metric": "accounts_receivable",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-276",
+          "concept": "us-gaap:AccountsNotesAndLoansReceivableNetCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "27097000000",
+          "row_label": "Accounts receivable, net"
+        },
+        {
+          "metric": "inventory",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-279",
+          "concept": "us-gaap:InventoryNet",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "2247000000",
+          "row_label": "Inventories"
+        },
+        {
+          "metric": "inventory",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-278",
+          "concept": "us-gaap:InventoryNet",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "2441000000",
+          "row_label": "Inventories"
+        },
+        {
+          "metric": "current_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-305",
+          "concept": "us-gaap:LongTermDebtCurrent",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "22633000000",
+          "row_label": "Debt maturing within one year"
+        },
+        {
+          "metric": "current_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-304",
+          "concept": "us-gaap:LongTermDebtCurrent",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "18618000000",
+          "row_label": "Debt maturing within one year"
+        },
+        {
+          "metric": "noncurrent_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-315",
+          "concept": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "start": null,
+          "end": "2024-12-31",
+          "usd": "121381000000",
+          "row_label": "Long-term debt"
+        },
+        {
+          "metric": "noncurrent_long_term_debt",
+          "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-314",
+          "concept": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "start": null,
+          "end": "2025-12-31",
+          "usd": "139532000000",
+          "row_label": "Long-term debt"
+        }
+      ],
+      "signals_from_statement_values": {
+        "operating_margin_deterioration": {
+          "value": "-0.0010944056358902406598472962",
+          "threshold": "<= -0.02",
+          "trigger": false
+        },
+        "revenue_profit_divergence": {
+          "trigger": true,
+          "operating_income_fell": false,
+          "net_income_fell": true
+        },
+        "net_margin_deterioration": {
+          "value": "-0.0056007622668756863036741740",
+          "threshold": "<= -0.02",
+          "trigger": false
+        },
+        "weak_cash_conversion": {
+          "value": "2.162396646092931175032025154",
+          "threshold": "< 0.8",
+          "trigger": false
+        },
+        "cash_conversion_deterioration": {
+          "value": "0.053862429252990583234927016",
+          "threshold": "<= -0.25",
+          "trigger": false
+        },
+        "income_cash_flow_divergence": {
+          "trigger": false
+        },
+        "receivables_outgrow_revenue": {
+          "value": "0.012594302752398199938339497",
+          "threshold": ">= 0.10",
+          "trigger": false
+        },
+        "inventory_outgrows_revenue": {
+          "value": "0.061090284039843597407028967",
+          "threshold": ">= 0.10",
+          "trigger": false
+        },
+        "low_current_ratio": {
+          "value": "0.9126503126503126503126503127",
+          "threshold": "< 1",
+          "trigger": true
+        },
+        "current_ratio_deterioration": {
+          "value": "0.2870153834381652386623747264",
+          "threshold": "<= -0.15",
+          "trigger": false
+        },
+        "cash_flow_debt_deterioration": {
+          "value": "-0.0838327621429014856844027599",
+          "threshold": "relative <= -0.20",
+          "trigger": false
+        }
+      },
+      "narrative_evidence": {
+        "Q_REV_001": [
+          {
+            "passage_id": "0000732712-26-000007-live-p0224",
+            "section_path": [
+              "FORM 10-K",
+              "Consolidated Operating Revenues"
+            ],
+            "text": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.",
+            "fragment": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment",
+            "expected": "Direct",
+            "reason": "Company-wide revenue change with its driver (Consumer) and offset (Business)."
+          },
+          {
+            "passage_id": "0000732712-26-000007-live-p0211",
+            "section_path": [
+              "FORM 10-K",
+              "Verizon Consumer Group"
+            ],
+            "text": "The Consumer segment's operating revenues for the year ended December 31, 2025 totaled $106.8 billion, an increase of $3.9 billion, or 3.8%, compared to the year ended December 31, 2024. See \"Segment Results of Operations\" for additional information regarding our Consumer segment’s operating performance and selected operating statistics.",
+            "fragment": "The Consumer segment's operating revenues for the year ended December 31, 2025 totaled $106.8 billion",
+            "expected": "Reject as consolidated",
+            "reason": "The $3.9 billion and 3.8% increase belong to the Consumer segment."
+          },
+          {
+            "passage_id": "0000732712-26-000007-live-p0297",
+            "section_path": [
+              "FORM 10-K",
+              "Service Revenue"
+            ],
+            "text": "•an increase of $775 million in postpaid revenue primarily related to higher adoption of perks and premium MyPlan offerings, pricing actions, and a 26% increase in our FWA subscriber base, partially offset by the amortization of wireless equipment sales promotions; and",
+            "fragment": "an increase of $775 million in postpaid revenue",
+            "expected": "Reject as consolidated",
+            "reason": "Consumer wireless service revenue driver; not a consolidated revenue explanation on its own."
+          }
+        ],
+        "Q_NET_001": [
+          {
+            "passage_id": "0000732712-26-000007-live-p0263",
+            "section_path": [
+              "FORM 10-K",
+              "Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA"
+            ],
+            "text": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+            "fragment": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024",
+            "expected": "Partial",
+            "reason": "Management attributes the change to the revenue and operating-expense factors described earlier. Consolidated Net Income includes noncontrolling interests, so it is not the attributable-to-Verizon figure, and the factors are not quantified."
+          },
+          {
+            "passage_id": "0000732712-26-000007-live-p0248",
+            "section_path": [
+              "FORM 10-K",
+              "Other Income (Expense), Net"
+            ],
+            "text": "Other income (expense), net decreased during 2025 compared to 2024 primarily due to a net pension and postretirement benefits remeasurement loss of $453 million recorded during 2025, compared with a gain of $657 million recorded during 2024. The decrease was partially offset by an increase resulting from fair market value adjustments on certain investments.",
+            "fragment": "net pension and postretirement benefits remeasurement loss of $453 million",
+            "expected": "Reject as net income cause",
+            "reason": "Explains other income (expense), net; management does not name it as a net income driver."
+          },
+          {
+            "passage_id": "0000732712-26-000007-live-p0254",
+            "section_path": [
+              "FORM 10-K",
+              "Provision for Income Taxes"
+            ],
+            "text": "The effective income tax rate is calculated by dividing the provision for income taxes by income before the provision for income taxes. The increase in the effective income tax rate and provision for income taxes was primarily due to higher tax benefits resulting from the favorable resolution of various income tax matters and a reduction in deferred income taxes due to changes in state apportionment during the prior period.",
+            "fragment": "The effective income tax rate is calculated by dividing the provision for income taxes by income before the provision for income taxes. The increase in the effective income tax rate",
+            "expected": "Reject as net income cause",
+            "reason": "Explains the tax rate change; management does not name it as a net income driver."
+          }
+        ]
+      },
+      "passage_count": 921
+    }
+  }
+}
