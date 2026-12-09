@@ -1,0 +1,107 @@
+{
+  "runtime_tree_sha256": "ac22c7802be3cf6a4e77a2445e7b73c8a80771291b2684faa571c4b687b0e7c9",
+  "scope": "offline from saved ac22c780 outputs; Golden provisional; computed by Claude",
+  "financial_values": "36/36",
+  "anchored": "46/46",
+  "signal_coverage": "30/39",
+  "signal_judgement": "15/15",
+  "questions": 14,
+  "objective_answered": "6/6",
+  "narrative_coverage": "3/8",
+  "requirements": {
+    "supported": 22,
+    "unsupported": 4,
+    "not_evaluated": 2
+  },
+  "final_answer_calls": 3,
+  "claim_citation_accuracy": "N/A: pending human scoring",
+  "wrong_authorizations_golden": 0,
+  "missed_authorizations_golden": 0,
+  "retrieval_provisional": [
+    {
+      "company": "MDLZ",
+      "question": "Q_REV_001",
+      "strict_recall@15": "N/A",
+      "inclusive_recall@15": "0/1",
+      "hit@15": 0,
+      "mrr@15": 0,
+      "evidence": [
+        {
+          "id": "0001628280-26-005345-live-p0345",
+          "expected": "Partial",
+          "rank": null,
+          "mini": null,
+          "authorized_role": null
+        },
+        {
+          "id": "0001628280-26-005345-live-p0365",
+          "expected": "Reject as consolidated",
+          "rank": 13,
+          "mini": "highly_relevant",
+          "authorized_role": null
+        }
+      ]
+    },
+    {
+      "company": "UNP",
+      "question": "Q_OCF_001",
+      "strict_recall@15": "1/1",
+      "inclusive_recall@15": "1/1",
+      "hit@15": 1,
+      "mrr@15": 0.5,
+      "evidence": [
+        {
+          "id": "0000100885-26-000037-live-p0265",
+          "expected": "Direct",
+          "rank": 2,
+          "mini": "highly_relevant",
+          "authorized_role": "direct"
+        },
+        {
+          "id": "0000100885-26-000037-live-p0268",
+          "expected": "Reject as operating cash flow",
+          "rank": 6,
+          "mini": "irrelevant",
+          "authorized_role": null
+        }
+      ]
+    },
+    {
+      "company": "ORCL",
+      "question": "Q_REV_001",
+      "status": "N/A: not selected"
+    }
+  ],
+  "evidence_classification_provisional": "2/3",
+  "stage_usage": {
+    "embedding": {
+      "calls": 30,
+      "tokens": 174369,
+      "usd": 0.0035,
+      "seconds": 21.6
+    },
+    "mini": {
+      "calls": 7,
+      "tokens": 25431,
+      "usd": 0.0389,
+      "seconds": 27.8
+    },
+    "sol": {
+      "calls": 4,
+      "tokens": 11207,
+      "usd": 0.0682,
+      "seconds": 47.4
+    },
+    "final": {
+      "calls": 3,
+      "tokens": 9172,
+      "usd": 0.0086,
+      "seconds": 5.4
+    }
+  },
+  "elapsed_seconds": {
+    "MDLZ": 87,
+    "UNP": 45,
+    "ORCL": 64
+  }
+}
