@@ -1,0 +1,116 @@
+{
+  "records": 126,
+  "records_without_filing": [
+    "final-answer-step5/live/AAPL/Q_REV_001.json",
+    "final-answer-step5/live/CAT/Q_OCF_001.json"
+  ],
+  "scope_entries": 65,
+  "checked": [
+    {
+      "record": "bc61-final-e2e/live-MDLZ/Q_OPI_001.json",
+      "id": "0001628280-26-005345-live-p0351",
+      "before": [
+        "partial",
+        "explicit_consolidated"
+      ],
+      "after": [
+        "partial",
+        "explicit_consolidated"
+      ],
+      "check": {
+        "question_metric": "operating_income",
+        "lead_in_id": "0001628280-26-005345-live-p0347",
+        "lead_in_metrics": [
+          "adjusted_operating_income",
+          "operating_income"
+        ],
+        "quote_metrics": [
+          "operating_income"
+        ],
+        "multi_metric": true,
+        "basis": "quote_names_question_metric",
+        "result": "aligned",
+        "review_item": null
+      }
+    },
+    {
+      "record": "bc61-final-e2e/live-MDLZ/Q_REV_001.json",
+      "id": "0001628280-26-005345-live-p0349",
+      "before": [
+        "partial",
+        "explicit_consolidated"
+      ],
+      "after": [
+        null,
+        "financial_metric_mismatch"
+      ],
+      "check": {
+        "question_metric": "revenue",
+        "lead_in_id": "0001628280-26-005345-live-p0347",
+        "lead_in_metrics": [
+          "adjusted_operating_income",
+          "operating_income"
+        ],
+        "quote_metrics": [],
+        "multi_metric": true,
+        "basis": "lead_in_names_other_metric",
+        "result": "financial_metric_mismatch",
+        "review_item": "This passage follows the lead-in 0001628280-26-005345-live-p0347 ('Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating In'), which explains adjusted_operating_income, operating_income; the question asks about revenue. Confirm in the filing whether the passage explains the question's metric before using it."
+      }
+    },
+    {
+      "record": "final-e2e/live-MDLZ/Q_OPI_001.json",
+      "id": "0001628280-26-005345-live-p0351",
+      "before": [
+        "partial",
+        "explicit_consolidated"
+      ],
+      "after": [
+        "partial",
+        "explicit_consolidated"
+      ],
+      "check": {
+        "question_metric": "operating_income",
+        "lead_in_id": "0001628280-26-005345-live-p0347",
+        "lead_in_metrics": [
+          "adjusted_operating_income",
+          "operating_income"
+        ],
+        "quote_metrics": [
+          "operating_income"
+        ],
+        "multi_metric": true,
+        "basis": "quote_names_question_metric",
+        "result": "aligned",
+        "review_item": null
+      }
+    }
+  ],
+  "changed": [
+    {
+      "record": "bc61-final-e2e/live-MDLZ/Q_REV_001.json",
+      "id": "0001628280-26-005345-live-p0349",
+      "before": [
+        "partial",
+        "explicit_consolidated"
+      ],
+      "after": [
+        null,
+        "financial_metric_mismatch"
+      ],
+      "check": {
+        "question_metric": "revenue",
+        "lead_in_id": "0001628280-26-005345-live-p0347",
+        "lead_in_metrics": [
+          "adjusted_operating_income",
+          "operating_income"
+        ],
+        "quote_metrics": [],
+        "multi_metric": true,
+        "basis": "lead_in_names_other_metric",
+        "result": "financial_metric_mismatch",
+        "review_item": "This passage follows the lead-in 0001628280-26-005345-live-p0347 ('Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating In'), which explains adjusted_operating_income, operating_income; the question asks about revenue. Confirm in the filing whether the passage explains the question's metric before using it."
+      }
+    }
+  ]
+}

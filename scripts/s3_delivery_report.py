@@ -12,6 +12,8 @@ SCOPE_REVIEW_REASONS={
     "conflicting_ocf_direction":"The evidence contains conflicting operating cash flow directions.",
     "accounting_basis_mismatch":"The source uses a different net income basis from the question.",
     "unconfirmed_accounting_basis":"The source's net income basis could not be confirmed for the question.",
+    "financial_metric_mismatch":"The source explains a different financial metric from the question.",
+    "unconfirmed_financial_metric":"The financial metric the source explains could not be confirmed for the question.",
 }
 
 def append_unapproved_scope_evidence(lines,record):
@@ -37,8 +39,9 @@ def append_unapproved_scope_evidence(lines,record):
         lines.append(f"  - {ref} | Section: {path}")
         lines.append(f"    - Rejection: {reason} — {SCOPE_REVIEW_REASONS.get(reason,'Further review is required.')}")
         lines.append(f"    - Unapproved excerpt: {excerpt or '(unavailable)'}")
-        if (row.get("accounting_basis_check") or {}).get("review_item"):
-            lines.append(f"    - Human review: {row['accounting_basis_check']['review_item']}")
+        for key in ("financial_metric_check","accounting_basis_check"):
+            if (row.get(key) or {}).get("review_item"):
+                lines.append(f"    - Human review: {row[key]['review_item']}")
         if passage and passage!=excerpt:
             lines.append(f"    - Retrieved passage: {passage}")
         elif not passage:

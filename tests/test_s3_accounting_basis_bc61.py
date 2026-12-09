@@ -226,7 +226,7 @@ def test_named_bases():
 
 # ---- runner wiring: replay saved bb9bd377 records through run_s3_mvp.question_authorization ---------------
 
-def saved_context(ticker, qid, basis):
+def saved_context(ticker, qid, basis, docs=()):
     from types import SimpleNamespace
     import json
     import run_s3_mvp as app
@@ -237,7 +237,7 @@ def saved_context(ticker, qid, basis):
     sol = rec["sol"]["parsed"]
     structured_json = json.loads((path / "structured.json").read_bytes())
     ctx = SimpleNamespace(
-        status=sol["status"], reason=sol["reason"], candidates=rec["candidates"], qid=qid, rec={}, causes={},
+        status=sol["status"], reason=sol["reason"], candidates=rec["candidates"], qid=qid, rec={}, causes={}, docs=list(docs),
         links=[{**l, "limitation": "Scope: " + l["basis"]} for l in sol["claims"] if l["period_matches"]],
         args=SimpleNamespace(fiscal_metadata=json.loads((path / "fiscal-metadata.json").read_bytes())),
         scope_definitions=structured_json.get("financial_scope_definitions", {}),

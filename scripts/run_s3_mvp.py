@@ -28,6 +28,7 @@ from langchain_openai import ChatOpenAI
 from openai import OpenAI
 from s3_context_expansion import expand as expand_context
 from s3_accounting_basis import basis_check, income_statement_basis
+from s3_metric_alignment import governance as metric_governance, metric_check
 from financial_analysis_agent.agent.evidence import EvidenceAnswer, check_citation_ids, deduplicate_ranked, rank_passages
 from financial_analysis_agent.agent.experiments.s3_requirements import validate_and_register_requirements
 from financial_analysis_agent.agent.experiments.s3_summary import build_final_summary
@@ -480,6 +481,7 @@ def question_authorization(ctx):
     status,allowed=router.objective(status,links,candidates)
     excluded=[]
     scope_review=[]
+    governed=metric_governance(ctx.docs)  # BC-62: lead-in governance from document structure, not retrieval route
     for l in allowed:
         source=candidates[l["index"]-1]
         if prior_only_disclosure(l["quote"],args.fiscal_metadata):
@@ -487,6 +489,9 @@ def question_authorization(ctx):
             continue
         role,scope_reason=authorization_role(source,l,target_scope,scope_definitions,
             regional_revenue=qid=="Q_REV_001")
+        # BC-62: veto only; a governed passage must explain the question's financial metric.
+        role,metric_reason,metric=metric_check(role,qid,source["id"],l["quote"],governed)
+        scope_reason=metric_reason or scope_reason
         basis=None
         if "net_income" in SIX_R1_INPUTS.get(qid,()):
             # BC-61: veto only; never raises support or re-authorizes rejected evidence.
@@ -495,6 +500,7 @@ def question_authorization(ctx):
             scope_reason=basis_reason or scope_reason
         scope_review.append({"id":source["id"],"role":role,"reason":scope_reason,
             "quote":l["quote"],"section_path":source.get("section_path",[]),"source_url":source["source_url"],
+            **({"financial_metric_check":metric} if metric else {}),
             **({"accounting_basis_check":basis} if basis else {})})
         if role:
             approved={**l,"support":role,"financial_scope_check":scope_reason}

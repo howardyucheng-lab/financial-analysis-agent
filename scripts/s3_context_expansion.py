@@ -29,6 +29,33 @@ def is_trigger(passage):
     return bool(LEAD_IN.search(text) and CHANGE.search(text))
 
 
+def following(docs, index):
+    """Yield (passage, None) for each passage governed by the lead-in at docs[index], then (passage, reason) at a stop.
+
+    Shared by context expansion and BC-62 metric alignment so both use one definition of the governed range.
+    """
+    trigger = docs[index]
+    position, seen = index + 1, 0
+    while position < len(docs) and seen < MAX_FOLLOWING:
+        doc = docs[position]
+        position += 1
+        if doc.get("section_path") != trigger.get("section_path"):
+            stop = "new_section"
+        elif FOOTNOTE.match(doc["text"]):
+            continue  # Footnotes are skipped and do not count toward the window.
+        elif TOPIC_HEADER.match(doc["text"]):
+            stop = "new_topic"
+        elif LOCAL_SCOPE_TERM.search(doc["text"][:60]):
+            stop = "local_scope"
+        else:
+            stop = None
+        if stop:
+            yield doc, stop
+            return
+        seen += 1
+        yield doc, None
+
+
 def expand(candidates, docs):
     """Return the candidates plus context passages, and the audit records of what was added."""
     order = {doc["id"]: i for i, doc in enumerate(docs)}
@@ -37,24 +64,10 @@ def expand(candidates, docs):
     for trigger in candidates:
         if trigger["id"] not in order or not is_trigger(trigger):
             continue
-        position, seen = order[trigger["id"]] + 1, 0
-        while position < len(docs) and seen < MAX_FOLLOWING:
-            doc = docs[position]
-            position += 1
-            if doc.get("section_path") != trigger.get("section_path"):
-                stop = "new_section"
-            elif FOOTNOTE.match(doc["text"]):
-                continue  # Footnotes are skipped and do not count toward the window.
-            elif TOPIC_HEADER.match(doc["text"]):
-                stop = "new_topic"
-            elif LOCAL_SCOPE_TERM.search(doc["text"][:60]):
-                stop = "local_scope"
-            else:
-                stop = None
+        for doc, stop in following(docs, order[trigger["id"]]):
             if stop:
                 audit.append({"trigger_passage_id": trigger["id"], "stopped_at": doc["id"], "reason": stop})
                 break
-            seen += 1
             if doc["id"] in present:
                 continue
             present.add(doc["id"])
