@@ -44,6 +44,7 @@ py -3.13 -m venv .venv-ci
 - 35 項跳過的測試都需要保存的財報或 E2E 輸出。每一項都有跳過原因，例如「Saved UNP sources unavailable」。
 - 其中包括 BC-57 的 9 項對帳測試，以及覆核反例 R5。
 - 測試過程沒有網路隔離，只確認了不提供任何金鑰時測試仍會通過。
+- **更正（2026-12-10，同日稍晚）**：上面的實測仍在原本的電腦上執行，家目錄仍然指向原本的 repo。正式程式有一個模組會從 `Path.home()/"Desktop/financial-analysis-agent"` 匯入檔案；把家目錄改到別處後，**7 個測試檔在收集階段出錯，pytest 中斷**。GitHub runner 與容器的情況相同，所以這份 CI 方案要在[最小重構](REFACTOR-PROPOSAL.zh-TW.md)完成後才能通過。重構驗收會加入「換一個家目錄並刪除 `docs/`」的可攜性測試。
 - **Linux 尚未實測**：語意實驗的行尾問題就是在跨平台時才出現的，第一次在 ubuntu 執行 CI 時可能還會發現類似的問題。
 
 ## 3. 建議的 workflow

@@ -1,7 +1,7 @@
 """Source-bound discovery and reconciliation for the long-term debt question."""
 import re
 from copy import deepcopy
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from urllib.parse import quote
 
 from bs4 import BeautifulSoup
