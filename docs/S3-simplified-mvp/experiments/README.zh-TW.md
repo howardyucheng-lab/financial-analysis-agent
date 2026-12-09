@@ -359,3 +359,13 @@ Original Paragraph Top 10 包含 p0487（第 4），Requirement Query 前十未�
 ## R2 Cross-Encoder 排名與下游比較決策
 
 保留 Cross-Encoder，暫停優化並優先處理直接證據不足；五題排序與兩題下游實驗的限制、用量及重現路徑見 [實驗總結](r2-crossencoder-decision/README.zh-TW.md)、[決策](r2-crossencoder-decision/DECISION.md) 與 [交接](r2-crossencoder-decision/HANDOFF.md)。
+
+## S3 MVP v1 最終輪（2026-12-09）
+
+- [BC-57 調節起點備援](bc57-netincome-start/RESULTS.zh-TW.md)：UNP 調節 10 列，殘差 0。
+- [BC-58 因果引言鄰段擴充](bc58-context-expansion/RESULTS.zh-TW.md)：MDLZ 原因段落進入候選；回歸 246/246。
+- [Held-out SHW、VZ 判準](held-out-shw-vz/RESULTS.zh-TW.md)：執行前核准並凍結。
+- [執行前預測登記](final-e2e-preregistration/PREDICTIONS.zh-TW.md)
+- [五家 E2E](final-e2e/RESULTS.zh-TW.md)：runtime `bb9bd377`。
+- [評分框架與核准](scoring-framework/)：方法論 v1.1、三個版本的重評、修改紀錄。
+- [交付文件](../mvp-v1-deliverables/)
