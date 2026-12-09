@@ -92,4 +92,5 @@ py -3.13 -m venv .venv-ci
 
 - 第 2 節的 295／35 是在舊的家目錄下測得的，那時有 12 項測試透過寫死的家目錄路徑讀到原本 repo 的保存資料；重構後這些測試會正確跳過，所以跳過數變成 47。
 - [ci.yml.proposed](ci.yml.proposed) 的指紋步驟已改為 `s3-components-refactor/fingerprint.py --check` 與 `derive.py --check`。
-- Linux 仍未實測。
+- **淺層 checkout**：`fingerprint.py --check` 需要讀取凍結提交 `331364b`。`actions/checkout` 預設只取最新提交，會以 git exit 128 失敗（第三輪覆核與本機都已重現）。提案已加上 `fetch-depth: 0`。
+- Linux 仍未實測：第三輪覆核在 Linux 上只完成依賴不全的部分測試，不算 Linux CI 驗收。正式 CI 啟用時，必須實際確認 Windows 與 Linux Runner 都通過，才能宣稱 CI 驗收完成。

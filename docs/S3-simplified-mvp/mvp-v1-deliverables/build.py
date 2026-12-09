@@ -448,7 +448,29 @@ def render(data):
   - **覆核環境的限制**：缺少 `langchain_openai`、`langgraph`、`openai` 等依賴，只成功執行部分測試（41 項通過）。**完整 330 項測試與歷史重播都還沒有獨立重現**；目前只有 Claude 在乾淨環境中的實測（330 通過、重播 0 筆改變）。
   - 條件一：語意實驗的 `score.py` 以 Windows 行尾鎖定 Golden 雜湊，在 LF 的 checkout 會驗證失敗。已改為先統一成 CRLF 再計算雜湊；Golden 標籤、鎖定檔、歷史評分與 runtime 都沒有修改。竄改 Golden 時仍會驗證失敗。
   - 評分本身（01–05、08、09）沒有被重新獨立評分，維持 Human-approved。
-- **發版候選 `382dd147`（BC-63＋最小重構）尚未經獨立覆核**，差異覆核資料包見 [review-package-382dd147](../review-package-382dd147/README-REVIEW.zh-TW.md)。
+- **第三輪：`382dd147` 差異覆核（2026-12-10，離線，覆核 HEAD `f7c3e23`，Linux、Python 3.13.5）**：結論為**有條件通過**，核心程式沒有新的阻擋項，不需要重新開發分析邏輯。範圍只限 BC-63 與最小重構（[資料包說明](../review-package-382dd147/README-REVIEW.zh-TW.md)）。
+  - **獨立驗證通過**（覆核者在自己的環境實際執行）：
+    - 資料包 MANIFEST 908 筆 SHA-256 全部相符。
+    - 從 bundle 獨立 clone：`fingerprint.py --check` 通過（71 個檔案，`382dd147be40`）；`derive.py --check` 通過（8 個模組與題庫，含 AST 比對）。
+    - BC-63 的差異只有新增 `InvalidOperation` import；3 項新測試獨立執行 3/3 通過（未重跑「修正前會失敗」的負向驗證）。
+    - `run_s3_mvp.py` 的匯入方式、`FINAL` 組成與題庫讀取方式的差異符合方案；`run_s3_one_click.py` 移除家目錄後備。靜態掃描指紋內 Python 的直接本地匯入，沒有發現未列入指紋的目標（不等於證明了所有動態依賴）。
+    - 舊批次入口 `run_s3_full_selected_batch.main()` 的家目錄路徑受 `__main__` 保護，`evaluator_schema.py` 只匯入三個符號；不要求修改這個歷史入口。
+    - 語意實驗重新計分：相同（48 次呼叫、歷史成本 USD 0.2673258、B1／B2 每輪 15/15），沒有新的模型呼叫。
+    - `build.py --check`：9 個檔案、116 個數字、29 條主張（這是產物一致性，不是獨立的語意評分）。
+    - `331364b..HEAD` 沒有變動評分框架、Held-out、最終 E2E、歷史凍結紀錄或 Benchmark 檔案；既有測試的差異沒有刪改任何斷言。
+  - **只有開發者（Claude）的實測結果**，覆核者沒有獨立重跑：
+    - 完整回歸 340/340（`regression.xml` 是實作者的紀錄）。
+    - 138 筆歷史重播 0 筆改變。
+    - LangGraph 保存輸出等價測試（SBUX、PEP、KO 共 5 組）與保存財報上的新舊解析器比對。
+    - 只含 `src/`、`scripts/` 的副本可以匯入三個入口。
+    - Windows 乾淨環境 CI（換家目錄）：293 通過、47 跳過、0 失敗；lint 通過。
+  - **因環境依賴限制未能獨立重現**：
+    - 覆核環境的套件索引沒有提供 `requirements-ci.txt` 指定的版本，安裝失敗，缺少 `langchain_openai`、`langgraph` 等依賴。
+    - 沒有保存資料、換家目錄的部分 pytest：244 通過、33 跳過、2 失敗（缺 `langchain_openai`）、9 個收集錯誤（缺依賴）。這些失敗來自依賴缺少，不是程式缺陷，但**這不是 Linux CI 驗收**。
+    - 有保存資料的完整執行逾時，沒有完成。
+  - 條件（P2）：CI 提案的 `actions/checkout` 預設淺層 checkout，`fingerprint.py --check` 需要讀取凍結提交 `331364b`，會以 git exit 128 失敗。覆核者以 `git clone --depth 1` 重現，Claude 也在本機重現。已在 [ci.yml.proposed](../release-v1/ci.yml.proposed) 加上 `fetch-depth: 0`；runtime 沒有修改。
+  - 文件確認：`PROJECT-IMPACT-REPORT.zh-TW.md` 刪除的附錄 B、C（14 行）是專案開發者在工作樹中的修改。Claude 列出刪除內容後，開發者回覆「提交刪除」，提交為 `f6a652a`。
+  - **正式 CI 啟用時，必須實際確認 Windows 與 Linux Runner 都通過**，才能宣稱 CI 驗收完成。
 """
     docs["07-KNOWN-LIMITATIONS.zh-TW.md"] = """# 07｜Known Limitations
 
@@ -491,8 +513,8 @@ def render(data):
   - 發版候選的程式是 `382dd147`（`60da5a12`＋BC-63＋最小重構），但 Benchmark 與評分的 E2E 證據仍來自 `da2f8ed9` 和 `1c7a5f6b`。
   - `60da5a12` 經 137 筆保存紀錄重播，授權、對帳與路由都沒有改變；另外只多跑了一次 MDLZ 營收題 E2E（通過）。
   - `382dd147` 沒有新的 E2E：以逐字複製與 AST 核對、SBUX／PEP／KO 共 5 組保存輸出等價重播、138 筆歷史重播證明與 `60da5a12` 行為相同。
-- **完整測試與歷史重播的獨立重現**：第二輪差異覆核的環境缺少依賴，只執行了 41 項測試；330 項測試與重播只有 Claude 的實測結果。
-- **CI 沒有保存資料**：保存的財報與模型輸出不在版本控制內，在 CI 上 47 項測試會跳過，包括 BC-57 的對帳測試、覆核反例 R5 與 LangGraph 保存輸出等價測試。乾淨環境 CI 只在 Windows 上實測過，Linux 尚未實測。
+- **完整測試與歷史重播的獨立重現**：第二輪（`60da5a12`）與第三輪（`382dd147`）差異覆核的環境都缺少依賴。第二輪只執行了 41 項測試；第三輪部分執行 244 項通過，有保存資料的完整執行逾時。完整回歸、歷史重播與 LangGraph 保存輸出等價只有 Claude 的實測結果。
+- **CI 沒有保存資料**：保存的財報與模型輸出不在版本控制內，在 CI 上 47 項測試會跳過，包括 BC-57 的對帳測試、覆核反例 R5 與 LangGraph 保存輸出等價測試。乾淨環境 CI 只在 Windows 上由 Claude 實測過。第三輪覆核在 Linux 上只完成依賴不全的部分測試，**不是 Linux CI 驗收**；正式 CI 須實際確認 Windows 與 Linux Runner 都通過。
 - **B1 新路由的真實模型觸發**：F1／F3 送 Sol 的路徑沒有真實 E2E 證據，只有不呼叫 API 的整合測試和 48 次 Sol 語意實驗（8 案 × 3 輪 × 2 方案）。MDLZ 營收題 E2E 沒有觸發，依指示不重跑。
 
 ## 合理拒答的邊界

@@ -24,6 +24,9 @@ jobs:
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
+        with:
+          # fingerprint.py --check reads the 60da5a12 freeze commit 331364b (git show); a shallow clone fails.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
