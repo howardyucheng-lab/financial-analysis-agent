@@ -58,6 +58,22 @@ QUESTIONS = {
 }
 
 
+# 2026-12-09 project developer decision ("改為 N/A"): the filing has no direct attribution for these,
+# and the system correctly abstained. The original human-scores.json is kept unchanged.
+NA_RECLASSIFIED = {"MDLZ/Q_NET_001", "MDLZ/Q_NPM_001", "UNP/Q_NET_001"}
+NA_NOTE = "Reclassified ✗ → N/A by project developer decision 2026-12-09: no direct attribution in filing; abstention correct."
+
+
+def apply_na(q, approved):
+    out = {}
+    for k, (res, status, note) in q.items():
+        if k in NA_RECLASSIFIED and res == "✗":
+            out[k] = ("N/A", "Human-approved (rubric decision)" if approved else status, f"{note} | {NA_NOTE}")
+        else:
+            out[k] = (res, status, note)
+    return out
+
+
 def load_claims(run, ticker, qid):
     rec = json.loads((EX / RUNS[run] / f"live-{ticker}" / f"{qid}.json").read_bytes())
     final = rec.get("final") or {}
@@ -111,13 +127,15 @@ def main():
            "claim_scoring_status": "AI-assisted (Claude), pending project developer confirmation", "runs": {}}
     for run, folder in RUNS.items():
         card = json.loads((EX / folder / "scorecard.json").read_bytes())
-        q = QUESTIONS[run]
+        q = apply_na(QUESTIONS[run], run == "ac22c780")
         tally = {k: sum(v[0] == k for v in q.values()) for k in ("✓", "△", "✗", "N/A")}
+        scored = len(q) - tally["N/A"]
         out["runs"][run] = {
             "runtime_fingerprint": card.get("runtime_tree_sha256", run), "output": f"experiments/{folder}",
             **score_run(run),
             "questions_narrative": {k: {"result": v[0], "status": v[1], "note": v[2]} for k, v in q.items()},
-            "narrative_tally": {k: f"{v}/{len(q)}" for k, v in tally.items()},
+            "narrative_tally": {k: f"{v}/{scored}" for k, v in tally.items() if k != "N/A"} | {"N/A": f"{tally['N/A']}/{len(q)}"},
+            "narrative_coverage": f"{tally['✓'] + tally['△']}/{scored}",
             "objective": "6/6 (human-approved values for ac22c780; same structured path in ddeed15d)",
             "wrong_authorizations": 0,
             "missed_authorizations": 1 if run == "ddeed15d" else 0,
