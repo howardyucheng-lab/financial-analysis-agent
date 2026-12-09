@@ -14,7 +14,7 @@
     "not_evaluated": 2
   },
   "final_answer_calls": 3,
-  "claim_citation_accuracy": "N/A: pending human scoring",
+  "claim_citation_accuracy": "5/5 claims; 3/3 questions (human)",
   "wrong_authorizations_golden": 0,
   "missed_authorizations_golden": 0,
   "retrieval_provisional": [
@@ -103,5 +103,21 @@
     "MDLZ": 87,
     "UNP": 45,
     "ORCL": 64
-  }
+  },
+  "human_values": "13/13 (+1 N/A)",
+  "human_coverage": {
+    "objective": "6/6 ✓",
+    "narrative": {
+      "✓": 2,
+      "△": 1,
+      "✗": 5
+    }
+  },
+  "wrong_authorizations_human": 0,
+  "human_findings": [
+    "UNP Q_OCF_001 △: offset p0212 rejected (Executive Summary > 2025 Results not in BC-56 heading list)",
+    "MDLZ Q_OPI_001: evidence p0349-351 exists; chunking/retrieval miss confirmed",
+    "MDLZ Q_NET/Q_NPM, UNP Q_NET: no direct attribution in filing; bridging analysis out of MVP scope",
+    "UNP Q_OCF_003: structured extraction gap confirmed"
+  ]
 }
