@@ -393,8 +393,14 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **修正（`6064825`）**：在範圍授權之後加入 Python 口徑否決。讀取兩期損益表的 ProfitLoss、NetIncomeLoss 與 NCI；缺少 ProfitLoss 時保留 unknown。區分 `accounting_basis_mismatch` 與 `unconfirmed_accounting_basis`，只能否決。31 項測試通過；107 筆歷史紀錄重播，只有 VZ Q_NET_001 改變；完整回歸 277/277。
 - **E2E（`1c7a5f6b`，Regression Case）**：VZ p0263 被拒絕，系統不作答，報告列出人工覆核事項。原始 Held-out 結果保留不變。[結果](../experiments/bc61-final-e2e/RESULTS.zh-TW.md)
 
-### BC-62｜因果引言擴充段落被用於另一項指標【Development 發現｜評分待決定｜未修正】
+### BC-62｜因果引言擴充段落被用於另一項指標【Development 發現｜錯誤授權｜MVP 凍結前必要修正｜方案待核准】
 
 - **現象**：在 `1c7a5f6b` 的 E2E 中，MDLZ Q_REV_001 這次只經過 Mini，沒有呼叫 Sol。BC-58 從 p0347「Operating income decreased … due to the following:」擴充進來的 p0349，被 Mini 標為 net_sales 的部分證據。Python 依章節標題「Consolidated Results of Operations」以 `explicit_consolidated` 授權。答案因此多了一條營業利益的解釋（「higher net pricing was more than offset by increased input costs…」）。
 - **原因**：擴充段落的 metadata 記錄了觸發段落，但授權時沒有檢查擴充段落是否用於觸發引言所點名的指標。章節標題授權不分指標。
-- **影響**：句子都在原文中（忠實 ✓），但不支持營收題（要求範圍 ✗）。`bb9bd377` 中沒有發生，屬於模型變異下才會出現的情形。是否計為錯誤授權，見 [核准包 E1](../experiments/scoring-framework/BC61-APPROVAL.zh-TW.md)。
+- **影響**：句子都在原文中（忠實 ✓），但不支持營收題（要求範圍 ✗）。`bb9bd377` 中沒有發生，屬於模型變異下才會出現的情形。專案開發者同意判為錯誤授權（方法論 v1.2）。
+- **診斷**：
+  - Mini 收到了完整的引言段落，仍然誤判。
+  - Mini 的 `source_basis` 沒有營業利益這個值，標成 `net_sales` 後路由不會送 Sol。
+  - 同一引言管轄的 p0350 在 18 筆紀錄中直接進入 Top 15，只限制擴充段落會被繞過。
+  - 8 份財報只有 1 個引言。
+- [診斷與方案比較](../experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md)：推薦方案 A，由 Python 依文件結構否決。
