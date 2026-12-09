@@ -28,7 +28,7 @@ from langchain_openai import ChatOpenAI
 from openai import OpenAI
 from s3_context_expansion import expand as expand_context
 from s3_accounting_basis import basis_check, income_statement_basis
-from s3_metric_alignment import governance as metric_governance, metric_check
+from s3_metric_alignment import SEMANTIC_REVIEW, governance as metric_governance, metric_check
 from financial_analysis_agent.agent.evidence import EvidenceAnswer, check_citation_ids, deduplicate_ranked, rank_passages
 from financial_analysis_agent.agent.experiments.s3_requirements import validate_and_register_requirements
 from financial_analysis_agent.agent.experiments.s3_summary import build_final_summary
@@ -445,10 +445,41 @@ def question_mini(ctx):
     filtered=[l for l in mini["links"] if l["requirement_id"]=="R2"]
     rec["routing"]=router.flags(descriptions,m,filtered)
     links=cause_links({**m,"passages":mini["passages"]},filtered,len(candidates))
+    risk=semantic_risk(ctx,links)  # B1: routes the question to Sol; never authorizes by itself
+    if risk:  # recorded only when present, so records without a risk keep their earlier shape
+        rec["semantic_risk"]=risk
     ctx.m=m
     ctx.status=status
     ctx.reason=reason
     ctx.links=links
+
+
+def semantic_risk(ctx,links):
+    """B1: Mini-proposed passages whose metric (F3) or net income basis (F1) Python cannot resolve."""
+    governed=metric_governance(ctx.docs)
+    statement=ctx.company.get("income_statement_basis") or {"status":"unknown"}
+    risks=[]
+    for l in links:
+        source=ctx.candidates[l["index"]-1]
+        if metric_check("partial",ctx.qid,source["id"],l["quote"],governed)[1]==SEMANTIC_REVIEW:
+            risks.append({"id":source["id"],"trigger":"F3_metric"})
+        if ("net_income" in SIX_R1_INPUTS.get(ctx.qid,()) and
+                basis_check("partial",l["quote"],source.get("section_path",[]),statement)[1]==SEMANTIC_REVIEW):
+            risks.append({"id":source["id"],"trigger":"F1_basis"})
+    return risks
+
+
+def semantic_gate(role,link,ctx,check):
+    """B1: restore the role held before a semantic-risk check only on Sol's own confirming claim; otherwise reject.
+    Deterministic vetoes run separately and can still remove the role afterwards."""
+    sol=(ctx.rec.get("sol") or {}).get("parsed")
+    confirmed=bool(sol) and "basis" in link and link.get("support") in {"direct","partial"} and \
+        link.get("period_matches") is True and link["basis"]==sol.get("target_basis") and link["basis"]!="unknown"
+    check["semantic_review"]={"reviewer":"sol" if sol else None,"confirmed":confirmed,
+        "sol_support":link.get("support") if sol else None,"sol_basis":link.get("basis") if sol else None,
+        "sol_target_basis":sol.get("target_basis") if sol else None}
+    check["result"]="sol_confirmed" if confirmed else "semantic_review_unconfirmed"
+    return (role,None) if confirmed else (None,"semantic_review_unconfirmed")
 
 
 def question_sol(ctx):
@@ -490,13 +521,19 @@ def question_authorization(ctx):
         role,scope_reason=authorization_role(source,l,target_scope,scope_definitions,
             regional_revenue=qid=="Q_REV_001")
         # BC-62: veto only; a governed passage must explain the question's financial metric.
+        before=role
         role,metric_reason,metric=metric_check(role,qid,source["id"],l["quote"],governed)
+        if metric_reason==SEMANTIC_REVIEW:  # B1/F3
+            role,metric_reason=semantic_gate(before,l,ctx,metric)
         scope_reason=metric_reason or scope_reason
         basis=None
         if "net_income" in SIX_R1_INPUTS.get(qid,()):
             # BC-61: veto only; never raises support or re-authorizes rejected evidence.
+            before=role
             role,basis_reason,basis=basis_check(role,l["quote"],source.get("section_path",[]),
                 ctx.company.get("income_statement_basis") or {"status":"unknown"})
+            if basis_reason==SEMANTIC_REVIEW:  # B1/F1
+                role,basis_reason=semantic_gate(before,l,ctx,basis)
             scope_reason=basis_reason or scope_reason
         scope_review.append({"id":source["id"],"role":role,"reason":scope_reason,
             "quote":l["quote"],"section_path":source.get("section_path",[]),"source_url":source["source_url"],
@@ -724,10 +761,10 @@ def company_validation(ctx):
     spec=(args.cik,args.accession,args.stem,args.filed,args.current,args.prior)
     company=structured.run_company(out,args.ticker,spec)
     company["requirements"]=structured.evaluate(company)
-    company["cash_flow_reconciliation"]=reconciliation((out/f"{args.ticker}.html").read_bytes(),
-        company["filing"],args.current,args.cik,structured)
-    company["income_statement_basis"]=income_statement_basis(  # BC-61
+    company["income_statement_basis"]=income_statement_basis(  # BC-61; read first so BC-57 can use it
         BeautifulSoup((out/f"{args.ticker}.html").read_bytes(),"html.parser"),args.cik,[args.prior,args.current],structured)
+    company["cash_flow_reconciliation"]=reconciliation((out/f"{args.ticker}.html").read_bytes(),
+        company["filing"],args.current,args.cik,structured,income_basis=company["income_statement_basis"])
     import os
     current_url=company["filing"]["source_url"]
     try:

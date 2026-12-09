@@ -13,7 +13,7 @@ def standalone_interest_label(label):
         text,
     ))
 
-def reconciliation(html, filing, current, cik, structured):
+def reconciliation(html, filing, current, cik, structured, income_basis=None):
     soup=BeautifulSoup(html,"html.parser")
     statements, matches=structured.find_statements(soup)
     if "flow" not in statements:
@@ -29,14 +29,20 @@ def reconciliation(html, filing, current, cik, structured):
     names={t.get("name","").lower() for t in table.find_all("ix:nonfraction")}
     start=rows_with("us-gaap:profitloss")
     start_concept=None  # recorded only when the BC-57 fallback is used
-    # BC-57: NetIncomeLoss starts the reconciliation only when the statement has no ProfitLoss
-    # and no noncontrolling-interest fact, so net income equals consolidated profit.
+    # BC-57: NetIncomeLoss may start the reconciliation only when neither the cash flow statement nor the
+    # income statement (BC-61 reading) shows a noncontrolling interest. An unknown income statement basis is
+    # disclosed, not assumed away; the exact sum to operating cash flow below still verifies every line.
     if not start and "us-gaap:profitloss" not in names:
         if any("noncontrollinginterest" in n for n in names):
             return {"status":"data_unavailable","reason":"NetIncomeLoss fallback refused: noncontrolling interest appears in the cash flow statement."}
+        income_status=(income_basis or {}).get("status","unknown")
+        if income_status=="nci_present":
+            return {"status":"data_unavailable","reason":"NetIncomeLoss fallback refused: the income statement shows net income attributable to noncontrolling interests."}
         start=rows_with("us-gaap:netincomeloss")
-        start_concept={"expected":"us-gaap:ProfitLoss","used":"us-gaap:NetIncomeLoss",
-            "fallback_reason":"Cash flow statement has no ProfitLoss and no noncontrolling-interest fact."}
+        start_concept={"expected":"us-gaap:ProfitLoss","used":"us-gaap:NetIncomeLoss","income_statement_basis":income_status,
+            "fallback_reason":("The cash flow statement has no ProfitLoss and no noncontrolling-interest fact; "
+                + ("the income statement shows no noncontrolling interest." if income_status=="no_nci" else
+                   "the income statement could not confirm whether a noncontrolling interest exists."))}
     end=[i for i,r in enumerate(rows) if any(t.get("name","").lower()=="us-gaap:netcashprovidedbyusedinoperatingactivities" and
          contexts.get(t.get("contextref"),(None,None))[1]==current for t in r.find_all("ix:nonfraction"))]
     if len(start)!=1 or len(end)!=1 or start[0]>=end[0]:

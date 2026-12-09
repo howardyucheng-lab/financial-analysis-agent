@@ -11,6 +11,7 @@ import re
 from decimal import Decimal, InvalidOperation
 
 PARENT_BASIS = "net income attributable to parent"
+SEMANTIC_REVIEW = "semantic_review_required"  # B1: same marker as s3_metric_alignment
 CONCEPTS = {"us-gaap:profitloss": "including_nci", "us-gaap:netincomeloss": "attributable_to_parent",
             "us-gaap:netincomelossattributabletononcontrollinginterest": "nci"}
 
@@ -101,6 +102,9 @@ def basis_check(role, quote, section_path, statement):
         verdict = "unconfirmed_accounting_basis"
     elif "nci" in kinds:
         verdict = "accounting_basis_mismatch"
+    elif "parent" in kinds and "unqualified" in kinds and status != "no_nci":
+        # F1: parent and unqualified net income in one excerpt; the unqualified one may be another measure.
+        verdict = SEMANTIC_REVIEW
     elif "parent" in kinds or status == "no_nci":
         verdict = None
     elif "including_nci" in kinds:
@@ -123,6 +127,10 @@ def review_item(verdict, kinds, statement):
         return ("The excerpt explains net income including noncontrolling interests (or the noncontrolling share), "
                 "but the question uses net income attributable to the parent." + shown +
                 " Confirm in the filing whether management explains the attributable figure before using this excerpt.")
+    if verdict == SEMANTIC_REVIEW:
+        return ("The excerpt names net income attributable to the parent and also net income without a basis; the "
+                "question uses net income attributable to the parent." + shown +
+                " Sol must confirm that the excerpt explains the attributable figure; otherwise it is not used.")
     what = ("names both bases" if "parent" in kinds else
             "names consolidated net income, but the statement does not show whether it equals the attributable figure"
             if "including_nci" in kinds else "says net income without stating its basis")

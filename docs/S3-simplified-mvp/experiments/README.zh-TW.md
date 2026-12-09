@@ -369,3 +369,6 @@ Original Paragraph Top 10 包含 p0487（第 4），Requirement Query 前十未�
 - [五家 E2E](final-e2e/RESULTS.zh-TW.md)：runtime `bb9bd377`。
 - [評分框架與核准](scoring-framework/)：方法論 v1.1、三個版本的重評、修改紀錄。
 - [交付文件](../mvp-v1-deliverables/)（技術 Benchmark 01–09）；[專案成果報告](../mvp-v1-deliverables/PROJECT-IMPACT-REPORT.zh-TW.md)（以回答品質為核心，給非技術讀者）
+- [獨立覆核後續](independent-review-followup/ASSESSMENT.zh-TW.md)：BC-57、61、62 反例重現與影響評估。
+- [Sol 語意覆核實驗](semantic-adjudication-pilot/RESULTS.zh-TW.md)：15 案、48 次呼叫、USD 0.27，B1 達標。
+- [B1 整合與 BC-57 修正](b1-integration/RESULTS.zh-TW.md)：候選 runtime `60da5a12`，330/330，離線重播 0 改變；[MDLZ 營收題 E2E 計畫](b1-integration/E2E-PLAN.zh-TW.md)（待核准）。

@@ -1,0 +1,175 @@
+{
+  "freeze": "1ef25b0",
+  "records": 137,
+  "records_without_filing": [
+    "final-answer-step5/live/AAPL/Q_REV_001.json",
+    "final-answer-step5/live/CAT/Q_OCF_001.json"
+  ],
+  "scope_entries": 74,
+  "metric": {
+    "checked": 5,
+    "changed": []
+  },
+  "basis": {
+    "checked": 2,
+    "changed": []
+  },
+  "expansion": {
+    "module_identical_to_freeze": true,
+    "replay_identical_to_committed_bc58": true,
+    "questions_with_expansion": 5
+  },
+  "reconciliation": {
+    "bc56-company-level-scope/sbux-rerecord/live-01": {
+      "income_statement": "nci_present",
+      "frozen": {
+        "status": "data_unavailable",
+        "reason": "Row 10 has an ambiguous rendered value."
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "bc61-final-e2e/live-MDLZ": {
+      "income_statement": "nci_present",
+      "frozen": {
+        "status": "data_unavailable",
+        "reason": "Row 13 has an ambiguous rendered value."
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "bc61-final-e2e/live-ORCL": {
+      "income_statement": "unknown",
+      "frozen": {
+        "status": "data_unavailable",
+        "reason": "Row 9 has an ambiguous rendered value."
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "bc61-final-e2e/live-SHW": {
+      "income_statement": "unknown",
+      "frozen": {
+        "status": "data_unavailable",
+        "reason": "Row 10 has an ambiguous rendered value."
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "bc61-final-e2e/live-UNP": {
+      "income_statement": "unknown",
+      "frozen": {
+        "status": "verified",
+        "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified.",
+        "rows": 10,
+        "values": [
+          "7138000000",
+          "2465000000",
+          "241000000",
+          "-193000000",
+          "34000000",
+          "-18000000",
+          "25000000",
+          "-196000000",
+          "-206000000",
+          "9290000000"
+        ],
+        "residual": "0"
+      },
+      "new_start_concept": {
+        "expected": "us-gaap:ProfitLoss",
+        "used": "us-gaap:NetIncomeLoss",
+        "income_statement_basis": "unknown",
+        "fallback_reason": "The cash flow statement has no ProfitLoss and no noncontrolling-interest fact; the income statement could not confirm whether a noncontrolling interest exists."
+      },
+      "numbers_and_status_unchanged": true
+    },
+    "bc61-final-e2e/live-VZ": {
+      "income_statement": "nci_present",
+      "frozen": {
+        "status": "data_unavailable",
+        "reason": "Row 14 has an ambiguous rendered value."
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "ko-e2e-retrieval-evaluation/live-01": {
+      "income_statement": "nci_present",
+      "frozen": {
+        "status": "verified",
+        "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified.",
+        "rows": 11,
+        "values": [
+          "13137000000",
+          "1050000000",
+          "279000000",
+          "517000000",
+          "-1038000000",
+          "191000000",
+          "-713000000",
+          "1052000000",
+          "141000000",
+          "-7208000000",
+          "7408000000"
+        ],
+        "residual": "0"
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "pep-one-click-candidate-acceptance/live-01": {
+      "income_statement": "nci_present",
+      "frozen": {
+        "status": "data_unavailable",
+        "reason": "Row 10 has an ambiguous rendered value."
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "s3-gap-validation/live": {
+      "income_statement": "unknown",
+      "frozen": {
+        "status": "data_unavailable",
+        "reason": "Row 11 has an ambiguous rendered value."
+      },
+      "new_start_concept": null,
+      "numbers_and_status_unchanged": true
+    },
+    "s3-prompt-regression/one-click-live": {
+      "income_statement": "unknown",
+      "frozen": {
+        "status": "verified",
+        "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified.",
+        "rows": 13,
+        "values": [
+          "120067000000",
+          "6386000000",
+          "2843000000",
+          "-8918000000",
+          "-1424000000",
+          "-287000000",
+          "-15399000000",
+          "-11324000000",
+          "577000000",
+          "3096000000",
+          "5257000000",
+          "1844000000",
+          "102718000000"
+        ],
+        "residual": "0"
+      },
+      "new_start_concept": {
+        "expected": "us-gaap:ProfitLoss",
+        "used": "us-gaap:NetIncomeLoss",
+        "income_statement_basis": "unknown",
+        "fallback_reason": "The cash flow statement has no ProfitLoss and no noncontrolling-interest fact; the income statement could not confirm whether a noncontrolling interest exists."
+      },
+      "numbers_and_status_unchanged": true
+    }
+  },
+  "routing": {
+    "mini_records": 89,
+    "new_sol_calls": [],
+    "already_sol": []
+  }
+}

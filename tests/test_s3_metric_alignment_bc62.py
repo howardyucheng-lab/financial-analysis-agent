@@ -105,12 +105,13 @@ def test_ungoverned_passage_and_unmapped_question_are_not_checked():
 
 # ---- multi-metric, topic change, unclear ----------------------------------------------------------------------
 
-def test_lead_in_naming_both_metrics_supports_either():
+def test_lead_in_naming_two_metrics_does_not_authorize_an_unlabelled_passage():
+    # B1/F3b (developer instruction 2026-12-09): a multi-metric lead-in alone cannot attribute the passage.
     docs = [doc("a", "Net revenues and operating income increased due to the following:"), doc("b", "Higher volume in snacks.")]
     gov = governance(docs)
     for qid in ("Q_REV_001", "Q_OPI_001"):
         role, reason, c = check("partial", qid, "b", "Higher volume in snacks.", gov)
-        assert (role, reason) == ("partial", None) and c["multi_metric"]
+        assert (role, reason) == (None, "ambiguous_financial_metric") and c["multi_metric"]
 
 
 def test_topic_header_ends_governance():
@@ -172,7 +173,8 @@ def _ctx(qid, docs):
         filtered = [l for l in rec["mini"]["parsed"]["links"] if l["requirement_id"] == "R2"]
         links = app.cause_links({**m, "passages": rec["mini"]["parsed"]["passages"]}, filtered, len(rec["candidates"]))
     structured = json.loads((path / "structured.json").read_bytes())
-    ctx = SimpleNamespace(status=status, reason=reason, candidates=rec["candidates"], qid=qid, rec={}, causes={}, links=links,
+    ctx = SimpleNamespace(status=status, reason=reason, candidates=rec["candidates"], qid=qid,
+                          rec={"sol": rec["sol"]} if sol else {}, causes={}, links=links,
                           docs=docs, args=SimpleNamespace(fiscal_metadata=json.loads((path / "fiscal-metadata.json").read_bytes())),
                           scope_definitions=structured.get("financial_scope_definitions", {}),
                           target_scope=rec["target_financial_scope"], company=structured)

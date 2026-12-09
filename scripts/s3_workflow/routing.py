@@ -13,7 +13,8 @@ def needs_sol(ctx):
     if ctx.failed_evaluation:
         return False
     flags = ctx.rec["routing"]
-    return flags["T2"] or flags["T3"]
+    # B1: a Python-detected semantic risk (F1/F3) also needs Sol; an existing Sol route is reused, not duplicated.
+    return flags["T2"] or flags["T3"] or bool(ctx.rec.get("semantic_risk"))
 
 
 def needs_final(ctx):

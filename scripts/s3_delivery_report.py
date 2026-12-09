@@ -14,6 +14,8 @@ SCOPE_REVIEW_REASONS={
     "unconfirmed_accounting_basis":"The source's net income basis could not be confirmed for the question.",
     "financial_metric_mismatch":"The source explains a different financial metric from the question.",
     "unconfirmed_financial_metric":"The financial metric the source explains could not be confirmed for the question.",
+    "ambiguous_financial_metric":"The lead-in names several financial metrics and the source does not say which one it explains.",
+    "semantic_review_unconfirmed":"Semantic review did not confirm that the source explains the question's metric and basis.",
 }
 
 def append_unapproved_scope_evidence(lines,record):

@@ -29,9 +29,9 @@ def unp():
     return HTML.read_bytes().decode("utf-8-sig"), filing, structured
 
 
-def run(unp, html=None, current="2025-12-31"):
+def run(unp, html=None, current="2025-12-31", income_basis=None):
     source, filing, structured = unp
-    return reconciliation(html or source, filing, current, 100885, structured)
+    return reconciliation(html or source, filing, current, 100885, structured, income_basis=income_basis)
 
 
 def tag_id(row):
@@ -54,7 +54,10 @@ def test_unp_fallback_verifies_ten_rows_with_zero_residual(unp):
     assert sum(Decimal(r["value"]) for r in rows[:-1]) == Decimal(rows[-1]["value"])
     assert len({r["evidence_id"] for r in rows}) == 10 and all("#" in r["source_url"] for r in rows)
     assert result["start_concept"] == {"expected": "us-gaap:ProfitLoss", "used": "us-gaap:NetIncomeLoss",
-                                       "fallback_reason": "Cash flow statement has no ProfitLoss and no noncontrolling-interest fact."}
+                                       "income_statement_basis": "unknown",
+                                       "fallback_reason": "The cash flow statement has no ProfitLoss and no noncontrolling-interest "
+                                                          "fact; the income statement could not confirm whether a noncontrolling "
+                                                          "interest exists."}
 
 
 def test_profitloss_takes_priority_when_present(unp):
@@ -88,3 +91,41 @@ def test_nonzero_residual_is_rejected(unp):
     assert len(pattern.findall(source)) == 1
     result = run(unp, pattern.sub(r"\g<1>2,466", source))
     assert result["status"] == "data_unavailable" and result["reported"] == "9290000000"
+
+
+# ---- independent review follow-up (2026-12-09): NCI that appears only in the income statement -------------------
+
+def test_fallback_refused_when_income_statement_shows_nci(unp):
+    result = run(unp, income_basis={"status": "nci_present", "periods": {}})
+    assert result == {"status": "data_unavailable", "reason": "NetIncomeLoss fallback refused: the income statement shows "
+                                                              "net income attributable to noncontrolling interests."}
+
+
+def test_fallback_with_income_statement_no_nci_states_it(unp):
+    result = run(unp, income_basis={"status": "no_nci", "periods": {}})
+    assert result["status"] == "verified" and len(result["rows"]) == 10
+    assert result["start_concept"]["income_statement_basis"] == "no_nci"
+    assert result["start_concept"]["fallback_reason"].endswith("the income statement shows no noncontrolling interest.")
+
+
+def test_runner_reads_income_statement_basis_before_reconciliation():
+    source = (ROOT / "scripts/run_s3_mvp.py").read_text(encoding="utf8")
+    basis, recon = source.index('company["income_statement_basis"]=income_statement_basis('), source.index(
+        'company["cash_flow_reconciliation"]=reconciliation(')
+    assert basis < recon and 'income_basis=company["income_statement_basis"]' in source
+
+
+def test_reviewer_counterexample_nci_only_in_income_statement_is_refused(unp):
+    """Reviewer R5: one income-statement fact retagged as NCI. The BC-61 reading must now block the fallback."""
+    from bs4 import BeautifulSoup
+    from s3_accounting_basis import income_statement_basis
+    source, filing, structured = unp
+    soup = BeautifulSoup(source, "html.parser")
+    _, matches = structured.find_statements(soup)
+    income = soup.find_all("table")[matches["income"][0] - 1]
+    tag = next(t for t in income.find_all("ix:nonfraction") if "incometax" in t.get("name", "").lower())
+    mutated = retag(source, tag["id"], "us-gaap:NetIncomeLossAttributableToNoncontrollingInterest")
+    assert run(unp, mutated)["status"] == "verified"  # without the income statement reading (pre-fix behaviour)
+    basis = income_statement_basis(BeautifulSoup(mutated, "html.parser"), 100885, ["2024-12-31", "2025-12-31"], structured)
+    assert basis["status"] == "nci_present"
+    assert run(unp, mutated, income_basis=basis)["status"] == "data_unavailable"
