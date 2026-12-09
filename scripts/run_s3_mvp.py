@@ -26,6 +26,7 @@ from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from openai import OpenAI
+from s3_context_expansion import expand as expand_context
 from financial_analysis_agent.agent.evidence import EvidenceAnswer, check_citation_ids, deduplicate_ranked, rank_passages
 from financial_analysis_agent.agent.experiments.s3_requirements import validate_and_register_requirements
 from financial_analysis_agent.agent.experiments.s3_summary import build_final_summary
@@ -385,8 +386,21 @@ def question_retrieval(ctx):
     start=time.perf_counter()
     ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=15)
     candidates=[r["passage"] for r in ranked]
+    candidates,expansion=expand_context(candidates,docs)
+    if expansion:
+        rec["context_expansion"]=expansion
     rec.update(retrieval_seconds=time.perf_counter()-start,candidates=candidates,structured_rows=rows)
     ctx.candidates=candidates
+
+
+def context_note(passage,candidates):
+    """Tell the models which lead-in an expanded passage follows; it is not evidence of causation."""
+    if passage.get("retrieval_method")!="context_expansion":
+        return {}
+    trigger=next(i for i,c in enumerate(candidates,1) if c["id"]==passage["trigger_passage_id"])
+    return {"context":f"Added because it follows passage {trigger} in the same section of the filing, "
+                       f"after a lead-in ending 'the following:' (document order {passage['document_order']}). "
+                       "Judge it only on its own text; this placement does not establish what it explains."}
 
 
 def question_review_setup(ctx):
@@ -405,7 +419,8 @@ def question_review_setup(ctx):
         reason="Original consolidated balance-sheet rows and reporting date verified."
     elif qid not in {"Q_CA_001","Q_CL_001"}:
         inputs={"question":question["question"],"required_evidence":[r2],"passages":[
-            {"index":i,"section":s.get("section",""),"text":s["text"],"section_path":s.get("section_path",[])}
+            {"index":i,"section":s.get("section",""),"text":s["text"],"section_path":s.get("section_path",[]),
+             **context_note(s,candidates)}
             for i,s in enumerate(candidates,1)]}
         rec["mini_input"]=inputs
         ctx.inputs=inputs
