@@ -1,4 +1,6 @@
-# S3｜Held-out 判準：SHW、VZ（待核准）
+# S3｜Held-out 判準：SHW、VZ（Human-approved，已凍結）
+
+> 2026-12-09 專案開發者核准（「核准判準」），凍結前 Agent 執行 0 次。各檔雜湊見 [approval.json](approval.json)。以下為核准前草稿原文，未改動判準內容。
 
 2026-12-09。由 Claude 依原始 10-K 建立，**尚未經專案開發者核准**。Agent 執行 0 次，模型與 Embedding API 0 次。判準核准並凍結後，才可以對這兩家執行 Agent。兩家結果若揭露問題，只記錄，本輪不修正。
 
