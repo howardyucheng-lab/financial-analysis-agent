@@ -2017,3 +2017,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 只修改文件，未修改程式，未呼叫 API。
 
 結果為達成。
+
+2026-12-10：推送前的 Repository Scope 與 Deployment Inventory，只讀取資料。Claude 以 `git ls-files` 分類 2,123 個已追蹤檔案（約 107 MB）。
+- 確認 `.env`、`.venv*`、`var/`、`*.sqlite`、`live-*/`、`.claude/launch.json` 都已忽略，追蹤數為 0。
+- 補掃 `df4bfe5` 之後的 176 個 blob：沒有 API key 或 SEC User-Agent 的值，只有不屬於秘密的模型名稱。
+- 列出 Docker 所需的約 220 個檔案。
+
+未刪除、移動或改寫任何檔案，未推送。結果為達成。[盤點](S3-simplified-mvp/release-app-v1/REPOSITORY-SCOPE.zh-TW.md)
