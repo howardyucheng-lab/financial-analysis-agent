@@ -1996,3 +1996,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 應用範圍凍結：`9d2ef7cea150`，128 個檔案，凍結於 commit `478f0e3`。核心 `382dd147` ok。受保護路徑相對 M4 無差異。敏感資訊掃描的 3 個命中都是誤報。
 
 結果為達成（離線與 MOCK）。未呼叫 API，未推送、未合併、未建立 tag，未經獨立覆核。[發版準備](S3-simplified-mvp/release-app-v1/RELEASE-PREP.zh-TW.md)
+
+2026-12-10：專案開發者要求把 MSFT、NVDA 加為主要 Cached Demo，付費執行前先做免費篩選。Claude 以 M4 的 `screen_free.py`（凍結引擎，花費上限 1 nanodollar）執行，兩家都是 0 calls、USD 0。
+- MSFT FY2026：觸發 1 項訊號，選出 Q_INV_001、Q_REV_001。
+- NVDA FY2026：觸發 3 項訊號，選出 Q_OPM_001、Q_INV_001、Q_REV_001、Q_CA_002、Q_CL_002。
+- 預估合計 USD 0.07～0.13。
+
+結果為達成（篩選）。付費執行待授權。[篩選紀錄](S3-simplified-mvp/productization/demo-msft-nvda/SCREENING.zh-TW.md)

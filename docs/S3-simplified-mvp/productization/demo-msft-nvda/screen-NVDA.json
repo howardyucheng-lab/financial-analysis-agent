@@ -1,0 +1,70 @@
+{
+  "ticker": "NVDA",
+  "exit_code": 75,
+  "ledger": {
+    "calls": 0,
+    "charged_usd": 0.0,
+    "in_flight_usd": 0.0,
+    "committed_usd": 0.0
+  },
+  "fiscal": {
+    "target": {
+      "fiscal_year": 2026,
+      "period_end": "2026-01-25",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2026",
+        "DocumentPeriodEndDate": "January 25 , 2026",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-27"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2025,
+      "period_end": "2025-01-26",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "January 26 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-29"
+      ]
+    }
+  },
+  "signal_status_counts": {
+    "triggered": 3,
+    "not_triggered": 7,
+    "unavailable": 3
+  },
+  "triggered": [
+    "operating_margin_deterioration",
+    "inventory_outgrows_revenue",
+    "current_ratio_deterioration"
+  ],
+  "selected_questions": [
+    "Q_OPM_001",
+    "Q_INV_001",
+    "Q_REV_001",
+    "Q_CA_002",
+    "Q_CL_002"
+  ],
+  "rag_questions": [
+    "Q_OPM_001",
+    "Q_INV_001",
+    "Q_REV_001",
+    "Q_CA_002",
+    "Q_CL_002"
+  ],
+  "paid_run_justified": true,
+  "folder": "var\\screen-NVDA-20261210T140930Z"
+}
