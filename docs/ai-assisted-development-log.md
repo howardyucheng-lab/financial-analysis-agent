@@ -2024,3 +2024,11 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 列出 Docker 所需的約 220 個檔案。
 
 未刪除、移動或改寫任何檔案，未推送。結果為達成。[盤點](S3-simplified-mvp/release-app-v1/REPOSITORY-SCOPE.zh-TW.md)
+
+2026-12-10：專案開發者核准 Repository Scope，並接受 42 個含本機路徑的歷史紀錄維持原樣（僅限 Private Repository）。
+- 所有既有文件維持原本的語言；英文標準化延後到未來的公開 portfolio repository。
+- 保留所有已追蹤檔案與 Git 歷史。
+- 凍結的核心與應用不變；Post-Freeze Bad Case 延後到 V1.1。
+- 取得網址後，依 PUSH-PLAN 推送並驗證 Windows 與 Linux CI；CI 完成後停止，合併 main 前需再取得核准。
+
+目前等待 repository 網址，尚未推送。
