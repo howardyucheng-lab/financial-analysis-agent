@@ -2038,3 +2038,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - Windows：`build_demo_data --check` 需要被 git 忽略的原始輸出。
 
 經專案開發者核准，只修改 `app-ci.yml`：Linux 固定為 `ubuntu-24.04`，Demo 檢查改為 `app_freeze.py --check`。核心與應用不變。
+
+2026-12-10：重新執行 CI（`0b6814e`）。
+- `ci.yml`（Linux）通過。
+- `app-ci.yml`（ubuntu-24.04、windows-latest）通過：runtime fingerprint、應用凍結檢查、lint、pytest 全部成功。
+- 依賴被 git 忽略的保存資料的測試在 CI 上會 skip。Linux 的進度列顯示約 50 個 skip；精確的 passed／skipped 數字因為 GitHub 的 log 檢視器沒有讀到，列為未驗證。
+
+結果為達成（CI 綠燈）。尚未合併 main，等待核准。
