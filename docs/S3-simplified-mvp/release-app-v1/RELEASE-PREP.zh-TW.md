@@ -7,13 +7,13 @@
 | 項目 | 值 |
 | --- | --- |
 | 應用範圍 | **已凍結**（專案開發者 2026-12-10 指示），紀錄見 [app-freeze.json](app-freeze.json) |
-| 應用指紋 | `9d2ef7cea150…`：128 個檔案，包括 `app/` 下所有追蹤檔與桌面啟動檔。檢查指令：`python docs/S3-simplified-mvp/release-app-v1/app_freeze.py --check` |
-| 凍結時的 commit | `478f0e3` |
+| 應用指紋 | `e28996c0836c…`：153 個檔案（2026-12-10 加入 MSFT、NVDA 後重新凍結，原值 `9d2ef7cea150`，見 [demo-msft-nvda](../productization/demo-msft-nvda/RESULTS.zh-TW.md)），包括 `app/` 下所有追蹤檔與桌面啟動檔。檢查指令：`python docs/S3-simplified-mvp/release-app-v1/app_freeze.py --check` |
+| 凍結時的 commit | `c30fc36`（原為 `478f0e3`） |
 | 核心 runtime | `382dd147`，本次未變動，紀錄見 [freeze.json](../experiments/s3-components-refactor/freeze.json) |
 
 **V1.0 包含：**
 - 四個頁面。
-- Cached Demo 與受控的 Live Analysis。
+- Cached Demo（9 筆，預設 MSFT，NVDA 排第二）與受控的 Live Analysis。
 - 最新年報或指定年度年報。
 - Direct Answer。
 - Evidence Decision Trace。
@@ -47,15 +47,15 @@ Review package 內含同一份報告。實際下載比對：package 內報告與
 
 | 項目 | 結果 |
 | --- | --- |
-| 完整離線回歸（核心＋app） | **508 passed** |
+| 完整離線回歸（核心＋app） | **512 passed**（加入 MSFT、NVDA 後；先前為 508） |
 | 報告測試（新增 16 項） | 每份 Demo 報告的 Direct Answer 文字與頁面相同；來源、授權說明與要求都完整；原始報告附錄與 AI JSON 逐位元不變；決定、備註、核准狀態與 audit 都寫入報告與 package |
 | 實際瀏覽器（Edge，MOCK 引擎，[acceptance/result.json](acceptance/result.json)） | 四個頁面正常；Demo 與 M4 Live 副本都能完成覆核與核准；audit chain 驗證通過；Live 的 AI JSON 與保存檔相同；指定年度年報的參數正確；圖文沒有重疊 |
 | Core runtime fingerprint | `tree 382dd147be40 ok` |
-| 應用指紋 | `app tree 9d2ef7cea150 ok` |
+| 應用指紋 | `app tree e28996c0836c ok` |
 | 受保護路徑（相對 M4 `6fe2817`） | `scripts/`、`src/`、`pyproject.toml`、experiments（含 Golden Case 與 Benchmark 證據）、mvp-v1-deliverables、release-v1、`app/demo-data`：**0 差異** |
 | Demo 資料 | `build_demo_data --check` up to date |
 | 敏感資訊掃描（M4 之後變動的 34 個文字檔） | 3 個命中，都是誤報：2 個是環境變數名稱 `SEC_USER_AGENT`（不是值），1 個是測試用的假金鑰 `sk-FAKE…`（M4 之前就存在） |
-| 付費 API | 0 次 |
+| 付費 API | 發版準備本身 0 次；MSFT、NVDA Demo 經授權執行 27 次，USD 0.052964 |
 
 ## 4. 發版前待專案開發者決定
 

@@ -1,7 +1,7 @@
 {
   "status": "frozen (application scope)",
   "approval": "Project developer, 2026-12-10: 'For V1.0, retain Markdown as the report export format. Defer PDF export and report visual design to a future release ... Once completed, freeze the V1.0 application scope and proceed with release preparation. Do not introduce additional features or make paid API calls.'",
-  "frozen_at_commit": "478f0e3 (feature/web-ui; not pushed, not merged, no tag)",
+  "frozen_at_commit": "c30fc36 (feature/web-ui; not pushed, not merged, no tag)",
   "hashing": "sha256 of file bytes with CRLF normalized to LF; tree = sha256 of the sorted JSON map",
   "core_runtime": {
     "runtime_tree_sha256": "382dd147be40aea6b12dbafcf078cda55cb877286516a778385f50423bfba366",
@@ -10,7 +10,7 @@
   },
   "scope_included": [
     "Overview, Investigation, Review Center, Reports pages (Fluent 2 light, Microsoft Blue header)",
-    "Cached Demo (7 saved E2E runs) and controlled Live Analysis (per-run USD 0.20 hard limit, daily budget, duplicate and concurrency control, MOCK engine for testing)",
+    "Cached Demo (9 saved E2E runs; MSFT default and NVDA first, primary demo on 382dd147) and controlled Live Analysis (per-run USD 0.20 hard limit, daily budget, duplicate and concurrency control, MOCK engine for testing)",
     "Latest or specific-fiscal-year 10-K selection through the existing engine graph entry, with post-run filing verification",
     "Direct Answer from saved results by fixed templates; Evidence Decision Trace (6 stages, question and evidence level)",
     "Human review: per-question decisions, reviewer notes, report approval gate, zero-question approval",
@@ -23,8 +23,8 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "9d2ef7cea15085c4740971a98a464fbc97e34eb6358f955f32d9716578a6da8a",
-  "file_count": 128,
+  "app_tree_sha256": "e28996c0836c75959e70f832b527cd439eda5673802b3eaf27992dc08f1e5655",
+  "file_count": 153,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
     "app/demo-data/MDLZ-da2f8ed9/Q_CA_001.json": "2cec705449cff335f0d8c9a5a44ef5201ba66d0a51f753d3232fe3b934307cda",
@@ -43,6 +43,31 @@
     "app/demo-data/MDLZ-da2f8ed9/settings.json": "3022d7a4861b4040d2f2f043ceb65aa8b9c590a52dafcf22b92f68ca31923b70",
     "app/demo-data/MDLZ-da2f8ed9/ui-links.json": "6fd19e4bcc03c46a55b8015b20f23eb370aad4d8afb9c34b72720bede3818506",
     "app/demo-data/MDLZ-da2f8ed9/workflow-trace.json": "9771f11478824cbd635d3872b61bd61d1180fe36149d5abfd286442cf746722a",
+    "app/demo-data/MSFT-382dd147/Q_INV_001.json": "7d0f94e22ca6682da875577368a27fef410396c161076a4d3939f594f1ccc38c",
+    "app/demo-data/MSFT-382dd147/Q_REV_001.json": "f15faec63ee5d99ae52cdaf3190e8f6689b2d04434db695d08b1fd3013da513a",
+    "app/demo-data/MSFT-382dd147/composer/investigation-report.json": "50245e640fff6c1bb4b7bdc411ad5f1a2ddf97ed284346b52dbbd5c407947711",
+    "app/demo-data/MSFT-382dd147/composer/investigation-report.md": "e80c2ba4a069edc3aafa01a416ffb792827424cbb414a7b4266b27cea152cbc8",
+    "app/demo-data/MSFT-382dd147/fiscal-metadata.json": "e66665dfa89d445519f7bf2871ca58d7a9f7ae1fb52fc341f7d8890c8b7a749d",
+    "app/demo-data/MSFT-382dd147/run.json": "17ed64fcad30e889727e30b2f2c9b168168553dc8a56d34a07e44efbfcf3efec",
+    "app/demo-data/MSFT-382dd147/screening.json": "a2eb0055b507af617d4b92fcfca47e4518589948cf8269558b2854452195363b",
+    "app/demo-data/MSFT-382dd147/selection.json": "be4228be32261150acafade9a8e25bd594c23e625fc6e5ec4484d17e1ff9acdc",
+    "app/demo-data/MSFT-382dd147/settings.json": "6051c75090f2e232bf32ce336526a64cd4aabe5a4eb17d1959d0ac05e9dbb966",
+    "app/demo-data/MSFT-382dd147/ui-links.json": "7c61becf9d97e265095f31c1bbc6570faad270ae991bf470c156dd969966727a",
+    "app/demo-data/MSFT-382dd147/workflow-trace.json": "516f785ef933bfbe5912d71ea5c0c230eb38ce3affc3d63a448dab9c164aa2af",
+    "app/demo-data/NVDA-382dd147/Q_CA_002.json": "a00d6ea50e75f6c7f9c157876ecde5016698641deef37905998d404b00fe802b",
+    "app/demo-data/NVDA-382dd147/Q_CL_002.json": "a1ccc7d9110fb7fbb7681c42e01ebd9a87231a08431716b5a3e9e33b7d45ade9",
+    "app/demo-data/NVDA-382dd147/Q_INV_001.json": "1918cedcc91f0a1c9aceb8414e3dbe013457f311bf4416da7027f67a37a6c6e6",
+    "app/demo-data/NVDA-382dd147/Q_OPM_001.json": "6f55444830b14d8e625bf761663d5bb4a70d679507605f609e4d5433ede3badc",
+    "app/demo-data/NVDA-382dd147/Q_REV_001.json": "4372f1d04f97f34b8d129058b3ddc6f83eba5a8e66969b6bd26cfb4a2b26d0bf",
+    "app/demo-data/NVDA-382dd147/composer/investigation-report.json": "ede4d5ea5fb893f885341791d7fe77eb5e0f560e84e33cb62585968d6d0b711d",
+    "app/demo-data/NVDA-382dd147/composer/investigation-report.md": "d049ea3c92ea9105c1c2c8af1122c9e2cf7ea1a614c852e3ebc44c79d153357e",
+    "app/demo-data/NVDA-382dd147/fiscal-metadata.json": "bea61c4815565d013cdfad74c9ceb4f4ec07ede3c746015b2b8e5c84299ad3b1",
+    "app/demo-data/NVDA-382dd147/run.json": "4894c1ad962f2a94639b3f1374c0f074d14ad393b3557e5f50be5ce649baa745",
+    "app/demo-data/NVDA-382dd147/screening.json": "365ebeaad9578d5948e4c29c7df3901cd11b268eddcddc26a279970ea709a881",
+    "app/demo-data/NVDA-382dd147/selection.json": "ea42e430efe7b65827758862e3c969f88bb63065a99fca1b8917c90a7ea9f8e8",
+    "app/demo-data/NVDA-382dd147/settings.json": "74f64d536cdc8ce91694562ee230397acc93e68869ccf045ad060393c46628f8",
+    "app/demo-data/NVDA-382dd147/ui-links.json": "c891548f38db193d3a127ce8e3a0458b62c0d47e53deec6c3da0f8f7d81078f3",
+    "app/demo-data/NVDA-382dd147/workflow-trace.json": "5661f60e908da60cb7ee7f957b0802601a3d092af9b41ec45bc808274ada1b26",
     "app/demo-data/ORCL-1c7a5f6b/Q_CA_001.json": "98abf0e247db8416e0a4aa3a05b1477786dcbea0d81ac17a9088bda1575c7d87",
     "app/demo-data/ORCL-1c7a5f6b/Q_CL_001.json": "022495c30748e15b1e1a73429486cb87a97bc9311e5e83c682e1f58b6a6a61bc",
     "app/demo-data/ORCL-1c7a5f6b/composer/investigation-report.json": "1c9faa6bc891e93b9865d10728b48cb4a6381057627a1ee60bae30efe0cd2d65",
@@ -116,7 +141,7 @@
     "app/demo-data/VZ-bb9bd377/settings.json": "f38d6402973fc55b03290c6b3899622011120b127f6e6ffd04b994b69c9f0a8f",
     "app/demo-data/VZ-bb9bd377/ui-links.json": "2517ee0fb6687d004d66bc7425437bde4102b65ae9942f071af2955b08387cde",
     "app/demo-data/VZ-bb9bd377/workflow-trace.json": "2d1fd0f855f03f78e5951032507f6b848c36e55158cb8270897a539bf2037e0e",
-    "app/demo-data/catalog.json": "7aa946bb0fbc94ee4c4ea2557282c032095df8d26ac57d4fe7c96ee4817cc050",
+    "app/demo-data/catalog.json": "c40d28a59593e70b2c1c4c15e9523dbfc63f27473f4dfd42c199a8fdac0237d8",
     "app/metadata/question-rationale.draft.json": "199f5d424cb66bb32f87e5f4717d24380c3c9fb7cd314ab5e6ac5f9b06829102",
     "app/metadata/signal-display.draft.json": "dac0aca4719c8935cd74e1adc86551231f05f15b96527bbac3dc5b66ac689a47",
     "app/requirements-app-dev.txt": "37b509dbd30eab843cc7baba03142886fe2bc2e7b8d87a11f2167a6b4a418f86",
@@ -141,7 +166,7 @@
     "app/s3_ui/pages/review.py": "8be3919e7733c24d62e5689623b825c59bff542dfdabbf514dab6f3549073926",
     "app/s3_ui/pages/trace_view.py": "c3b09e73d14f8ff230e381aae4769b9c9cf942156dc5efe824dbfea0df188335",
     "app/s3_ui/passage_links.py": "f266d9737d1b11e68b08481d6a4daa76662a9fe629388a24d077933da01a56e3",
-    "app/s3_ui/presentation.py": "55140ca46886a00afa688d30a0e73a82cdd7b6a151b19128a0f4c03af52f13de",
+    "app/s3_ui/presentation.py": "85e28682a23685e2d6c56be4bddc9e01ca7b742389a3c5b34f2404317a702962",
     "app/s3_ui/report_md.py": "5d7641adea6f7cb96c5da6bae303128800c12f88c925937c9384b97c5982e374",
     "app/s3_ui/review.py": "8c17689c7ea8a4b46c908a08ed4a06de6fcb360d97057c401f1b1011e8b9e3a1",
     "app/s3_ui/run_store.py": "8879166da3fefdaf617baebb3fa72f37cd3796b6566a95d8208967c5d3ffe8ee",
@@ -151,8 +176,15 @@
     "app/s3_ui/theme.css": "2972e7a5e63083502fb1d4bff9384ae154ead1c4fcada056ad9cf457c56b4004",
     "app/s3_ui/theme.py": "c85ad782a2df6b1f9a6a3872a6d87364bb4ea01ac222d5f79bf1e4fd4068377c",
     "app/streamlit_app.py": "aa5125af13c0d0ec0cefba6caeac5e3234bed951af2f8acfdbb796e6479f7ba8",
-    "app/tools/build_demo_data.py": "191a90c38efb2c026e6666a129ef8fef92cb9efce2414c17148716ad5b633478",
+    "app/tools/build_demo_data.py": "3429193419baf0d40054e92f95293428cb58545baf6c2d5e78e6609ea53813a9",
     "app/tools/capture_screenshots.py": "77e5295ed0f291d42761f26b78abb2b9957e32781871689bd5c79ab97ac8d08d",
     "app/tools/start_live.ps1": "1bc89298bf92223f720e617260049e111bab863b505b606b7b1984904a0b15a6"
-  }
+  },
+  "refreshes": [
+    {
+      "previous_app_tree_sha256_prefix": "9d2ef7cea150",
+      "previous_commit": "478f0e3",
+      "reason": "Project developer, 2026-12-10: add MSFT (default) and NVDA as primary Cached Demo companies, then refresh the application release freeze. Paid runs approved: '核准，執行 MSFT 和 NVDA' (USD 0.052964)."
+    }
+  ]
 }

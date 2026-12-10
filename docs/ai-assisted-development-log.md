@@ -2003,3 +2003,11 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 預估合計 USD 0.07～0.13。
 
 結果為達成（篩選）。付費執行待授權。[篩選紀錄](S3-simplified-mvp/productization/demo-msft-nvda/SCREENING.zh-TW.md)
+
+2026-12-10：專案開發者核准 MSFT、NVDA 付費執行。Claude 透過 `live_entry.py` one-click 執行（凍結核心 382dd147，每次上限 USD 0.20），兩家共 27 次呼叫、USD 0.052964，選題與免費篩選相同。
+- 結果：7 題的 R1 都是 supported、R2 都是 unsupported，沒有 Answered，原樣保存。
+- Cached Demo：MSFT（預設）與 NVDA 排在選單最前面，role 為 `primary_demo`；原本 7 筆內容不變。
+- 驗證：完整離線回歸 512 passed；Edge 實際瀏覽器確認預設、選單順序與 5 個頁面；新增檔案的敏感資訊掃描 0 個命中。
+- 應用凍結重新產生：`e28996c0836c`，153 個檔案，凍結於 commit `c30fc36`。
+
+結果為達成。未推送。[結果](S3-simplified-mvp/productization/demo-msft-nvda/RESULTS.zh-TW.md)
