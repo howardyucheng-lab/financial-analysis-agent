@@ -21,7 +21,7 @@ Cached Demo 的結果放在 image 內的 `app/demo-data/`，是唯讀的，訪�
 
 | 需求 | 目前狀況 | 最小修改 |
 | --- | --- | --- |
-| 匿名訪客不能修改覆核紀錄 | 任何人輸入名字就能在 `/data` 寫入覆核決定；名字不驗證，輸入別人的名字就能進入別人的工作區 | 新增 `S3_REVIEW_WRITES=off｜password`，公開部署預設 `off`。`off` 時儲存按鈕停用，而且 `ReviewService` 的寫入方法在後端直接拒絕。既有的覆核紀錄仍可唯讀瀏覽 |
+| 匿名訪客可以操作覆核，但紀錄不能共用（專案開發者 2026-12-11 釐清） | 任何人輸入名字就能在 `/data` 寫入；工作區依名字區分，所以輸入別人的名字就能進入別人的工作區 | 新增 `S3_REVIEW_WRITES=session`，作為公開部署的預設：<br>• 訪客可以輸入名字，也可以儲存決定與備註<br>• 寫入的位置是每個瀏覽器 session 自己的沙盒：以隨機 session ID 區分，**不是用名字**，存在 container 的暫存空間（`/tmp`），不是 `/data`<br>• 不同訪客、即使輸入相同名字，也看不到彼此的紀錄<br>• Session 結束或 container 重啟後紀錄就消失，畫面上會標示「Demo sandbox，不保存」<br>• `/data` 裡的持久紀錄（既有 audit 與 UAT）對訪客唯讀，後端拒絕寫入 |
 | 密碼解鎖 session 與過期 | 每次執行 Live 都要輸入一次存取碼，沒有 session 的概念 | 新增 `access.py`：密碼驗證通過後，在 server 端的 session state 記錄解鎖時間，`S3_ACCESS_TTL_S`（預設 1800 秒）後失效。Live 與 UAT 寫入的 callback 每次都重新檢查是否還有效 |
 | 驗證頻率限制 | 沒有 | 依 `X-Forwarded-For`（Container Apps 前端代理加上的最右邊 IP）與 session 計算失敗次數：每個 IP 15 分鐘內 5 次，全域 15 分鐘內 30 次，超過就鎖定 15 分鐘。只有一個 replica，所以放在程序記憶體裡即可 |
 | 密碼不能被離線破解 | 只用沒有加 salt 的 SHA-256 | 改成 PBKDF2-HMAC-SHA256，加 salt，迭代 600,000 次，存成一個 secret（`S3_ACCESS_PBKDF2`）。另提供產生 hash 的小工具。同時要求使用長的隨機密碼 |
@@ -61,7 +61,7 @@ Cached Demo 的結果放在 image 內的 `app/demo-data/`，是唯讀的，訪�
 1. 在 `deploy/docker-v1.0` 實作第 2 節的修改，跑測試，凍結 V1.0.1，推送後由 GitHub Actions 做 Docker 驗收並推送 GHCR image。
 2. 更新 `create_app.ps1`：
    - 移除 IP 白名單，ingress 保持 external HTTPS。
-   - 設定環境變數 `S3_LIVE_ENABLED=0`、`S3_REVIEW_WRITES=off`、`S3_SQLITE_JOURNAL=DELETE`。
+   - 設定環境變數 `S3_LIVE_ENABLED=0`、`S3_REVIEW_WRITES=session`、`S3_SQLITE_JOURNAL=DELETE`。
    - Secrets 只放 GHCR token；OpenAI key 與密碼 hash 先不放。
 3. 在雲端驗收公開 Demo（第 7 節第 1～3、6～8 項）。
 4. 另外核准後，才加入 secrets：`OPENAI_API_KEY`、`SEC_USER_AGENT`、`S3_ACCESS_PBKDF2`。先用 `S3_LIVE_ENGINE=mock` 做安全與成本控制驗收，通過後再請專案開發者核准設定 `S3_LIVE_ENABLED=1`。
@@ -72,7 +72,7 @@ Azure 資源（resource group、Log Analytics、Storage 與 file share、Workloa
 
 1. 匿名訪客可以從 HTTPS 網址看到 Cached Demo 四個頁面與覆核紀錄（唯讀）。
 2. 公開 Demo 期間，OpenAI 用量帳本是 0 筆呼叫。
-3. 沒有解鎖，就無法執行 Live 或寫入覆核紀錄，而且是後端拒絕。測試直接呼叫 callback 與 `ReviewService`，不是只看按鈕有沒有顯示。
+3. 沒有解鎖，就無法執行 Live 或寫入 `/data`，而且是後端拒絕。測試直接呼叫 callback 與 `ReviewService`，不是只看按鈕有沒有顯示。訪客的覆核寫入只會進到自己 session 的沙盒，兩個 session 即使輸入相同名字也互相看不到。
 4. 解鎖後，用 mock engine 可以執行 Live；session 過期後就無法再執行。
 5. 第 6 次錯誤的密碼會被鎖定。同時只能有一個執行；重複請求會被擋下；達到每月上限就停止。
 6. 回應內容、log、image、Git 中都沒有密碼、hash 或 key。
