@@ -2081,3 +2081,8 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 2026-12-11：經專案開發者核准，註冊 Microsoft.App、Microsoft.OperationalInsights、Microsoft.Storage 三個 provider（全部 Registered）。
 - 重新讀取配額：East Asia 和 Japan East 的 ManagedEnvironmentCount 都是 0／1，可以建立 1 個環境。
 - 沒有建立任何資源。結果為達成。
+
+2026-12-11：依專案開發者的要求，提出 Public Demo ＋ 密碼保護 Live 存取模型（`deploy/azure/ACCESS-MODEL-PLAN.zh-TW.md`），尚未實作。
+- 發現 `review.py` 使用 SQLite WAL，不適合放在 Azure Files（SMB）上。
+- Container app 尚未建立。
+- 結果為未驗證（提案階段）。
