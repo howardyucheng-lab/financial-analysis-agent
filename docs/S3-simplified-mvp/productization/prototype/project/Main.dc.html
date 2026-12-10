@@ -19,6 +19,7 @@ button:disabled{cursor:not-allowed}
 .t th{text-align:left;font-weight:600;color:#5A6472;font-size:12px;padding:8px 10px;border-bottom:1px solid #D9DDE3;background:#F8F9FB}
 .t td{padding:8px 10px;border-bottom:1px solid #EBEEF2;vertical-align:top}
 .t tbody tr:last-child td{border-bottom:none}
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
 textarea,input[type=text],input[type=password]{font:inherit;font-size:13px;border:1px solid #C4CAD3;border-radius:4px;padding:8px;box-sizing:border-box;width:100%;background:#fff;color:#1B2430}
 </style>
@@ -246,7 +247,7 @@ textarea,input[type=text],input[type=password]{font:inherit;font-size:13px;borde
         <p style="margin:2px 0 0;color:#5A6472;font-size:13px">Each question was selected by a flagged signal. AI answers cite filing passages; unauthorized candidates are kept apart.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
-        <div style="flex:1 1 250px;max-width:300px;background:#fff;border:1px solid #D9DDE3;border-radius:6px;overflow:hidden">
+        <div class="qlist" style="flex:1 1 260px;background:#fff;border:1px solid #D9DDE3;border-radius:6px;overflow:hidden">
           <sc-for list="{{qlist}}" as="q" hint-placeholder-count="7">
             <button type="button" onClick="{{q.pick}}" style="{{q.rowStyle}}">
               <span style="display:flex;justify-content:space-between;gap:6px"><span class="mono" style="font-size:12px;font-weight:500">{{q.id}}</span><span style="{{q.chipStyle}}">{{q.statusLabel}}</span></span>
@@ -256,7 +257,7 @@ textarea,input[type=text],input[type=password]{font:inherit;font-size:13px;borde
           </sc-for>
         </div>
 
-        <div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <div style="flex:999 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px">
           <section style="background:#fff;border:1px solid #D9DDE3;border-radius:6px;padding:16px 20px">
             <div class="mono" style="font-size:12px;color:#5A6472">{{cur.id}}</div>
             <h2 style="font-size:17px;margin:2px 0 8px">{{cur.q}}</h2>
