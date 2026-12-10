@@ -182,6 +182,7 @@ Investigation 是「上方雙欄、下方全寬」（第 12 節）：
 | 需求 R1、R2 | `requirements[].requirement_id`、`description`、`llm_evaluation.status` |
 | Verified figures | `verified_findings[]`：`label`、`period`（以 `period_text` 轉成 FY）、`value`、`unit`（以 `formatted` 轉成 USD million）、`source_urls` |
 | Authorized explanations | `authorized_explanations[]`：`claim.claim`、`sources[].id`、`source_url` |
+| 段落連結（Open passage in 10-K） | 以 `sources[].id` 或 `evidence_cards[].id` 找到該段的 `spans[0]`，在 10-K 原檔中定位，產生 `source_url#元素id:~:text=開頭文字`（見第 12.7 節） |
 | Evidence insufficient | 沒有 `authorized_explanations`，且不是全部需求都 `supported` |
 | Objective-only | 全部需求 `supported`，且沒有敘事解釋（例如 Q_CA_001、Q_CL_001） |
 | 未授權候選 | `evidence_cards[]` 中 `state == "Pending Review"`：`section_path`、`spans`、`records[].stage`、模型角色、`reason`（拒絕原因文字沿用 `reject_text`／`SCOPE_REVIEW_REASONS`） |
@@ -407,6 +408,19 @@ V1 的 Cached Demo（MDLZ、UNP、ORCL、SHW、VZ）沒有任何一題由兩個�
 5. metadata 完整性測試：涵蓋 15 題、13 個訊號；理由文字不含公司名稱、ticker 與數字。
 6. 原有 AI 分析、引用、未授權候選、缺口與覆核功能不變。
 7. runtime 指紋維持 `382dd147`。
+
+### 12.7 引用段落直接連到 10-K（2026-12-10 確認）
+
+已授權解釋、未授權候選與背景線索的連結，點下去會直接捲到 10-K 裡的那一段並反白。專案開發者已在自己的瀏覽器實測 MDLZ 營業利益率段落可以正確跳到並反白。
+
+- **網址格式**：`<10-K 網址>#<最近的元素 id>:~:text=<段落開頭文字>`。瀏覽器支援 Text Fragment 時捲到該段並反白；不支援或比對失敗時，退回到段落前最近的元素 id，通常在同一頁範圍內。
+- **開頭文字**：取段落前 8 個字；在 10-K 中出現不只一次時，每次加 4 個字，最多 24 個字，直到唯一為止。仍無法唯一定位時，連結只開到 10-K，不猜位置。
+- **計算方式**：只在 UI 層進行，比對引擎已下載的 10-K 原檔，不改引擎、題庫、證據授權或 runtime 指紋。
+  - Cached Demo：打包時先算好連結並存入範例資料，所以不必把 SEC 原檔放進 repo。
+  - Live：引擎執行時已把 10-K 下載到執行資料夾，UI 讀取後計算。
+- **檢查結果**：MDLZ 24 段、SBUX 21 段全部唯一定位。退回用的元素 id 與段落的距離：MDLZ 中位數約 900 字元、最多約 2,300；SBUX 中位數約 1,500、最多約 11,800。
+- **限制**：舊版瀏覽器不支援 Text Fragment；SEC 若以 iXBRL 檢視器（`/ix?doc=`）開啟則無效；SEC 改版可能使反白失效，此時仍會開啟 10-K。
+- **M1 驗收**：自動測試確認每個連結的開頭文字在保存的 10-K 中唯一，且元素 id 存在。
 
 ## 13. 需要專案開發者確認
 
