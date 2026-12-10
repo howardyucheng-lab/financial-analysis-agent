@@ -1952,3 +1952,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 歷史年度指定記為後續功能。
 
 結果為達成（真實 API）。觀察：3 題 RAG 題都沒有已授權的說明，屬引擎判斷，本次不處理。OpenAI 實際帳單待專案開發者自行核對。未經獨立覆核。M4 完成，停止，等待 UI/UX Refinement 指示。[M4 結果](S3-simplified-mvp/experiments/m4-live-orcl/RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者要求不必手動輸入 PowerShell 指令。Claude 新增啟動器：
+- `Start S3 Workbench (Live).cmd` 與 `app/tools/start_live.ps1`：第一次啟動時詢問存取碼，只把 SHA-256 存到 `.s3-live-code.sha256`（已加入 git 忽略），之後直接開啟真實引擎的 Live Analysis，網址為 http://localhost:8501。
+- 桌面捷徑「S3 Workbench (Live)」。
+- 已用測試碼和 8599 port 驗證可以啟動（health 200），之後已關閉。
+
+達成（離線啟動驗證，未做付費執行）。
