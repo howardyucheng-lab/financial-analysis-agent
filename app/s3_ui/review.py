@@ -53,6 +53,11 @@ APPROVAL_STATEMENT = (
     "Approval means a person reviewed this report. It does not mean the system's conclusions are "
     "correct, and it is not a credit decision."
 )
+NO_QUESTION_STATEMENT = (
+    "I confirm that this run selected no investigation question because no screening signal was "
+    "flagged, and that I reviewed the screening result. This is not a credit decision."
+)
+NO_QUESTION_LABEL = "Approved · no investigation questions"
 IDENTITY_NOTE = (
     "Reviewer name is self-entered and not verified in V1. Each name has its own review workspace."
 )
@@ -84,6 +89,7 @@ CREATE TABLE IF NOT EXISTS report_decisions (
     reviewer TEXT NOT NULL,
     identity_verified INTEGER NOT NULL DEFAULT 0,
     statement_confirmed INTEGER NOT NULL DEFAULT 0,
+    acknowledged_signals TEXT NOT NULL DEFAULT '',
     based_on_decision_id INTEGER NOT NULL,
     report_sha256 TEXT NOT NULL,
     created_at TEXT NOT NULL
@@ -154,6 +160,12 @@ class ReviewStore:
                         f"ALTER TABLE {table} ADD COLUMN user_id TEXT NOT NULL "
                         "DEFAULT 'local:default'"
                     )
+            cols = {r[1] for r in db.execute("PRAGMA table_info(report_decisions)")}
+            if "acknowledged_signals" not in cols:  # M3 databases
+                db.execute(
+                    "ALTER TABLE report_decisions ADD COLUMN acknowledged_signals TEXT NOT NULL "
+                    "DEFAULT ''"
+                )
             db.executescript(APPEND_ONLY)
             db.commit()
 
@@ -238,9 +250,12 @@ class ReportStatus:
     state: str  # draft | in_review | approved | rejected | further_investigation
     current: dict | None  # the report decision in force, if any
     superseded: list[dict]
+    no_questions: bool = False
 
     @property
     def label(self) -> str:
+        if self.state == "approved" and self.no_questions:
+            return NO_QUESTION_LABEL
         return REPORT_STATES[self.state][0]
 
     @property
@@ -250,6 +265,22 @@ class ReportStatus:
     @property
     def decided(self) -> bool:
         return self.current is not None
+
+
+def signal_groups(run: RunView) -> dict[str, list]:
+    """Screening result for a run: flagged, not flagged, and not computable (with missing inputs).
+
+    Not flagged means the rule was evaluated and not met; not computable means an input was
+    missing, so the rule could not be evaluated at all."""
+    groups: dict[str, list] = {"triggered": [], "not_triggered": [], "unavailable": []}
+    for name in run.signal_order:
+        sig = run.signals[name]
+        status = sig.get("status")
+        if status == "unavailable":
+            groups["unavailable"].append((name, list(sig.get("missing") or [])))
+        elif status in groups:
+            groups[status].append(name)
+    return groups
 
 
 def has_candidates(question: dict) -> bool:
@@ -346,12 +377,31 @@ class ReviewService:
             state = REPORT_DECISION_STATE[current["decision"]]
         else:
             state = "in_review" if last_decision else "draft"
-        return ReportStatus(state, current, superseded)
+        return ReportStatus(state, current, superseded, no_questions=self.zero_questions)
+
+    @property
+    def zero_questions(self) -> bool:
+        return not self.run.questions
 
     def conditions(self) -> list[Condition]:
         """Report Approval Gate (plan 3.4, design 13.2).
 
         Reviewer name and the approval statement are checked when the decision is submitted."""
+        if self.zero_questions:
+            g = signal_groups(self.run)
+            return [
+                Condition(
+                    "No investigation question was selected",
+                    not g["triggered"],
+                    f"{len(g['not_triggered'])} not flagged · {len(g['unavailable'])} not "
+                    "computable",
+                ),
+                Condition(
+                    "Signals that could not be computed are acknowledged (checked on submit)",
+                    True,
+                    ", ".join(n for n, _ in g["unavailable"]) or "None",
+                ),
+            ]
         decisions = self.decisions()
         ids = self.question_ids()
         decided = [q for q in ids if q in decisions]
@@ -395,8 +445,14 @@ class ReviewService:
     def allowed_report_decisions(self) -> dict[str, list[str]]:
         """Report decision -> reasons it is blocked (empty list = allowed)."""
         status = self.report_status()
-        cond = {c.label: c for c in self.conditions()}
         base = []
+        if self.zero_questions:
+            if status.decided:
+                base.append(f"The report is already decided ({status.label}).")
+            if signal_groups(self.run)["triggered"]:
+                base.append("A signal was flagged but no question was selected.")
+            return {"approve": list(base), "reject": list(base), "further_investigation": base}
+        cond = {c.label: c for c in self.conditions()}
         if status.decided:
             base.append(
                 f"The report is already decided ({status.label}). Change a question decision to "
@@ -521,13 +577,27 @@ class ReviewService:
         reviewer: str | None,
         note: str | None = "",
         statement_confirmed: bool = False,
+        acknowledged_signals: list[str] | None = None,
     ) -> dict:
         note, reviewer = _clean(note), _clean(reviewer)
         if decision not in DECISIONS:
             raise ReviewError(["Choose a report decision."])
         problems = list(self.allowed_report_decisions()[decision])
+        acknowledged: list[str] = []
+        unavailable = [n for n, _ in signal_groups(self.run)["unavailable"]]
+        if self.zero_questions:
+            acknowledged = [n for n in unavailable if n in set(acknowledged_signals or [])]
+            if decision == "approve" and len(acknowledged) < len(unavailable):
+                missing = [n for n in unavailable if n not in acknowledged]
+                problems.append(
+                    "Acknowledge each signal that could not be computed: " + ", ".join(missing)
+                )
         if decision == "approve" and not statement_confirmed:
-            problems.append("Confirm the approval statement.")
+            problems.append(
+                "Confirm the no-question statement."
+                if self.zero_questions
+                else "Confirm the approval statement."
+            )
         if decision in NOTE_REQUIRED and not note:
             problems.append(f"Notes are required for {DECISIONS[decision]}.")
         problems += _reviewer_problems(reviewer) + _text_problems("Notes", note)
@@ -543,6 +613,7 @@ class ReviewService:
                 "reviewer": reviewer,
                 "identity_verified": int(self.identity.verified),
                 "statement_confirmed": int(bool(statement_confirmed)),
+                "acknowledged_signals": ",".join(acknowledged),
                 "based_on_decision_id": self.store.last_decision_id(self.scope),
                 "report_sha256": self.run.report_sha256,
                 "created_at": now(),
@@ -556,6 +627,16 @@ class ReviewService:
                 "report_decision_id": row["id"],
                 "based_on_decision_id": row["based_on_decision_id"],
                 "statement_confirmed": bool(statement_confirmed),
+                **(
+                    {
+                        "no_question_report": True,
+                        "statement": "no_question",
+                        "unavailable_signals_acknowledged": acknowledged,
+                        "signals_not_flagged": signal_groups(self.run)["not_triggered"],
+                    }
+                    if self.zero_questions
+                    else {}
+                ),
                 **AuditLog.text_digest("note", note),
                 "report_sha256": self.run.report_sha256,
             },

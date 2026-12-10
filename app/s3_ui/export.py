@@ -18,7 +18,7 @@ from datetime import UTC, datetime
 
 from . import presentation as p
 from . import runtime_check
-from .review import DECISIONS, IDENTITY_NOTE, ReviewService
+from .review import DECISIONS, IDENTITY_NOTE, ReviewService, signal_groups
 
 UNREVIEWED = "UNREVIEWED"
 UNREVIEWED_LINE = (
@@ -61,6 +61,21 @@ def status_block(service: ReviewService) -> str:
             lines.append(f"- Report note: {c['note']}")
     if status.superseded:
         lines.append(f"- Earlier report decisions superseded: {len(status.superseded)}")
+    if service.zero_questions:
+        g = signal_groups(run)
+        lines.append("- Investigation questions: none selected by the engine")
+        lines.append(f"- Signals flagged: {', '.join(g['triggered']) or 'none'}")
+        not_flagged = ", ".join(g["not_triggered"]) or "none"
+        lines.append(f"- Signals not flagged (rule evaluated, not met): {not_flagged}")
+        for name, missing in g["unavailable"]:
+            lines.append(
+                f"- Signal not computable (not evaluated): {name}; missing {', '.join(missing)}"
+            )
+        if status.current and status.current.get("acknowledged_signals"):
+            lines.append(
+                f"- Not-computable signals acknowledged by the reviewer: "
+                f"{status.current['acknowledged_signals']}"
+            )
     lines.append(f"- {IDENTITY_NOTE}")
     lines.append(f"- {p.DISCLAIMER}")
     lines += [

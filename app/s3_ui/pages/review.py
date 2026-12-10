@@ -81,10 +81,14 @@ def render(ctx: Context) -> None:
         need_reviewer()
         return
     svc, run = ctx.service, ctx.run
-    if not run.questions:
-        html_block('<div class="s3-insufficient">No questions to review in this run.</div>')
-        return
     record_once(ctx, "review_center.viewed", "review_center")
+    if not run.questions:
+        _show_flash()
+        _status_strip(svc)
+        _no_question_review(svc)
+        st.divider()
+        audit_panel(svc)
+        return
     _show_flash()
     _status_strip(svc)
     _queue(svc)
@@ -340,12 +344,14 @@ def _notes(svc: rv.ReviewService, q: dict) -> None:
 
 def _decide_report(svc: rv.ReviewService) -> None:
     k = _key(svc, "report")
+    unavailable = [n for n, _ in rv.signal_groups(svc.run)["unavailable"]]
     try:
         row = svc.decide_report(
             st.session_state.get(k + ":choice"),
             svc.identity.display_name,
             st.session_state.get(k + ":note"),
             bool(st.session_state.get(k + ":statement")),
+            [n for n in unavailable if st.session_state.get(f"{k}:ack:{n}")],
         )
     except rv.ReviewError as exc:
         _errors()[k] = exc.problems
@@ -355,6 +361,84 @@ def _decide_report(svc: rv.ReviewService) -> None:
     st.session_state[k + ":note"] = ""
     st.session_state[k + ":statement"] = False
     _flash("ok", f"Report decision saved: {rv.DECISIONS[row['decision']]}.")
+
+
+def _no_question_review(svc: rv.ReviewService) -> None:
+    """A run that selected no question: the reviewer confirms the screening result explicitly."""
+    g = rv.signal_groups(svc.run)
+    status = svc.report_status()
+    rows = [
+        f"<tr><td>{badge('Flagged', 'warning')}</td><td>{esc(p.signal_label(n))}</td><td>"
+        "Rule met, but no question was selected</td></tr>"
+        for n in g["triggered"]
+    ]
+    rows += [
+        f"<tr><td>{badge('Not flagged', 'neutral')}</td><td>{esc(p.signal_label(n))}</td>"
+        "<td class='s3-muted'>Rule evaluated and not met</td></tr>"
+        for n in g["not_triggered"]
+    ]
+    rows += [
+        f"<tr><td>{badge('Not computable', 'warning')}</td><td>{esc(p.signal_label(n))}</td>"
+        f"<td>Rule could not be evaluated. Missing: {esc(', '.join(m) or 'unknown')}</td></tr>"
+        for n, m in g["unavailable"]
+    ]
+    current = ""
+    if status.current:
+        c = status.current
+        current = (
+            f"<p>Decision in force: {badge(status.label, status.tone)} by {esc(c['reviewer'])} "
+            f"(self-entered) at {esc(c['created_at'][:19])} UTC"
+            + (f" — {esc(c['note'])}" if c["note"] else "")
+            + "</p>"
+        )
+    html_block(
+        f'<div class="s3-panel">{layer("No investigation questions", "human")}'
+        f"<p>Report status {badge(status.label, status.tone)}</p>{current}"
+        "<p>The engine selected no question for this filing, so there is no AI answer to review. "
+        "Review the screening result below. <b>Not flagged</b> means the rule was evaluated and "
+        "not met; <b>Not computable</b> means an input was missing, so the rule was not "
+        "evaluated and says nothing either way.</p>"
+        '<table class="s3-table"><thead><tr><th>Result</th><th>Signal</th><th>Meaning</th></tr>'
+        f"</thead><tbody>{''.join(rows)}</tbody></table></div>"
+    )
+    allowed = svc.allowed_report_decisions()
+    if all(allowed.values()):
+        blocked = sorted({r for reasons in allowed.values() for r in reasons})
+        html_block(
+            '<div class="s3-insufficient"><b>No report decision is available.</b>'
+            + "".join(f"<div>• {esc(r)}</div>" for r in blocked)
+            + "</div>"
+        )
+        return
+    k = _key(svc, "report")
+    options = [d for d, reasons in allowed.items() if not reasons]
+    with st.form(k, clear_on_submit=False, border=True):
+        st.radio(
+            "Report decision",
+            options,
+            format_func=rv.DECISIONS.get,
+            index=None,
+            horizontal=True,
+            key=k + ":choice",
+        )
+        for name, missing in g["unavailable"]:
+            st.checkbox(
+                f"I acknowledge that {p.signal_label(name)} could not be computed "
+                f"(missing: {', '.join(missing) or 'unknown'}).",
+                key=f"{k}:ack:{name}",
+            )
+        st.checkbox(rv.NO_QUESTION_STATEMENT, key=k + ":statement")
+        st.text_area(
+            "Report notes (required for Reject and Further Investigation Required)",
+            key=k + ":note",
+            max_chars=rv.MAX_TEXT,
+            height=80,
+        )
+        st.form_submit_button(
+            "Submit report decision", type="primary", on_click=_decide_report, args=(svc,)
+        )
+    if _errors().get(k):
+        alert(_errors()[k])
 
 
 def _gate(svc: rv.ReviewService) -> None:

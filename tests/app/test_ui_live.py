@@ -379,3 +379,139 @@ def test_live_panel_runs_the_mock_and_reviews_are_kept_apart(mock_env):
     live_svc.save_decision(q["question_id"], "approve", "", "Analyst A", True)
     demo_svc = rv.ReviewService(run_store.load_demo("ORCL-1c7a5f6b"), identity=user)
     assert demo_svc.decisions() == {} and len(live_svc.decisions()) == 1
+
+
+# Reports with no investigation question (M4 decision 3)
+
+
+def _zero_question_run(folder, triggered=False):
+    import shutil
+
+    shutil.copytree(DEMO / "ORCL-1c7a5f6b", folder)
+    report_path = folder / "composer/investigation-report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["questions"] = []
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    screening_path = folder / "screening.json"
+    screening = json.loads(screening_path.read_text(encoding="utf-8"))
+    signals = screening["screening"]["signals"]
+    for i, sig in enumerate(signals):
+        sig["status"] = "not_triggered"
+        if i == 0:
+            sig["status"], sig["missing"] = "unavailable", ["2026:inventory"]
+        if i == 1 and triggered:
+            sig["status"] = "triggered"
+    screening_path.write_text(json.dumps(screening), encoding="utf-8")
+    (folder / "ui-links.json").unlink(missing_ok=True)
+    return run_store.load_run(folder, "live-ORCL-20261210T000000Z-000aaa")
+
+
+def test_zero_question_report_needs_explicit_confirmation(tmp_path):
+    from s3_ui import export
+
+    run = _zero_question_run(tmp_path / "run")
+    user = identity.SelfEnteredIdentity().current("Analyst A", {})
+    svc = rv.ReviewService(run, source="live", identity=user)
+    groups = rv.signal_groups(run)
+    unavailable = [n for n, _ in groups["unavailable"]]
+    assert len(unavailable) == 1 and len(groups["not_triggered"]) == len(run.signals) - 1
+    assert svc.zero_questions and svc.report_status().state == "draft"
+    with pytest.raises(rv.ReviewError) as exc:
+        svc.decide_report("approve", "Analyst A", "", True, [])
+    assert any("Acknowledge each signal" in p for p in exc.value.problems)
+    with pytest.raises(rv.ReviewError) as exc:
+        svc.decide_report("approve", "Analyst A", "", False, unavailable)
+    assert "Confirm the no-question statement." in exc.value.problems
+    row = svc.decide_report("approve", "Analyst A", "", True, unavailable)
+    assert row["acknowledged_signals"] == unavailable[0]
+    status = svc.report_status()
+    assert status.state == "approved" and status.label == rv.NO_QUESTION_LABEL
+    event = [e for e in svc.audit.events() if e["event"] == "report.decision_saved"][-1]
+    assert event["details"]["no_question_report"] is True
+    assert event["details"]["unavailable_signals_acknowledged"] == unavailable
+    assert svc.audit.verify()[0]
+    with pytest.raises(rv.ReviewError):  # decided once; nothing can reopen it silently
+        svc.decide_report("reject", "Analyst A", "x", False, [])
+    md = export.markdown_report(svc)[1].decode("utf-8")
+    assert rv.NO_QUESTION_LABEL in md and "Signal not computable (not evaluated)" in md
+    assert "Signals not flagged (rule evaluated, not met)" in md
+    name, pkg = export.review_package(svc, {"runtime": "382dd147"})
+    assert name.endswith("APPROVED.zip")
+
+
+def test_zero_question_report_can_be_returned_with_a_note(tmp_path):
+    run = _zero_question_run(tmp_path / "run")
+    svc = rv.ReviewService(run, source="live")
+    with pytest.raises(rv.ReviewError):
+        svc.decide_report("further_investigation", "Analyst A", "", False, [])
+    svc.decide_report("further_investigation", "Analyst A", "Inventory data missing.", False)
+    assert svc.report_status().state == "further_investigation"
+
+
+def test_flagged_signal_without_question_cannot_be_approved(tmp_path):
+    run = _zero_question_run(tmp_path / "run", triggered=True)
+    svc = rv.ReviewService(run, source="live")
+    assert all(svc.allowed_report_decisions().values())
+    assert not svc.conditions()[0].ok
+
+
+def test_m3_report_decisions_table_gains_the_acknowledgement_column(tmp_path):
+    path = tmp_path / "m3.sqlite"
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute(
+            "CREATE TABLE report_decisions (id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT"
+            " NULL, source TEXT NOT NULL DEFAULT 'demo', user_id TEXT NOT NULL DEFAULT"
+            " 'local:default', decision TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', reviewer"
+            " TEXT NOT NULL, identity_verified INTEGER NOT NULL DEFAULT 0, statement_confirmed"
+            " INTEGER NOT NULL DEFAULT 0, based_on_decision_id INTEGER NOT NULL, report_sha256"
+            " TEXT NOT NULL, created_at TEXT NOT NULL)"
+        )
+    rv.ReviewStore(path)
+    with closing(sqlite3.connect(path)) as db:
+        cols = {r[1] for r in db.execute("PRAGMA table_info(report_decisions)")}
+    assert "acknowledged_signals" in cols
+
+
+def test_zero_question_review_in_the_page(tmp_path, mock_env):
+    pytest.importorskip("streamlit")
+    from streamlit.testing.v1 import AppTest
+
+    run_id = "live-ORCL-20261210T000000Z-000aaa"
+    folder = lr.run_folder(run_id)
+    folder.mkdir(parents=True)
+    _zero_question_run(folder / "output")
+    lr.write_json(
+        folder / "status.json",
+        {
+            "run_id": run_id,
+            "state": "succeeded",
+            "engine": "real",
+            "request": {"ticker": "ORCL", "questions": [], "fingerprint": "ORCL|auto"},
+            "operator": "Analyst A",
+            "started_at": "2026-12-10T00:00:00+00:00",
+            "finished_at": "2026-12-10T00:01:09+00:00",
+            "per_run_limit_usd": 0.2,
+            "ledger": {"calls": 0, "committed_usd": 0.0},
+        },
+    )
+    at = AppTest.from_function(_page, args=("review",), default_timeout=60)
+    at.session_state["mode"] = "Live Analysis"
+    at.session_state["live_run"] = run_id
+    at.session_state["reviewer"] = "Analyst A"
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    text = " ".join(m.value for m in at.markdown)
+    assert "No investigation questions" in text and "Not computable" in text
+    assert "Not flagged" in text
+    k = f"rv:{run_id}:report"
+    at.radio(key=k + ":choice").set_value("approve")
+    at.checkbox(key=k + ":statement").check()
+    next(b for b in at.button if b.label == "Submit report decision").click().run()
+    assert "Acknowledge each signal" in " ".join(m.value for m in at.markdown)
+    ack = next(c for c in at.checkbox if c.key.startswith(k + ":ack:"))
+    ack.check()
+    at.radio(key=k + ":choice").set_value("approve")
+    at.checkbox(key=k + ":statement").check()
+    next(b for b in at.button if b.label == "Submit report decision").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert rv.NO_QUESTION_LABEL in " ".join(m.value for m in at.markdown)
