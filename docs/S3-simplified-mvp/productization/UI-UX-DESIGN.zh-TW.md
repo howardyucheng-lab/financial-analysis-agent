@@ -16,7 +16,7 @@
 
 | 原則 | 在介面上的做法 |
 | --- | --- |
-| 三種資訊分層 | 每個區塊標示來源層級：**DATA**（已驗證財務數值，深藍）、**AI**（模型分析，低飽和紫）、**HUMAN**（覆核決策，墨綠）。同一個畫面上永遠看得出哪些是事實、哪些是推論、哪些是人的判斷 |
+| 三種資訊分層 | 每個區塊標示來源層級：**DATA**（已驗證財務數值，淺藍 `#79AAFF`）、**AI**（模型分析，淡紫 `#B5A0ED`）、**HUMAN**（覆核決策，綠 `#58C5A0`）。同一個畫面上永遠看得出哪些是事實、哪些是推論、哪些是人的判斷 |
 | 訊號不等於風險 | 篩選訊號只顯示「Flagged for review」「Not flagged」「Not computable」，不使用「High risk」或紅色警示；頁首固定聲明 |
 | 未授權證據隔離 | 未授權候選使用獨立的琥珀色區塊與「NOT AUTHORIZED」標題，固定說明「Not a supported conclusion」；背景線索預設收合 |
 | 證據不足不是錯誤 | 「Evidence insufficient」使用中性灰色，說明這是證據狀態，不是系統錯誤，也不是「沒有原因」 |
@@ -128,7 +128,7 @@ Disclaimer bar ── review aid only; signals ≠ confirmed risk; no credit dec
 ```
 
 Investigation 是「上方雙欄、下方全寬」（第 12 節）：
-- 左上（約 30%）：緊湊的題目清單，主文字是題目名稱，下方兩個小標籤是 AI 狀態與覆核狀態；選取中的題目以低飽和藍色底與左側色條標示。
+- 左上（約 30%）：緊湊的題目清單，主文字是題目名稱，下方兩個小標籤是 AI 狀態與覆核狀態；選取中的題目以深藍底 `#23354E` 與淺藍左側色條 `#79AAFF` 標示。
 - 右上（約 70%）：Investigation Rationale，說明為什麼問這題。
 - 下方全寬：Investigation Findings，保留原有的全部證據內容，加上題號、覆核狀態。
 - 寬度不足時，三塊依序上下排列，題目清單改為多欄網格。
@@ -214,17 +214,88 @@ Investigation 是「上方雙欄、下方全寬」（第 12 節）：
 | 表單錯誤 | 未選決策、Reject／Further 未填 Notes、未填覆核者 | 表單下方以 `role="alert"` 顯示，不清除已輸入內容 |
 | 決策被取代 | 報告決定後又修改題目決策 | Toast 加 Audit Trail 事件，報告狀態回到 In review |
 
-## 9. 視覺規格
+## 9. 視覺規格：Dark Institutional FinTech（2026-12-10 改版）
 
-| 項目 | 值 |
+依專案開發者要求改為深色主題，參考 Koyfin 的金融分析介面與 Linear 的深色設計。V1 只提供深色主題，不做明暗切換。只調整視覺，不改功能規格、核心分析邏輯、JSON Schema 或 runtime 指紋。
+
+### 9.1 色彩
+
+| 用途 | 色碼 | 對比度（在主背景／卡片上） |
+| --- | --- | --- |
+| Sidebar、頁首 | `#0B111B` | — |
+| 主背景 | `#101722` | — |
+| 卡片、面板 | `#182230` | — |
+| 框線、分隔線 | `#2A3749` | — |
+| 主要文字 | `#F1F5F9` | 16.4／14.6 |
+| 次要文字 | `#94A3B8` | 7.0／6.3（在選取底色 `#23354E` 上 4.8） |
+| 主要動作、DATA | `#79AAFF` | 7.7／6.9；按鈕文字用 `#0B111B`，在 `#79AAFF` 上 8.1 |
+| 選取項目底色 | `#23354E` | — |
+| AI | `#B5A0ED` | 7.9／7.0 |
+| HUMAN | `#58C5A0` | 8.5／7.6 |
+| Flagged、Partial、Pending、未授權 | `#E3B56D` | 9.5／8.5 |
+| Rejected、Error | `#E18C8C` | 7.1／6.4 |
+
+- 所有文字色在主背景、卡片與選取底色上都達到 WCAG AA 4.5:1（以上表的相對亮度公式計算）。
+- 原型另外用到的輔助色：淺底內文 `#CBD5E1`（引用原文、說明文字）、細微填色 `#1C2736`、中性標籤底 `#243042`、輸入框邊線 `#3A4A60`、前期長條 `#5B6B80`。
+- 狀態標籤使用「深色底 + 識別色文字」，例如 `#E3B56D` on `#2A2418`。不使用大面積高飽和背景、漸層或發光效果。
+- 狀態一律有文字（Answered、Flagged for review、Not reviewed…），不只靠顏色辨識。
+
+### 9.2 字型與版面
+
+| 項目 | 規格 |
 | --- | --- |
-| 字型 | Inter（介面），IBM Plex Mono（數字、ID、雜湊；tabular-nums） |
-| 底色／面板／框線 | `#F4F5F7`／`#FFFFFF`／`#D9DDE3` |
-| 文字／次要文字 | `#1B2430`／`#5A6472`（白底對比度 ≥ 4.5:1） |
-| DATA／AI／HUMAN | `#1F4E79` on `#E8EFF6`／`#4E3F7E` on `#EFECF6`／`#255C49` on `#E6F1EC` |
-| 未授權／待覆核 | `#7A4A00` on `#FBF1E2` |
-| 錯誤 | `#A33A3A`，只用於執行失敗與 Reject |
+| 字型 | Inter（介面）；IBM Plex Mono 與 tabular-nums（財務數字、ID、雜湊） |
+| 字級 | 頁面標題 26 px；正文 14 px；輔助文字 12–13 px |
+| 圓角 | 卡片 6 px；標籤 3 px |
+| 版面 | Wide layout；Sidebar、全域頁首與四頁架構不變 |
 | 互動目標 | 主要按鈕高度 ≥ 44 px |
+
+### 9.3 證據與圖表
+
+- **未授權候選**：琥珀色細邊框 `#5C4A2A` 與琥珀色標題，與已授權解釋（淡紫標題、`#1F2238` 底）分開。
+- **證據不足**：中性灰框與灰底，不使用錯誤色。
+- **財報原文**：`#CBD5E1` 於 `#182230`，對比度約 11:1，適合長時間閱讀。
+- **圖表**：背景與頁面一致（透明），只保留一條基線；前期 `#5B6B80`、本期 `#79AAFF`；門檻用琥珀色虛線；不加圖例與格線，標籤直接寫在長條旁。
+- **數值**：一律靠右、等寬數字，標示單位與會計期間（FY2024、FY2025）。
+- **正負變動**：只用正負號與 ▲▼ 表示，不另外上色。調色盤中的綠、紅、琥珀已分別代表 HUMAN、Error、Flagged，若再用來表示漲跌，負向變動容易被讀成風險或錯誤。
+
+### 9.4 Streamlit 實作方式（納入 M1）
+
+全域主題放在 `.streamlit/config.toml`：
+
+```toml
+[theme]
+base = "dark"
+primaryColor = "#79AAFF"
+backgroundColor = "#101722"
+secondaryBackgroundColor = "#182230"
+textColor = "#F1F5F9"
+font = "sans serif"
+```
+
+- Sidebar 底色、卡片框線、狀態標籤、DATA／AI／HUMAN 標題這些 Streamlit 主題無法設定的部分，用一份共用 CSS（`app/s3_ui/theme.css`），只針對自己加的 class 與 `st.markdown` 產生的 HTML，不依賴 Streamlit 內部 class。
+- 圖表用 Altair，背景設為透明、關閉格線與圖例，色彩取自同一份色票常數。
+- 下拉選單、表單、提示訊息使用 Streamlit 原生元件，顏色由 config.toml 主題控制。
+- M1 驗收增加：各頁截圖檢查深色一致、表格、圖表、表單、提示與原文可讀；以自動測試核對色票對比度 ≥ 4.5:1。
+- 工時：M1 增加約 2–3 小時。
+
+### 9.5 截圖
+
+原型改為深色後的截圖存放在 [`screenshots/dark-theme/`](screenshots/dark-theme/)：
+
+| 檔案 | 內容 |
+| --- | --- |
+| `01-overview-cached-demo.jpg` | Overview（Cached Demo） |
+| `02-overview-live.jpg` | Overview 的 Live 控制面板 |
+| `03-investigation-rationale.jpg` | Investigation：MDLZ Q_OPM_001 的調查理由 |
+| `04-investigation-findings.jpg` | Investigation：下方的分析結果、未授權候選、人工覆核 |
+| `05-investigation-multi-signal-sample.jpg` | SBUX 原型樣本：Q_OPI_001 有兩個觸發訊號 |
+| `06-investigation-evidence-insufficient.jpg` | 證據不足（Q_NPM_001） |
+| `07-review-center.jpg` | Review Center：決策表單與驗證訊息 |
+| `08-review-approval-gate-audit.jpg` | Approval Gate 與 Audit Trail |
+| `09-reports.jpg` | Reports |
+
+這些是**原型**截圖，不是 Streamlit 頁面：Streamlit 尚未開始實作。截圖由本機的簡易渲染器產生，字型可能因沒有載入 Google Fonts 而以系統字型替代。
 
 ## 10. Streamlit 可行性
 
@@ -252,7 +323,7 @@ Investigation 是「上方雙欄、下方全寬」（第 12 節）：
 
 | 里程碑 | 內容 | 預估 |
 | --- | --- | --- |
-| M1 | 版面骨架、全域頁首、Overview、Investigation、Cached Demo（含資料打包與敏感資訊檢查）、啟動時的指紋核對 | 12–16 小時 |
+| M1 | 版面骨架、全域頁首、Overview、Investigation（含第 12 節的調查理由）、深色主題（第 9 節）、Cached Demo（含資料打包與敏感資訊檢查）、啟動時的指紋核對 | 18–25 小時 |
 | M2 | Review Center（題目決策、Notes、Approval Gate）、SQLite 持久化、Audit Trail 雜湊鏈、Reports 與下載 | 12–16 小時 |
 | M3 | 受控 Live（存取碼、硬性與估算預算、防止重複送出、併發限制、SEC 節流與快取、進度、錯誤狀態），全部以模擬測試 | 10–14 小時 |
 | 視覺調整 | CSS、窄螢幕、無障礙檢查 | 4–6 小時 |
@@ -341,8 +412,8 @@ V1 的 Cached Demo（MDLZ、UNP、ORCL、SHW、VZ）沒有任何一題由兩個�
 
 1. 四頁架構與第 2 節的調整：公司與模式切換移到全域頁首；財務摘要沿用訊號數值，不新增計算。
 2. 報告層級的規則：Approve 需要全部題目都 Approve；Reject 或 Further Investigation 需要全部題目都已決定。
-3. 視覺方向：低飽和企業配色，以 DATA／AI／HUMAN 三種標籤區分資訊來源。
+3. ~~視覺方向~~：**已決定（2026-12-10）**，改為 Dark Institutional FinTech，見第 9 節。
 4. **打包範例資料時發現**：`settings.json` 的 `output` 欄位含有開發機的本機絕對路徑（包含使用者名稱）。建議打包時移除這個欄位，並列入敏感資訊檢查規則。
 5. 第 12 節 Investigation 改版的版面，以及兩份 metadata 草稿的內容（特別是 15 題的 Why are we asking this? 與 Investigation objective 的文字）。
 6. ~~方向型訊號只顯示方向、不顯示差額~~：**已確認（2026-12-10）**，維持只顯示方向，UI 不計算差額。
-7. 你提到「延續 Dark Institutional FinTech 視覺風格」，但目前原型是淺色內容區搭配深色頁首。要維持現狀，還是改成整體深色？
+7. ~~整體深色或維持淺色~~：**已決定（2026-12-10）**，整體深色，V1 不提供明暗切換。
