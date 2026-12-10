@@ -5,7 +5,7 @@
 # from the environment variable GHCR_READ_TOKEN at run time and stored only as a Container Apps secret.
 set -euo pipefail
 
-: "${LOCATION:=southeastasia}"          # must be in the subscription's allowed regions
+: "${LOCATION:=eastasia}"               # verified allowed: eastasia centralindia malaysiawest uaenorth japaneast
 : "${RG:=rg-s3-workbench}"
 : "${ENV_NAME:=cae-s3-workbench}"
 : "${APP:=s3-workbench}"
@@ -16,6 +16,7 @@ set -euo pipefail
 : "${GHCR_USER:?set GHCR_USER}"
 : "${GHCR_READ_TOKEN:?export GHCR_READ_TOKEN (read:packages) in this shell only}"
 : "${BUDGET_EMAIL:?set BUDGET_EMAIL for budget alerts}"
+: "${ALLOW_CIDRS:?set ALLOW_CIDRS, e.g. \"203.0.113.10/32 140.112.0.0/16\" (ingress allowlist)}"
 
 # 0. Read-only checks (no charge)
 az policy assignment list --query "[?displayName=='Allowed resource deployment regions'].parameters" -o json
@@ -60,5 +61,11 @@ az consumption budget create --budget-name s3-workbench-monthly --amount 10 --ca
   --time-grain monthly --start-date "$(date +%Y-%m-01)" --end-date 2027-11-01 \
   --notifications "{\"a50\":{\"enabled\":true,\"operator\":\"GreaterThan\",\"threshold\":50,\"contactEmails\":[\"$BUDGET_EMAIL\"]},\"a80\":{\"enabled\":true,\"operator\":\"GreaterThan\",\"threshold\":80,\"contactEmails\":[\"$BUDGET_EMAIL\"]},\"a100\":{\"enabled\":true,\"operator\":\"GreaterThan\",\"threshold\":100,\"contactEmails\":[\"$BUDGET_EMAIL\"]}}" \
   || echo "Budget not supported for this offer: rely on the Azure for Students credit limit"
+
+# 4b. Access control: ingress IP allowlist (Entra app registration is disabled for this tenant's users)
+i=0; for cidr in $ALLOW_CIDRS; do i=$((i+1))
+  az containerapp ingress access-restriction set -g "$RG" -n "$APP" --rule-name "allow$i" \
+    --ip-address "$cidr" --action Allow -o none
+done
 
 az containerapp show -g "$RG" -n "$APP" --query properties.configuration.ingress.fqdn -o tsv

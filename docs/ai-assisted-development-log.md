@@ -2070,3 +2070,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 架構：Container Apps（Consumption，0～1 replica）＋ GHCR ＋ Azure Files（`nobrl`）＋ Log Analytics（設上限）＋ budget。
 - 預估每月費用 USD 0.2～4。
 - 本機沒有 Azure CLI。部署指令已寫好，尚未執行，等待核准。
+
+2026-12-10：Azure 唯讀檢查（Azure CLI 2.94.1），沒有建立或變更任何資源。
+- 允許的區域：eastasia、centralindia、malaysiawest、uaenorth、japaneast。Southeast Asia 不允許，改用 East Asia。
+- Spending limit 開啟；本月費用 0。
+- 3 個 resource provider 尚未註冊；Container Apps 環境配額顯示 0，原因未確定。
+- NTU tenant 不允許使用者註冊 app，所以存取控制改用 IP 白名單。
+- 已依結果更新計畫 v2。結果為部分達成：配額與 budget 建立仍未確認。
