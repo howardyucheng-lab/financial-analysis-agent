@@ -1984,3 +1984,15 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 測試：新增 13 項，修改 1 項既有斷言（刻意的行為變更）。完整回歸 492 passed，app 152 passed。fingerprint `382dd147` ok，`scripts/`、`src/`、`pyproject.toml` 無差異。
 
 結果為部分達成：顯示層一致性已達成，核心的 3 個問題待決策。未呼叫 API，未推送，未經獨立覆核。[結果](S3-simplified-mvp/productization/ui-refinement/direct-answer/RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者指示 V1.0 以 Markdown 作為報告格式（PDF 與報告視覺設計延後），完成後凍結應用範圍並進行發版準備。Claude 完成以下工作：
+- 新增 `app/s3_ui/report_md.py`，`export.markdown_report` 改為三段：
+  - 覆核狀態。
+  - Review edition：與頁面使用同一個 `answer.build()` 的 Direct Answer，加上數字與來源、授權說明、evidence assessment、決定與備註、限制、audit 資訊。
+  - 原始 AI 報告附錄，逐位元不變。
+  - AI JSON 不變；review package 內含同一份報告。
+- 測試：新增 16 項；完整離線回歸 508 passed。
+- 實際瀏覽器（MOCK）：四個頁面、Demo 與 M4 Live 副本的核准與下載都通過，package 內報告與單獨下載的報告只差 audit 事件數。
+- 應用範圍凍結：`9d2ef7cea150`，128 個檔案，凍結於 commit `478f0e3`。核心 `382dd147` ok。受保護路徑相對 M4 無差異。敏感資訊掃描的 3 個命中都是誤報。
+
+結果為達成（離線與 MOCK）。未呼叫 API，未推送、未合併、未建立 tag，未經獨立覆核。[發版準備](S3-simplified-mvp/release-app-v1/RELEASE-PREP.zh-TW.md)
