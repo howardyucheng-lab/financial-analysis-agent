@@ -516,6 +516,13 @@ class LiveRunner:
         return [hidden if scan("log", x) else x for x in tail]
 
 
+def _seconds(status: dict) -> int | None:
+    if not status.get("finished_at"):
+        return status.get("elapsed_s")
+    end = datetime.fromisoformat(status["finished_at"])
+    return int((end - datetime.fromisoformat(status["started_at"])).total_seconds())
+
+
 def live_entry(status: dict) -> dict:
     """Catalog-like entry for a Live run, for the shared provenance and header code."""
     ledger = status.get("ledger") or {}
@@ -539,6 +546,6 @@ def live_entry(status: dict) -> dict:
             "status": status["state"],
             "calls": ledger.get("calls"),
             "usd": ledger.get("committed_usd"),
-            "seconds": None,
+            "seconds": _seconds(status),
         },
     }

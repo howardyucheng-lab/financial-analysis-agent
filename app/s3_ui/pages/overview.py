@@ -64,10 +64,12 @@ def _provenance(entry: dict) -> None:
     lines = "".join(f"<p style='margin:0 0 6px'>{esc(x)}</p>" for x in p.provenance_lines(entry))
     role = p.role_label(entry.get("role"))
     tone = "warning" if p.is_held_out(entry.get("role")) else "neutral"
+    live = str(entry.get("role") or "").startswith("live")
+    source = "Live run · saved run folder" if live else "Cached Demo · read-only"
     html_block(
         f'<div class="s3-panel">{layer("Result provenance", "neutral")}'
         f'<p style="margin:0 0 8px">{badge(role, tone)} '
-        f"{badge('Cached Demo · read-only', 'neutral')}"
+        f"{badge(source, 'neutral')}"
         f' <span class="s3-muted">Viewing makes no API calls.</span></p>'
         f'<div class="s3-muted">{lines}</div></div>'
     )
@@ -138,11 +140,10 @@ def _run_status(run: run_store.RunView, entry: dict, ctx: Context) -> None:
         for k, v in counts.items()
     )
     summary = entry.get("summary") or {}
+    seconds = f"{summary['seconds']} s · " if summary.get("seconds") is not None else ""
     cost = (
-        (
-            f"{summary.get('calls')} model calls · USD {summary.get('usd'):.4f} · "
-            f"{summary.get('seconds')} s (saved run)"
-        )
+        f"{summary.get('calls')} model calls · USD {summary.get('usd'):.4f} · {seconds}"
+        + ("Workbench ledger" if str(entry.get("role") or "").startswith("live") else "saved run")
         if summary.get("usd") is not None
         else "Not recorded"
     )
@@ -155,7 +156,7 @@ def _run_status(run: run_store.RunView, entry: dict, ctx: Context) -> None:
         f"{completed}/{total} questions completed</span></td></tr>"
         f"<tr><td>Human review</td><td>{esc(review_line)}</td></tr>"
         f"<tr><td>Report approval</td><td>{badge(status.label, status.tone)}</td></tr>"
-        f'<tr><td>Cost of the saved run</td><td class="s3-mono">{esc(cost)}</td></tr>'
+        f'<tr><td>Cost of this run</td><td class="s3-mono">{esc(cost)}</td></tr>'
         "</tbody></table>"
         f'<div style="margin-top:8px">{layer("AI · Answer status by question", "ai")}'
         f'<table class="s3-table"><tbody>{items}</tbody></table></div></div>'

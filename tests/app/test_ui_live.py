@@ -354,6 +354,15 @@ def test_live_panel_runs_the_mock_and_reviews_are_kept_apart(mock_env):
     status = lr.LiveRunner(runtime="382dd147").wait(run_id)
     assert status["state"] == "succeeded"
 
+    at = AppTest.from_function(_page, args=("overview",), default_timeout=60)
+    at.session_state["mode"] = "Live Analysis"
+    at.session_state["live_run"] = run_id
+    at.session_state["reviewer"] = "Analyst A"
+    at.run()
+    text = " ".join(m.value for m in at.markdown)
+    assert "Live run · saved run folder" in text and "Cached Demo · read-only" not in text
+    assert "None s" not in text and "Workbench ledger" in text
+
     at = AppTest.from_function(_page, args=("review",), default_timeout=60)
     at.session_state["mode"] = "Live Analysis"
     at.session_state["live_run"] = run_id

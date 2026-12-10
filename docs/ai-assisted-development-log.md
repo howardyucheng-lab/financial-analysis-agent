@@ -1929,3 +1929,16 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 完整測試 461 項通過（核心 340、app 121），0 略過；ruff、demo-data、fingerprint（`382dd147`）都通過；`scripts/`、`src/`、`pyproject.toml` 與實驗紀錄無差異。保存 10 張 M3 實際畫面。
 
 部分達成：Linux CI 未實際執行（沒有 remote 或 WSL），Azure 介面未驗證，真正的 Live（付費 API）未執行。未經獨立覆核。M3 完成後停止，等待核准再進入 M4。[M3 結果](S3-simplified-mvp/productization/M3-RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者有條件核准 M3（Linux CI 實測保留為待驗收項目），並核准 M4。Claude 完成推送前準備與 M4 第 1 次執行：
+- 推送準備（尚未推送）：
+  - 掃描全部 Git 歷史 2,156 個 blob，沒有找到任何 `.env` 真實值、真實金鑰或個人 email；提交者只有 Claude 與 Codex 的本機身分。
+  - 異常：42 個歷史實驗紀錄含本機使用者資料夾路徑，屬原始紀錄，不修改，待決策。
+  - `ci.yml` 改為只跑 Python 3.11 核心測試，移除全庫 lint（凍結 runtime 有 6,617 個歷史問題）。本機以 Python 3.11 模擬，核心 340 項通過。
+  - 推送計畫見 [PUSH-PLAN](S3-simplified-mvp/productization/PUSH-PLAN.zh-TW.md)。
+- Metadata 確認表見 [METADATA-CONFIRMATION](S3-simplified-mvp/productization/METADATA-CONFIRMATION.zh-TW.md)，與 JSON 逐字比對一致。
+- M4 第 1 次（ORCL、真實引擎，透過 Workbench 與 Edge 執行）：成功，69 秒，模型請求 0 次，實際成本 USD 0.0000。原因已查證：SEC 最新的是 FY2026 10-K，13 個訊號都沒觸發，所以選出 0 題，不是閘門被繞過。
+- 執行中發現並修正 2 個 Live 顯示錯誤（來源標籤、成本秒數），已加回歸測試；app 測試 121 項通過；fingerprint `382dd147` ok。
+
+結果為部分達成：付費 API 路徑與 Live Review 流程都沒有被驗證到（0 題）。第 2 次執行待專案開發者決定，尚未執行。未經獨立覆核。[M4 結果](S3-simplified-mvp/experiments/m4-live-orcl/RESULTS.zh-TW.md)
+
