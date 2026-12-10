@@ -43,6 +43,7 @@ from pathlib import Path
 from . import presentation as p
 from . import run_store
 from .audit import AuditLog
+from .filings import LATEST, FilingPlan, check_plan, verify_output
 from .live_entry import BUDGET_STOP_EXIT, ROOT, nanos
 from .review import ReviewStore, var_dir
 
@@ -215,8 +216,27 @@ def kill_tree(proc: subprocess.Popen) -> None:
         proc.kill()
 
 
-def engine_command(cfg: LiveConfig, ledger: Path, output: Path, ticker: str, questions) -> list:
+def engine_command(
+    cfg: LiveConfig, ledger: Path, output: Path, ticker: str, questions, filing: dict | None = None
+) -> list:
+    """Latest filing: the one-click entry. Specified filing: the engine's graph entry, with the
+    arguments the one-click would build (filings.FilingPlan.graph_args)."""
     script = "mock_engine.py" if cfg.engine == "mock" else "live_entry.py"
+    head = [
+        sys.executable,
+        str(Path(__file__).resolve().parent / script),
+        "--ledger",
+        str(ledger),
+        "--limit-usd",
+        repr(cfg.per_run_usd),
+        "--stage",
+        "workbench-live",
+    ]
+    if filing:
+        cmd = [*head, "graph", *FilingPlan.from_dict(filing).graph_args(), "--output", str(output)]
+        if questions:
+            cmd += ["--questions", *questions]
+        return cmd
     cmd = [
         sys.executable,
         str(Path(__file__).resolve().parent / script),
@@ -240,10 +260,12 @@ def engine_command(cfg: LiveConfig, ledger: Path, output: Path, ticker: str, que
 class Request:
     ticker: str
     questions: list[str] = field(default_factory=list)
+    filing: dict | None = None  # filings.FilingPlan.to_dict(); None = latest annual filing
 
     @property
     def fingerprint(self) -> str:
-        return f"{self.ticker}|{','.join(sorted(self.questions)) or 'auto'}"
+        period = (self.filing or {}).get("current", {}).get("report_date") or LATEST
+        return f"{self.ticker}|{','.join(sorted(self.questions)) or 'auto'}|{period}"
 
 
 class LiveRunner:
@@ -330,6 +352,18 @@ class LiveRunner:
             problems.append("The access code is not correct.")
         if not TICKER.fullmatch(request.ticker):
             problems.append("Enter a ticker of 1-10 capital letters, digits, '.' or '-'.")
+        if request.filing:
+            try:
+                plan = FilingPlan.from_dict(request.filing)
+            except (KeyError, TypeError):
+                problems.append("The selected filing is incomplete. Look up the filings again.")
+            else:
+                if plan.ticker != request.ticker:
+                    problems.append(
+                        f"The selected filing belongs to {plan.ticker}, not {request.ticker}. "
+                        "Look up the filings again."
+                    )
+                problems += check_plan(plan)
         unknown = [q for q in request.questions if q not in p.question_meta()["questions"]]
         if unknown:
             problems.append(f"Unknown question IDs: {', '.join(unknown)}.")
@@ -418,6 +452,7 @@ class LiveRunner:
                 "run_id": run_id,
                 "ticker": request.ticker,
                 "questions": request.questions or "auto",
+                "filing": _filing_audit(request.filing),
                 "engine": self.cfg.engine,
                 "per_run_limit_usd": self.cfg.per_run_usd,
                 "timeout_s": self.cfg.timeout_s,
@@ -450,6 +485,7 @@ class LiveRunner:
                 )
             elif code == 0 and (output / "composer/investigation-report.json").is_file():
                 state = "succeeded"
+                state, message = self._check_filing(run_id, output, state, message)
             elif code == 0:
                 state, message = "failed", "The engine finished without writing a report."
             else:
@@ -457,6 +493,25 @@ class LiveRunner:
         data = json.loads((self.folder(run_id) / "status.json").read_text(encoding="utf-8"))
         self._finish(run_id, data, state, code, message)
         self._threads.pop(run_id, None)
+
+    def _check_filing(self, run_id: str, output: Path, state: str, message):
+        """A specified filing: confirm the engine analysed exactly the selected filing."""
+        path = self.folder(run_id) / "status.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        plan = data["request"].get("filing")
+        if not plan:
+            return state, message
+        if self.cfg.engine == "mock":
+            check = {"ok": None, "checks": [], "note": "MOCK: output copied from Cached Demo; "
+                     "the filing check applies to real runs only."}  # fmt: skip
+        else:
+            check = verify_output(plan, output)
+        data["filing_check"] = check
+        write_json(path, data)
+        if check["ok"] is False:
+            bad = ", ".join(r["check"] for r in check["checks"] if not r["ok"])
+            return "failed", f"The engine output does not match the selected filing ({bad})."
+        return state, message
 
     def _finish(self, run_id, data, state, code, message) -> dict:
         folder = self.folder(run_id)
@@ -514,6 +569,18 @@ class LiveRunner:
         tail = path.read_text(encoding="utf-8", errors="replace").splitlines()[-lines:]
         hidden = "[line hidden: matched a sensitive pattern]"
         return [hidden if scan("log", x) else x for x in tail]
+
+
+def _filing_audit(filing: dict | None) -> dict | str:
+    if not filing:
+        return LATEST
+    return {
+        "cik": filing["cik"],
+        "accession": filing["current"]["accession"],
+        "period_end": filing["current"]["report_date"],
+        "prior_accession": filing["prior"]["accession"],
+        "prior_period_end": filing["prior"]["report_date"],
+    }
 
 
 def _seconds(status: dict) -> int | None:

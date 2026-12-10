@@ -27,6 +27,7 @@ from ..shell import (
     record_once,
 )
 from .review import decision_badge
+from .trace_view import render_human_evidence, render_trace
 
 NONE_ROW = "<tr><td colspan=3>None recorded</td></tr>"
 
@@ -73,6 +74,9 @@ def render(ctx: Context) -> None:
     with right:
         _rationale(run, question)
     _findings(ctx, question, decisions)
+    st.divider()
+    render_trace(run, question)
+    render_human_evidence(question)
 
 
 def _review_label(decisions: dict, qid: str) -> str:

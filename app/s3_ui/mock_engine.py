@@ -1,7 +1,8 @@
 """MOCK engine for Live Analysis tests and demonstrations. Makes no network or API calls.
 
 Selected only when the operator sets S3_LIVE_ENGINE=mock; the Workbench then labels every Live
-run as MOCK. Same command line as live_entry.py (one-click target). It:
+run as MOCK. Same command line as live_entry.py (one-click or graph target; the arguments it
+received are saved as mock-request.json). It:
 - sends simulated model requests through the engine's real spending gate
   (scripts/s3_acceptance_budget.py: Ledger + gated_send) with a fake transport, so the USD limit,
   reservations and ledger behave exactly as in a real run, but nothing leaves the machine;
@@ -78,13 +79,15 @@ def block_network() -> None:
 def main(argv: list[str] | None = None) -> None:
     block_network()
     args = parse(argv)
-    if args.target != "one-click":
-        raise SystemExit("mock engine runs the one-click target only")
     sys.path.insert(0, str(SCRIPTS))
     import s3_acceptance_budget as budget
 
-    ticker = args.args[0].upper()
+    if args.target == "graph":  # a specified filing: the engine's graph entry arguments
+        ticker = args.args[args.args.index("--ticker") + 1].upper()
+    else:
+        ticker = args.args[0].upper()
     output = Path(args.args[args.args.index("--output") + 1])
+    received = {"target": args.target, "args": [a for a in args.args if a != str(output)]}
     scenario = os.environ.get("S3_MOCK_SCENARIO", "success")
     if scenario == "by_ticker":
         scenario = {"FAIL": "fail", "BUDGET": "budget", "HANG": "timeout"}.get(ticker, "success")
@@ -124,6 +127,7 @@ def main(argv: list[str] | None = None) -> None:
             target = output / path.relative_to(source)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
+    (output / "mock-request.json").write_text(json.dumps(received, indent=2), encoding="utf-8")
     (output / "MOCK.txt").write_text(
         f"MOCK run: outputs copied from Cached Demo {source.name}; no analysis was performed.\n",
         encoding="utf-8",
