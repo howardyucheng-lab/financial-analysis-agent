@@ -46,6 +46,73 @@ def shoot(page, out: Path, name: str) -> None:
     print("saved", name)
 
 
+def set_reviewer(page, name: str) -> None:
+    box = page.get_by_label("Reviewer name")
+    box.fill(name)
+    box.press("Enter")
+    settle(page)
+
+
+def start_live(page, ticker: str, code: str) -> None:
+    form = page.locator('[data-testid="stForm"]').first
+    form.get_by_label("Ticker").fill(ticker)
+    form.get_by_label("Operator access code").fill(code)
+    form.get_by_role("button", name="Run Live Analysis").click()
+    settle(page)
+
+
+FINAL_LABELS = ("Succeeded", "Failed", "Timed out", "Stopped at budget limit")
+
+
+def wait_final(page, timeout_s: int = 120) -> None:
+    for _ in range(timeout_s):
+        badges = page.locator(".s3-panel").first.inner_text()
+        if any(label in badges for label in FINAL_LABELS):
+            break
+        page.wait_for_timeout(1000)
+    settle(page)
+
+
+def live_flow(page, port: int, out: Path, code: str) -> None:
+    """M3, MOCK engine only (no API call): Live panel, refusals, states, Live review."""
+    base = f"http://localhost:{port}"
+    page.goto(f"{base}/overview?mode=live")
+    page.wait_for_selector(".s3-disclaimer", timeout=60000)
+    settle(page)
+    set_reviewer(page, "Analyst A")
+    shoot(page, out, "14-live-panel")
+    start_live(page, "ORCL", "wrong-code")
+    shoot(page, out, "15-live-refused-wrong-code")
+    start_live(page, "ORCL", code)
+    page.wait_for_timeout(2500)
+    shoot(page, out, "16-live-running")
+    wait_final(page)
+    shoot(page, out, "17-live-succeeded")
+    page.get_by_role("link", name="Review Center").click()
+    settle(page)
+    shoot(page, out, "18-live-review-center")
+    for ticker, name in (("FAIL", "19-live-failed"), ("HANG", "20-live-timeout"),
+                         ("BUDGET", "21-live-budget-stopped")):  # fmt: skip
+        page.goto(f"{base}/overview?mode=live")
+        page.wait_for_selector(".s3-disclaimer", timeout=60000)
+        settle(page)
+        set_reviewer(page, "Analyst A")
+        start_live(page, ticker, code)
+        wait_final(page, 180)
+        shoot(page, out, name)
+    page.goto(f"{base}/overview?mode=live")
+    page.wait_for_selector(".s3-disclaimer", timeout=60000)
+    settle(page)
+    set_reviewer(page, "Analyst A")
+    start_live(page, "ORCL", code)
+    shoot(page, out, "22-live-refused-duplicate-and-budget")
+    page.goto(f"{base}/review?mode=demo&run=ORCL-1c7a5f6b")
+    page.wait_for_selector(".s3-disclaimer", timeout=60000)
+    settle(page)
+    set_reviewer(page, "Analyst B")
+    shoot(page, out, "23-review-other-reviewer-workspace")
+
+
 def review_flow(page, port: int, out: Path) -> None:
     """Drive the Review Center in the browser: validation error, approvals, supersession."""
     run = "ORCL-1c7a5f6b"
@@ -53,10 +120,7 @@ def review_flow(page, port: int, out: Path) -> None:
     page.wait_for_selector(".s3-header", timeout=60000)
     settle(page)
     shoot(page, out, "08-review-center-start")
-    box = page.get_by_label("Reviewer name (self-entered, not verified)")
-    box.fill("Analyst A")
-    box.press("Enter")
-    settle(page)
+    set_reviewer(page, "Analyst A")
     forms = page.locator('[data-testid="stForm"]')
     forms.nth(0).get_by_text("Reject", exact=True).click()
     forms.nth(0).get_by_role("button", name="Save decision").click()
@@ -99,6 +163,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--flow", action="store_true", help="also drive the Review Center (M2)")
+    ap.add_argument("--live-code", help="drive Live Analysis (M3, MOCK engine server only)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -121,6 +186,8 @@ def main() -> None:
             shoot(page, out, name)
         if args.flow:
             review_flow(page, args.port, out)
+        if args.live_code:
+            live_flow(page, args.port, out, args.live_code)
         browser.close()
 
 

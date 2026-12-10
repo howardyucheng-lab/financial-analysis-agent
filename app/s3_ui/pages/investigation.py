@@ -193,7 +193,7 @@ def _findings(ctx: Context, q: dict, decisions: dict) -> None:
     with left:
         _gaps(q)
     with right:
-        notes = ctx.service.store.notes(ctx.service.run_id, q["question_id"]) if ctx.service else []
+        notes = ctx.service.store.notes(ctx.service.scope, q["question_id"]) if ctx.service else []
         detail = (
             f"<p>{decision_badge(current)} by {esc(current['reviewer'])} (self-entered) at "
             f"{esc(current['created_at'][:19])} UTC</p>"

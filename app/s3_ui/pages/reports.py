@@ -7,10 +7,11 @@ from collections import Counter
 
 import streamlit as st
 
-from .. import export, run_store
+from .. import export, live_runner, run_store
 from .. import presentation as p
 from .. import review as rv
 from ..shell import (
+    LIVE,
     Context,
     _demo,
     _report_sha,
@@ -22,14 +23,15 @@ from ..shell import (
     layer,
     page_title,
     record_once,
+    runner,
 )
-from .review import decision_badge
+from .review import decision_badge, need_reviewer
 
 
 def _downloaded(svc: rv.ReviewService, kind: str, name: str, digest: str) -> None:
     svc.record(
         "report.downloaded",
-        actor=st.session_state.get("reviewer"),
+        actor=svc.identity.display_name,
         kind=kind,
         file=name,
         sha256=digest,
@@ -39,8 +41,11 @@ def _downloaded(svc: rv.ReviewService, kind: str, name: str, digest: str) -> Non
 
 def render(ctx: Context) -> None:
     page_title("Reports", "AI analysis and human approval, side by side, and the downloads.")
-    if not ctx.run or not ctx.service:
+    if not ctx.run:
         empty_state(ctx)
+        return
+    if not ctx.service:
+        need_reviewer()
         return
     svc, run = ctx.service, ctx.run
     record_once(ctx, "reports.viewed", "reports")
@@ -130,7 +135,7 @@ def _downloads(ctx: Context, svc: rv.ReviewService) -> None:
 
 def _contents(svc: rv.ReviewService) -> None:
     decisions = svc.decisions()
-    notes = svc.store.notes(svc.run_id)
+    notes = svc.store.notes(svc.scope)
     rows = "".join(
         f"<tr><td class='s3-mono'>{esc(q['question_id'])}</td>"
         f"<td>{esc(p.question_title(q['question_id'], q.get('question')))}</td>"
@@ -150,27 +155,61 @@ def _contents(svc: rv.ReviewService) -> None:
 
 
 def _history(ctx: Context) -> None:
+    """Every result of the current source, with this reviewer's report state."""
     rows = []
-    for entry in run_store.load_catalog():
-        try:
-            other = _demo(entry["run_id"], str(run_store.DEMO_DIR), _report_sha(entry["run_id"]))
-        except run_store.RunDataError:
-            continue
-        status = _service(other, ctx.runtime).report_status()
+    if ctx.mode == LIVE:
+        items = []
+        for status in runner().runs():
+            entry = live_runner.live_entry(status)
+            other = None
+            if status["state"] == "succeeded":
+                try:
+                    folder = live_runner.run_folder(status["run_id"]) / "output"
+                    other = run_store.load_run(folder, status["run_id"])
+                except run_store.RunDataError:
+                    other = None
+            items.append((entry, other, live_runner.STATES[status["state"]][0]))
+        source, note = (
+            "live",
+            (
+                "Live runs of this Workbench (var/runs). Cached Demo results are listed in Cached "
+                "Demo mode only; their reviews are kept apart."
+            ),
+        )
+    else:
+        items = []
+        for entry in run_store.load_catalog():
+            try:
+                other = _demo(
+                    entry["run_id"], str(run_store.DEMO_DIR), _report_sha(entry["run_id"])
+                )
+            except run_store.RunDataError:
+                other = None
+            items.append((entry, other, "Saved"))
+        source, note = (
+            "demo",
+            (
+                "Every saved result is listed on its own, including both Held-out versions "
+                "(official bb9bd377 and the re-run on 1c7a5f6b). Live runs are listed in Live mode."
+            ),
+        )
+    for entry, other, state in items:
+        svc = _service(other, ctx.runtime, ctx.user, source) if other else None
+        review_state = svc.report_status() if svc else None
         current = " (open)" if ctx.run and entry["run_id"] == ctx.run.run_id else ""
         rows.append(
             f"<tr><td class='s3-mono'>{esc(entry['run_id'])}{esc(current)}</td>"
             f"<td>{esc(entry['ticker'])}</td><td class='s3-mono'>{esc(entry['runtime'][:8])}</td>"
-            f"<td>{esc(p.role_label(entry.get('role')))}</td><td>Cached Demo</td>"
-            f"<td class='s3-num'>{len(other.questions)}</td>"
-            f"<td>{badge(status.label, status.tone)}</td></tr>"
+            f"<td>{esc(p.role_label(entry.get('role')))}</td><td>{esc(state)}</td>"
+            f"<td class='s3-num'>{len(other.questions) if other else '—'}</td>"
+            f"<td>{badge(review_state.label, review_state.tone) if review_state else 'No report'}"
+            "</td></tr>"
         )
     html_block(
         f'<div class="s3-panel">{layer("Analysis history", "neutral")}'
-        '<p class="s3-muted" style="margin:0 0 4px">Every saved result is listed on its own, '
-        "including both Held-out versions (official bb9bd377 and the re-run on 1c7a5f6b). Live "
-        "runs are added in milestone M3.</p>"
+        f'<p class="s3-muted" style="margin:0 0 4px">{esc(note)} Report states are this '
+        "reviewer's.</p>"
         '<table class="s3-table"><thead><tr><th>Run</th><th>Company</th><th>Runtime</th>'
-        '<th>Role</th><th>Source</th><th class="s3-num">Questions</th><th>Report</th></tr>'
+        '<th>Role</th><th>Run state</th><th class="s3-num">Questions</th><th>Report</th></tr>'
         f"</thead><tbody>{''.join(rows)}</tbody></table></div>"
     )

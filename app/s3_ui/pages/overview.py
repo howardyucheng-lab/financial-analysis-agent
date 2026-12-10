@@ -6,7 +6,8 @@ import streamlit as st
 
 from .. import presentation as p
 from .. import run_store
-from ..shell import Context, badge, empty_state, esc, html_block, layer, link, page_title
+from ..shell import LIVE, Context, badge, empty_state, esc, html_block, layer, link, page_title
+from . import live
 
 
 def render(ctx: Context) -> None:
@@ -14,8 +15,11 @@ def render(ctx: Context) -> None:
         "Overview",
         "Filing, key figures and the screening signals that decided which questions to ask.",
     )
+    if ctx.mode == LIVE:
+        live.panel(ctx)
     if not ctx.run:
-        empty_state(ctx)
+        if ctx.mode != LIVE:
+            empty_state(ctx)
         return
     run, entry = ctx.run, ctx.entry or {}
     left, right = st.columns([1, 1])
@@ -115,9 +119,18 @@ def _key_figures(run: run_store.RunView) -> None:
 
 
 def _run_status(run: run_store.RunView, entry: dict, ctx: Context) -> None:
-    status = ctx.service.report_status()
-    decided = len(ctx.service.decisions())
-    review_line = f"{decided}/{len(run.questions)} questions decided in the Review Center"
+    if ctx.service:
+        status = ctx.service.report_status()
+        decided = len(ctx.service.decisions())
+        review_line = (
+            f"{decided}/{len(run.questions)} questions decided in the Review Center "
+            f"({ctx.service.identity.label})"
+        )
+    else:
+        from ..review import ReportStatus
+
+        status = ReportStatus("draft", None, [])
+        review_line = "Enter a reviewer name in the sidebar to open your review workspace"
     counts = run_store.question_status_counts(run)
     items = "".join(
         f"<tr><td>{badge(p.status_label(k)[0], p.status_label(k)[1])}</td><td "

@@ -121,6 +121,8 @@ ROLES = {
     "development": "Development",
     "held_out_official": "Held-out · official (original)",
     "held_out_rerun": "Held-out · re-run after BC-61",
+    "live": "Live Analysis",
+    "live_mock": "Live Analysis · MOCK engine (copied demo result)",
 }
 
 

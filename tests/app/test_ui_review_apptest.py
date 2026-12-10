@@ -8,11 +8,23 @@ import socket
 import pytest
 
 pytest.importorskip("streamlit")
+from s3_ui import (
+    identity,  # noqa: E402
+    run_store,  # noqa: E402
+)
 from s3_ui import review as rv  # noqa: E402
-from s3_ui import run_store  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
 FAKE_KEY = "sk-FAKEtestKEY0123456789abcdefABCDEF"
+ANALYST = identity.SelfEnteredIdentity().current("Analyst A", {})
+
+
+def _svc(run_id, user=ANALYST):
+    return rv.ReviewService(run_store.load_demo(run_id), runtime="382dd147", identity=user)
+
+
+def _scope(run_id, user=ANALYST):
+    return (run_id, "demo", user.user_id)
 
 
 @pytest.fixture(autouse=True)
@@ -49,6 +61,7 @@ def _app(page, run_id, header=True, **state):
     at = AppTest.from_function(_page, args=(page, header), default_timeout=60)
     at.session_state["mode"] = "Cached Demo"
     at.session_state["run"] = run_id
+    state.setdefault("reviewer", "Analyst A")
     for k, v in state.items():
         at.session_state[k] = v
     at.run()
@@ -82,7 +95,7 @@ def test_review_flow_in_the_page():
     _submit(at, "Save decision")
     assert "Notes are required for Reject." in _text(at)
     assert at.radio(key=k + ":choice").value == "reject"
-    assert rv.ReviewStore().decision_history(run_id) == []
+    assert rv.ReviewStore().decision_history(_scope(run_id)) == []
 
     for qid in ("Q_CA_001", "Q_CL_001"):
         at.session_state["focus_q"] = qid
@@ -110,7 +123,7 @@ def test_review_flow_in_the_page():
     text = _text(at)
     assert "was superseded by this change" in text and "Superseded report decisions" not in text
     assert any(e.label.startswith("Superseded report decisions (1)") for e in at.expander)
-    events = [e["event"] for e in rv.AuditLog(run_id, rv.var_dir() / "audit").events()]
+    events = [e["event"] for e in _svc(run_id).audit.events()]
     assert events.count("report.decision_superseded") == 1
     assert "Hash chain verified" in _text(at)
 
@@ -125,7 +138,8 @@ def test_candidate_acknowledgement_is_required_in_the_page():
     assert "candidate evidence was not authorized" in _text(at)
     at.checkbox(key=k + ":ack").check()
     _submit(at, "Save decision")
-    assert rv.ReviewStore().current_decisions(run_id)["Q_NET_001"]["candidates_acknowledged"]
+    current = rv.ReviewStore().current_decisions(_scope(run_id))
+    assert current["Q_NET_001"]["candidates_acknowledged"]
 
 
 def test_sensitive_note_is_refused_in_the_page():
@@ -136,13 +150,13 @@ def test_sensitive_note_is_refused_in_the_page():
     at.text_area(key=k + ":text").input(f"key {FAKE_KEY}")
     _submit(at, "Add note")
     assert "credential, e-mail address or local file path" in _text(at)
-    assert rv.ReviewStore().notes(run_id) == []
+    assert rv.ReviewStore().notes(_scope(run_id)) == []
     assert FAKE_KEY not in _text(at)
 
 
 def test_investigation_and_overview_show_the_human_decision():
     run_id = "VZ-bb9bd377"
-    svc = rv.ReviewService(run_store.load_demo(run_id), runtime="382dd147")
+    svc = _svc(run_id)
     svc.save_decision("Q_NET_001", "reject", "Accounting basis mismatch (BC-61).", "Analyst A")
     at = _app("investigation", run_id, question="Q_NET_001")
     text = _text(at)
@@ -162,9 +176,25 @@ def test_reports_page_downloads_and_history():
         assert other["run_id"] in text
     labels = [b.label for b in at.button]
     assert "Review package (zip)" in labels  # disabled button until a report decision
-    svc = rv.ReviewService(run_store.load_demo(run_id), runtime="382dd147")
+    svc = _svc(run_id)
     for q in svc.run.questions:
         svc.save_decision(q["question_id"], "approve", "", "Analyst A")
     svc.decide_report("approve", "Analyst A", "", True)
     at = _app("reports", run_id)
     assert "Approved" in _text(at) and "UNREVIEWED — no human" not in _text(at)
+
+
+def test_reviewers_have_separate_workspaces_in_the_page():
+    run_id = "VZ-bb9bd377"
+    _svc(run_id).save_decision("Q_NET_001", "reject", "Basis mismatch.", "Analyst A")
+    at = _app("review", run_id, False, reviewer="Analyst B", focus_q="Q_NET_001")
+    assert "Questions decided <b>0/4" in _text(at)
+    assert "<td>Reject</td><td>Analyst A</td>" not in _text(at)
+    at = _app("review", run_id, False, reviewer="analyst  a", focus_q="Q_NET_001")
+    assert "<td>Reject</td><td>Analyst A</td>" in _text(at)  # same workspace: case and spaces fold
+
+
+def test_no_reviewer_name_means_no_review_workspace():
+    at = _app("review", "VZ-bb9bd377", False, reviewer="")
+    assert "Enter your reviewer name in the sidebar" in _text(at)
+    assert not at.radio

@@ -6,13 +6,12 @@ Every engine string placed into HTML goes through esc(); only fixed markup is un
 from __future__ import annotations
 
 import html
-import os
 from dataclasses import dataclass
 
 import streamlit as st
 
+from . import identity, live_runner, review, run_store, runtime_check, theme
 from . import presentation as p
-from . import review, run_store, runtime_check, theme
 
 PAGES: dict = {}  # url_path -> st.Page, filled by streamlit_app.py (for st.switch_page)
 DEMO = "Cached Demo"
@@ -54,10 +53,16 @@ class Context:
     error: str | None = None
 
     service: review.ReviewService | None = None
+    user: identity.Identity | None = None
+    live_status: dict | None = None  # Live mode: the selected run's status
+
+    @property
+    def source(self) -> str:
+        return "live" if self.mode == LIVE else "demo"
 
     @property
     def live_enabled(self) -> bool:
-        return os.environ.get("S3_LIVE_ENABLED") == "1" and self.runtime.ok
+        return runner().cfg.enabled and self.runtime.ok
 
 
 @st.cache_resource(show_spinner=False)
@@ -80,9 +85,66 @@ def _store(path: str) -> review.ReviewStore:
     return review.ReviewStore(run_store.Path(path))
 
 
-def _service(run: run_store.RunView, check: runtime_check.RuntimeCheck) -> review.ReviewService:
+@st.cache_resource(show_spinner=False)
+def _runner(var: str, runtime: str) -> live_runner.LiveRunner:
+    return live_runner.LiveRunner(runtime=runtime)
+
+
+def runner() -> live_runner.LiveRunner:
+    check = _runtime()
+    return _runner(str(review.var_dir()), check.actual or check.expected)
+
+
+def _service(
+    run: run_store.RunView,
+    check: runtime_check.RuntimeCheck,
+    user: identity.Identity | None,
+    source: str = "demo",
+    blocked: str | None = None,
+) -> review.ReviewService | None:
+    if user is None:  # no reviewer workspace until a reviewer is identified
+        return None
     store = _store(str(review.var_dir() / "reviews.sqlite"))
-    return review.ReviewService(run, store, runtime=check.actual or check.expected)
+    return review.ReviewService(
+        run,
+        store,
+        runtime=check.actual or check.expected,
+        source=source,
+        identity=user,
+        blocked=blocked,
+    )
+
+
+def current_user() -> identity.Identity | None:
+    try:
+        headers = dict(st.context.headers)
+    except Exception:  # noqa: BLE001 - no request context (tests)
+        headers = {}
+    return identity.provider().current(st.session_state.get("reviewer"), headers)
+
+
+def _sync_reviewer() -> None:
+    st.session_state.reviewer = st.session_state.reviewer_box
+    st.session_state.pop("_audit_seen", None)
+
+
+def reviewer_input() -> None:
+    """Sidebar: who is reviewing. Each reviewer has a separate review workspace."""
+    with st.sidebar:
+        if identity.provider().name == "self_entered":
+            if "reviewer_box" not in st.session_state:
+                st.session_state.reviewer_box = st.session_state.get("reviewer", "")
+            st.text_input(
+                "Reviewer name",
+                key="reviewer_box",
+                on_change=_sync_reviewer,
+                max_chars=80,
+                help=review.IDENTITY_NOTE,
+            )
+            st.caption("Self-entered, not verified. Each name has its own review workspace.")
+        else:
+            user = current_user()
+            st.caption(f"Signed in: {user.label}" if user else "Not signed in.")
 
 
 def record_once(ctx: Context, event: str, key: str, **details) -> None:
@@ -93,7 +155,7 @@ def record_once(ctx: Context, event: str, key: str, **details) -> None:
     if (ctx.service.run_id, key) in seen:
         return
     seen.add((ctx.service.run_id, key))
-    ctx.service.record(event, actor=st.session_state.get("reviewer"), **details)
+    ctx.service.record(event, actor=ctx.service.identity.display_name, **details)
 
 
 def focus_question(run: run_store.RunView) -> str | None:
@@ -118,9 +180,10 @@ def context() -> Context:
         wanted = params.get("run")
         st.session_state.run = wanted if wanted in run_ids else (run_ids[0] if run_ids else None)
     check = _runtime()
+    user = current_user()
     mode = st.session_state.mode or DEMO  # a cleared segmented control falls back to the demo
     if mode == LIVE:
-        return Context(LIVE, None, None, check)
+        return _live_context(check, user)
     run_id = st.session_state.run
     entry = next((e for e in catalog if e["run_id"] == run_id), None)
     if not entry:
@@ -129,7 +192,7 @@ def context() -> Context:
         run = _demo(run_id, str(run_store.DEMO_DIR), _report_sha(run_id))
     except run_store.RunDataError as exc:
         return Context(DEMO, entry, None, check, error=str(exc))
-    ctx = Context(DEMO, entry, run, check, service=_service(run, check))
+    ctx = Context(DEMO, entry, run, check, service=_service(run, check, user), user=user)
     record_once(
         ctx,
         "run.viewed",
@@ -140,6 +203,52 @@ def context() -> Context:
         report_sha256=run.report_sha256,
     )
     return ctx
+
+
+def _live_context(check: runtime_check.RuntimeCheck, user) -> Context:
+    """Live mode: the selected Live run (var/runs), never Cached Demo data."""
+    live = runner()
+    runs = {r["run_id"]: r for r in live.runs()}
+    wanted = st.session_state.get("live_run") or st.query_params.get("live")
+    if wanted not in runs:
+        wanted = None
+    st.session_state.live_run = wanted
+    if not wanted:
+        return Context(LIVE, None, None, check, user=user)
+    status = live.status(wanted)
+    entry = live_runner.live_entry(status)
+    if status["state"] != "succeeded":
+        return Context(LIVE, entry, None, check, user=user, live_status=status)
+    try:
+        run = run_store.load_run(live_runner.run_folder(wanted) / "output", wanted)
+    except run_store.RunDataError as exc:
+        return Context(LIVE, entry, None, check, error=str(exc), user=user, live_status=status)
+    entry["company"] = run.company
+    ctx = Context(
+        LIVE,
+        entry,
+        run,
+        check,
+        service=_service(run, check, user, "live"),
+        user=user,
+        live_status=status,
+    )
+    record_once(ctx, "run.viewed", "run", source="Live Analysis", engine=status.get("engine"))
+    return ctx
+
+
+def _sync_live_run() -> None:
+    choice = st.session_state.live_pick
+    st.session_state.live_run = None if choice == NEW_RUN else choice
+    if st.session_state.live_run:
+        st.query_params["live"] = st.session_state.live_run
+    else:
+        st.query_params.pop("live", None)
+    st.session_state.pop("question", None)
+    st.session_state.pop("focus_q", None)
+
+
+NEW_RUN = "__new__"
 
 
 def _sync_params() -> None:
@@ -169,6 +278,19 @@ def header(ctx: Context) -> None:
                 key="run",
                 format_func=lambda t: names.get(t, t),
                 on_change=_sync_params,
+            )
+        elif ctx.mode == LIVE:
+            runs = runner().runs()
+            options = [NEW_RUN] + [r["run_id"] for r in runs]
+            labels = {r["run_id"]: live_option_label(r) for r in runs}
+            labels[NEW_RUN] = "New Live analysis\u2026"
+            st.session_state.live_pick = st.session_state.get("live_run") or NEW_RUN
+            st.selectbox(
+                "Live run (ticker \u00b7 started \u00b7 state)",
+                options,
+                key="live_pick",
+                format_func=lambda r: labels.get(r, r),
+                on_change=_sync_live_run,
             )
         else:
             html_block('<div class="s3-muted">Company</div><div>No analysis open</div>')
@@ -205,9 +327,16 @@ def header(ctx: Context) -> None:
         )
 
 
+def live_option_label(status: dict) -> str:
+    mock = " \u00b7 MOCK" if status.get("engine") == "mock" else ""
+    state = live_runner.STATES[status["state"]][0]
+    started = status["started_at"][:16]
+    return f"{status['request']['ticker']} · {started} UTC · {state}{mock}"
+
+
 def review_summary(ctx: Context) -> str:
     if not ctx.service:
-        return "Not started"
+        return "Enter a reviewer name" if not ctx.user else "Not started"
     status = ctx.service.report_status()
     decided = len(ctx.service.decisions())
     return f"{status.label} ({decided}/{len(ctx.run.questions)} decided)"
@@ -224,6 +353,10 @@ def sidebar_status(ctx: Context) -> None:
         st.divider()
         state = "verified" if ctx.runtime.ok else "MISMATCH"
         st.caption(f"Engine runtime {ctx.runtime.expected[:8]}: {state}")
+        cfg = runner().cfg
+        live = "on" if ctx.live_enabled else "off"
+        engine = " (MOCK engine, no API calls)" if cfg.engine == "mock" else ""
+        st.caption(f"Live Analysis: {live}{engine}")
         if p.metadata_is_draft():
             st.caption(
                 "Question rationale and signal labels: draft metadata, pending developer review."
@@ -232,23 +365,32 @@ def sidebar_status(ctx: Context) -> None:
 
 def empty_state(ctx: Context) -> None:
     if ctx.error:
-        st.error(f"The saved result could not be opened: {ctx.error}")
+        st.error(f"The result could not be opened: {ctx.error}")
+        return
+    if ctx.mode == LIVE and ctx.live_status:
+        status = ctx.live_status
+        label, tone = live_runner.STATES[status["state"]]
+        html_block(
+            f'<div class="s3-panel">{layer("Live Analysis", "neutral")}'
+            f"<p>{esc(status['run_id'])} {badge(label, tone)}</p>"
+            f'<p class="s3-muted">{esc(status.get("message") or "")} Open Overview for the run '
+            "status. A run that did not succeed has no report to review and cannot be "
+            "approved.</p></div>"
+        )
         return
     html_block(
         '<div class="s3-panel">'
         + layer("Live Analysis", "neutral")
-        + "<p><b>Live Analysis is not available in this version.</b></p>"
-        f'<p class="s3-muted">{esc(live_disabled_reason(ctx))}</p>'
-        "<p>Open a saved result instead: switch the data source to <b>Cached Demo</b>.</p></div>"
+        + "<p><b>No Live run is open.</b></p>"
+        '<p class="s3-muted">Start one on Overview (Live Analysis panel) or pick a run in the '
+        "header. Cached Demo results are not shown in Live mode.</p></div>"
     )
 
 
 def live_disabled_reason(ctx: Context) -> str:
-    reasons = [
-        "Controlled Live Analysis (budget caps, concurrency lock, SEC rate limiting) is milestone "
-        "M3 "
-        "and is not implemented yet."
-    ]
+    reasons = []
+    if not runner().cfg.enabled:
+        reasons.append("Live Analysis is turned off by the operator (S3_LIVE_ENABLED).")
     if not ctx.runtime.ok:
         reasons.append(ctx.runtime.reason())
     return " ".join(reasons)

@@ -1,7 +1,8 @@
-"""S3 Workbench (Streamlit V1, milestones M1 and M2).
+"""S3 Workbench (Streamlit V1, milestones M1 to M3).
 
 Run from the repository root:  streamlit run app/streamlit_app.py
-Reads saved engine outputs only; it never imports or changes the engine (scripts/, src/).
+Never imports or changes the engine (scripts/, src/). Live Analysis runs the frozen engine as a
+separate process behind a per-run USD hard limit (s3_ui/live_runner.py, s3_ui/live_entry.py).
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from s3_ui.pages import investigation, overview, reports, review  # noqa: E402
 
 st.set_page_config(page_title="S3 Workbench", layout="wide", initial_sidebar_state="expanded")
 shell.inject_css()
+shell.reviewer_input()
 ctx = shell.context()
 shell.header(ctx)
 

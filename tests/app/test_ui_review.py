@@ -42,7 +42,7 @@ def test_new_run_is_draft_and_cannot_be_decided():
     for decision in rv.DECISIONS:
         with pytest.raises(rv.ReviewError):
             svc.decide_report(decision, "Analyst A", "note", True)
-    assert svc.store.report_decisions(svc.run_id) == []
+    assert svc.store.report_decisions(svc.scope) == []
 
 
 @pytest.mark.parametrize(
@@ -61,7 +61,7 @@ def test_question_decision_validation(decision, note, reviewer, ack, expected):
     with pytest.raises(rv.ReviewError) as exc:
         svc.save_decision("Q_NET_001", decision, note, reviewer, ack)
     assert any(expected in p for p in exc.value.problems), exc.value.problems
-    assert svc.store.decision_history(svc.run_id) == []
+    assert svc.store.decision_history(svc.scope) == []
 
 
 def test_approve_needs_every_question_approved_and_the_statement():
@@ -113,7 +113,7 @@ def test_changing_a_question_decision_supersedes_the_report_and_keeps_history():
     status = svc.report_status()
     assert status.state == "in_review" and status.current is None
     assert [r["id"] for r in status.superseded] == [first["id"]]
-    assert len(svc.store.decision_history(svc.run_id, "Q_OCF_001")) == 2
+    assert len(svc.store.decision_history(svc.scope, "Q_OCF_001")) == 2
     assert svc.decisions()["Q_OCF_001"]["decision"] == "reject"
     events = [e["event"] for e in svc.audit.events()]
     assert events[-2:] == ["question.decision_saved", "report.decision_superseded"]
@@ -124,7 +124,7 @@ def test_changing_a_question_decision_supersedes_the_report_and_keeps_history():
     assert svc.report_status().state == "in_review"
     svc.decide_report("approve", "B", "", True)
     assert svc.report_status().state == "approved"
-    assert len(svc.store.report_decisions(svc.run_id)) == 3
+    assert len(svc.store.report_decisions(svc.scope)) == 3
 
 
 def test_decisions_on_a_different_report_version_block_the_gate():
@@ -161,7 +161,7 @@ def test_notes_are_stored_apart_and_validated():
     targets = rv.note_targets(svc.run, "Q_NET_001")
     assert any(t.startswith("candidate:") for t in targets)
     note = svc.add_note("Q_NET_001", "question", "follow_up", "Check the tax note.", "A")
-    assert svc.store.notes(svc.run_id, "Q_NET_001")[0]["id"] == note["id"]
+    assert svc.store.notes(svc.scope, "Q_NET_001")[0]["id"] == note["id"]
     assert svc.audit.events()[-1]["event"] == "note.added"
 
 

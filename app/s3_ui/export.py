@@ -125,10 +125,10 @@ def review_package(service: ReviewService, entry: dict | None = None) -> tuple[s
         "run_id": run.run_id,
         "report_state": status.state,
         "report_decision": status.current,
-        "report_decisions_history": service.store.report_decisions(run.run_id),
+        "report_decisions_history": service.store.report_decisions(service.scope),
         "question_decisions_current": service.decisions(),
-        "question_decisions_history": service.store.decision_history(run.run_id),
-        "notes": service.store.notes(run.run_id),
+        "question_decisions_history": service.store.decision_history(service.scope),
+        "notes": service.store.notes(service.scope),
         "identity": IDENTITY_NOTE,
         "audit_verification": {"ok": ok, "problems": problems},
     }

@@ -1,4 +1,7 @@
-"""Append-only audit trail with a hash chain: var/audit/<run_id>.jsonl.
+"""Append-only, tamper-evident audit trail with a hash chain (JSONL).
+
+Tamper-evident, not tamper-proof: changes are detected, not prevented. Someone who can write both
+the JSONL file and reviews.sqlite can rewrite the chain and its anchor consistently.
 
 Each line is one event: seq, time, run_id, runtime, event, actor, identity_verified, question_id,
 decision, details, prev_hash, hash. hash = sha256 of the canonical JSON of the event without
@@ -51,12 +54,23 @@ class AuditError(RuntimeError):
 
 class AuditLog:
     def __init__(
-        self, run_id: str, directory: Path, runtime: str = "", anchors: Anchors | None = None
+        self,
+        run_id: str,
+        directory: Path,
+        runtime: str = "",
+        anchors: Anchors | None = None,
+        stream: str | None = None,
+        filename: str | None = None,
+        workspace: str | None = None,
+        identity_verified: bool = False,
     ):
         self.run_id = run_id
         self.runtime = runtime
         self.anchors = anchors
-        self.path = Path(directory) / f"{safe_name(run_id)}.jsonl"
+        self.stream = stream or run_id  # anchor key: one hash chain per stream
+        self.workspace = workspace
+        self.identity_verified = identity_verified
+        self.path = Path(directory) / (filename or f"{safe_name(run_id)}.jsonl")
 
     @staticmethod
     def text_digest(field: str, text: str) -> dict:
@@ -97,7 +111,8 @@ class AuditLog:
                 "runtime": self.runtime,
                 "event": event,
                 "actor": actor,
-                "identity_verified": False,
+                "workspace": self.workspace,
+                "identity_verified": self.identity_verified,
                 "question_id": question_id,
                 "decision": decision,
                 "details": details,
@@ -108,7 +123,7 @@ class AuditLog:
             with self.path.open("a", encoding="utf-8", newline="\n") as fh:
                 fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
             if self.anchors:
-                self.anchors.add_anchor(self.run_id, record["seq"], record["hash"])
+                self.anchors.add_anchor(self.stream, record["seq"], record["hash"])
         return record
 
     def verify(self) -> tuple[bool, list[str]]:
@@ -128,7 +143,7 @@ class AuditLog:
             if e.get("run_id") != self.run_id:
                 problems.append(f"Event {i}: belongs to another run.")
             prev = e.get("hash")
-        anchor = self.anchors.last_anchor(self.run_id) if self.anchors else None
+        anchor = self.anchors.last_anchor(self.stream) if self.anchors else None
         if anchor:
             last = events[-1] if events else None
             if not last or last.get("seq") != anchor["seq"] or last.get("hash") != anchor["hash"]:

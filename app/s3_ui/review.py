@@ -7,7 +7,10 @@ Everything a reviewer does is stored apart from the engine output, in var/review
   history.
 - A report decision records the newest question-decision id it was based on. Any later question
   decision makes it superseded (the report returns to In review); the row itself is kept.
-- Reviewer identity is self-entered in V1 and stored with identity_verified = 0.
+- Every row belongs to one source ("demo" or "live") and one reviewer workspace (user_id), so
+  Cached Demo and Live reviews, and different reviewers, never share decisions, notes, report
+  decisions or audit trails.
+- Reviewer identity is self-entered in V1 and stored with identity_verified = 0 (not verified).
 """
 
 from __future__ import annotations
@@ -21,7 +24,8 @@ from pathlib import Path
 
 from . import presentation as p
 from . import sensitive
-from .audit import AuditLog
+from .audit import AuditLog, safe_name
+from .identity import LOCAL, Identity
 from .run_store import APP, RunView
 
 DECISIONS = {
@@ -49,13 +53,18 @@ APPROVAL_STATEMENT = (
     "Approval means a person reviewed this report. It does not mean the system's conclusions are "
     "correct, and it is not a credit decision."
 )
-IDENTITY_NOTE = "Reviewer name is self-entered (identity not verified in V1)."
+IDENTITY_NOTE = (
+    "Reviewer name is self-entered and not verified in V1. Each name has its own review workspace."
+)
+SOURCES = ("demo", "live")
 MAX_TEXT = 4000
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS decisions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'demo',
+    user_id TEXT NOT NULL DEFAULT 'local:default',
     question_id TEXT NOT NULL,
     decision TEXT NOT NULL CHECK (decision IN ('approve', 'reject', 'further_investigation')),
     note TEXT NOT NULL DEFAULT '',
@@ -68,6 +77,8 @@ CREATE TABLE IF NOT EXISTS decisions (
 CREATE TABLE IF NOT EXISTS report_decisions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'demo',
+    user_id TEXT NOT NULL DEFAULT 'local:default',
     decision TEXT NOT NULL CHECK (decision IN ('approve', 'reject', 'further_investigation')),
     note TEXT NOT NULL DEFAULT '',
     reviewer TEXT NOT NULL,
@@ -80,6 +91,8 @@ CREATE TABLE IF NOT EXISTS report_decisions (
 CREATE TABLE IF NOT EXISTS notes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'demo',
+    user_id TEXT NOT NULL DEFAULT 'local:default',
     question_id TEXT NOT NULL,
     target TEXT NOT NULL,
     category TEXT NOT NULL CHECK (category IN ('agree', 'disagree', 'follow_up')),
@@ -130,7 +143,19 @@ class ReviewStore:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self._connect()) as db:
             db.execute("PRAGMA journal_mode=WAL")
-            db.executescript(SCHEMA + APPEND_ONLY)
+            db.executescript(SCHEMA)
+            for table in ("decisions", "report_decisions", "notes"):  # M2 databases
+                cols = {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
+                if "user_id" not in cols:
+                    db.execute(
+                        f"ALTER TABLE {table} ADD COLUMN source TEXT NOT NULL DEFAULT 'demo'"
+                    )
+                    db.execute(
+                        f"ALTER TABLE {table} ADD COLUMN user_id TEXT NOT NULL "
+                        "DEFAULT 'local:default'"
+                    )
+            db.executescript(APPEND_ONLY)
+            db.commit()
 
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.path, timeout=10)
@@ -149,39 +174,41 @@ class ReviewStore:
             row = {"id": cur.lastrowid, **row}
         return row
 
-    # reads
-    def decision_history(self, run_id: str, question_id: str | None = None) -> list[dict]:
+    # reads: every query is scoped to one (run, source, reviewer workspace)
+    SCOPE = "run_id=? AND source=? AND user_id=?"
+
+    def decision_history(self, scope: tuple, question_id: str | None = None) -> list[dict]:
         if question_id:
             return self._rows(
-                "SELECT * FROM decisions WHERE run_id=? AND question_id=? ORDER BY id",
-                (run_id, question_id),
+                f"SELECT * FROM decisions WHERE {self.SCOPE} AND question_id=? ORDER BY id",
+                (*scope, question_id),
             )
-        return self._rows("SELECT * FROM decisions WHERE run_id=? ORDER BY id", (run_id,))
+        return self._rows(f"SELECT * FROM decisions WHERE {self.SCOPE} ORDER BY id", scope)
 
-    def current_decisions(self, run_id: str) -> dict[str, dict]:
+    def current_decisions(self, scope: tuple) -> dict[str, dict]:
         out: dict[str, dict] = {}
-        for row in self.decision_history(run_id):
+        for row in self.decision_history(scope):
             out[row["question_id"]] = row
         return out
 
-    def report_decisions(self, run_id: str) -> list[dict]:
-        return self._rows("SELECT * FROM report_decisions WHERE run_id=? ORDER BY id", (run_id,))
+    def report_decisions(self, scope: tuple) -> list[dict]:
+        return self._rows(f"SELECT * FROM report_decisions WHERE {self.SCOPE} ORDER BY id", scope)
 
-    def notes(self, run_id: str, question_id: str | None = None) -> list[dict]:
+    def notes(self, scope: tuple, question_id: str | None = None) -> list[dict]:
         if question_id:
             return self._rows(
-                "SELECT * FROM notes WHERE run_id=? AND question_id=? ORDER BY id",
-                (run_id, question_id),
+                f"SELECT * FROM notes WHERE {self.SCOPE} AND question_id=? ORDER BY id",
+                (*scope, question_id),
             )
-        return self._rows("SELECT * FROM notes WHERE run_id=? ORDER BY id", (run_id,))
+        return self._rows(f"SELECT * FROM notes WHERE {self.SCOPE} ORDER BY id", scope)
 
-    def last_decision_id(self, run_id: str) -> int:
-        rows = self._rows("SELECT MAX(id) AS m FROM decisions WHERE run_id=?", (run_id,))
+    def last_decision_id(self, scope: tuple) -> int:
+        rows = self._rows(f"SELECT MAX(id) AS m FROM decisions WHERE {self.SCOPE}", scope)
         return rows[0]["m"] or 0
 
-    def last_anchor(self, run_id: str) -> dict | None:
+    def last_anchor(self, stream: str) -> dict | None:
         rows = self._rows(
-            "SELECT * FROM audit_anchors WHERE run_id=? ORDER BY id DESC LIMIT 1", (run_id,)
+            "SELECT * FROM audit_anchors WHERE run_id=? ORDER BY id DESC LIMIT 1", (stream,)
         )
         return rows[0] if rows else None
 
@@ -277,12 +304,28 @@ class ReviewService:
         store: ReviewStore | None = None,
         audit: AuditLog | None = None,
         runtime: str = "",
+        source: str = "demo",
+        identity: Identity | None = None,
+        blocked: str | None = None,
     ):
+        if source not in SOURCES:
+            raise ValueError(f"Unknown source {source!r}")
         self.run = run
         self.run_id = run.run_id
+        self.source = source
+        self.identity = identity or LOCAL
+        self.blocked = blocked  # e.g. a failed Live run: it can be reviewed, never approved
+        self.scope = (self.run_id, source, self.identity.user_id)
         self.store = store or ReviewStore()
         self.audit = audit or AuditLog(
-            self.run_id, var_dir() / "audit", runtime=runtime, anchors=self.store
+            self.run_id,
+            var_dir() / "audit" / source / safe_name(self.run_id),
+            runtime=runtime,
+            anchors=self.store,
+            stream=f"{source}/{self.run_id}/{self.identity.key}",
+            filename=f"{self.identity.key}.jsonl",
+            workspace=self.identity.key,
+            identity_verified=self.identity.verified,
         )
 
     # state
@@ -290,11 +333,11 @@ class ReviewService:
         return [q["question_id"] for q in self.run.questions]
 
     def decisions(self) -> dict[str, dict]:
-        return self.store.current_decisions(self.run_id)
+        return self.store.current_decisions(self.scope)
 
     def report_status(self) -> ReportStatus:
-        history = self.store.report_decisions(self.run_id)
-        last_decision = self.store.last_decision_id(self.run_id)
+        history = self.store.report_decisions(self.scope)
+        last_decision = self.store.last_decision_id(self.scope)
         current = history[-1] if history else None
         if current and current["based_on_decision_id"] < last_decision:
             current = None
@@ -389,11 +432,13 @@ class ReviewService:
         row = self.store.add_decision(
             {
                 "run_id": self.run_id,
+                "source": self.source,
+                "user_id": self.identity.user_id,
                 "question_id": question_id,
                 "decision": decision,
                 "note": note,
                 "reviewer": reviewer,
-                "identity_verified": 0,
+                "identity_verified": int(self.identity.verified),
                 "candidates_acknowledged": int(bool(candidates_acknowledged)),
                 "report_sha256": self.run.report_sha256,
                 "created_at": now(),
@@ -445,12 +490,14 @@ class ReviewService:
         row = self.store.add_note(
             {
                 "run_id": self.run_id,
+                "source": self.source,
+                "user_id": self.identity.user_id,
                 "question_id": question_id,
                 "target": target,
                 "category": category,
                 "text": text,
                 "reviewer": reviewer,
-                "identity_verified": 0,
+                "identity_verified": int(self.identity.verified),
                 "report_sha256": self.run.report_sha256,
                 "created_at": now(),
             }
@@ -489,12 +536,14 @@ class ReviewService:
         row = self.store.add_report_decision(
             {
                 "run_id": self.run_id,
+                "source": self.source,
+                "user_id": self.identity.user_id,
                 "decision": decision,
                 "note": note,
                 "reviewer": reviewer,
-                "identity_verified": 0,
+                "identity_verified": int(self.identity.verified),
                 "statement_confirmed": int(bool(statement_confirmed)),
-                "based_on_decision_id": self.store.last_decision_id(self.run_id),
+                "based_on_decision_id": self.store.last_decision_id(self.scope),
                 "report_sha256": self.run.report_sha256,
                 "created_at": now(),
             }

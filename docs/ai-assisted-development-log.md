@@ -1915,3 +1915,17 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 瀏覽器中未實際點擊下載按鈕。
 
 未經獨立覆核，API 0 次。M2 完成後停止，等待核准再進入 M3。[M2 結果](S3-simplified-mvp/productization/M2-RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者核准 M2 功能並要求進入 M3（metadata 仍待獨立確認）。Claude 依 9 項要求實作受控 Live Analysis，結果為離線達成：
+- Live 以獨立程序執行凍結的 one-click 引擎，沿用引擎自己的支出閘門，每次硬性上限 USD 0.20；預估成本（USD 0.001–0.087，只供參考）與硬性上限在介面上分開顯示。
+- 執行前檢查：Live 開關、runtime、操作員存取碼、同時只能一個執行、10 分鐘內不可重複送出、每日預算。
+- 狀態：執行中、成功、失敗、逾時（停止整個程序樹）、因預算停止、中斷。
+- Cached Demo 與 Live 的結果、執行紀錄與覆核資料分開；覆核資料以覆核者工作區隔離；Azure Easy Auth 只保留介面。
+- MOCK 引擎通過真實的支出閘門並封鎖網路，API 0 次。
+- 補上 M2 的實際瀏覽器下載測試（Playwright 與 Edge）。
+- 新增 Windows／Linux CI workflow。
+- Audit Trail 一律稱為 tamper-evident；自填名稱標示為未驗證。
+
+完整測試 461 項通過（核心 340、app 121），0 略過；ruff、demo-data、fingerprint（`382dd147`）都通過；`scripts/`、`src/`、`pyproject.toml` 與實驗紀錄無差異。保存 10 張 M3 實際畫面。
+
+部分達成：Linux CI 未實際執行（沒有 remote 或 WSL），Azure 介面未驗證，真正的 Live（付費 API）未執行。未經獨立覆核。M3 完成後停止，等待核准再進入 M4。[M3 結果](S3-simplified-mvp/productization/M3-RESULTS.zh-TW.md)

@@ -154,7 +154,7 @@ Notes 原文不進 Audit Trail，只記長度與 SHA-256。
 - AppTest 無法在重新執行時序列化單選的 `segmented_control`（Streamlit 1.45.1 測試工具的限制），所以互動式 AppTest 不畫頁首。頁首由其他 AppTest 與瀏覽器截圖驗證。
 - 瀏覽器中的下載按鈕沒有實際點擊。下載事件的寫入與檔案內容由單元測試驗證，但「點擊後產生事件」只在程式層面確認。
 - 覆核者身分是自填的，V1 不驗證身分（方案決定 4）。Azure 部署時改用 Entra ID。
-- `var/reviews.sqlite` 與 Audit 檔案的防竄改只能偵測，不能防止有檔案權限的人同時改寫 JSONL 與 SQLite。真正的不可否認性需要外部存放或簽章，屬於部署階段的工作。
+- Audit Trail 是 tamper-evident（可偵測竄改），不是 tamper-proof（防止竄改）：`var/reviews.sqlite` 與 Audit 檔案的變更只能偵測，不能防止有檔案權限的人同時改寫 JSONL 與 SQLite。真正的不可否認性需要外部存放或簽章，屬於部署階段的工作。
 - 頁面流程只在單一使用者下測試；多人同時覆核同一份報告的情境未測試。寫入有鎖，SQLite 使用 WAL。
 - 財務內容的正確性仍以既有 Benchmark 與人工覆核為準，畫面能開啟不代表內容正確。
 

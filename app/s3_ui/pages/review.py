@@ -54,13 +54,19 @@ def _show_flash() -> None:
             html_block(f'<div class="s3-warning-bar" role="status">{esc(text)}</div>')
 
 
-def _sync_reviewer() -> None:
-    st.session_state.reviewer = st.session_state.reviewer_box
-
-
 def _sync_focus() -> None:
     st.session_state.focus_q = st.session_state.review_q
     st.query_params["q"] = st.session_state.review_q
+
+
+def need_reviewer() -> None:
+    html_block(
+        '<div class="s3-panel"><p><b>Enter your reviewer name in the sidebar</b> to open your '
+        "review workspace.</p>"
+        f'<p class="s3-muted">{esc(rv.IDENTITY_NOTE)} Decisions, notes and the audit trail are '
+        "kept per reviewer; one reviewer does not see or change another reviewer's review.</p>"
+        "</div>"
+    )
 
 
 def render(ctx: Context) -> None:
@@ -68,8 +74,11 @@ def render(ctx: Context) -> None:
         "Review Center",
         "Human decisions on each question and on the report. The saved AI result is never changed.",
     )
-    if not ctx.run or not ctx.service:
+    if not ctx.run:
         empty_state(ctx)
+        return
+    if not ctx.service:
+        need_reviewer()
         return
     svc, run = ctx.service, ctx.run
     if not run.questions:
@@ -78,15 +87,6 @@ def render(ctx: Context) -> None:
     record_once(ctx, "review_center.viewed", "review_center")
     _show_flash()
     _status_strip(svc)
-    if "reviewer_box" not in st.session_state:
-        st.session_state.reviewer_box = st.session_state.get("reviewer", "")
-    st.text_input(
-        "Reviewer name (self-entered, not verified)",
-        key="reviewer_box",
-        on_change=_sync_reviewer,
-        max_chars=80,
-        help=rv.IDENTITY_NOTE,
-    )
     _queue(svc)
     st.divider()
     qid = focus_question(run)
@@ -128,14 +128,18 @@ def _status_strip(svc: rv.ReviewService) -> None:
         f'<span class="s3-field">Questions decided <b>{len(decided)}/'
         f"{len(svc.run.questions)}</b></span>"
         f'<span class="s3-field">Audit trail '
-        f"{badge('Verified', 'success') if ok else badge('Verification failed', 'error')}</span>"
-        f'<span class="s3-field s3-muted">{esc(rv.IDENTITY_NOTE)}</span></div>'
+        f"{badge('Chain intact', 'success') if ok else badge('Tampering detected', 'error')}</span>"
+        f'<span class="s3-field">Workspace <b>{esc(svc.identity.label)}</b></span>'
+        f'<span class="s3-field">Source <b>{esc(svc.source)}</b></span>'
+        "</div>"
     )
+    if svc.blocked:
+        html_block(f'<div class="s3-warning-bar" role="note">{esc(svc.blocked)}</div>')
 
 
 def _queue(svc: rv.ReviewService) -> None:
     decisions = svc.decisions()
-    notes = svc.store.notes(svc.run_id)
+    notes = svc.store.notes(svc.scope)
     rows = []
     for q in svc.run.questions:
         qid = q["question_id"]
@@ -198,7 +202,7 @@ def _save_decision(svc: rv.ReviewService, qid: str) -> None:
             qid,
             st.session_state.get(k + ":choice"),
             st.session_state.get(k + ":note"),
-            st.session_state.get("reviewer"),
+            svc.identity.display_name,
             bool(st.session_state.get(k + ":ack")),
         )
     except rv.ReviewError as exc:
@@ -262,7 +266,7 @@ def _decision_form(svc: rv.ReviewService, q: dict) -> None:
 
 
 def _history(svc: rv.ReviewService, qid: str) -> None:
-    rows = svc.store.decision_history(svc.run_id, qid)
+    rows = svc.store.decision_history(svc.scope, qid)
     if len(rows) < 2:
         return
     with st.expander(f"Decision history ({len(rows)}; newest is current)"):
@@ -287,7 +291,7 @@ def _add_note(svc: rv.ReviewService, qid: str) -> None:
             st.session_state.get(k + ":target"),
             st.session_state.get(k + ":category"),
             st.session_state.get(k + ":text"),
-            st.session_state.get("reviewer"),
+            svc.identity.display_name,
         )
     except rv.ReviewError as exc:
         _errors()[k] = exc.problems
@@ -321,7 +325,7 @@ def _notes(svc: rv.ReviewService, q: dict) -> None:
         st.form_submit_button("Add note", on_click=_add_note, args=(svc, qid))
     if _errors().get(k):
         alert(_errors()[k])
-    notes = svc.store.notes(svc.run_id, qid)
+    notes = svc.store.notes(svc.scope, qid)
     tones = {"agree": "success", "disagree": "error", "follow_up": "warning"}
     items = "".join(
         '<div class="s3-explanation">'
@@ -339,7 +343,7 @@ def _decide_report(svc: rv.ReviewService) -> None:
     try:
         row = svc.decide_report(
             st.session_state.get(k + ":choice"),
-            st.session_state.get("reviewer"),
+            svc.identity.display_name,
             st.session_state.get(k + ":note"),
             bool(st.session_state.get(k + ":statement")),
         )
@@ -452,9 +456,9 @@ def audit_panel(svc: rv.ReviewService, limit: int = 200) -> None:
     ok, problems = svc.audit.verify()
     events = svc.audit.events()
     head = (
-        badge("Hash chain verified", "success")
+        badge("Hash chain verified: no change detected", "success")
         if ok
-        else badge("Verification failed", "error")
+        else badge("Verification failed: change detected", "error")
         + "".join(f"<div class='s3-no'>{esc(x)}</div>" for x in problems[:5])
     )
     rows = "".join(
@@ -468,9 +472,10 @@ def audit_panel(svc: rv.ReviewService, limit: int = 200) -> None:
     )
     html_block(
         f'<div class="s3-panel">{layer("Audit Trail", "neutral")}'
-        f'<p>{head} <span class="s3-muted">{len(events)} events · append-only '
-        f"<span class='s3-mono'>var/audit/{esc(svc.audit.path.name)}</span> · actor names "
-        "are self-entered</span></p>"
+        f'<p>{head} <span class="s3-muted">{len(events)} events · append-only, '
+        "tamper-evident (changes are detected, not prevented) · "
+        f"<span class='s3-mono'>{esc(svc.source)}/{esc(svc.audit.path.name)}</span> · "
+        f"{esc(svc.identity.label)}</span></p>"
         '<table class="s3-table"><thead><tr><th class="s3-num">Seq</th><th>Time (UTC)</th>'
         "<th>Event</th><th>Question</th><th>Decision</th><th>Actor</th><th>Hash</th></tr></thead>"
         f"<tbody>{rows or '<tr><td colspan=7>No events yet.</td></tr>'}</tbody></table></div>"
