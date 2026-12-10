@@ -1,0 +1,83 @@
+{
+  "scope": {
+    "ticker": "MDLZ",
+    "previous_year": 2024,
+    "current_year": 2025
+  },
+  "questions": [
+    {
+      "question_id": "Q_OPM_001",
+      "question": "How did management explain the change in operating margin during the period?",
+      "signal_ids": [
+        "operating_margin_deterioration"
+      ]
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "question": "How did management explain the change in net margin during the period?",
+      "signal_ids": [
+        "net_margin_deterioration"
+      ]
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_OPI_001",
+      "question": "How did management explain the change in operating income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    }
+  ],
+  "financial_observations": [],
+  "unavailable_signals": [
+    {
+      "signal_id": "low_interest_coverage",
+      "missing": [
+        "2025:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "interest_coverage_deterioration",
+      "missing": [
+        "2024:interest_expense",
+        "2025:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "cash_flow_debt_deterioration",
+      "missing": [
+        "2024:current_long_term_debt",
+        "2024:noncurrent_long_term_debt",
+        "2025:current_long_term_debt",
+        "2025:noncurrent_long_term_debt"
+      ]
+    }
+  ]
+}

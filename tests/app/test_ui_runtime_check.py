@@ -1,0 +1,65 @@
+"""AC1 and AC2: the engine runtime stays 382dd147, and the startup check catches any change."""
+
+import json
+import shutil
+
+from s3_ui import runtime_check
+
+FROZEN = "382dd147be40aea6b12dbafcf078cda55cb877286516a778385f50423bfba366"
+
+
+def test_expected_runtime_is_the_frozen_release():
+    freeze = json.loads((runtime_check.FREEZE_DIR / "freeze.json").read_bytes())
+    assert freeze["status"] == "frozen"
+    assert freeze["runtime_tree_sha256"] == runtime_check.EXPECTED_RUNTIME == FROZEN
+
+
+def test_repository_runtime_matches_freeze():
+    result = runtime_check.check()
+    assert result.ok, result.reason()
+    assert result.actual == FROZEN
+    assert result.files == 71
+
+
+def _copy_runtime(tmp_path):
+    manifest = json.loads((runtime_check.FREEZE_DIR / "candidate-fingerprint.json").read_bytes())
+    for rel in manifest["runtime_sha256"]:
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(runtime_check.ROOT / rel, target)
+    freeze_dir = tmp_path / "freeze"
+    freeze_dir.mkdir()
+    for name in ("freeze.json", "candidate-fingerprint.json"):
+        shutil.copyfile(runtime_check.FREEZE_DIR / name, freeze_dir / name)
+    return sorted(manifest["runtime_sha256"]), freeze_dir
+
+
+def test_copy_with_crlf_line_endings_still_passes(tmp_path):
+    files, freeze_dir = _copy_runtime(tmp_path)
+    path = tmp_path / next(f for f in files if f.endswith(".py"))
+    path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    assert runtime_check.check(tmp_path, freeze_dir).ok
+
+
+def test_tampered_runtime_file_fails(tmp_path):
+    files, freeze_dir = _copy_runtime(tmp_path)
+    victim = "scripts/run_s3_one_click.py"
+    assert victim in files
+    with open(tmp_path / victim, "ab") as handle:
+        handle.write(b"\n# tampered\n")
+    result = runtime_check.check(tmp_path, freeze_dir)
+    assert not result.ok
+    assert result.mismatched == [victim]
+    assert "changed" in result.reason()
+
+
+def test_missing_runtime_file_fails(tmp_path):
+    files, freeze_dir = _copy_runtime(tmp_path)
+    (tmp_path / files[0]).unlink()
+    result = runtime_check.check(tmp_path, freeze_dir)
+    assert not result.ok and result.missing == [files[0]]
+
+
+def test_unreadable_freeze_record_fails(tmp_path):
+    result = runtime_check.check(tmp_path, tmp_path / "nowhere")
+    assert not result.ok and result.error

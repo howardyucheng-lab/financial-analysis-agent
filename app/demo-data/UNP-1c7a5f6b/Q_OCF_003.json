@@ -1,0 +1,401 @@
+{
+  "target_financial_scope": "consolidated",
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r004",
+            "0000100885-26-000037-t0042-r006",
+            "0000100885-26-000037-t0042-r007",
+            "0000100885-26-000037-t0042-r008",
+            "0000100885-26-000037-t0042-r010",
+            "0000100885-26-000037-t0042-r011",
+            "0000100885-26-000037-t0042-r012",
+            "0000100885-26-000037-t0042-r013",
+            "0000100885-26-000037-t0042-r014",
+            "0000100885-26-000037-t0042-r015"
+          ],
+          "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r004",
+            "0000100885-26-000037-t0042-r006",
+            "0000100885-26-000037-t0042-r007",
+            "0000100885-26-000037-t0042-r008",
+            "0000100885-26-000037-t0042-r010",
+            "0000100885-26-000037-t0042-r011",
+            "0000100885-26-000037-t0042-r012",
+            "0000100885-26-000037-t0042-r013",
+            "0000100885-26-000037-t0042-r014",
+            "0000100885-26-000037-t0042-r015"
+          ],
+          "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "financial_metrics": [
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r004",
+      "label": "Net income",
+      "value": "7138000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r004"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r006",
+      "label": "Depreciation",
+      "value": "2465000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r006"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r007",
+      "label": "Deferred and other income taxes",
+      "value": "241000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r007"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r008",
+      "label": "Other operating activities, net",
+      "value": "-193000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r008"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r010",
+      "label": "Accounts receivable, net",
+      "value": "34000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r010"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r011",
+      "label": "Materials and supplies",
+      "value": "-18000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r011"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r012",
+      "label": "Other current assets",
+      "value": "25000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r012"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r013",
+      "label": "Accounts payable and other current liabilities",
+      "value": "-196000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r013"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r014",
+      "label": "Income and other taxes",
+      "value": "-206000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r014"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000100885-26-000037-t0042-r015",
+      "label": "Cash provided by operating activities",
+      "value": "9290000000",
+      "unit": "USD",
+      "period": "2025-12-31",
+      "period_start": "2025-01-01",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000100885-26-000037-t0042-r015"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "0000100885-26-000037-t0042-r004",
+      "text": "Net income: 7138000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r006",
+      "text": "Depreciation: 2465000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r007",
+      "text": "Deferred and other income taxes: 241000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r008",
+      "text": "Other operating activities, net: -193000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r010",
+      "text": "Accounts receivable, net: 34000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r011",
+      "text": "Materials and supplies: -18000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r012",
+      "text": "Other current assets: 25000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r013",
+      "text": "Accounts payable and other current liabilities: -196000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r014",
+      "text": "Income and other taxes: -206000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221"
+    },
+    {
+      "id": "0000100885-26-000037-t0042-r015",
+      "text": "Cash provided by operating activities: 9290000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+    }
+  ],
+  "claims": [],
+  "information_gaps": [],
+  "reconciliation": {
+    "status": "verified",
+    "statement": "Consolidated statement of cash flows",
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "rows": [
+      {
+        "label": "Net income",
+        "concept": "us-gaap:NetIncomeLoss",
+        "value": "7138000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r004",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197"
+      },
+      {
+        "label": "Depreciation",
+        "concept": "us-gaap:Depreciation",
+        "value": "2465000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r006",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200"
+      },
+      {
+        "label": "Deferred and other income taxes",
+        "concept": "us-gaap:DeferredIncomeTaxesAndTaxCredits",
+        "value": "241000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r007",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203"
+      },
+      {
+        "label": "Other operating activities, net",
+        "concept": "us-gaap:IncreaseDecreaseInOtherOperatingCapitalNet",
+        "value": "-193000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r008",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206"
+      },
+      {
+        "label": "Accounts receivable, net",
+        "concept": "us-gaap:IncreaseDecreaseInAccountsReceivable",
+        "value": "34000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r010",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209"
+      },
+      {
+        "label": "Materials and supplies",
+        "concept": "us-gaap:IncreaseDecreaseInMaterialsAndSupplies",
+        "value": "-18000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r011",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212"
+      },
+      {
+        "label": "Other current assets",
+        "concept": "us-gaap:IncreaseDecreaseInOtherCurrentAssets",
+        "value": "25000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r012",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215"
+      },
+      {
+        "label": "Accounts payable and other current liabilities",
+        "concept": "us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities",
+        "value": "-196000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r013",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218"
+      },
+      {
+        "label": "Income and other taxes",
+        "concept": "us-gaap:IncreaseDecreaseInAccruedTaxesPayable",
+        "value": "-206000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r014",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221"
+      },
+      {
+        "label": "Cash provided by operating activities",
+        "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "value": "9290000000",
+        "unit": "USD",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "context_id": "c-1",
+        "evidence_id": "0000100885-26-000037-t0042-r015",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+      }
+    ],
+    "start_concept": {
+      "expected": "us-gaap:ProfitLoss",
+      "used": "us-gaap:NetIncomeLoss",
+      "fallback_reason": "Cash flow statement has no ProfitLoss and no noncontrolling-interest fact."
+    },
+    "sum_usd": "9290000000",
+    "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+  },
+  "status": "completed"
+}

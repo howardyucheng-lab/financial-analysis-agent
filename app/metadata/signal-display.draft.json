@@ -1,0 +1,129 @@
+{
+  "version": "signal-display-draft-1",
+  "status": "draft_pending_developer_review",
+  "scope": "How the UI labels and charts the 13 screening signals. Mirrors the definitions in src/financial_analysis_agent/tools/signal_details.py and cash_flow_details.py.",
+  "rules": [
+    "Values, thresholds, operators and status are read from each run's screening.json at display time; none are stored here.",
+    "The UI never recomputes a signal or re-decides its status. It only formats the engine's values.",
+    "A value that is null in screening.json is shown as 'Not available' with the signal's missing list.",
+    "Wording describes a screening rule being met, never a confirmed financial risk."
+  ],
+  "units": {
+    "fraction_pct": "value x 100, shown as %",
+    "pp": "value x 100, shown as percentage points",
+    "ratio_x": "shown as x (times)",
+    "rel_pct": "value x 100, shown as % change",
+    "usd": "value / 1,000,000, shown as USD million"
+  },
+  "rule_units": {
+    "margin_change": "pp",
+    "ratio": "ratio_x",
+    "ratio_change": "ratio_x",
+    "growth_rate_gap": "pp",
+    "relative_change": "rel_pct"
+  },
+  "operators": {
+    "lt": "below",
+    "lte": "at or below",
+    "gte": "at or above",
+    "directional": "direction test"
+  },
+  "signals": {
+    "operating_margin_deterioration": {
+      "label": "Operating margin deterioration",
+      "formula": "Operating income / revenue, each year; change = current - prior",
+      "chart": "two_period",
+      "fields": {"previous": ["previous_margin", "fraction_pct"], "current": ["current_margin", "fraction_pct"], "change": ["margin_change", "pp"]},
+      "metric": "Operating margin"
+    },
+    "net_margin_deterioration": {
+      "label": "Net margin deterioration",
+      "formula": "Net income / revenue, each year; change = current - prior",
+      "chart": "two_period",
+      "fields": {"previous": ["previous_margin", "fraction_pct"], "current": ["current_margin", "fraction_pct"], "change": ["margin_change", "pp"]},
+      "metric": "Net margin"
+    },
+    "revenue_profit_divergence": {
+      "label": "Revenue-profit divergence",
+      "formula": "Revenue rises while operating income or net income falls",
+      "chart": "directional_pairs",
+      "pairs": [
+        ["Revenue", "previous_revenue", "current_revenue", "usd"],
+        ["Operating income", "previous_operating_income", "current_operating_income", "usd"],
+        ["Net income", "previous_net_income", "current_net_income", "usd"]
+      ]
+    },
+    "weak_cash_conversion": {
+      "label": "Weak cash conversion",
+      "formula": "Operating cash flow / net income, target year",
+      "chart": "current_vs_threshold",
+      "fields": {"current": ["current_ratio", "ratio_x"]},
+      "metric": "Cash conversion (OCF / NI)"
+    },
+    "cash_conversion_deterioration": {
+      "label": "Cash conversion deterioration",
+      "formula": "Operating cash flow / net income, each year; change = current - prior",
+      "chart": "two_period",
+      "fields": {"previous": ["previous_ratio", "ratio_x"], "current": ["current_ratio", "ratio_x"], "change": ["ratio_change", "ratio_x"]},
+      "metric": "Cash conversion (OCF / NI)"
+    },
+    "income_cash_flow_divergence": {
+      "label": "Income-cash flow divergence",
+      "formula": "Net income rises while operating cash flow falls",
+      "chart": "directional_pairs",
+      "pairs": [
+        ["Net income", "previous_income", "current_income", "usd"],
+        ["Operating cash flow", "previous_cash", "current_cash", "usd"]
+      ]
+    },
+    "receivables_outgrow_revenue": {
+      "label": "Receivables outgrow revenue",
+      "formula": "Receivables growth - revenue growth",
+      "chart": "growth_comparison",
+      "fields": {"a": ["balance_growth", "rel_pct", "Receivables growth"], "b": ["revenue_growth", "rel_pct", "Revenue growth"], "change": ["growth_gap", "pp"]},
+      "metric": "Growth gap"
+    },
+    "inventory_outgrows_revenue": {
+      "label": "Inventory outgrows revenue",
+      "formula": "Inventory growth - revenue growth",
+      "chart": "growth_comparison",
+      "fields": {"a": ["balance_growth", "rel_pct", "Inventory growth"], "b": ["revenue_growth", "rel_pct", "Revenue growth"], "change": ["growth_gap", "pp"]},
+      "metric": "Growth gap"
+    },
+    "low_current_ratio": {
+      "label": "Low current ratio",
+      "formula": "Current assets / current liabilities, target year",
+      "chart": "current_vs_threshold",
+      "fields": {"current": ["current_ratio", "ratio_x"]},
+      "metric": "Current ratio"
+    },
+    "current_ratio_deterioration": {
+      "label": "Current ratio deterioration",
+      "formula": "Current assets / current liabilities, each year; change = current - prior",
+      "chart": "two_period",
+      "fields": {"previous": ["previous_ratio", "ratio_x"], "current": ["current_ratio", "ratio_x"], "change": ["ratio_change", "ratio_x"]},
+      "metric": "Current ratio"
+    },
+    "low_interest_coverage": {
+      "label": "Low interest coverage",
+      "formula": "Operating income / interest expense, target year",
+      "chart": "current_vs_threshold",
+      "fields": {"current": ["current_ratio", "ratio_x"]},
+      "metric": "Interest coverage"
+    },
+    "interest_coverage_deterioration": {
+      "label": "Interest coverage deterioration",
+      "formula": "Operating income / interest expense, each year; relative change = (current - prior) / prior",
+      "chart": "two_period",
+      "fields": {"previous": ["previous_ratio", "ratio_x"], "current": ["current_ratio", "ratio_x"], "change": ["relative_change", "rel_pct"]},
+      "metric": "Interest coverage"
+    },
+    "cash_flow_debt_deterioration": {
+      "label": "Cash flow to debt deterioration",
+      "formula": "Operating cash flow / (current + noncurrent long-term debt), each year; relative change = (current - prior) / prior",
+      "chart": "two_period",
+      "fields": {"previous": ["previous_ratio", "ratio_x"], "current": ["current_ratio", "ratio_x"], "change": ["relative_change", "rel_pct"]},
+      "metric": "Cash flow to debt"
+    }
+  }
+}

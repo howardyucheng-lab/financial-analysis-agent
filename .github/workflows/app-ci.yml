@@ -1,0 +1,59 @@
+name: Workbench CI
+
+# S3 Workbench (app/) on Windows and Linux. Offline: no API key, no paid API call.
+# Live Analysis is tested with the MOCK engine only.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  workbench:
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-24.04 pinned: ubuntu-latest became 26.04, which the pinned Playwright does not support.
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r app/requirements-app-dev.txt ruff==0.17.4
+          python -m pip install -e . --no-deps
+
+      - name: Install the browser for the download test (Linux)
+        if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Runtime fingerprint unchanged
+        run: python docs/S3-simplified-mvp/experiments/s3-components-refactor/fingerprint.py --check
+
+      # build_demo_data.py --check needs the git-ignored engine outputs (local only); in CI the
+      # packaged data is verified against the V1.0 application freeze record instead.
+      - name: Application files and Cached Demo data match the V1.0 freeze
+        run: python docs/S3-simplified-mvp/release-app-v1/app_freeze.py --check
+
+      - name: Lint (Workbench)
+        run: |
+          python -m ruff check app tests/app
+          python -m ruff format --check app tests/app
+
+      - name: Test (core and Workbench)
+        run: python -m pytest -q -p no:cacheprovider

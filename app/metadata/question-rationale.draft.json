@@ -1,0 +1,103 @@
+{
+  "version": "question-rationale-draft-1",
+  "status": "draft_pending_developer_review",
+  "scope": "UI-layer display metadata for the 15 questions the S3 engine can run (the 14 IDs accepted by --questions plus Q_OCF_003). Q_INV_002 and Q_OCF_002 are conditional-only in the question bank and never auto-selected, so they are not covered.",
+  "rules": [
+    "Generic financial-analysis rationale only: no company names, figures, thresholds or signal mappings.",
+    "States why the question is asked and what to confirm from the filing; never anticipates the answer.",
+    "Signal-to-question links come from each run's selection.json signal_ids at display time, not from this file.",
+    "Not sent to any model; does not change the question bank, prompts, retrieval or evidence authorization."
+  ],
+  "questions": {
+    "Q_REV_001": {
+      "title": "Revenue change",
+      "lens": "Growth and earnings quality",
+      "why": "Revenue is the base for margin, working-capital and cash-flow analysis. When revenue moves differently from profit, receivables or inventory, knowing what drove it (volume, price, mix, currency, acquisitions or divestitures) shows whether the reported level reflects the ongoing business.",
+      "objective": "Identify the drivers and offsets management discloses for the change in consolidated revenue between the two fiscal years."
+    },
+    "Q_INV_001": {
+      "title": "Inventory balance change",
+      "lens": "Working capital",
+      "why": "Inventory growing faster than sales ties up cash and can reflect a planned build, slower demand or exposure to obsolescence. The reason determines whether the build matters for liquidity, valuation or neither.",
+      "objective": "Find management's stated reasons for the change in total period-end inventory, for the same period and consolidated scope."
+    },
+    "Q_AR_001": {
+      "title": "Receivables change",
+      "lens": "Working capital and revenue quality",
+      "why": "Receivables rising faster than revenue can come from changes in credit terms, customer mix, timing of sales or slower collection. Each affects cash conversion and how much of reported revenue has turned into cash.",
+      "objective": "Identify management's explanation of the change in period-end accounts receivable."
+    },
+    "Q_OCF_001": {
+      "title": "Operating cash flow change",
+      "lens": "Cash generation and debt service",
+      "why": "Operating cash flow shows whether earnings turn into cash and what is available to service debt. Before relying on reported profit, the drivers of a change in operating cash flow (working capital, timing items or one-off payments) need to be understood.",
+      "objective": "Identify management's stated drivers and offsets for the change in operating cash flow."
+    },
+    "Q_OCF_003": {
+      "title": "Net income to operating cash flow",
+      "lens": "Earnings quality",
+      "why": "The reconciliation from net income to operating cash flow shows which non-cash charges and working-capital movements separate accounting profit from cash generation. It is a core check on the quality of earnings.",
+      "objective": "Identify the principal reconciling items between net income and operating cash flow in the target year's cash flow statement."
+    },
+    "Q_OPM_001": {
+      "title": "Operating margin change",
+      "lens": "Profitability",
+      "why": "Operating margin measures how much of each revenue dollar remains after operating costs. A change can come from costs, pricing, mix, one-off charges or other operating factors; separating recurring from non-recurring drivers helps judge the profitability trend.",
+      "objective": "Identify management-disclosed factors explaining the change in consolidated operating margin."
+    },
+    "Q_OPI_001": {
+      "title": "Operating income change",
+      "lens": "Profitability",
+      "why": "Operating income is core business profit before financing and tax, and it is the numerator of interest coverage. When it moves against revenue or against the interest burden, the drivers, and whether they apply to the whole company or only to segments, show what changed in the core business.",
+      "objective": "Identify management's explanation of the consolidated operating income change, distinguishing segment-only drivers."
+    },
+    "Q_NPM_001": {
+      "title": "Net margin change",
+      "lens": "Profitability",
+      "why": "Net margin reflects profitability after all costs, including financing, tax and non-operating items. A change that operating margin does not explain may come from items below operating income.",
+      "objective": "Find evidence that addresses net margin or its inputs (net income and revenue); evidence about operating margin alone is not enough."
+    },
+    "Q_NET_001": {
+      "title": "Net income change",
+      "lens": "Profitability and earnings quality",
+      "why": "Net income underlies many credit and valuation measures. Changes can stem from operating performance, financing costs, tax or non-recurring items, and the accounting basis (for example, attributable to the parent) must match before net income is used further.",
+      "objective": "Identify management's explanation of the net income change on a consistent accounting basis."
+    },
+    "Q_CA_001": {
+      "title": "Current assets components",
+      "lens": "Liquidity",
+      "why": "A low current ratio means short-term obligations are large relative to current assets. The composition of current assets (cash, receivables, inventory and others) shows how readily they can meet obligations due within a year.",
+      "objective": "List the current asset line items and amounts on the consolidated balance sheet at the reporting date."
+    },
+    "Q_CA_002": {
+      "title": "Current assets change",
+      "lens": "Liquidity",
+      "why": "A falling current ratio can come from lower current assets. Knowing which components declined, and why, distinguishes weaker liquidity from cash deliberately used elsewhere.",
+      "objective": "Identify management's explanation of the change in total current assets."
+    },
+    "Q_CL_001": {
+      "title": "Current liabilities components",
+      "lens": "Liquidity",
+      "why": "The counterpart of current assets: the composition of current liabilities (payables, short-term borrowings, current maturities of debt) shows what falls due within a year and how it is funded.",
+      "objective": "List the current liability line items and amounts on the consolidated balance sheet at the reporting date."
+    },
+    "Q_CL_002": {
+      "title": "Current liabilities change",
+      "lens": "Liquidity",
+      "why": "Higher current liabilities, for example debt moving into current maturities or higher payables, can lower the current ratio. The reason matters for refinancing needs and liquidity assessment.",
+      "objective": "Identify management's explanation of the change in total current liabilities."
+    },
+    "Q_INT_001": {
+      "title": "Interest expense change",
+      "lens": "Leverage and debt service",
+      "why": "Interest expense links borrowing levels and rates to profitability. Weaker interest coverage can come from more debt, higher rates or lower operating income; explaining interest expense isolates the financing side.",
+      "objective": "Verify interest expense for both years and identify management's stated drivers of the change."
+    },
+    "Q_DEBT_001": {
+      "title": "Long-term debt change",
+      "lens": "Leverage and debt service",
+      "why": "Changes in long-term debt affect leverage, refinancing needs and the capacity of operating cash flow to service debt. Reconciling issuance and repayments with the change in carrying amount shows whether financing cash flows explain the movement.",
+      "objective": "Verify long-term debt balances including the current portion, identify the year's issuance and repayments, and reconcile them to the change; leave any unexplained difference open."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "scope": {
+    "ticker": "SHW",
+    "previous_year": 2024,
+    "current_year": 2025
+  },
+  "questions": [
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    }
+  ],
+  "financial_observations": [],
+  "unavailable_signals": [
+    {
+      "signal_id": "operating_margin_deterioration",
+      "missing": [
+        "2024:revenue",
+        "2025:revenue",
+        "2024:operating_income",
+        "2025:operating_income"
+      ]
+    },
+    {
+      "signal_id": "net_margin_deterioration",
+      "missing": [
+        "2024:revenue",
+        "2025:revenue",
+        "2024:net_income",
+        "2025:net_income"
+      ]
+    },
+    {
+      "signal_id": "revenue_profit_divergence",
+      "missing": [
+        "2024:revenue",
+        "2025:revenue",
+        "2024:operating_income",
+        "2025:operating_income",
+        "2024:net_income",
+        "2025:net_income"
+      ]
+    },
+    {
+      "signal_id": "weak_cash_conversion",
+      "missing": [
+        "2025:net_income"
+      ]
+    },
+    {
+      "signal_id": "cash_conversion_deterioration",
+      "missing": [
+        "2024:net_income",
+        "2025:net_income"
+      ]
+    },
+    {
+      "signal_id": "income_cash_flow_divergence",
+      "missing": [
+        "2024:net_income",
+        "2025:net_income"
+      ]
+    },
+    {
+      "signal_id": "receivables_outgrow_revenue",
+      "missing": [
+        "2024:revenue",
+        "2025:revenue"
+      ]
+    },
+    {
+      "signal_id": "inventory_outgrows_revenue",
+      "missing": [
+        "2024:revenue",
+        "2025:revenue"
+      ]
+    },
+    {
+      "signal_id": "low_interest_coverage",
+      "missing": [
+        "2025:operating_income",
+        "2025:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "interest_coverage_deterioration",
+      "missing": [
+        "2024:operating_income",
+        "2024:interest_expense",
+        "2025:operating_income",
+        "2025:interest_expense"
+      ]
+    }
+  ]
+}

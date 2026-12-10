@@ -1890,3 +1890,158 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 2026-12-09：專案開發者完成三家 E2E 人工評分，結果為達成：錯誤授權 0，有主張的題目引用全部正確。敘事覆蓋仍是 MVP 限制。Claude 將評分寫入 Scorecard，並追查 UNP Q_OCF_001 的 △，原因是 p0212 被 BC-56 標題清單擋下。Claude 另建立獨立覆核資料包（112 個檔案，附 MANIFEST 雜湊），未呼叫 API。[Scorecard](S3-simplified-mvp/experiments/three-company-bc56-e2e/SCORECARD.zh-TW.md)
 
 2026-12-09：Claude 將人工評分與覆核紀錄補入獨立覆核資料包並重新打包（117 個檔案，MANIFEST 驗證通過）。另外離線診斷 UNP Q_OCF_003 與 MDLZ Q_OPI_001 並提出最小方案，未修改 runtime，API 0 次。結果為達成（診斷），修正未實作。[診斷](S3-simplified-mvp/experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)
+
+2026-12-10：依專案開發者指示「開始 M1」，Claude 在 `feature/web-ui` 實作 Streamlit Workbench 的 M1（Overview、Investigation、Cached Demo、啟動指紋核對、Fluent-inspired 淺色主題）。結果為達成（離線）：AC1–AC5 與設計文件 12.6、12.7、9.4 的自動測試全部通過，新增 53 項測試，不需要 API key；runtime 維持 `382dd147`，`scripts/`、`src/` 無差異。Cached Demo 只打包 UI 讀取的檔案（約 1.6 MB），移除 `settings.json` 的本機路徑。部分達成：截圖只在內建瀏覽器檢視，未保存。未經獨立覆核，API 0 次。[M1 結果](S3-simplified-mvp/productization/M1-RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者條件式核准 M1，並要求先完成 6 項補充確認再做 M2。Claude 依指示進行，結果為達成（離線）：
+- 補充確認：
+  - Cached Demo 改為 7 份可分別選擇的保存結果，加入 SHW、VZ 的原始 Held-out（`bb9bd377`），原始內容不改。
+  - 引用段落改為可離線閱讀全文，SEC 連結保留為第二種方式。
+  - 建立統一環境 `.venv-app`，核心測試與 AppTest 在同一環境執行。
+  - 用 Playwright 驅動本機 Edge，保存 13 張實際 Streamlit 截圖。
+  - 產生 metadata 完整對照表（待確認）。
+  - 整理 8 條敏感資訊規則與測試結果。
+- M2 交付：
+  - Review Center：逐題決策、Reviewer Notes、Report Approval Gate。
+  - SQLite 只能追加的儲存。
+  - 有雜湊鏈與 SQLite 錨點的 Audit Trail。
+  - Reports 與三種下載。
+- AC6–AC10 新增 30 項測試，全部通過；完整測試在統一環境通過。
+- runtime 維持 `382dd147`（`fingerprint.py --check` ok），`scripts/`、`src/`、`pyproject.toml` 與實驗紀錄無差異。
+
+限制：
+- 未在 CI（Linux、Python 3.11）實際執行測試。
+- 互動式 AppTest 不含頁首（Streamlit 測試工具限制）。
+- 瀏覽器中未實際點擊下載按鈕。
+
+未經獨立覆核，API 0 次。M2 完成後停止，等待核准再進入 M3。[M2 結果](S3-simplified-mvp/productization/M2-RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者核准 M2 功能並要求進入 M3（metadata 仍待獨立確認）。Claude 依 9 項要求實作受控 Live Analysis，結果為離線達成：
+- Live 以獨立程序執行凍結的 one-click 引擎，沿用引擎自己的支出閘門，每次硬性上限 USD 0.20；預估成本（USD 0.001–0.087，只供參考）與硬性上限在介面上分開顯示。
+- 執行前檢查：Live 開關、runtime、操作員存取碼、同時只能一個執行、10 分鐘內不可重複送出、每日預算。
+- 狀態：執行中、成功、失敗、逾時（停止整個程序樹）、因預算停止、中斷。
+- Cached Demo 與 Live 的結果、執行紀錄與覆核資料分開；覆核資料以覆核者工作區隔離；Azure Easy Auth 只保留介面。
+- MOCK 引擎通過真實的支出閘門並封鎖網路，API 0 次。
+- 補上 M2 的實際瀏覽器下載測試（Playwright 與 Edge）。
+- 新增 Windows／Linux CI workflow。
+- Audit Trail 一律稱為 tamper-evident；自填名稱標示為未驗證。
+
+完整測試 461 項通過（核心 340、app 121），0 略過；ruff、demo-data、fingerprint（`382dd147`）都通過；`scripts/`、`src/`、`pyproject.toml` 與實驗紀錄無差異。保存 10 張 M3 實際畫面。
+
+部分達成：Linux CI 未實際執行（沒有 remote 或 WSL），Azure 介面未驗證，真正的 Live（付費 API）未執行。未經獨立覆核。M3 完成後停止，等待核准再進入 M4。[M3 結果](S3-simplified-mvp/productization/M3-RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者有條件核准 M3（Linux CI 實測保留為待驗收項目），並核准 M4。Claude 完成推送前準備與 M4 第 1 次執行：
+- 推送準備（尚未推送）：
+  - 掃描全部 Git 歷史 2,156 個 blob，沒有找到任何 `.env` 真實值、真實金鑰或個人 email；提交者只有 Claude 與 Codex 的本機身分。
+  - 異常：42 個歷史實驗紀錄含本機使用者資料夾路徑，屬原始紀錄，不修改，待決策。
+  - `ci.yml` 改為只跑 Python 3.11 核心測試，移除全庫 lint（凍結 runtime 有 6,617 個歷史問題）。本機以 Python 3.11 模擬，核心 340 項通過。
+  - 推送計畫見 [PUSH-PLAN](S3-simplified-mvp/productization/PUSH-PLAN.zh-TW.md)。
+- Metadata 確認表見 [METADATA-CONFIRMATION](S3-simplified-mvp/productization/METADATA-CONFIRMATION.zh-TW.md)，與 JSON 逐字比對一致。
+- M4 第 1 次（ORCL、真實引擎，透過 Workbench 與 Edge 執行）：成功，69 秒，模型請求 0 次，實際成本 USD 0.0000。原因已查證：SEC 最新的是 FY2026 10-K，13 個訊號都沒觸發，所以選出 0 題，不是閘門被繞過。
+- 執行中發現並修正 2 個 Live 顯示錯誤（來源標籤、成本秒數），已加回歸測試；app 測試 121 項通過；fingerprint `382dd147` ok。
+
+結果為部分達成：付費 API 路徑與 Live Review 流程都沒有被驗證到（0 題）。第 2 次執行待專案開發者決定，尚未執行。未經獨立覆核。[M4 結果](S3-simplified-mvp/experiments/m4-live-orcl/RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者核准 M4 第 2 次（SBUX、最新年報、自動選題；維持每次 USD 0.20、總額 USD 0.40），以及 0 題報告核准、`.claude/` 忽略和 `main` 的 CI 修正。Claude 完成以下工作：
+- `main` 提交 `204ea26`：只帶入 `ci.yml` 與 `.gitignore`，沒有合併 Workbench。`feature/web-ui` 也已忽略 `.claude/`。尚未推送。
+- 0 題報告核准：須勾選確認聲明，無法計算的訊號要逐項勾選已知悉，並寫入 audit；畫面與報告分開列出未觸發和無法計算。app 測試 126 項通過。
+- 免費篩選（USD 0）：SBUX FY2026 選出 5 題，其中 3 題是 RAG 題。
+- 付費執行：成功，引擎 44 秒，模型請求 12 次，實際成本 USD 0.01127487。ledger 12 筆以 usage 重算後全部一致，M4 累計 USD 0.01127。
+- Live Review：5 題與報告都已核准，audit hash chain 通過，3 種下載都已驗證。
+- fingerprint `382dd147` ok；`scripts/`、`src/`、`pyproject.toml` 無差異。
+- 歷史年度指定記為後續功能。
+
+結果為達成（真實 API）。觀察：3 題 RAG 題都沒有已授權的說明，屬引擎判斷，本次不處理。OpenAI 實際帳單待專案開發者自行核對。未經獨立覆核。M4 完成，停止，等待 UI/UX Refinement 指示。[M4 結果](S3-simplified-mvp/experiments/m4-live-orcl/RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者要求不必手動輸入 PowerShell 指令。Claude 新增啟動器：
+- `Start S3 Workbench (Live).cmd` 與 `app/tools/start_live.ps1`：第一次啟動時詢問存取碼，只把 SHA-256 存到 `.s3-live-code.sha256`（已加入 git 忽略），之後直接開啟真實引擎的 Live Analysis，網址為 http://localhost:8501。
+- 桌面捷徑「S3 Workbench (Live)」。
+- 已用測試碼和 8599 port 驗證可以啟動（health 200），之後已關閉。
+
+達成（離線啟動驗證，未做付費執行）。
+
+2026-12-10：專案開發者核准 M4，並指示依序完成 UI/UX Refinement Phase 1–3。Claude 完成以下工作：
+- **Phase 1**（`4534b87`）
+  - Evidence Decision Trace：6 個階段，題目層級與證據層級，7 種狀態，內容只讀既有紀錄，不推論、不用 LLM。
+  - Human-supplied Evidence：預留區塊，全部停用。
+  - 歷史年報選擇：最新年報或指定年度，使用既有 graph 入口；真實執行結束後核對公司、年度與 accession。
+- **Phase 2**
+  - 預期：藍色標頭（#0078D4）、更緊湊的版面、題目導覽、分頁式 trace。
+  - 實際：已完成。驗收時發現 2 個版面問題並已修正：壓縮間距後文字蓋到下方元件（專案開發者指出）；兩列圖表的長條擠在一起。
+- **Phase 3**
+  - 完整離線回歸 479 passed；app 139 passed；fingerprint `382dd147` ok；`scripts/`、`src/`、`pyproject.toml` 無差異；demo 資料 up to date。
+  - Edge 瀏覽器驗收（MOCK）：四個頁面都已驗收，Cached Demo 與 M4 真實 SBUX 結果的副本都已檢查。覆核、audit chain 與 3 種下載通過；AI JSON 與保存檔逐位元相同。指定 SBUX FY2025 的 MOCK 執行參數正確。
+
+結果為達成（離線與 MOCK）。指定年度的真實 API 執行未驗證。未呼叫付費 API，未推送，未經獨立覆核。[結果](S3-simplified-mvp/productization/ui-refinement/RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者原則上核准 Direct Answer，並要求先解決一致性問題。Claude 完成以下工作，只改顯示層：
+- 新增 `app/s3_ui/answer.py` 與 `pages/answer_view.py`：每題先給直接回答，以固定模板組成，內容只來自保存結果。數字為引擎原值，原因句為引擎已授權的主張，缺口取自紀錄的要求狀態與原因。引擎狀態不變。
+- VZ Q_CA_001：查證原始輸出，畫面上的 5 列都經過逐列驗證。R1 partial 是因為有 3 列無法驗證，名稱只存在原因文字中。R2 依引擎規則需要 R1 通過才成立，原紀錄只是通用 RAG 文字。畫面已分開列出已驗證的列、無法驗證的列，以及未確認的檢查。
+- MDLZ Q_OPI_001：部分回答的缺口改為逐字引用引擎的 `open_questions`，示意圖原本的錯誤對應已修正。
+- 客觀題（CA、CL、OCF_003）改用財務驗證文字，不再使用 RAG 拒答文字。修正變動題的指標比對錯誤（OPM 誤用營收 YoY、NPM 混入營收）。
+- 全題檢查：保存的 31 題（9 種題目）中，引擎層級不一致 2 題，都是 VZ CA。另 8 種題目沒有保存輸出，只用合成資料測試。
+- 核心問題 C1–C3 已記錄，待核准，未修改。
+- 測試：新增 13 項，修改 1 項既有斷言（刻意的行為變更）。完整回歸 492 passed，app 152 passed。fingerprint `382dd147` ok，`scripts/`、`src/`、`pyproject.toml` 無差異。
+
+結果為部分達成：顯示層一致性已達成，核心的 3 個問題待決策。未呼叫 API，未推送，未經獨立覆核。[結果](S3-simplified-mvp/productization/ui-refinement/direct-answer/RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者指示 V1.0 以 Markdown 作為報告格式（PDF 與報告視覺設計延後），完成後凍結應用範圍並進行發版準備。Claude 完成以下工作：
+- 新增 `app/s3_ui/report_md.py`，`export.markdown_report` 改為三段：
+  - 覆核狀態。
+  - Review edition：與頁面使用同一個 `answer.build()` 的 Direct Answer，加上數字與來源、授權說明、evidence assessment、決定與備註、限制、audit 資訊。
+  - 原始 AI 報告附錄，逐位元不變。
+  - AI JSON 不變；review package 內含同一份報告。
+- 測試：新增 16 項；完整離線回歸 508 passed。
+- 實際瀏覽器（MOCK）：四個頁面、Demo 與 M4 Live 副本的核准與下載都通過，package 內報告與單獨下載的報告只差 audit 事件數。
+- 應用範圍凍結：`9d2ef7cea150`，128 個檔案，凍結於 commit `478f0e3`。核心 `382dd147` ok。受保護路徑相對 M4 無差異。敏感資訊掃描的 3 個命中都是誤報。
+
+結果為達成（離線與 MOCK）。未呼叫 API，未推送、未合併、未建立 tag，未經獨立覆核。[發版準備](S3-simplified-mvp/release-app-v1/RELEASE-PREP.zh-TW.md)
+
+2026-12-10：專案開發者要求把 MSFT、NVDA 加為主要 Cached Demo，付費執行前先做免費篩選。Claude 以 M4 的 `screen_free.py`（凍結引擎，花費上限 1 nanodollar）執行，兩家都是 0 calls、USD 0。
+- MSFT FY2026：觸發 1 項訊號，選出 Q_INV_001、Q_REV_001。
+- NVDA FY2026：觸發 3 項訊號，選出 Q_OPM_001、Q_INV_001、Q_REV_001、Q_CA_002、Q_CL_002。
+- 預估合計 USD 0.07～0.13。
+
+結果為達成（篩選）。付費執行待授權。[篩選紀錄](S3-simplified-mvp/productization/demo-msft-nvda/SCREENING.zh-TW.md)
+
+2026-12-10：專案開發者核准 MSFT、NVDA 付費執行。Claude 透過 `live_entry.py` one-click 執行（凍結核心 382dd147，每次上限 USD 0.20），兩家共 27 次呼叫、USD 0.052964，選題與免費篩選相同。
+- 結果：7 題的 R1 都是 supported、R2 都是 unsupported，沒有 Answered，原樣保存。
+- Cached Demo：MSFT（預設）與 NVDA 排在選單最前面，role 為 `primary_demo`；原本 7 筆內容不變。
+- 驗證：完整離線回歸 512 passed；Edge 實際瀏覽器確認預設、選單順序與 5 個頁面；新增檔案的敏感資訊掃描 0 個命中。
+- 應用凍結重新產生：`e28996c0836c`，153 個檔案，凍結於 commit `c30fc36`。
+
+結果為達成。未推送。[結果](S3-simplified-mvp/productization/demo-msft-nvda/RESULTS.zh-TW.md)
+
+2026-12-10：依專案開發者指示，登記 Post-Freeze Bad Case **BC-64**（XBRL 利息費用 Concept 對照）。MSFT、NVDA 使用 `InterestExpenseNonoperating`，同類案例為 Coca-Cola BC-39。狀態：Open／Deferred to V1.1。
+- 登記位置：`bad-cases.zh-TW.md` 新增「V1.0 凍結後發現」一節，與凍結前的 Bad Case 分開；`07-KNOWN-LIMITATIONS` 新增一行。
+- 只修改文件，未修改程式，未呼叫 API。
+
+結果為達成。
+
+2026-12-10：推送前的 Repository Scope 與 Deployment Inventory，只讀取資料。Claude 以 `git ls-files` 分類 2,123 個已追蹤檔案（約 107 MB）。
+- 確認 `.env`、`.venv*`、`var/`、`*.sqlite`、`live-*/`、`.claude/launch.json` 都已忽略，追蹤數為 0。
+- 補掃 `df4bfe5` 之後的 176 個 blob：沒有 API key 或 SEC User-Agent 的值，只有不屬於秘密的模型名稱。
+- 列出 Docker 所需的約 220 個檔案。
+
+未刪除、移動或改寫任何檔案，未推送。結果為達成。[盤點](S3-simplified-mvp/release-app-v1/REPOSITORY-SCOPE.zh-TW.md)
+
+2026-12-10：專案開發者核准 Repository Scope，並接受 42 個含本機路徑的歷史紀錄維持原樣（僅限 Private Repository）。
+- 所有既有文件維持原本的語言；英文標準化延後到未來的公開 portfolio repository。
+- 保留所有已追蹤檔案與 Git 歷史。
+- 凍結的核心與應用不變；Post-Freeze Bad Case 延後到 V1.1。
+- 取得網址後，依 PUSH-PLAN 推送並驗證 Windows 與 Linux CI；CI 完成後停止，合併 main 前需再取得核准。
+
+目前等待 repository 網址，尚未推送。
+
+2026-12-10：首次推送到 Private Repository，`ci.yml` Linux 通過，`app-ci.yml` 兩個平台在測試前就失敗。
+- Linux：`ubuntu-latest` 已是 26.04，固定的 Playwright 1.55 不支援。
+- Windows：`build_demo_data --check` 需要被 git 忽略的原始輸出。
+
+經專案開發者核准，只修改 `app-ci.yml`：Linux 固定為 `ubuntu-24.04`，Demo 檢查改為 `app_freeze.py --check`。核心與應用不變。
+
+2026-12-10：重新執行 CI（`0b6814e`）。
+- `ci.yml`（Linux）通過。
+- `app-ci.yml`（ubuntu-24.04、windows-latest）通過：runtime fingerprint、應用凍結檢查、lint、pytest 全部成功。
+- 依賴被 git 忽略的保存資料的測試在 CI 上會 skip。Linux 的進度列顯示約 50 個 skip；精確的 passed／skipped 數字因為 GitHub 的 log 檢視器沒有讀到，列為未驗證。
+
+結果為達成（CI 綠燈）。尚未合併 main，等待核准。

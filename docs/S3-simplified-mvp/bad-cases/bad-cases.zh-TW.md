@@ -408,3 +408,37 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **離線驗收**：新增測試涵蓋正向、反向、多指標、主題轉換、指標不明與只否決；126 筆保存紀錄重播只有 `1c7a5f6b` MDLZ Q_REV_001 的 p0349 改變；BC-58 重播不變；完整回歸 299/299。`final-answer-step5` 的 AAPL、CAT 兩筆早期紀錄沒有保存財報，無法重播，列為限制。
 - **E2E（`da2f8ed9`，只跑 MDLZ）**：第 1 次因預留上限設定不足而中止（USD 0.0841，紀錄保留於 `bc62-mdlz-e2e`）；第 2 次完成（USD 0.0874，[結果](../experiments/bc62-mdlz-e2e-attempt2/RESULTS.zh-TW.md)）。Mini 沒有再提出 p0349，所以否決沒有在 E2E 觸發；p0351 對營業利益題仍被授權（正向路徑已在 E2E 確認）。
 - **殘留限制**：Mini 的 `source_basis` 沒有營業利益選項，營收題標為 `net_sales` 時不送 Sol；改由 Python 否決攔下，不修改 schema 與路由。
+
+## V1.0 凍結後發現（Post-Freeze）
+
+本節記錄 V1.0 凍結（核心 runtime `382dd147`，應用範圍 `e28996c0836c`）之後才發現的 Bad Case。本節以上的 BC-24～BC-63 都是凍結前發現的，兩者分開記錄。本節的案例不改變已凍結的程式、Benchmark 或 Golden Case。
+
+### BC-64｜XBRL 利息費用 Concept 對照：MSFT、NVDA 使用 InterestExpenseNonoperating【Post-Freeze｜Open｜Deferred to V1.1】
+
+- **發現**：2026-12-10，MSFT、NVDA 加入 Cached Demo 時的免費篩選（[篩選紀錄](../productization/demo-msft-nvda/SCREENING.zh-TW.md)）。
+- **影響的公司**：
+  - MSFT FY2025、FY2026（10-K `0001193125-26-323660`）。
+  - NVDA FY2025、FY2026（10-K `0001045810-26-000021`）。
+  - 凍結前的同類案例：Coca-Cola（[BC-39](#bc-39財報有利息費用concept-名稱不同使兩個訊號無法計算待人工核可急迫)）。當時只為 Coca-Cola 的兩筆資料做了人工核可，其他公司不會自動沿用。
+- **根本原因**：核心的指標對照把 `interest_expense` 固定對到 `InterestExpense`（`src/financial_analysis_agent/ingestion/sec.py`），沒有處理 `InterestExpenseNonoperating`。`interest_expense` 也沒有設定報表列名稱別名，所以依名稱比對與原表驗證兩道備援都找不到候選。
+- **影響**：
+  - 利息費用數字缺失（`missing: interest_expense`）。
+  - `low_interest_coverage` 和 `interest_coverage_deterioration` 兩項訊號被標為 unavailable。
+- **目前的處理**：維持 unavailable，不以未經驗證的數字代替。這次 MSFT、NVDA 的選題與 Demo 結果維持原樣。
+- **潛在風險**：如果某家公司的利息保障倍數實際上正在惡化，又使用了未對照的 Concept，篩選就會漏掉觸發，該問的題目不會被選出。
+
+**未來解法（V1.1）：受控的 XBRL Concept Mapping 機制**
+
+1. 每個標準化財務指標可以有多個候選 XBRL Concept。
+2. 建立核可過的替代 Concept 與報表列名稱別名。
+3. 逐項驗證候選：會計定義、報導範圍、期間、單位、正負號，以及原始 iXBRL 揭露。
+4. 候選有歧義或互相衝突時，拒絕採用，不自動選一個值。
+5. 之後可考慮加入 LLM 輔助的 Concept 探索，以及人工核可後登記對照的流程。
+
+**未來驗收條件**
+
+- MSFT、NVDA、Coca-Cola 的利息費用都能正確取得並通過驗證。
+- 現有已正確驗證的財務數字維持不變。
+- 能區分利息費用總額（gross）與利息費用淨額（net）。
+- 防止錯誤的 Concept 對照與錯誤觸發。
+- 以凍結基準比較財務事實取得、準確度與篩選結果的差異。

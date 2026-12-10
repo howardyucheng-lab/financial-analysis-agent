@@ -1,0 +1,514 @@
+{
+  "composer_version": 2,
+  "ticker": "MSFT",
+  "filing": {
+    "ticker": "MSFT",
+    "accession": "0001193125-26-323660",
+    "filing_date": "2026-07-29",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2026,
+      "period_end": "2026-06-30",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2026",
+        "DocumentPeriodEndDate": "June 30 , 2026",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-07-01"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2025,
+      "period_end": "2025-06-30",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "June 30 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-07-01"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "期末存貨餘額",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001193125-26-323660-t0027-r015"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001193125-26-323660-t0027-r015:2026-06-30",
+          "label": "Inventories",
+          "value": "1397000000",
+          "period": "2026-06-30",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001193125-26-323660-t0027-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_ee660a31-3bb7-476a-8c3f-18a4f55cd549"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001193125-26-323660-t0027-r015:2025-06-30",
+          "label": "Inventories",
+          "value": "938000000",
+          "period": "2025-06-30",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001193125-26-323660-t0027-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_0ff70f91-0036-4522-b621-73f354d389cb"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001193125-26-323660-t0027-r015:yoy",
+          "label": "Inventories YoY",
+          "value": "48.93390191897654584221748401",
+          "unit": "%",
+          "period": [
+            "2025-06-30",
+            "2026-06-30"
+          ],
+          "evidence_ids": [
+            "0001193125-26-323660-t0027-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_0ff70f91-0036-4522-b621-73f354d389cb",
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_ee660a31-3bb7-476a-8c3f-18a4f55cd549"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001193125-26-323660-live-p0099",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section_path": [
+            "ITEM 1. BUSINESS",
+            "Windows and Devices"
+          ],
+          "quote": "Changes in inventory levels in the OEM channel.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 4,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Changes in inventory levels in the OEM channel.",
+            "limitation": "Mentions inventory levels only at a channel level; does not explain total ending inventory change."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Mentions inventory levels, but not a total ending inventory balance change or its cause.",
+            "limitation": "Channel-specific and not a balance explanation."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001193125-26-323660-live-p0370",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Cash Flows"
+          ],
+          "quote": "Cash used in investing increased $66.9 billion to $139.5 billion for fiscal year 2026, primarily due to a $51.4 billion increase in additions to property and equipment and a $22.2 billion increase in cash used in other investing primarily to facilitate the purchase of components, offset in part by a $4.2 billion decrease in cash used in the acquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets and a $2.4 billion decrease in cash used in net investment purchases, sales, and maturities.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 7,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "partial",
+            "source_quote": "Cash used in investing increased $66.9 billion to $139.5 billion for fiscal year 2026, primarily due to a $51.4 billion increase in additions to property and equipment and a $22.2 billion increase in cash used in other investing primarily to facilitate the purchase of components, offset in part by a $4.2 billion decrease in cash used in the acquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets and a $2.4 billion decrease in cash used in net investment purchases, sales, and maturities.",
+            "limitation": "Explains cash-flow movements, not inventory balance changes."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Cash flow explanation includes cash used to facilitate purchase of components, but it explains operating/investing cash movements rather than inventory balances.",
+            "limitation": "Different measurement from ending inventory."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001193125-26-323660-live-p0099",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section_path": [
+            "ITEM 1. BUSINESS",
+            "Windows and Devices"
+          ],
+          "spans": [
+            "Changes in inventory levels in the OEM channel."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001193125-26-323660-live-p0099",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+              "section_path": [
+                "ITEM 1. BUSINESS",
+                "Windows and Devices"
+              ],
+              "quote": "Changes in inventory levels in the OEM channel.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 4,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Changes in inventory levels in the OEM channel.",
+                "limitation": "Mentions inventory levels only at a channel level; does not explain total ending inventory change."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Mentions inventory levels, but not a total ending inventory balance change or its cause.",
+                "limitation": "Channel-specific and not a balance explanation."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001193125-26-323660-live-p0370",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Cash Flows"
+          ],
+          "spans": [
+            "Cash used in investing increased $66.9 billion to $139.5 billion for fiscal year 2026, primarily due to a $51.4 billion increase in additions to property and equipment and a $22.2 billion increase in cash used in other investing primarily to facilitate the purchase of components, offset in part by a $4.2 billion decrease in cash used in the acquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets and a $2.4 billion decrease in cash used in net investment purchases, sales, and maturities."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001193125-26-323660-live-p0370",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Cash Flows"
+              ],
+              "quote": "Cash used in investing increased $66.9 billion to $139.5 billion for fiscal year 2026, primarily due to a $51.4 billion increase in additions to property and equipment and a $22.2 billion increase in cash used in other investing primarily to facilitate the purchase of components, offset in part by a $4.2 billion decrease in cash used in the acquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets and a $2.4 billion decrease in cash used in net investment purchases, sales, and maturities.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 7,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "partial",
+                "source_quote": "Cash used in investing increased $66.9 billion to $139.5 billion for fiscal year 2026, primarily due to a $51.4 billion increase in additions to property and equipment and a $22.2 billion increase in cash used in other investing primarily to facilitate the purchase of components, offset in part by a $4.2 billion decrease in cash used in the acquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets and a $2.4 billion decrease in cash used in net investment purchases, sales, and maturities.",
+                "limitation": "Explains cash-flow movements, not inventory balance changes."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Cash flow explanation includes cash used to facilitate purchase of components, but it explains operating/investing cash movements rather than inventory balances.",
+                "limitation": "Different measurement from ending inventory."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "No passage directly explains the change in total ending inventory with matching period and scope."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營收",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001193125-26-323660-t0025-r012"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001193125-26-323660-t0025-r012:2026-06-30",
+          "label": "Total revenue",
+          "value": "331839000000",
+          "period": "2026-06-30",
+          "unit": "USD",
+          "period_start": "2025-07-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001193125-26-323660-t0025-r012"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_a62216e4-4826-4209-89af-643bc5c2df10"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001193125-26-323660-t0025-r012:2025-06-30",
+          "label": "Total revenue",
+          "value": "281724000000",
+          "period": "2025-06-30",
+          "unit": "USD",
+          "period_start": "2024-07-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001193125-26-323660-t0025-r012"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_d3febf44-5717-45d3-a565-dab944f2f096"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001193125-26-323660-t0025-r012:yoy",
+          "label": "Total revenue YoY",
+          "value": "17.78868679984665843165651489",
+          "unit": "%",
+          "period": [
+            "2025-06-30",
+            "2026-06-30"
+          ],
+          "evidence_ids": [
+            "0001193125-26-323660-t0025-r012"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_d3febf44-5717-45d3-a565-dab944f2f096",
+            "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm#F_a62216e4-4826-4209-89af-643bc5c2df10"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001193125-26-323660-live-p0323",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Compared with Fiscal Year 2025"
+          ],
+          "quote": "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 10,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business.",
+            "limitation": "Segment-level only; no consolidated revenue change or offset disclosed."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly states a revenue increase and the stated driver.",
+            "limitation": "Only LinkedIn revenue; not consolidated revenue."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0001193125-26-323660-live-p0323",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business.",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Compared with Fiscal Year 2025"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001193125-26-323660-live-p0323",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Compared with Fiscal Year 2025"
+          ],
+          "spans": [
+            "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001193125-26-323660-live-p0323",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2026 Compared with Fiscal Year 2025"
+              ],
+              "quote": "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 10,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business.",
+                "limitation": "Segment-level only; no consolidated revenue change or offset disclosed."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly states a revenue increase and the stated driver.",
+                "limitation": "Only LinkedIn revenue; not consolidated revenue."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001193125-26-323660-live-p0323",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2026 Compared with Fiscal Year 2025"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                10
+              ],
+              "reason": "One passage explains a segment revenue increase with a driver, but the provided passages do not show a consolidated revenue change explanation with material offsets."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    }
+  ]
+}
