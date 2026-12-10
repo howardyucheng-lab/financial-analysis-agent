@@ -2077,3 +2077,7 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 3 個 resource provider 尚未註冊；Container Apps 環境配額顯示 0，原因未確定。
 - NTU tenant 不允許使用者註冊 app，所以存取控制改用 IP 白名單。
 - 已依結果更新計畫 v2。結果為部分達成：配額與 budget 建立仍未確認。
+
+2026-12-11：經專案開發者核准，註冊 Microsoft.App、Microsoft.OperationalInsights、Microsoft.Storage 三個 provider（全部 Registered）。
+- 重新讀取配額：East Asia 和 Japan East 的 ManagedEnvironmentCount 都是 0／1，可以建立 1 個環境。
+- 沒有建立任何資源。結果為達成。
