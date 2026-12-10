@@ -2056,3 +2056,12 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 本機沒有 Docker，`docker build` 尚未執行，列為未驗證。
 
 凍結的核心與應用都沒有變動。結果為部分達成。[Docker 文件](../deploy/DOCKER.zh-TW.md)
+
+2026-12-10：經專案開發者核准，推送 `deploy/docker-v1.0`。GitHub Actions 的 Docker 驗收（ubuntu-24.04）通過：
+- build 成功，image 662 MB，以非 root 使用者執行。
+- 健康檢查變成 healthy。
+- container 內確認凍結核心、9 筆 Demo（預設 MSFT）、四個頁面都正常。
+- image 內沒有秘密或開發用檔案。
+- 刪除 container 後，用同一個 volume 新建，覆核決定與 audit 紀錄都還在。
+
+結果為達成（在 CI 上執行，不是本機）。

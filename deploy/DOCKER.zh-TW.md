@@ -28,12 +28,14 @@
 | 項目 | 結果 |
 | --- | --- |
 | 白名單模擬（依 `.dockerignore` 複製出與 image 相同的 221 個檔案，3.14 MB，在本機 Python 3.13 執行 `container_check.py`） | **通過**：runtime `382dd147` ok（71 個檔案）；catalog 9 筆，預設 MSFT；主頁和 Investigation、Review、Reports 頁都沒有錯誤；排除的路徑都不存在；沒有設定 API key；決定寫入後，另一個程序讀得到，audit chain 驗證通過 |
-| `docker build`、image 大小、container 啟動、HEALTHCHECK、volume 換 container 後資料仍在 | **未驗證**：這台電腦沒有 Docker，也沒有 WSL。`docker.yml` 已準備好，等待授權執行 |
+| Docker 驗收（GitHub Actions `docker.yml` run #1，ubuntu-24.04，commit `38011b8`，耗時 1 分 11 秒） | **通過**：<br>• build 成功，image **662 MB**<br>• `user=s3`（非 root），volume 為 `/data`<br>• HEALTHCHECK 從 starting 變成 **healthy**，`/_stcore/health` 回應 200<br>• container 內 `image` 檢查：runtime `382dd147` ok（71 個檔案）、catalog 9 筆、預設 MSFT、四個頁面都沒有錯誤、排除的路徑不存在、沒有 API key、`var_dir=/data`<br>• image 內沒有 `.env`、`.git`、`tests`、`notebooks`<br>• **持久化**：寫入決定後刪除 container，用同一個 volume 新建 container，決定（`further_investigation`）和 audit chain 都還在，`/data` 內有 `budget.sqlite`、`reviews.sqlite`、audit `.jsonl` |
+| 本機 Docker | 未執行，這台電腦沒有 Docker；依專案開發者核准，改用 GitHub Actions 的 Docker 驗收 |
 | 付費 API | 0 次 |
 
 ## 4. 剩餘風險
 
-- 還沒有真正 build 過 image，相依套件在 slim image 上能否順利安裝未驗證。numpy 和 pydantic 預期有現成 wheel。
+- image 662 MB，主要是 Python 相依套件（langchain、numpy、pandas、streamlit）。目前沒有縮小，延後處理。
+- Docker 驗收是在 GitHub Actions 的 Linux 上執行，不是在專案開發者的電腦上。
 - Streamlit 的使用者 session 存在記憶體中，所以只能跑單一 replica；要擴充成多 replica，需要 sticky session，或改用共享儲存。
 - 覆核資料使用 SQLite。如果用 Azure Files（SMB）掛載，SQLite 的檔案鎖定有已知限制，建議只用單一 replica，並在部署驗收時測試。
 - 覆核者名稱由使用者自行輸入，不代表身分已驗證；正式身分要等 Azure 身分整合（`S3_IDENTITY_PROVIDER`）。
