@@ -11,24 +11,39 @@ import streamlit as st
 
 from .. import charts
 from .. import presentation as p
+from .. import review as rv
 from ..run_store import RunView
-from ..shell import Context, badge, empty_state, esc, html_block, layer, link, page_title
+from ..shell import (
+    PAGES,
+    Context,
+    badge,
+    empty_state,
+    esc,
+    focus_question,
+    html_block,
+    layer,
+    link,
+    page_title,
+    record_once,
+)
+from .review import decision_badge
 
-HUMAN_PENDING = "Not reviewed"
 NONE_ROW = "<tr><td colspan=3>None recorded</td></tr>"
 
 
 def selected_question(run: RunView) -> dict:
     ids = [q["question_id"] for q in run.questions]
-    wanted = st.session_state.get("question") or st.query_params.get("q")
+    wanted = st.session_state.get("question")
     if wanted not in ids:
-        wanted = ids[0]
+        wanted = focus_question(run)
     st.session_state.question = wanted
+    st.session_state.focus_q = wanted
     return run.question(wanted)
 
 
 def _on_pick() -> None:
     st.query_params["q"] = st.session_state.question
+    st.session_state.focus_q = st.session_state.question
 
 
 def render(ctx: Context) -> None:
@@ -44,22 +59,35 @@ def render(ctx: Context) -> None:
         html_block('<div class="s3-insufficient">No questions were selected for this run.</div>')
         return
     question = selected_question(run)
+    record_once(
+        ctx,
+        "question.viewed",
+        f"q:{question['question_id']}",
+        question=question["question_id"],
+        page="investigation",
+    )
+    decisions = ctx.service.decisions() if ctx.service else {}
     left, right = st.columns([3, 7])
     with left:
-        _question_list(run)
+        _question_list(run, decisions)
     with right:
         _rationale(run, question)
-    _findings(run, question)
+    _findings(ctx, question, decisions)
 
 
-def _question_list(run: RunView) -> None:
+def _review_label(decisions: dict, qid: str) -> str:
+    d = decisions.get(qid)
+    return rv.DECISIONS[d["decision"]] if d else rv.NOT_REVIEWED
+
+
+def _question_list(run: RunView, decisions: dict) -> None:
     labels = {
         q["question_id"]: p.question_title(q["question_id"], q.get("question"))
         for q in run.questions
     }
     captions = [
         f"{q['question_id']} · AI: {p.status_label(q.get('display_status'))[0]} · "
-        f"Review: {HUMAN_PENDING}"
+        f"Review: {_review_label(decisions, q['question_id'])}"
         for q in run.questions
     ]
     html_block(layer(f"Questions ({len(run.questions)})", "neutral"))
@@ -140,7 +168,9 @@ def _rationale(run: RunView, question: dict) -> None:
     )
 
 
-def _findings(run: RunView, q: dict) -> None:
+def _findings(ctx: Context, q: dict, decisions: dict) -> None:
+    run = ctx.run
+    current = decisions.get(q["question_id"])
     label, tone, description = p.status_label(q.get("display_status"))
     st.divider()
     html_block(
@@ -148,7 +178,7 @@ def _findings(run: RunView, q: dict) -> None:
         f'<span class="s3-mono" style="font-size:16px">{esc(q["question_id"])}</span></div>'
         f'<p style="margin:0 0 6px">{esc(q.get("question"))}</p>'
         f"<p>AI analysis {badge(label, tone)} &nbsp; "
-        f"Human review {badge(HUMAN_PENDING, 'neutral')} "
+        f"Human review {decision_badge(current)} "
         f'<span class="s3-muted">{esc(description)}</span></p>'
     )
     left, right = st.columns([1, 1])
@@ -163,12 +193,22 @@ def _findings(run: RunView, q: dict) -> None:
     with left:
         _gaps(q)
     with right:
-        html_block(
-            f'<div class="s3-panel">{layer("Human · Review", "human")}'
-            "<p>Not reviewed. Question decisions, reviewer notes and the report approval gate are "
-            "part "
-            "of the Review Center (milestone M2).</p></div>"
+        notes = ctx.service.store.notes(ctx.service.run_id, q["question_id"]) if ctx.service else []
+        detail = (
+            f"<p>{decision_badge(current)} by {esc(current['reviewer'])} (self-entered) at "
+            f"{esc(current['created_at'][:19])} UTC</p>"
+            + (f"<p>{esc(current['note'])}</p>" if current["note"] else "")
+            if current
+            else "<p>Not reviewed yet.</p>"
         )
+        html_block(
+            f'<div class="s3-panel">{layer("Human · Review", "human")}{detail}'
+            f'<p class="s3-muted">Reviewer notes on this question: {len(notes)}</p></div>'
+        )
+        if st.button("Review this question", key=f"review-{q['question_id']}", type="primary"):
+            st.session_state.focus_q = q["question_id"]
+            if PAGES.get("review"):
+                st.switch_page(PAGES["review"])
     with st.expander("Technical details (model review)"):
         st.json(q.get("model_review") or {}, expanded=False)
 
@@ -214,13 +254,32 @@ def _verified(run: RunView, q: dict) -> None:
     )
 
 
+SEC_LINK = "Open in SEC 10-K (external)"
+
+
+def saved_passage(run: RunView, evidence_id: str | None) -> str:
+    """Full saved passage, readable offline; the SEC link is only a second way to read it."""
+    found = run.passage(evidence_id)
+    if not found:
+        return (
+            '<div class="s3-muted">Full passage text was not saved for this evidence ID '
+            "(for example a financial-table row; see Verified financial figures).</div>"
+        )
+    section = " > ".join(found["section_path"]) or "Section not recorded"
+    return (
+        '<details class="s3-passage"><summary>Read the full saved passage (offline)</summary>'
+        f'<div class="s3-muted">{esc(section)} · <span class="s3-mono">{esc(evidence_id)}</span>'
+        f'</div><div class="s3-quote">{esc(found["text"])}</div></details>'
+    )
+
+
 def _explanations(run: RunView, q: dict) -> None:
     mode = p.answer_mode(q)
     if mode == "explained":
         blocks = []
         for e in q["authorized_explanations"]:
             sources = " · ".join(
-                link(run.link_for(s.get("id")), "Open passage in 10-K")
+                link(run.link_for(s.get("id")), SEC_LINK)
                 + f' <span class="s3-muted s3-mono">{esc(s.get("id"))}</span>'
                 for s in e.get("sources") or []
             )
@@ -229,9 +288,10 @@ def _explanations(run: RunView, q: dict) -> None:
                 for s in e.get("sources") or []
                 if s.get("text")
             )
+            passages = "".join(saved_passage(run, s.get("id")) for s in e.get("sources") or [])
             blocks.append(
                 f'<div class="s3-explanation"><div>{esc((e.get("claim") or {}).get("claim"))}</div>'
-                f'{quotes}<div style="margin-top:4px">{sources}</div></div>'
+                f'{quotes}{passages}<div style="margin-top:4px">{sources}</div></div>'
             )
         html_block(
             f'<div class="s3-panel">{layer("AI · Authorized explanations and citations", "ai")}'
@@ -271,7 +331,8 @@ def _candidates(run: RunView, q: dict) -> None:
             f'<div class="s3-quote">{esc(v["excerpt"])}</div>'
             f'<div class="s3-muted">Model judgement: {esc(judged)}</div>'
             f'<div>Reason not authorized:<ul style="margin:2px 0 4px 18px">{reasons}</ul></div>'
-            f"{link(run.link_for(v['id']), 'Open passage in 10-K')} "
+            f"{saved_passage(run, v['id'])}"
+            f"{link(run.link_for(v['id']), SEC_LINK)} "
             f'<span class="s3-muted s3-mono">{esc(v["id"])}</span></div>'
         )
 
@@ -286,7 +347,7 @@ def _context_leads(run: RunView, q: dict) -> None:
             html_block(
                 f'<div class="s3-insufficient"><div class="s3-muted">{esc(v["section"])}</div>'
                 f'<div class="s3-quote">{esc(v["excerpt"])}</div>'
-                f"{link(run.link_for(v['id']), 'Open passage in 10-K')}</div>"
+                f"{saved_passage(run, v['id'])}{link(run.link_for(v['id']), SEC_LINK)}</div>"
             )
 
 

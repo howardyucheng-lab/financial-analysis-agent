@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import passage_links
+from .runtime_check import file_sha256 as runtime_check_sha
 
 APP = Path(__file__).resolve().parents[1]
 DEMO_DIR = APP / "demo-data"
@@ -35,6 +36,9 @@ class RunView:
     trace: dict
     links: dict[str, dict]
     selected_facts: list[dict] = field(default_factory=list)
+    passages: dict[str, dict] = field(default_factory=dict)
+    run_id: str = ""
+    report_sha256: str = ""
 
     def question(self, question_id: str) -> dict | None:
         return next((q for q in self.questions if q["question_id"] == question_id), None)
@@ -42,6 +46,10 @@ class RunView:
     def link_for(self, evidence_id: str | None) -> str:
         entry = self.links.get(evidence_id or "") or {}
         return entry.get("url") or self.filing.get("source_url") or ""
+
+    def passage(self, evidence_id: str | None) -> dict | None:
+        """Full saved passage text (from Q_*.json candidates), readable without the SEC filing."""
+        return self.passages.get(evidence_id or "")
 
     def periods(self) -> tuple[str, str]:
         target, prior = self.fiscal.get("target") or {}, self.fiscal.get("prior") or {}
@@ -72,7 +80,29 @@ def _read(folder: Path, name: str, required: bool = True):
         raise RunDataError(f"{name} is not valid JSON ({exc.msg}).") from exc
 
 
-def load_run(folder: Path) -> RunView:
+def _passages(folder: Path) -> dict[str, dict]:
+    """Retrieved passages saved by the engine: id -> text and section, for offline reading."""
+    out: dict[str, dict] = {}
+    for path in sorted(folder.glob("Q_*.json")):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        for cand in record.get("candidates") or []:
+            if cand.get("id") and cand.get("text") and cand["id"] not in out:
+                out[cand["id"]] = {
+                    "text": cand["text"],
+                    "section_path": cand.get("section_path") or [],
+                }
+    return out
+
+
+def report_hash(folder: Path) -> str:
+    path = Path(folder) / "composer/investigation-report.json"
+    return runtime_check_sha(path)
+
+
+def load_run(folder: Path, run_id: str = "") -> RunView:
     folder = Path(folder)
     report = _read(folder, "composer/investigation-report.json")
     screening = _read(folder, "screening.json")
@@ -103,6 +133,9 @@ def load_run(folder: Path) -> RunView:
         trace=trace,
         links=links,
         selected_facts=facts,
+        passages=_passages(folder),
+        run_id=run_id or folder.name,
+        report_sha256=report_hash(folder),
     )
 
 
@@ -113,15 +146,15 @@ def load_catalog(demo_dir: Path | None = None) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8")).get("runs") or []
 
 
-def demo_entry(ticker: str, demo_dir: Path | None = None) -> dict | None:
-    return next((e for e in load_catalog(demo_dir) if e["ticker"] == ticker), None)
+def demo_entry(run_id: str, demo_dir: Path | None = None) -> dict | None:
+    return next((e for e in load_catalog(demo_dir) if e["run_id"] == run_id), None)
 
 
-def load_demo(ticker: str, demo_dir: Path | None = None) -> RunView:
+def load_demo(run_id: str, demo_dir: Path | None = None) -> RunView:
     demo_dir = demo_dir or DEMO_DIR
-    if not demo_entry(ticker, demo_dir):
-        raise RunDataError(f"{ticker} is not in the Cached Demo catalog.")
-    return load_run(demo_dir / ticker)
+    if not demo_entry(run_id, demo_dir):
+        raise RunDataError(f"{run_id} is not in the Cached Demo catalog.")
+    return load_run(demo_dir / run_id, run_id)
 
 
 def key_figures(run: RunView) -> list[dict]:

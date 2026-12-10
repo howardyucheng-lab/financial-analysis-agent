@@ -27,7 +27,7 @@ def render(ctx: Context) -> None:
     with left:
         _key_figures(run)
     with right:
-        _run_status(run, entry)
+        _run_status(run, entry, ctx)
     _signals(run)
 
 
@@ -59,7 +59,7 @@ def _filing(run: run_store.RunView) -> None:
 def _provenance(entry: dict) -> None:
     lines = "".join(f"<p style='margin:0 0 6px'>{esc(x)}</p>" for x in p.provenance_lines(entry))
     role = p.role_label(entry.get("role"))
-    tone = "warning" if entry.get("role") == "held_out" else "neutral"
+    tone = "warning" if p.is_held_out(entry.get("role")) else "neutral"
     html_block(
         f'<div class="s3-panel">{layer("Result provenance", "neutral")}'
         f'<p style="margin:0 0 8px">{badge(role, tone)} '
@@ -114,7 +114,10 @@ def _key_figures(run: run_store.RunView) -> None:
     )
 
 
-def _run_status(run: run_store.RunView, entry: dict) -> None:
+def _run_status(run: run_store.RunView, entry: dict, ctx: Context) -> None:
+    status = ctx.service.report_status()
+    decided = len(ctx.service.decisions())
+    review_line = f"{decided}/{len(run.questions)} questions decided in the Review Center"
     counts = run_store.question_status_counts(run)
     items = "".join(
         f"<tr><td>{badge(p.status_label(k)[0], p.status_label(k)[1])}</td><td "
@@ -137,9 +140,8 @@ def _run_status(run: run_store.RunView, entry: dict) -> None:
         '<table class="s3-table"><tbody>'
         f'<tr><td>AI analysis</td><td>{badge("Completed", "ai")} <span class="s3-muted">'
         f"{completed}/{total} questions completed</span></td></tr>"
-        f"<tr><td>Human review</td><td>{badge('Not started', 'neutral')} "
-        '<span class="s3-muted">Review Center arrives in M2</span></td></tr>'
-        f"<tr><td>Report approval</td><td>{badge('Not approved', 'neutral')}</td></tr>"
+        f"<tr><td>Human review</td><td>{esc(review_line)}</td></tr>"
+        f"<tr><td>Report approval</td><td>{badge(status.label, status.tone)}</td></tr>"
         f'<tr><td>Cost of the saved run</td><td class="s3-mono">{esc(cost)}</td></tr>'
         "</tbody></table>"
         f'<div style="margin-top:8px">{layer("AI · Answer status by question", "ai")}'

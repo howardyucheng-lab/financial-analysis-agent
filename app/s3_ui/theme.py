@@ -67,6 +67,7 @@ TEXT_PAIRS = [
     ("quote", "subtle"),
     ("text", "neutral_bg"),
     ("text_secondary", "neutral_bg"),
+    ("text", "error_bg"),  # form error messages (M2)
     ("surface", "primary"),  # white text on primary buttons
 ]
 

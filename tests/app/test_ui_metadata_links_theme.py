@@ -23,6 +23,15 @@ QUESTIONS = {
     "Q_INT_001",
     "Q_DEBT_001",
 }
+RUN_IDS = [
+    "MDLZ-da2f8ed9",
+    "UNP-1c7a5f6b",
+    "ORCL-1c7a5f6b",
+    "SHW-bb9bd377",
+    "SHW-1c7a5f6b",
+    "VZ-bb9bd377",
+    "VZ-1c7a5f6b",
+]
 TICKERS = ["MDLZ", "UNP", "ORCL", "SHW", "VZ"]
 
 
@@ -35,8 +44,8 @@ def test_question_metadata_covers_15_questions():
 
 def test_question_rationale_has_no_company_names_tickers_or_figures():
     names = set(TICKERS)
-    for ticker in TICKERS:
-        run = run_store.load_demo(ticker)
+    for run_id in RUN_IDS:
+        run = run_store.load_demo(run_id)
         names |= {
             w
             for w in re.findall(r"[A-Za-z]{4,}", run.company)
@@ -51,13 +60,13 @@ def test_question_rationale_has_no_company_names_tickers_or_figures():
 def test_signal_metadata_covers_engine_signals():
     meta = p.signal_meta()["signals"]
     assert len(meta) == 13
-    for ticker in TICKERS:
-        assert set(run_store.load_demo(ticker).signal_order) == set(meta)
+    for run_id in RUN_IDS:
+        assert set(run_store.load_demo(run_id).signal_order) == set(meta)
 
 
 def test_every_selected_question_has_metadata():
-    for ticker in TICKERS:
-        for q in run_store.load_demo(ticker).questions:
+    for run_id in RUN_IDS:
+        for q in run_store.load_demo(run_id).questions:
             assert q["question_id"] in QUESTIONS
 
 
@@ -91,20 +100,19 @@ def test_unlocatable_passage_links_to_filing_only():
 
 def test_saved_links_are_unique_in_saved_10k():
     root = run_store.APP.parent / "docs/S3-simplified-mvp/experiments"
-    folders = {"MDLZ": "bc62-mdlz-e2e-attempt2"} | {t: "bc61-final-e2e" for t in TICKERS[1:]}
     checked = 0
-    for ticker in TICKERS:
-        filing = root / folders[ticker] / f"live-{ticker}" / f"{ticker}.html"
+    for entry in run_store.load_catalog():
+        filing = root / entry["source_experiment"] / f"{entry['ticker']}.html"
         if not filing.is_file():
             pytest.skip("saved 10-K files (gitignored) are not present in this checkout")
         raw = filing.read_text(encoding="utf-8", errors="replace")
         text, _ids = passage_links.filing_index(raw)
-        for evidence_id, link in run_store.load_demo(ticker).links.items():
+        for evidence_id, link in run_store.load_demo(entry["run_id"]).links.items():
             assert link["located"], evidence_id
             assert text.count(link["prefix"]) == 1, evidence_id
             assert f'id="{link["anchor"]}"' in raw, evidence_id
             checked += 1
-    assert checked == 18
+    assert checked == 20
 
 
 def test_palette_text_pairs_meet_aa():

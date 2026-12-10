@@ -8,7 +8,15 @@ import pytest
 from s3_ui import presentation as p
 from s3_ui import run_store
 
-TICKERS = ["MDLZ", "UNP", "ORCL", "SHW", "VZ"]
+RUN_IDS = [
+    "MDLZ-da2f8ed9",
+    "UNP-1c7a5f6b",
+    "ORCL-1c7a5f6b",
+    "SHW-bb9bd377",
+    "SHW-1c7a5f6b",
+    "VZ-bb9bd377",
+    "VZ-1c7a5f6b",
+]
 
 
 def _engine_module(name):
@@ -21,7 +29,7 @@ def _engine_module(name):
 
 @pytest.fixture(scope="module")
 def runs():
-    return {t: run_store.load_demo(t) for t in TICKERS}
+    return {t: run_store.load_demo(t) for t in RUN_IDS}
 
 
 def test_disclaimer_is_fixed():
@@ -42,7 +50,7 @@ def test_authorized_and_unauthorized_are_separate(runs):
 
 
 def test_candidate_rejection_reason_codes_are_shown():
-    vz = run_store.load_demo("VZ").question("Q_NET_001")
+    vz = run_store.load_demo("VZ-1c7a5f6b").question("Q_NET_001")
     codes = {
         r["code"] for c in p.split_cards(vz)["candidates"] for r in p.candidate_view(c)["reasons"]
     }
@@ -50,11 +58,16 @@ def test_candidate_rejection_reason_codes_are_shown():
 
 
 @pytest.mark.parametrize(
-    "ticker,qid",
-    [("MDLZ", "Q_NPM_001"), ("MDLZ", "Q_NET_001"), ("UNP", "Q_NET_001"), ("VZ", "Q_REV_001")],
+    "run_id,qid",
+    [
+        ("MDLZ-da2f8ed9", "Q_NPM_001"),
+        ("MDLZ-da2f8ed9", "Q_NET_001"),
+        ("UNP-1c7a5f6b", "Q_NET_001"),
+        ("VZ-1c7a5f6b", "Q_REV_001"),
+    ],
 )
-def test_refusals_read_as_not_disclosed(ticker, qid):
-    q = run_store.load_demo(ticker).question(qid)
+def test_refusals_read_as_not_disclosed(run_id, qid):
+    q = run_store.load_demo(run_id).question(qid)
     assert q["display_status"] in p.REFUSAL_STATUSES
     assert p.answer_mode(q) == "refusal"
     assert p.REFUSAL_TEXT == "Not directly disclosed in the filing / could not be confirmed"
@@ -63,7 +76,7 @@ def test_refusals_read_as_not_disclosed(ticker, qid):
 
 
 def test_objective_only_questions(runs):
-    q = runs["MDLZ"].question("Q_CA_001")
+    q = runs["MDLZ-da2f8ed9"].question("Q_CA_001")
     assert p.answer_mode(q) == "objective_only"
 
 
@@ -140,13 +153,15 @@ def test_two_period_values_scale_only():
 
 
 def test_key_figures_come_from_screening(runs):
-    rows = {r["label"]: r for r in run_store.key_figures(runs["MDLZ"])}
-    values = runs["MDLZ"].signals["revenue_profit_divergence"]["values"]
+    rows = {r["label"]: r for r in run_store.key_figures(runs["MDLZ-da2f8ed9"])}
+    values = runs["MDLZ-da2f8ed9"].signals["revenue_profit_divergence"]["values"]
     assert rows["Revenue"]["previous"] == values["previous_revenue"]
     assert p.fmt(rows["Revenue"]["change"], "rel_pct", signed=True) == "+5.8%"
     assert (
         rows["Operating margin"]["change"]
-        == runs["MDLZ"].signals["operating_margin_deterioration"]["values"]["margin_change"]
+        == runs["MDLZ-da2f8ed9"].signals["operating_margin_deterioration"]["values"][
+            "margin_change"
+        ]
     )
 
 

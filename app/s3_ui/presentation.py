@@ -119,7 +119,8 @@ REJECTION_STAGES = {"scope_rejection", "period_rejection", "pending_review"}
 
 ROLES = {
     "development": "Development",
-    "held_out": "Held-out",
+    "held_out_official": "Held-out · official (original)",
+    "held_out_rerun": "Held-out · re-run after BC-61",
 }
 
 
@@ -422,12 +423,24 @@ def role_label(role: str) -> str:
     return ROLES.get(role, role or "Not recorded")
 
 
+def is_held_out(role: str | None) -> bool:
+    return bool(role) and role.startswith("held_out")
+
+
+def run_option_label(entry: dict) -> str:
+    """Selector label: every saved result is listed on its own, including both Held-out versions."""
+    return (
+        f"{entry['ticker']} · {entry['company']} · {entry['runtime'][:8]} · "
+        f"{role_label(entry.get('role'))}"
+    )
+
+
 def provenance_lines(entry: dict) -> list[str]:
     """Lines shown under 'Result provenance' for a Cached Demo entry."""
     lines = [f"Produced by runtime {entry['runtime'][:8]} ({entry['source_experiment']})."]
     lines.append(entry.get("equivalence") or "")
-    if entry.get("role") == "held_out":
-        lines.append(entry["official_result"])
-    if entry.get("note"):
-        lines.append(entry["note"])
+    if is_held_out(entry.get("role")):
+        lines.append(entry.get("official_result") or "")
+    lines.append(entry.get("rerun_note") or "")
+    lines.append(entry.get("note") or "")
     return [line for line in lines if line]

@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -30,50 +29,76 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app"))
 from s3_ui.passage_links import passage_links  # noqa: E402
+from s3_ui.sensitive import scan  # noqa: E402
 
 EX = ROOT / "docs/S3-simplified-mvp/experiments"
 OUT = ROOT / "app/demo-data"
 
 EQUIVALENCE = (
     "Not re-run on the frozen runtime 382dd147. The changes from this runtime to 382dd147 were "
-    "verified "
-    "offline only (saved-record replay with 0 changes; saved-output equivalence); 382dd147 has no "
-    "new E2E. "
-    "See docs/S3-simplified-mvp/release-v1/RELEASE-SUMMARY.zh-TW.md."
+    "verified offline only (saved-record replay with 0 changes; saved-output equivalence); "
+    "382dd147 has no new E2E. See docs/S3-simplified-mvp/release-v1/RELEASE-SUMMARY.zh-TW.md."
 )
-HELD_OUT_OFFICIAL = (
-    "Official Held-out result: runtime bb9bd377 (SHW and VZ) — 0/4 valid answers, 1 incorrect "
-    "authorization (BC-61, accounting basis). This saved re-run does not replace it."
+ORIGINAL_HELD_OUT = (
+    "Original Held-out run, kept exactly as recorded. Later runtimes add the BC-61 (accounting "
+    "basis) and BC-62 (financial metric) vetoes, so 382dd147 would not reproduce this output; "
+    "the re-run on 1c7a5f6b is listed separately."
 )
+OFFICIAL_HELD_OUT = (
+    "Official Held-out result: runtime bb9bd377 (SHW and VZ together) — 0/4 valid answers, "
+    "1 incorrect authorization (BC-61, accounting basis, VZ)."
+)
+RERUN_NOTE = "This re-run does not replace the official Held-out result; open the bb9bd377 run."
 RUNS = [
     {
+        "run_id": "MDLZ-da2f8ed9",
         "ticker": "MDLZ",
         "folder": "bc62-mdlz-e2e-attempt2",
         "role": "development",
-        "note": "Final Composite Evaluation run for MDLZ (BC-62, second attempt).",
+        "note": "Final Composite Evaluation run (BC-62, second attempt).",
     },
     {
+        "run_id": "UNP-1c7a5f6b",
         "ticker": "UNP",
         "folder": "bc61-final-e2e",
         "role": "development",
         "note": "Final Composite Evaluation run.",
     },
     {
+        "run_id": "ORCL-1c7a5f6b",
         "ticker": "ORCL",
         "folder": "bc61-final-e2e",
         "role": "development",
         "note": "Final Composite Evaluation run.",
     },
     {
+        "run_id": "SHW-bb9bd377",
+        "ticker": "SHW",
+        "folder": "final-e2e",
+        "role": "held_out_official",
+        "note": "Original Held-out run (official result).",
+    },
+    {
+        "run_id": "SHW-1c7a5f6b",
         "ticker": "SHW",
         "folder": "bc61-final-e2e",
-        "role": "held_out",
+        "role": "held_out_rerun",
         "note": "Held-out company, re-run after BC-61.",
     },
     {
+        "run_id": "VZ-bb9bd377",
+        "ticker": "VZ",
+        "folder": "final-e2e",
+        "role": "held_out_official",
+        "note": (
+            "Original Held-out run (official result); contains the BC-61 incorrect authorization."
+        ),
+    },
+    {
+        "run_id": "VZ-1c7a5f6b",
         "ticker": "VZ",
         "folder": "bc61-final-e2e",
-        "role": "held_out",
+        "role": "held_out_rerun",
         "note": "Held-out company, re-run after BC-61; now a regression case for BC-61.",
     },
 ]
@@ -87,28 +112,10 @@ FILES = [
     "run.json",
     "settings.json",
 ]
-SENSITIVE = [
-    ("local Windows path", re.compile(r"[A-Za-z]:\\\\(Users|home)", re.I)),
-    ("local Windows path", re.compile(r"[A-Za-z]:/(Users|home)/", re.I)),
-    ("local POSIX home path", re.compile(r"(?<![\w.])/(home|Users)/[\w.-]+")),
-    ("e-mail address", re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")),
-    ("API key pattern", re.compile(r"\bsk-[A-Za-z0-9_-]{16,}")),
-    ("secret variable", re.compile(r"OPENAI_API_KEY|SEC_USER_AGENT")),
-]
 
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
-
-
-def scan(name: str, data: bytes) -> list[str]:
-    text = data.decode("utf-8", errors="replace")
-    return [
-        f"{name}: {label} ({m.group(0)[:40]!r})"
-        for label, rx in SENSITIVE
-        for m in [rx.search(text)]
-        if m
-    ]
 
 
 def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
@@ -143,12 +150,14 @@ def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
     entry = {
         "ticker": spec["ticker"],
         "company": company,
+        "run_id": spec["run_id"],
         "role": spec["role"],
         "runtime": summary["runtime_tree_sha256"],
         "source_experiment": f"{spec['folder']}/live-{spec['ticker']}",
-        "equivalence": EQUIVALENCE,
+        "equivalence": ORIGINAL_HELD_OUT if spec["role"] == "held_out_official" else EQUIVALENCE,
         "note": spec["note"],
-        "official_result": HELD_OUT_OFFICIAL if spec["role"] == "held_out" else None,
+        "official_result": OFFICIAL_HELD_OUT if spec["role"].startswith("held_out") else None,
+        "rerun_note": RERUN_NOTE if spec["role"] == "held_out_rerun" else None,
         "summary": {k: company_summary.get(k) for k in ("status", "calls", "usd", "seconds")},
         "links_located": f"{sum(v['located'] for v in links.values())}/{len(links)}",
         "files": {name: sha(data) for name, data in sorted(files.items())},
@@ -161,9 +170,9 @@ def build() -> tuple[dict, dict[str, dict[str, bytes]]]:
     for spec in RUNS:
         entry, files = package(spec)
         entries.append(entry)
-        payload[spec["ticker"]] = files
+        payload[spec["run_id"]] = files
     catalog = {
-        "version": 1,
+        "version": 2,
         "purpose": "Cached Demo for the S3 Workbench: read-only saved results, no API calls.",
         "frozen_runtime": "382dd147be40aea6b12dbafcf078cda55cb877286516a778385f50423bfba366",
         "excluded": "SEC HTML filings and Company Facts JSON are not packaged.",
@@ -212,7 +221,7 @@ def main(check: bool) -> int:
     size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
     for e in catalog["runs"]:
         print(
-            e["ticker"],
+            e["run_id"],
             e["role"],
             e["runtime"][:8],
             "links",

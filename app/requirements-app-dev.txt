@@ -1,0 +1,10 @@
+# One environment for the core tests and the Streamlit app tests (Python 3.13.5).
+# Install (repo root):
+#   uv venv .venv-app --python 3.13
+#   uv pip install --python .venv-app -r app/requirements-app-dev.txt
+#   uv pip install --python .venv-app -e . --no-deps
+-r ../docs/S3-simplified-mvp/release-v1/requirements-ci.txt
+-r requirements-app.txt
+pandas==2.3.3  # streamlit 1.45.1 requires pandas<3; the engine and tests do not import pandas
+# Screenshots of the real Streamlit pages (uses the installed Microsoft Edge; no browser download).
+playwright==1.55.0

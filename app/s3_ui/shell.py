@@ -12,8 +12,9 @@ from dataclasses import dataclass
 import streamlit as st
 
 from . import presentation as p
-from . import run_store, runtime_check, theme
+from . import review, run_store, runtime_check, theme
 
+PAGES: dict = {}  # url_path -> st.Page, filled by streamlit_app.py (for st.switch_page)
 DEMO = "Cached Demo"
 LIVE = "Live Analysis"
 
@@ -52,6 +53,8 @@ class Context:
     runtime: runtime_check.RuntimeCheck
     error: str | None = None
 
+    service: review.ReviewService | None = None
+
     @property
     def live_enabled(self) -> bool:
         return os.environ.get("S3_LIVE_ENABLED") == "1" and self.runtime.ok
@@ -63,13 +66,41 @@ def _runtime() -> runtime_check.RuntimeCheck:
 
 
 @st.cache_data(show_spinner=False)
-def _demo(ticker: str, demo_dir: str, report_sha: str) -> run_store.RunView:  # args key the cache
-    return run_store.load_demo(ticker, run_store.Path(demo_dir))
+def _demo(run_id: str, demo_dir: str, report_sha: str) -> run_store.RunView:  # args key the cache
+    return run_store.load_demo(run_id, run_store.Path(demo_dir))
 
 
-def _report_sha(ticker: str) -> str:
-    path = run_store.DEMO_DIR / ticker / "composer/investigation-report.json"
+def _report_sha(run_id: str) -> str:
+    path = run_store.DEMO_DIR / run_id / "composer/investigation-report.json"
     return runtime_check.file_sha256(path) if path.is_file() else ""
+
+
+@st.cache_resource(show_spinner=False)
+def _store(path: str) -> review.ReviewStore:
+    return review.ReviewStore(run_store.Path(path))
+
+
+def _service(run: run_store.RunView, check: runtime_check.RuntimeCheck) -> review.ReviewService:
+    store = _store(str(review.var_dir() / "reviews.sqlite"))
+    return review.ReviewService(run, store, runtime=check.actual or check.expected)
+
+
+def record_once(ctx: Context, event: str, key: str, **details) -> None:
+    """Write a view event once per browser session (reruns do not repeat it)."""
+    if not ctx.service:
+        return
+    seen = st.session_state.setdefault("_audit_seen", set())
+    if (ctx.service.run_id, key) in seen:
+        return
+    seen.add((ctx.service.run_id, key))
+    ctx.service.record(event, actor=st.session_state.get("reviewer"), **details)
+
+
+def focus_question(run: run_store.RunView) -> str | None:
+    """The question selected on Investigation or Review Center (shared across pages)."""
+    ids = [q["question_id"] for q in run.questions]
+    wanted = st.session_state.get("focus_q") or st.query_params.get("q")
+    return wanted if wanted in ids else (ids[0] if ids else None)
 
 
 def inject_css() -> None:
@@ -79,56 +110,63 @@ def inject_css() -> None:
 def context() -> Context:
     """Read the data source and company from the query params and session, then load the run."""
     catalog = run_store.load_catalog()
-    tickers = [e["ticker"] for e in catalog]
+    run_ids = [e["run_id"] for e in catalog]
     params = st.query_params
     if "mode" not in st.session_state:
         st.session_state.mode = LIVE if params.get("mode") == "live" else DEMO
-    if "ticker" not in st.session_state:
+    if st.session_state.get("run") not in run_ids:
         wanted = params.get("run")
-        st.session_state.ticker = wanted if wanted in tickers else (tickers[0] if tickers else None)
+        st.session_state.run = wanted if wanted in run_ids else (run_ids[0] if run_ids else None)
     check = _runtime()
     mode = st.session_state.mode or DEMO  # a cleared segmented control falls back to the demo
     if mode == LIVE:
         return Context(LIVE, None, None, check)
-    ticker = st.session_state.ticker
-    entry = next((e for e in catalog if e["ticker"] == ticker), None)
+    run_id = st.session_state.run
+    entry = next((e for e in catalog if e["run_id"] == run_id), None)
     if not entry:
         return Context(DEMO, None, None, check, error="No Cached Demo data is packaged.")
     try:
-        run = _demo(ticker, str(run_store.DEMO_DIR), _report_sha(ticker))
+        run = _demo(run_id, str(run_store.DEMO_DIR), _report_sha(run_id))
     except run_store.RunDataError as exc:
         return Context(DEMO, entry, None, check, error=str(exc))
-    return Context(DEMO, entry, run, check)
+    ctx = Context(DEMO, entry, run, check, service=_service(run, check))
+    record_once(
+        ctx,
+        "run.viewed",
+        "run",
+        source="Cached Demo",
+        produced_by_runtime=entry.get("runtime"),
+        role=entry.get("role"),
+        report_sha256=run.report_sha256,
+    )
+    return ctx
 
 
 def _sync_params() -> None:
     st.query_params["mode"] = "live" if st.session_state.mode == LIVE else "demo"
-    if st.session_state.mode != LIVE and st.session_state.get("ticker"):
-        st.query_params["run"] = st.session_state.ticker
+    if st.session_state.mode != LIVE and st.session_state.get("run"):
+        st.query_params["run"] = st.session_state.run
     st.query_params.pop("q", None)
     st.session_state.pop("question", None)
+    st.session_state.pop("focus_q", None)
 
 
 def header(ctx: Context) -> None:
     catalog = run_store.load_catalog()
-    tickers = [e["ticker"] for e in catalog]
-    names = {
-        e["ticker"]: f"{e['ticker']} · {e['company']}"
-        + (" (Held-out)" if e.get("role") == "held_out" else "")
-        for e in catalog
-    }
-    c1, c2, c3 = st.columns([2.2, 3.2, 2.6], vertical_alignment="center")
+    run_ids = [e["run_id"] for e in catalog]
+    names = {e["run_id"]: p.run_option_label(e) for e in catalog}
+    c1, c2, c3 = st.columns([1.8, 4.4, 2.0], vertical_alignment="center")
     with c1:
         html_block(
             '<div class="s3-title" style="font-size:20px;margin:0">S3 Workbench</div>'
             '<div class="s3-muted">Financial analysis review workspace</div>'
         )
     with c2:
-        if ctx.mode == DEMO and tickers:
+        if ctx.mode == DEMO and run_ids:
             st.selectbox(
-                "Company",
-                tickers,
-                key="ticker",
+                "Saved result (company · runtime · role)",
+                run_ids,
+                key="run",
                 format_func=lambda t: names.get(t, t),
                 on_change=_sync_params,
             )
@@ -154,7 +192,7 @@ def header(ctx: Context) -> None:
             f'<span class="s3-field">Source <b>{esc(ctx.mode)}</b> · {esc(role)}</span>'
             f'<span class="s3-field">AI analysis <b>Completed</b> ({len(ctx.run.questions)} '
             f"questions)</span>"
-            '<span class="s3-field">Human review <b>Not started</b></span>'
+            f'<span class="s3-field">Human review <b>{esc(review_summary(ctx))}</b></span>'
             "</div>"
         )
     html_block(f'<div class="s3-disclaimer" role="note">{esc(p.DISCLAIMER)}</div>')
@@ -165,6 +203,20 @@ def header(ctx: Context) -> None:
             f"results "
             "only.</div>"
         )
+
+
+def review_summary(ctx: Context) -> str:
+    if not ctx.service:
+        return "Not started"
+    status = ctx.service.report_status()
+    decided = len(ctx.service.decisions())
+    return f"{status.label} ({decided}/{len(ctx.run.questions)} decided)"
+
+
+def alert(problems: list[str]) -> None:
+    """Form errors, announced to screen readers; the form keeps what was typed."""
+    items = "".join(f"<li>{esc(x)}</li>" for x in problems)
+    html_block(f'<div class="s3-alert" role="alert"><ul>{items}</ul></div>')
 
 
 def sidebar_status(ctx: Context) -> None:

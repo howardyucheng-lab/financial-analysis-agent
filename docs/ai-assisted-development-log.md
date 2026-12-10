@@ -1892,3 +1892,26 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 2026-12-09：Claude 將人工評分與覆核紀錄補入獨立覆核資料包並重新打包（117 個檔案，MANIFEST 驗證通過）。另外離線診斷 UNP Q_OCF_003 與 MDLZ Q_OPI_001 並提出最小方案，未修改 runtime，API 0 次。結果為達成（診斷），修正未實作。[診斷](S3-simplified-mvp/experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)
 
 2026-12-10：依專案開發者指示「開始 M1」，Claude 在 `feature/web-ui` 實作 Streamlit Workbench 的 M1（Overview、Investigation、Cached Demo、啟動指紋核對、Fluent-inspired 淺色主題）。結果為達成（離線）：AC1–AC5 與設計文件 12.6、12.7、9.4 的自動測試全部通過，新增 53 項測試，不需要 API key；runtime 維持 `382dd147`，`scripts/`、`src/` 無差異。Cached Demo 只打包 UI 讀取的檔案（約 1.6 MB），移除 `settings.json` 的本機路徑。部分達成：截圖只在內建瀏覽器檢視，未保存。未經獨立覆核，API 0 次。[M1 結果](S3-simplified-mvp/productization/M1-RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者條件式核准 M1，並要求先完成 6 項補充確認再做 M2。Claude 依指示進行，結果為達成（離線）：
+- 補充確認：
+  - Cached Demo 改為 7 份可分別選擇的保存結果，加入 SHW、VZ 的原始 Held-out（`bb9bd377`），原始內容不改。
+  - 引用段落改為可離線閱讀全文，SEC 連結保留為第二種方式。
+  - 建立統一環境 `.venv-app`，核心測試與 AppTest 在同一環境執行。
+  - 用 Playwright 驅動本機 Edge，保存 13 張實際 Streamlit 截圖。
+  - 產生 metadata 完整對照表（待確認）。
+  - 整理 8 條敏感資訊規則與測試結果。
+- M2 交付：
+  - Review Center：逐題決策、Reviewer Notes、Report Approval Gate。
+  - SQLite 只能追加的儲存。
+  - 有雜湊鏈與 SQLite 錨點的 Audit Trail。
+  - Reports 與三種下載。
+- AC6–AC10 新增 30 項測試，全部通過；完整測試在統一環境通過。
+- runtime 維持 `382dd147`（`fingerprint.py --check` ok），`scripts/`、`src/`、`pyproject.toml` 與實驗紀錄無差異。
+
+限制：
+- 未在 CI（Linux、Python 3.11）實際執行測試。
+- 互動式 AppTest 不含頁首（Streamlit 測試工具限制）。
+- 瀏覽器中未實際點擊下載按鈕。
+
+未經獨立覆核，API 0 次。M2 完成後停止，等待核准再進入 M3。[M2 結果](S3-simplified-mvp/productization/M2-RESULTS.zh-TW.md)

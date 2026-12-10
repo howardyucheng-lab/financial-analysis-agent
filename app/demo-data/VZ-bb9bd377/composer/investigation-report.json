@@ -1,0 +1,856 @@
+{
+  "composer_version": 2,
+  "ticker": "VZ",
+  "filing": {
+    "ticker": "VZ",
+    "accession": "0000732712-26-000007",
+    "filing_date": "2026-02-17",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2025,
+      "period_end": "2025-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "December 31 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-01"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2024,
+      "period_end": "2024-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271225000006/vz-20241231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "December 31 , 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-01"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營收",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000732712-26-000007-t0079-r008"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0079-r008:2025-12-31",
+          "label": "Total Operating Revenues",
+          "value": "138191000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": "2025-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000732712-26-000007-t0079-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-159"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0079-r008:2024-12-31",
+          "label": "Total Operating Revenues",
+          "value": "134788000000",
+          "period": "2024-12-31",
+          "unit": "USD",
+          "period_start": "2024-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0000732712-26-000007-t0079-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-160"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0079-r008:yoy",
+          "label": "Total Operating Revenues YoY",
+          "value": "2.524705463394367451108407277",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0000732712-26-000007-t0079-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-160",
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-159"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000732712-26-000007-live-p0224",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+          "section_path": [
+            "FORM 10-K",
+            "Consolidated Operating Revenues"
+          ],
+          "quote": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 15,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.",
+            "limitation": "No quantified revenue bridge or additional consolidated drivers."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains consolidated operating revenues increase and the offsetting segment effects.",
+            "limitation": "Does not quantify the revenue change."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000732712-26-000007-live-p0224",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.",
+          "section_path": [
+            "FORM 10-K",
+            "Consolidated Operating Revenues"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000732712-26-000007-live-p0224",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+          "section_path": [
+            "FORM 10-K",
+            "Consolidated Operating Revenues"
+          ],
+          "spans": [
+            "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000732712-26-000007-live-p0224",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+              "section_path": [
+                "FORM 10-K",
+                "Consolidated Operating Revenues"
+              ],
+              "quote": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 15,
+                "source_basis": "net_sales",
+                "role": "direct",
+                "source_quote": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.",
+                "limitation": "No quantified revenue bridge or additional consolidated drivers."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains consolidated operating revenues increase and the offsetting segment effects.",
+                "limitation": "Does not quantify the revenue change."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000732712-26-000007-live-p0224",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment.",
+              "section_path": [
+                "FORM 10-K",
+                "Consolidated Operating Revenues"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                15
+              ],
+              "reason": "One passage directly explains the consolidated revenue change with a driver and offset, but the record does not provide a fuller consolidated revenue bridge."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000732712-26-000007-f-205",
+              "0000732712-26-000007-f-204"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000732712-26-000007-live-p0263"
+            ],
+            "reason": "Passage 1 directly addresses the year-over-year change at the consolidated net income scope. It identifies the primary drivers by category and refers to the preceding discussion for details."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-f-205",
+          "label": "Net income attributable to parent",
+          "value": "17506000000",
+          "unit": "USD",
+          "period": "2024-12-31",
+          "period_start": "2024-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000732712-26-000007-f-205"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-205"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-f-204",
+          "label": "Net income attributable to parent",
+          "value": "17174000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000732712-26-000007-f-204"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-204"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change",
+          "label": "Net income attributable to parent change",
+          "value": "-332000000",
+          "unit": "USD",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0000732712-26-000007-f-205",
+            "0000732712-26-000007-f-204"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-205",
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-204"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change_rate",
+          "label": "Net income attributable to parent change rate",
+          "value": "-1.896492631097909288244030618",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0000732712-26-000007-f-205",
+            "0000732712-26-000007-f-204"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-205",
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-204"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management said the change in consolidated net income during fiscal year 2025 compared with fiscal year 2024 was primarily due to the factors discussed above in connection with consolidated operating revenues and consolidated operating expenses.",
+            "evidence_ids": [
+              "0000732712-26-000007-live-p0263"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0000732712-26-000007-live-p0263",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+              "text": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+              "authorized_scope": [
+                {
+                  "index": 1,
+                  "basis": "consolidated_net_income",
+                  "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+                  "period_matches": true,
+                  "support": "direct",
+                  "reason": "Management explicitly attributes the 2025 versus 2024 change in Consolidated Net Income primarily to factors affecting consolidated operating revenues and expenses.",
+                  "limitation": "Scope: consolidated_net_income",
+                  "financial_scope_check": "explicit_consolidated"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000732712-26-000007-live-p0263",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+          "section_path": [
+            "FORM 10-K",
+            "Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA"
+          ],
+          "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "unknown",
+            "role": "direct",
+            "source_quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+            "limitation": "General cross-reference explanation; does not itemize the underlying factors in this sentence."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the change in Consolidated Net Income during 2025 versus 2024.",
+            "limitation": "Broad explanation refers to factors described elsewhere rather than itemizing them here."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000732712-26-000007-live-p0263",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+          "section_path": [
+            "FORM 10-K",
+            "Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA"
+          ],
+          "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+          "model_item": {
+            "index": 1,
+            "basis": "consolidated_net_income",
+            "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+            "period_matches": true,
+            "support": "direct",
+            "reason": "Management explicitly attributes the 2025 versus 2024 change in Consolidated Net Income primarily to factors affecting consolidated operating revenues and expenses."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000732712-26-000007-live-p0263",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+          "section_path": [
+            "FORM 10-K",
+            "Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA"
+          ],
+          "spans": [
+            "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000732712-26-000007-live-p0263",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+              "section_path": [
+                "FORM 10-K",
+                "Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA"
+              ],
+              "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 1,
+                "source_basis": "unknown",
+                "role": "direct",
+                "source_quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+                "limitation": "General cross-reference explanation; does not itemize the underlying factors in this sentence."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains the change in Consolidated Net Income during 2025 versus 2024.",
+                "limitation": "Broad explanation refers to factors described elsewhere rather than itemizing them here."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000732712-26-000007-live-p0263",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+              "section_path": [
+                "FORM 10-K",
+                "Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA"
+              ],
+              "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+              "model_item": {
+                "index": 1,
+                "basis": "consolidated_net_income",
+                "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+                "period_matches": true,
+                "support": "direct",
+                "reason": "Management explicitly attributes the 2025 versus 2024 change in Consolidated Net Income primarily to factors affecting consolidated operating revenues and expenses."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000732712-26-000007-live-p0263",
+              "role": "direct",
+              "reason": "explicit_consolidated",
+              "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses.",
+              "section_path": [
+                "FORM 10-K",
+                "Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Passage 1 directly states management’s explanation for the change in Consolidated Net Income during 2025 versus 2024."
+            }
+          ]
+        },
+        "sol": {
+          "status": "supported",
+          "reason": "Passage 1 directly addresses the year-over-year change at the consolidated net income scope. It identifies the primary drivers by category and refers to the preceding discussion for details."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動資產",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0000732712-26-000007-t0083-r006",
+              "0000732712-26-000007-t0083-r010",
+              "0000732712-26-000007-t0083-r011",
+              "0000732712-26-000007-t0083-r012",
+              "0000732712-26-000007-t0083-r013"
+            ],
+            "reason": "Accounts receivable: API absent or ambiguous and existing parser fallback unavailable or inconsistent; Less Allowance for credit losses: API absent or ambiguous and existing parser fallback unavailable or inconsistent; API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r006:2025-12-31",
+          "label": "Cash and cash equivalents",
+          "value": "19048000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-270"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r010:2025-12-31",
+          "label": "Accounts receivable, net",
+          "value": "27097000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r010"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-276"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r011:2025-12-31",
+          "label": "Inventories",
+          "value": "2441000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-278"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r012:2025-12-31",
+          "label": "Prepaid expenses and other",
+          "value": "8336000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r012"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-280"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r013:2025-12-31",
+          "label": "Total current assets",
+          "value": "56922000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r013"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-282"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R1",
+            "description": "Identify current asset line items and values at the reporting date.",
+            "status": "partial",
+            "reason": "Accounts receivable: API absent or ambiguous and existing parser fallback unavailable or inconsistent; Less Allowance for credit losses: API absent or ambiguous and existing parser fallback unavailable or inconsistent; API absent or ambiguous and existing parser fallback unavailable or inconsistent",
+            "python_issues": [],
+            "category": "data_unavailable"
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Evidence Not Found"
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動負債",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000732712-26-000007-t0083-r030",
+              "0000732712-26-000007-t0083-r031",
+              "0000732712-26-000007-t0083-r032",
+              "0000732712-26-000007-t0083-r033",
+              "0000732712-26-000007-t0083-r034"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000732712-26-000007-t0083-r030",
+              "0000732712-26-000007-t0083-r031",
+              "0000732712-26-000007-t0083-r032",
+              "0000732712-26-000007-t0083-r033",
+              "0000732712-26-000007-t0083-r034"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r030:2025-12-31",
+          "label": "Debt maturing within one year",
+          "value": "18618000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r030"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-304"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r031:2025-12-31",
+          "label": "Accounts payable and accrued liabilities",
+          "value": "24981000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r031"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-306"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r032:2025-12-31",
+          "label": "Current operating lease liabilities",
+          "value": "4542000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r032"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-308"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r033:2025-12-31",
+          "label": "Other current liabilities",
+          "value": "14229000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r033"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-310"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000732712-26-000007-t0083-r034:2025-12-31",
+          "label": "Total current liabilities",
+          "value": "62370000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000732712-26-000007-t0083-r034"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-312"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    }
+  ]
+}
