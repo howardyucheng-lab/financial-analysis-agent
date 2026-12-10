@@ -21,6 +21,12 @@ def _execution(key: str) -> str:
     return badge(label, tone)
 
 
+def _badges(stage: dt.Stage) -> str:
+    """Execution state, plus the outcome when it says something the state does not."""
+    same = stage.outcome == stage.execution
+    return _execution(stage.execution) + ("" if same else " " + _outcome(stage.outcome))
+
+
 LEGEND = (
     "Supported · Partially Supported · Unsupported · Rejected are assessment outcomes. "
     "Skipped: the engine chose not to run the stage. Not Applicable: the stage is not part of "
@@ -44,16 +50,16 @@ def render_trace(run: RunView, question: dict) -> None:
             f'<div class="s3-stage-n">{i}</div>'
             f'<div class="s3-stage-title">{esc(s.title)}</div>'
             f'<div class="s3-stage-actor">{esc(s.actor)}</div>'
-            f'<div class="s3-stage-badges">{_execution(s.execution)} {_outcome(s.outcome)}</div>'
+            f'<div class="s3-stage-badges">{_badges(s)}</div>'
             f'<div class="s3-stage-result">{esc(s.result)}</div></div>'
         )
     html_block(f'<div class="s3-trace">{"".join(cells)}</div>')
-    with st.expander("Stage details: recorded reasoning and sources", expanded=False):
+    with st.expander("Stage details: recorded reasoning and sources", expanded=True):
         for s in trace.stages:
             rows = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in s.details)
             html_block(
                 f'<div class="s3-stage-detail"><div class="s3-stage-detail-head"><b>{esc(s.title)}'
-                f"</b> {_execution(s.execution)} {_outcome(s.outcome)}"
+                f"</b> {_badges(s)}"
                 f'<span class="s3-muted"> · {esc(s.actor)}</span></div>'
                 f'<div class="s3-stage-reason"><span class="s3-muted">Recorded reason</span> '
                 f"{esc(s.reason)}</div>"
@@ -126,7 +132,7 @@ PLANNED = "Planned feature — not available in this version"
 def render_human_evidence(question: dict) -> None:
     """Reserved section only: every input is disabled and nothing is stored or submitted."""
     qid = question["question_id"]
-    with st.expander("Human-supplied evidence · planned feature", expanded=False):
+    with st.container(border=True):
         html_block(
             f"{layer('Human · Supplied evidence', 'human')}"
             f'<p>{badge(PLANNED, "dashed")}</p><p class="s3-muted">A reviewer will be able to '

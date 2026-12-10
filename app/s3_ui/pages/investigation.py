@@ -74,9 +74,6 @@ def render(ctx: Context) -> None:
     with right:
         _rationale(run, question)
     _findings(ctx, question, decisions)
-    st.divider()
-    render_trace(run, question)
-    render_human_evidence(question)
 
 
 def _review_label(decisions: dict, qid: str) -> str:
@@ -90,20 +87,21 @@ def _question_list(run: RunView, decisions: dict) -> None:
         for q in run.questions
     }
     captions = [
-        f"{q['question_id']} · AI: {p.status_label(q.get('display_status'))[0]} · "
-        f"Review: {_review_label(decisions, q['question_id'])}"
+        f"{q['question_id']} · AI {p.status_label(q.get('display_status'))[0]} · "
+        f"{_review_label(decisions, q['question_id'])}"
         for q in run.questions
     ]
     html_block(layer(f"Questions ({len(run.questions)})", "neutral"))
-    st.radio(
-        "Question",
-        list(labels),
-        key="question",
-        format_func=lambda qid: labels[qid],
-        captions=captions,
-        label_visibility="collapsed",
-        on_change=_on_pick,
-    )
+    with st.container(key="s3_qnav"):
+        st.radio(
+            "Question",
+            list(labels),
+            key="question",
+            format_func=lambda qid: labels[qid],
+            captions=captions,
+            label_visibility="collapsed",
+            on_change=_on_pick,
+        )
 
 
 def _rationale(run: RunView, question: dict) -> None:
@@ -117,7 +115,7 @@ def _rationale(run: RunView, question: dict) -> None:
     )
     signal_ids = question.get("signal_ids") or []
     html_block(
-        f'<div class="s3-title" style="font-size:20px">{esc(meta["title"])} '
+        f'<div class="s3-subtitle">{esc(meta["title"])} '
         f"{badge(meta['lens'], 'neutral')}</div>"
         + layer(f"Data · Triggering signals ({len(signal_ids)})", "data")
     )
@@ -172,19 +170,50 @@ def _rationale(run: RunView, question: dict) -> None:
     )
 
 
+def _step(run: RunView, qid: str, offset: int) -> None:
+    ids = [q["question_id"] for q in run.questions]
+    target = ids[(ids.index(qid) + offset) % len(ids)]
+    st.session_state.question = target
+    st.session_state.focus_q = target
+    st.query_params["q"] = target
+
+
 def _findings(ctx: Context, q: dict, decisions: dict) -> None:
     run = ctx.run
     current = decisions.get(q["question_id"])
     label, tone, description = p.status_label(q.get("display_status"))
+    ids = [x["question_id"] for x in run.questions]
     st.divider()
-    html_block(
-        f'<div class="s3-title" style="font-size:20px">Investigation Findings · '
-        f'<span class="s3-mono" style="font-size:16px">{esc(q["question_id"])}</span></div>'
-        f'<p style="margin:0 0 6px">{esc(q.get("question"))}</p>'
-        f"<p>AI analysis {badge(label, tone)} &nbsp; "
-        f"Human review {decision_badge(current)} "
-        f'<span class="s3-muted">{esc(description)}</span></p>'
+    head, nav = st.columns([7, 3], vertical_alignment="center")
+    with head:
+        html_block(
+            f'<div class="s3-qhead"><span class="s3-subtitle">Investigation findings</span>'
+            f'<span class="s3-mono">{esc(q["question_id"])} · question '
+            f"{ids.index(q['question_id']) + 1} of {len(ids)}</span></div>"
+            f'<p style="margin:0 0 2px">{esc(q.get("question"))}</p>'
+            f'<div class="s3-statusline">AI analysis {badge(label, tone)} '
+            f"Human review {decision_badge(current)} "
+            f'<span class="s3-muted">{esc(description)}</span></div>'
+        )
+    with nav:
+        b1, b2 = st.columns(2)
+        b1.button("‹ Previous", key="q_prev", on_click=_step, args=(run, q["question_id"], -1),
+                  disabled=len(ids) < 2, use_container_width=True)  # fmt: skip
+        b2.button("Next ›", key="q_next", on_click=_step, args=(run, q["question_id"], 1),
+                  disabled=len(ids) < 2, use_container_width=True)  # fmt: skip
+    findings, trace, supplied = st.tabs(
+        ["Findings and evidence", "Evidence Decision Trace", "Human-supplied evidence (planned)"]
     )
+    with trace:
+        render_trace(run, q)
+    with supplied:
+        render_human_evidence(q)
+    with findings:
+        _findings_body(ctx, q, current)
+
+
+def _findings_body(ctx: Context, q: dict, current: dict | None) -> None:
+    run = ctx.run
     left, right = st.columns([1, 1])
     with left:
         _requirements(q)

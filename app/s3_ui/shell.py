@@ -264,11 +264,12 @@ def header(ctx: Context) -> None:
     catalog = run_store.load_catalog()
     run_ids = [e["run_id"] for e in catalog]
     names = {e["run_id"]: p.run_option_label(e) for e in catalog}
-    c1, c2, c3 = st.columns([1.8, 4.4, 2.0], vertical_alignment="center")
+    bar = st.container(key="s3_topbar")
+    c1, c2, c3 = bar.columns([1.45, 4.3, 2.25], vertical_alignment="center", gap="small")
     with c1:
         html_block(
-            '<div class="s3-title" style="font-size:20px;margin:0">S3 Workbench</div>'
-            '<div class="s3-muted">Financial analysis review workspace</div>'
+            '<div class="s3-brand"><span class="s3-brand-name">S3 Workbench</span>'
+            '<span class="s3-brand-sub">Financial analysis review</span></div>'
         )
     with c2:
         if ctx.mode == DEMO and run_ids:
@@ -278,6 +279,7 @@ def header(ctx: Context) -> None:
                 key="run",
                 format_func=lambda t: names.get(t, t),
                 on_change=_sync_params,
+                label_visibility="collapsed",
             )
         elif ctx.mode == LIVE:
             runs = runner().runs()
@@ -291,12 +293,18 @@ def header(ctx: Context) -> None:
                 key="live_pick",
                 format_func=lambda r: labels.get(r, r),
                 on_change=_sync_live_run,
+                label_visibility="collapsed",
             )
         else:
-            html_block('<div class="s3-muted">Company</div><div>No analysis open</div>')
+            html_block('<div class="s3-brand-sub">No analysis open</div>')
     with c3:
         st.segmented_control(
-            "Data source", [DEMO, LIVE], key="mode", on_change=_sync_params, selection_mode="single"
+            "Data source",
+            [DEMO, LIVE],
+            key="mode",
+            on_change=_sync_params,
+            selection_mode="single",
+            label_visibility="collapsed",
         )
     if ctx.run:
         target, prior = ctx.run.periods()
@@ -305,7 +313,7 @@ def header(ctx: Context) -> None:
         role = p.role_label((ctx.entry or {}).get("role"))
         html_block(
             '<div class="s3-header">'
-            f'<span class="s3-field">Company <b>{esc(ctx.run.company)}</b> '
+            f'<span class="s3-field s3-company"><b>{esc(ctx.run.company)}</b> '
             f"({esc(ctx.run.ticker)})</span>"
             f'<span class="s3-field">Periods <b class="s3-mono">{esc(target)} vs '
             f"{esc(prior)}</b></span>"
@@ -318,6 +326,7 @@ def header(ctx: Context) -> None:
             "</div>"
         )
     html_block(f'<div class="s3-disclaimer" role="note">{esc(p.DISCLAIMER)}</div>')
+
     if not ctx.runtime.ok:
         html_block(
             '<div class="s3-warning-bar" role="alert"><b>Runtime check failed.</b> '

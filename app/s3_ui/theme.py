@@ -1,7 +1,7 @@
 """Fluent 2-inspired light palette (UI/UX design section 9) and the contrast checks behind it.
 
-Text colours are the AA-adjusted variants: #0F6CBD for links and DATA headings (#0078D4 only fills
-buttons,
+Text colours are the AA-adjusted variants: #0F6CBD for links and DATA headings (#0078D4 fills the
+global header behind white text, buttons,
 selection bars, chart bars and borders), #835E09 for warning label text (#986F0B only for borders
 and the
 threshold rule). Not affiliated with Microsoft; "Fluent-inspired" names the design reference only.
@@ -39,6 +39,9 @@ PALETTE = {
     "candidate_border": "#E6CF95",
     "chart_prior": "#A9C4E0",
     "chart_current": "#0078D4",
+    "header_active": "#004E8C",  # selected data source in the blue header (white text)
+    "quote_rule": "#C7C7C7",  # evidence quote rule (border only)
+    "connector": "#8A8A8A",  # trace stage connector (decorative)
 }
 
 # (foreground, background) pairs used for text in the UI; each must reach WCAG AA 4.5:1.
@@ -68,7 +71,8 @@ TEXT_PAIRS = [
     ("text", "neutral_bg"),
     ("text_secondary", "neutral_bg"),
     ("text", "error_bg"),  # form error messages (M2)
-    ("surface", "primary"),  # white text on primary buttons
+    ("surface", "primary"),  # white text on primary buttons and the global header
+    ("surface", "header_active"),  # selected data source in the header
 ]
 
 

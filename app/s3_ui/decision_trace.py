@@ -277,7 +277,7 @@ def _retrieval(rec: dict, route: str, nodes: list[str]) -> Stage:
         execution="executed",
         outcome=None,
         result=f"{len(candidates)} passages retrieved",
-        reason="Top passages by embedding similarity to the question (engine retrieval).",
+        reason="Retrieval records similarity scores, not reasons (see the details below).",
         details=details,
         source="Q_<id>.json › retrieval_query, candidates, top15_scores, context_expansion",
     )

@@ -74,7 +74,7 @@ def _bars(rows: list[dict], kind: str, threshold: float | None = None, zero_line
             .mark_rule(color=PALETTE["text_secondary"], size=1)
             .encode(x=alt.X("z:Q", scale=scale))
         )
-    chart = alt.layer(*layers).properties(height=34 * len(df) + 16, background=PALETTE["surface"])
+    chart = alt.layer(*layers).properties(height=28 * len(df) + 36, background=PALETTE["surface"])
     return _style(chart)
 
 

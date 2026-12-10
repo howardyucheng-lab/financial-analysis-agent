@@ -162,7 +162,7 @@ def test_investigation_and_overview_show_the_human_decision():
     text = _text(at)
     assert "Accounting basis mismatch (BC-61)." in text
     assert "Review this question" in [b.label for b in at.button]
-    assert "Q_NET_001 · AI: Answered · Review: Reject" in str(at.radio(key="question").proto)
+    assert "Q_NET_001 · AI Answered · Reject" in str(at.radio(key="question").proto)
     at = _app("overview", run_id)
     assert "1/4 questions decided" in _text(at) and "In review" in _text(at)
 
