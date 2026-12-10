@@ -49,3 +49,7 @@
 - 系統不把營業利益的原因延伸到淨利或營收，也不做橋接推論。
 - 有非控制權益而證據口徑無法確認時不作答（BC-61）。
 - 證據只說明抵銷因素時，答案只能列出抵銷因素，並標明缺口，例如 MDLZ Q_OPI_001。
+
+## V1.0 凍結後發現（Post-Freeze）
+
+- **BC-64｜XBRL 利息費用 Concept 對照**（Open，Deferred to V1.1）：MSFT、NVDA 使用 `InterestExpenseNonoperating`，核心只接受 `InterestExpense`，因此利息費用缺失，兩項利息保障訊號 unavailable。目前維持 unavailable，不以未驗證數字代替。同類案例：Coca-Cola（BC-39）。詳見 [bad-cases](../bad-cases/bad-cases.zh-TW.md)。

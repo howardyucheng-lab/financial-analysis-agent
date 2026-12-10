@@ -2011,3 +2011,9 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 應用凍結重新產生：`e28996c0836c`，153 個檔案，凍結於 commit `c30fc36`。
 
 結果為達成。未推送。[結果](S3-simplified-mvp/productization/demo-msft-nvda/RESULTS.zh-TW.md)
+
+2026-12-10：依專案開發者指示，登記 Post-Freeze Bad Case **BC-64**（XBRL 利息費用 Concept 對照）。MSFT、NVDA 使用 `InterestExpenseNonoperating`，同類案例為 Coca-Cola BC-39。狀態：Open／Deferred to V1.1。
+- 登記位置：`bad-cases.zh-TW.md` 新增「V1.0 凍結後發現」一節，與凍結前的 Bad Case 分開；`07-KNOWN-LIMITATIONS` 新增一行。
+- 只修改文件，未修改程式，未呼叫 API。
+
+結果為達成。
