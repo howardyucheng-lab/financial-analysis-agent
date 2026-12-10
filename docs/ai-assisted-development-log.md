@@ -2045,3 +2045,14 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 依賴被 git 忽略的保存資料的測試在 CI 上會 skip。Linux 的進度列顯示約 50 個 skip；精確的 passed／skipped 數字因為 GitHub 的 log 檢視器沒有讀到，列為未驗證。
 
 結果為達成（CI 綠燈）。尚未合併 main，等待核准。
+
+2026-12-10：依專案開發者指示進行 Docker 化（屬於 V1.0 產品化）。從 `1a55b80` 建立 `deploy/docker-v1.0` 分支，新增：
+- `Dockerfile`：非 root 使用者、HEALTHCHECK、`/data` volume。
+- `.dockerignore`：白名單，221 個檔案、3.14 MB。
+- `deploy/requirements-runtime.txt`、`deploy/container_check.py`、`.github/workflows/docker.yml`。
+
+驗證：
+- 白名單模擬在本機通過（runtime ok、Demo 頁面正常、資料持久化）。
+- 本機沒有 Docker，`docker build` 尚未執行，列為未驗證。
+
+凍結的核心與應用都沒有變動。結果為部分達成。[Docker 文件](../deploy/DOCKER.zh-TW.md)
