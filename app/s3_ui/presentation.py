@@ -118,6 +118,7 @@ NO_AUTHORIZATION_SAVED = (
 REJECTION_STAGES = {"scope_rejection", "period_rejection", "pending_review"}
 
 ROLES = {
+    "primary_demo": "Primary demo",
     "development": "Development",
     "held_out_official": "Held-out · official (original)",
     "held_out_rerun": "Held-out · re-run after BC-61",

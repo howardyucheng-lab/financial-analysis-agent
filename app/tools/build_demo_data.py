@@ -48,8 +48,26 @@ OFFICIAL_HELD_OUT = (
     "Official Held-out result: runtime bb9bd377 (SHW and VZ together) — 0/4 valid answers, "
     "1 incorrect authorization (BC-61, accounting basis, VZ)."
 )
+PRIMARY = (
+    "Run on the frozen runtime 382dd147 through the Workbench Live entry (real engine), "
+    "2026-12-10, approved by the developer; saved unchanged."
+)
 RERUN_NOTE = "This re-run does not replace the official Held-out result; open the bb9bd377 run."
 RUNS = [
+    {
+        "run_id": "MSFT-382dd147",
+        "ticker": "MSFT",
+        "folder": "demo-msft-nvda",
+        "role": "primary_demo",
+        "note": "Primary Cached Demo company (default). Questions selected automatically.",
+    },
+    {
+        "run_id": "NVDA-382dd147",
+        "ticker": "NVDA",
+        "folder": "demo-msft-nvda",
+        "role": "primary_demo",
+        "note": "Primary Cached Demo company. Questions selected automatically.",
+    },
     {
         "run_id": "MDLZ-da2f8ed9",
         "ticker": "MDLZ",
@@ -154,7 +172,9 @@ def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
         "role": spec["role"],
         "runtime": summary["runtime_tree_sha256"],
         "source_experiment": f"{spec['folder']}/live-{spec['ticker']}",
-        "equivalence": ORIGINAL_HELD_OUT if spec["role"] == "held_out_official" else EQUIVALENCE,
+        "equivalence": {"held_out_official": ORIGINAL_HELD_OUT, "primary_demo": PRIMARY}.get(
+            spec["role"], EQUIVALENCE
+        ),
         "note": spec["note"],
         "official_result": OFFICIAL_HELD_OUT if spec["role"].startswith("held_out") else None,
         "rerun_note": RERUN_NOTE if spec["role"] == "held_out_rerun" else None,

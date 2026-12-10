@@ -1,0 +1,39 @@
+{
+  "scope": {
+    "ticker": "MSFT",
+    "previous_year": 2025,
+    "current_year": 2026
+  },
+  "questions": [
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ]
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ]
+    }
+  ],
+  "financial_observations": [],
+  "unavailable_signals": [
+    {
+      "signal_id": "low_interest_coverage",
+      "missing": [
+        "2026:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "interest_coverage_deterioration",
+      "missing": [
+        "2025:interest_expense",
+        "2026:interest_expense"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1586 @@
+{
+  "composer_version": 2,
+  "ticker": "NVDA",
+  "filing": {
+    "ticker": "NVDA",
+    "accession": "0001045810-26-000021",
+    "filing_date": "2026-02-25",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2026,
+      "period_end": "2026-01-25",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2026",
+        "DocumentPeriodEndDate": "January 25 , 2026",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-27"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2025,
+      "period_end": "2025-01-26",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "January 26 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-29"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_OPM_001",
+      "question": "How did management explain the change in operating margin during the period?",
+      "signal_ids": [
+        "operating_margin_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業利益率",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating margin values and change for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-26-000021-t0021-r004",
+              "0001045810-26-000021-t0021-r011"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r004:2026-01-25",
+          "label": "Revenue",
+          "value": "215938000000",
+          "period": "2026-01-25",
+          "unit": "USD",
+          "period_start": "2025-01-27",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-72"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r004:2025-01-26",
+          "label": "Revenue",
+          "value": "130497000000",
+          "period": "2025-01-26",
+          "unit": "USD",
+          "period_start": "2024-01-29",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-73"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r004:yoy",
+          "label": "Revenue YoY",
+          "value": "65.47353579009479145114447075",
+          "unit": "%",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-73",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-72"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r011:2026-01-25",
+          "label": "Operating income",
+          "value": "130387000000",
+          "period": "2026-01-25",
+          "unit": "USD",
+          "period_start": "2025-01-27",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-90"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r011:2025-01-26",
+          "label": "Operating income",
+          "value": "81453000000",
+          "period": "2025-01-26",
+          "unit": "USD",
+          "period_start": "2024-01-29",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:2025-01-26",
+          "label": "Operating margin",
+          "value": "62.41752683969746430952435688",
+          "unit": "%",
+          "period": "2025-01-26",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004",
+            "0001045810-26-000021-t0021-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-73",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:2026-01-25",
+          "label": "Operating margin",
+          "value": "60.38168363141272031786901796",
+          "unit": "%",
+          "period": "2026-01-25",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004",
+            "0001045810-26-000021-t0021-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-72",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-90"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:percentage_point_change",
+          "label": "Operating margin change",
+          "value": "-2.035843208284743991655338920",
+          "unit": "percentage points",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004",
+            "0001045810-26-000021-t0021-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-72",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-73",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-90",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-91"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0428",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 5,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+            "limitation": "Explains a margin change, but it is gross margin, not operating margin."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains the gross margin change with the transition and charge, preserving basis-point scope via percentage movement.",
+            "limitation": "Gross margin rather than operating margin."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0400",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Summary"
+          ],
+          "quote": "Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 6,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+            "limitation": "Explains a margin change, but it is gross margin, not operating margin."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "States the margin decreased and gives the drivers for the change.",
+            "limitation": "Gross margin rather than operating margin."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "quote": "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 15,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+            "limitation": "Explains gross margin effects, not consolidated operating margin."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Gives the net effect on gross margin with explicit percentage impacts and the causal drivers.",
+            "limitation": "Gross margin rather than operating margin."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-26-000021-live-p0420",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Operating Income by Reportable Segments"
+          ],
+          "quote": "Reportable segment operating income – The year over year increase in Compute & Networking segment operating income was driven by growth in revenue, partially offset by a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. The year over year increase in Graphics segment operating income was driven by the growth in revenue.",
+          "model_item": {
+            "index": 4,
+            "basis": "reportable_segment_operating_income",
+            "quote": "Reportable segment operating income – The year over year increase in Compute & Networking segment operating income was driven by growth in revenue, partially offset by a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. The year over year increase in Graphics segment operating income was driven by the growth in revenue.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The fiscal 2026 year-over-year explanation concerns operating income by segment, not consolidated operating margin."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-26-000021-live-p0428",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+          "model_item": {
+            "index": 5,
+            "basis": "consolidated_gross_margin",
+            "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Management explains a 390-basis-point decline in gross margin, not in operating margin."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-26-000021-live-p0401",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Summary"
+          ],
+          "quote": "Operating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs.",
+          "model_item": {
+            "index": 12,
+            "basis": "consolidated_operating_expenses",
+            "quote": "Operating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Management explains growth in operating expenses without linking it to a change in consolidated operating margin."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-26-000021-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "quote": "The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+          "model_item": {
+            "index": 15,
+            "basis": "consolidated_gross_margin",
+            "quote": "The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The quantified effects are on gross margin in each year, not on consolidated operating margin."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001045810-26-000021-live-p0428",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "spans": [
+            "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0428",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Gross Profit and Gross Margin"
+              ],
+              "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 5,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+                "limitation": "Explains a margin change, but it is gross margin, not operating margin."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains the gross margin change with the transition and charge, preserving basis-point scope via percentage movement.",
+                "limitation": "Gross margin rather than operating margin."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001045810-26-000021-live-p0428",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Gross Profit and Gross Margin"
+              ],
+              "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+              "model_item": {
+                "index": 5,
+                "basis": "consolidated_gross_margin",
+                "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Management explains a 390-basis-point decline in gross margin, not in operating margin."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-26-000021-live-p0400",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Summary"
+          ],
+          "spans": [
+            "Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0400",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2026 Summary"
+              ],
+              "quote": "Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 6,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+                "limitation": "Explains a margin change, but it is gross margin, not operating margin."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "States the margin decreased and gives the drivers for the change.",
+                "limitation": "Gross margin rather than operating margin."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-26-000021-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "spans": [
+            "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+            "The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Gross Profit and Gross Margin"
+              ],
+              "quote": "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 15,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+                "limitation": "Explains gross margin effects, not consolidated operating margin."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Gives the net effect on gross margin with explicit percentage impacts and the causal drivers.",
+                "limitation": "Gross margin rather than operating margin."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001045810-26-000021-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Gross Profit and Gross Margin"
+              ],
+              "quote": "The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+              "model_item": {
+                "index": 15,
+                "basis": "consolidated_gross_margin",
+                "quote": "The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The quantified effects are on gross margin in each year, not on consolidated operating margin."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-26-000021-live-p0420",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Operating Income by Reportable Segments"
+          ],
+          "spans": [
+            "Reportable segment operating income – The year over year increase in Compute & Networking segment operating income was driven by growth in revenue, partially offset by a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. The year over year increase in Graphics segment operating income was driven by the growth in revenue."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001045810-26-000021-live-p0420",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Operating Income by Reportable Segments"
+              ],
+              "quote": "Reportable segment operating income – The year over year increase in Compute & Networking segment operating income was driven by growth in revenue, partially offset by a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. The year over year increase in Graphics segment operating income was driven by the growth in revenue.",
+              "model_item": {
+                "index": 4,
+                "basis": "reportable_segment_operating_income",
+                "quote": "Reportable segment operating income – The year over year increase in Compute & Networking segment operating income was driven by growth in revenue, partially offset by a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. The year over year increase in Graphics segment operating income was driven by the growth in revenue.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The fiscal 2026 year-over-year explanation concerns operating income by segment, not consolidated operating margin."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0001045810-26-000021-live-p0401",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Summary"
+          ],
+          "spans": [
+            "Operating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001045810-26-000021-live-p0401",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2026 Summary"
+              ],
+              "quote": "Operating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs.",
+              "model_item": {
+                "index": 12,
+                "basis": "consolidated_operating_expenses",
+                "quote": "Operating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Management explains growth in operating expenses without linking it to a change in consolidated operating margin."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                5,
+                6,
+                15
+              ],
+              "reason": "The passages explain margin drivers and preserve percentage scope, but they address gross margin rather than consolidated operating margin."
+            }
+          ]
+        },
+        "sol": {
+          "status": "unresolved",
+          "reason": "The requirement does not specify a period; the reviewed passages concern fiscal 2026 versus fiscal 2025. None explicitly attributes a change in consolidated operating margin to management-identified drivers. The gross-margin basis points cannot be carried over to operating margin."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "期末存貨餘額",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify period-end inventory balances for both reporting dates.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-26-000021-t0023-r008"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0023-r008:2026-01-25",
+          "label": "Inventories",
+          "value": "21403000000",
+          "period": "2026-01-25",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001045810-26-000021-t0023-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-147"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0023-r008:2025-01-26",
+          "label": "Inventories",
+          "value": "10080000000",
+          "period": "2025-01-26",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001045810-26-000021-t0023-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-148"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0023-r008:yoy",
+          "label": "Inventories YoY",
+          "value": "112.3313492063492063492063492",
+          "unit": "%",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-t0023-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-148",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-147"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0520",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Critical Audit Matters"
+          ],
+          "quote": "As of January 25, 2026, the Company’s consolidated inventories balance was $21.4 billion and the Company’s consolidated outstanding inventory purchase and long-term supply and capacity obligations balance was $95.2 billion, of which a significant portion relates to inventory purchase obligations.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 3,
+            "source_basis": "ending_inventory",
+            "role": "partial",
+            "source_quote": "As of January 25, 2026, the Company’s consolidated inventories balance was $21.4 billion and the Company’s consolidated outstanding inventory purchase and long-term supply and capacity obligations balance was $95.2 billion, of which a significant portion relates to inventory purchase obligations.",
+            "limitation": "States the ending inventory balance and related obligations, but does not explain the period change in total ending inventory."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly states the consolidated inventories balance and the drivers affecting inventory levels and purchase commitments.",
+            "limitation": "Gives balance and contributing factors, but not a period-over-period change in ending inventory balance."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001045810-26-000021-live-p0520",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Critical Audit Matters"
+          ],
+          "spans": [
+            "As of January 25, 2026, the Company’s consolidated inventories balance was $21.4 billion and the Company’s consolidated outstanding inventory purchase and long-term supply and capacity obligations balance was $95.2 billion, of which a significant portion relates to inventory purchase obligations."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0520",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 15. Exhibits and Financial Statement Schedules",
+                "Critical Audit Matters"
+              ],
+              "quote": "As of January 25, 2026, the Company’s consolidated inventories balance was $21.4 billion and the Company’s consolidated outstanding inventory purchase and long-term supply and capacity obligations balance was $95.2 billion, of which a significant portion relates to inventory purchase obligations.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 3,
+                "source_basis": "ending_inventory",
+                "role": "partial",
+                "source_quote": "As of January 25, 2026, the Company’s consolidated inventories balance was $21.4 billion and the Company’s consolidated outstanding inventory purchase and long-term supply and capacity obligations balance was $95.2 billion, of which a significant portion relates to inventory purchase obligations.",
+                "limitation": "States the ending inventory balance and related obligations, but does not explain the period change in total ending inventory."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly states the consolidated inventories balance and the drivers affecting inventory levels and purchase commitments.",
+                "limitation": "Gives balance and contributing factors, but not a period-over-period change in ending inventory balance."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [
+                3
+              ],
+              "reason": "The passages mention inventory provisions and inventory balances, but none directly explains the change in total ending inventory for a matching period and scope."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營收",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-26-000021-t0021-r004"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r004:2026-01-25",
+          "label": "Revenue",
+          "value": "215938000000",
+          "period": "2026-01-25",
+          "unit": "USD",
+          "period_start": "2025-01-27",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-72"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r004:2025-01-26",
+          "label": "Revenue",
+          "value": "130497000000",
+          "period": "2025-01-26",
+          "unit": "USD",
+          "period_start": "2024-01-29",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-73"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-t0021-r004:yoy",
+          "label": "Revenue YoY",
+          "value": "65.47353579009479145114447075",
+          "unit": "%",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-t0021-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-73",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-72"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0395",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Summary"
+          ],
+          "quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 5,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+            "limitation": "States the change, but not the cause."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "States the period revenue level and change from prior year.",
+            "limitation": "No driver or offset explained."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0694",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Notes to the Consolidated Financial Statements"
+          ],
+          "quote": "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 11,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+            "limitation": "Explains only the geography mix and one demand driver; no broader offsets or other material drivers."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explicitly explains a revenue increase by geography and gives the driver for U.S. revenue growth.",
+            "limitation": "Covers only the U.S./outside-U.S. revenue mix and U.S. demand driver."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0001045810-26-000021-live-p0395",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Summary"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "stage": "scope_rejection"
+        },
+        {
+          "id": "0001045810-26-000021-live-p0694",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Notes to the Consolidated Financial Statements"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001045810-26-000021-live-p0395",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2026 Summary"
+          ],
+          "spans": [
+            "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0395",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2026 Summary"
+              ],
+              "quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 5,
+                "source_basis": "net_sales",
+                "role": "direct",
+                "source_quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+                "limitation": "States the change, but not the cause."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "States the period revenue level and change from prior year.",
+                "limitation": "No driver or offset explained."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001045810-26-000021-live-p0395",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2026 Summary"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-26-000021-live-p0694",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Notes to the Consolidated Financial Statements"
+          ],
+          "spans": [
+            "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0694",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 15. Exhibits and Financial Statement Schedules",
+                "Notes to the Consolidated Financial Statements"
+              ],
+              "quote": "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 11,
+                "source_basis": "net_sales",
+                "role": "direct",
+                "source_quote": "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+                "limitation": "Explains only the geography mix and one demand driver; no broader offsets or other material drivers."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explicitly explains a revenue increase by geography and gives the driver for U.S. revenue growth.",
+                "limitation": "Covers only the U.S./outside-U.S. revenue mix and U.S. demand driver."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001045810-26-000021-live-p0694",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+              "section_path": [
+                "Item 15. Exhibits and Financial Statement Schedules",
+                "Notes to the Consolidated Financial Statements"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                5,
+                11
+              ],
+              "reason": "The passages identify the revenue increase and one explanatory driver, but they do not provide a full consolidated revenue change analysis with all material drivers and offsets."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_CA_002",
+      "question": "How did management explain the change in current assets during the period?",
+      "signal_ids": [
+        "current_ratio_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動資產",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify the two period-end total current assets balances and their change.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-26-000021-f-152",
+              "0001045810-26-000021-f-151"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-f-152",
+          "label": "Total current assets",
+          "value": "80126000000",
+          "unit": "USD",
+          "period": "2025-01-26",
+          "period_start": null,
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001045810-26-000021-f-152"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-152"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-f-151",
+          "label": "Total current assets",
+          "value": "125605000000",
+          "unit": "USD",
+          "period": "2026-01-25",
+          "period_start": null,
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001045810-26-000021-f-151"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-151"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_CA_002:total_current_assets_change",
+          "label": "Total current assets change",
+          "value": "45479000000",
+          "unit": "USD",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-f-152",
+            "0001045810-26-000021-f-151"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-152",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-151"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_CA_002:total_current_assets_change_rate",
+          "label": "Total current assets change rate",
+          "value": "56.75935401742255946883658238",
+          "unit": "%",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-f-152",
+            "0001045810-26-000021-f-151"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-152",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-151"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0532",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Our Company"
+          ],
+          "quote": "Certain prior fiscal year balances have been reclassified to conform to the current fiscal year presentation. Non-marketable equity securities, previously presented within other assets, were reclassified to be presented separately on our consolidated balance sheets and had no impact to total assets or consolidated statement of cash flows.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 6,
+            "source_basis": "grouped_balance_sheet_driver",
+            "role": "partial",
+            "source_quote": "Certain prior fiscal year balances have been reclassified to conform to the current fiscal year presentation. Non-marketable equity securities, previously presented within other assets, were reclassified to be presented separately on our consolidated balance sheets and had no impact to total assets or consolidated statement of cash flows.",
+            "limitation": "Balance-sheet reclassification context only; does not explain a period change in total current assets."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Discusses reclassification between balance sheet categories and effect on total assets, but not a direct explanation of a change in current assets.",
+            "limitation": "Reclassification is not a period change in total current assets."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001045810-26-000021-live-p0605",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Note 7 - Cash Equivalents and Marketable Securities"
+          ],
+          "quote": "The balance as of January 25, 2026 includes $10.5 billion of investments which are subject to short-term lock-up restrictions on the ability to sell.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 10,
+            "source_basis": "grouped_balance_sheet_driver",
+            "role": "partial",
+            "source_quote": "The balance as of January 25, 2026 includes $10.5 billion of investments which are subject to short-term lock-up restrictions on the ability to sell.",
+            "limitation": "Presentation detail for investments; not a direct management explanation of total current assets change."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Shows reclassification and restricted investments within marketable securities, which may affect asset presentation but not a direct explanation of total current assets change.",
+            "limitation": "Partial balance-sheet context only."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001045810-26-000021-live-p0532",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Our Company"
+          ],
+          "spans": [
+            "Certain prior fiscal year balances have been reclassified to conform to the current fiscal year presentation. Non-marketable equity securities, previously presented within other assets, were reclassified to be presented separately on our consolidated balance sheets and had no impact to total assets or consolidated statement of cash flows."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0532",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 15. Exhibits and Financial Statement Schedules",
+                "Our Company"
+              ],
+              "quote": "Certain prior fiscal year balances have been reclassified to conform to the current fiscal year presentation. Non-marketable equity securities, previously presented within other assets, were reclassified to be presented separately on our consolidated balance sheets and had no impact to total assets or consolidated statement of cash flows.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 6,
+                "source_basis": "grouped_balance_sheet_driver",
+                "role": "partial",
+                "source_quote": "Certain prior fiscal year balances have been reclassified to conform to the current fiscal year presentation. Non-marketable equity securities, previously presented within other assets, were reclassified to be presented separately on our consolidated balance sheets and had no impact to total assets or consolidated statement of cash flows.",
+                "limitation": "Balance-sheet reclassification context only; does not explain a period change in total current assets."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Discusses reclassification between balance sheet categories and effect on total assets, but not a direct explanation of a change in current assets.",
+                "limitation": "Reclassification is not a period change in total current assets."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-26-000021-live-p0605",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "Item 15. Exhibits and Financial Statement Schedules",
+            "Note 7 - Cash Equivalents and Marketable Securities"
+          ],
+          "spans": [
+            "The balance as of January 25, 2026 includes $10.5 billion of investments which are subject to short-term lock-up restrictions on the ability to sell."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001045810-26-000021-live-p0605",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "section_path": [
+                "Item 15. Exhibits and Financial Statement Schedules",
+                "Note 7 - Cash Equivalents and Marketable Securities"
+              ],
+              "quote": "The balance as of January 25, 2026 includes $10.5 billion of investments which are subject to short-term lock-up restrictions on the ability to sell.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 10,
+                "source_basis": "grouped_balance_sheet_driver",
+                "role": "partial",
+                "source_quote": "The balance as of January 25, 2026 includes $10.5 billion of investments which are subject to short-term lock-up restrictions on the ability to sell.",
+                "limitation": "Presentation detail for investments; not a direct management explanation of total current assets change."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Shows reclassification and restricted investments within marketable securities, which may affect asset presentation but not a direct explanation of total current assets change.",
+                "limitation": "Partial balance-sheet context only."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "No passage directly explains the change in total current assets during the period."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure directly explaining the change in total current assets during the period.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current assets during the period.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_CL_002",
+      "question": "How did management explain the change in current liabilities during the period?",
+      "signal_ids": [
+        "current_ratio_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動負債",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify the two period-end total current liabilities balances and their change.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-26-000021-f-176",
+              "0001045810-26-000021-f-175"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current liabilities during the period."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-f-176",
+          "label": "Total current liabilities",
+          "value": "18047000000",
+          "unit": "USD",
+          "period": "2025-01-26",
+          "period_start": null,
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001045810-26-000021-f-176"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-176"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-26-000021-f-175",
+          "label": "Total current liabilities",
+          "value": "32163000000",
+          "unit": "USD",
+          "period": "2026-01-25",
+          "period_start": null,
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001045810-26-000021-f-175"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-175"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_CL_002:total_current_liabilities_change",
+          "label": "Total current liabilities change",
+          "value": "14116000000",
+          "unit": "USD",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-f-176",
+            "0001045810-26-000021-f-175"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-176",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-175"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_CL_002:total_current_liabilities_change_rate",
+          "label": "Total current liabilities change rate",
+          "value": "78.21798636892558319942372694",
+          "unit": "%",
+          "period": [
+            "2025-01-26",
+            "2026-01-25"
+          ],
+          "evidence_ids": [
+            "0001045810-26-000021-f-176",
+            "0001045810-26-000021-f-175"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-176",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#f-175"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [
+        {
+          "id": "0001045810-26-000021-live-p0001",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section_path": [
+            "FORM 10-K",
+            "For the fiscal year ended January 25, 2026"
+          ],
+          "spans": [
+            "For the fiscal year ended January 25, 2026"
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "quote": "For the fiscal year ended January 25, 2026",
+              "assessment": {
+                "relevance": "context",
+                "reason": "Fiscal-year header only; no explanation of liabilities change.",
+                "limitation": ""
+              },
+              "model_item": {
+                "role": "context"
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "No passage directly explains the change in total current liabilities during the period."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure directly explaining the change in total current liabilities during the period.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure directly explaining the change in total current liabilities during the period.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Context Only"
+    }
+  ]
+}
