@@ -1,6 +1,8 @@
 """Downloads: Markdown report, the unchanged AI JSON, and the review package (zip).
 
-- Markdown: a human-review status block, then composer/investigation-report.md byte for byte.
+- Markdown: the human-review status block; the review edition (report_md: the same Direct
+  Answers as the Investigation page, evidence assessment, decisions and notes, limitations and
+  audit information); then, as an appendix, composer/investigation-report.md byte for byte.
   Until the report has a decision in force, the file name and the first line say UNREVIEWED.
 - AI JSON: composer/investigation-report.json exactly as the engine saved it.
 - Review package: only when the report has a decision in force. It holds the report, the AI JSON,
@@ -17,7 +19,7 @@ import zipfile
 from datetime import UTC, datetime
 
 from . import presentation as p
-from . import runtime_check
+from . import report_md, runtime_check
 from .review import DECISIONS, IDENTITY_NOTE, ReviewService, signal_groups
 
 UNREVIEWED = "UNREVIEWED"
@@ -93,20 +95,23 @@ def status_block(service: ReviewService) -> str:
             (d["note"] if d else "").replace("|", "\\|").replace("\n", " "),
         ]
         lines.append("| " + " | ".join(cells) + " |")
-    lines += [
-        "",
-        "The AI analysis below is reproduced unchanged from the saved engine output "
-        "(composer/investigation-report.md).",
-        "",
-        "---",
-        "",
-    ]
+    lines += ["", "---", ""]
     return "\n".join(lines)
+
+
+APPENDIX = (
+    "\n---\n\n# Appendix: original AI analysis\n\n"
+    "Reproduced unchanged from the saved engine output (composer/investigation-report.md).\n\n"
+    "---\n\n"
+)
 
 
 def markdown_report(service: ReviewService) -> tuple[str, bytes]:
     original = (service.run.folder / "composer/investigation-report.md").read_bytes()
-    data = status_block(service).encode("utf-8") + original
+    body = (
+        status_block(service) + "\n" + report_md.review_edition(service, fingerprint()) + APPENDIX
+    )
+    data = body.encode("utf-8") + original
     return f"{service.run.run_id}-report-{_tag(service)}.md", data
 
 

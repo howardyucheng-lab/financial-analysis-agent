@@ -6,7 +6,8 @@ No API call: the Workbench runs with the MOCK engine. Live data comes from a *co
 var/ folder (the real SBUX run of 2026-12-10), so the original M4 records are never touched.
 Specific-year selection reads the SEC filing list (free metadata, no model call).
 
-Writes screenshots/ and result.json next to this file; scratch data goes to its git-ignored var/.
+Writes screenshots/ and result.json next to this file (or in the folder given as the first
+argument); scratch data goes to its git-ignored var/.
 """
 
 from __future__ import annotations
@@ -127,7 +128,8 @@ def download_all(page, out: Path) -> dict:
 
 def main() -> None:
     var = HERE / "var" / "workbench"
-    shots, out = HERE / "screenshots", HERE / "var" / "downloads"
+    dest = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE
+    shots, out = dest / "screenshots", HERE / "var" / "downloads"
     if var.exists():
         shutil.rmtree(var)
     shutil.copytree(M4_VAR, var, ignore=shutil.ignore_patterns("downloads-*", "server-*.log"))
@@ -261,7 +263,7 @@ def main() -> None:
             result["checks"]["live_ai_json_unchanged"] = got == saved.read_bytes()
         if name == "Review package (zip)":
             result["checks"]["live_zip_members"] = zipfile.ZipFile(out / info["file"]).namelist()
-    (HERE / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (dest / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 
