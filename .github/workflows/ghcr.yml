@@ -1,7 +1,10 @@
 name: Publish image to GHCR
 
-# Manual only: publishes the accepted Docker image for Azure Container Apps.
+# Publishes the Docker image for Azure Container Apps from deployment branches only.
+# (workflow_dispatch alone is not offered for a workflow that is not on the default branch.)
 on:
+  push:
+    branches: ["deploy/**"]
   workflow_dispatch:
 
 permissions:
