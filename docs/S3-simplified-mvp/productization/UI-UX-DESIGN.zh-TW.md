@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | Overview 的「公司選擇」「Cached Demo / Live 切換」 | 移到**全域頁首** | 這兩者決定所有頁面顯示哪一次分析，應在每一頁都看得到，避免在 Investigation 時忘記自己看的是哪家、哪個版本 |
 | Overview 的「財務摘要」 | 保留，但資料來自 `screening.json` 的訊號數值與 `selected_facts` | 引擎沒有獨立的「財務摘要」輸出；UI 只做呈現，不新增財務計算。變動百分比由已驗證數值直接相除，表上註明 |
-| Investigation 的「問題與訊號對應」 | 題目清單只顯示狀態；對應關係放在題目詳情第一行「Selected because … was flagged」 | 一題可能對應多個訊號、一個訊號可能產生多題（MDLZ 的 `revenue_profit_divergence` 產生 3 題）；放在詳情中比矩陣好讀 |
+| Investigation 的「問題與訊號對應」 | 改為右側的 Investigation Rationale：列出觸發該題的所有訊號、數值圖、篩選規則與調查理由（見第 12 節） | 依專案開發者 2026-12-10 的要求改版；一題可對應多個訊號，全部列出 |
 | Investigation 的「回答完整度」 | 直接使用組裝模組既有的 `display_status`（Answered／Partially answered／Evidence insufficient／Scope pending／Partial reconciliation／Undetermined），加上逐項需求 R1、R2 的評估 | 不另創新的完整度分數，避免與 Benchmark 的定義不一致 |
 | Review Center 的 Audit Trail | 保留在 Review Center，Reports 只顯示摘要並可下載 | 覆核者需要在決策當下看到紀錄 |
 | Reports 的「歷史分析紀錄」 | 保留；Held-out 依 runtime 版本分列 | 使用者要求區分原始 Held-out 與修正後結果 |
@@ -50,15 +50,20 @@ Disclaimer bar ── review aid only; signals ≠ confirmed risk; no credit dec
 │   ├── Run status (AI analysis / human review / report approval)
 │   └── Screening signals (rule, observed, result)
 ├── Investigation
-│   ├── Question list (ID, short name, AI status, review status)
-│   └── Question detail
-│       ├── Header: question, triggering signal, AI status, human status, requirements R1/R2
+│   ├── Question list (title, AI status, review status) ............ top left, ~30%
+│   ├── Investigation Rationale ..................................... top right, ~70%
+│   │   ├── Triggering signals (DATA): all signal_ids, each with metric chart, screening rule, observed value, result
+│   │   ├── Why are we asking this? (fixed metadata)
+│   │   └── Investigation objective (fixed metadata)
+│   └── Investigation Findings ...................................... full width below
+│       ├── Question ID, full question text, AI status, human status
+│       ├── Evidence requirements R1/R2 with AI evaluation
 │       ├── Verified financial figures (DATA) with iXBRL links
-│       ├── Authorized explanations (AI) with cited passage links | Evidence insufficient | Objective-only note
-│       ├── Candidate evidence — NOT AUTHORIZED (pending review)
+│       ├── Authorized explanations and citations (AI) | Evidence insufficient | Objective-only note
+│       ├── Candidate evidence — NOT AUTHORIZED
 │       ├── Context leads (collapsed)
-│       ├── Gaps & follow-up
-│       └── "Review this question →"
+│       ├── Information gaps & follow-up
+│       └── Human review (decision, reviewer, notes, link to Review Center)
 ├── Review Center
 │   ├── Review queue (all questions: AI status, decision, reviewer)
 │   ├── Question decision form (HUMAN): Approve / Reject / Further Investigation Required, notes, reviewer
@@ -122,14 +127,11 @@ Disclaimer bar ── review aid only; signals ≠ confirmed risk; no credit dec
 └────────────┴─────────────────────────────────────────────────────────────────┘
 ```
 
-Investigation 是左右兩欄：左邊題目清單（約 280 px），右邊題目詳情。詳情由上而下是：
-1. 題目與狀態
-2. DATA
-3. AI
-4. 未授權候選
-5. 背景線索
-6. 缺口
-7. 前往覆核
+Investigation 是「上方雙欄、下方全寬」（第 12 節）：
+- 左上（約 30%）：緊湊的題目清單，主文字是題目名稱，下方兩個小標籤是 AI 狀態與覆核狀態；選取中的題目以低飽和藍色底與左側色條標示。
+- 右上（約 70%）：Investigation Rationale，說明為什麼問這題。
+- 下方全寬：Investigation Findings，保留原有的全部證據內容，加上題號、覆核狀態。
+- 寬度不足時，三塊依序上下排列，題目清單改為多欄網格。
 
 ## 6. UI 元件與互動方式
 
@@ -171,7 +173,11 @@ Investigation 是左右兩欄：左邊題目清單（約 280 px），右邊題�
 | 畫面欄位 | 來源（`investigation-report.json` → `questions[]`） |
 | --- | --- |
 | 題目清單、題目文字 | `question_id`、`question` |
-| Selected because | `signal_ids`（與 `selection.json` 相同） |
+| Triggering signals | `signal_ids`（與 `selection.json` 相同），逐一對應 `screening.json` → `screening.signals[name]` |
+| Observed financial metrics、圖表 | `screening.signals[].values`；欄位與單位依 `signal-display` metadata 對照，UI 只做格式化（×100、百萬元） |
+| Screening rule | `screening.signals[].rule`：`operator`、`threshold`、`unit`（方向型訊號為 `description`）；結果取 `status` |
+| 缺少的數值 | `values` 中為 null 的欄位顯示「Not available」，附上 `missing` |
+| Why are we asking this?、Investigation objective、題目名稱 | UI 層 `question-rationale` metadata（固定內容，人工確認） |
 | AI answer 狀態 | `display_status`，使用組裝模組既有的 `STATUS_LABELS` 定義 |
 | 需求 R1、R2 | `requirements[].requirement_id`、`description`、`llm_evaluation.status` |
 | Verified figures | `verified_findings[]`：`label`、`period`（以 `period_text` 轉成 FY）、`value`、`unit`（以 `formatted` 轉成 USD million）、`source_urls` |
@@ -254,9 +260,89 @@ Investigation 是左右兩欄：左邊題目清單（約 280 px），右邊題�
 
 這些時間是估計值，不包含等待專案開發者核准的時間。
 
-## 12. 需要專案開發者確認
+## 12. Investigation 改版：調查理由（2026-12-10）
+
+依專案開發者要求，讓使用者在看 AI 結果之前，先理解每個問題背後的財務邏輯。
+
+### 12.1 版面
+
+```
+┌ Question list (30%) ─┐┌ Investigation Rationale (70%) ─────────────────────────────┐
+│ Operating margin chg ││ Operating margin change            [Profitability]          │
+│  AI·Answered Rev·Not ││ DATA · TRIGGERING SIGNALS (n)                               │
+│ Net margin change    ││ ┌ Operating margin deterioration ─── Flagged for review ┐   │
+│  ...                 ││ │ FY2024 ████████████████  17.4%                         │   │
+│                      ││ │ FY2025 ████████           9.2%                         │   │
+│                      ││ │ Screening rule  Change in operating margin ≤ −2.0 pp   │   │
+│                      ││ │ Observed        −8.2 pp                                │   │
+│                      ││ │ Result          Rule met — flagged for review …        │   │
+│                      ││ └────────────────────────────────────────────────────────┘   │
+│                      ││ WHY ARE WE ASKING THIS?      │ INVESTIGATION OBJECTIVE      │
+└──────────────────────┘└─────────────────────────────────────────────────────────────┘
+┌ Investigation Findings · Q_OPM_001 (full width) ─────────────────────────────────────┐
+│ Requirements + Verified figures        │ Authorized explanations + Candidates          │
+│ Context leads (collapsed)                                                              │
+│ Information gaps                        │ HUMAN · Review (decision, notes, → Review)   │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+點選左側題目時，右側理由與下方結果一起切換（同一個選取狀態）。
+
+### 12.2 兩份 metadata（UI 層，草稿待確認）
+
+| 檔案 | 內容 | 不包含 |
+| --- | --- | --- |
+| [`metadata/question-rationale.draft.json`](metadata/question-rationale.draft.json) | 15 題的題目名稱、分析角度（lens）、Why are we asking this?、Investigation objective | 公司名稱、數值、門檻、訊號對應 |
+| [`metadata/signal-display.draft.json`](metadata/signal-display.draft.json) | 13 個訊號的顯示名稱、公式說明、圖表類型、`values` 欄位與單位的對照、運算子文字 | 數值、門檻、狀態（一律在顯示時從 `screening.json` 讀取） |
+
+- 15 題是引擎可以執行的題目：`--questions` 接受的 14 個，加上 Q_OCF_003。題庫中的 Q_INV_002、Q_OCF_002 只是條件候選、不會被自動選取，所以不在範圍內。
+- 訊號與題目的對應只取自每次執行的 `signal_ids`，metadata 不重複記錄，避免與題庫不一致。
+- 理由寫的是這類問題在財務分析、盈餘品質或授信查核上的一般意義，不寫任何公司的歸因，也不預告答案。例如你提供的範例「Operating margin declined despite revenue growth」屬於特定公司的觀察，我改寫成通用說法；該公司的實際數值由上方訊號區顯示。
+- metadata 不送進任何模型，不改題庫、Prompt、Retrieval、證據授權或 runtime 指紋。
+- 某題沒有 metadata 時顯示「Not available」，不產生替代文字。
+
+### 12.3 訊號圖表
+
+| 圖表 | 用於 | 呈現 |
+| --- | --- | --- |
+| 雙期長條 | 營業／淨利率、現金轉換率、流動比率、利息保障倍數、現金流對負債的惡化 | 前期與本期兩條；規則看的是變動，所以門檻寫在規則列 |
+| 本期對門檻 | 低流動比率、低利息保障、弱現金轉換 | 一條長條加門檻虛線 |
+| 成長率比較（正負） | 應收、存貨成長超過營收 | 兩個成長率，以 0 為中線，可呈現負成長 |
+| 方向對照 | 營收與利潤背離、淨利與營業現金流背離 | 每個項目兩期長條，觀察結果以 ▲▼ 表示方向 |
+
+- 所有數值取自 `screening.json` 的 `values`；UI 只做 ×100、轉百萬元這類格式化，不重新計算，也不重新判斷是否觸發。
+- 方向型訊號的引擎輸出只有兩期金額，沒有變動數，所以只顯示方向，不另算差額或百分比。
+- 結果一律寫「Rule met — flagged for review」，並註明不是已確認的財務風險。
+
+### 12.4 多訊號題目的驗證
+
+V1 的 Cached Demo（MDLZ、UNP、ORCL、SHW、VZ）沒有任何一題由兩個以上的訊號觸發。原型另外加入 SBUX 的保存結果作為「僅限原型」的樣本：Q_REV_001（營收利潤背離 + 存貨成長超過營收）、Q_OPI_001（營收利潤背離 + 利息保障惡化）。這份結果的 runtime 是 `ac22c780`（早於 `382dd147`），只用來檢查版面，不列入 V1 範例資料，也不能覆核。
+
+我用瀏覽器執行原型的邏輯，逐一檢查 MDLZ 7 題與 SBUX 11 題：每題的訊號、規則、觀察值都和 `screening.json` 一致。例如 MDLZ 營業利益率從 17.4% 變為 9.2%，變動 −8.2 pp，規則是「≤ −2.0 pp」。
+
+### 12.5 Streamlit 對應與工時
+
+- 版面：`st.columns([3, 7])` 加下方全寬容器；題目清單用 `st.radio`（隱藏圓點）或按鈕清單，選取狀態放在 query params。
+- 圖表：`st.altair_chart` 的水平長條圖，門檻用 `rule` 標記；也可以用 HTML 長條，與原型相同。
+- 其他段落沿用原本的元件。
+- 工時：M1 增加約 4–6 小時（版面、四種圖表、metadata 載入與完整性測試）。
+
+### 12.6 驗收方式（加入 M1）
+
+1. 切換題目時，訊號、數值、理由與下方結果都來自同一題。
+2. 多訊號題目列出全部訊號（以測試資料驗證，至少兩個）。
+3. 數值、門檻、狀態與 `screening.json` 逐欄一致（自動測試比對）。
+4. `values` 為 null 時顯示 Not available 與 `missing`，不推測。
+5. metadata 完整性測試：涵蓋 15 題、13 個訊號；理由文字不含公司名稱、ticker 與數字。
+6. 原有 AI 分析、引用、未授權候選、缺口與覆核功能不變。
+7. runtime 指紋維持 `382dd147`。
+
+## 13. 需要專案開發者確認
 
 1. 四頁架構與第 2 節的調整：公司與模式切換移到全域頁首；財務摘要沿用訊號數值，不新增計算。
 2. 報告層級的規則：Approve 需要全部題目都 Approve；Reject 或 Further Investigation 需要全部題目都已決定。
 3. 視覺方向：低飽和企業配色，以 DATA／AI／HUMAN 三種標籤區分資訊來源。
 4. **打包範例資料時發現**：`settings.json` 的 `output` 欄位含有開發機的本機絕對路徑（包含使用者名稱）。建議打包時移除這個欄位，並列入敏感資訊檢查規則。
+5. 第 12 節 Investigation 改版的版面，以及兩份 metadata 草稿的內容（特別是 15 題的 Why are we asking this? 與 Investigation objective 的文字）。
+6. 方向型訊號（營收與利潤背離、淨利與現金流背離）只顯示方向、不顯示差額：引擎沒有輸出差額，若要顯示需由 UI 計算。
+7. 你提到「延續 Dark Institutional FinTech 視覺風格」，但目前原型是淺色內容區搭配深色頁首。要維持現狀，還是改成整體深色？
