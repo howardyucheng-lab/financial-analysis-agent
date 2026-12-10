@@ -2065,3 +2065,8 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 刪除 container 後，用同一個 volume 新建，覆核決定與 audit 紀錄都還在。
 
 結果為達成（在 CI 上執行，不是本機）。
+
+2026-12-10：準備 Azure 部署計畫（`deploy/azure/`），尚未建立任何資源。
+- 架構：Container Apps（Consumption，0～1 replica）＋ GHCR ＋ Azure Files（`nobrl`）＋ Log Analytics（設上限）＋ budget。
+- 預估每月費用 USD 0.2～4。
+- 本機沒有 Azure CLI。部署指令已寫好，尚未執行，等待核准。
