@@ -40,8 +40,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from . import access, run_store
 from . import presentation as p
-from . import run_store
 from .audit import AuditLog
 from .filings import LATEST, FilingPlan, check_plan, verify_output
 from .live_entry import BUDGET_STOP_EXIT, ROOT, nanos
@@ -73,6 +73,7 @@ class LiveConfig:
     access_code_sha256: str = ""
     per_run_usd: float = 0.20
     daily_usd: float = 1.00
+    monthly_usd: float = 5.00
     timeout_s: int = 1200
     duplicate_window_s: int = 600
     engine: str = "real"  # "real" | "mock"
@@ -85,6 +86,7 @@ class LiveConfig:
             access_code_sha256=env.get("S3_LIVE_ACCESS_CODE_SHA256", "").strip().lower(),
             per_run_usd=float(env.get("S3_LIVE_PER_RUN_USD", "0.20")),
             daily_usd=float(env.get("S3_LIVE_DAILY_USD", "1.00")),
+            monthly_usd=float(env.get("S3_LIVE_MONTHLY_USD", "5.00")),
             timeout_s=int(env.get("S3_LIVE_TIMEOUT_S", "1200")),
             duplicate_window_s=int(env.get("S3_LIVE_DUPLICATE_WINDOW_S", "600")),
             engine="mock" if env.get("S3_LIVE_ENGINE") == "mock" else "real",
@@ -166,7 +168,16 @@ class BudgetBook:
                 "SELECT COALESCE(SUM(COALESCE(charged,reserved)),0) FROM runs WHERE day=?", (day,)
             ).fetchone()[0]
 
-    def reserve(self, run_id: str, user_id: str, amount: int, daily: int) -> None:
+    def committed_month(self, month: str) -> int:
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            return db.execute(
+                "SELECT COALESCE(SUM(COALESCE(charged,reserved)),0) FROM runs WHERE day LIKE ?",
+                (month + "%",),
+            ).fetchone()[0]
+
+    def reserve(
+        self, run_id: str, user_id: str, amount: int, daily: int, monthly: int | None = None
+    ) -> None:
         day = now().date().isoformat()
         with closing(sqlite3.connect(self.path, timeout=10, isolation_level=None)) as db:
             db.execute("BEGIN IMMEDIATE")
@@ -176,6 +187,14 @@ class BudgetBook:
             if used + amount > daily:
                 db.execute("ROLLBACK")
                 raise LiveError([insufficient_text(daily - used, amount)])
+            if monthly is not None:
+                month_used = db.execute(
+                    "SELECT COALESCE(SUM(COALESCE(charged,reserved)),0) FROM runs WHERE day LIKE ?",
+                    (day[:7] + "%",),
+                ).fetchone()[0]
+                if month_used + amount > monthly:
+                    db.execute("ROLLBACK")
+                    raise LiveError([monthly_text(monthly - month_used, amount)])
             db.execute(
                 "INSERT INTO runs VALUES (?,?,?,?,NULL,'running',?,NULL)",
                 (run_id, day, user_id, amount, iso(now())),
@@ -193,6 +212,13 @@ class BudgetBook:
 def insufficient_text(remaining: int, needed: int) -> str:
     return (
         f"Budget insufficient: USD {max(remaining, 0) / 1e9:.4f} of today's Live budget is left, "
+        f"and a run needs its full per-run limit (USD {needed / 1e9:.2f}) available."
+    )
+
+
+def monthly_text(remaining: int, needed: int) -> str:
+    return (
+        f"Monthly Live budget reached: USD {max(remaining, 0) / 1e9:.4f} is left this month, "
         f"and a run needs its full per-run limit (USD {needed / 1e9:.2f}) available."
     )
 
@@ -336,6 +362,7 @@ class LiveRunner:
         access_code: str | None,
         user_id: str | None,
         runtime_ok: bool,
+        unlocked: bool = False,
     ) -> list[str]:
         cfg, problems = self.cfg, []
         if not cfg.enabled:
@@ -344,7 +371,10 @@ class LiveRunner:
             problems.append("The engine runtime check failed, so Live Analysis is disabled.")
         if not user_id:
             problems.append("Enter your reviewer name first (it is recorded as the operator).")
-        if not cfg.access_code_sha256:
+        if access.configured():  # public deployment: a password-unlocked session, checked here
+            if not unlocked:
+                problems.append("Unlock with the access password first (sidebar).")
+        elif not cfg.access_code_sha256:
             problems.append("No operator access code is configured on this server.")
         elif not access_code or not hmac.compare_digest(
             hashlib.sha256(access_code.encode("utf-8")).hexdigest(), cfg.access_code_sha256
@@ -385,6 +415,9 @@ class LiveRunner:
         remaining = nanos(cfg.daily_usd) - self.budget.committed(day)
         if remaining < nanos(cfg.per_run_usd):
             problems.append(insufficient_text(remaining, nanos(cfg.per_run_usd)))
+        month_left = nanos(cfg.monthly_usd) - self.budget.committed_month(day[:7])
+        if month_left < nanos(cfg.per_run_usd):
+            problems.append(monthly_text(month_left, nanos(cfg.per_run_usd)))
         return problems
 
     # running
@@ -395,8 +428,9 @@ class LiveRunner:
         user_id: str | None,
         operator: str | None,
         runtime_ok: bool,
+        unlocked: bool = False,
     ) -> str:
-        problems = self.preflight(request, access_code, user_id, runtime_ok)
+        problems = self.preflight(request, access_code, user_id, runtime_ok, unlocked)
         if problems:
             self.audit.append(
                 "live.run_refused",
@@ -415,7 +449,11 @@ class LiveRunner:
             json.dump({"run_id": run_id, "started_at": iso(now())}, fh)
         try:
             self.budget.reserve(
-                run_id, user_id, nanos(self.cfg.per_run_usd), nanos(self.cfg.daily_usd)
+                run_id,
+                user_id,
+                nanos(self.cfg.per_run_usd),
+                nanos(self.cfg.daily_usd),
+                nanos(self.cfg.monthly_usd),
             )
         except LiveError:
             self.lock_path.unlink(missing_ok=True)

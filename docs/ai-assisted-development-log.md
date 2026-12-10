@@ -2086,3 +2086,18 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 發現 `review.py` 使用 SQLite WAL，不適合放在 Azure Files（SMB）上。
 - Container app 尚未建立。
 - 結果為未驗證（提案階段）。
+
+2026-12-11：經專案開發者核准（「核准，實作並凍結 V1.0.1」），實作 Public Demo ＋ 密碼保護 Live 存取模型。
+- 新增 `app/s3_ui/access.py`。
+- 修改 review.py、live_runner.py、shell.py、pages/live.py：
+  - `S3_REVIEW_WRITES=session`：訪客的覆核寫入放在各 session 的暫存沙盒，不進 var。
+  - PBKDF2 密碼在伺服器端解鎖 session（`S3_ACCESS_TTL_S`），每個 IP 錯 5 次、全部合計錯 30 次（15 分鐘內）就鎖定。
+  - 解鎖後的寫入存到 var/uat。
+  - Live 在後端要求 session 已解鎖。
+  - 每月上限 `S3_LIVE_MONTHLY_USD`（預設 5）。
+  - `S3_SQLITE_JOURNAL`（部署設為 DELETE）。
+- 未設定這些環境變數時，行為與 V1.0 相同。
+- 驗證：新增 15 個測試；完整離線回歸 527 passed；ruff 通過。
+- 應用凍結 V1.0.1：app tree `ed668cbf377b`（154 個檔案），前一版是 e28996c0836c。核心 `382dd147` ok。
+- `create_app.ps1` 移除 IP 白名單，改設定公開模式的環境變數。
+- 結果為達成（離線）。Docker 與雲端驗收待執行。

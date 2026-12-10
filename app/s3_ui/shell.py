@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import streamlit as st
 
-from . import identity, live_runner, review, run_store, runtime_check, theme
+from . import access, identity, live_runner, review, run_store, runtime_check, theme
 from . import presentation as p
 
 PAGES: dict = {}  # url_path -> st.Page, filled by streamlit_app.py (for st.switch_page)
@@ -104,10 +104,12 @@ def _service(
 ) -> review.ReviewService | None:
     if user is None:  # no reviewer workspace until a reviewer is identified
         return None
-    store = _store(str(review.var_dir() / "reviews.sqlite"))
+    root = access.review_root(st.session_state)  # sandbox, UAT or (locally) var_dir()
+    store = _store(str(root / "reviews.sqlite"))
     return review.ReviewService(
         run,
         store,
+        root=root,
         runtime=check.actual or check.expected,
         source=source,
         identity=user,
@@ -142,9 +144,47 @@ def reviewer_input() -> None:
                 help=review.IDENTITY_NOTE,
             )
             st.caption("Self-entered, not verified. Each name has its own review workspace.")
+            if access.mode():
+                st.caption(access.workspace_label(st.session_state))
+                access_panel()
         else:
             user = current_user()
             st.caption(f"Signed in: {user.label}" if user else "Not signed in.")
+
+
+def _headers() -> dict:
+    try:
+        return dict(st.context.headers)
+    except Exception:  # noqa: BLE001 - no request context (tests)
+        return {}
+
+
+def _unlock() -> None:
+    password = st.session_state.get("access_pw")
+    st.session_state.access_pw = ""  # never keep the typed password
+    st.session_state.access_error = access.unlock(
+        st.session_state, password, access.client_ip(_headers())
+    )
+    st.session_state.pop("_audit_seen", None)
+
+
+def _lock() -> None:
+    access.lock(st.session_state)
+    st.session_state.pop("_audit_seen", None)
+
+
+def access_panel() -> None:
+    """Sidebar: unlock UAT review records and Live Analysis with the shared access password."""
+    if not access.configured():
+        return
+    if access.is_unlocked(st.session_state):
+        st.caption("Unlocked for this session (it expires automatically).")
+        st.button("Lock", on_click=_lock, key="access_lock")
+        return
+    st.text_input("Access password (UAT and Live)", key="access_pw", type="password")
+    st.button("Unlock", on_click=_unlock, key="access_unlock")
+    if st.session_state.get("access_error"):
+        st.caption(st.session_state.access_error)
 
 
 def record_once(ctx: Context, event: str, key: str, **details) -> None:

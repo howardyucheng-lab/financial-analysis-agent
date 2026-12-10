@@ -1,9 +1,9 @@
 # Creates the S3 Workbench container app in the prepared environment (East Asia).
 # Run in a PowerShell where the developer has set $env:GHCR_READ_TOKEN (classic PAT, read:packages only).
-# The token is never printed or written to disk; IP and email are passed as arguments, not stored in Git.
+# Public demo (V1.0.1 access model): external HTTPS, no IP allowlist, visitor reviews in per-session
+# sandboxes, Live Analysis off. The token is never printed or written to disk; the email is an argument.
 param(
   [Parameter(Mandatory)] [string] $Image,
-  [Parameter(Mandatory)] [string] $AllowCidr,
   [Parameter(Mandatory)] [string] $BudgetEmail
 )
 $az = "C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd"
@@ -14,13 +14,9 @@ if (-not $env:GHCR_READ_TOKEN) { throw 'Set $env:GHCR_READ_TOKEN in this shell f
   --image $Image --registry-server ghcr.io --registry-username howardyucheng-lab `
   --registry-password $env:GHCR_READ_TOKEN --target-port 8501 --ingress external `
   --cpu 0.5 --memory 1.0Gi --min-replicas 0 --max-replicas 1 --revisions-mode single `
-  --env-vars S3_VAR_DIR=/data -o none
+  --env-vars S3_VAR_DIR=/data S3_REVIEW_WRITES=session S3_SQLITE_JOURNAL=DELETE -o none
 if ($LASTEXITCODE) { throw 'containerapp create failed' }
 Write-Host 'app created'
-
-& $az containerapp ingress access-restriction set -g $RG -n $APP --rule-name allow-developer `
-  --ip-address $AllowCidr --action Allow -o none
-Write-Host 'ip allowlist set'
 
 $start = (Get-Date -Day 1).ToString('yyyy-MM-dd')
 $n = { param($t) @{ enabled = $true; operator = 'GreaterThan'; threshold = $t; contactEmails = @($BudgetEmail) } }

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from .. import filings
+from .. import access, filings
 from .. import live_runner as lr
 from .. import presentation as p
 from ..shell import Context, alert, badge, esc, html_block, layer, runner
@@ -34,6 +34,7 @@ def _start(ctx_user, runtime_ok: bool) -> None:
             ctx_user.user_id if ctx_user else None,
             ctx_user.display_name if ctx_user else None,
             runtime_ok,
+            unlocked=access.is_unlocked(st.session_state),  # re-checked on the server per run
         )
     except lr.LiveError as exc:
         _errors()["start"] = exc.problems
@@ -102,7 +103,10 @@ def panel(ctx: Context) -> None:
             list(p.question_meta()["questions"]),
             key="live_questions",
         )
-        st.text_input("Operator access code", key="live_code", type="password")
+        if access.configured():
+            st.caption("Live Analysis needs an unlocked session (access password in the sidebar).")
+        else:
+            st.text_input("Operator access code", key="live_code", type="password")
         st.form_submit_button(
             "Run Live Analysis",
             type="primary",
