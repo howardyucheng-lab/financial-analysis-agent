@@ -55,8 +55,9 @@ def main() -> None:
         "ledger": ledger_summary(folder / "ledger.sqlite"),
         "fiscal": fiscal,
         "signal_status_counts": statuses,
-        "triggered": [s.get("name") for s in screening.get("signals", [])
-                      if s.get("status") == "triggered"],  # fmt: skip
+        "triggered": [
+            s.get("name") for s in screening.get("signals", []) if s.get("status") == "triggered"
+        ],  # fmt: skip
         "selected_questions": qids,
         "rag_questions": rag,
         "paid_run_justified": bool(rag),

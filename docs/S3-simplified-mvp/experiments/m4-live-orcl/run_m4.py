@@ -1,6 +1,6 @@
 """M4: one real Live Analysis of ORCL through the Workbench, then the Live review flow, in Edge.
 
-Approved by the developer on 2026-12-10: ORCL, USD 0.20 per run (hard limit), USD 0.40 in total,
+Approved by the developer on 2026-12-10: USD 0.20 per run (hard limit), USD 0.40 in total for M4,
 at most two runs, stop after the first run that passes.
 
   python docs/S3-simplified-mvp/experiments/m4-live-orcl/run_m4.py --attempt 1
@@ -44,7 +44,7 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-def start_server(var: Path, code: str, log: Path, mock: bool) -> tuple[subprocess.Popen, int]:
+def start_server(var: Path, code: str, log: Path, mock: str | None) -> tuple[subprocess.Popen, int]:
     port = free_port()
     env = {
         **os.environ,
@@ -58,7 +58,12 @@ def start_server(var: Path, code: str, log: Path, mock: bool) -> tuple[subproces
     }
     env.pop("S3_LIVE_ENGINE", None)  # the real engine
     if mock:  # rehearsal of this script: no API call
-        env.update(S3_LIVE_ENGINE="mock", S3_MOCK_SCENARIO="success", S3_MOCK_DELAY="1")
+        env.update(
+            S3_LIVE_ENGINE="mock",
+            S3_MOCK_SCENARIO="success",
+            S3_MOCK_DELAY="1",
+            S3_MOCK_SOURCE=mock,
+        )
     proc = subprocess.Popen(
         [
             sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "streamlit_app.py"),
@@ -139,9 +144,12 @@ def downloads(page, shots: Path, tag: str, out: Path) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--attempt", type=int, choices=(1, 2), required=True)
-    ap.add_argument("--rehearsal", action="store_true", help="MOCK engine, no API call")
+    ap.add_argument("--ticker", default="ORCL")
+    ap.add_argument(
+        "--rehearsal", metavar="DEMO_RUN", help="MOCK engine copying this Cached Demo run; no API"
+    )
     args = ap.parse_args()
-    tag = f"attempt{args.attempt}"
+    tag = f"attempt{args.attempt}-{args.ticker}"
     base = HERE / ("var-rehearsal" if args.rehearsal else "var")
     var, out = base, base / f"downloads-{tag}"
     shots = base / "screenshots" if args.rehearsal else HERE / "screenshots"
@@ -160,7 +168,7 @@ def main() -> None:
             set_reviewer(page, REVIEWER)
             shoot(page, shots, f"{tag}-01-live-panel")
             t0 = time.monotonic()
-            start_live(page, "ORCL", code)
+            start_live(page, args.ticker, code)
             page.wait_for_timeout(8000)
             shoot(page, shots, f"{tag}-02-live-running")
             state = wait_final(page, 1300)

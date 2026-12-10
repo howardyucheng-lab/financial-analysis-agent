@@ -1942,3 +1942,13 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 
 結果為部分達成：付費 API 路徑與 Live Review 流程都沒有被驗證到（0 題）。第 2 次執行待專案開發者決定，尚未執行。未經獨立覆核。[M4 結果](S3-simplified-mvp/experiments/m4-live-orcl/RESULTS.zh-TW.md)
 
+2026-12-10：專案開發者核准 M4 第 2 次（SBUX、最新年報、自動選題；維持每次 USD 0.20、總額 USD 0.40），以及 0 題報告核准、`.claude/` 忽略和 `main` 的 CI 修正。Claude 完成以下工作：
+- `main` 提交 `204ea26`：只帶入 `ci.yml` 與 `.gitignore`，沒有合併 Workbench。`feature/web-ui` 也已忽略 `.claude/`。尚未推送。
+- 0 題報告核准：須勾選確認聲明，無法計算的訊號要逐項勾選已知悉，並寫入 audit；畫面與報告分開列出未觸發和無法計算。app 測試 126 項通過。
+- 免費篩選（USD 0）：SBUX FY2026 選出 5 題，其中 3 題是 RAG 題。
+- 付費執行：成功，引擎 44 秒，模型請求 12 次，實際成本 USD 0.01127487。ledger 12 筆以 usage 重算後全部一致，M4 累計 USD 0.01127。
+- Live Review：5 題與報告都已核准，audit hash chain 通過，3 種下載都已驗證。
+- fingerprint `382dd147` ok；`scripts/`、`src/`、`pyproject.toml` 無差異。
+- 歷史年度指定記為後續功能。
+
+結果為達成（真實 API）。觀察：3 題 RAG 題都沒有已授權的說明，屬引擎判斷，本次不處理。OpenAI 實際帳單待專案開發者自行核對。未經獨立覆核。M4 完成，停止，等待 UI/UX Refinement 指示。[M4 結果](S3-simplified-mvp/experiments/m4-live-orcl/RESULTS.zh-TW.md)

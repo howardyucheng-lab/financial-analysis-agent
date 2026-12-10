@@ -1,0 +1,1540 @@
+{
+  "composer_version": 2,
+  "ticker": "SBUX",
+  "filing": {
+    "ticker": "SBUX",
+    "accession": "0000829224-26-000162",
+    "filing_date": "2026-11-12",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2026,
+      "period_end": "2026-09-27",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2026",
+        "DocumentPeriodEndDate": "September 27 , 2026",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-09-29"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2025,
+      "period_end": "2025-09-28",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "September 28, 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-09-30"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-f-113",
+              "0000829224-26-000162-f-112"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-f-113",
+          "label": "Net income attributable to parent",
+          "value": "1856400000",
+          "unit": "USD",
+          "period": "2025-09-28",
+          "period_start": "2024-09-30",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000829224-26-000162-f-113"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-113"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-f-112",
+          "label": "Net income attributable to parent",
+          "value": "2526700000",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000829224-26-000162-f-112"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-112"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change",
+          "label": "Net income attributable to parent change",
+          "value": "670300000",
+          "unit": "USD",
+          "period": [
+            "2025-09-28",
+            "2026-09-27"
+          ],
+          "evidence_ids": [
+            "0000829224-26-000162-f-113",
+            "0000829224-26-000162-f-112"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-113",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-112"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change_rate",
+          "label": "Net income attributable to parent change rate",
+          "value": "36.10751993104934281404869640",
+          "unit": "%",
+          "period": [
+            "2025-09-28",
+            "2026-09-27"
+          ],
+          "evidence_ids": [
+            "0000829224-26-000162-f-113",
+            "0000829224-26-000162-f-112"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-113",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-112"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-26-000162-live-p0300",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2026 COMPARED TO FISCAL 2025"
+          ],
+          "quote": "The combination of these changes resulted in an overall increase in operating margin of 180 basis points in fiscal 2026 when compared to fiscal 2025.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "unknown",
+            "role": "context",
+            "source_quote": "The combination of these changes resulted in an overall increase in operating margin of 180 basis points in fiscal 2026 when compared to fiscal 2025.",
+            "limitation": "Explains operating margin, not net income."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Mentions an operating margin increase, not net income.",
+            "limitation": "Does not address net income change."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000829224-26-000162-live-p0346",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 6,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "partial",
+            "source_quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+            "limitation": "Addresses cash flow change and references higher net earnings, but not a direct explanation of net income change."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains operating cash flow change, but not net income change.",
+            "limitation": "Relevant to cash flow only, not net income."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000829224-26-000162-live-p0282",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "quote": "•Total net revenues increased 2% to $37.9 billion in fiscal 2026 compared to $37.2 billion in fiscal 2025.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 7,
+            "source_basis": "net_sales",
+            "role": "context",
+            "source_quote": "•Total net revenues increased 2% to $37.9 billion in fiscal 2026 compared to $37.2 billion in fiscal 2025.",
+            "limitation": "Revenue change only; no net income explanation."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "States total net revenues increased, which can be part of MD&A context but does not explain net income change.",
+            "limitation": "No direct net income explanation."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-26-000162-live-p0300",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS — FISCAL 2026 COMPARED TO FISCAL 2025"
+          ],
+          "spans": [
+            "The combination of these changes resulted in an overall increase in operating margin of 180 basis points in fiscal 2026 when compared to fiscal 2025."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-26-000162-live-p0300",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS — FISCAL 2026 COMPARED TO FISCAL 2025"
+              ],
+              "quote": "The combination of these changes resulted in an overall increase in operating margin of 180 basis points in fiscal 2026 when compared to fiscal 2025.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 1,
+                "source_basis": "unknown",
+                "role": "context",
+                "source_quote": "The combination of these changes resulted in an overall increase in operating margin of 180 basis points in fiscal 2026 when compared to fiscal 2025.",
+                "limitation": "Explains operating margin, not net income."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Mentions an operating margin increase, not net income.",
+                "limitation": "Does not address net income change."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0000829224-26-000162-live-p0346",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "spans": [
+            "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-26-000162-live-p0346",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+                "Cash Flows"
+              ],
+              "quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 6,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "partial",
+                "source_quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+                "limitation": "Addresses cash flow change and references higher net earnings, but not a direct explanation of net income change."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains operating cash flow change, but not net income change.",
+                "limitation": "Relevant to cash flow only, not net income."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0000829224-26-000162-live-p0282",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Financial Highlights"
+          ],
+          "spans": [
+            "•Total net revenues increased 2% to $37.9 billion in fiscal 2026 compared to $37.2 billion in fiscal 2025."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-26-000162-live-p0282",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Financial Highlights"
+              ],
+              "quote": "•Total net revenues increased 2% to $37.9 billion in fiscal 2026 compared to $37.2 billion in fiscal 2025.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 7,
+                "source_basis": "net_sales",
+                "role": "context",
+                "source_quote": "•Total net revenues increased 2% to $37.9 billion in fiscal 2026 compared to $37.2 billion in fiscal 2025.",
+                "limitation": "Revenue change only; no net income explanation."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "States total net revenues increased, which can be part of MD&A context but does not explain net income change.",
+                "limitation": "No direct net income explanation."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "No passage directly explains the change in net income for the period."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Context Only"
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業現金流",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-t0026-r025"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of operating cash flow change, including stated drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r025:2026-09-27",
+          "label": "Net cash provided by/(used in) operating activities",
+          "value": "4988400000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": "2025-09-29",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r025"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-301"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r025:2025-09-28",
+          "label": "Net cash provided by/(used in) operating activities",
+          "value": "4747500000.0",
+          "period": "2025-09-28",
+          "unit": "USD",
+          "period_start": "2024-09-30",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r025"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-302"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r025:yoy",
+          "label": "Net cash provided by/(used in) operating activities YoY",
+          "value": "5.074249605055292259083728278",
+          "unit": "%",
+          "period": [
+            "2025-09-28",
+            "2026-09-27"
+          ],
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r025"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-302",
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-301"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000829224-26-000162-live-p0346",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 3,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+            "limitation": "Explains operating cash flow for fiscal 2026 versus fiscal 2025 only."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the change in cash provided by operating activities and states drivers and offsets.",
+            "limitation": "Covers fiscal 2026 versus fiscal 2025 only."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "id": "0000829224-26-000162-live-p0346",
+          "role": null,
+          "reason": "unconfirmed_financial_scope",
+          "quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "stage": "scope_rejection"
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000829224-26-000162-live-p0346",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+            "Cash Flows"
+          ],
+          "spans": [
+            "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000829224-26-000162-live-p0346",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+                "Cash Flows"
+              ],
+              "quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 3,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "direct",
+                "source_quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+                "limitation": "Explains operating cash flow for fiscal 2026 versus fiscal 2025 only."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains the change in cash provided by operating activities and states drivers and offsets.",
+                "limitation": "Covers fiscal 2026 versus fiscal 2025 only."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000829224-26-000162-live-p0346",
+              "role": null,
+              "reason": "unconfirmed_financial_scope",
+              "quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses.",
+              "section_path": [
+                "Item 7. MD&A",
+                "FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES",
+                "Cash Flows"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+              "stage": "scope_rejection"
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                3
+              ],
+              "reason": "Management directly explains the change in operating cash flow and includes stated drivers and offsets."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "status": "unsupported",
+            "reason": "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Pending Financial Scope Verification",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_OCF_003",
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業現金流",
+      "retrieved_count": 0,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-t0026-r004",
+              "0000829224-26-000162-t0026-r006",
+              "0000829224-26-000162-t0026-r007",
+              "0000829224-26-000162-t0026-r008",
+              "0000829224-26-000162-t0026-r009",
+              "0000829224-26-000162-t0026-r011",
+              "0000829224-26-000162-t0026-r012",
+              "0000829224-26-000162-t0026-r014",
+              "0000829224-26-000162-t0026-r015",
+              "0000829224-26-000162-t0026-r016",
+              "0000829224-26-000162-t0026-r018",
+              "0000829224-26-000162-t0026-r019",
+              "0000829224-26-000162-t0026-r020",
+              "0000829224-26-000162-t0026-r021",
+              "0000829224-26-000162-t0026-r022",
+              "0000829224-26-000162-t0026-r023",
+              "0000829224-26-000162-t0026-r024",
+              "0000829224-26-000162-t0026-r025"
+            ],
+            "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-t0026-r004",
+              "0000829224-26-000162-t0026-r006",
+              "0000829224-26-000162-t0026-r007",
+              "0000829224-26-000162-t0026-r008",
+              "0000829224-26-000162-t0026-r009",
+              "0000829224-26-000162-t0026-r011",
+              "0000829224-26-000162-t0026-r012",
+              "0000829224-26-000162-t0026-r014",
+              "0000829224-26-000162-t0026-r015",
+              "0000829224-26-000162-t0026-r016",
+              "0000829224-26-000162-t0026-r018",
+              "0000829224-26-000162-t0026-r019",
+              "0000829224-26-000162-t0026-r020",
+              "0000829224-26-000162-t0026-r021",
+              "0000829224-26-000162-t0026-r022",
+              "0000829224-26-000162-t0026-r023",
+              "0000829224-26-000162-t0026-r024",
+              "0000829224-26-000162-t0026-r025"
+            ],
+            "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r004",
+          "label": "Net earnings including noncontrolling interests",
+          "value": "2526100000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-250"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r006",
+          "label": "Depreciation and amortization",
+          "value": "1595000000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-253"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r007",
+          "label": "Deferred income taxes, net",
+          "value": "144400000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-256"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r008",
+          "label": "Income earned from equity method investees, net",
+          "value": "-297700000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-259"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r009",
+          "label": "Distributions received from equity method investees",
+          "value": "187900000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r009"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-262"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r011",
+          "label": "Net gain resulting from divestiture of certain operations",
+          "value": "-536300000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-265"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r012",
+          "label": "Stock-based compensation",
+          "value": "368600000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r012"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-268"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r014",
+          "label": "Non-cash lease costs",
+          "value": "1303000000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r014"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-271"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r015",
+          "label": "Loss on disposal, impairment, and accelerated amortization of assets",
+          "value": "685500000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-274"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r016",
+          "label": "Other",
+          "value": "4800000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r016"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-277"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r018",
+          "label": "Accounts receivable",
+          "value": "-2600000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r018"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-280"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r019",
+          "label": "Inventories",
+          "value": "-176400000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r019"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-283"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r020",
+          "label": "Income taxes payable",
+          "value": "427300000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r020"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-286"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r021",
+          "label": "Accounts payable",
+          "value": "224100000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r021"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-289"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r022",
+          "label": "Deferred revenue",
+          "value": "-62700000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r022"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-292"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r023",
+          "label": "Operating lease liability",
+          "value": "-1630500000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r023"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-295"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r024",
+          "label": "Other operating assets and liabilities",
+          "value": "227900000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-298"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0026-r025",
+          "label": "Net cash provided by/(used in) operating activities",
+          "value": "4988400000.0",
+          "unit": "USD",
+          "period": "2026-09-27",
+          "period_start": "2025-09-29",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000829224-26-000162-t0026-r025"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-301"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {
+        "reconciliation": {
+          "status": "verified",
+          "statement": "Consolidated statement of cash flows",
+          "period_start": "2025-09-29",
+          "period_end": "2026-09-27",
+          "rows": [
+            {
+              "label": "Net earnings including noncontrolling interests",
+              "concept": "us-gaap:ProfitLoss",
+              "value": "2526100000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r004",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-250"
+            },
+            {
+              "label": "Depreciation and amortization",
+              "concept": "us-gaap:DepreciationDepletionAndAmortization",
+              "value": "1595000000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r006",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-253"
+            },
+            {
+              "label": "Deferred income taxes, net",
+              "concept": "us-gaap:DeferredIncomeTaxExpenseBenefit",
+              "value": "144400000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-256"
+            },
+            {
+              "label": "Income earned from equity method investees, net",
+              "concept": "sbux:IncomeLossfromEquityMethodInvestments1",
+              "value": "-297700000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-259"
+            },
+            {
+              "label": "Distributions received from equity method investees",
+              "concept": "us-gaap:EquityMethodInvestmentDividendsOrDistributions",
+              "value": "187900000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r009",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-262"
+            },
+            {
+              "label": "Net gain resulting from divestiture of certain operations",
+              "concept": "us-gaap:DeconsolidationGainOrLossAmount",
+              "value": "-536300000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r011",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-265"
+            },
+            {
+              "label": "Stock-based compensation",
+              "concept": "us-gaap:ShareBasedCompensation",
+              "value": "368600000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r012",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-268"
+            },
+            {
+              "label": "Non-cash lease costs",
+              "concept": "sbux:NonCashLeaseExpense",
+              "value": "1303000000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r014",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-271"
+            },
+            {
+              "label": "Loss on disposal, impairment, and accelerated amortization of assets",
+              "concept": "sbux:LossOnRetirementAndImpairmentOfAssets",
+              "value": "685500000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r015",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-274"
+            },
+            {
+              "label": "Other",
+              "concept": "us-gaap:OtherNoncashIncomeExpense",
+              "value": "4800000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r016",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-277"
+            },
+            {
+              "label": "Accounts receivable",
+              "concept": "us-gaap:IncreaseDecreaseInAccountsReceivable",
+              "value": "-2600000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r018",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-280"
+            },
+            {
+              "label": "Inventories",
+              "concept": "us-gaap:IncreaseDecreaseInInventories",
+              "value": "-176400000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r019",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-283"
+            },
+            {
+              "label": "Income taxes payable",
+              "concept": "us-gaap:IncreaseDecreaseInAccruedIncomeTaxesPayable",
+              "value": "427300000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r020",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-286"
+            },
+            {
+              "label": "Accounts payable",
+              "concept": "us-gaap:IncreaseDecreaseInAccountsPayable",
+              "value": "224100000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r021",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-289"
+            },
+            {
+              "label": "Deferred revenue",
+              "concept": "us-gaap:IncreaseDecreaseInDeferredRevenue",
+              "value": "-62700000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r022",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-292"
+            },
+            {
+              "label": "Operating lease liability",
+              "concept": "us-gaap:IncreaseDecreaseInOperatingLeaseLiability",
+              "value": "-1630500000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r023",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-295"
+            },
+            {
+              "label": "Other operating assets and liabilities",
+              "concept": "us-gaap:IncreaseDecreaseInOtherOperatingCapitalNet",
+              "value": "227900000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r024",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-298"
+            },
+            {
+              "label": "Net cash provided by/(used in) operating activities",
+              "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "value": "4988400000.0",
+              "unit": "USD",
+              "period_start": "2025-09-29",
+              "period_end": "2026-09-27",
+              "context_id": "c-1",
+              "evidence_id": "0000829224-26-000162-t0026-r025",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-301"
+            }
+          ],
+          "sum_usd": "4988400000.0",
+          "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+        }
+      },
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動資產",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-t0025-r005",
+              "0000829224-26-000162-t0025-r006",
+              "0000829224-26-000162-t0025-r007",
+              "0000829224-26-000162-t0025-r008",
+              "0000829224-26-000162-t0025-r009",
+              "0000829224-26-000162-t0025-r010"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-t0025-r005",
+              "0000829224-26-000162-t0025-r006",
+              "0000829224-26-000162-t0025-r007",
+              "0000829224-26-000162-t0025-r008",
+              "0000829224-26-000162-t0025-r009",
+              "0000829224-26-000162-t0025-r010"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r005:2026-09-27",
+          "label": "Cash and cash equivalents",
+          "value": "3679900000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r005"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-172"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r006:2026-09-27",
+          "label": "Short-term investments",
+          "value": "184300000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-174"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r007:2026-09-27",
+          "label": "Accounts receivable, net",
+          "value": "1177500000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-176"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r008:2026-09-27",
+          "label": "Inventories",
+          "value": "2243400000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-178"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r009:2026-09-27",
+          "label": "Prepaid expenses and other current assets",
+          "value": "386300000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r009"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-180"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r010:2026-09-27",
+          "label": "Total current assets",
+          "value": "7671400000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r010"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-182"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動負債",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-t0025-r022",
+              "0000829224-26-000162-t0025-r023",
+              "0000829224-26-000162-t0025-r024",
+              "0000829224-26-000162-t0025-r025",
+              "0000829224-26-000162-t0025-r026",
+              "0000829224-26-000162-t0025-r028",
+              "0000829224-26-000162-t0025-r029"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000829224-26-000162-t0025-r022",
+              "0000829224-26-000162-t0025-r023",
+              "0000829224-26-000162-t0025-r024",
+              "0000829224-26-000162-t0025-r025",
+              "0000829224-26-000162-t0025-r026",
+              "0000829224-26-000162-t0025-r028",
+              "0000829224-26-000162-t0025-r029"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r022:2026-09-27",
+          "label": "Accounts payable",
+          "value": "1868500000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r022"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-202"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r023:2026-09-27",
+          "label": "Accrued liabilities",
+          "value": "2752300000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r023"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-204"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r024:2026-09-27",
+          "label": "Accrued payroll and benefits",
+          "value": "891300000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-206"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r025:2026-09-27",
+          "label": "Current portion of operating lease liability",
+          "value": "1344300000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r025"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-208"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r026:2026-09-27",
+          "label": "Stored value card liability and current portion of deferred revenue",
+          "value": "1758400000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r026"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-210"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r028:2026-09-27",
+          "label": "Current portion of long-term debt",
+          "value": "1499000000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r028"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-212"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000829224-26-000162-t0025-r029:2026-09-27",
+          "label": "Total current liabilities",
+          "value": "10113800000.0",
+          "period": "2026-09-27",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000829224-26-000162-t0025-r029"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm#f-214"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    }
+  ]
+}
