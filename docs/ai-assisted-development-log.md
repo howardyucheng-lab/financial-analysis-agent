@@ -1959,3 +1959,17 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 已用測試碼和 8599 port 驗證可以啟動（health 200），之後已關閉。
 
 達成（離線啟動驗證，未做付費執行）。
+
+2026-12-10：專案開發者核准 M4，並指示依序完成 UI/UX Refinement Phase 1–3。Claude 完成以下工作：
+- **Phase 1**（`4534b87`）
+  - Evidence Decision Trace：6 個階段，題目層級與證據層級，7 種狀態，內容只讀既有紀錄，不推論、不用 LLM。
+  - Human-supplied Evidence：預留區塊，全部停用。
+  - 歷史年報選擇：最新年報或指定年度，使用既有 graph 入口；真實執行結束後核對公司、年度與 accession。
+- **Phase 2**
+  - 預期：藍色標頭（#0078D4）、更緊湊的版面、題目導覽、分頁式 trace。
+  - 實際：已完成。驗收時發現 2 個版面問題並已修正：壓縮間距後文字蓋到下方元件（專案開發者指出）；兩列圖表的長條擠在一起。
+- **Phase 3**
+  - 完整離線回歸 479 passed；app 139 passed；fingerprint `382dd147` ok；`scripts/`、`src/`、`pyproject.toml` 無差異；demo 資料 up to date。
+  - Edge 瀏覽器驗收（MOCK）：四個頁面都已驗收，Cached Demo 與 M4 真實 SBUX 結果的副本都已檢查。覆核、audit chain 與 3 種下載通過；AI JSON 與保存檔逐位元相同。指定 SBUX FY2025 的 MOCK 執行參數正確。
+
+結果為達成（離線與 MOCK）。指定年度的真實 API 執行未驗證。未呼叫付費 API，未推送，未經獨立覆核。[結果](S3-simplified-mvp/productization/ui-refinement/RESULTS.zh-TW.md)
