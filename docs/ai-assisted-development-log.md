@@ -1973,3 +1973,14 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
   - Edge 瀏覽器驗收（MOCK）：四個頁面都已驗收，Cached Demo 與 M4 真實 SBUX 結果的副本都已檢查。覆核、audit chain 與 3 種下載通過；AI JSON 與保存檔逐位元相同。指定 SBUX FY2025 的 MOCK 執行參數正確。
 
 結果為達成（離線與 MOCK）。指定年度的真實 API 執行未驗證。未呼叫付費 API，未推送，未經獨立覆核。[結果](S3-simplified-mvp/productization/ui-refinement/RESULTS.zh-TW.md)
+
+2026-12-10：專案開發者原則上核准 Direct Answer，並要求先解決一致性問題。Claude 完成以下工作，只改顯示層：
+- 新增 `app/s3_ui/answer.py` 與 `pages/answer_view.py`：每題先給直接回答，以固定模板組成，內容只來自保存結果。數字為引擎原值，原因句為引擎已授權的主張，缺口取自紀錄的要求狀態與原因。引擎狀態不變。
+- VZ Q_CA_001：查證原始輸出，畫面上的 5 列都經過逐列驗證。R1 partial 是因為有 3 列無法驗證，名稱只存在原因文字中。R2 依引擎規則需要 R1 通過才成立，原紀錄只是通用 RAG 文字。畫面已分開列出已驗證的列、無法驗證的列，以及未確認的檢查。
+- MDLZ Q_OPI_001：部分回答的缺口改為逐字引用引擎的 `open_questions`，示意圖原本的錯誤對應已修正。
+- 客觀題（CA、CL、OCF_003）改用財務驗證文字，不再使用 RAG 拒答文字。修正變動題的指標比對錯誤（OPM 誤用營收 YoY、NPM 混入營收）。
+- 全題檢查：保存的 31 題（9 種題目）中，引擎層級不一致 2 題，都是 VZ CA。另 8 種題目沒有保存輸出，只用合成資料測試。
+- 核心問題 C1–C3 已記錄，待核准，未修改。
+- 測試：新增 13 項，修改 1 項既有斷言（刻意的行為變更）。完整回歸 492 passed，app 152 passed。fingerprint `382dd147` ok，`scripts/`、`src/`、`pyproject.toml` 無差異。
+
+結果為部分達成：顯示層一致性已達成，核心的 3 個問題待決策。未呼叫 API，未推送，未經獨立覆核。[結果](S3-simplified-mvp/productization/ui-refinement/direct-answer/RESULTS.zh-TW.md)

@@ -101,7 +101,9 @@ def test_every_question_shows_saved_content(run_id):
             for card in candidates:
                 assert html.escape(run.link_for(card["id"])) in text
         if p.answer_mode(q) == "refusal":
-            assert p.REFUSAL_TEXT in text
+            # Objective (figures-only) questions state a financial-verification result instead.
+            objective = q["question_id"] in ("Q_CA_001", "Q_CL_001", "Q_OCF_003")
+            assert ("Financial verification incomplete" if objective else p.REFUSAL_TEXT) in text
         for sid in q["signal_ids"]:
             assert html.escape(p.result_text(run.signals[sid])) in text
 

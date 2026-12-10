@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from .. import answer as ans
 from .. import charts
 from .. import presentation as p
 from .. import review as rv
@@ -26,6 +27,7 @@ from ..shell import (
     page_title,
     record_once,
 )
+from .answer_view import render_answer
 from .review import decision_badge
 from .trace_view import render_human_evidence, render_trace
 
@@ -193,7 +195,7 @@ def _findings(ctx: Context, q: dict, decisions: dict) -> None:
             f'<p style="margin:0 0 2px">{esc(q.get("question"))}</p>'
             f'<div class="s3-statusline">AI analysis {badge(label, tone)} '
             f"Human review {decision_badge(current)} "
-            f'<span class="s3-muted">{esc(description)}</span></div>'
+            f'<span class="s3-muted">{esc(ans.status_note(q, description))}</span></div>'
         )
     with nav:
         b1, b2 = st.columns(2)
@@ -214,6 +216,8 @@ def _findings(ctx: Context, q: dict, decisions: dict) -> None:
 
 def _findings_body(ctx: Context, q: dict, current: dict | None) -> None:
     run = ctx.run
+    render_answer(run, q)
+    html_block(layer("Evidence assessment", "neutral"))
     left, right = st.columns([1, 1])
     with left:
         _requirements(q)
@@ -327,16 +331,22 @@ def _explanations(run: RunView, q: dict) -> None:
                 f'{quotes}{passages}<div style="margin-top:4px">{sources}</div></div>'
             )
         html_block(
-            f'<div class="s3-panel">{layer("AI · Authorized explanations and citations", "ai")}'
+            f'<div class="s3-panel">{layer("AI · Authorized passages and citations", "ai")}'
             f'{"".join(blocks)}<p class="s3-muted" style="margin:6px 0 '
             f'0">{esc(p.NON_GAAP_NOTE)}</p></div>'
         )
     elif mode == "objective_only":
         html_block(
-            f'<div class="s3-panel">{layer("AI · Explanation", "ai")}'
+            f'<div class="s3-panel">{layer("Financial verification", "data")}'
             "<p>Every requirement is met by verified financial figures. This question asks for "
-            "figures, "
-            "not a narrative explanation, so no management explanation is shown.</p></div>"
+            "figures, not a narrative explanation; the answer is in Direct answer above.</p></div>"
+        )
+    elif q.get("question_id") in ans.OBJECTIVE:
+        html_block(
+            f'<div class="s3-insufficient">{layer("Financial verification", "neutral")}'
+            "<p><b>Financial verification incomplete</b></p><p class='s3-muted'>This question is "
+            "answered from the filing's financial statements, not from retrieved passages. "
+            "Direct answer above lists which rows and checks could not be confirmed.</p></div>"
         )
     else:
         html_block(
@@ -392,5 +402,6 @@ def _gaps(q: dict) -> None:
         else "<p>No information gaps recorded.</p>"
     )
     html_block(
-        f'<div class="s3-panel">{layer("Information gaps and follow-up", "neutral")}{body}</div>'
+        f'<div class="s3-panel">{layer("Recorded gaps (engine text, unchanged)", "neutral")}'
+        f"{body}</div>"
     )
