@@ -2032,3 +2032,9 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 取得網址後，依 PUSH-PLAN 推送並驗證 Windows 與 Linux CI；CI 完成後停止，合併 main 前需再取得核准。
 
 目前等待 repository 網址，尚未推送。
+
+2026-12-10：首次推送到 Private Repository，`ci.yml` Linux 通過，`app-ci.yml` 兩個平台在測試前就失敗。
+- Linux：`ubuntu-latest` 已是 26.04，固定的 Playwright 1.55 不支援。
+- Windows：`build_demo_data --check` 需要被 git 忽略的原始輸出。
+
+經專案開發者核准，只修改 `app-ci.yml`：Linux 固定為 `ubuntu-24.04`，Demo 檢查改為 `app_freeze.py --check`。核心與應用不變。
