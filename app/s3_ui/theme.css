@@ -1,0 +1,72 @@
+/* S3 Workbench: Fluent 2-inspired light theme (UI/UX design section 9).
+   Targets only the s3-* classes written by st.markdown, plus the font stack. No Streamlit internal classes. */
+.s3 {
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.s3 { color: #242424; font-size: 14px; line-height: 1.45; }
+.s3 a { color: #0F6CBD; text-decoration: underline; text-underline-offset: 2px; }
+.s3-mono, .s3 .mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 12.5px; }
+.s3-num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.s3-muted { color: #616161; font-size: 12.5px; }
+
+/* Header and disclaimer */
+.s3-header { background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 6px; padding: 10px 14px;
+  display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.s3-header .s3-brand { font-weight: 600; font-size: 15px; }
+.s3-header .s3-field { font-size: 13px; color: #616161; }
+.s3-header .s3-field b { color: #242424; font-weight: 600; }
+.s3-disclaimer { background: #FFFFFF; border: 1px solid #E0E0E0; border-left: 3px solid #986F0B; border-radius: 6px;
+  padding: 7px 12px; font-size: 13px; color: #242424; margin: 6px 0 4px; }
+.s3-warning-bar { background: #FDE7E9; border: 1px solid #C42B1C; border-radius: 6px; padding: 7px 12px;
+  font-size: 13px; color: #242424; margin: 6px 0; }
+.s3-title { font-size: 26px; font-weight: 600; margin: 4px 0 2px; }
+.s3-purpose { color: #616161; font-size: 13.5px; margin: 0 0 8px; }
+
+/* Panels and layer headings (DATA / AI / HUMAN) */
+.s3-panel { background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 6px; padding: 12px 14px; margin: 0 0 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.s3-layer { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  border-left: 3px solid currentColor; padding-left: 7px; margin: 0 0 8px; }
+.s3-layer.data { color: #0F6CBD; }
+.s3-layer.ai { color: #6264A7; }
+.s3-layer.human { color: #107C10; }
+.s3-layer.na { color: #835E09; }
+.s3-layer.neutral { color: #616161; }
+
+/* Badges: text always states the status; colour is secondary */
+.s3-badge { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 600;
+  border: 1px solid transparent; white-space: nowrap; }
+.s3-badge.success { background: #DFF6DD; color: #107C10; }
+.s3-badge.warning { background: #FFF4CE; color: #835E09; border-color: #E6CF95; }
+.s3-badge.error { background: #FDE7E9; color: #C42B1C; }
+.s3-badge.neutral { background: #F0F0F0; color: #242424; }
+.s3-badge.dashed { background: #FFFFFF; color: #616161; border: 1px dashed #616161; }
+.s3-badge.ai { background: #F3F3FA; color: #6264A7; }
+.s3-badge.data { background: #FFFFFF; color: #0F6CBD; border-color: #0F6CBD; }
+
+/* Tables */
+table.s3-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #FFFFFF; }
+table.s3-table th { text-align: left; font-weight: 600; color: #616161; font-size: 12.5px;
+  border-bottom: 1px solid #E0E0E0; padding: 6px 8px; }
+table.s3-table td { border-bottom: 1px solid #F0F0F0; padding: 6px 8px; vertical-align: top; }
+table.s3-table th.s3-num, table.s3-table td.s3-num { text-align: right; }
+.s3-scroll { overflow-x: auto; }
+
+/* Evidence blocks */
+.s3-explanation { background: #F3F3FA; border-left: 3px solid #6264A7; border-radius: 4px; padding: 8px 10px;
+  margin: 0 0 8px; }
+.s3-candidate { background: #FFFFFF; border: 1px solid #E6CF95; border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; }
+.s3-candidate-head { color: #835E09; font-weight: 700; font-size: 12px; letter-spacing: .05em; }
+.s3-insufficient { background: #FAFAFA; border: 1px solid #E0E0E0; border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; }
+.s3-quote { color: #424242; border-left: 2px solid #E0E0E0; padding: 2px 0 2px 10px; margin: 6px 0; font-size: 13.5px; }
+.s3-gap { margin: 0 0 4px; }
+
+/* Signals in the rationale panel */
+.s3-signal { border: 1px solid #E0E0E0; border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; background: #FFFFFF; }
+.s3-signal-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; margin-bottom: 4px; }
+.s3-kv { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; font-size: 13px; margin-top: 6px; }
+.s3-kv dt { color: #616161; }
+.s3-kv dd { margin: 0; }
+.s3-why h4 { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #616161; margin: 0 0 4px; }
+.s3-why p { margin: 0 0 8px; }
+.s3-draft { font-size: 11.5px; color: #835E09; }

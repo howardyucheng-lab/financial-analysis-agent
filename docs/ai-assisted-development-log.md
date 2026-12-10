@@ -1890,3 +1890,5 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 2026-12-09：專案開發者完成三家 E2E 人工評分，結果為達成：錯誤授權 0，有主張的題目引用全部正確。敘事覆蓋仍是 MVP 限制。Claude 將評分寫入 Scorecard，並追查 UNP Q_OCF_001 的 △，原因是 p0212 被 BC-56 標題清單擋下。Claude 另建立獨立覆核資料包（112 個檔案，附 MANIFEST 雜湊），未呼叫 API。[Scorecard](S3-simplified-mvp/experiments/three-company-bc56-e2e/SCORECARD.zh-TW.md)
 
 2026-12-09：Claude 將人工評分與覆核紀錄補入獨立覆核資料包並重新打包（117 個檔案，MANIFEST 驗證通過）。另外離線診斷 UNP Q_OCF_003 與 MDLZ Q_OPI_001 並提出最小方案，未修改 runtime，API 0 次。結果為達成（診斷），修正未實作。[診斷](S3-simplified-mvp/experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)
+
+2026-12-10：依專案開發者指示「開始 M1」，Claude 在 `feature/web-ui` 實作 Streamlit Workbench 的 M1（Overview、Investigation、Cached Demo、啟動指紋核對、Fluent-inspired 淺色主題）。結果為達成（離線）：AC1–AC5 與設計文件 12.6、12.7、9.4 的自動測試全部通過，新增 53 項測試，不需要 API key；runtime 維持 `382dd147`，`scripts/`、`src/` 無差異。Cached Demo 只打包 UI 讀取的檔案（約 1.6 MB），移除 `settings.json` 的本機路徑。部分達成：截圖只在內建瀏覽器檢視，未保存。未經獨立覆核，API 0 次。[M1 結果](S3-simplified-mvp/productization/M1-RESULTS.zh-TW.md)

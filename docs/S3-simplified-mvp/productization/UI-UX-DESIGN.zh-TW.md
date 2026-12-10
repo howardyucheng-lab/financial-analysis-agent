@@ -398,8 +398,8 @@ font = "sans serif"
 
 | 檔案 | 內容 | 不包含 |
 | --- | --- | --- |
-| [`metadata/question-rationale.draft.json`](metadata/question-rationale.draft.json) | 15 題的題目名稱、分析角度（lens）、Why are we asking this?、Investigation objective | 公司名稱、數值、門檻、訊號對應 |
-| [`metadata/signal-display.draft.json`](metadata/signal-display.draft.json) | 13 個訊號的顯示名稱、公式說明、圖表類型、`values` 欄位與單位的對照、運算子文字 | 數值、門檻、狀態（一律在顯示時從 `screening.json` 讀取） |
+| [`app/metadata/question-rationale.draft.json`](../../../app/metadata/question-rationale.draft.json) | 15 題的題目名稱、分析角度（lens）、Why are we asking this?、Investigation objective | 公司名稱、數值、門檻、訊號對應 |
+| [`app/metadata/signal-display.draft.json`](../../../app/metadata/signal-display.draft.json) | 13 個訊號的顯示名稱、公式說明、圖表類型、`values` 欄位與單位的對照、運算子文字 | 數值、門檻、狀態（一律在顯示時從 `screening.json` 讀取） |
 
 - 15 題是引擎可以執行的題目：`--questions` 接受的 14 個，加上 Q_OCF_003。題庫中的 Q_INV_002、Q_OCF_002 只是條件候選、不會被自動選取，所以不在範圍內。
 - 訊號與題目的對應只取自每次執行的 `signal_ids`，metadata 不重複記錄，避免與題庫不一致。

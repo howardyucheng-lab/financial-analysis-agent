@@ -1,0 +1,1407 @@
+{
+  "composer_version": 2,
+  "ticker": "UNP",
+  "filing": {
+    "ticker": "UNP",
+    "accession": "0000100885-26-000037",
+    "filing_date": "2026-02-06",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2025,
+      "period_end": "2025-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "December 31 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-01"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2024,
+      "period_end": "2024-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088525000042/unp-20241231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "December 31 , 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-01"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "income_cash_flow_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-f-100",
+              "0000100885-26-000037-f-99"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-f-100",
+          "label": "Net income attributable to parent",
+          "value": "6747000000",
+          "unit": "USD",
+          "period": "2024-12-31",
+          "period_start": "2024-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000100885-26-000037-f-100"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-100"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-f-99",
+          "label": "Net income attributable to parent",
+          "value": "7138000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0000100885-26-000037-f-99"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-99"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change",
+          "label": "Net income attributable to parent change",
+          "value": "391000000",
+          "unit": "USD",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0000100885-26-000037-f-100",
+            "0000100885-26-000037-f-99"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-100",
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-99"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change_rate",
+          "label": "Net income attributable to parent change rate",
+          "value": "5.795168222913887653772046836",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0000100885-26-000037-f-100",
+            "0000100885-26-000037-f-99"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-100",
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-99"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000100885-26-000037-live-p0211",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "EXECUTIVE SUMMARY",
+            "2025 Results"
+          ],
+          "quote": "Financial results – Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 3,
+            "source_basis": "unknown",
+            "role": "direct",
+            "source_quote": "Financial results – Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+            "limitation": "Direct net income explanation, but not a detailed reconciliation."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the change in net income with operational drivers and offsets.",
+            "limitation": "States net income improved but does not quantify the change beyond the percent improvement."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000100885-26-000037-live-p0236",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS",
+            "Non-operating items"
+          ],
+          "quote": "Other income, net – Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 8,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Other income, net – Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+            "limitation": "Explains a component affecting net income rather than net income itself."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains the change in other income, which is part of results of operations affecting net income, and includes the offset.",
+            "limitation": "Addresses other income rather than net income directly."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0000100885-26-000037-live-p0229",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS",
+            "Operating expenses"
+          ],
+          "quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices. In addition, the year-over-year comparison was negatively impacted by a gain on the sale of intermodal equipment in 2024 and higher crew staffing agreement ratification charges in 2025 as we reached agreements in both years.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 11,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices. In addition, the year-over-year comparison was negatively impacted by a gain on the sale of intermodal equipment in 2024 and higher crew staffing agreement ratification charges in 2025 as we reached agreements in both years.",
+            "limitation": "Explains an earnings driver, not net income directly."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Explains operating expense changes that affect earnings, but it is not a direct net income explanation.",
+            "limitation": "Indirect contributor only."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000100885-26-000037-live-p0211",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "EXECUTIVE SUMMARY",
+            "2025 Results"
+          ],
+          "quote": "Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+          "model_item": {
+            "index": 3,
+            "basis": "consolidated_financial_results",
+            "quote": "Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Management attributes overall financial results to these drivers but does not explicitly link them to the change in consolidated net income. The 8% improvement refers to diluted earnings per share."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000100885-26-000037-live-p0236",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS",
+            "Non-operating items"
+          ],
+          "quote": "Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+          "model_item": {
+            "index": 8,
+            "basis": "other_income_net",
+            "quote": "Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "This explains the change in non-operating other income, not the change in consolidated net income."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0000100885-26-000037-live-p0229",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS",
+            "Operating expenses"
+          ],
+          "quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices.",
+          "model_item": {
+            "index": 11,
+            "basis": "operating_expenses",
+            "quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "This explains the change in operating expenses, not the change in consolidated net income."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000100885-26-000037-live-p0211",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "EXECUTIVE SUMMARY",
+            "2025 Results"
+          ],
+          "spans": [
+            "Financial results – Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+            "Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000100885-26-000037-live-p0211",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "EXECUTIVE SUMMARY",
+                "2025 Results"
+              ],
+              "quote": "Financial results – Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 3,
+                "source_basis": "unknown",
+                "role": "direct",
+                "source_quote": "Financial results – Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+                "limitation": "Direct net income explanation, but not a detailed reconciliation."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains the change in net income with operational drivers and offsets.",
+                "limitation": "States net income improved but does not quantify the change beyond the percent improvement."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000100885-26-000037-live-p0211",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "EXECUTIVE SUMMARY",
+                "2025 Results"
+              ],
+              "quote": "Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+              "model_item": {
+                "index": 3,
+                "basis": "consolidated_financial_results",
+                "quote": "Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Management attributes overall financial results to these drivers but does not explicitly link them to the change in consolidated net income. The 8% improvement refers to diluted earnings per share."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0000100885-26-000037-live-p0236",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS",
+            "Non-operating items"
+          ],
+          "spans": [
+            "Other income, net – Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+            "Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000100885-26-000037-live-p0236",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS",
+                "Non-operating items"
+              ],
+              "quote": "Other income, net – Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 8,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Other income, net – Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+                "limitation": "Explains a component affecting net income rather than net income itself."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains the change in other income, which is part of results of operations affecting net income, and includes the offset.",
+                "limitation": "Addresses other income rather than net income directly."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000100885-26-000037-live-p0236",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS",
+                "Non-operating items"
+              ],
+              "quote": "Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+              "model_item": {
+                "index": 8,
+                "basis": "other_income_net",
+                "quote": "Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "This explains the change in non-operating other income, not the change in consolidated net income."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0000100885-26-000037-live-p0229",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "RESULTS OF OPERATIONS",
+            "Operating expenses"
+          ],
+          "spans": [
+            "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices. In addition, the year-over-year comparison was negatively impacted by a gain on the sale of intermodal equipment in 2024 and higher crew staffing agreement ratification charges in 2025 as we reached agreements in both years.",
+            "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000100885-26-000037-live-p0229",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS",
+                "Operating expenses"
+              ],
+              "quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices. In addition, the year-over-year comparison was negatively impacted by a gain on the sale of intermodal equipment in 2024 and higher crew staffing agreement ratification charges in 2025 as we reached agreements in both years.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 11,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices. In addition, the year-over-year comparison was negatively impacted by a gain on the sale of intermodal equipment in 2024 and higher crew staffing agreement ratification charges in 2025 as we reached agreements in both years.",
+                "limitation": "Explains an earnings driver, not net income directly."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Explains operating expense changes that affect earnings, but it is not a direct net income explanation.",
+                "limitation": "Indirect contributor only."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0000100885-26-000037-live-p0229",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "RESULTS OF OPERATIONS",
+                "Operating expenses"
+              ],
+              "quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices.",
+              "model_item": {
+                "index": 11,
+                "basis": "operating_expenses",
+                "quote": "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "This explains the change in operating expenses, not the change in consolidated net income."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                3,
+                8,
+                11
+              ],
+              "reason": "Management directly explained net income with operating drivers in the executive summary, and related results items provided additional context on other income and operating expenses, but no single passage fully isolates a net income bridge."
+            }
+          ]
+        },
+        "sol": {
+          "status": "unresolved",
+          "reason": "The passages cover the fiscal 2025 versus 2024 comparison, but none explicitly explains why consolidated net income changed."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "income_cash_flow_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業現金流",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-t0042-r015"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-live-p0265"
+            ],
+            "reason": "Management explicitly explained the decrease in operating cash flow as due to timing of payments to taxing authorities and purchased tax credits."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r015:2025-12-31",
+          "label": "Cash provided by operating activities",
+          "value": "9290000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": "2025-01-01",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r015:2024-12-31",
+          "label": "Cash provided by operating activities",
+          "value": "9346000000",
+          "period": "2024-12-31",
+          "unit": "USD",
+          "period_start": "2024-01-01",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-225"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r015:yoy",
+          "label": "Cash provided by operating activities YoY",
+          "value": "-0.5991868178900064198587631072",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-225",
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Cash provided by operating activities decreased from $9.346 billion in fiscal 2024 to $9.290 billion in fiscal 2025.",
+            "evidence_ids": [
+              "0000100885-26-000037-t0042-r015"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0000100885-26-000037-t0042-r015",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "text": "Cash provided by operating activities | 2025-12-31: 9290000000 USD | 2024-12-31: 9346000000 USD"
+            }
+          ]
+        },
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management explained that the fiscal 2025 decrease in operating cash flow versus fiscal 2024 was due to the timing of payments to taxing authorities and purchased tax credits.",
+            "evidence_ids": [
+              "0000100885-26-000037-live-p0265"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0000100885-26-000037-live-p0265",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "text": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+              "authorized_scope": [
+                {
+                  "index": 2,
+                  "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+                  "support": "direct",
+                  "reason": "Directly explains why operating cash flow decreased year over year, naming the drivers.",
+                  "limitation": "No additional drivers or offsets are stated in this passage.",
+                  "financial_scope_check": "company_level_section"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0000100885-26-000037-live-p0265",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "LIQUIDITY AND CAPITAL RESOURCES",
+            "Operating activities"
+          ],
+          "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 2,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "direct",
+            "source_quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+            "limitation": "No additional drivers or offsets are stated in this passage."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains why operating cash flow decreased year over year, naming the drivers.",
+            "limitation": "Does not quantify the change."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0000100885-26-000037-live-p0265",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "LIQUIDITY AND CAPITAL RESOURCES",
+            "Operating activities"
+          ],
+          "spans": [
+            "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0000100885-26-000037-live-p0265",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "LIQUIDITY AND CAPITAL RESOURCES",
+                "Operating activities"
+              ],
+              "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 2,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "direct",
+                "source_quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+                "limitation": "No additional drivers or offsets are stated in this passage."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains why operating cash flow decreased year over year, naming the drivers.",
+                "limitation": "Does not quantify the change."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0000100885-26-000037-live-p0265",
+              "role": "direct",
+              "reason": "company_level_section",
+              "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+              "section_path": [
+                "Item 7. MD&A",
+                "LIQUIDITY AND CAPITAL RESOURCES",
+                "Operating activities"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                2
+              ],
+              "reason": "Management explicitly explained the decrease in operating cash flow as due to timing of payments to taxing authorities and purchased tax credits."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_OCF_003",
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "signal_ids": [
+        "income_cash_flow_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業現金流",
+      "retrieved_count": 0,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-t0042-r004",
+              "0000100885-26-000037-t0042-r006",
+              "0000100885-26-000037-t0042-r007",
+              "0000100885-26-000037-t0042-r008",
+              "0000100885-26-000037-t0042-r010",
+              "0000100885-26-000037-t0042-r011",
+              "0000100885-26-000037-t0042-r012",
+              "0000100885-26-000037-t0042-r013",
+              "0000100885-26-000037-t0042-r014",
+              "0000100885-26-000037-t0042-r015"
+            ],
+            "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-t0042-r004",
+              "0000100885-26-000037-t0042-r006",
+              "0000100885-26-000037-t0042-r007",
+              "0000100885-26-000037-t0042-r008",
+              "0000100885-26-000037-t0042-r010",
+              "0000100885-26-000037-t0042-r011",
+              "0000100885-26-000037-t0042-r012",
+              "0000100885-26-000037-t0042-r013",
+              "0000100885-26-000037-t0042-r014",
+              "0000100885-26-000037-t0042-r015"
+            ],
+            "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r004",
+          "label": "Net income",
+          "value": "7138000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r006",
+          "label": "Depreciation",
+          "value": "2465000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r007",
+          "label": "Deferred and other income taxes",
+          "value": "241000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r008",
+          "label": "Other operating activities, net",
+          "value": "-193000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r010",
+          "label": "Accounts receivable, net",
+          "value": "34000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r010"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r011",
+          "label": "Materials and supplies",
+          "value": "-18000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r012",
+          "label": "Other current assets",
+          "value": "25000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r012"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r013",
+          "label": "Accounts payable and other current liabilities",
+          "value": "-196000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r013"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r014",
+          "label": "Income and other taxes",
+          "value": "-206000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r014"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0042-r015",
+          "label": "Cash provided by operating activities",
+          "value": "9290000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated cash flow reconciliation",
+          "evidence_ids": [
+            "0000100885-26-000037-t0042-r015"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {
+        "reconciliation": {
+          "status": "verified",
+          "statement": "Consolidated statement of cash flows",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "rows": [
+            {
+              "label": "Net income",
+              "concept": "us-gaap:NetIncomeLoss",
+              "value": "7138000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r004",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197"
+            },
+            {
+              "label": "Depreciation",
+              "concept": "us-gaap:Depreciation",
+              "value": "2465000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r006",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200"
+            },
+            {
+              "label": "Deferred and other income taxes",
+              "concept": "us-gaap:DeferredIncomeTaxesAndTaxCredits",
+              "value": "241000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r007",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203"
+            },
+            {
+              "label": "Other operating activities, net",
+              "concept": "us-gaap:IncreaseDecreaseInOtherOperatingCapitalNet",
+              "value": "-193000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r008",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206"
+            },
+            {
+              "label": "Accounts receivable, net",
+              "concept": "us-gaap:IncreaseDecreaseInAccountsReceivable",
+              "value": "34000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r010",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209"
+            },
+            {
+              "label": "Materials and supplies",
+              "concept": "us-gaap:IncreaseDecreaseInMaterialsAndSupplies",
+              "value": "-18000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r011",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212"
+            },
+            {
+              "label": "Other current assets",
+              "concept": "us-gaap:IncreaseDecreaseInOtherCurrentAssets",
+              "value": "25000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r012",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215"
+            },
+            {
+              "label": "Accounts payable and other current liabilities",
+              "concept": "us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities",
+              "value": "-196000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r013",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218"
+            },
+            {
+              "label": "Income and other taxes",
+              "concept": "us-gaap:IncreaseDecreaseInAccruedTaxesPayable",
+              "value": "-206000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r014",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221"
+            },
+            {
+              "label": "Cash provided by operating activities",
+              "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "value": "9290000000",
+              "unit": "USD",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "context_id": "c-1",
+              "evidence_id": "0000100885-26-000037-t0042-r015",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+            }
+          ],
+          "start_concept": {
+            "expected": "us-gaap:ProfitLoss",
+            "used": "us-gaap:NetIncomeLoss",
+            "fallback_reason": "Cash flow statement has no ProfitLoss and no noncontrolling-interest fact."
+          },
+          "sum_usd": "9290000000",
+          "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+        }
+      },
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動資產",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-t0041-r005",
+              "0000100885-26-000037-t0041-r006",
+              "0000100885-26-000037-t0041-r007",
+              "0000100885-26-000037-t0041-r008",
+              "0000100885-26-000037-t0041-r009",
+              "0000100885-26-000037-t0041-r010"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-t0041-r005",
+              "0000100885-26-000037-t0041-r006",
+              "0000100885-26-000037-t0041-r007",
+              "0000100885-26-000037-t0041-r008",
+              "0000100885-26-000037-t0041-r009",
+              "0000100885-26-000037-t0041-r010"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r005:2025-12-31",
+          "label": "Cash and cash equivalents",
+          "value": "1266000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r005"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-135"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r006:2025-12-31",
+          "label": "Short-term investments (Note 13)",
+          "value": "250000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-137"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r007:2025-12-31",
+          "label": "Accounts receivable, net (Note 10)",
+          "value": "1860000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-139"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r008:2025-12-31",
+          "label": "Materials and supplies",
+          "value": "787000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-141"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r009:2025-12-31",
+          "label": "Other current assets",
+          "value": "392000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r009"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-143"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r010:2025-12-31",
+          "label": "Total current assets",
+          "value": "4555000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r010"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-145"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動負債",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-t0041-r018",
+              "0000100885-26-000037-t0041-r019",
+              "0000100885-26-000037-t0041-r020"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0000100885-26-000037-t0041-r018",
+              "0000100885-26-000037-t0041-r019",
+              "0000100885-26-000037-t0041-r020"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r018:2025-12-31",
+          "label": "Accounts payable and other current liabilities (Note 12)",
+          "value": "3494000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r018"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-157"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r019:2025-12-31",
+          "label": "Debt due within one year (Note 14)",
+          "value": "1520000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r019"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-159"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0000100885-26-000037-t0041-r020:2025-12-31",
+          "label": "Total current liabilities",
+          "value": "5014000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0000100885-26-000037-t0041-r020"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-161"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    }
+  ]
+}

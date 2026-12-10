@@ -1,0 +1,3001 @@
+{
+  "composer_version": 2,
+  "ticker": "MDLZ",
+  "filing": {
+    "ticker": "MDLZ",
+    "accession": "0001628280-26-005345",
+    "filing_date": "2026-02-04",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2025,
+      "period_end": "2025-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2025",
+        "DocumentPeriodEndDate": "December 31 , 2025",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2025-01-01"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2024,
+      "period_end": "2024-12-31",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000110398225000030/mdlz-20241231.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "December 31 , 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2024-01-01"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_OPM_001",
+      "question": "How did management explain the change in operating margin during the period?",
+      "signal_ids": [
+        "operating_margin_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業利益率",
+      "retrieved_count": 17,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating margin values and change for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0086-r003",
+              "0001628280-26-005345-t0086-r011"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-live-p0352"
+            ],
+            "reason": "Passage 1 directly answers the question. The 820-basis-point decline is for reported consolidated operating margin; the 300-basis-point decline is for adjusted operating margin and is not a quantified contribution to the reported decline."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r003:2025-12-31",
+          "label": "Net revenues",
+          "value": "38537000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": "2025-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r003:2024-12-31",
+          "label": "Net revenues",
+          "value": "36441000000",
+          "period": "2024-12-31",
+          "unit": "USD",
+          "period_start": "2024-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r003:yoy",
+          "label": "Net revenues YoY",
+          "value": "5.751763123953788315359073571",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r011:2025-12-31",
+          "label": "Operating income",
+          "value": "3548000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": "2025-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r011:2024-12-31",
+          "label": "Operating income",
+          "value": "6345000000",
+          "period": "2024-12-31",
+          "unit": "USD",
+          "period_start": "2024-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:2024-12-31",
+          "label": "Operating margin",
+          "value": "17.41170659422079525808841689",
+          "unit": "%",
+          "period": "2024-12-31",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003",
+            "0001628280-26-005345-t0086-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:2025-12-31",
+          "label": "Operating margin",
+          "value": "9.206736383216129953032150920",
+          "unit": "%",
+          "period": "2025-12-31",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003",
+            "0001628280-26-005345-t0086-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "operating-margin:percentage_point_change",
+          "label": "Operating margin change",
+          "value": "-8.204970211004665305056265970",
+          "unit": "percentage points",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003",
+            "0001628280-26-005345-t0086-r011"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management said consolidated operating income margin decreased from 17.4% in 2024 to 9.2% in 2025, and explained that the decrease was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+            "evidence_ids": [
+              "0001628280-26-005345-live-p0352"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0001628280-26-005345-live-p0352",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "text": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+              "authorized_scope": [
+                {
+                  "index": 1,
+                  "basis": "consolidated_operating_margin",
+                  "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+                  "period_matches": true,
+                  "support": "direct",
+                  "reason": "Management explicitly explains the 2025 versus 2024 decline in consolidated reported operating margin. The disclosed margins imply an 820-basis-point reported decline and a separate 300-basis-point adjusted decline; the passage does not quantify individual drivers in basis points.",
+                  "limitation": "Scope: consolidated_operating_margin",
+                  "financial_scope_check": "explicit_consolidated"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "unknown",
+            "role": "direct",
+            "source_quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+            "limitation": "Direct consolidated margin explanation; not stated in basis-point terms."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Gives consolidated operating income margin change and the management explanation with drivers and offsets.",
+            "limitation": "Uses 'operating income margin' rather than 'operating margin' wording."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0350",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items. Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 11,
+            "source_basis": "grouped_balance_sheet_driver",
+            "role": "partial",
+            "source_quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items. Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+            "limitation": "Expense driver detail contributing to margin; not the full operating margin bridge."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains consolidated SG&A effects that contributed to the operating margin change and includes offsetting factors.",
+            "limitation": "Addresses expense drivers rather than the full margin bridge."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 16,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "partial",
+            "source_quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+            "limitation": "Explains operating income drivers, not margin basis points."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Provides consolidated operating income drivers that can explain the margin change, including higher net pricing, increased input costs and unfavorable volume/mix with offsets.",
+            "limitation": "Explains operating income drivers, not the percentage margin change directly."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0351",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 17,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+            "limitation": "Only one driver within the broader operating margin explanation."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Provides a concise consolidated explanation that currency-related items increased operating income and identifies the underlying currency drivers.",
+            "limitation": "Only one component of the overall margin change."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+          "model_item": {
+            "index": 1,
+            "basis": "consolidated_operating_margin",
+            "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+            "period_matches": true,
+            "support": "direct",
+            "reason": "Management explicitly explains the 2025 versus 2024 decline in consolidated reported operating margin. The disclosed margins imply an 820-basis-point reported decline and a separate 300-basis-point adjusted decline; the passage does not quantify individual drivers in basis points."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0350",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+          "model_item": {
+            "index": 11,
+            "basis": "consolidated_sga_expense",
+            "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "This explains a change in SG&A expense dollars, not a change in operating margin."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+          "model_item": {
+            "index": 16,
+            "basis": "unknown",
+            "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The passage describes pricing, costs, and volume/mix in the 2025 comparison but does not identify the measure those factors explain or explicitly link them to operating margin."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0351",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+          "model_item": {
+            "index": 17,
+            "basis": "consolidated_operating_income_dollars",
+            "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The $94 million impact is on operating income dollars, not operating margin, and cannot be treated as a basis-point contribution."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+            "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0352",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 1,
+                "source_basis": "unknown",
+                "role": "direct",
+                "source_quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+                "limitation": "Direct consolidated margin explanation; not stated in basis-point terms."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Gives consolidated operating income margin change and the management explanation with drivers and offsets.",
+                "limitation": "Uses 'operating income margin' rather than 'operating margin' wording."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0352",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+              "model_item": {
+                "index": 1,
+                "basis": "consolidated_operating_margin",
+                "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+                "period_matches": true,
+                "support": "direct",
+                "reason": "Management explicitly explains the 2025 versus 2024 decline in consolidated reported operating margin. The disclosed margins imply an 820-basis-point reported decline and a separate 300-basis-point adjusted decline; the passage does not quantify individual drivers in basis points."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001628280-26-005345-live-p0352",
+              "role": "direct",
+              "reason": "explicit_consolidated",
+              "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0350",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items. Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+            "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0350",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items. Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 11,
+                "source_basis": "grouped_balance_sheet_driver",
+                "role": "partial",
+                "source_quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items. Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+                "limitation": "Expense driver detail contributing to margin; not the full operating margin bridge."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains consolidated SG&A effects that contributed to the operating margin change and includes offsetting factors.",
+                "limitation": "Addresses expense drivers rather than the full margin bridge."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0350",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+              "model_item": {
+                "index": 11,
+                "basis": "consolidated_sga_expense",
+                "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "This explains a change in SG&A expense dollars, not a change in operating margin."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+            "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0349",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 16,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "partial",
+                "source_quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+                "limitation": "Explains operating income drivers, not margin basis points."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Provides consolidated operating income drivers that can explain the margin change, including higher net pricing, increased input costs and unfavorable volume/mix with offsets.",
+                "limitation": "Explains operating income drivers, not the percentage margin change directly."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0349",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+              "model_item": {
+                "index": 16,
+                "basis": "unknown",
+                "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The passage describes pricing, costs, and volume/mix in the 2025 comparison but does not identify the measure those factors explain or explicitly link them to operating margin."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0351",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+            "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0351",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 17,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+                "limitation": "Only one driver within the broader operating margin explanation."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Provides a concise consolidated explanation that currency-related items increased operating income and identifies the underlying currency drivers.",
+                "limitation": "Only one component of the overall margin change."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0351",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+              "model_item": {
+                "index": 17,
+                "basis": "consolidated_operating_income_dollars",
+                "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The $94 million impact is on operating income dollars, not operating margin, and cannot be treated as a basis-point contribution."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                1,
+                11,
+                16,
+                17
+              ],
+              "reason": "Management explained the consolidated operating margin decline through unfavorable mark-to-market and acquisition-related items, higher ERP implementation costs, lower Adjusted Operating Income margin, and expense/cost drivers such as higher raw material costs and unfavorable volume/mix, partly offset by pricing and cost savings."
+            }
+          ]
+        },
+        "sol": {
+          "status": "supported",
+          "reason": "Passage 1 directly answers the question. The 820-basis-point decline is for reported consolidated operating margin; the 300-basis-point decline is for adjusted operating margin and is not a quantified contribution to the reported decline."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_NPM_001",
+      "question": "How did management explain the change in net margin during the period?",
+      "signal_ids": [
+        "net_margin_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利率",
+      "retrieved_count": 17,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net margin values and change for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-f-127",
+              "0001628280-26-005345-f-126",
+              "0001628280-26-005345-f-76",
+              "0001628280-26-005345-f-75"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-127",
+          "label": "Net income attributable to parent",
+          "value": "4611000000",
+          "unit": "USD",
+          "period": "2024-12-31",
+          "period_start": "2024-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0001628280-26-005345-f-127"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-126",
+          "label": "Net income attributable to parent",
+          "value": "2451000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0001628280-26-005345-f-126"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-76",
+          "label": "Revenue",
+          "value": "36441000000",
+          "unit": "USD",
+          "period": "2024-12-31",
+          "period_start": "2024-01-01",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001628280-26-005345-f-76"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-75",
+          "label": "Revenue",
+          "value": "38537000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001628280-26-005345-f-75"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NPM_001:margin:2024-12-31",
+          "label": "Net margin attributable to parent",
+          "value": "12.65333004033917839795834362",
+          "unit": "%",
+          "period": "2024-12-31",
+          "evidence_ids": [
+            "0001628280-26-005345-f-127",
+            "0001628280-26-005345-f-126",
+            "0001628280-26-005345-f-76",
+            "0001628280-26-005345-f-75"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NPM_001:margin:2025-12-31",
+          "label": "Net margin attributable to parent",
+          "value": "6.360121441731323143991488699",
+          "unit": "%",
+          "period": "2025-12-31",
+          "evidence_ids": [
+            "0001628280-26-005345-f-127",
+            "0001628280-26-005345-f-126",
+            "0001628280-26-005345-f-76",
+            "0001628280-26-005345-f-75"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NPM_001:net_margin_change",
+          "label": "Net margin change",
+          "value": "-6.293208598607855253966854921",
+          "unit": "percentage points",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-f-127",
+            "0001628280-26-005345-f-126",
+            "0001628280-26-005345-f-76",
+            "0001628280-26-005345-f-75"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 2,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+            "limitation": "Addresses operating income margin, not net margin."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains the change in operating income margin and identifies drivers, but the requirement asks for net margin specifically or its inputs.",
+            "limitation": "Operating income margin is not net margin."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0338",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Summary of Results"
+          ],
+          "quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 9,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+            "limitation": "Net revenue is an input, but the passage does not connect it to net margin."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Discusses net revenues and drivers, which can be an input to net margin but does not address margin directly.",
+            "limitation": "No margin ratio or net income relationship."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0343",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 12,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:",
+            "limitation": "Gives net revenue, not net margin or net income."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Provides net revenue growth at the consolidated level, which is a possible input to net margin but not the margin itself.",
+            "limitation": "No net margin or net income basis."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0345",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "The net revenue increase of 5.8% was driven by our underlying Organic Net Revenue growth of 4.3%, the impact of an acquisition and favorable currency-related items, partially offset by lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business. Organic Net Revenue growth was driven by higher net pricing, partially offset by unfavorable volume/mix.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 15,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "The net revenue increase of 5.8% was driven by our underlying Organic Net Revenue growth of 4.3%, the impact of an acquisition and favorable currency-related items, partially offset by lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business. Organic Net Revenue growth was driven by higher net pricing, partially offset by unfavorable volume/mix.",
+            "limitation": "Explains net revenue drivers, not net margin."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Explains consolidated net revenue growth and drivers, which may inform margin but does not address net margin directly.",
+            "limitation": "No net margin or net income calculation."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 16,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+            "limitation": "Describes profitability inputs, but not net margin specifically."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Explains revenue, input costs, and volume/mix drivers, which are inputs to profitability, but it still speaks to operating performance rather than net margin.",
+            "limitation": "No net margin ratio or net income relationship."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0352",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 2,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+                "limitation": "Addresses operating income margin, not net margin."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains the change in operating income margin and identifies drivers, but the requirement asks for net margin specifically or its inputs.",
+                "limitation": "Operating income margin is not net margin."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0338",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Summary of Results"
+          ],
+          "spans": [
+            "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0338",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Summary of Results"
+              ],
+              "quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 9,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+                "limitation": "Net revenue is an input, but the passage does not connect it to net margin."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Discusses net revenues and drivers, which can be an input to net margin but does not address margin directly.",
+                "limitation": "No margin ratio or net income relationship."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0343",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:"
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0343",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 12,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:",
+                "limitation": "Gives net revenue, not net margin or net income."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Provides net revenue growth at the consolidated level, which is a possible input to net margin but not the margin itself.",
+                "limitation": "No net margin or net income basis."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0345",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "The net revenue increase of 5.8% was driven by our underlying Organic Net Revenue growth of 4.3%, the impact of an acquisition and favorable currency-related items, partially offset by lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business. Organic Net Revenue growth was driven by higher net pricing, partially offset by unfavorable volume/mix."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0345",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "The net revenue increase of 5.8% was driven by our underlying Organic Net Revenue growth of 4.3%, the impact of an acquisition and favorable currency-related items, partially offset by lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business. Organic Net Revenue growth was driven by higher net pricing, partially offset by unfavorable volume/mix.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 15,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "The net revenue increase of 5.8% was driven by our underlying Organic Net Revenue growth of 4.3%, the impact of an acquisition and favorable currency-related items, partially offset by lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business. Organic Net Revenue growth was driven by higher net pricing, partially offset by unfavorable volume/mix.",
+                "limitation": "Explains net revenue drivers, not net margin."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Explains consolidated net revenue growth and drivers, which may inform margin but does not address net margin directly.",
+                "limitation": "No net margin or net income calculation."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0349",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 16,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America.",
+                "limitation": "Describes profitability inputs, but not net margin specifically."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Explains revenue, input costs, and volume/mix drivers, which are inputs to profitability, but it still speaks to operating performance rather than net margin.",
+                "limitation": "No net margin ratio or net income relationship."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [
+                2,
+                9,
+                12,
+                15,
+                16
+              ],
+              "reason": "The passages discuss operating income margin, net revenues, and operating income drivers, but none specifically address net margin or its calculation inputs such as net income relative to revenue."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營收",
+      "retrieved_count": 17,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0086-r003"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-live-p0338",
+              "0001628280-26-005345-live-p0343"
+            ],
+            "reason": "The filing directly explains the consolidated revenue increase in 2025 versus 2024, including higher net pricing, incremental revenue from the Evirth acquisition, favorable currency-related items, and offsets from unfavorable volume/mix and lapping prior-year distributor agreement revenue."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r003:2025-12-31",
+          "label": "Net revenues",
+          "value": "38537000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": "2025-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r003:2024-12-31",
+          "label": "Net revenues",
+          "value": "36441000000",
+          "period": "2024-12-31",
+          "unit": "USD",
+          "period_start": "2024-01-01",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0086-r003:yoy",
+          "label": "Net revenues YoY",
+          "value": "5.751763123953788315359073571",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-t0086-r003"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management explained that net revenues increased in fiscal 2025 versus fiscal 2024 due to higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of the developed market gum business.",
+            "evidence_ids": [
+              "0001628280-26-005345-live-p0338"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0001628280-26-005345-live-p0338",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "text": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+              "authorized_scope": [
+                {
+                  "index": 5,
+                  "quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+                  "support": "direct",
+                  "reason": "Directly explains the consolidated revenue increase and includes material drivers and offsets.",
+                  "limitation": "Consolidated revenue explanation; no numeric bridge beyond listed drivers and offsets.",
+                  "financial_scope_check": "company_level_section"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management also reported that net revenues increased by $2,096 million, or 5.8%, to $38,537 million in fiscal 2025, and that Organic Net Revenue increased by $1,571 million, or 4.3%, to $37,946 million.",
+            "evidence_ids": [
+              "0001628280-26-005345-live-p0343",
+              "0001628280-26-005345-t0086-r003"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0001628280-26-005345-live-p0343",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "text": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).",
+              "authorized_scope": [
+                {
+                  "index": 6,
+                  "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).",
+                  "support": "direct",
+                  "reason": "States the revenue change and points to underlying changes for explanation.",
+                  "limitation": "States the change, but the specific drivers are in adjacent disclosure rather than in this sentence.",
+                  "financial_scope_check": "explicit_consolidated"
+                }
+              ]
+            },
+            {
+              "id": "0001628280-26-005345-t0086-r003",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "text": "Net revenues | 2025-12-31: 38537000000 USD | 2024-12-31: 36441000000 USD"
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0338",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Summary of Results"
+          ],
+          "quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 5,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+            "limitation": "Consolidated revenue explanation; no numeric bridge beyond listed drivers and offsets."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the consolidated revenue increase and includes material drivers and offsets.",
+            "limitation": "None."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0343",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 6,
+            "source_basis": "net_sales",
+            "role": "direct",
+            "source_quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).",
+            "limitation": "States the change, but the specific drivers are in adjacent disclosure rather than in this sentence."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "States the revenue change and points to underlying changes for explanation.",
+            "limitation": "Does not itself give the drivers, but is a direct revenue-change disclosure."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0365",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "AMEA",
+            "Europe"
+          ],
+          "quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp).",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 13,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp).",
+            "limitation": "Regional, not consolidated companywide revenue."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains a revenue increase and gives drivers and offsets in detail.",
+            "limitation": "Regional disclosure rather than consolidated companywide revenue."
+          },
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001628280-26-005345-live-p0338",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Summary of Results"
+          ],
+          "spans": [
+            "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0338",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Summary of Results"
+              ],
+              "quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 5,
+                "source_basis": "net_sales",
+                "role": "direct",
+                "source_quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+                "limitation": "Consolidated revenue explanation; no numeric bridge beyond listed drivers and offsets."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains the consolidated revenue increase and includes material drivers and offsets.",
+                "limitation": "None."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001628280-26-005345-live-p0338",
+              "role": "direct",
+              "reason": "company_level_section",
+              "quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Summary of Results"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0343",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0343",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 6,
+                "source_basis": "net_sales",
+                "role": "direct",
+                "source_quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).",
+                "limitation": "States the change, but the specific drivers are in adjacent disclosure rather than in this sentence."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "States the revenue change and points to underlying changes for explanation.",
+                "limitation": "Does not itself give the drivers, but is a direct revenue-change disclosure."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001628280-26-005345-live-p0343",
+              "role": "direct",
+              "reason": "explicit_consolidated",
+              "quote": "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1).",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0365",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "AMEA",
+            "Europe"
+          ],
+          "spans": [
+            "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp)."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0365",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "AMEA",
+                "Europe"
+              ],
+              "quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp).",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 13,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp).",
+                "limitation": "Regional, not consolidated companywide revenue."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains a revenue increase and gives drivers and offsets in detail.",
+                "limitation": "Regional disclosure rather than consolidated companywide revenue."
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "supported",
+              "evidence_indices": [
+                5,
+                6
+              ],
+              "reason": "The filing directly explains the consolidated revenue increase in 2025 versus 2024, including higher net pricing, incremental revenue from the Evirth acquisition, favorable currency-related items, and offsets from unfavorable volume/mix and lapping prior-year distributor agreement revenue."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_OPI_001",
+      "question": "How did management explain the change in operating income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業利益",
+      "retrieved_count": 17,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-f-97",
+              "0001628280-26-005345-f-96"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0001628280-26-005345-live-p0351"
+            ],
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-97",
+          "label": "Operating income",
+          "value": "6345000000",
+          "unit": "USD",
+          "period": "2024-12-31",
+          "period_start": "2024-01-01",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001628280-26-005345-f-97"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-96",
+          "label": "Operating income",
+          "value": "3548000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001628280-26-005345-f-96"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_OPI_001:operating_income_change",
+          "label": "Operating income change",
+          "value": "-2797000000",
+          "unit": "USD",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-f-97",
+            "0001628280-26-005345-f-96"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_OPI_001:operating_income_change_rate",
+          "label": "Operating income change rate",
+          "value": "-44.08195429472025216706067770",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-f-97",
+            "0001628280-26-005345-f-96"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management explained that for fiscal year 2025, currency-related items increased consolidated operating income by $94 million, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina.",
+            "evidence_ids": [
+              "0001628280-26-005345-live-p0351"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0001628280-26-005345-live-p0351",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "text": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+              "authorized_scope": [
+                {
+                  "index": 17,
+                  "basis": "consolidated_operating_income",
+                  "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+                  "period_matches": true,
+                  "support": "partial",
+                  "reason": "Explicitly identifies a $94 million favorable offset in the consolidated results comparison, but does not explain what drove the net decline.",
+                  "limitation": "Scope: consolidated_operating_income",
+                  "financial_scope_check": "explicit_consolidated"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0347",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating Income on a constant currency basis decreased $916 million (15.5%) to $4,980 million due to the following:",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "unknown",
+            "role": "direct",
+            "source_quote": "Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating Income on a constant currency basis decreased $916 million (15.5%) to $4,980 million due to the following:",
+            "limitation": "Shows the consolidated operating income change and points to the drivers."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "States the consolidated operating income decrease and introduces the drivers of the change.",
+            "limitation": "The sentence gives the overall decrease but not the full driver details."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 3,
+            "source_basis": "unknown",
+            "role": "direct",
+            "source_quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+            "limitation": "Explains key consolidated drivers and offsets, though framed as margin."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Gives management's explanation of the change in consolidated operating income margin and the underlying drivers, including offsets.",
+            "limitation": "Focuses on margin rather than the operating income amount, but it contains the detailed driver narrative."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 16,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity.",
+            "limitation": "Contributes a consolidated operating-results driver narrative, but not specifically the operating income change statement."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Provides a consolidated operating-results driver narrative on pricing, input costs, and volume/mix with offsets.",
+            "limitation": "Discusses operating income-related drivers, but not the full consolidated operating income change amount."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0351",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 17,
+            "source_basis": "unknown",
+            "role": "partial",
+            "source_quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+            "limitation": "A specific operating income driver, not the full consolidated explanation."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly states that currency-related items increased operating income and explains the components.",
+            "limitation": "A specific driver only, not the entire consolidated operating income change."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "id": "0001628280-26-005345-live-p0350",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 15,
+            "source_basis": "unknown",
+            "role": "context",
+            "source_quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items.",
+            "limitation": "Explains one operating expense component, not the overall operating income change."
+          },
+          "assessment": {
+            "relevance": "context",
+            "reason": "Explains SG&A change, one component within operating results.",
+            "limitation": "Partial operating-results driver, not the consolidated operating income explanation by itself."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0347",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025",
+          "model_item": {
+            "index": 1,
+            "basis": "consolidated_operating_income",
+            "quote": "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Establishes the reported decline for 2025 versus 2024 but does not explain it."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0351",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+          "model_item": {
+            "index": 17,
+            "basis": "consolidated_operating_income",
+            "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+            "period_matches": true,
+            "support": "partial",
+            "reason": "Explicitly identifies a $94 million favorable offset in the consolidated results comparison, but does not explain what drove the net decline."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+          "model_item": {
+            "index": 3,
+            "basis": "consolidated_operating_income_margin",
+            "quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Explains the change in operating income margin, not the change in consolidated operating income dollars."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0350",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+          "model_item": {
+            "index": 15,
+            "basis": "consolidated_selling_general_and_administrative_expenses",
+            "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Explains an expense movement without explicitly linking it to the consolidated operating income change."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+          "model_item": {
+            "index": 16,
+            "basis": "unknown",
+            "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Describes pricing, cost and volume/mix effects in the consolidated discussion but does not identify the financial measure they affected."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0362",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Latin America"
+          ],
+          "quote": "Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remeasurement of net monetary position in highly inflationary countries.",
+          "model_item": {
+            "index": 10,
+            "basis": "latin_america_segment_operating_income",
+            "quote": "Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remeasurement of net monetary position in highly inflationary countries.",
+            "period_matches": false,
+            "support": "none",
+            "reason": "The drivers explain a Latin America segment increase, not the consolidated decline. The excerpt does not verify the comparison period."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001628280-26-005345-live-p0366",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "AMEA",
+            "Europe"
+          ],
+          "quote": "Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries.",
+          "model_item": {
+            "index": 12,
+            "basis": "europe_segment_operating_income",
+            "quote": "Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries.",
+            "period_matches": false,
+            "support": "none",
+            "reason": "The drivers explain a Europe segment decline, not the consolidated decline. The excerpt does not verify the comparison period."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001628280-26-005345-live-p0347",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating Income on a constant currency basis decreased $916 million (15.5%) to $4,980 million due to the following:",
+            "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025"
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0347",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating Income on a constant currency basis decreased $916 million (15.5%) to $4,980 million due to the following:",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 1,
+                "source_basis": "unknown",
+                "role": "direct",
+                "source_quote": "Operating Income – Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025, Adjusted Operating Income (1) decreased $822 million (13.9%) to $5,074 million and Adjusted Operating Income on a constant currency basis decreased $916 million (15.5%) to $4,980 million due to the following:",
+                "limitation": "Shows the consolidated operating income change and points to the drivers."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "States the consolidated operating income decrease and introduces the drivers of the change.",
+                "limitation": "The sentence gives the overall decrease but not the full driver details."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0347",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025",
+              "model_item": {
+                "index": 1,
+                "basis": "consolidated_operating_income",
+                "quote": "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Establishes the reported decline for 2025 versus 2024 but does not explain it."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0352",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0352",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 3,
+                "source_basis": "unknown",
+                "role": "direct",
+                "source_quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+                "limitation": "Explains key consolidated drivers and offsets, though framed as margin."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Gives management's explanation of the change in consolidated operating income margin and the underlying drivers, including offsets.",
+                "limitation": "Focuses on margin rather than the operating income amount, but it contains the detailed driver narrative."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0352",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+              "model_item": {
+                "index": 3,
+                "basis": "consolidated_operating_income_margin",
+                "quote": "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Explains the change in operating income margin, not the change in consolidated operating income dollars."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0349",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity.",
+            "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0349",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 16,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity.",
+                "limitation": "Contributes a consolidated operating-results driver narrative, but not specifically the operating income change statement."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Provides a consolidated operating-results driver narrative on pricing, input costs, and volume/mix with offsets.",
+                "limitation": "Discusses operating income-related drivers, but not the full consolidated operating income change amount."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0349",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+              "model_item": {
+                "index": 16,
+                "basis": "unknown",
+                "quote": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Describes pricing, cost and volume/mix effects in the consolidated discussion but does not identify the financial measure they affected."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0351",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+            "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0351",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 17,
+                "source_basis": "unknown",
+                "role": "partial",
+                "source_quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million. Favorable currency translation rate changes were primarily due to the strength of several currencies relative to the U.S. dollar, including the euro, Russian ruble and British pound sterling, partially offset by the strength of the U.S. dollar relative to several currencies, including the Swiss franc, Mexican peso, Brazilian real, Australian dollar and Indian rupee.",
+                "limitation": "A specific operating income driver, not the full consolidated explanation."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly states that currency-related items increased operating income and explains the components.",
+                "limitation": "A specific driver only, not the entire consolidated operating income change."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0351",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+              "model_item": {
+                "index": 17,
+                "basis": "consolidated_operating_income",
+                "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+                "period_matches": true,
+                "support": "partial",
+                "reason": "Explicitly identifies a $94 million favorable offset in the consolidated results comparison, but does not explain what drove the net decline."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001628280-26-005345-live-p0351",
+              "role": "partial",
+              "reason": "explicit_consolidated",
+              "quote": "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "financial_metric_check": {
+                "question_metric": "operating_income",
+                "lead_in_id": "0001628280-26-005345-live-p0347",
+                "lead_in_metrics": [
+                  "adjusted_operating_income",
+                  "operating_income"
+                ],
+                "quote_metrics": [
+                  "operating_income"
+                ],
+                "multi_metric": true,
+                "basis": "quote_names_question_metric",
+                "result": "aligned",
+                "review_item": null
+              },
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0350",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items.",
+            "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "id": "0001628280-26-005345-live-p0350",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 15,
+                "source_basis": "unknown",
+                "role": "context",
+                "source_quote": "Total selling, general and administrative expenses decreased $266 million from 2024, which was net of several unfavorable factors noted in the table above, including in part, an unfavorable year-over-year change in acquisition-related items, higher costs incurred for the ERP System Implementation program, incremental overhead expenses from the acquisition of Evirth and unfavorable currency-related impacts to expenses, which were partially offset by benefits from lapping prior-year implementation costs for the completed Simplify to Grow Program, a favorable resolution of an indirect tax matter and a favorable year-over-year change in divestiture-related items.",
+                "limitation": "Explains one operating expense component, not the overall operating income change."
+              },
+              "assessment": {
+                "relevance": "context",
+                "reason": "Explains SG&A change, one component within operating results.",
+                "limitation": "Partial operating-results driver, not the consolidated operating income explanation by itself."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0350",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Consolidated Results of Operations"
+              ],
+              "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+              "model_item": {
+                "index": 15,
+                "basis": "consolidated_selling_general_and_administrative_expenses",
+                "quote": "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Explains an expense movement without explicitly linking it to the consolidated operating income change."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0362",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Latin America"
+          ],
+          "spans": [
+            "Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remeasurement of net monetary position in highly inflationary countries."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0362",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Latin America"
+              ],
+              "quote": "Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remeasurement of net monetary position in highly inflationary countries.",
+              "model_item": {
+                "index": 10,
+                "basis": "latin_america_segment_operating_income",
+                "quote": "Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remeasurement of net monetary position in highly inflationary countries.",
+                "period_matches": false,
+                "support": "none",
+                "reason": "The drivers explain a Latin America segment increase, not the consolidated decline. The excerpt does not verify the comparison period."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0001628280-26-005345-live-p0366",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "AMEA",
+            "Europe"
+          ],
+          "spans": [
+            "Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001628280-26-005345-live-p0366",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "AMEA",
+                "Europe"
+              ],
+              "quote": "Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries.",
+              "model_item": {
+                "index": 12,
+                "basis": "europe_segment_operating_income",
+                "quote": "Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries.",
+                "period_matches": false,
+                "support": "none",
+                "reason": "The drivers explain a Europe segment decline, not the consolidated decline. The excerpt does not verify the comparison period."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                1,
+                3,
+                16,
+                17,
+                15
+              ],
+              "reason": "Management explained the consolidated operating income decline with several drivers and offsets, but some cited passages are broader operating-results discussion and one is a segment-only driver, so the evidence is partial rather than a single complete consolidated explanation."
+            }
+          ]
+        },
+        "sol": {
+          "status": "partial",
+          "reason": "For 2025 versus 2024, the filing reports a $2,797 million decline in consolidated operating income and explicitly identifies a $94 million favorable currency-related offset. The supplied passages do not establish the causes of the net dollar decline. Explanations for margin, expenses, and individual segments are not substitutes for that consolidated explanation."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+            "status": "partial",
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [
+          "The supplied evidence is only a partial management explanation for the change in consolidated operating income; it does not fully explain the net year-over-year decline from fiscal 2024 to fiscal 2025 or identify all material contributing and offsetting factors."
+        ],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Partially Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "revenue_profit_divergence"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利",
+      "retrieved_count": 18,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-f-127",
+              "0001628280-26-005345-f-126"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-127",
+          "label": "Net income attributable to parent",
+          "value": "4611000000",
+          "unit": "USD",
+          "period": "2024-12-31",
+          "period_start": "2024-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0001628280-26-005345-f-127"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-f-126",
+          "label": "Net income attributable to parent",
+          "value": "2451000000",
+          "unit": "USD",
+          "period": "2025-12-31",
+          "period_start": "2025-01-01",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0001628280-26-005345-f-126"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change",
+          "label": "Net income attributable to parent change",
+          "value": "-2160000000",
+          "unit": "USD",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-f-127",
+            "0001628280-26-005345-f-126"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change_rate",
+          "label": "Net income attributable to parent change rate",
+          "value": "-46.84450227716330513988288874",
+          "unit": "%",
+          "period": [
+            "2024-12-31",
+            "2025-12-31"
+          ],
+          "evidence_ids": [
+            "0001628280-26-005345-f-127",
+            "0001628280-26-005345-f-126"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127",
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [
+        {
+          "id": "0001628280-26-005345-live-p0342",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Consolidated Results of Operations"
+          ],
+          "spans": [
+            "The following discussion compares our consolidated results of operations for 2025 with 2024."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "quote": "The following discussion compares our consolidated results of operations for 2025 with 2024.",
+              "assessment": {
+                "relevance": "context",
+                "reason": "States the comparison period for results of operations, but does not itself explain net income change.",
+                "limitation": "Sets timeframe only."
+              },
+              "model_item": {
+                "role": "context"
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "The provided passages do not contain a direct management explanation of the change in net income specifically; they discuss operating income, EBITDA-like measures, EPS, revenues, expenses, and cash flow instead."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Context Only"
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動資產",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current asset line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r004",
+              "0001628280-26-005345-t0090-r005",
+              "0001628280-26-005345-t0090-r006",
+              "0001628280-26-005345-t0090-r007",
+              "0001628280-26-005345-t0090-r008",
+              "0001628280-26-005345-t0090-r009"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r004",
+              "0001628280-26-005345-t0090-r005",
+              "0001628280-26-005345-t0090-r006",
+              "0001628280-26-005345-t0090-r007",
+              "0001628280-26-005345-t0090-r008",
+              "0001628280-26-005345-t0090-r009"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r004:2025-12-31",
+          "label": "Cash and cash equivalents",
+          "value": "2125000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-159"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r005:2025-12-31",
+          "label": "Trade receivables, less allowance ($ 35 and $ 37 , respectively)",
+          "value": "3903000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r005"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-163"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r006:2025-12-31",
+          "label": "Other receivables, less allowance ($ 35 and $ 37 , respectively)",
+          "value": "955000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r006"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-167"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r007:2025-12-31",
+          "label": "Inventories",
+          "value": "4419000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r007"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-169"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r008:2025-12-31",
+          "label": "Other current assets",
+          "value": "1549000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r008"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-171"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r009:2025-12-31",
+          "label": "Total current assets",
+          "value": "12951000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current assets",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r009"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "流動負債",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Identify current liability line items and values at the reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r020",
+              "0001628280-26-005345-t0090-r021",
+              "0001628280-26-005345-t0090-r022",
+              "0001628280-26-005345-t0090-r023",
+              "0001628280-26-005345-t0090-r024",
+              "0001628280-26-005345-t0090-r025",
+              "0001628280-26-005345-t0090-r026"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001628280-26-005345-t0090-r020",
+              "0001628280-26-005345-t0090-r021",
+              "0001628280-26-005345-t0090-r022",
+              "0001628280-26-005345-t0090-r023",
+              "0001628280-26-005345-t0090-r024",
+              "0001628280-26-005345-t0090-r025",
+              "0001628280-26-005345-t0090-r026"
+            ],
+            "reason": "Original consolidated balance-sheet rows and reporting date verified."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r020:2025-12-31",
+          "label": "Short-term borrowings",
+          "value": "2688000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r020"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-193"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r021:2025-12-31",
+          "label": "Current portion of long-term debt",
+          "value": "1295000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r021"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-195"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r022:2025-12-31",
+          "label": "Accounts payable",
+          "value": "10139000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r022"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-197"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r023:2025-12-31",
+          "label": "Accrued marketing",
+          "value": "2787000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r023"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-199"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r024:2025-12-31",
+          "label": "Accrued employment costs",
+          "value": "1000000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r024"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-201"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r025:2025-12-31",
+          "label": "Other current liabilities",
+          "value": "3955000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r025"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-203"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001628280-26-005345-t0090-r026:2025-12-31",
+          "label": "Total current liabilities",
+          "value": "21864000000",
+          "period": "2025-12-31",
+          "unit": "USD",
+          "period_start": null,
+          "accounting_basis": "current liabilities",
+          "evidence_ids": [
+            "0001628280-26-005345-t0090-r026"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Answered",
+      "evidence_status": "Authorized"
+    }
+  ]
+}
