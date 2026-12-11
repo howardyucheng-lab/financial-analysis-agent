@@ -2161,3 +2161,9 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 後端 status.json 仍保留 operator。
 - Live 維持關閉。
 - 結果為達成。
+
+2026-12-11：V1.0.2 合併到 main 並打 tag，經專案開發者核准。
+- 先確認 f6bc958 的 4 個 workflow（GHCR #9、Docker acceptance #11、CI #21、Workbench CI #19）都通過；0600a2a 的 4 個 workflow 也都通過。
+- 以 --no-ff 合併，main = 499fa8d。tag s3-workbench-v1.0.2 指向 499fa8d。
+- 合併後，app freeze f025897932ec 與核心 382dd147 的檢查都通過。
+- 結果為達成。main 的 CI 結果另外記錄。
