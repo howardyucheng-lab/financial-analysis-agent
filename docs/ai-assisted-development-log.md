@@ -2179,3 +2179,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 原因：OpenAI 回傳 403「Country, region, or territory not supported」；East Asia（香港）不在 OpenAI 支援地區內。
 - 費用：結算 USD 0；有 USD 0.0017 標示為 reserved in flight。
 - 結果為未達成。需要專案開發者決定是否遷移到支援的地區。
+
+2026-12-11：搬遷到 Japan East，並完成 MSFT 真實 Live 驗收，經專案開發者核准。
+- 訂閱只能有 1 個 environment，所以先刪除 East Asia 的 app 和 environment；/data 已完整複製（59 個檔案）。
+- 處理了 3 個問題：CLI 刪除逾時、configure 腳本變數名稱大小寫衝突、首個 revision 啟動失敗。
+- MSFT：Succeeded，10 次模型呼叫，USD 0.0106，log 中沒有 403、key 或 hash。
+- 新網址是 icystone-9425405e.japaneast。Live 為開啟狀態。
+- 結果為達成。East Asia 的 storage 和 Log Analytics 尚未刪除。
