@@ -2101,3 +2101,8 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 應用凍結 V1.0.1：app tree `ed668cbf377b`（154 個檔案），前一版是 e28996c0836c。核心 `382dd147` ok。
 - `create_app.ps1` 移除 IP 白名單，改設定公開模式的環境變數。
 - 結果為達成（離線）。Docker 與雲端驗收待執行。
+
+2026-12-11：依專案開發者要求，登錄 BC-65（合併營收問題檢索到產品層級證據，MSFT FY2026 LinkedIn）。
+- 寫入 bad-cases 的 Post-Freeze 章節，並在 07-KNOWN-LIMITATIONS 加一行。
+- 只有文件，不修改程式；部署流程不中斷。
+- 結果為達成。

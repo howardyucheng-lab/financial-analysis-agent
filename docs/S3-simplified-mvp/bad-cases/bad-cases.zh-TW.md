@@ -442,3 +442,58 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - 能區分利息費用總額（gross）與利息費用淨額（net）。
 - 防止錯誤的 Concept 對照與錯誤觸發。
 - 以凍結基準比較財務事實取得、準確度與篩選結果的差異。
+
+### BC-65｜合併營收問題檢索到產品層級證據（MSFT FY2026，LinkedIn）【Post-Freeze｜Open｜Deferred｜Post-initial deployment】
+
+2026-12-11 由專案開發者測試回報並登錄。本次只記錄，不修改程式。
+
+**1. 測試背景**
+- 公司：Microsoft；期間：FY2026 對比 FY2025。
+- 來源：Form 10-K，Item 7，Reportable Segments。
+- 問題：管理階層如何解釋本期營收變化？
+
+**2. 實際檢索結果**
+
+檢索到的段落是：LinkedIn 營收增加 20 億美元（11%），各業務線都有成長。這只描述 LinkedIn 一個產品的營收，不足以解釋公司整體的合併營收變化。
+
+**3. 預期證據**
+
+原始申報文件中，三個 reportable segment 都有營收變化與原因：
+
+| Segment | 營收變化 | 主要原因 |
+| --- | ---: | --- |
+| Productivity and Business Processes | +$19.2bn | Microsoft 365、LinkedIn、Dynamics 成長 |
+| Intelligent Cloud | +$31.5bn | Azure 與其他雲端服務成長 |
+| More Personal Computing | −$597m | Xbox 與 Devices 下滑，部分被搜尋廣告成長抵銷 |
+
+三個 segment 合計約 +$50.1bn。這個數字尚未與合併損益表獨立核對。
+
+**4. 可能原因（初步假設，未確認，需要檢查 retrieval trace）**
+- 查詢沒有充分區分合併、segment、產品三個層級的營收。
+- Chunking 可能沒有保留文件階層與章節脈絡。
+- Retrieval 或 rerank 可能偏好本身完整、又明確寫出營收變化的產品層級段落。
+- 證據選擇可能沒有充分評估證據的涵蓋範圍是否足夠。
+
+**5. 部署後的處理步驟**
+1. 檢查完整的候選池與排序結果，判斷問題出在 retrieval、rerank 還是證據選擇。
+2. 評估依層級改寫查詢，但要維持原問題的意圖與會計範圍。
+3. 評估在 chunk 加上階層 metadata，例如 section、segment、parent ID。
+4. 評估 parent-child retrieval，或擴充相鄰 chunk。
+5. 加強證據充分性檢查，避免把產品層級證據當成合併營收變化的完整解釋。
+
+先查出根本原因，再決定最小必要修正，避免過早改動架構。
+
+**6. 驗收條件**
+- 能正確區分合併、segment、產品層級的財務證據。
+- 優先取得合併營收的解釋；如果文件中沒有，就取得足夠的 segment 層級證據。
+- 不把 LinkedIn 的成長推論成公司整體營收成長的解釋。
+- 在適當情況下，正確判定為 Partially Answered 或 Insufficient Evidence。
+- 每一項財務敘述都有對應的來源引用。
+- 解法能套用到其他公司、產業與會計科目，不寫死公司名稱、產品名稱或 passage ID。
+
+**7. 狀態**
+- 狀態：Open — Deferred。
+- 處理時點：首次部署之後。
+- 根本原因：待調查。
+- 回歸測試：尚未建立。
+- 實作：尚未開始。
