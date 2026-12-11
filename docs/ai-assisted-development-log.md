@@ -2169,3 +2169,8 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 結果為達成。main 的 CI 結果另外記錄。
 
 2026-12-11：main（499fa8d）的 CI：CI #23 通過，Workbench CI #21 通過。結果為達成。
+
+2026-12-11：在雲端開啟真正的 Live engine，並跑 ORCL 驗收，經專案開發者核准。
+- 結果：Succeeded，68 秒，0 次模型呼叫，USD 0。ORCL 沒有觸發調查問題，所以 OpenAI 呼叫路徑尚未實際驗證。
+- log 中沒有 key。Live 維持開啟（revision 0000010）。
+- 結果為部分達成（SEC 讀取與執行流程達成；OpenAI 呼叫未驗證）。
