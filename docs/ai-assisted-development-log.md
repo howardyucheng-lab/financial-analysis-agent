@@ -2174,3 +2174,8 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 結果：Succeeded，68 秒，0 次模型呼叫，USD 0。ORCL 沒有觸發調查問題，所以 OpenAI 呼叫路徑尚未實際驗證。
 - log 中沒有 key。Live 維持開啟（revision 0000010）。
 - 結果為部分達成（SEC 讀取與執行流程達成；OpenAI 呼叫未驗證）。
+
+2026-12-11：MSFT 真實 Live 驗收失敗。
+- 原因：OpenAI 回傳 403「Country, region, or territory not supported」；East Asia（香港）不在 OpenAI 支援地區內。
+- 費用：結算 USD 0；有 USD 0.0017 標示為 reserved in flight。
+- 結果為未達成。需要專案開發者決定是否遷移到支援的地區。
