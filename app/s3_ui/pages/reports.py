@@ -21,7 +21,6 @@ from ..shell import (
     esc,
     html_block,
     layer,
-    live_owner,
     page_title,
     record_once,
     runner,
@@ -160,7 +159,7 @@ def _history(ctx: Context) -> None:
     rows = []
     if ctx.mode == LIVE:
         items = []
-        for status in runner().runs(live_owner()):
+        for status in runner().runs():
             entry = live_runner.live_entry(status)
             other = None
             if status["state"] == "succeeded":

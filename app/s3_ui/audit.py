@@ -9,17 +9,6 @@ decision, details, prev_hash, hash. hash = sha256 of the canonical JSON of the e
 or deleting a line in the middle fails. The newest seq and hash are also written to an append-only
 table in reviews.sqlite (the anchor), so removing lines from the end fails as well.
 
-Concurrent writers: a thread lock plus an exclusive OS file lock on "<file>.lock" (flock on Linux,
-msvcrt on Windows), so the app and the admin CLI (app/s3_ui/admin.py, run with az containerapp
-exec in the same container) never interleave appends. On Azure Files mounted with nobrl the lock is
-local to the container, which is enough with at most one replica.
-
-Limits (V1.0.2): this is tamper evidence, not tamper prevention or immutability. Someone with full
-storage access can rewrite records and recompute every later hash and the anchor; without an
-independently trusted checkpoint, a complete rebuild or a truncation of both log and anchor is not
-detectable. Actors are self-entered names or profile ids, not verified identities, so there is no
-non-repudiation. External checkpoints, WORM storage and signatures are deferred.
-
 Free text (notes) is not copied into the log: only its length and sha256. Nothing sensitive
 (API keys, SEC contact details, model inputs) is ever written; details are scanned before writing.
 """
@@ -28,11 +17,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 import threading
-import time
-from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
@@ -41,37 +27,6 @@ from . import sensitive
 
 GENESIS = "0" * 64
 _LOCK = threading.Lock()
-
-
-@contextmanager
-def file_lock(path: Path):
-    """Exclusive lock shared by every process on this machine (blocks until free)."""
-    lock = Path(str(path) + ".lock")
-    lock.parent.mkdir(parents=True, exist_ok=True)
-    with open(lock, "a+b") as fh:
-        if os.name == "nt":
-            import msvcrt
-
-            while True:
-                fh.seek(0)
-                try:
-                    msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
-                    break
-                except OSError:
-                    time.sleep(0.02)
-            try:
-                yield
-            finally:
-                fh.seek(0)
-                msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
-        else:
-            import fcntl
-
-            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
-            try:
-                yield
-            finally:
-                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
 
 
 class Anchors(Protocol):
@@ -144,7 +99,7 @@ class AuditLog:
         hits = sensitive.scan("audit event", json.dumps([actor, details], ensure_ascii=False))
         if hits:
             raise AuditError("Refused to write sensitive content to the audit trail.")
-        with _LOCK, file_lock(self.path):
+        with _LOCK:
             ok, problems = self.verify()
             if not ok:
                 raise AuditError("Audit trail failed verification; not appending: " + problems[0])

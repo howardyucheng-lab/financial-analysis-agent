@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import streamlit as st
 
-from . import access, identity, live_runner, profiles, review, run_store, runtime_check, theme
+from . import access, identity, live_runner, review, run_store, runtime_check, theme
 from . import presentation as p
 
 PAGES: dict = {}  # url_path -> st.Page, filled by streamlit_app.py (for st.switch_page)
@@ -117,32 +117,7 @@ def _service(
     )
 
 
-@st.cache_resource(show_spinner=False)
-def _profiles(var: str) -> profiles.ProfileStore:
-    return profiles.ProfileStore(run_store.Path(var) / "profiles.sqlite")
-
-
-def profile_store() -> profiles.ProfileStore:
-    return _profiles(str(review.var_dir()))
-
-
-def profile_mode() -> bool:
-    """Public deployment, unlocked with the shared password: identity comes from a profile."""
-    return profiles.enabled() and access.is_unlocked(st.session_state)
-
-
-def live_owner() -> str | None:
-    """Whose Live runs this session may list and open: None = all (local mode); otherwise the
-    PIN-verified profile id, or "" (owns nothing) for visitors and unverified sessions."""
-    if not profiles.enabled():
-        return None
-    user = profiles.current(st.session_state, profile_store()) if profile_mode() else None
-    return user.user_id.removeprefix(profiles.PREFIX) if user else ""
-
-
 def current_user() -> identity.Identity | None:
-    if profile_mode():
-        return profiles.current(st.session_state, profile_store())
     try:
         headers = dict(st.context.headers)
     except Exception:  # noqa: BLE001 - no request context (tests)
@@ -158,11 +133,7 @@ def _sync_reviewer() -> None:
 def reviewer_input() -> None:
     """Sidebar: who is reviewing. Each reviewer has a separate review workspace."""
     with st.sidebar:
-        if identity.provider().name == "self_entered" and profile_mode():
-            st.caption(access.workspace_label(st.session_state))
-            access_panel()
-            profile_panel()
-        elif identity.provider().name == "self_entered":
+        if identity.provider().name == "self_entered":
             if "reviewer_box" not in st.session_state:
                 st.session_state.reviewer_box = st.session_state.get("reviewer", "")
             st.text_input(
@@ -214,91 +185,6 @@ def access_panel() -> None:
     st.button("Unlock", on_click=_unlock, key="access_unlock")
     if st.session_state.get("access_error"):
         st.caption(st.session_state.access_error)
-
-
-NEW_PROFILE = "__new_profile__"
-
-
-def _forget_profile_views() -> None:
-    for key in ("_audit_seen", "live_run", "live_pick", "question", "focus_q"):
-        st.session_state.pop(key, None)
-    st.query_params.pop("live", None)
-
-
-def _profile_fields() -> dict:
-    """Read the typed values once and clear them: PINs never stay in the session."""
-    values = {k: st.session_state.get(k) for k in ("profile_name", "profile_pin", "profile_pin2")}
-    for key in ("profile_pin", "profile_pin2"):
-        st.session_state[key] = ""
-    return values
-
-
-def _create_profile() -> None:
-    typed = _profile_fields()
-    if not access.is_unlocked(st.session_state):
-        st.session_state.profile_error = "Unlock with the access password first."
-        return
-    store = profile_store()
-    try:
-        profile_id = store.create(
-            typed["profile_name"], typed["profile_pin"], typed["profile_pin2"]
-        )
-    except profiles.ProfileError as exc:
-        st.session_state.profile_error = str(exc)
-        return
-    st.session_state.profile_error = ""
-    st.session_state.profile_name = ""
-    _forget_profile_views()
-    profiles.select(st.session_state, store.get(profile_id))
-
-
-def _open_profile() -> None:
-    typed = _profile_fields()
-    pick = st.session_state.get("profile_pick")
-    if not access.is_unlocked(st.session_state):
-        st.session_state.profile_error = "Unlock with the access password first."
-        return
-    store = profile_store()
-    reason = store.verify(pick, typed["profile_pin"]) if pick else "Choose a profile."
-    st.session_state.profile_error = reason
-    if not reason:
-        _forget_profile_views()
-        profiles.select(st.session_state, store.get(pick))
-
-
-def _switch_profile() -> None:
-    profiles.clear(st.session_state)
-    _forget_profile_views()
-    st.session_state.profile_error = ""
-
-
-def profile_panel() -> None:
-    """Sidebar, after the shared password: choose a profile (PIN) or create one."""
-    store = profile_store()
-    user = profiles.current(st.session_state, store)
-    if user:
-        st.caption(f"Profile: {user.display_name} (PIN verified, not an identity check).")
-        st.button("Switch profile", on_click=_switch_profile, key="profile_switch")
-    else:
-        names = store.names()
-        labels = {NEW_PROFILE: "New profile\u2026", **dict(names)}
-        st.selectbox(
-            "Profile",
-            [NEW_PROFILE] + [pid for pid, _ in names],
-            key="profile_pick",
-            format_func=lambda pid: labels.get(pid, pid),
-        )
-        if st.session_state.get("profile_pick", NEW_PROFILE) == NEW_PROFILE:
-            st.text_input("Profile name (a nickname is fine)", key="profile_name", max_chars=40)
-            st.text_input("New 6-digit PIN", key="profile_pin", type="password", max_chars=6)
-            st.text_input("Repeat the PIN", key="profile_pin2", type="password", max_chars=6)
-            st.button("Create profile", on_click=_create_profile, key="profile_create")
-        else:
-            st.text_input("PIN", key="profile_pin", type="password", max_chars=6)
-            st.button("Open profile", on_click=_open_profile, key="profile_open")
-        if st.session_state.get("profile_error"):
-            st.caption(st.session_state.profile_error)
-    st.caption(profiles.NOTE)
 
 
 def record_once(ctx: Context, event: str, key: str, **details) -> None:
@@ -362,17 +248,14 @@ def context() -> Context:
 def _live_context(check: runtime_check.RuntimeCheck, user) -> Context:
     """Live mode: the selected Live run (var/runs), never Cached Demo data."""
     live = runner()
-    owner = live_owner()
+    runs = {r["run_id"]: r for r in live.runs()}
     wanted = st.session_state.get("live_run") or st.query_params.get("live")
-    try:  # checked on the server: another profile's run id is treated as unknown
-        status = live.open(wanted, owner) if wanted else None
-    except live_runner.LiveError:
-        status = None
-        st.query_params.pop("live", None)
-    wanted = status["run_id"] if status else None
+    if wanted not in runs:
+        wanted = None
     st.session_state.live_run = wanted
     if not wanted:
         return Context(LIVE, None, None, check, user=user)
+    status = live.status(wanted)
     entry = live_runner.live_entry(status)
     if status["state"] != "succeeded":
         return Context(LIVE, entry, None, check, user=user, live_status=status)
@@ -439,7 +322,7 @@ def header(ctx: Context) -> None:
                 label_visibility="collapsed",
             )
         elif ctx.mode == LIVE:
-            runs = runner().runs(live_owner())
+            runs = runner().runs()
             options = [NEW_RUN] + [r["run_id"] for r in runs]
             labels = {r["run_id"]: live_option_label(r) for r in runs}
             labels[NEW_RUN] = "New Live analysis\u2026"

@@ -125,12 +125,8 @@ def unlock(state: MutableMapping, password: str | None, ip: str, limiter: Limite
     return ""
 
 
-PROFILE = "_profile"  # the PIN-verified profile (profiles.py); dropped whenever the session locks
-
-
 def lock(state: MutableMapping) -> None:
     state.pop(UNLOCKED_UNTIL, None)
-    state.pop(PROFILE, None)
 
 
 def is_unlocked(state: Mapping) -> bool:
@@ -152,9 +148,7 @@ def workspace_label(state: Mapping) -> str:
     if mode() != SESSION:
         return ""
     if is_unlocked(state):
-        if state.get(PROFILE):
-            return "Profile workspace: your review records and Live runs are saved for you."
-        return "UAT: choose your profile and enter its PIN to open your workspace."
+        return "UAT workspace: review records are saved (kept apart from the verified data)."
     return "Demo sandbox: your review records are private to this browser session and not saved."
 
 

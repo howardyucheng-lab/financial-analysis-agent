@@ -7,7 +7,7 @@ import streamlit as st
 from .. import access, filings
 from .. import live_runner as lr
 from .. import presentation as p
-from ..shell import Context, alert, badge, esc, html_block, layer, live_owner, runner
+from ..shell import Context, alert, badge, esc, html_block, layer, runner
 
 
 def _errors() -> dict:
@@ -35,7 +35,6 @@ def _start(ctx_user, runtime_ok: bool) -> None:
             ctx_user.display_name if ctx_user else None,
             runtime_ok,
             unlocked=access.is_unlocked(st.session_state),  # re-checked on the server per run
-            profile_id=live_owner() or None,  # the PIN-verified profile (public deployment)
         )
     except lr.LiveError as exc:
         _errors()["start"] = exc.problems
@@ -323,7 +322,7 @@ def _period(status: dict) -> str:
 
 
 def _history(live: lr.LiveRunner) -> None:
-    runs = live.runs(live_owner())
+    runs = live.runs()
     rows = "".join(
         f"<tr><td class='s3-mono'>{esc(r['run_id'])}</td><td>{esc(r['request']['ticker'])}</td>"
         f"<td>{badge(*lr.STATES[r['state']])}"
