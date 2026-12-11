@@ -159,7 +159,7 @@ def _history(ctx: Context) -> None:
     rows = []
     if ctx.mode == LIVE:
         items = []
-        for status in runner().runs():
+        for status in runner().public_runs():
             entry = live_runner.live_entry(status)
             other = None
             if status["state"] == "succeeded":

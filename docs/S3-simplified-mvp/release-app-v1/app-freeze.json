@@ -16,7 +16,8 @@
     "Human review: per-question decisions, reviewer notes, report approval gate, zero-question approval",
     "Tamper-evident audit trail (hash chain); self-entered reviewer names (not verified identity)",
     "Downloads: Markdown report (review edition + original AI report appendix), unchanged AI JSON, review package zip",
-    "V1.0.1 public demo access model (opt-in by S3_REVIEW_WRITES=session): per-browser-session review sandboxes outside var/, shared access password (PBKDF2 secret S3_ACCESS_PBKDF2) unlocking UAT review records (var/uat) and Live Analysis server-side with expiry (S3_ACCESS_TTL_S) and failed-attempt limits; monthly Live budget (S3_LIVE_MONTHLY_USD); SQLite journal mode setting (S3_SQLITE_JOURNAL)"
+    "V1.0.1 public demo access model (opt-in by S3_REVIEW_WRITES=session): per-browser-session review sandboxes outside var/, shared access password (PBKDF2 secret S3_ACCESS_PBKDF2) unlocking UAT review records (var/uat) and Live Analysis server-side with expiry (S3_ACCESS_TTL_S) and failed-attempt limits; monthly Live budget (S3_LIVE_MONTHLY_USD); SQLite journal mode setting (S3_SQLITE_JOURNAL)",
+    "V1.0.2: Live operator names kept only in status.json and the audit trail; UI reads Live runs through live_runner.public_* (operator and user_id removed)"
   ],
   "scope_deferred": [
     "PDF export and report visual design",
@@ -24,7 +25,7 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "ed668cbf377b52936cc9678c21d400539807a75445e77462907cf454420cb09e",
+  "app_tree_sha256": "f025897932ec09367cb462f321ae3c54610c6f3387381e3faa35f9a07d8fc8c0",
   "file_count": 154,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
@@ -157,14 +158,14 @@
     "app/s3_ui/filings.py": "7824900f6e370ea6877375445f14f77147eee894bd9e09cad9d96df5451156a9",
     "app/s3_ui/identity.py": "a5687856e0bd4482f8b9a00f296a557d2b44bdd50176e1a2c36f7e067b2925d1",
     "app/s3_ui/live_entry.py": "d129f7d00162d4aa23405c9dfe5a14d42963c8a9fb828767ba704736134289e3",
-    "app/s3_ui/live_runner.py": "007cee1cc89c90db0c329247661b1feebe6923d720ed4701ffd7fe8210a69a28",
+    "app/s3_ui/live_runner.py": "1fa83fd32d3df5b98183f629393d92c78c01f304febbf6b51cbfce6b1f6f3313",
     "app/s3_ui/mock_engine.py": "1e1333cb7636e0be329a6c182f253384fffe8d621a016085531c49275ccdcfeb",
     "app/s3_ui/pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "app/s3_ui/pages/answer_view.py": "1a1c719b02a1e9ebd6ae5346ebfd7679d00d34c6c573d3a4ef7c4a63dcebc53d",
     "app/s3_ui/pages/investigation.py": "5794e2a70c74b58175822aad43fed08b121c88cdbfcacd8d02a0ae9bf1142054",
-    "app/s3_ui/pages/live.py": "7cc4e81e7278bed9c5f9d8f264ffcc38c248eeaf8cff205b6e0345c3914d5430",
+    "app/s3_ui/pages/live.py": "b6467f8e207b669c8ed59c5d7a312b883cc39de2091ad15b51ed0e44dbaeea2f",
     "app/s3_ui/pages/overview.py": "efd62922d15241bc0270e0f44224e4f9f7a0ca9e23a1bea955f4db88d54d5de0",
-    "app/s3_ui/pages/reports.py": "58d5186e7712e356a6dd47cb7b48ed8e83b2044b758b5b94b71f90b6df0b868d",
+    "app/s3_ui/pages/reports.py": "584e871736bc737f17f23f4fda052b16b820261de86e85dbae1cbde87ec683de",
     "app/s3_ui/pages/review.py": "8be3919e7733c24d62e5689623b825c59bff542dfdabbf514dab6f3549073926",
     "app/s3_ui/pages/trace_view.py": "c3b09e73d14f8ff230e381aae4769b9c9cf942156dc5efe824dbfea0df188335",
     "app/s3_ui/passage_links.py": "f266d9737d1b11e68b08481d6a4daa76662a9fe629388a24d077933da01a56e3",
@@ -174,7 +175,7 @@
     "app/s3_ui/run_store.py": "8879166da3fefdaf617baebb3fa72f37cd3796b6566a95d8208967c5d3ffe8ee",
     "app/s3_ui/runtime_check.py": "5cdf4f52532b62b4f8faf2897a18d607a0b010de83c030599584e49a9415dda9",
     "app/s3_ui/sensitive.py": "8ed2e6a92cb297dab1c6d546150f00450b5df8ca70d5b8f0093816e40017bb81",
-    "app/s3_ui/shell.py": "d5bbc038fdfc31fc3b162c7404431098f1bf6a31caf22ec4f18f2bf60c299667",
+    "app/s3_ui/shell.py": "56b689607a048b338b0ae24c523591ea2be03c550b3b1ba3f2823be9b7400b62",
     "app/s3_ui/theme.css": "2972e7a5e63083502fb1d4bff9384ae154ead1c4fcada056ad9cf457c56b4004",
     "app/s3_ui/theme.py": "c85ad782a2df6b1f9a6a3872a6d87364bb4ea01ac222d5f79bf1e4fd4068377c",
     "app/streamlit_app.py": "aa5125af13c0d0ec0cefba6caeac5e3234bed951af2f8acfdbb796e6479f7ba8",
@@ -192,7 +193,12 @@
       "previous_app_tree_sha256_prefix": "e28996c0836c",
       "previous_version": "1.0",
       "reason": "Project developer, 2026-12-11: '核准，實作並凍結 V1.0.1' (public demo + password-protected Live access model, deploy/azure/ACCESS-MODEL-PLAN.zh-TW.md). Core runtime unchanged."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "ed668cbf377b",
+      "previous_version": "1.0.1",
+      "reason": "Project developer, 2026-12-11: cancel Profile + PIN (reverted, never deployed); keep the shared password and remove Live operator names from everything sent to the browser. Core runtime unchanged."
     }
   ],
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

@@ -64,7 +64,7 @@ def panel(ctx: Context) -> None:
     est = lr.estimate()
     day = lr.now().date().isoformat()
     left = max(cfg.daily_usd - live.budget.committed(day) / 1e9, 0)
-    active = live.active()
+    active = live.public_active()
     html_block(
         f'<div class="s3-panel">{layer("Live Analysis", "neutral")}{mock}'
         '<table class="s3-table"><thead><tr><th>Cost control</th><th class="s3-num">USD</th>'
@@ -248,7 +248,6 @@ def _status_panel(status: dict) -> None:
         ("Ticker", esc(status["request"]["ticker"])),
         ("Questions", esc(", ".join(status["request"]["questions"]) or "selected by the engine")),
         ("Annual filing", _filing_cell(status["request"].get("filing"))),
-        ("Operator", esc(f"{status.get('operator')} (self-entered, not verified)")),
         ("Started (UTC)", esc(status["started_at"])),
         ("Finished (UTC)", esc(status.get("finished_at") or "—")),
         ("Elapsed", esc(f"{elapsed} s" if elapsed is not None else "—")),
@@ -302,7 +301,7 @@ def _follow(run_id: str) -> None:
 
     @st.fragment(run_every=2)
     def poll() -> None:
-        status = runner().status(run_id)
+        status = runner().public_status(run_id)
         if status["state"] != "running":
             st.rerun()
         _status_panel(status)
@@ -322,20 +321,19 @@ def _period(status: dict) -> str:
 
 
 def _history(live: lr.LiveRunner) -> None:
-    runs = live.runs()
+    runs = live.public_runs()
     rows = "".join(
         f"<tr><td class='s3-mono'>{esc(r['run_id'])}</td><td>{esc(r['request']['ticker'])}</td>"
         f"<td>{badge(*lr.STATES[r['state']])}"
         f"{' ' + badge('MOCK', 'warning') if r.get('engine') == 'mock' else ''}</td>"
         f"<td class='s3-mono'>{esc(_period(r))}</td>"
-        f"<td class='s3-num'>{(r.get('ledger') or {}).get('committed_usd', 0):.4f}</td>"
-        f"<td>{esc(r.get('operator'))}</td></tr>"
+        f"<td class='s3-num'>{(r.get('ledger') or {}).get('committed_usd', 0):.4f}</td></tr>"
         for r in runs[:20]
     )
     html_block(
         f'<div class="s3-panel">{layer("Live run history", "neutral")}'
         '<table class="s3-table"><thead><tr><th>Run</th><th>Ticker</th><th>State</th>'
         "<th>Filing</th>"
-        '<th class="s3-num">USD committed</th><th>Operator</th></tr></thead>'
-        f"<tbody>{rows or '<tr><td colspan=6>No Live runs yet.</td></tr>'}</tbody></table></div>"
+        '<th class="s3-num">USD committed</th></tr></thead>'
+        f"<tbody>{rows or '<tr><td colspan=5>No Live runs yet.</td></tr>'}</tbody></table></div>"
     )

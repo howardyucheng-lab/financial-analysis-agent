@@ -248,14 +248,14 @@ def context() -> Context:
 def _live_context(check: runtime_check.RuntimeCheck, user) -> Context:
     """Live mode: the selected Live run (var/runs), never Cached Demo data."""
     live = runner()
-    runs = {r["run_id"]: r for r in live.runs()}
+    runs = {r["run_id"]: r for r in live.public_runs()}
     wanted = st.session_state.get("live_run") or st.query_params.get("live")
     if wanted not in runs:
         wanted = None
     st.session_state.live_run = wanted
     if not wanted:
         return Context(LIVE, None, None, check, user=user)
-    status = live.status(wanted)
+    status = live.public_status(wanted)
     entry = live_runner.live_entry(status)
     if status["state"] != "succeeded":
         return Context(LIVE, entry, None, check, user=user, live_status=status)
@@ -322,7 +322,7 @@ def header(ctx: Context) -> None:
                 label_visibility="collapsed",
             )
         elif ctx.mode == LIVE:
-            runs = runner().runs()
+            runs = runner().public_runs()
             options = [NEW_RUN] + [r["run_id"] for r in runs]
             labels = {r["run_id"]: live_option_label(r) for r in runs}
             labels[NEW_RUN] = "New Live analysis\u2026"

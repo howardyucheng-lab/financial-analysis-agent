@@ -2123,3 +2123,41 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 冷啟動 36.7 秒，回應 200。
 - 開著的分頁會讓 replica 一直運作，已記錄為成本風險。
 - 結果為達成。
+
+2026-12-11：經專案開發者核准（「核准，合併到 main 並打 v1.0.1 tag」），完成合併與標記。
+- 以 `--no-ff` 將 `deploy/docker-v1.0`（3b2c571）合併到 main，產生 `38dfc24`；合併後的 tree 與 deploy 分支相同。
+- app freeze ed668cbf377b ok；核心 382dd147 ok。
+- 建立 annotated tag `s3-workbench-v1.0.1`，指向 38dfc24。
+- 已推送 main 和 tag。`s3-mvp-v1` 與 `s3-workbench-v1.0` 不變。
+- 結果為達成。CI 結果待讀取。
+
+2026-12-11：讀取 main（38dfc24，tag s3-workbench-v1.0.1）的 GitHub Actions 結果：
+- CI #16 通過。
+- Workbench CI #14（ubuntu-24.04 與 windows）通過。
+- Docker 與 GHCR workflow 只在 deploy/** 執行，所以 main 上沒有這兩項。
+- 結果為達成。
+
+2026-12-11：Live（mock）雲端安全與成本控制驗收，經專案開發者核准，沒有付費 API 呼叫。
+- L1～L8 全部通過：未解鎖會被拒絕、解鎖後可執行、一次只能一個、重複請求被擋、UAT 寫入隔離、session 過期、每月上限、猜錯次數鎖定、沒有秘密外露。
+- 密碼由專案開發者以 `set_access_password.ps1` 存成 secret，沒有經過 Claude。
+- 驗收後 Live 恢復關閉，各項設定回到預設（revision 0000007）。
+- 記錄了 3 個限制：mock 費用會記入帳本、Live 歷史對訪客可見、依 IP 鎖定。
+- 結果為達成。
+
+2026-12-11：依專案開發者要求，提出 Profile ＋ 六位數 PIN 存取模型（`deploy/azure/PROFILE-PIN-PLAN.zh-TW.md`），尚未實作。
+- 發現目前 Live 歷史對所有訪客可見，也能用 `?live=<run_id>` 直接開啟。
+- 合併到 main 的動作被專案開發者中斷，尚未合併；中斷前只執行了唯讀的 git 指令。
+- 結果為未驗證（提案階段）。
+
+2026-12-11：依專案開發者指示，取消 Profile ＋ PIN。
+- 撤回：本機 commit f5178cc 已用 git revert 撤回（315ff3e）。這個版本從未推送或部署，所以沒有影響任何資料。
+- 改為 V1.0.2：只把 Live 操作者名稱從所有前端輸出中移除，後端的 status.json 與 audit 仍保留名稱。
+- 測試：533 個全部通過；核心不變；本機驗收達成。
+- 雲端：經專案開發者核准推送並部署，結果見後續紀錄。
+- 紀錄檔：deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md。
+
+2026-12-11：V1.0.2 部署到 Azure（revision 0000008，image 0600a2a43f25），經專案開發者核准。
+- 雲端以訪客身分開啟 Live 執行：看得到結果，看不到操作者名稱（畫面文字與 HTML 都沒有）。
+- 後端 status.json 仍保留 operator。
+- Live 維持關閉。
+- 結果為達成。
