@@ -40,7 +40,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import access, run_store
+from . import access, profiles, run_store
 from . import presentation as p
 from .audit import AuditLog
 from .filings import LATEST, FilingPlan, check_plan, verify_output
@@ -103,8 +103,11 @@ def runs_dir(base: Path | None = None) -> Path:
     return (base or var_dir()) / "runs"
 
 
+RUN_ID = re.compile(r"live-[A-Z0-9.-]+-\d{8}T\d{6}Z-[0-9a-f]{6}")
+
+
 def run_folder(run_id: str, base: Path | None = None) -> Path:
-    if not re.fullmatch(r"live-[A-Z0-9.-]+-\d{8}T\d{6}Z-[0-9a-f]{6}", run_id):
+    if not RUN_ID.fullmatch(run_id):
         raise ValueError("not a Live run id")
     return runs_dir(base) / run_id
 
@@ -330,17 +333,33 @@ class LiveRunner:
                 data = self._finish(run_id, data, "interrupted", None, "Server restarted.")
         return data
 
-    def runs(self) -> list[dict]:
+    def runs(self, owner: str | None = None) -> list[dict]:
+        """All runs (owner None: local mode, admin, global checks) or only the runs of one
+        profile (owner = profile id; "" = no verified profile, which owns nothing)."""
         if not runs_dir(self.var).is_dir():
             return []
         out = []
         for folder in sorted(runs_dir(self.var).iterdir(), reverse=True):
             if (folder / "status.json").is_file():
                 try:
-                    out.append(self.status(folder.name))
+                    status = self.status(folder.name)
                 except (ValueError, OSError):
                     continue
+                if owner is None or (owner and status.get("profile_id") == owner):
+                    out.append(status)
         return out
+
+    def open(self, run_id: str, owner: str | None) -> dict:
+        """Status of a run this caller may see; the same refusal for missing and foreign runs."""
+        if not RUN_ID.fullmatch(run_id or ""):
+            raise LiveError(["No such Live run."])
+        try:
+            status = self.status(run_id)
+        except (ValueError, OSError):
+            raise LiveError(["No such Live run."]) from None
+        if owner is not None and not (owner and status.get("profile_id") == owner):
+            raise LiveError(["No such Live run."])
+        return status
 
     def active(self) -> dict | None:
         if not self.lock_path.is_file():
@@ -363,6 +382,7 @@ class LiveRunner:
         user_id: str | None,
         runtime_ok: bool,
         unlocked: bool = False,
+        profile_id: str | None = None,
     ) -> list[str]:
         cfg, problems = self.cfg, []
         if not cfg.enabled:
@@ -374,6 +394,8 @@ class LiveRunner:
         if access.configured():  # public deployment: a password-unlocked session, checked here
             if not unlocked:
                 problems.append("Unlock with the access password first (sidebar).")
+            elif profiles.enabled() and not profile_id:
+                problems.append("Choose your profile and enter its PIN first (sidebar).")
         elif not cfg.access_code_sha256:
             problems.append("No operator access code is configured on this server.")
         elif not access_code or not hmac.compare_digest(
@@ -400,14 +422,15 @@ class LiveRunner:
         active = self.active()
         if active:
             problems.append(
-                f"Another Live run is in progress ({active['run_id']}); one run at a time."
+                f"Another Live run is in progress ({_ref(active, profile_id)}); one run at a time."
             )
         for run in self.runs():
             started = datetime.fromisoformat(run["started_at"])
             recent = (now() - started).total_seconds() < cfg.duplicate_window_s
             if recent and run["request"]["fingerprint"] == request.fingerprint:
                 problems.append(
-                    f"The same request was submitted at {run['started_at']} ({run['run_id']}). "
+                    f"The same request was submitted at {run['started_at']} "
+                    f"({_ref(run, profile_id)}). "
                     f"Open that run, or wait {cfg.duplicate_window_s // 60} minutes."
                 )
                 break
@@ -429,13 +452,19 @@ class LiveRunner:
         operator: str | None,
         runtime_ok: bool,
         unlocked: bool = False,
+        profile_id: str | None = None,
     ) -> str:
-        problems = self.preflight(request, access_code, user_id, runtime_ok, unlocked)
+        problems = self.preflight(request, access_code, user_id, runtime_ok, unlocked, profile_id)
         if problems:
             self.audit.append(
                 "live.run_refused",
                 actor=operator,
-                details={"ticker": request.ticker, "reasons": problems[:6]},
+                details={
+                    "ticker": request.ticker,
+                    "profile_id": profile_id,
+                    "outcome": "refused",
+                    "reasons": problems[:6],
+                },
             )
             raise LiveError(problems)
         stamp = now().strftime("%Y%m%dT%H%M%SZ")
@@ -467,6 +496,7 @@ class LiveRunner:
             "request": {**asdict(request), "fingerprint": request.fingerprint},
             "operator": operator,
             "user_id": user_id,
+            "profile_id": profile_id,
             "runtime": self.runtime,
             "per_run_limit_usd": self.cfg.per_run_usd,
             "timeout_s": self.cfg.timeout_s,
@@ -488,6 +518,8 @@ class LiveRunner:
             actor=operator,
             details={
                 "run_id": run_id,
+                "profile_id": profile_id,
+                "outcome": "started",
                 "ticker": request.ticker,
                 "questions": request.questions or "auto",
                 "filing": _filing_audit(request.filing),
@@ -626,6 +658,13 @@ def _seconds(status: dict) -> int | None:
         return status.get("elapsed_s")
     end = datetime.fromisoformat(status["finished_at"])
     return int((end - datetime.fromisoformat(status["started_at"])).total_seconds())
+
+
+def _ref(run: dict, profile_id: str | None) -> str:
+    """A run id for its own profile (or locally); other profiles' run ids are not shown."""
+    if profiles.enabled() and run.get("profile_id") != profile_id:
+        return "another profile's run"
+    return run["run_id"]
 
 
 def live_entry(status: dict) -> dict:

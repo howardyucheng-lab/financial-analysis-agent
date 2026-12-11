@@ -54,3 +54,13 @@
 
 - **BC-64｜XBRL 利息費用 Concept 對照**（Open，Deferred to V1.1）：MSFT、NVDA 使用 `InterestExpenseNonoperating`，核心只接受 `InterestExpense`，因此利息費用缺失，兩項利息保障訊號 unavailable。目前維持 unavailable，不以未驗證數字代替。同類案例：Coca-Cola（BC-39）。詳見 [bad-cases](../bad-cases/bad-cases.zh-TW.md)。
 - **BC-65｜合併營收問題檢索到產品層級證據**（Open，Deferred，首次部署後處理）：MSFT FY2026 問「管理階層如何解釋營收變化」，檢索到的是 LinkedIn 單一產品的營收段落，而不是三個 segment 的營收變化與原因。可能原因是檢索、rerank 或證據選擇沒有區分合併、segment、產品層級，尚未調查確認。部署後先檢查 retrieval trace，再決定最小修正。詳見 [bad-cases](../bad-cases/bad-cases.zh-TW.md)。
+
+## V1.0.2 存取與稽核限制
+
+- **Profile ＋ 6 位數 PIN 只是輕量隱私保護**：給受邀 UAT 使用者用，不是企業等級的身分驗證。Profile 不代表經過驗證的真實身分。知道共用密碼的人看得到所有 profile 名稱，也能故意打錯 PIN 讓別人的 profile 鎖住 15 分鐘。
+- **Audit hash chain 是 tamper-evident，不是 tamper-proof，也不是不可變**：
+  - 能取得完整儲存權限的人，可以修改紀錄並重算之後所有的 hash，包括 anchor。
+  - 沒有獨立可信的 checkpoint，所以整條 chain 被重建，或 log 與 anchor 一起被截尾，都無法偵測。
+  - 不提供企業等級的不可變性或不可否認性。
+  - 外部 checkpoint、Azure Immutable Blob（WORM）、獨立稽核基礎設施、數位簽章與外部金鑰管理，都延到未來的企業版。
+- **系統擁有者可以檢視所有 profile 的紀錄**：透過 Azure 權限和 `app/s3_ui/admin.py`。畫面上已告知使用者。

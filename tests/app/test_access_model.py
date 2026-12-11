@@ -138,7 +138,8 @@ def test_live_refused_on_the_server_without_an_unlocked_session(public):
     req = lr.Request("ORCL")
     assert any("Unlock" in p for p in runner.preflight(req, None, "self:a", True))
     assert any("Unlock" in p for p in runner.preflight(req, PASSWORD, "self:a", True))
-    assert runner.preflight(req, None, "self:a", True, unlocked=True) == []
+    # V1.0.2: an unlocked session also needs a PIN-verified profile (tests/app/test_profiles.py)
+    assert runner.preflight(req, None, "profile:p", True, unlocked=True, profile_id="p") == []
     with pytest.raises(lr.LiveError):
         runner.start(req, None, "self:a", "A", True)  # a direct call is refused as well
     off = lr.LiveRunner(_cfg(enabled=False), runtime="382dd147")
