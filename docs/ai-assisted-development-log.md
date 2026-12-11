@@ -2116,3 +2116,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - Budget USD 10 已建立（改用 REST）。
 - 縮到 0 的測試在背景執行中，結果另行補記。
 - 結果為大致達成。
+
+2026-12-11：補記縮到 0 的驗收。
+- 補上 HTTP scale rule，`create_app.ps1` 一併更新。
+- 專案開發者關閉所有分頁後，Replicas 在 04:35 UTC 降到 0。
+- 冷啟動 36.7 秒，回應 200。
+- 開著的分頁會讓 replica 一直運作，已記錄為成本風險。
+- 結果為達成。

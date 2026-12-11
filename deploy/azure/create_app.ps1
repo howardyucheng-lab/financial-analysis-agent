@@ -14,6 +14,7 @@ if (-not $env:GHCR_READ_TOKEN) { throw 'Set $env:GHCR_READ_TOKEN in this shell f
   --image $Image --registry-server ghcr.io --registry-username howardyucheng-lab `
   --registry-password $env:GHCR_READ_TOKEN --target-port 8501 --ingress external `
   --cpu 0.5 --memory 1.0Gi --min-replicas 0 --max-replicas 1 --revisions-mode single `
+  --scale-rule-name http-rule --scale-rule-type http --scale-rule-http-concurrency 10 `
   --env-vars S3_VAR_DIR=/data S3_REVIEW_WRITES=session S3_SQLITE_JOURNAL=DELETE -o none
 if ($LASTEXITCODE) { throw 'containerapp create failed' }
 Write-Host 'app created'

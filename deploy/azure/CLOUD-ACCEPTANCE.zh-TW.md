@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | 1 | 資源都在允許的區域，沒有政策錯誤 | ✅ 全部在 `eastasia` |
 | 2 | HTTPS 可以開啟，`/_stcore/health` 回應 200 | ✅ `200 ok`，首頁 200，不需要 IP 白名單 |
-| 3 | 縮到 0 與冷啟動 | ⏳ 測試中（見下方補記） |
+| 3 | 縮到 0 與冷啟動 | ✅ 補上明確的 HTTP scale rule（`http-rule`，concurrentRequests 10；revision `0000002`），並關閉所有開著的分頁後：<br>• `Replicas` 指標在 04:35 UTC 變成 0，`RxBytes` 也是 0<br>• 04:46 時 `replica list` 為空<br>• 第一個請求 **36.7 秒** 後回應 200 ok，之後頁面 0.1 秒內回應，並啟動了新的 replica |
 | 4 | 頁首與 Demo | ✅ 「Engine runtime 382dd147: verified」「Live Analysis: off」，預設 MSFT |
 | 5 | 雲端 container 內的 `container_check.py image` | ✅ runtime 382dd147（71 個檔案）、9 筆 Demo、四個頁面 ok、排除的路徑不存在、`openai_key_set=false`、`var_dir=/data` |
 | 6 | 訪客沙盒 | ✅ 輸入覆核者名稱後顯示「Demo sandbox… not saved」。訪客紀錄只寫在 `/tmp/s3-sandbox/<隨機 ID>/`，`/data` 沒有新增檔案 |
@@ -37,6 +37,9 @@
 - Azure CLI 2.94 預設建立 **Express** 環境，不支援 Azure Files。刪除該空環境後，改用 API `2026-03-02-preview` 指定 `environmentMode=WorkloadProfiles` 重建。
 - 只有 default branch 上的 workflow 才能手動觸發，所以 GHCR workflow 改成在 push 到 `deploy/**` 時執行。
 - 第一次建立 budget 失敗，原因同第 10 項，已改用 REST 建立。
+- 建立 app 時沒有 scale rule（`rules: null`），沒有請求時 replica 也不會縮到 0。已補上 HTTP scale rule，`create_app.ps1` 也一併更新。
+- **只要有任何瀏覽器分頁開著，Streamlit 的 websocket 就會讓 replica 維持運作**。這次驗證時，就是在專案開發者關閉所有分頁、等 cooldown（300 秒）結束後才縮到 0。這是提案中已列出的成本風險。
+- 背景監看腳本讀 `replica list` 的數量有誤，所以縮到 0 改以 Azure Monitor 的 `Replicas` 指標判定。
 
 ## 尚未驗證，延後處理
 
