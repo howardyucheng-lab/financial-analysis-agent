@@ -2161,3 +2161,28 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 後端 status.json 仍保留 operator。
 - Live 維持關閉。
 - 結果為達成。
+
+2026-12-11：V1.0.2 合併到 main 並打 tag，經專案開發者核准。
+- 先確認 f6bc958 的 4 個 workflow（GHCR #9、Docker acceptance #11、CI #21、Workbench CI #19）都通過；0600a2a 的 4 個 workflow 也都通過。
+- 以 --no-ff 合併，main = 499fa8d。tag s3-workbench-v1.0.2 指向 499fa8d。
+- 合併後，app freeze f025897932ec 與核心 382dd147 的檢查都通過。
+- 結果為達成。main 的 CI 結果另外記錄。
+
+2026-12-11：main（499fa8d）的 CI：CI #23 通過，Workbench CI #21 通過。結果為達成。
+
+2026-12-11：在雲端開啟真正的 Live engine，並跑 ORCL 驗收，經專案開發者核准。
+- 結果：Succeeded，68 秒，0 次模型呼叫，USD 0。ORCL 沒有觸發調查問題，所以 OpenAI 呼叫路徑尚未實際驗證。
+- log 中沒有 key。Live 維持開啟（revision 0000010）。
+- 結果為部分達成（SEC 讀取與執行流程達成；OpenAI 呼叫未驗證）。
+
+2026-12-11：MSFT 真實 Live 驗收失敗。
+- 原因：OpenAI 回傳 403「Country, region, or territory not supported」；East Asia（香港）不在 OpenAI 支援地區內。
+- 費用：結算 USD 0；有 USD 0.0017 標示為 reserved in flight。
+- 結果為未達成。需要專案開發者決定是否遷移到支援的地區。
+
+2026-12-11：搬遷到 Japan East，並完成 MSFT 真實 Live 驗收，經專案開發者核准。
+- 訂閱只能有 1 個 environment，所以先刪除 East Asia 的 app 和 environment；/data 已完整複製（59 個檔案）。
+- 處理了 3 個問題：CLI 刪除逾時、configure 腳本變數名稱大小寫衝突、首個 revision 啟動失敗。
+- MSFT：Succeeded，10 次模型呼叫，USD 0.0106，log 中沒有 403、key 或 hash。
+- 新網址是 icystone-9425405e.japaneast。Live 為開啟狀態。
+- 結果為達成。East Asia 的 storage 和 Log Analytics 尚未刪除。
