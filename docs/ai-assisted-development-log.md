@@ -2143,3 +2143,8 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 驗收後 Live 恢復關閉，各項設定回到預設（revision 0000007）。
 - 記錄了 3 個限制：mock 費用會記入帳本、Live 歷史對訪客可見、依 IP 鎖定。
 - 結果為達成。
+
+2026-12-11：依專案開發者要求，提出 Profile ＋ 六位數 PIN 存取模型（`deploy/azure/PROFILE-PIN-PLAN.zh-TW.md`），尚未實作。
+- 發現目前 Live 歷史對所有訪客可見，也能用 `?live=<run_id>` 直接開啟。
+- 合併到 main 的動作被專案開發者中斷，尚未合併；中斷前只執行了唯讀的 git 指令。
+- 結果為未驗證（提案階段）。
