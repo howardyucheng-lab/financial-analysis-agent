@@ -2130,3 +2130,9 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 建立 annotated tag `s3-workbench-v1.0.1`，指向 38dfc24。
 - 已推送 main 和 tag。`s3-mvp-v1` 與 `s3-workbench-v1.0` 不變。
 - 結果為達成。CI 結果待讀取。
+
+2026-12-11：讀取 main（38dfc24，tag s3-workbench-v1.0.1）的 GitHub Actions 結果：
+- CI #16 通過。
+- Workbench CI #14（ubuntu-24.04 與 windows）通過。
+- Docker 與 GHCR workflow 只在 deploy/** 執行，所以 main 上沒有這兩項。
+- 結果為達成。
