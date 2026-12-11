@@ -2045,3 +2045,81 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 依賴被 git 忽略的保存資料的測試在 CI 上會 skip。Linux 的進度列顯示約 50 個 skip；精確的 passed／skipped 數字因為 GitHub 的 log 檢視器沒有讀到，列為未驗證。
 
 結果為達成（CI 綠燈）。尚未合併 main，等待核准。
+
+2026-12-10：依專案開發者指示進行 Docker 化（屬於 V1.0 產品化）。從 `1a55b80` 建立 `deploy/docker-v1.0` 分支，新增：
+- `Dockerfile`：非 root 使用者、HEALTHCHECK、`/data` volume。
+- `.dockerignore`：白名單，221 個檔案、3.14 MB。
+- `deploy/requirements-runtime.txt`、`deploy/container_check.py`、`.github/workflows/docker.yml`。
+
+驗證：
+- 白名單模擬在本機通過（runtime ok、Demo 頁面正常、資料持久化）。
+- 本機沒有 Docker，`docker build` 尚未執行，列為未驗證。
+
+凍結的核心與應用都沒有變動。結果為部分達成。[Docker 文件](../deploy/DOCKER.zh-TW.md)
+
+2026-12-10：經專案開發者核准，推送 `deploy/docker-v1.0`。GitHub Actions 的 Docker 驗收（ubuntu-24.04）通過：
+- build 成功，image 662 MB，以非 root 使用者執行。
+- 健康檢查變成 healthy。
+- container 內確認凍結核心、9 筆 Demo（預設 MSFT）、四個頁面都正常。
+- image 內沒有秘密或開發用檔案。
+- 刪除 container 後，用同一個 volume 新建，覆核決定與 audit 紀錄都還在。
+
+結果為達成（在 CI 上執行，不是本機）。
+
+2026-12-10：準備 Azure 部署計畫（`deploy/azure/`），尚未建立任何資源。
+- 架構：Container Apps（Consumption，0～1 replica）＋ GHCR ＋ Azure Files（`nobrl`）＋ Log Analytics（設上限）＋ budget。
+- 預估每月費用 USD 0.2～4。
+- 本機沒有 Azure CLI。部署指令已寫好，尚未執行，等待核准。
+
+2026-12-10：Azure 唯讀檢查（Azure CLI 2.94.1），沒有建立或變更任何資源。
+- 允許的區域：eastasia、centralindia、malaysiawest、uaenorth、japaneast。Southeast Asia 不允許，改用 East Asia。
+- Spending limit 開啟；本月費用 0。
+- 3 個 resource provider 尚未註冊；Container Apps 環境配額顯示 0，原因未確定。
+- NTU tenant 不允許使用者註冊 app，所以存取控制改用 IP 白名單。
+- 已依結果更新計畫 v2。結果為部分達成：配額與 budget 建立仍未確認。
+
+2026-12-11：經專案開發者核准，註冊 Microsoft.App、Microsoft.OperationalInsights、Microsoft.Storage 三個 provider（全部 Registered）。
+- 重新讀取配額：East Asia 和 Japan East 的 ManagedEnvironmentCount 都是 0／1，可以建立 1 個環境。
+- 沒有建立任何資源。結果為達成。
+
+2026-12-11：依專案開發者的要求，提出 Public Demo ＋ 密碼保護 Live 存取模型（`deploy/azure/ACCESS-MODEL-PLAN.zh-TW.md`），尚未實作。
+- 發現 `review.py` 使用 SQLite WAL，不適合放在 Azure Files（SMB）上。
+- Container app 尚未建立。
+- 結果為未驗證（提案階段）。
+
+2026-12-11：經專案開發者核准（「核准，實作並凍結 V1.0.1」），實作 Public Demo ＋ 密碼保護 Live 存取模型。
+- 新增 `app/s3_ui/access.py`。
+- 修改 review.py、live_runner.py、shell.py、pages/live.py：
+  - `S3_REVIEW_WRITES=session`：訪客的覆核寫入放在各 session 的暫存沙盒，不進 var。
+  - PBKDF2 密碼在伺服器端解鎖 session（`S3_ACCESS_TTL_S`），每個 IP 錯 5 次、全部合計錯 30 次（15 分鐘內）就鎖定。
+  - 解鎖後的寫入存到 var/uat。
+  - Live 在後端要求 session 已解鎖。
+  - 每月上限 `S3_LIVE_MONTHLY_USD`（預設 5）。
+  - `S3_SQLITE_JOURNAL`（部署設為 DELETE）。
+- 未設定這些環境變數時，行為與 V1.0 相同。
+- 驗證：新增 15 個測試；完整離線回歸 527 passed；ruff 通過。
+- 應用凍結 V1.0.1：app tree `ed668cbf377b`（154 個檔案），前一版是 e28996c0836c。核心 `382dd147` ok。
+- `create_app.ps1` 移除 IP 白名單，改設定公開模式的環境變數。
+- 結果為達成（離線）。Docker 與雲端驗收待執行。
+
+2026-12-11：依專案開發者要求，登錄 BC-65（合併營收問題檢索到產品層級證據，MSFT FY2026 LinkedIn）。
+- 寫入 bad-cases 的 Post-Freeze 章節，並在 07-KNOWN-LIMITATIONS 加一行。
+- 只有文件，不修改程式；部署流程不中斷。
+- 結果為達成。
+
+2026-12-11：Azure 公開 Demo 部署與雲端驗收（East Asia，V1.0.1，Live 關閉），紀錄在 `deploy/azure/CLOUD-ACCEPTANCE.zh-TW.md`。
+- 公開 HTTPS 與健康檢查 200。
+- 頁首顯示 382dd147 verified，預設 MSFT。
+- container_check 在雲端通過。
+- 訪客寫入只進 session 沙盒。
+- Azure Files 持久化：重啟後資料仍在；DELETE journal 生效。
+- Budget USD 10 已建立（改用 REST）。
+- 縮到 0 的測試在背景執行中，結果另行補記。
+- 結果為大致達成。
+
+2026-12-11：補記縮到 0 的驗收。
+- 補上 HTTP scale rule，`create_app.ps1` 一併更新。
+- 專案開發者關閉所有分頁後，Replicas 在 04:35 UTC 降到 0。
+- 冷啟動 36.7 秒，回應 200。
+- 開著的分頁會讓 replica 一直運作，已記錄為成本風險。
+- 結果為達成。

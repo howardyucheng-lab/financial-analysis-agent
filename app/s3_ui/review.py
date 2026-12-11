@@ -148,7 +148,10 @@ class ReviewStore:
         self.path = Path(path or var_dir() / "reviews.sqlite")
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self._connect()) as db:
-            db.execute("PRAGMA journal_mode=WAL")
+            # WAL needs shared memory and does not work on network file systems (Azure Files):
+            # the deployment sets S3_SQLITE_JOURNAL=DELETE.
+            journal = os.environ.get("S3_SQLITE_JOURNAL", "WAL").upper()
+            db.execute(f"PRAGMA journal_mode={journal if journal in ('WAL', 'DELETE') else 'WAL'}")
             db.executescript(SCHEMA)
             for table in ("decisions", "report_decisions", "notes"):  # M2 databases
                 cols = {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
@@ -338,6 +341,7 @@ class ReviewService:
         source: str = "demo",
         identity: Identity | None = None,
         blocked: str | None = None,
+        root: Path | None = None,
     ):
         if source not in SOURCES:
             raise ValueError(f"Unknown source {source!r}")
@@ -350,7 +354,7 @@ class ReviewService:
         self.store = store or ReviewStore()
         self.audit = audit or AuditLog(
             self.run_id,
-            var_dir() / "audit" / source / safe_name(self.run_id),
+            (root or var_dir()) / "audit" / source / safe_name(self.run_id),
             runtime=runtime,
             anchors=self.store,
             stream=f"{source}/{self.run_id}/{self.identity.key}",
