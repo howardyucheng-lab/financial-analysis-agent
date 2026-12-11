@@ -2190,3 +2190,5 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 2026-12-11：依專案開發者指示，合併到 main，並保留 East Asia 資源。
 - 把 Japan East 部署腳本與真實 Live 驗收紀錄以 --no-ff 合併到 main，main = b1daeb4。合併後 app freeze f025897932ec 與核心 382dd147 的檢查都通過。程式碼沒有變更，所以沒有新增 tag。
 - 依專案開發者決定，East Asia 的 rg-s3-workbench（sts3wbpgo9ih 原始 /data 備份、law-s3-workbench）保留兩週，到 2026-12-25 再請專案開發者決定是否刪除。
+
+2026-12-11：main（b1daeb4）的 CI：CI #29 通過，Workbench CI #27 通過。結果為達成。
