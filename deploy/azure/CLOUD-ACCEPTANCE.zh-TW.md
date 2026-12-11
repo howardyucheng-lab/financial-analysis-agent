@@ -45,3 +45,37 @@
 
 - Live Analysis 的安全與成本控制雲端驗收：尚未設定密碼 hash 與 OpenAI key，需要另外核准。
 - 長時間的實際帳單金額。
+
+## Live Analysis（mock engine）安全與成本控制驗收｜2026-12-11
+
+經專案開發者核准（「核准，開始 Live mock 雲端驗收」）。只使用 mock engine，**沒有呼叫付費 API**，沒有放 OpenAI key 或 SEC User-Agent（最小權限）。
+
+**設定方式**
+- 專案開發者在自己的終端機執行 `deploy/azure/set_access_password.ps1`：以隱藏輸入的方式輸入密碼，在本機計算 PBKDF2-HMAC-SHA256 hash（600,000 次迭代，隨機 salt），只存成 Container Apps secret `access-pbkdf2`，再以 `secretref` 提供給 `S3_ACCESS_PBKDF2`。密碼與 hash 都沒有經過 Claude，也沒有寫入檔案或 Git。
+- 這個 PowerShell 的 PBKDF2 結果已用測試值與 Python `hashlib.pbkdf2_hmac` 比對，兩者一致。
+- 換密碼時只要重跑這個腳本，不需要重建 image。
+
+**驗收用的暫時設定**：`S3_LIVE_ENABLED=1`、`S3_LIVE_ENGINE=mock`、`S3_MOCK_DELAY=6`、`S3_ACCESS_TTL_S=300`（第一輪是 120），驗月上限時另設 `S3_LIVE_MONTHLY_USD=0.10`。
+
+| # | 條件 | 結果 |
+| --- | --- | --- |
+| L1 | 沒有解鎖時，Live 被後端拒絕 | ✅ 送出 MSFT 請求，回應「Unlock with the access password first (sidebar).」，沒有產生任何 run |
+| L2 | 解鎖後可以執行 Live | ✅ 專案開發者在內建瀏覽器自行輸入密碼解鎖，側欄顯示「Unlocked for this session」「UAT workspace」。mock run `live-MSFT-20261211T051033Z-7abaf9` 成功啟動並完成，模擬費用 USD 0.0297 |
+| L3 | 同時只能有一個執行、重複請求會被擋下 | ✅ 執行中再送相同請求，回應「Another Live run is in progress (...); one run at a time.」與「The same request was submitted at ...」 |
+| L4 | 解鎖後的覆核寫入與原始資料分開 | ✅ 產生 `/data/uat/reviews.sqlite` 與 `/data/uat/audit/...`。`/data` 根目錄的原有紀錄不變 |
+| L5 | Session 過期後無法執行 | ✅ 解鎖約 5 分鐘後（05:15:49 UTC），同一個 session 送出 ORCL 請求，被拒絕（「Unlock with...」），側欄回到「Demo sandbox」 |
+| L6 | 每月上限有效 | ✅ 上限設為 USD 0.10 時，回應「Monthly Live budget reached: USD 0.0703 is left this month...」（0.10 − 0.0297） |
+| L7 | 猜錯密碼次數限制 | ✅ 連續 5 次錯誤都回應「not correct」，第 6 次回應「Too many failed attempts. Try again in 15 minutes.」 |
+| L8 | 沒有秘密外露 | ✅ 頁面 HTML 中沒有 `pbkdf2`、`access-pbkdf2` 或測試密碼字串。Log Analytics 最近 3 小時 217 筆 console 與系統 log 中，`pbkdf2`、測試密碼、`sk-` 都是 0 筆。App 設定只顯示 `secretRef`，看不到值 |
+
+**驗收後還原**（revision `0000007`）：
+- 移除 `S3_LIVE_ENABLED`、`S3_LIVE_ENGINE`、`S3_MOCK_DELAY`、`S3_LIVE_MONTHLY_USD`、`S3_ACCESS_TTL_S`。
+- **Live Analysis 恢復關閉**，session 有效時間回到預設 1800 秒，每月上限回到預設 USD 5。
+- 保留密碼 secret，所以 UAT 可以用密碼解鎖寫入 `/data/uat`。
+
+**驗收中發現的限制（沒有修改程式）**
+1. Mock 的模擬費用（USD 0.0297）會記入同一本預算帳本，所以本月與當日的額度少了這個金額。
+2. Live run 的歷史清單（`/data/runs`）對所有訪客都可見，包括 Operator 欄位的自填名稱。輸出內容是 mock，Cached Demo 也不受影響。如果之後要讓真的 Live 結果只有解鎖者看得到，需要另外決定是否修改。
+3. 猜錯次數的鎖定是依 IP 計算，同一個網路（例如同一個 NAT）後面的所有使用者會一起被鎖；container 重啟後計數會重設。
+
+**尚未驗收**：真的 engine（OpenAI）執行。需要另外核准，並且要先放入 `OPENAI_API_KEY` 與 `SEC_USER_AGENT` secret。

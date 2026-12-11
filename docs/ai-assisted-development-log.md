@@ -2136,3 +2136,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - Workbench CI #14（ubuntu-24.04 與 windows）通過。
 - Docker 與 GHCR workflow 只在 deploy/** 執行，所以 main 上沒有這兩項。
 - 結果為達成。
+
+2026-12-11：Live（mock）雲端安全與成本控制驗收，經專案開發者核准，沒有付費 API 呼叫。
+- L1～L8 全部通過：未解鎖會被拒絕、解鎖後可執行、一次只能一個、重複請求被擋、UAT 寫入隔離、session 過期、每月上限、猜錯次數鎖定、沒有秘密外露。
+- 密碼由專案開發者以 `set_access_password.ps1` 存成 secret，沒有經過 Claude。
+- 驗收後 Live 恢復關閉，各項設定回到預設（revision 0000007）。
+- 記錄了 3 個限制：mock 費用會記入帳本、Live 歷史對訪客可見、依 IP 鎖定。
+- 結果為達成。
