@@ -2106,3 +2106,13 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 寫入 bad-cases 的 Post-Freeze 章節，並在 07-KNOWN-LIMITATIONS 加一行。
 - 只有文件，不修改程式；部署流程不中斷。
 - 結果為達成。
+
+2026-12-11：Azure 公開 Demo 部署與雲端驗收（East Asia，V1.0.1，Live 關閉），紀錄在 `deploy/azure/CLOUD-ACCEPTANCE.zh-TW.md`。
+- 公開 HTTPS 與健康檢查 200。
+- 頁首顯示 382dd147 verified，預設 MSFT。
+- container_check 在雲端通過。
+- 訪客寫入只進 session 沙盒。
+- Azure Files 持久化：重啟後資料仍在；DELETE journal 生效。
+- Budget USD 10 已建立（改用 REST）。
+- 縮到 0 的測試在背景執行中，結果另行補記。
+- 結果為大致達成。
