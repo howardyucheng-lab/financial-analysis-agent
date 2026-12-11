@@ -342,6 +342,16 @@ class LiveRunner:
                     continue
         return out
 
+    # what the UI may show: every visitor sees Live history, but never who started a run
+    def public_runs(self) -> list[dict]:
+        return [public(r) for r in self.runs()]
+
+    def public_status(self, run_id: str) -> dict:
+        return public(self.status(run_id))
+
+    def public_active(self) -> dict | None:
+        return public(self.active())
+
     def active(self) -> dict | None:
         if not self.lock_path.is_file():
             return None
@@ -628,6 +638,16 @@ def _seconds(status: dict) -> int | None:
     return int((end - datetime.fromisoformat(status["started_at"])).total_seconds())
 
 
+PRIVATE_FIELDS = ("operator", "user_id")  # kept in status.json and the audit trail only
+
+
+def public(status: dict | None) -> dict | None:
+    """A status without the operator's name or id, for anything rendered to a browser."""
+    if status is None:
+        return None
+    return {k: v for k, v in status.items() if k not in PRIVATE_FIELDS}
+
+
 def live_entry(status: dict) -> dict:
     """Catalog-like entry for a Live run, for the shared provenance and header code."""
     ledger = status.get("ledger") or {}
@@ -645,7 +665,7 @@ def live_entry(status: dict) -> dict:
             if mock
             else "Live run on this Workbench, on the frozen runtime above."
         ),
-        "note": f"Operator {status.get('operator')} (self-entered). State: {status['state']}.",
+        "note": f"State: {status['state']}. The operator is recorded on the server only.",
         "official_result": None,
         "summary": {
             "status": status["state"],

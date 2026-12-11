@@ -2148,3 +2148,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 發現目前 Live 歷史對所有訪客可見，也能用 `?live=<run_id>` 直接開啟。
 - 合併到 main 的動作被專案開發者中斷，尚未合併；中斷前只執行了唯讀的 git 指令。
 - 結果為未驗證（提案階段）。
+
+2026-12-11：依專案開發者指示，取消 Profile ＋ PIN。
+- 撤回：本機 commit f5178cc 已用 git revert 撤回（315ff3e）。這個版本從未推送或部署，所以沒有影響任何資料。
+- 改為 V1.0.2：只把 Live 操作者名稱從所有前端輸出中移除，後端的 status.json 與 audit 仍保留名稱。
+- 測試：533 個全部通過；核心不變；本機驗收達成。
+- 雲端：經專案開發者核准推送並部署，結果見後續紀錄。
+- 紀錄檔：deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md。
