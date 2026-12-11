@@ -2155,3 +2155,9 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 測試：533 個全部通過；核心不變；本機驗收達成。
 - 雲端：經專案開發者核准推送並部署，結果見後續紀錄。
 - 紀錄檔：deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md。
+
+2026-12-11：V1.0.2 部署到 Azure（revision 0000008，image 0600a2a43f25），經專案開發者核准。
+- 雲端以訪客身分開啟 Live 執行：看得到結果，看不到操作者名稱（畫面文字與 HTML 都沒有）。
+- 後端 status.json 仍保留 operator。
+- Live 維持關閉。
+- 結果為達成。
