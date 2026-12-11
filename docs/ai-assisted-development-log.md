@@ -2123,3 +2123,10 @@ API 0 次，未經獨立覆核。[驗證](S3-simplified-mvp/experiments/bc55-equ
 - 冷啟動 36.7 秒，回應 200。
 - 開著的分頁會讓 replica 一直運作，已記錄為成本風險。
 - 結果為達成。
+
+2026-12-11：經專案開發者核准（「核准，合併到 main 並打 v1.0.1 tag」），完成合併與標記。
+- 以 `--no-ff` 將 `deploy/docker-v1.0`（3b2c571）合併到 main，產生 `38dfc24`；合併後的 tree 與 deploy 分支相同。
+- app freeze ed668cbf377b ok；核心 382dd147 ok。
+- 建立 annotated tag `s3-workbench-v1.0.1`，指向 38dfc24。
+- 已推送 main 和 tag。`s3-mvp-v1` 與 `s3-workbench-v1.0` 不變。
+- 結果為達成。CI 結果待讀取。
