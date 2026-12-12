@@ -13,6 +13,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import time
@@ -96,12 +97,16 @@ def normal(text):
     return " ".join((text or "").split())
 
 
+MEMBERS = ("segments", "products", "geographies")
+
+
 def source_text(payload, source):
+    if source == "definitions":  # glossary entries plus the declared member names; there is no separate source
+        entries = [f"{k}: {v}" for k, v in (payload.get("definitions") or {}).items()]
+        return " ".join(entries + [n for key in MEMBERS for n in payload.get(key) or []])
     value = payload.get(source) or ""
     if isinstance(value, list):
         return " ".join(value)
-    if isinstance(value, dict):
-        return " ".join(f"{k} {v}" for k, v in value.items())
     return value
 
 
@@ -118,8 +123,12 @@ def invalid_evidence(judged, payload):
             bad.append(f"{name}:missing")
     entity = judged["reporting_scope"]["scope_entity"]
     if entity:
-        allowed = " ".join(source_text(payload, s) for s in (*SOURCES, "segments", "products", "geographies"))
-        if normal(entity).casefold() not in normal(allowed).casefold():
+        def plain(text):
+            return normal(text).casefold().replace("&", "and")
+
+        allowed = plain(" ".join(source_text(payload, s) for s in (*SOURCES, *MEMBERS)))
+        names = [n for n in re.split(r";|,| and ", plain(entity)) if n.strip()]
+        if plain(entity) not in allowed and not all(n.strip() in allowed for n in names):
             bad.append("scope_entity")
     return bad
 
@@ -157,6 +166,13 @@ def score(rows, labels):
     return {"cases": len(verdicts), "positives": verdicts.count("應授權"),
             "negatives": len(verdicts) - verdicts.count("應授權"),
             "escalation_rate_C": round(len(sent) / max(len(by_case), 1), 3), "architectures": result}
+
+
+def regrade(rows, cases):
+    """Re-apply the grounding check to saved answers; the answers themselves are never changed."""
+    inputs = {c["case_id"]: c["input"] for c in cases}
+    return [{**r, "invalid_evidence": invalid_evidence(r["judgement"], inputs[r["case_id"]])}
+            if "judgement" in r else r for r in rows]
 
 
 def load_cases():
@@ -270,6 +286,7 @@ def main(argv=None):
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--mock", type=Path, metavar="OUTDIR")
     mode.add_argument("--run", action="store_true")
+    mode.add_argument("--rescore", action="store_true", help="score saved results again, no call")
     parser.add_argument("--prompt", default="v1", choices=sorted(PROMPTS))
     args = parser.parse_args(argv)
     cases, labels = load_cases(), load_labels()
@@ -282,6 +299,10 @@ def main(argv=None):
                    for a, (m, _) in ARMS.items()}
         print(f"cases {len(cases)}, unlabelled {len(problems)}, calls {len(cases) * len(ARMS)}")
         print("largest single reservation USD", {a: round(v, 4) for a, v in reserve.items()})
+        return
+    if args.rescore:
+        saved = json.loads((HERE / f"dev-results-{args.prompt}.json").read_text(encoding="utf-8"))
+        summarise({**saved, "rows": regrade(saved["rows"], cases)}, labels)
         return
     if args.mock:
         args.mock.mkdir(parents=True, exist_ok=True)

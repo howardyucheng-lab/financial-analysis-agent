@@ -2134,3 +2134,9 @@ Entries are numbered in chronological order. Each entry uses this format:
 - The Project Developer reviewed and approved the 30 development labels and had Codex enter them (8 authorise, 22 reject). Recorded in `DEV-LABELS.csv` with the Project Developer as labeller; the file Codex produced is kept as `DEV-LABELS-CODEX-ENTRY.csv`.
 - Correction: an earlier version of this entry (commit 44bbbd6) described them as an AI draft accepted unchanged; the Project Developer corrected this.
 - The first paid run was interrupted by the Project Developer: 3 calls settled (about USD 0.015 at gate rates), 1 Sol call left in flight (USD 0.079 reserved, billing unknown).
+
+### AI-346: Semantic shadow development round (2026-12-13)
+
+- Resumed the interrupted run on the Project Developer's instruction: 30 cases, one Mini and one Sol call each. Model-level results: Mini 5 false authorisations of 22 (all answered `aligned`), Sol none; no false rejection of 8 positives by any design. Ledger USD 0.349 plus USD 0.079 reserved for the interrupted call.
+- Fixed three defects in the grounding check found after seeing results, and rescored saved answers without new calls; one Mini false authorisation (D27) had been blocked only by the defect.
+- Development data, one run, Codex-entered labels approved by the Project Developer; hard controls and rule comparison not yet applied. Results in `DEV-RESULTS.zh-TW.md`. Uncommitted.
