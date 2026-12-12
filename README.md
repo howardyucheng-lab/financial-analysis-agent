@@ -2,11 +2,11 @@
 
 **AI-Powered Financial Due Diligence Workbench**
 
-The core challenge in financial analysis is extracting decision-relevant insight, efficiently, from large volumes of financial data and narrative disclosure.
+Financial analysts spend considerable time working through financial statements and long annual reports to spot potential concerns and understand what drove a change in a company's performance.
 
-FINAI is designed to support analysts in preliminary financial analysis and due diligence. Using standardized screening rules, it identifies financial signals that warrant attention, in areas such as earnings quality, profitability, cash flow, liquidity and debt-servicing capacity. It then retrieves and assesses management's explanations from the company's annual 10-K filing, linking the financial figures to the narrative disclosure. Where the filing does not adequately support an explanation, FINAI states the gap explicitly instead of inferring one.
+FINAI helps analysts make a preliminary assessment of a company's financial health. Fixed rules screen for potential issues in profitability and earnings quality, cash flow, working capital, liquidity and debt-servicing capacity. AI then retrieves and assesses management's disclosures in the annual 10-K, connecting each financial signal with supporting evidence.
 
-FINAI combines deterministic financial calculations, retrieval-augmented generation (RAG), controlled LLM workflows and human review to turn complex financial information into evidence-based, traceable findings. It aims to improve analytical efficiency and consistency, so that analysts can focus on the key financial issues and on professional judgement.
+By combining rule-based financial analysis, retrieval-augmented generation (RAG) and human review, FINAI produces traceable findings, states evidence gaps explicitly and limits unsupported AI inference. The professional judgement stays with the analyst.
 
 [![Workbench CI](https://github.com/howardyucheng-lab/financial-analysis-agent/actions/workflows/app-ci.yml/badge.svg?branch=main)](https://github.com/howardyucheng-lab/financial-analysis-agent/actions/workflows/app-ci.yml)
 [![CI](https://github.com/howardyucheng-lab/financial-analysis-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/howardyucheng-lab/financial-analysis-agent/actions/workflows/ci.yml)
@@ -17,109 +17,146 @@ FINAI combines deterministic financial calculations, retrieval-augmented generat
 
 **[Live Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [Architecture](docs/architecture.md) · [Evaluation](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [Documentation](docs/README.md) · [繁體中文](README.zh-TW.md)
 
-> **Deployment status:** Running on Azure Container Apps (Japan East) as internal release S3 Workbench V1.0.2. FINAI is a portfolio MVP. It is not a production banking or compliance system and does not provide investment advice.
+> **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs release V1.0.2 under the earlier name "S3 Workbench". The screenshots show V1.0.3 (FINAI branding), which is in this repository but not yet deployed.
 
 <p align="center">
-  <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation view: verified figures, authorized evidence and recorded gaps for Mondelez operating income" width="760">
-  <br><sub>Investigation view for Mondelez (MDLZ), operating income FY2024 → FY2025. <a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/02-investigation-MDLZ-Q_OPI_001-annotated.png">Full page</a> · <a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001.png">without annotations</a></sub>
+  <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation view: verified figures, authorised evidence and recorded gaps for Mondelez operating income" width="760">
+  <br><sub>① A screening rule flags a signal ② Python calculates the figures ③ The explanation that passed authorisation ④ The stated gap ⑤ Status awaiting analyst review · <a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/02-investigation-MDLZ-Q_OPI_001-annotated.png">Full page</a> · <a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001.png">without annotations</a></sub>
 </p>
 
-① A fixed screening rule flags the revenue–profit divergence, with links to its source facts.
-② The operating income figures and change are calculated in Python.
-③ The one management explanation that passed authorization, with its source link.
-④ The gap the system states instead of filling it in.
-⑤ The result is "Partially answered" and waits for analyst review.
+## Project Highlights
 
-<sub>Outline colours: <b>blue</b> deterministic · <b>orange</b> retrieval / LLM · <b>grey dashed</b> information gap · <b>green</b> human.</sub>
-
-### Project Highlights
-
-| Highlight | Basis |
+| Capability | What it does |
 | --- | --- |
-| **13** rule-based financial screening signals | Current release |
-| **54 of 58** expected financial values retrieved, all 54 correct | Historical evaluation, 5 companies, earlier runtimes |
-| **533** offline software tests passed | Current release validation (V1.0.2) |
-| Human-in-the-loop investigation review and report approval | Current release |
-| Live deployment on Azure Container Apps | Current release |
+| **Financial screening** | 13 rule-based signals across five financial areas |
+| **Signal-driven investigation** | Flagged signals select from 15 predefined investigation questions |
+| **Evidence-based AI** | Retrieval from the filing itself, accounting-scope checks and a conditional second model review |
+| **Controlled AI output** | Explanations are written only from authorised evidence; gaps are stated |
+| **Human-in-the-loop** | Analyst decisions, report approval gate and a tamper-evident audit trail |
+| **Cloud deployment** | Azure Container Apps, automated testing and model spending limits |
 
-The historical evaluation and the current release validation measure different things. Neither is an overall accuracy figure for the system ([details](#7-evaluation--validation)).
+### Validation snapshot
+
+| Evaluation | Result |
+| --- | --- |
+| Financial values (historical, 5 companies) | 54/54 retrieved values correct; 54/58 expected values retrieved |
+| Narrative answers, development companies | 5/5 questions answered (3 fully), 0 wrong authorisations |
+| Narrative answers, **held-out** companies | **0/4 answered validly, 1 wrong authorisation** |
+| Current deployed engine | Not re-scored on this benchmark |
+| Software tests (not a measure of AI accuracy) | 533 offline tests passed |
+| Business impact | Not yet measured |
+
+Small samples, one reviewer, no independent review. [Full results and findings](#7-evaluation--key-findings).
 
 ---
 
 ## 1. Business Problem & Value Proposition
 
-A first-pass financial review of an annual report is repetitive, time-consuming and hard to audit:
+| Business challenge | FINAI solution | Intended business value |
+| --- | --- | --- |
+| Collecting statement data and recomputing ratios is repetitive | SEC filing and XBRL ingestion; calculations in Python | Less manual preparation |
+| Deciding what is unusual enough to investigate varies between analysts | The same screening rules and questions for every company | More consistent first-pass screening |
+| Explanations are buried in long annual reports | Targeted retrieval of passages for each question | Faster route to the relevant disclosure |
+| A narrative may refer to a segment, an adjusted figure or another period | Accounting-scope, basis and metric checks before evidence is used | Fewer misattributed explanations |
+| Fluent AI summaries can state things the source does not support | Only authorised evidence can be written up; otherwise a gap is shown | Findings a reviewer can check |
+| The analyst remains responsible for the conclusion | Per-question decisions, report approval and audit trail | Clear accountability |
 
-- **Repetitive data work.** Analysts collect statement data and recompute margins, growth rates and ratios for every company and period.
-- **Manual anomaly detection.** Deciding which movements are unusual enough to investigate relies on individual judgement and is applied inconsistently.
-- **Long documents.** Management's explanation of a change can sit anywhere in a 100-page 10-K: MD&A, segment discussion or footnotes.
-- **Scope mismatches.** A narrative explanation often refers to a segment, an adjusted (non-GAAP) figure or a different period, not the consolidated metric under review.
-- **Untraceable AI summaries.** A fluent generic summary without sources cannot be relied on in due diligence.
-- **Accountability.** The analyst, not the tool, must remain responsible for the conclusion.
+**Intended users:** credit and equity analysts, due diligence and review teams, and junior analysts who benefit from a structured investigation path.
 
-### How FINAI changes the workflow
+**Scope:** first-pass screening and investigation of US public companies' annual 10-K filings, comparing the two most recent fiscal years. It does not replace full due diligence, credit approval, investment decisions, accounting judgement or professional review.
 
-| Traditional Financial Investigation | FINAI-Assisted Investigation |
+The business values above are **intended outcomes** that follow from the design. Analyst time, productivity and ROI have not been measured.
+
+## 2. Financial Investigation in Action
+
+**Mondelez International (MDLZ), FY2024 → FY2025**
+
+| Metric | FY2024 | FY2025 | Change |
+| --- | --- | --- | --- |
+| Revenue | USD 36,441M | USD 38,537M | +5.8% |
+| Operating income | USD 6,345M | USD 3,548M | −44.1% |
+| Operating margin | 17.4% | 9.2% | −8.2 pp |
+
+**What requires attention?** Revenue rose while operating income fell by USD 2,797M. The *revenue–profit divergence* rule flags this and opens the question "How did management explain the change in operating income?"
+
+**What did FINAI find?** The figures are verified against the filing. One management statement passed authorisation: currency-related items **increased** operating income by USD 94M. This is an **offsetting factor**. It does not explain the decline.
+
+**What remains unresolved?** The main drivers of the decline. The result is **Partially answered**. Other passages about pricing, input costs, volume/mix and mark-to-market effects were retrieved and are shown as *candidate evidence, not authorised*. The second model review did not accept them as an explanation of operating income, for example because a passage did not say which measure was affected. A human review of an earlier run on the same filing had found that the drivers are written in this part of the MD&A, so this is a limitation of the system, not a gap in the disclosure: here the engine was more conservative than an analyst would be.
+
+**What should the analyst investigate next?** *(The author's reading, not FINAI output.)* Read the candidate passages under the MD&A heading *Consolidated Results of Operations* together with the operating income bridge table, and decide which drivers apply to the consolidated figure.
+
+<details>
+<summary><b>How the engine reached this result</b></summary>
+
+From cached development run `MDLZ-da2f8ed9`, question `Q_OPI_001`, shown as recorded.
+
+1. **Figures (R1):** supported. Each value links to its iXBRL fact.
+2. **Retrieval:** 17 passages. These are the top 15 by similarity plus 2 added because a retrieved passage ended "due to the following:", so the passages after it were included.
+3. **Initial assessment (MINI):** rated the explanation requirement (R2) partial and nominated five passages.
+4. **Routing:** Python sent the question to a second review because a proposed source's accounting basis was unknown.
+5. **Second review (SOL):** accepted only the USD 94M currency statement, as partial support.
+6. **Authorisation:** Python checked that passage's financial scope. Final R2: partial.
+
+</details>
+
+### A fully answered question from the same filing
+
+| | |
 | --- | --- |
-| Manually collect financial statement data | Automated SEC filing and XBRL ingestion |
-| Recalculate financial ratios and period-over-period changes | Deterministic financial screening |
-| Identify financial anomalies manually | Rule-based financial signal detection |
-| Determine which financial changes require investigation | Signal-driven investigation questions |
-| Search lengthy annual reports and disclosures | Targeted evidence retrieval |
-| Cross-check management explanations against financial figures | Structured evidence assessment and authorization checks |
-| Prepare and review investigation findings | Traceable findings with human review and approval |
+| **Question** (`Q_OPM_001`) | How did management explain the change in operating margin (17.4% → 9.2%)? |
+| **Authorised explanation** | Mainly an unfavourable change in mark-to-market impacts from commodity and currency derivatives, a lower adjusted operating margin, an unfavourable change in acquisition-related items and higher ERP programme costs, partly offset by lower restructuring and intangible impairment charges. |
+| **Status** | Answered, with a link to the source passage |
+| **Review** | Scored as correct by the project developer (AI-assisted scoring, not independently reviewed) |
 
-### Intended business benefits
+The same margin passage was *not* accepted for the operating income question, because it explains a different measure. Both results can be opened in the Cached Demo.
 
-- **Operational efficiency:** less repetitive data collection, calculation and document search, so analysts can focus on investigation and judgement.
-- **Analytical consistency:** the same screening rules, investigation questions and evidence-assessment steps are applied to every company.
-- **Evidence traceability:** every figure and every authorized explanation links back to its SEC filing source, so reviewers can inspect the basis of each finding.
-- **AI risk management:** deterministic calculations, evidence authorization, explicit "evidence insufficient" statuses and template-based reports limit unsupported explanations.
-- **Human accountability:** analysts review the evidence, resolve open questions and approve the findings.
-
-These benefits follow from the system design. They have **not** been measured. Business efficiency (analyst time, productivity, ROI) has not yet been quantitatively evaluated.
-
-## 2. Target Users & Application Scope
-
-**Intended users**
-- Credit analysts performing preliminary financial due diligence
-- Equity analysts conducting initial financial investigations
-- Financial due diligence and review teams
-- Junior analysts who benefit from a structured investigation path
-
-**Scope.** FINAI supports first-pass financial screening and evidence-based investigation of US public companies' annual 10-K filings, comparing the two most recent fiscal years.
-
-It does **not** replace full financial due diligence, credit approval, investment decisions, accounting judgement or professional review.
-
-## 3. Product Demo & Financial Investigation Example
+## 3. Product Walkthrough
 
 **Live demo:** https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
 
-| Mode | Access | What you can do |
+**First visit? (about five minutes, no sign-in, no model calls)**
+1. In the selector at the top, choose **MDLZ**.
+2. **Overview:** see which of the 13 signals were flagged.
+3. **Investigation:** compare the operating margin question (answered) with the operating income question (partially answered).
+4. Open the **Evidence Decision Trace** tab to see why.
+
+| Step | Page | What the user accomplishes |
 | --- | --- | --- |
-| **Cached Demo** | Public | Browse saved analyses. The selector lists MSFT, NVDA, MDLZ and the original held-out results for SHW and VZ; development and re-run results (UNP, ORCL, SHW, VZ) appear when **Archived** is ticked. No model calls are made. |
-| **Live Analysis** | Shared password | Start a new analysis for a ticker, with spending limits. Past Live runs are viewable by everyone, without operator names. |
+| 1 | **Overview** | Sees the filing, key figures and which signals were flagged and why |
+| 2 | **Investigation** | Examines each question's figures, evidence, candidate passages and gaps |
+| 3 | **Review Center** | Approves, rejects or requests further investigation, question by question |
+| 4 | **Reports** | Compares the AI result with the human decision and downloads Markdown, JSON or a review package |
 
-The app scales to zero when idle, so the first request after a quiet period can take up to about a minute while a container starts.
-
-### User journey
-
-| Step | Page | Purpose |
+| Mode | Access | Use |
 | --- | --- | --- |
-| 1 | **Overview** | Filing, key figures and the 13 screening signals, showing which were flagged and why. |
-| 2 | **Investigation** | For each question: triggering signal, verified figures, authorized evidence, candidate passages and recorded gaps. The **Evidence Decision Trace** tab shows each retrieval, LLM and Python stage from saved execution records. |
-| 3 | **Review Center** | Analyst decision per question (Approve, Reject, Further Investigation Required), notes, report approval gate and audit trail. |
-| 4 | **Reports** | AI result and human approval side by side, with Markdown, JSON and review-package downloads. |
+| **Cached Demo** | Public | Saved analyses of real filings; no model calls |
+| **Live Analysis** | Shared password | A new analysis for a ticker, within spending limits |
 
-#### Evidence Decision Trace: how one answer was reached
+The app scales to zero when idle, so the first visit can take up to about a minute.
+
+<details>
+<summary>Which saved analyses are listed, and other demo details</summary>
+
+- The live demo (V1.0.2) lists all nine saved results: MSFT, NVDA, MDLZ, UNP, ORCL, and two versions each of the held-out companies SHW and VZ.
+- The repository version (V1.0.3) lists MSFT, NVDA, MDLZ and the original held-out results by default; the other four appear when **Archived** is ticked.
+- Past Live runs are viewable by everyone, without operator names.
+
+</details>
+
+### Evidence Decision Trace: how one answer was reached
 
 <p align="center">
   <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/03-trace-MDLZ-Q_OPI_001-annotated.png" alt="Evidence Decision Trace for MDLZ operating income" width="760">
 </p>
 
-① Six stages, read from saved execution records; no reason is inferred or generated. ② The initial LLM assessment (MINI) rates the evidence as partial. ③ Python routing escalates to a second review because a proposed source's accounting basis is unknown. ④ The second LLM review (SOL) finds that most passages state the decline but do not explain it. ⑤ Python authorization checks the remaining passage's scope. ⑥ Final decision: R2 partial. ⑦ Every passage, stage by stage.
+Each retrieval, model and Python stage is read from saved execution records; no reason is generated afterwards.
 
-#### Other pages (click to enlarge)
+<details>
+<summary>What the numbered areas show</summary>
+
+① Six stages from saved records. ② The initial assessment (MINI) rates the evidence as partial. ③ Python routing escalates because a proposed source's accounting basis is unknown. ④ The second review (SOL) finds that most passages do not explain the decline. ⑤ Python authorisation checks the remaining passage's scope. ⑥ Final decision: R2 partial. ⑦ Every passage, stage by stage.
+
+</details>
 
 <table>
   <tr>
@@ -132,60 +169,99 @@ The app scales to zero when idle, so the first request after a quiet period can 
     <td><a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/10-review-center-approved-annotated.png"><img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/10-review-center-approved-annotated.png" alt="Review Center page" width="260"></a></td>
     <td><a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/11-reports-approved-annotated.png"><img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/11-reports-approved-annotated.png" alt="Reports page" width="260"></a></td>
   </tr>
-  <tr valign="top">
-    <td><sub>MDLZ: 4 of 13 signals flagged.<br>① Key figures, each linked to its iXBRL fact<br>② Run status, model cost and AI answer status<br>③ All 13 signals with rule, observed value and result</sub></td>
-    <td><sub>ORCL demo after approval.<br>① One decision per question<br>② AI result shown read-only<br>③ Decision form; Reject needs a note<br>④ Report approval gate<br>⑤ Tamper-evident audit trail</sub></td>
-    <td><sub>ORCL demo after approval.<br>① AI analysis result<br>② Human approval<br>③ Markdown, JSON and review-package downloads<br>④ Every saved run, incl. original held-out results</sub></td>
-  </tr>
 </table>
 
-<sub>Outline colours: <b>blue</b> deterministic · <b>orange</b> retrieval / LLM · <b>grey dashed</b> information gap · <b>green</b> human. Captured 2026-12-11 from the FINAI-branded UI (app V1.0.3) running locally on the Cached Demo; no model calls. Outlines and labels were added in the screenshot browser and are not part of the app. "Analyst A" is a self-entered test reviewer. Unannotated versions are in the <a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/">same folder</a>.</sub>
+<details>
+<summary>Screenshot legends and capture notes</summary>
 
-### Example: Mondelez International (MDLZ), FY2024 → FY2025
+- **Overview** (MDLZ, 4 of 13 signals flagged): ① key figures, each linked to its iXBRL fact ② run status, model cost and answer status ③ all 13 signals with rule, value and result.
+- **Review Center** (ORCL after approval): ① one decision per question ② AI result, read-only ③ decision form; Reject needs a note ④ report approval gate ⑤ tamper-evident audit trail.
+- **Reports** (ORCL after approval): ① AI result ② human approval ③ downloads ④ every saved run, including original held-out results.
+- Outline colours: **blue** deterministic, **orange** retrieval or model, **grey dashed** information gap, **green** human.
+- Captured 2026-12-11 from V1.0.3 running locally on the Cached Demo, with no model calls. Outlines and labels were added in the screenshot browser and are not part of the app. "Analyst A" is a test reviewer. Unannotated versions are in the [same folder](docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/).
 
-The example comes from cached development run `MDLZ-da2f8ed9`, question `Q_OPI_001`. The recorded result is shown unchanged.
-
-| Stage | Result |
-| --- | --- |
-| **1. Signal detected** | *Revenue–profit divergence*: revenue rose 5.8% (USD 36,441M → 38,537M) while operating income and net income fell. |
-| **2. Verified figures** | Operating income fell from USD 6,345M to USD 3,548M, a change of **USD −2,797M (−44.1%)**. Operating margin fell from 17.4% to 9.2%. Each value links to its iXBRL fact in the 10-K. |
-| **3. Investigation question** | "How did management explain the change in operating income during the period?" Requirements: R1 verify both figures; R2 identify management's explanation of the *consolidated* change, separating segment-only drivers. |
-| **4. Disclosure retrieved** | 17 passages retrieved, including the MD&A section *Consolidated Results of Operations*. |
-| **5. Authorization result** | R1 **supported**. R2 **partial**: one passage authorized, stating that currency-related items *increased* operating income by USD 94M. The initial LLM assessment rated two other MD&A passages as supporting. Python routing escalated the question to a second LLM review (SOL), which found that they state the decline but do not explain it. |
-| **6. Remaining gap** | The USD 94M is an **offsetting factor**, a positive contribution against the decline. It is not an explanation of the decline. The authorized evidence does not establish the primary drivers of the USD 2,797M decrease. |
-| **7. Analyst review** | Three further MD&A passages about the decline (for example input-cost and mark-to-market effects) are shown as *candidate evidence, not authorized*, with each stage's judgement in the Evidence Decision Trace. The analyst decides whether they support a conclusion. |
-
-**Why "Partially answered" and not a complete answer.** The candidate passages discuss the decline, but the second review did not accept them as management's explanation of the consolidated change, so they were not passed to authorization. FINAI therefore does not use them to write a complete-sounding explanation. It reports the verified figures, the one authorized fact, and the explicit gap. The analyst sees exactly what is supported and what remains open.
+</details>
 
 ## 4. Core Capabilities
 
 | Capability | Description | Processing |
 | --- | --- | --- |
-| Financial data ingestion | SEC EDGAR 10-K filings and XBRL company facts, with fiscal-period metadata | Deterministic |
-| Financial screening | 13 signals on profitability, revenue–profit divergence, cash conversion, working capital, liquidity and interest coverage. Each is *flagged*, *not flagged* or *not computable* | Deterministic |
-| Question selection | Flagged signals map to questions from a fixed question bank | Deterministic |
+| Data ingestion | SEC EDGAR 10-K filings and XBRL company facts | Deterministic |
+| Financial screening | 13 signals; each is *flagged*, *not flagged* or *not computable* | Deterministic |
+| Question selection | Flagged signals map to a fixed question bank | Deterministic |
 | Evidence retrieval | Embedding-based ranking of filing passages | Retrieval |
-| Evidence assessment | Per-requirement judgement: *supported*, *partial* or *unsupported* | LLM |
-| Evidence authorization | Citation-ID, financial-scope, accounting-basis and metric checks before a passage enters the report | Deterministic checks on LLM output |
-| Final answer and report | When an explanation is authorized, the LLM writes short claims from the authorized evidence only; citation IDs are checked. The direct answer and report are then assembled with fixed templates from the verified figures and these claims | LLM within limits, then deterministic |
-| Human review | Per-question decisions, notes, report approval gate and audit trail | Human |
-| Controlled Live analysis | Password-gated runs with spending limits and one run at a time | Operational control |
+| Evidence assessment | *Supported*, *partial* or *unsupported*, per requirement | Model |
+| Evidence authorisation | Citation, financial-scope, accounting-basis and metric checks | Python checks on model output |
+| Answer and report | Short claims from authorised evidence; fixed templates assemble the rest | Model within limits, then deterministic |
+| Human review | Decisions, notes, approval gate, audit trail | Human |
+| Live analysis controls | Password, spending limits, one run at a time | Operational |
 
-**The 13 screening signals.** Each is calculated by Python from verified figures for the target and prior fiscal years:
+<details>
+<summary><b>The 13 screening signals and thresholds</b></summary>
 
-- **Profitability:** operating margin deterioration (≤ −2.0 pp); net margin deterioration (≤ −2.0 pp); revenue–profit divergence (revenue up while operating income or net income falls).
-- **Cash flow:** weak cash conversion (OCF / net income < 0.80x); cash conversion deterioration (≤ −0.25x); income–cash flow divergence (net income up while OCF falls).
+- **Profitability and earnings quality:** operating margin deterioration (≤ −2.0 pp); net margin deterioration (≤ −2.0 pp); revenue–profit divergence (revenue up while operating or net income falls).
+- **Cash flow:** weak cash conversion (operating cash flow / net income < 0.80x); cash conversion deterioration (≤ −0.25x); income–cash flow divergence (net income up while operating cash flow falls).
 - **Working capital:** receivables outgrow revenue (growth gap ≥ 10 pp); inventory outgrows revenue (growth gap ≥ 10 pp).
 - **Liquidity:** low current ratio (< 1.00x); current ratio deterioration (≤ −0.15x).
-- **Debt service:** low interest coverage (< 3.00x); interest coverage deterioration (≤ −25% relative); cash flow to debt deterioration (≤ −20% relative).
+- **Debt servicing:** low interest coverage (< 3.00x); interest coverage deterioration (≤ −25% relative); cash flow to debt deterioration (≤ −20% relative).
 
-The thresholds are fixed MVP screening rules, not industry benchmarks. Formulas, the 15 investigation questions and the signal-to-question mapping are in [Signals and questions](docs/signals-and-questions.md).
+</details>
 
-## 5. System Architecture
+The thresholds are fixed MVP screening rules, not industry benchmarks. Formulas, questions and mappings: [Signals and questions](docs/signals-and-questions.md).
 
-The analysis engine is a LangGraph application with two graphs: a **Company Graph** that runs once per company, and a **Question Subgraph** that runs once for each selected question, one question at a time. Blue nodes are deterministic Python, orange nodes call a model, green is human.
+## 5. Key Design Decisions
 
-### 5.1 Company Graph
+| Decision | Why | Requirement or risk addressed |
+| --- | --- | --- |
+| **Deterministic financial calculations** | Figures and ratios are computed in Python from reported XBRL values, never by a model | Reproducibility; numerical hallucination |
+| **Signal-driven investigation** | Only flagged signals become questions; with none flagged, there are no model calls | Analyst attention; model cost |
+| **LangGraph orchestration** | Company and question work run as separate graphs with explicit state, so conditional paths are recorded | Auditability of the process |
+| **Retrieval-augmented generation** | The model judges passages from this filing, not general knowledge | Grounding in the primary source |
+| **Requirement-level assessment** | "The number is right" (R1) is judged separately from "management gave the reason" (R2) | A verified figure must not imply a known cause |
+| **Conditional second-model review** | A stronger model is used only when rules flag an uncertain or conflicting basis | Cost against reliability on risky cases |
+| **Accounting-scope validation** | Rules can withdraw evidence that refers to another scope, basis or metric | Segment or adjusted figures presented as consolidated |
+| **Evidence authorisation** | Python checks run before any passage can support a claim | Unsupported or mis-cited findings |
+| **Constrained generation** | The model writes only from authorised evidence and its citation IDs are checked | Unsupported narrative |
+| **Human-in-the-loop review** | A report is approved only after a decision on every question | Professional accountability |
+
+"Evidence insufficient" and "Partially answered" are valid results, not errors. FINAI supports decisions; it does not act as an autonomous analyst.
+
+## 6. System Architecture
+
+```mermaid
+flowchart TB
+    SEC[(SEC EDGAR<br/>10-K + XBRL)] --> VAL[Financial validation]
+    VAL --> SCR[Rule-based screening<br/>13 signals]
+    SCR --> Q[Investigation questions]
+    Q --> RET[Evidence retrieval]
+    RET --> LLM[LLM assessment<br/>MINI]
+    LLM -->|risk flagged| SOL[Second review<br/>SOL]
+    LLM -->|no risk| AUTH[Evidence authorisation]
+    SOL --> AUTH
+    AUTH --> OUT[Findings and<br/>information gaps]
+    OUT --> HR([Human review<br/>and approval])
+
+    classDef det fill:#E8F1FB,stroke:#0B5CAD,color:#0B2545
+    classDef ai fill:#FFF4E0,stroke:#B26B00,color:#4A2C00
+    classDef human fill:#E7F6EC,stroke:#1E7B3A,color:#0F3D1D
+    classDef store fill:#F3F4F6,stroke:#5F6B7A,color:#1F2937
+    class VAL,SCR,Q,AUTH,OUT det
+    class RET,LLM,SOL ai
+    class HR human
+    class SEC store
+```
+
+Blue is deterministic Python, orange calls a model, green is human. Questions that only need figures (current assets and liabilities composition, the cash-flow reconciliation) skip some of these steps.
+
+| Term | Meaning |
+| --- | --- |
+| **MINI** | `gpt-5.4-mini`: the first assessment of each passage against each requirement |
+| **SOL** | `gpt-6.2-sol`: the second review, run only when routing flags a risk |
+| **R1 / R2 / R3** | Requirements of a question: R1 verify the figures; R2 find management's explanation; R3 (debt) reconcile the change |
+| **Evidence authorisation** | Python checks that decide which passages may support a written claim. They can restrict evidence, not add it |
+
+<details>
+<summary><b>Detailed diagram: Company Graph</b> (runs once per company)</summary>
 
 ```mermaid
 flowchart TB
@@ -193,7 +269,7 @@ flowchart TB
     VAL --> SCR[signal_screening<br/>13 signals]
     SCR --> SEL(question_selection)
     SEL -->|questions selected| IDX[document_index_preparation<br/>passages + embeddings]
-    SEL -->|no signal flagged:<br/>no model calls| REP[report_composer]
+    SEL -->|no questions:<br/>no model calls| REP[report_composer]
     IDX --> QS[[Question Subgraph]]
     QS --> COL(result_collection)
     COL -->|next question| QS
@@ -203,17 +279,19 @@ flowchart TB
     classDef det fill:#E8F1FB,stroke:#0B5CAD,color:#0B2545
     classDef ai fill:#FFF4E0,stroke:#B26B00,color:#4A2C00
     classDef human fill:#E7F6EC,stroke:#1E7B3A,color:#0F3D1D
-    classDef store fill:#F3F4F6,stroke:#5F6B7A,color:#1F2937
     class ACQ,VAL,SCR,SEL,COL,REP det
     class IDX,QS ai
     class HR human
 ```
 
-### 5.2 Question Subgraph
+</details>
+
+<details>
+<summary><b>Detailed diagram: Question Subgraph</b> (runs once per question, one at a time)</summary>
 
 ```mermaid
 flowchart TB
-    R1[r1<br/>verify figures] --> RET[retrieval<br/>top 15 passages]
+    R1[r1<br/>verify figures] --> RET[retrieval<br/>top 15 passages<br/>+ causal follow-ons]
     RET --> SET(review_setup)
     SET -->|figure-only questions| REG
     SET --> MINI[mini<br/>LLM assessment]
@@ -221,24 +299,25 @@ flowchart TB
     MINI -->|no risk| AUTH
     SOL --> AUTH[authorization<br/>Python checks]
     AUTH --> REG[registry<br/>status + gaps]
-    REG --> GATE(explanation<br/>authorized?)
-    GATE -->|yes| FIN[final_answer<br/>LLM writes claims from<br/>authorized evidence only]
+    REG --> GATE(explanation<br/>authorised?)
+    GATE -->|yes| FIN[final_answer<br/>LLM writes claims from<br/>authorised evidence only]
     GATE -->|no| RES[question_result]
     FIN --> RES
 
     classDef det fill:#E8F1FB,stroke:#0B5CAD,color:#0B2545
     classDef ai fill:#FFF4E0,stroke:#B26B00,color:#4A2C00
-    classDef human fill:#E7F6EC,stroke:#1E7B3A,color:#0F3D1D
-    classDef store fill:#F3F4F6,stroke:#5F6B7A,color:#1F2937
     class R1,SET,AUTH,REG,GATE,RES det
     class RET,MINI,SOL,FIN ai
 ```
 
-- **When the second review runs.** `sol` runs only when Python routing flags a risk: a proposed source whose accounting basis conflicts with, or is unknown for, the question's metric, or a detected semantic risk. Otherwise the question goes straight from `mini` to `authorization`.
-- **What is simplified.** `registry` stands for three nodes (`r2_registry`, `r3`, `registry_finalize`). One cash-flow question takes a reconciliation path without retrieval, and an evaluation error skips to `registry`. These are not drawn.
-- Every node the question passes through is recorded, and the Investigation page shows it as the **Evidence Decision Trace**.
+- `sol` runs when a proposed source's accounting basis conflicts with, or is unknown for, the question's metric, or a semantic risk is detected.
+- Retrieval takes the top 15 passages. If one ends with a causal lead-in such as "due to the following:", up to three passages after it are added.
+- `registry` stands for `r2_registry`, `r3` and `registry_finalize`. The cash-flow reconciliation path and the evaluation-error path are not drawn.
 
-### 5.3 Data flow
+</details>
+
+<details>
+<summary><b>Detailed diagram: data flow</b></summary>
 
 ```mermaid
 flowchart TB
@@ -250,7 +329,7 @@ flowchart TB
     subgraph ENG["Analysis engine (version-frozen)"]
         FIG[Verified figures<br/>+ 13 signals]
         PAS[Passages<br/>with evidence IDs]
-        EV[Authorized evidence<br/>+ information gaps]
+        EV[Authorised evidence<br/>+ information gaps]
         OUT[Question results<br/>+ report]
     end
 
@@ -291,90 +370,98 @@ flowchart TB
     class XBRL,TENK,RUNS,REV,BUD,AUD,DEMO store
 ```
 
-- **What is sent to OpenAI:** filing passages, the question and the verified figures as context. Reviewer names, review decisions and passwords are not sent.
-- **Figures never come from the model.** They are calculated in Python from XBRL values; the model receives them only as context.
-- **Two sources for the Workbench:** Cached Demo results ship inside the image and are read-only. Live runs write to `/data/runs`, and the Workbench reads both the same way.
-- **Separation of engine and application.** The engine is version-frozen and fingerprint-checked in CI. The Workbench displays results, records reviews and starts Live runs, but it does not change calculations or authorization decisions.
+- Sent to OpenAI: filing passages, the question and the verified figures as context. Reviewer names, review decisions and passwords are not sent.
+- Figures are calculated in Python; the model receives them only as context.
+- The Workbench displays results, records reviews and starts Live runs. It does not change calculations or authorisation decisions.
 
-Component paths, runtime versions and design history: [docs/architecture.md](docs/architecture.md).
+</details>
 
-## 6. Key Design Decisions
+Component paths, versions and design history: [docs/architecture.md](docs/architecture.md).
 
-| Decision | Why | Business requirement or risk addressed |
+## 7. Evaluation & Key Findings
+
+### Key findings
+
+- **Performed well:** reported financial values. Every retrieved value was correct, and development claims were supported by their citations.
+- **Failed:** generalisation of narrative answers. On two held-out companies none of four questions received a valid answer, and one explanation was authorised wrongly (an accounting-basis mismatch).
+- **What it revealed:** the risk lies in matching evidence to the right scope, basis and metric, and in how strictly the model judges evidence, rather than in the numbers.
+- **Changed afterwards:** an accounting-basis veto and a financial-metric veto were added. A re-run on VZ recorded 0 wrong authorisations.
+- **Not validated:** that re-run is a regression case, not a new held-out result, and does not show that the fixes generalise. The deployed engine has not been re-scored, and business impact has not been measured.
+
+### Historical evaluation
+
+Five companies, one run each, scored by one reviewer (AI-assisted, human-approved 2026-12-09, not independently reviewed). Development companies: MDLZ, UNP, ORCL. Held-out: SHW, VZ.
+
+| Financial data | Result |
+| --- | --- |
+| Retrieved value accuracy | **54/54 (100%)** |
+| Retrieval coverage | **54/58 (93.1%)**; the 4 missing values are SHW revenue and net income for two periods |
+| Wrong values | 0 |
+
+| Narrative evidence | Development | Held-out |
 | --- | --- | --- |
-| **Deterministic financial calculations** | All derived financial metrics are calculated deterministically in Python from reported XBRL values, never by the LLM. | Reproducibility; numerical hallucination |
-| **Signal-driven question selection** | Only flagged signals become questions, which keeps the investigation focused. A company with no flagged signals needs no model calls; the ORCL cloud run made 0. | Investigation scope; model cost |
-| **LangGraph orchestration** | Company-level and question-level work run as separate graphs with explicit state, so each stage can be traced ([Evidence Decision Trace](docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/03-trace-MDLZ-Q_OPI_001-annotated.png)). | Auditability of the process |
-| **Retrieval-augmented generation** | The model judges only passages retrieved from the filing itself, not general knowledge. | Grounding in primary sources |
-| **Requirement-level evidence judgement** | Verifying the figures (R1) is kept separate from finding management's explanation (R2). | Distinguishing "the number is right" from "the reason is known" |
-| **Evidence authorization** | Python checks run on the model's output before a passage can enter the report. | Unsupported or mis-cited findings |
-| **Accounting-scope alignment** | Rule-based checks can withdraw an authorization when a passage refers to a different scope, accounting basis or metric (for example, net income including vs. excluding noncontrolling interests). | Misattribution across consolidated, segment and other scopes |
-| **Constrained answers, template-based reports** | The model writes explanation sentences only from authorized evidence, and their citation IDs are checked. Answers and reports are assembled with fixed templates; claims without a traceable source are withheld from the report. | Unsupported narrative |
-| **Explicit evidence insufficiency** | "Evidence insufficient" and "Partially answered" are valid results, not errors. | Forced or overconfident conclusions |
-| **Human-in-the-loop review** | Reports are approved only after an analyst records a decision on every question. | Professional accountability |
-
-FINAI is a decision-support tool. It does not act as an autonomous financial analyst.
-
-## 7. Evaluation & Validation
-
-### 7.1 Financial data quality (historical evaluation)
-
-Five companies, each run once, scored by one human reviewer (human-approved 2026-12-09, not independently reviewed). Runtimes `da2f8ed9` (development) and `bb9bd377` (held-out official).
-
-| Measure | Result | Meaning |
-| --- | --- | --- |
-| Retrieved value accuracy | **54/54 (100%)** | Of the values the system retrieved, how many were correct |
-| Retrieval coverage | **54/58 (93.1%)** | Of the values the evaluation expected, how many were retrieved. The 4 missing values are SHW revenue and net income for two periods |
-| Wrong values | 0 | |
-
-### 7.2 Narrative evidence quality (historical evaluation)
-
-| Measure | Development (MDLZ, UNP, ORCL) | Held-out (SHW, VZ) |
-| --- | --- | --- |
-| Narrative answer coverage (full + partial) | **5/5** (3 full) | **0/4** |
-| Wrongly authorized explanations | 0 | **1** (accounting-basis mismatch) |
+| Answer coverage (full + partial) | **5/5** (3 full) | **0/4** |
+| Wrongly authorised explanations | 0 | **1** |
+| Missed authorisations | 0 | 1 |
 | Citation validity | 7/7 | — |
 | Atomic claims supported by the source | 29/29 | — |
 
-- The held-out results are kept as originally scored.
-- The accounting-basis error was fixed afterwards. A re-run on VZ after the fix recorded 0 wrong authorizations, but that re-run is a regression case, not a new held-out result.
-- The currently deployed engine (`382dd147`) has not been re-scored end to end on this benchmark. Its changes from the evaluated runtimes were checked offline by replaying 138 saved historical records, with 0 changed results (developer-run check).
+### Which engine version was measured
 
-### 7.3 Software and deployment quality (current release, V1.0.2)
+| Stage | Engine version | Status |
+| --- | --- | --- |
+| Original held-out evaluation | `bb9bd377` | Official result, kept as scored |
+| Development evaluation | `da2f8ed9` for MDLZ; UNP and ORCL outputs reused from `1c7a5f6b` | The two versions differ only in the metric veto |
+| Post-fix regression | `1c7a5f6b` (VZ) | Regression only |
+| Deployed engine | `382dd147` | Not re-scored. Changes were checked offline by replaying 138 saved records with 0 changed results (developer-run) |
+| Business impact | — | Not evaluated |
+
+### Software and deployment checks
+
+These show that the software behaves as specified. They are **not** evidence of AI accuracy.
+
+<details>
+<summary><b>Release checks (V1.0.2), including 533 offline tests passed</b></summary>
 
 | Check | Result |
 | --- | --- |
-| Offline test suite (engine + workbench) | **533 passed** |
-| GitHub Actions | `CI`, `Workbench CI` (Linux + Windows), `Docker acceptance`, `Publish image to GHCR`: passing on the release commits |
-| Docker acceptance | Image built and checked in CI: health check, frozen runtime and demo pages, no secrets or development files in the image, data persists across container replacement |
-| Azure deployment acceptance | Health check, persisted data on Azure Files, password-gated Live, no operator names sent to the browser |
-| Live model runs on Azure | ORCL: 0 model calls, USD 0 (no questions triggered). MSFT: 10 model calls, **USD 0.0106**, report produced |
+| Offline test suite (engine + workbench) | **533 passed** (also on the V1.0.3 repository state) |
+| GitHub Actions | `CI`, `Workbench CI` (Linux + Windows), `Docker acceptance`, `Publish image to GHCR` passed on the release commits |
+| Docker acceptance | Health check, frozen runtime and demo pages; no secrets or development files in the image; data persists across container replacement |
+| Azure acceptance | Health check, persisted data on Azure Files, password-gated Live, no operator names sent to the browser |
+| Live model runs on Azure | ORCL: 0 model calls, USD 0 (no questions triggered). MSFT: 10 model calls, USD 0.0106, report produced |
 | Log review | No API keys, password hashes or stack traces found in container logs for these runs |
 
-Passing software tests shows that the code behaves as specified. It does not establish financial analysis accuracy.
-
-### 7.4 Business impact evaluation
-
-**Not yet evaluated:** analyst time savings, investigation productivity, manual workload reduction, business ROI. These are future evaluation opportunities, not achieved outcomes.
+</details>
 
 Sources: [Scorecard](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [Methodology](docs/S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) · [benchmark.json](docs/S3-simplified-mvp/mvp-v1-deliverables/04-benchmark.json) · [V1.0.2 acceptance](deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
 
 ## 8. Responsible AI & Governance
 
-| Area | Implementation | Limitation |
+| Risk area | Control | Material limitation |
 | --- | --- | --- |
-| **Evidence traceability** | Figures link to iXBRL facts; authorized explanations quote saved 10-K passages with a source link. | Links depend on SEC document availability. |
-| **Citation checks** | Python verifies that every cited evidence ID exists among the retrieved passages. | This is an existence check. Whether a passage semantically supports a claim is judged by the LLM, and in evaluation by a human scorer. |
-| **Accounting-scope alignment** | Deterministic veto rules for specific cases: financial-scope definitions, net-income basis and causal lead-ins naming a different metric. They can only withdraw an authorization, never add one. | They cover known patterns, not every scope mismatch. The LLM's classifications are not themselves deterministic. |
-| **Uncertainty and gaps** | Answer statuses, "Missing or not confirmed" sections, and unauthorized candidates labelled as such. | — |
-| **Human review** | Per-question decisions, mandatory notes for rejections, and a report approval gate tied to the exact saved report. | Reviewer names are self-entered, not verified identities. |
-| **Access control** | Live analysis is off by default; starting a run requires a shared password, stored as a salted PBKDF2 hash in Azure Container Apps secrets. | A shared password does not identify individual users. There is no SSO or RBAC. |
-| **Model spending limits** | USD 0.20 per run, USD 1 per day and USD 5 per month; one run at a time; duplicate-request window; timeout. Monthly Azure budget alert. | Costs come from the internal ledger and are estimates, not the provider's bill. |
-| **Audit trail** | Append-only JSONL with a SHA-256 hash chain plus an anchor in SQLite. It is tamper-evident: edits, insertions and truncation are detected on verification. Operator names stay server-side. | Not immutable storage. Someone with write access to both files could rebuild a consistent chain. |
-| **Data persistence** | Runs, reviews, ledger and audit trail are stored on an Azure Files share mounted at `/data`. | Locally redundant storage in one region; no separate backup is configured. |
-| **Untrusted filing text** | Filing text is passed to the model as evidence data, and model output is checked before use. | Prompt-injection resistance has not been adversarially tested. |
+| Financial data reliability | Values from XBRL, calculations in Python | Non-standard XBRL concepts can leave values unavailable |
+| Evidence traceability | Figures link to iXBRL facts; explanations quote the filing | Links depend on SEC availability |
+| Accounting-scope alignment | Rules can withdraw evidence with a different scope, basis or metric | Known patterns only; model classifications are not deterministic |
+| Unsupported inference | Authorised evidence only; gaps stated | A model still judges whether a passage supports a claim |
+| Citation validation | Every cited ID must exist among retrieved passages | An existence check, not a semantic one |
+| Human accountability | A decision on every question before approval | Reviewer names are self-entered, not verified |
+| Auditability | Hash-chained, tamper-evident audit trail | Not immutable storage |
+| Cost and access | Spending limits; Live off by default and password-protected | A shared password does not identify users; no SSO or RBAC |
 
-FINAI makes no claim of regulatory compliance, security certification or production readiness. More: [docs/governance.md](docs/governance.md).
+Prompt-injection resistance against hostile filing text has not been adversarially tested. FINAI makes no claim of regulatory compliance, security certification or production readiness.
+
+<details>
+<summary>Implementation details</summary>
+
+- **Access:** a shared password stored as a salted PBKDF2 hash in Azure Container Apps secrets.
+- **Spending limits:** USD 0.20 per run, USD 1 per day, USD 5 per month; one run at a time; duplicate-request window; timeout; monthly Azure budget alert. Costs are internal ledger estimates, not the provider's bill.
+- **Audit trail:** append-only JSONL with a SHA-256 hash chain and an anchor in SQLite. Edits, insertions and truncation are detected on verification; someone with write access to both files could rebuild a consistent chain. Operator names stay server-side.
+- **Storage:** an Azure Files share mounted at `/data`, locally redundant in one region, with no separate backup.
+
+</details>
+
+More: [docs/governance.md](docs/governance.md).
 
 ## 9. Technology Stack & Cloud Deployment
 
@@ -382,12 +469,20 @@ FINAI makes no claim of regulatory compliance, security certification or product
 | --- | --- |
 | Language | Python 3.13 (application and container); the engine also runs on 3.11 |
 | Orchestration | LangGraph 1.2, LangChain Core |
-| Models (OpenAI API) | `gpt-5.4-mini` for evidence assessment, with conditional review by `gpt-6.2-sol`; `text-embedding-3-small` for retrieval |
+| Models (OpenAI API) | `gpt-5.4-mini`, conditional review by `gpt-6.2-sol`, `text-embedding-3-small` for retrieval |
 | Data | SEC EDGAR filings and XBRL company facts |
 | Application | Streamlit 1.45, Altair |
-| Storage | SQLite (reviews, spending ledger), JSON run artifacts, JSONL audit trail |
+| Storage | SQLite, JSON run artifacts, JSONL audit trail |
 | Quality | pytest, Playwright, Ruff, GitHub Actions |
 | Cloud | Docker, GitHub Container Registry, Azure Container Apps, Azure Files, Log Analytics |
+
+Deployed on Azure Container Apps (Japan East), scaling between 0 and 1 replica.
+
+- **Automated:** continuous integration, Docker acceptance and image publishing to GHCR.
+- **Manual:** the Azure deployment, run from the scripts in [`deploy/azure/`](deploy/azure/) with secrets entered through hidden prompts. This is not fully automated CI/CD.
+
+<details>
+<summary>Deployment diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -408,9 +503,9 @@ flowchart LR
     USER[Analyst browser] -->|HTTPS| ACA
 ```
 
-- **Automated:** continuous integration, Docker acceptance and image publishing to GHCR.
-- **Manual:** the Azure deployment. An operator runs the scripts in [`deploy/azure/`](deploy/azure/) and enters secrets through hidden prompts, so secrets never appear in code, images or logs. This is not fully automated CI/CD.
-- Health probes use Streamlit's health endpoint. The container runs as a non-root user.
+The container runs as a non-root user and health probes use Streamlit's health endpoint.
+
+</details>
 
 Deployment documentation: [Docker](deploy/DOCKER.zh-TW.md) · [Azure plan](deploy/azure/AZURE-PLAN.zh-TW.md) · [Deployment records](docs/README.md#deployment-and-operations).
 
@@ -449,30 +544,26 @@ docker run -p 8501:8501 -v s3data:/data finai-workbench
 
 **Current limitations**
 - Small evaluation: 5 companies, one run each, one reviewer. Held-out narrative coverage was 0/4.
-- Only US 10-K filers. Some values are unavailable when companies use non-standard XBRL concepts.
+- US 10-K filers only. Some values are unavailable when companies use non-standard XBRL concepts.
 - Management explanations may quote non-GAAP figures. FINAI quotes them but does not label them.
-- Shared-password access, self-entered reviewer names, and an audit trail that is tamper-evident but not immutable.
-- Azure deployment needs manual steps.
+- Shared-password access, self-entered reviewer names, a tamper-evident but not immutable audit trail, and manual Azure deployment.
 
-**Planned work (V1.1 backlog)**
-- Expand financial data retrieval coverage, including alternative XBRL concepts for interest expense.
-- Improve management-disclosure retrieval, keeping product-level passages out of consolidated answers.
-- Support export of approved reports (PDF).
+**Next priorities** (proposed)
+1. A larger held-out evaluation with independent review.
+2. Better retrieval and evidence assessment for consolidated questions.
+3. More reliable accounting-scope validation.
+4. Measuring business impact: investigation time and analyst workload.
 
-**Proposed future opportunities**
-- Strengthen accounting-scope validation beyond the current rule set.
-- Expand held-out financial evaluation and regression testing.
-- Benchmark analyst efficiency and investigation time savings.
-- Extend access control (individual accounts) and audit storage.
-- **Guide Mode.** The analyst first states their own hypothesis about a flagged change. FINAI then looks for supporting, contradicting and alternative evidence, and compares the result with its own earlier assessment, which stays hidden until the analyst's hypothesis has been checked. The analyst decides what to adopt.
-- **Human-supplied evidence.** A reviewer adds a filing passage the engine did not retrieve and asks for it to be validated by the same checks. The Investigation page already shows this as a disabled, planned tab.
-- **Reusable investigation directions.** Directions that proved useful in past investigations become candidates. A reviewer approves them before they are suggested in new cases, and each one is rechecked against the new filing.
+**Planned (V1.1 backlog):** more XBRL concepts for interest expense; keeping product-level passages out of consolidated answers; PDF export of approved reports.
 
-These three items are designed but not implemented; their scope and release are not yet decided. Details: [Guide Mode requirements](docs/requirements.md) · [Roadmap](docs/roadmap.md).
+**Designed but not implemented** (scope and release undecided):
+- **Guide Mode:** the analyst states a hypothesis first, and FINAI looks for supporting, contradicting and alternative evidence.
+- **Human-supplied evidence:** a reviewer adds a passage the engine missed, to be validated by the same checks.
+- **Reusable investigation directions:** approved directions are suggested in new cases and rechecked against the new filing.
 
-Detailed records: [Known limitations](docs/S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md) · [Bad-case log](docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md) · [Technical roadmap](docs/roadmap.md).
+Details: [Guide Mode requirements](docs/requirements.md) · [Roadmap](docs/roadmap.md) · [Known limitations](docs/S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md) · [Bad-case log](docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)
 
-## 12. Documentation
+## Documentation
 
 | Topic | Link |
 | --- | --- |
@@ -485,8 +576,8 @@ Detailed records: [Known limitations](docs/S3-simplified-mvp/mvp-v1-deliverables
 
 Most detailed records are written in Traditional Chinese.
 
-## 13. Disclaimer & License
+## Disclaimer & Licence
 
 **Disclaimer.** FINAI is a portfolio project for demonstration and research. It is not investment, credit, legal or accounting advice, and it is not a production compliance system. Outputs may be incomplete or wrong and must be checked against the original filings by a qualified analyst. SEC filings are public data, and company names are used only to identify the filings analysed.
 
-**License.** No open-source license has been granted for this repository. All rights reserved unless a license file is added.
+**Licence.** No open-source licence has been granted for this repository. All rights reserved unless a licence file is added.

@@ -22,7 +22,7 @@ This page lists FINAI's 13 financial screening signals and the investigation que
 | --- | --- | --- | --- | --- | --- |
 | 1 | `operating_margin_deterioration` | Profitability | Operating income / revenue, each year | Margin change ≤ −2.0 pp | `Q_OPM_001` |
 | 2 | `net_margin_deterioration` | Profitability | Net income / revenue, each year | Margin change ≤ −2.0 pp | `Q_NPM_001` |
-| 3 | `revenue_profit_divergence` | Earnings quality | Direction of revenue vs. operating income and net income | Revenue rises while operating income or net income falls | `Q_REV_001`, plus `Q_OPI_001` and/or `Q_NET_001` for whichever fell |
+| 3 | `revenue_profit_divergence` | Profitability | Direction of revenue vs. operating income and net income | Revenue rises while operating income or net income falls | `Q_REV_001`, plus `Q_OPI_001` and/or `Q_NET_001` for whichever fell |
 | 4 | `weak_cash_conversion` | Cash flow | Operating cash flow / net income, target year | Ratio < 0.80x | `Q_OCF_003` |
 | 5 | `cash_conversion_deterioration` | Cash flow | Operating cash flow / net income, each year | Ratio change ≤ −0.25x | `Q_NET_001`, `Q_OCF_001`, `Q_OCF_003` |
 | 6 | `income_cash_flow_divergence` | Cash flow | Direction of net income vs. operating cash flow | Net income rises while operating cash flow falls | `Q_NET_001`, `Q_OCF_001`, `Q_OCF_003` |

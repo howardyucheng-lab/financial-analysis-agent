@@ -2023,3 +2023,32 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Both READMEs: the Cached Demo row describes the default selector list and the "Archived" checkbox.
 - `docs/roadmap.md`: added a current status section and removed the outdated note that Agent and evidence retrieval were future work. The original plan below it is unchanged.
 - Checks: full offline suite 533 passed; links in the edited documents resolve. Met locally; not yet committed at the time of writing.
+
+### AI-328: README restructured as a portfolio page (2026-12-12)
+
+- As instructed (after commit `8cbc322`), rewrote `README.md` and `README.zh-TW.md` around the hiring-reviewer reading path: concise opening, highlights with a validation snapshot that states the failures, business value, one investigation example, walkthrough, capabilities, design decisions, one high-level architecture diagram, evaluation findings, governance, stack, getting started and limitations. Detailed diagrams, stage traces, legends and release checks moved into collapsible sections.
+- Example correction: in cached run `MDLZ-da2f8ed9` the driver passages p0349 and p0350 were retrieved; the second review did not accept them. The limitation shown is therefore evidence assessment, not retrieval. The statement that the MD&A does contain the drivers rests on the Project Developer's review of an earlier run (`ac22c780`). A fully answered case (`Q_OPM_001`) from the same cached run was added.
+- "17 passages vs top 15" is explained: top 15 plus 2 passages added after a causal lead-in (BC-58). MINI, SOL, R1–R3 and evidence authorisation are now defined.
+- Related edits: signal 3 area label changed from "Earnings quality" to "Profitability" in `docs/signals-and-questions.md`; removed the interview-slide wording from the chapter plan in `docs/roadmap.md`.
+- Result: default visible prose (rendered text, diagrams excluded) is about 30% shorter in English and 32% shorter in Chinese; total content is about 8–14% shorter. No code, evaluation record or deployment configuration was changed.
+- Checks: 39 local links and anchors per README resolve; `<details>` tags balanced; all 10 Mermaid diagrams render with mermaid@11 locally (GitHub rendering not yet checked); live health endpoint returned 200 after a 31.9 s cold start. Not committed or pushed, pending the Project Developer's review.
+
+### AI-329: V1.1 cross-company robustness review (2026-12-12)
+
+- As instructed, reviewed architecture and bad cases before any BC-59/60 implementation. New document: `docs/S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md`. No application or engine code, bad-case status, evaluation record or deployment changed; no paid model call; nothing committed or pushed.
+- Reproduced offline on saved filings (temporary copies and in-memory patches only). BC-59: the SHW title "STATEMENTS OF CONSOLIDATED INCOME" is not recognised, and `verified_revenue_fallback` compares amounts as strings ('23574300000.0' against '23574300000'); addressing both in the probe recovered revenue and net income and selected Q_AR_001 and Q_REV_001. BC-60: `CONSOLIDATED` in `s3_scope.py` does not match "consolidated operating revenues".
+- New finding, not yet in the bad-case log: SHW passage p0260 (Paint Stores Group sales) would be authorised as company-level if nominated as direct. Model nomination was not tested.
+- Recommendation: no LLM statement-mapping fallback in V1.1 unless a no-cost extraction evaluation on new companies shows material residual failures; concept reuse only through a reviewed, versioned registry that is re-validated per filing.
+- Limits: probes cover SHW and VZ; scope replay covers 41 saved decisions; no end-to-end narrative run; BC-01 to BC-23 were classified from their records, not retested.
+
+### AI-330: LLM-assisted statement identification assessed (2026-12-12)
+
+- Request: evaluate a conditional LLM fallback for primary-statement identification only, with concept mapping deferred; update the V1.1 review and roadmap; no code, paid calls, commit or push.
+- Read-only probe of public SEC pages for 10 saved filings: `FilingSummary.xml` statement classification plus concept overlap located all 30 primary statements without title matching or a model. It agreed with the current finder on the 27 it locates uniquely and resolved SHW income and KO's two ambiguous statements. Record: `docs/S3-simplified-mvp/experiments/statement-role-probe-2026-12-12/RESULTS.zh-TW.md`.
+- Recommendation: add the declared classification to the enhanced deterministic version; build the LLM fallback only if unresolved statements on unseen companies reach the proposed threshold.
+- Limits: none of the 10 companies is held out; no human-verified statement reference was built; KO's two selections are unverified.
+
+### AI-331: V1.1 documents committed and baseline sampling rule drafted (2026-12-12)
+
+- As instructed, corrected the README wording "0/4 answered" to "0/4 answered validly" (VZ net income produced an answer that was wrongly authorised), then committed the README rewrite, V1.1 review, probe record and roadmap locally on `deploy/docker-v1.0`. Not pushed.
+- Wrote `docs/S3-simplified-mvp/experiments/v1.1-baseline/SAMPLING-RULE.zh-TW.md` before drawing any company; status is pending the Project Developer's confirmation. No new company filing was read.
