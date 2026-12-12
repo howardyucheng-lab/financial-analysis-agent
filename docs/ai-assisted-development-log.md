@@ -2129,7 +2129,8 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Offline checks with a fake transport passed (60 calls, no repeat, gate stops before dispatch, scoring on a constructed example). `--run` refuses because 30 of 30 labels are blank. No paid call.
 - Not yet applied: deterministic hard controls and current-rule comparison (model-level scores only). Uncommitted.
 
-### AI-345: Development labels recorded as AI-drafted and human-reviewed (2026-12-13)
+### AI-345: Development labels recorded (2026-12-13)
 
-- The Project Developer supplied a Codex-drafted label file and accepted it unchanged after review (8 authorise, 22 reject). Recorded in `DEV-LABELS.csv` with that provenance; the draft is kept as `DEV-LABELS-AI-DRAFT.csv`.
-- Deviates from the approved human-first labelling. Whether Codex saw earlier results is unknown and it shares a vendor with the judged models, so development scores are for prompt tuning only. Held-out labels stay human-first.
+- The Project Developer reviewed and approved the 30 development labels and had Codex enter them (8 authorise, 22 reject). Recorded in `DEV-LABELS.csv` with the Project Developer as labeller; the file Codex produced is kept as `DEV-LABELS-CODEX-ENTRY.csv`.
+- Correction: an earlier version of this entry (commit 44bbbd6) described them as an AI draft accepted unchanged; the Project Developer corrected this.
+- The first paid run was interrupted by the Project Developer: 3 calls settled (about USD 0.015 at gate rates), 1 Sol call left in flight (USD 0.079 reserved, billing unknown).
