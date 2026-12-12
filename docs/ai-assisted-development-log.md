@@ -2061,3 +2061,17 @@ Entries are numbered in chronological order. Each entry uses this format:
 ### AI-333: V1.1 baseline restored to ten companies (2026-12-12)
 
 - As instructed, restored the ten diagnostic companies (the five-company reduction no longer applies) and limited this round to financial value extraction. Committed locally before reading any filing; not pushed.
+
+### AI-334: V1.1 baseline extraction on ten unseen companies (2026-12-12)
+
+- Location: `docs/S3-simplified-mvp/experiments/v1.1-baseline/`. Frozen engine, extraction stages only, no model calls, no engine change.
+- Expected: 11 metrics for two periods per company (220 values, including items a company may not report). Actual: 91 obtained; 7 of 10 runs completed; 37 of 130 signals computable.
+- Three companies stopped entirely: NOC (prior cover date `12/31/2024` unsupported), ED (combined filing, subsidiary CIK taken), TKO (Company Facts CIK is a string). WST and GIS revenue was dropped by the string amount comparison already noted under BC-59.
+- Status: results recorded; values and missing-value causes await the Project Developer's verification; nothing fixed; not committed or pushed. Raw downloads are about 110 MB.
+
+### AI-335: V1.1 baseline preserved, Bad Cases registered and remediation plan drafted (2026-12-12)
+
+- Restored two sections missing from the working copy of the sampling rule (present in `6c9ed39`; who removed them is unknown).
+- Added MANIFEST.json, FAILURES.json and reviewer columns to VALUES.csv; separated raw retrieval rate (91/220) from verified coverage and accuracy (both not yet available). Re-retrieved the NOC prior 10-K, which the run had not saved.
+- Registered BC-66 to BC-75; added notes to BC-59 and BC-64 without changing their status. Designated the ten companies as the Diagnostic Set.
+- Wrote `docs/S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md`. No engine change, model call, deployment or push. Implementation needs separate approval.

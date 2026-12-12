@@ -18,7 +18,7 @@ For what the product does now, read the [README](../README.md) and [architecture
 
 ## V1.1 cross-company robustness (proposed, not started) / 跨公司穩健性（提案，尚未開始）
 
-Basis: [V1.1 robustness review](S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md). Code changes to the frozen engine need the Project Developer's approval and a new freeze.
+Basis: [V1.1 robustness review](S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md). Code changes to the frozen engine need the Project Developer's approval and a new freeze. Current stage order and acceptance criteria: [V1.1 remediation plan](S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md) (not approved for implementation).
 
 1. **Deterministic reliability**
    - [ ] Measure baseline financial extraction on unseen companies (no model calls).

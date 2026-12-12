@@ -1,0 +1,53 @@
+[
+  {
+    "ticker": "NOC",
+    "cik": 1133421,
+    "accession": "0001133421-26-000003",
+    "stage": "company_validation",
+    "status": "error",
+    "error": "ValueError: Signal screening requires verified fiscal year labels",
+    "where": [
+      "  File \"<repo>\\docs\\S3-simplified-mvp\\experiments\\v1.1-baseline\\run_baseline.py\", line 56, in main",
+      "    getattr(engine, name)(ctx)",
+      "    ~~~~~~~~~~~~~~~~~~~~~^^^^^",
+      "  File \"<repo>\\scripts\\run_s3_mvp.py\", line 812, in company_validation",
+      "    raise ValueError(\"Signal screening requires verified fiscal year labels\")",
+      "ValueError: Signal screening requires verified fiscal year labels"
+    ],
+    "seconds": 7.7
+  },
+  {
+    "ticker": "ED",
+    "cik": 1047862,
+    "accession": "0001047862-26-000031",
+    "stage": "company_validation",
+    "status": "error",
+    "error": "ValueError: Original filing identity mismatch",
+    "where": [
+      "    ~~~~~~~~~~~~~~~~~~~~~^^^^^",
+      "  File \"<repo>\\scripts\\run_s3_mvp.py\", line 748, in company_validation",
+      "    company=structured.run_company(out,args.ticker,spec)",
+      "  File \"<repo>\\scripts\\s3_components\\verified_rows.py\", line 277, in run_company",
+      "    raise ValueError(\"Original filing identity mismatch\")",
+      "ValueError: Original filing identity mismatch"
+    ],
+    "seconds": 4.3
+  },
+  {
+    "ticker": "TKO",
+    "cik": 1973266,
+    "accession": "0001193125-26-071651",
+    "stage": "company_validation",
+    "status": "error",
+    "error": "ValueError: Company Facts CIK mismatch",
+    "where": [
+      "    ~~~~~~~~~~~~~~~~~~~~~^^^^^",
+      "  File \"<repo>\\scripts\\run_s3_mvp.py\", line 748, in company_validation",
+      "    company=structured.run_company(out,args.ticker,spec)",
+      "  File \"<repo>\\scripts\\s3_components\\verified_rows.py\", line 273, in run_company",
+      "    raise ValueError(\"Company Facts CIK mismatch\")",
+      "ValueError: Company Facts CIK mismatch"
+    ],
+    "seconds": 2.2
+  }
+]
