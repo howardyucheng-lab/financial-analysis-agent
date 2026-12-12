@@ -2145,3 +2145,9 @@ Entries are numbered in chronological order. Each entry uses this format:
 
 - `hard_controls.py` replays the engine's own rule functions offline. On the 30 development cases: current rules 6 false authorisations and 3 false rejections; with hard constraints Mini 4 and 1, Sol, cascade and independent 0 and 1. The one shared rejection (D20) is a label that conflicts with the BC-61 accounting-basis constraint; label unchanged.
 - Added 20 regression tests for the citation check (all pass) and froze prompt v1, schema, model settings and grading code (`FREEZE.json`).
+
+### AI-348: Held-out candidates prepared, unlabelled (2026-12-13)
+
+- Reproduced the confirmed baseline lists with the same seed, then drew NFLX, TJX, HRL, WMB, CVS, LUV, FFIV, BALL and FE (HONA skipped) and downloaded their latest 10-K (34.7 MB, git-ignored). Retrieval and Mini nomination used the engine's own functions: 27 calls, 43 quotes, 3 not verbatim and excluded.
+- 50 cases (36 natural, 14 authored after the freeze), below the planned 70; `HELDOUT-LABELS.csv` left blank. No judge model run on them. Label guide now states that net income means attributable to parent.
+- Spend so far at most about USD 0.65 (gate ledger plus pilot), within the USD 3 limit. No core engine change or deployment.
