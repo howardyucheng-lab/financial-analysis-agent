@@ -2140,3 +2140,8 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Resumed the interrupted run on the Project Developer's instruction: 30 cases, one Mini and one Sol call each. Model-level results: Mini 5 false authorisations of 22 (all answered `aligned`), Sol none; no false rejection of 8 positives by any design. Ledger USD 0.349 plus USD 0.079 reserved for the interrupted call.
 - Fixed three defects in the grounding check found after seeing results, and rescored saved answers without new calls; one Mini false authorisation (D27) had been blocked only by the defect.
 - Development data, one run, Codex-entered labels approved by the Project Developer; hard controls and rule comparison not yet applied. Results in `DEV-RESULTS.zh-TW.md`. Uncommitted.
+
+### AI-347: Hard constraints, rule comparison and freeze (2026-12-13)
+
+- `hard_controls.py` replays the engine's own rule functions offline. On the 30 development cases: current rules 6 false authorisations and 3 false rejections; with hard constraints Mini 4 and 1, Sol, cascade and independent 0 and 1. The one shared rejection (D20) is a label that conflicts with the BC-61 accounting-basis constraint; label unchanged.
+- Added 20 regression tests for the citation check (all pass) and froze prompt v1, schema, model settings and grading code (`FREEZE.json`).

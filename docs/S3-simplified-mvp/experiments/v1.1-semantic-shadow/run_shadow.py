@@ -128,7 +128,7 @@ def invalid_evidence(judged, payload):
 
         allowed = plain(" ".join(source_text(payload, s) for s in (*SOURCES, *MEMBERS)))
         names = [n for n in re.split(r";|,| and ", plain(entity)) if n.strip()]
-        if plain(entity) not in allowed and not all(n.strip() in allowed for n in names):
+        if plain(entity) not in allowed and not (names and all(n.strip() in allowed for n in names)):
             bad.append("scope_entity")
     return bad
 
