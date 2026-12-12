@@ -6,9 +6,15 @@ Follow [Development collaboration](development-collaboration.md): every new conc
 
 Notebook folders: `notebooks/financial_foundations/` (01-34) and `notebooks/agent_development/` (current Agent prototypes). Notebook counts are flexible; progress toward working project features.
 
-> Current planning update / 最新規劃：M1–M12 below record the original milestone outline, not current
-> completion status or a fixed sequence. Financial data import, metrics and initial screening have since
-> been implemented; Agent and evidence retrieval remain future work. The chapter plan below takes priority.
+## Current status (2026-12-12) / 目前狀態
+
+The chapter plan and M1–M12 below are the original planning records. They show how the work was planned, not what is finished today.
+
+- **Implemented:** SEC data import, financial metrics and the 13 screening signals, question selection, evidence retrieval and assessment, the LangGraph workflow, the Streamlit Workbench with human review and an audit trail, and deployment on Azure Container Apps.
+- **Not implemented:** Guide Mode, human-supplied evidence, reusable investigation directions, and uploading documents into the Workbench (it analyses public SEC 10-K filings only).
+- **Evaluation:** completed for the S3 MVP with a small sample; see the [final scorecard](S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) and [known limitations](S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md).
+
+For what the product does now, read the [README](../README.md) and [architecture](architecture.md). 以下章節為原始規劃紀錄，不代表目前進度。
 
 ## Chapter plan / 章節規劃
 

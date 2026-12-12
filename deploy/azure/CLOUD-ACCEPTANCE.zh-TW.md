@@ -1,4 +1,4 @@
-# S3 Workbench V1.0.1｜Azure 雲端驗收紀錄（公開 Demo，Live 關閉）
+# FINAI V1.0.1｜Azure 雲端驗收紀錄（公開 Demo，Live 關閉）
 
 2026-12-11，Claude 執行，專案開發者核准（「核准，推送並部署到 East Asia」「核准，實作並凍結 V1.0.1」）。
 

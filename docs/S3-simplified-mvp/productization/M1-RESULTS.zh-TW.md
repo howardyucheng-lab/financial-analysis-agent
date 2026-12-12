@@ -1,4 +1,4 @@
-# S3 Workbench V1｜M1 實作與驗收結果
+# FINAI V1｜M1 實作與驗收結果
 
 2026-12-10，Claude 實作，分支 `feature/web-ui`。依專案開發者指示「開始 M1」進行。**未經獨立覆核；API 呼叫 0 次。**
 

@@ -1,4 +1,4 @@
-# S3 Workbench V1.0｜Azure 部署計畫（v2，依唯讀檢查更新；尚未建立任何資源）
+# FINAI V1.0｜Azure 部署計畫（v2，依唯讀檢查更新；尚未建立任何資源）
 
 2026-12-10，Claude 準備。Image 與驗收沿用 [DOCKER.zh-TW.md](../DOCKER.zh-TW.md)。凍結的核心 `382dd147` 與應用 `e28996c0836c` 不修改，Live Analysis 保持關閉。
 

@@ -1,4 +1,4 @@
-# S3 Workbench｜Public Demo ＋ 密碼保護 Live Analysis 存取模型（提案，尚未實作）
+# FINAI｜Public Demo ＋ 密碼保護 Live Analysis 存取模型（提案，尚未實作）
 
 2026-12-11，Claude 依專案開發者的要求，檢視現有應用架構後提出。沒有修改任何程式，也沒有建立 Azure 資源。
 

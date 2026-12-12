@@ -77,6 +77,7 @@ RUNS = [
     },
     {
         "run_id": "UNP-1c7a5f6b",
+        "archived": True,
         "ticker": "UNP",
         "folder": "bc61-final-e2e",
         "role": "development",
@@ -84,6 +85,7 @@ RUNS = [
     },
     {
         "run_id": "ORCL-1c7a5f6b",
+        "archived": True,
         "ticker": "ORCL",
         "folder": "bc61-final-e2e",
         "role": "development",
@@ -98,6 +100,7 @@ RUNS = [
     },
     {
         "run_id": "SHW-1c7a5f6b",
+        "archived": True,
         "ticker": "SHW",
         "folder": "bc61-final-e2e",
         "role": "held_out_rerun",
@@ -114,6 +117,7 @@ RUNS = [
     },
     {
         "run_id": "VZ-1c7a5f6b",
+        "archived": True,
         "ticker": "VZ",
         "folder": "bc61-final-e2e",
         "role": "held_out_rerun",
@@ -170,6 +174,7 @@ def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
         "company": company,
         "run_id": spec["run_id"],
         "role": spec["role"],
+        "archived": bool(spec.get("archived")),
         "runtime": summary["runtime_tree_sha256"],
         "source_experiment": f"{spec['folder']}/live-{spec['ticker']}",
         "equivalence": {"held_out_official": ORIGINAL_HELD_OUT, "primary_demo": PRIMARY}.get(

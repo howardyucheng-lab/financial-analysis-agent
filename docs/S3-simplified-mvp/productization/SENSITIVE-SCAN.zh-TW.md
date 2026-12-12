@@ -1,4 +1,4 @@
-# S3 Workbench｜敏感資訊掃描規則與測試結果
+# FINAI｜敏感資訊掃描規則與測試結果
 
 2026-12-10，Claude 整理。程式在 [`app/s3_ui/sensitive.py`](../../../app/s3_ui/sensitive.py)，本文件不含任何實際敏感內容：測試用的值都是虛構的（例如 `sk-FAKE…`、`fake.person@example.org`）。
 
