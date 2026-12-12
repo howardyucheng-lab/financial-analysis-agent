@@ -2075,3 +2075,7 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Added MANIFEST.json, FAILURES.json and reviewer columns to VALUES.csv; separated raw retrieval rate (91/220) from verified coverage and accuracy (both not yet available). Re-retrieved the NOC prior 10-K, which the run had not saved.
 - Registered BC-66 to BC-75; added notes to BC-59 and BC-64 without changing their status. Designated the ten companies as the Diagnostic Set.
 - Wrote `docs/S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md`. No engine change, model call, deployment or push. Implementation needs separate approval.
+
+### AI-336: Invalid company-count amendments removed from the sampling rule (2026-12-12)
+
+- The Project Developer had removed the two amendments about reducing and restoring the company count and confirmed they are invalid. Claude had restored them in AI-335; removed them again, together with the reference in the company list. The sample stays at ten companies. Earlier versions remain in commit `6c9ed39`.
