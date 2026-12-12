@@ -2052,3 +2052,12 @@ Entries are numbered in chronological order. Each entry uses this format:
 
 - As instructed, corrected the README wording "0/4 answered" to "0/4 answered validly" (VZ net income produced an answer that was wrongly authorised), then committed the README rewrite, V1.1 review, probe record and roadmap locally on `deploy/docker-v1.0`. Not pushed.
 - Wrote `docs/S3-simplified-mvp/experiments/v1.1-baseline/SAMPLING-RULE.zh-TW.md` before drawing any company; status is pending the Project Developer's confirmation. No new company filing was read.
+
+### AI-332: V1.1 baseline sample drawn and reduced to five (2026-12-12)
+
+- Drew 10 diagnostic and 9 confirmation companies with seed `62ed4fa`; ExxonMobil was replaced because its current CIK has no 10-K. Only SEC submissions metadata was read.
+- As instructed, reduced the current diagnostic run to five before reading any filing: MSI, WST, RCL, RTX, DVN (same hash order, one per sector; the sector condition was added after the names were known). The other five stay reserved. No extraction run yet; list not yet committed.
+
+### AI-333: V1.1 baseline restored to ten companies (2026-12-12)
+
+- As instructed, restored the ten diagnostic companies (the five-company reduction no longer applies) and limited this round to financial value extraction. Committed locally before reading any filing; not pushed.
