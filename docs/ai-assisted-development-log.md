@@ -2122,3 +2122,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Added `build_dev_cases.py`, `dev-cases.json`, `DEV-CASES.zh-TW.md`, `LABEL-GUIDE.zh-TW.md` and a blank `DEV-LABELS.csv`: 30 cases (12 historical bad-case passages, 12 saved nominations, 6 authored fictional). No label pre-filled, no model call; the case file shows no rule or model result.
 - Two older cases (CAT p0342, AAPL p0287) have no saved filing, so no neighbouring paragraphs; the CAT MP&E definition was copied from earlier experiment records.
 - Plan and pilot records committed locally, not pushed.
+
+### AI-344: Development-round runner prepared, paid run not executed (2026-12-13)
+
+- The Project Developer approved the budget-limited design (USD 2 target, USD 3 limit). Added `experiments/v1.1-semantic-shadow/run_shadow.py`: one blind Mini and Sol call per development case through the unchanged budget gate (ledger cap USD 2.9), no repeat of finished calls, four architectures derived by script.
+- Offline checks with a fake transport passed (60 calls, no repeat, gate stops before dispatch, scoring on a constructed example). `--run` refuses because 30 of 30 labels are blank. No paid call.
+- Not yet applied: deterministic hard controls and current-rule comparison (model-level scores only). Uncommitted.
+
+### AI-345: Development labels recorded as AI-drafted and human-reviewed (2026-12-13)
+
+- The Project Developer supplied a Codex-drafted label file and accepted it unchanged after review (8 authorise, 22 reject). Recorded in `DEV-LABELS.csv` with that provenance; the draft is kept as `DEV-LABELS-AI-DRAFT.csv`.
+- Deviates from the approved human-first labelling. Whether Codex saw earlier results is unknown and it shares a vendor with the judged models, so development scores are for prompt tuning only. Held-out labels stay human-first.
