@@ -2079,3 +2079,46 @@ Entries are numbered in chronological order. Each entry uses this format:
 ### AI-336: Invalid company-count amendments removed from the sampling rule (2026-12-12)
 
 - The Project Developer had removed the two amendments about reducing and restoring the company count and confirmed they are invalid. Claude had restored them in AI-335; removed them again, together with the reference in the company list. The sample stays at ten companies. Earlier versions remain in commit `6c9ed39`.
+
+### AI-337: V1.1 solution design restated around four principles (2026-12-13)
+
+- The Project Developer set four principles: deterministic code before LLM; filing structure before keyword lists; abstain rather than state uncertain facts; regression after every fix. Rewrote `docs/S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md` accordingly; stages now tighten authorisation before loosening it.
+- Offline read-only probe: SHW's XBRL segment members name all three business groups found in its text, so BC-75 can be addressed without a "Group" keyword. VZ short forms, generic member names (MSI, UNP) and filings without members (DVN, RCL) limit it to an additional veto.
+- Planning only: no engine change, model call, deployment or commit. Segment-veto and line-label rules are untested.
+
+### AI-338: Fifth principle added: consider the LLM for semantic problems (2026-12-13)
+
+- The Project Developer asked that semantic problems be assessed for an effective LLM solution instead of adding more Python. Added section 2.1 to the V1.1 remediation plan: scope and metric attribution become a shadow-mode experiment with keep/reject thresholds; the line-label rule for BC-60 is dropped in favour of it.
+- Flagged that this would change the existing control that a model cannot overturn a Python refusal (BC-50), for the two semantic check types only; it needs explicit approval. Concept mapping stays deferred.
+- Planning only; no engine change or model call.
+
+### AI-339: Shadow-mode design for LLM semantic judgement (2026-12-13)
+
+- The Project Developer approved, subject to shadow-mode evaluation, letting the LLM override rejections that come solely from semantic keyword rules, with eight conditions. Updated the V1.1 remediation plan: overridable versus hard checks, structured output, escalation, dataset (about 216 items), acceptance criteria and estimated cost (about USD 12-14, stop at USD 25; not measured).
+- Recommended keeping BC-61 unconfirmed-basis and filing-glossary subset rejections hard in this phase. Nine further companies proposed for semantic held-out; the nine confirmation companies stay reserved.
+- Planning only; no paid call, engine change or commit.
+
+### AI-340: Ten-item semantic shadow pilot (2026-12-13)
+
+- Approved with a USD 0.5 cap. `docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/pilot.py` called Mini and Sol once on ten saved items: 20/20 calls succeeded, estimated USD 0.071 at unofficial list rates.
+- Not an accuracy evaluation (no prior labels). On two items with earlier adjudications (CAT p0342, MDLZ p0349) Sol agreed and Mini answered `aligned`, which would not trigger escalation.
+- Harness limit: the lead-in context was empty for 9 of 10 items because only saved candidates were searched. No engine change or commit.
+
+### AI-341: Shadow-mode evaluation plan revised to four architectures (2026-12-13)
+
+- After the pilot, revised section 9 of the V1.1 remediation plan: Mini only, Sol only, Mini-to-Sol on aligned and uncertain, and independent evaluation with disagreement unauthorised. All four derive from one blind Mini and Sol call per item. Added labels fixed before model runs, quotas for positive and negative cases, full paragraph context and filing definitions, hard constraints, a simplest-architecture tie-break, and costs (about USD 15 lean, 19 full; not measured).
+- Corrected the previous version: the confidence bound may use held-out negatives only.
+- Planning only; no paid call, engine change or commit.
+
+### AI-342: Budget-limited shadow experiment (2026-12-13)
+
+- The Project Developer rejected the USD 15-19 estimate and set a USD 2 target and USD 3 hard limit. Redesigned section 9: 100 labelled cases (30 development, 70 held out), one blind Mini and Sol call per case, 12 high-risk cases repeated, about 376 API calls and USD 1.72 expected (about 2.8 high), enforced by the existing pre-dispatch budget gate.
+- Framed as architecture screening; about 40 held-out negatives only bound false authorisation near 7%.
+- Offline worst case: with per-passage calls at 10 links, only Mini at typical size stays within USD 0.20 per analysis, so production needs batched or budget-bounded judging that can only reduce authorisations.
+- No paid call or engine change.
+
+### AI-343: Development cases prepared for human labelling (2026-12-13)
+
+- Added `build_dev_cases.py`, `dev-cases.json`, `DEV-CASES.zh-TW.md`, `LABEL-GUIDE.zh-TW.md` and a blank `DEV-LABELS.csv`: 30 cases (12 historical bad-case passages, 12 saved nominations, 6 authored fictional). No label pre-filled, no model call; the case file shows no rule or model result.
+- Two older cases (CAT p0342, AAPL p0287) have no saved filing, so no neighbouring paragraphs; the CAT MP&E definition was copied from earlier experiment records.
+- Plan and pilot records committed locally, not pushed.
