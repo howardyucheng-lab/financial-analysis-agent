@@ -2162,3 +2162,31 @@ Entries are numbered in chronological order. Each entry uses this format:
 
 - Added `confusion.py` and `CONFUSION-MATRICES.zh-TW.md`: raw Mini and Sol verdicts (no Python check), then rules and four designs after the citation check and hard constraints. Offline; no API call, prompt or engine change.
 - Held-out: Sol raw TP 15, TN 31, FP 3, FN 1; Sol system TP 12, TN 33, FP 1, FN 4. Hard constraints corrected H14 and H16 and wrongly rejected H05, H33 and H34. Results and matrices committed locally, not pushed.
+
+### AI-351: Recorded the cascade-cost finding (2026-12-13)
+
+- Added `V1.1-ARCHITECTURE-DECISIONS.zh-TW.md` (ADR-V11-001) with data, calculation, sensitivity and limits; linked it from the held-out results, remediation plan and the decision table in `docs/architecture.md`; added a short finding to both READMEs.
+- Figures recomputed from saved answers: USD 0.0070 against 0.0061 per judgement, escalation 39/50, break-even about 62%. At the budget gate's conservative rates the gap is about 2%. Scoped to the tested policy and workload. No API call or engine change. Uncommitted.
+
+### AI-352: README engineering decision section; Sol Only as development candidate (2026-12-13)
+
+- Replaced the short finding in both READMEs with a section comparing rules and four designs on the 50 held-out cases, separating system-level from raw model results and stating that the cost figures cover one judgement, not a full analysis.
+- Recorded the Project Developer's decision (ADR-V11-002) to keep Sol Only as the primary development candidate; not adopted, engine unchanged. No API call. Uncommitted.
+
+### AI-353: Cost breakdown table in README; rounding correction (2026-12-13)
+
+- Added a per-passage cost breakdown (Sol only against Mini → Sol, break-even, price sensitivity, latency) to both READMEs.
+- Corrected the cascade cost from USD 0.0071 to 0.0070 (computed 0.007043; the earlier figure summed rounded parts) in the READMEs, decision record, held-out report and log. The 16% difference is unchanged. Uncommitted.
+
+### AI-354: Evidence review sheet prepared (2026-12-13)
+
+- Added `HELDOUT-EVIDENCE-REVIEW-SHEET.zh-TW.md`: the 15 should-authorise held-out cases that Sol authorised, for the Project Developer to check field evidence. Review not yet done. Uncommitted.
+
+### AI-355: Recorded the AI-assisted evidence review (2026-12-13)
+
+- All 15 should-authorise cases Sol authorised marked as supported, as supplied by the Project Developer, with the stated grounding rationale. Recorded as AI-assisted and awaiting human confirmation, so the pre-set human-review criterion is not yet met.
+- No score, label, prompt or engine change. Uncommitted.
+
+### AI-356: Evidence review attribution corrected (2026-12-13)
+
+- The Project Developer clarified that they did the review themselves and used AI only to write up their reasoning. AI-355's "AI-assisted, awaiting confirmation" status is superseded: reviewer is the Project Developer, 15/15 supported, so the evidence criterion is met for Sol (and the cascade, which uses Sol's evidence). Not reviewed for Mini-based designs. Overall gate still fails (H32). Uncommitted.

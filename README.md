@@ -388,6 +388,52 @@ Component paths, versions and design history: [docs/architecture.md](docs/archit
 - **Changed afterwards:** an accounting-basis veto and a financial-metric veto were added. A re-run on VZ recorded 0 wrong authorisations.
 - **Not validated:** that re-run is a regression case, not a new held-out result, and does not show that the fixes generalise. The deployed engine has not been re-scored, and business impact has not been measured.
 
+### Engineering decision: choosing an LLM architecture from evidence
+
+Some rejections in the current engine come from keyword rules that try to judge meaning. An offline V1.1 experiment asked whether an LLM should make that judgement instead. Four designs were compared with the existing rules on 50 held-out cases (16 should be authorised, 34 should not), with a frozen prompt and labels fixed before any judging call.
+
+**System level** (model answer, citation check and Python hard constraints; "positive" means the evidence is authorised):
+
+| Design | Accuracy | Precision | Recall | False authorisations | Semantic judgement cost per quote (USD, estimated) |
+| --- | --- | --- | --- | --- | --- |
+| Existing rules (replayed) | 60.0% | 35.7% | 31.2% | 9 of 34 | no model call |
+| Mini only | 68.0% | 50.0% | 81.2% | 13 of 34 | 0.0023 |
+| **Sol only** | 90.0% | 92.3% | 75.0% | 1 of 34 | 0.0061 |
+| Mini → Sol | 90.0% | 92.3% | 75.0% | 1 of 34 | 0.0070 |
+| Mini and Sol, both must agree | 90.0% | 92.3% | 75.0% | 1 of 34 | 0.0084 |
+
+The cost column covers only this one judgement step. It is **not** the cost of a full analysis, which also includes embeddings, evidence nomination and answer generation.
+
+**Model level** (raw answers, before any Python check):
+
+| Model | Accuracy | Precision | Recall | False authorisations |
+| --- | --- | --- | --- | --- |
+| Mini | 68.0% | 50.0% | 100.0% | 16 of 34 |
+| Sol | 92.0% | 83.3% | 93.8% | 3 of 34 |
+
+The hard constraints removed two of Sol's wrong authorisations and also rejected three correct quotes, so they shape the system result in both directions.
+
+**Smaller-model-first is not automatically cheaper**
+
+| Per quoted passage (USD, estimated) | Sol only | Mini → Sol |
+| --- | --- | --- |
+| Mini call (every passage) | — | 0.0023 |
+| Sol call | 0.0061 (every passage) | 0.0047 (0.0061 × 78% escalated) |
+| **Expected cost** | **0.0061** | **0.0070 (about 16% more)** |
+| Per 1,000 passages | 6.07 | 7.04 |
+| At the budget gate's conservative Sol input price | 0.0095 | 0.0097 (about 2% more) |
+| Mean latency | 5.3 s | 6.1 s |
+| False / missed authorisations | 1 of 34 / 4 of 16 | 1 of 34 / 4 of 16 |
+
+Break-even: Mini → Sol saves money only if the escalation rate is below 1 − (Mini cost ÷ Sol cost) = **62%**. It was **78%** (39/50), because Mini often accepted wrong evidence without signalling doubt, so its approvals also had to go to Sol. This holds for the tested routing policy and workload, not for every multi-model design.
+
+**What the data changed**
+
+- **Sol only is the primary development candidate.** It was as reliable as either two-model design, cost less than both and is the simplest of the three. Mini only was cheaper but not reliable enough.
+- **Nothing was shipped.** No design passed all predefined acceptance criteria (the first one, zero false authorisations, already failed), so the production engine is unchanged.
+
+The sample is small, 14 of the 50 cases were written for the experiment, there was one labeller, and some criteria were not evaluated. Method, failure analysis and limitations: [decision records](docs/S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.zh-TW.md) · [experiment report](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/HELDOUT-RESULTS.zh-TW.md) · [confusion matrices](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/CONFUSION-MATRICES.zh-TW.md) (detailed records are in Traditional Chinese).
+
 ### Historical evaluation
 
 Five companies, one run each, scored by one reviewer (AI-assisted, human-approved 2026-12-09, not independently reviewed). Development companies: MDLZ, UNP, ORCL. Held-out: SHW, VZ.

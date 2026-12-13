@@ -106,6 +106,7 @@ The exact SQL schema is intentionally deferred until the first supported input i
 
 | Decision | Reason | Revisit when |
 |---|---|---|
+| V1.1 (2026-12-13): model routing must be justified by measured reliability, escalation rate, cost and latency against a single-model baseline ([ADR-V11-001](S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.zh-TW.md)) | The tested Mini→Sol cascade escalated 39/50 and cost about 16% more than Sol alone at list rates, with identical authorisation results | Escalation rate, prices, models or workload change materially |
 | Python 3.11+ package with `src` layout | Clear imports and familiar portfolio structure | Deployment runtime requires another version |
 | No runtime dependency yet | Avoid choosing frameworks before a requirement needs them | First ingestion milestone begins |
 | Protocol for analysis tools | Easy testing and low coupling | Multiple tool capabilities need discovery/registration |
