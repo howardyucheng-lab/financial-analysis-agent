@@ -2151,3 +2151,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Reproduced the confirmed baseline lists with the same seed, then drew NFLX, TJX, HRL, WMB, CVS, LUV, FFIV, BALL and FE (HONA skipped) and downloaded their latest 10-K (34.7 MB, git-ignored). Retrieval and Mini nomination used the engine's own functions: 27 calls, 43 quotes, 3 not verbatim and excluded.
 - 50 cases (36 natural, 14 authored after the freeze), below the planned 70; `HELDOUT-LABELS.csv` left blank. No judge model run on them. Label guide now states that net income means attributable to parent.
 - Spend so far at most about USD 0.65 (gate ledger plus pilot), within the USD 3 limit. No core engine change or deployment.
+
+### AI-349: Held-out semantic evaluation (2026-12-13)
+
+- On the Project Developer's instruction, committed the developer's 50 labels and the fixed inputs, then ran 148 calls (0 errors). System results (34 negatives, 16 positives): current rules 9 false authorisations and 11 false rejections; Mini 13 and 3; Sol, cascade and independent 1 and 4.
+- No architecture passed the preset gate of zero false authorisations, so the plan keeps the current rules. Not done: manual evidence review and hard-constraint injection test.
+- Found two false-rejection behaviours in existing deterministic controls: `prior_only_disclosure` on a current-year sentence that names only the prior year, and unqualified net income rejected when the statement has no noncontrolling-interest line. Spend at most about USD 1.41. No engine change.
+
+### AI-350: Confusion matrices from saved answers (2026-12-13)
+
+- Added `confusion.py` and `CONFUSION-MATRICES.zh-TW.md`: raw Mini and Sol verdicts (no Python check), then rules and four designs after the citation check and hard constraints. Offline; no API call, prompt or engine change.
+- Held-out: Sol raw TP 15, TN 31, FP 3, FN 1; Sol system TP 12, TN 33, FP 1, FN 4. Hard constraints corrected H14 and H16 and wrongly rejected H05, H33 and H34. Results and matrices committed locally, not pushed.
