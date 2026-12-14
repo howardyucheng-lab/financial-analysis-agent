@@ -2227,3 +2227,15 @@ Entries are numbered in chronological order. Each entry uses this format:
 - On the Project Developer's approval, updated the container app image to `0107367d7888` (revision `s3-workbench--0000003`), from `0600a2a43f25` (V1.0.2). No new resource, no model call.
 - Checked: revision Healthy, health 200, title and header show FINAI, runtime 382dd147 verified, Live on, Overview and Investigation of the default cached result render with no console errors. Not re-run: full cloud acceptance (password unlock, Live run, review persistence, report download).
 - Updated both READMEs, architecture notes and the handoff. Rollback image: `0600a2a43f25`.
+
+### AI-363: Live per-run limit raised to USD 0.50 (2026-12-14)
+
+- On the Project Developer's instruction, set `S3_LIVE_PER_RUN_USD=0.50` on the Azure app (revision `s3-workbench--0000004`); daily USD 1.00 and monthly USD 5.00 unchanged. The command was interrupted while running; a read-only check showed it had applied.
+- Cause: a run stopped with committed USD 0.0838 and next reservation 0.1238, over the 0.20 limit. The message "USD 1.00 gate" is fixed text in the engine, not the limit in force. Not yet re-run.
+
+### AI-364: SBUX FY2025 packaged as the default Cached Demo (2026-12-14)
+
+- Developer approved. Copied their Live run `live-SBUX-20261214T045724Z-ba928e` (real engine, `382dd147`, 34 calls, USD 0.1192) from the Azure Files share with read-only downloads; source kept under `experiments/demo-sbux/` (run folder git-ignored).
+- Claude compared the answered questions with their cited quotes; no mismatch seen (not an independent review). Name, email and key scan of the source found nothing; the output path is removed when packaging.
+- Added as `SBUX-382dd147`, first in the catalog. Labelled as chosen after seeing the result, development company. MDLZ-as-default was drafted locally and dropped before commit.
+- Offline: full suite had one failure (saved-link count 34 -> 45), fixed and that file rerun; ruff, app freeze (`5e511e3973ba` -> `1b6e45d81e1d`) and demo-data checks pass. Deployment recorded separately.

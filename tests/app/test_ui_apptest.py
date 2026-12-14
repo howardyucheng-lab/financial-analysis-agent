@@ -67,11 +67,11 @@ def test_main_script_runs():
     assert not at.exception, [e.value for e in at.exception]
     text = " ".join(m.value for m in at.markdown)
     assert html.escape(p.DISCLAIMER) in text
-    assert at.session_state.run == "MSFT-382dd147"  # MSFT is the default Cached Demo
+    assert at.session_state.run == "SBUX-382dd147"  # SBUX is the default Cached Demo
     assert at.selectbox[0].options[:2] == [
         p.run_option_label(e) for e in run_store.load_catalog()[:2]
     ]
-    assert at.selectbox[0].options[0].startswith("MSFT") and "NVDA" in at.selectbox[0].options[1]
+    assert at.selectbox[0].options[0].startswith("SBUX") and "MSFT" in at.selectbox[0].options[1]
 
 
 @pytest.mark.parametrize("run_id", RUN_IDS)

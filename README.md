@@ -115,7 +115,7 @@ The same margin passage was *not* accepted for the operating income question, be
 **Live demo:** https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
 
 **First visit? (about five minutes, no sign-in, no model calls)**
-1. In the selector at the top, choose **MDLZ**.
+1. The demo opens on **SBUX** (FY2025). For the walkthrough below, choose **MDLZ** in the selector at the top.
 2. **Overview:** see which of the 13 signals were flagged.
 3. **Investigation:** compare the operating margin question (answered) with the operating income question (partially answered).
 4. Open the **Evidence Decision Trace** tab to see why.
@@ -137,7 +137,7 @@ The app scales to zero when idle, so the first visit can take up to about a minu
 <details>
 <summary>Which saved analyses are listed, and other demo details</summary>
 
-- The live demo (V1.0.3) lists MSFT, NVDA, MDLZ and the original held-out results (SHW, VZ) by default. The other four saved results (UNP, ORCL and the SHW and VZ re-runs) appear when **Archived** is ticked.
+- The live demo (V1.0.3) lists SBUX (shown first), MSFT, NVDA, MDLZ and the original held-out results (SHW, VZ) by default. The SBUX result was run on `382dd147` on 2026-12-14 and put first after seeing its output; SBUX is a development company, so it is not evidence of generalisation. The other four saved results (UNP, ORCL and the SHW and VZ re-runs) appear when **Archived** is ticked.
 - Past Live runs are viewable by everyone, without operator names.
 
 </details>

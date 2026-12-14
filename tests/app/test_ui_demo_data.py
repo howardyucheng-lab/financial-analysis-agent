@@ -1,4 +1,4 @@
-"""AC3 and AC5: Cached Demo packaging (9 saved results; MSFT and NVDA first, MSFT default),
+"""AC3 and AC5: Cached Demo packaging (10 saved results, SBUX first and default),
 Held-out versions, offline passages,
 sensitive-content rules."""
 
@@ -17,6 +17,7 @@ build = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(build)
 
 EXPECTED = {
+    "SBUX-382dd147": ("SBUX", "primary_demo", "382dd147", "demo-sbux"),
     "MSFT-382dd147": ("MSFT", "primary_demo", "382dd147", "demo-msft-nvda"),
     "NVDA-382dd147": ("NVDA", "primary_demo", "382dd147", "demo-msft-nvda"),
     "MDLZ-da2f8ed9": ("MDLZ", "development", "da2f8ed9", "bc62-mdlz-e2e-attempt2"),
@@ -34,9 +35,18 @@ def catalog():
     return run_store.load_catalog()
 
 
-def test_nine_saved_results_seven_companies_msft_first(catalog):
+def test_ten_saved_results_eight_companies_sbux_first(catalog):
     assert [e["run_id"] for e in catalog] == list(EXPECTED)
-    assert {e["ticker"] for e in catalog} == {"MSFT", "NVDA", "MDLZ", "UNP", "ORCL", "SHW", "VZ"}
+    assert {e["ticker"] for e in catalog} == {
+        "SBUX",
+        "MSFT",
+        "NVDA",
+        "MDLZ",
+        "UNP",
+        "ORCL",
+        "SHW",
+        "VZ",
+    }
     for e in catalog:
         ticker, role, runtime, folder = EXPECTED[e["run_id"]]
         assert (e["ticker"], e["role"], e["runtime"][:8]) == (ticker, role, runtime)
@@ -45,7 +55,7 @@ def test_nine_saved_results_seven_companies_msft_first(catalog):
 
 def test_every_result_is_its_own_folder_and_selector_entry(catalog):
     labels = [p.run_option_label(e) for e in catalog]
-    assert len(set(labels)) == 9
+    assert len(set(labels)) == 10
     for e in catalog:
         run = run_store.load_demo(e["run_id"])
         assert run.folder.name == e["run_id"] and run.ticker == e["ticker"]
