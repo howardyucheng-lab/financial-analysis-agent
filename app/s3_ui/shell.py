@@ -306,7 +306,9 @@ def header(ctx: Context) -> None:
     archived = {e["run_id"] for e in catalog if e.get("archived")}
     # Archived results stay packaged and reachable; the selector hides them unless asked, or
     # unless one is already open (for example from a link), which must stay selectable.
-    show_archived = bool(st.session_state.get("show_archived")) or st.session_state.get("run") in archived
+    show_archived = (
+        bool(st.session_state.get("show_archived")) or st.session_state.get("run") in archived
+    )
     run_ids = [e["run_id"] for e in catalog if show_archived or e["run_id"] not in archived]
     bar = st.container(key="s3_topbar")
     c1, c2, c3 = bar.columns([1.45, 4.3, 2.25], vertical_alignment="center", gap="small")
