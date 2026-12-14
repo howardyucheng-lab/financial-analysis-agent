@@ -55,11 +55,25 @@ PRIMARY = (
 RERUN_NOTE = "This re-run does not replace the official Held-out result; open the bb9bd377 run."
 RUNS = [
     {
+        "run_id": "SBUX-382dd147",
+        "ticker": "SBUX",
+        "folder": "demo-sbux",
+        "role": "primary_demo",
+        "equivalence": (
+            "Run on the frozen runtime 382dd147 through the deployed Workbench Live entry (real "
+            "engine), 2026-12-14, by the developer; saved unchanged."
+        ),
+        "note": (
+            "Default Cached Demo. FY2025 vs FY2024, chosen for the demo after seeing its result. "
+            "A development company, not a Held-out result."
+        ),
+    },
+    {
         "run_id": "MSFT-382dd147",
         "ticker": "MSFT",
         "folder": "demo-msft-nvda",
         "role": "primary_demo",
-        "note": "Primary Cached Demo company (default). Questions selected automatically.",
+        "note": "Primary Cached Demo company. Questions selected automatically.",
     },
     {
         "run_id": "NVDA-382dd147",
@@ -177,7 +191,8 @@ def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
         "archived": bool(spec.get("archived")),
         "runtime": summary["runtime_tree_sha256"],
         "source_experiment": f"{spec['folder']}/live-{spec['ticker']}",
-        "equivalence": {"held_out_official": ORIGINAL_HELD_OUT, "primary_demo": PRIMARY}.get(
+        "equivalence": spec.get("equivalence")
+        or {"held_out_official": ORIGINAL_HELD_OUT, "primary_demo": PRIMARY}.get(
             spec["role"], EQUIVALENCE
         ),
         "note": spec["note"],

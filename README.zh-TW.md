@@ -115,7 +115,7 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 **線上 Demo：** https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
 
 **第一次使用？（約五分鐘，不需登入，不呼叫模型）**
-1. 在頂端選單選 **MDLZ**。
+1. Demo 開啟時顯示 **SBUX**（FY2025）。以下導覽請在頂端選單改選 **MDLZ**。
 2. **Overview：** 看 13 個訊號中哪些被標記。
 3. **Investigation：** 比較營業利益率那一題（已回答）和營業利益那一題（部分回答）。
 4. 打開 **Evidence Decision Trace** 分頁看原因。
@@ -137,7 +137,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 <details>
 <summary>選單列出哪些已存分析，以及其他 Demo 細節</summary>
 
-- 線上 Demo（V1.0.3）預設列出 MSFT、NVDA、MDLZ 和原始 held-out 結果（SHW、VZ）；其餘 4 筆（UNP、ORCL、SHW 與 VZ 重跑版）勾選 **Archived** 後出現。
+- 線上 Demo（V1.0.3）預設列出 SBUX（排第一）、MSFT、NVDA、MDLZ 和原始 held-out 結果（SHW、VZ）。SBUX 結果於 2026-12-14 以 `382dd147` 執行，是看過輸出後才排到第一；SBUX 屬開發公司，不能當作泛化能力的證明。其餘 4 筆（UNP、ORCL、SHW 與 VZ 重跑版）勾選 **Archived** 後出現。
 - 過去的 Live 執行紀錄所有人都看得到，但不顯示操作者名稱。
 
 </details>

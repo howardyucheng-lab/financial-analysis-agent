@@ -112,7 +112,7 @@ def test_saved_links_are_unique_in_saved_10k():
             assert text.count(link["prefix"]) == 1, evidence_id
             assert f'id="{link["anchor"]}"' in raw, evidence_id
             checked += 1
-    assert checked == 34  # 20 before MSFT (3) and NVDA (11) were added
+    assert checked == 45  # 34 before SBUX (11) was added
 
 
 def test_palette_text_pairs_meet_aa():
