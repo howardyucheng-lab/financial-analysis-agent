@@ -2289,3 +2289,18 @@ Entries are numbered in chronological order. Each entry uses this format:
 - WST Q_NET_001: no Direct; Partial p0237 ranks 13 (A), 18 (B), 11 (E), a boundary shift.
 - Registered BC-76 (MSI "Item 7:" not recognised). Offline replay: restoring the Item 7 root changes 3 of 234 MD&A authorization results, including the OCF Direct p0412 (unconfirmed -> company_level_section).
 - Recommendation: E as the sole candidate, to be confirmed on the next sampled companies with frozen criteria before any engine change; heading exclusion safe but not shown to help, so not adopted now. Report FRESH6-RESULTS.zh-TW.md.
+
+### AI-373: Confirmation plan for A/C/E/F on RTX, DVN, CF (2026-12-14)
+
+- Developer approved preparing a preregistered plan with four configurations (A, C, E, F). Plan only: no embeddings, no rankings, no LLM, engine and parser unchanged, nothing deployed.
+- Companies RTX, DVN, CF are the next eligible in the sampling-key order (NOC skipped: prior year unverified). Held-out companies untouched.
+- Draft labels by Claude (fresh2/labels.draft.json a092a3ee3913): 86 positives, 13 Direct, 15 of 21 questions with positives. Heading audit draft (fresh2/headings.draft.json 714256c5aeda): 104 flagged, none judged substantive; 9 DVN risk-factor assertion titles flagged for developer review.
+- Preregistered: prior-period comparison exposure (risk at > +10 passages vs A, reject at > +21 of 315 slots), small-base rule for relative changes, decision rule that ends retrieval tuning with one frozen configuration. Estimated embedding cost USD 0.0043; proposed cap USD 0.006.
+- Observation: RTX section labels misplaced (2025 Raytheon text under '2024 Compared with 2023'); noted for the BC-76 parser task. Plan VALIDATION-PLAN-2.zh-TW.md; awaiting approval.
+
+### AI-374: Confirmation run A/C/E/F on RTX, DVN, CF; F selected (2026-12-14)
+
+- Developer approved the plan, labels, heading judgements and cap. Frozen in fresh2/FRESH2-FREEZE.json (d8c850444f8b) before embedding or ranking. Spent USD 0.004336 of 0.006; E/F reused cached query vectors. No LLM, engine and parser unchanged, nothing deployed, held-out untouched.
+- Expected: E meets Q1-Q3 without Q6; heading exclusion meets H1-H3. Actual: Direct A 6/13, E 7/13; Partial 17 -> 23/73; questions with any positive 12 -> 13/15; MRR .529 -> .616; no question regressed; historical-only 1 -> 1, unlabelled segment 17 -> 17, prior-period comparison 31 -> 29 (of 315). A->C and E->F: 0 misflagged, 0 lost, tokens +2.3% / +1.1%, segment +0 / +1.
+- Decision rule selects F (target-year query, standalone headings excluded); retrieval tuning stops here. Limitations: 6 of 13 Direct are outside Top 15 in every arm (company-level revenue explanations phrased by segment), E uses 13.6% more tokens than A.
+- Next: paired end-to-end test plan; needs approval for an engine change and paid LLM calls. Report fresh2/FRESH2-RESULTS.zh-TW.md.
