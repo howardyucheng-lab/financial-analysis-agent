@@ -377,6 +377,7 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 
 - **現象**：最終 E2E 中，SHW 的 `statement_matches.income` 為空。營收的 Concept 和系統預設不同，淨利的原始事實也無法和原表核對，所以都被排除，相關訊號全部判為 unavailable。
 - **影響**：判準預期的 Q_REV_001、Q_AR_001 都沒有入選。SHW 原本要測的部門範圍誤授權，在本輪完全沒有測到。系統沒有推算出任何數值，只是留下缺口。[E2E 結果](../experiments/final-e2e/RESULTS.zh-TW.md)
+- **V1.1 補充（2026-12-12，狀態不變）**：離線重現出兩個原因：標題語序「Statements of Consolidated Income」不被接受；營收備援以字串比較金額（另立 [BC-69](#v11-diagnostic-set-發現2026-12-12)）。同類案例見 BC-70、BC-71。[審查](../V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)
 
 ### BC-60｜VZ 合併營收原因被範圍授權拒絕【Held-out 發現｜本輪不修正】
 
@@ -426,6 +427,8 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
   - `low_interest_coverage` 和 `interest_coverage_deterioration` 兩項訊號被標為 unavailable。
 - **目前的處理**：維持 unavailable，不以未經驗證的數字代替。這次 MSFT、NVDA 的選題與 Demo 結果維持原樣。
 - **潛在風險**：如果某家公司的利息保障倍數實際上正在惡化，又使用了未對照的 Concept，篩選就會漏掉觸發，該問的題目不會被選出。
+
+- **V1.1 基準評估補充（2026-12-12，狀態不變）**：未看過的 MSI、WST、RCL、RTX、DVN、GIS 兩期利息費用同樣缺失（共 12 個值）；部分只列淨額，不能直接當利息費用。[結果](../experiments/v1.1-baseline/RESULTS.zh-TW.md)
 
 **未來解法（V1.1）：受控的 XBRL Concept Mapping 機制**
 
@@ -497,3 +500,77 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - 根本原因：待調查。
 - 回歸測試：尚未建立。
 - 實作：尚未開始。
+
+## V1.1 Diagnostic Set 發現（2026-12-12）
+
+BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md)的 10 家診斷公司；BC-75 來自[架構審查](../V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)。引擎 `382dd147` 未修改。修正方案與驗收條件見[修正計畫](../V1.1-REMEDIATION-PLAN.zh-TW.md)。缺失個數是引擎輸出的缺口，尚未經人工核定。
+
+### BC-66｜前期封面日期格式不支援，整家公司中止（NOC）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：NOC 前期 10-K 的 `dei:DocumentPeriodEndDate` 寫成 `12/31/2024`（格式 `ixt:date-month-day-year`），`fiscal_metadata.cover` 只接受三種格式。前期財年標籤未驗證，訊號篩選直接中止。
+- **影響**：22 個值全部沒有輸出；中止前已有 14 列原表值通過驗證。
+- **確認程度**：已確認。
+- **相關案例**：BC-42（單一解析錯誤中止整家公司）、BC-63。
+
+### BC-67｜合併申報含兩個登記人，身分核對取到子公司（ED）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：Consolidated Edison 與 CECONY 合併申報，有兩個 `dei:EntityCentralIndexKey`。`verified_rows.run_company` 以字典保存封面欄位，後者覆蓋前者，得到子公司 CIK，判定身分不符。
+- **影響**：22 個值全部沒有輸出。身分核對本身是必要控制，問題在選錯值。
+- **確認程度**：已確認。
+- **相關案例**：BC-68（同一道身分核對）。
+
+### BC-68｜Company Facts 的 CIK 是字串，身分核對失敗（TKO）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：TKO 的 Company Facts 回傳 `"cik": "0001973266"`，程式以整數比較。
+- **影響**：22 個值全部沒有輸出。
+- **確認程度**：已確認。
+- **相關案例**：BC-67、BC-69（同屬型別比較）。
+
+### BC-69｜小數列印的百萬金額以字串比較，已驗證營收被丟棄（WST、GIS）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：`s3_concept_discovery.verified_revenue_fallback` 以字串比較原表值與 API 值，例如 `3074100000.0` 與 `3074100000`。
+- **影響**：兩家兩期營收共 4 個值缺失；依賴營收的訊號無法計算。GIS 本期淨利轉虧，卻只選出流動性兩題。
+- **確認程度**：已確認。
+- **相關案例**：[BC-59](#bc-59shw-損益表未被辨識營收與淨利無法取得held-out-發現本輪不修正)。
+
+### BC-70｜comprehensive earnings 標題且不列營業利益，損益表未定位（DVN）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：損益表標題為「consolidated statements of comprehensive earnings」，且沒有 `OperatingIncomeLoss`；標題樣式不接受。
+- **影響**：營收、淨利兩期共 4 個值缺失。
+- **確認程度**：已確認損益表未定位；標題是主因屬推論，未做反事實測試。
+- **相關案例**：BC-59。
+
+### BC-71｜歸母淨利未用 NetIncomeLoss，損益表未定位（CF）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：CF 損益表使用 `ProfitLoss` 與 `NetIncomeLossAvailableToCommonStockholdersBasic`，主表辨識要求 `NetIncomeLoss`。
+- **影響**：營收、營業利益、淨利、利息費用共 8 個值缺失；利息費用原本以 `InterestExpense` 正確標記。
+- **確認程度**：已確認損益表未定位與概念組合；單一概念為主因屬推論。
+- **相關案例**：BC-59、BC-57。
+
+### BC-72｜附註中的摘要表與資產負債表混淆（RTX）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：`find_statements` 找到兩個資產負債表候選：主表，以及合資企業附註的摘要表。候選不唯一即不採用。RCL 有同樣的雙候選（關聯公司摘要），靠標題備援取得。
+- **影響**：RTX 應收、存貨、流動資產、流動負債兩期共 8 個值缺失。
+- **確認程度**：已確認。
+- **相關案例**：BC-53、BC-59。
+
+### BC-73｜應收帳款以 ReceivablesNetCurrent 列報（RCL、CF、GIS、RTX）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：指標只對應 `AccountsReceivableNetCurrent`。`ReceivablesNetCurrent` 可能包含其他應收款，是否等同需要先定義。
+- **影響**：應收帳款缺失，應收成長訊號無法計算。
+- **確認程度**：Concept 差異已確認；是否等同尚未決定。
+- **相關案例**：BC-55、BC-64。
+
+### BC-74｜長期債務與租賃負債合併列示（RCL、GIS、RTX）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：原表使用 `LongTermDebtAndCapitalLeaseObligations`（及 Current），指標只接受 `LongTermDebtCurrent`／`Noncurrent`。是否等同需要先定義。
+- **影響**：三家共 12 個值缺失。
+- **確認程度**：Concept 差異已確認；口徑尚未決定。
+- **相關案例**：BC-40、BC-28。
+
+### BC-75｜部門敘述在公司層級章節下會被授權為全公司原因（SHW）【V1.1 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：V1.1 審查離線重放：「Net sales in the Paint Stores Group increased 3.2%…」以 `support=direct` 送入 `authorization_role`，回傳 `company_level_section`；`LOCAL_SCOPE_TERM` 不含 Group。
+- **影響**：潛在錯誤授權。只確認授權規則行為，沒有測模型是否提名，也沒有端到端重現。
+- **確認程度**：授權規則行為已確認。
+- **相關案例**：BC-56、BC-48、BC-59（目前因題目未入選而沒有觸發）。

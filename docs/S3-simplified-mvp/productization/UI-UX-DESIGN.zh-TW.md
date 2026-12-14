@@ -1,4 +1,4 @@
-# S3 Workbench V1｜UI/UX 設計方案（待核准）
+# FINAI V1｜UI/UX 設計方案（待核准）
 
 2026-12-10，Claude 撰寫，分支 `feature/web-ui`。**這是設計方案，核准後才開始正式頁面開發。** 尚未撰寫任何 Streamlit 程式碼。
 
@@ -113,7 +113,7 @@ Disclaimer bar ── review aid only; signals ≠ confirmed risk; no credit dec
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ S3 Workbench │ MDLZ · Mondelez │ FY2025 vs FY2024 │ [Cached Demo|Live] │ Run │
+│ FINAI        │ MDLZ · Mondelez │ FY2025 vs FY2024 │ [Cached Demo|Live] │ Run │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ Review aid only — … signals are not confirmed risks … no credit decision     │
 ├────────────┬─────────────────────────────────────────────────────────────────┤

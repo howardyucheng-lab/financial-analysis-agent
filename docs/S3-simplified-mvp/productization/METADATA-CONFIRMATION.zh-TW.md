@@ -1,4 +1,4 @@
-# S3 Workbench｜Metadata 確認表
+# FINAI｜Metadata 確認表
 
 2026-12-10。內容與 [METADATA-REVIEW](METADATA-REVIEW.zh-TW.md) 及 `app/metadata/` 兩份草稿（`question-rationale-draft-1`、`signal-display-draft-1`）逐字相同，只加上確認欄。
 

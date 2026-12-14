@@ -2,7 +2,24 @@
 
 更新日期 2026-12-10。S3 是 Human-in-the-loop 財務查核輔助工具。第一版涵蓋財務數值核對、異常訊號、自動選題、證據授權與報告。Guide Mode 與 Azure 部署排除在範圍外。共同規範見 [AGENTS.md](../../AGENTS.md)。
 
-## 目前基準與驗收狀態
+## 目前狀態（2026-12-12）
+
+接手時先讀本節。下方「目前基準與驗收狀態」起的各節是截至 2026-12-10 的歷史紀錄；其中的下一步、分支與 HEAD 已經過時，但技術邊界與驗收紀律仍適用。
+
+- **核心 runtime：** 凍結於 `382dd147`，不修改 `scripts/`、`src/`、`pyproject.toml`、歷史 Benchmark 與原始實驗紀錄。
+- **Repo：** 產品名稱 FINAI（app V1.0.3），app freeze `4c39de76a2d3`，工作分支 `deploy/docker-v1.0`。實際 HEAD 與工作樹以 `git status`、`git log` 為準。
+- **線上部署：** Azure Container Apps（Japan East）執行 V1.0.2，Live 為開啟狀態。V1.0.3 尚未部署，需專案開發者核准。
+  - 網址：https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
+  - [驗收與搬遷紀錄](../../deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
+- **Cached Demo：** 9 筆皆保留；選單預設顯示 MSFT、NVDA、MDLZ 與 SHW、VZ 原始 Held-out 結果，其餘 4 筆在「Archived」勾選框下。
+- **待辦：**
+  - 部署 V1.0.3（含新品牌與選單調整）。
+  - 2026-12-25 請專案開發者決定是否刪除 East Asia 的 `rg-s3-workbench`（原始 `/data` 備份）。
+  - 確認 GHCR 唯讀 token 的到期日與 Azure 費用。
+  - V1.1 Backlog：BC-64、BC-65、核心問題 C1–C3、PDF 匯出、Node.js 警告。
+- **相關文件：** [README](../../README.zh-TW.md)、[架構](../architecture.md)、[訊號與問題對照](../signals-and-questions.md)、[AI 協作開發紀錄](../ai-assisted-development-log.md)（英文）。
+
+## 目前基準與驗收狀態（歷史，截至 2026-12-10）
 
 **2026-12-09 前一凍結版（Held-out 正式結果）：runtime SHA-256 `bb9bd377b6bc84b09aea63fd577341f23f29ae49578e8c2ff08c7faca17fef0f`（BC-57＋BC-58，專案開發者核准，freeze commit `b381786`）**。五家 E2E（MDLZ、UNP、ORCL 為 Development，SHW、VZ 為 Held-out）已完成，USD 0.1428。人工核准結果如下：
 - Development：有效回答 5/5（完整 3/5、部分 2/5），錯誤授權 0。
@@ -46,7 +63,7 @@
 | 財務範圍、勾稽、報告 | [Scope](../../scripts/s3_scope.py)、[Reconciliation](../../scripts/s3_reconciliation.py)、[Report Composer](../../scripts/s3_report_composer.py) |
 | 已知限制與實驗決策 | [Bad Cases](bad-cases/bad-cases.zh-TW.md)、[S3 實驗索引](experiments/README.zh-TW.md)、[開發紀錄](development-log.md) |
 
-## 分工與下一個決策
+## 分工與下一個決策（歷史，截至 2026-12-10）
 
 1. BC-53 已覆核並凍結，commit `6182636` 位於分支 `s3/bc53-freeze`，尚未併入 `main`。RESULTS 與 Bad Case 已改寫重複小計及非流動科目的說明。指紋另有換行正規化雜湊，可在 `core.autocrlf` 不同的環境驗證。根目錄兩個誤放檔案已移除：紀錄已併入 [AI 協作開發紀錄](../ai-assisted-development-log.md)，診斷程式保留在 `qca-classification-root-cause-2026-12-02`。
 2. 每項任務先指定一位實作者與一位覆核者。回報觸及檔案、實際測試、未驗證範圍與待決事項。若需同時修改，先劃分檔案或使用獨立 worktree，並明確交付目前基準。保留既有變更與原始驗收產物。

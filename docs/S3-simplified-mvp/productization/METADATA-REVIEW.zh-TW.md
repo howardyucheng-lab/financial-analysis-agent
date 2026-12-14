@@ -1,4 +1,4 @@
-# S3 Workbench｜UI Metadata 完整對照表（待專案開發者確認）
+# FINAI｜UI Metadata 完整對照表（待專案開發者確認）
 
 2026-12-10，Claude 由 `app/metadata/` 兩份草稿產生（`question-rationale.draft.json`、`signal-display.draft.json`，版本 `question-rationale-draft-1`、`signal-display-draft-1`）。內容與 M1 草稿相同，本次未修改文字。
 

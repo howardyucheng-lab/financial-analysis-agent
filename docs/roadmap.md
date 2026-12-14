@@ -6,18 +6,41 @@ Follow [Development collaboration](development-collaboration.md): every new conc
 
 Notebook folders: `notebooks/financial_foundations/` (01-34) and `notebooks/agent_development/` (current Agent prototypes). Notebook counts are flexible; progress toward working project features.
 
-> Current planning update / 最新規劃：M1–M12 below record the original milestone outline, not current
-> completion status or a fixed sequence. Financial data import, metrics and initial screening have since
-> been implemented; Agent and evidence retrieval remain future work. The chapter plan below takes priority.
+## Current status (2026-12-12) / 目前狀態
+
+The chapter plan and M1–M12 below are the original planning records. They show how the work was planned, not what is finished today.
+
+- **Implemented:** SEC data import, financial metrics and the 13 screening signals, question selection, evidence retrieval and assessment, the LangGraph workflow, the Streamlit Workbench with human review and an audit trail, and deployment on Azure Container Apps.
+- **Not implemented:** Guide Mode, human-supplied evidence, reusable investigation directions, and uploading documents into the Workbench (it analyses public SEC 10-K filings only).
+- **Evaluation:** completed for the S3 MVP with a small sample; see the [final scorecard](S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) and [known limitations](S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md).
+
+For what the product does now, read the [README](../README.md) and [architecture](architecture.md). 以下章節為原始規劃紀錄，不代表目前進度。
+
+## V1.1 cross-company robustness (proposed, not started) / 跨公司穩健性（提案，尚未開始）
+
+Basis: [V1.1 robustness review](S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md). Code changes to the frozen engine need the Project Developer's approval and a new freeze. Current stage order and acceptance criteria: [V1.1 remediation plan](S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md) (not approved for implementation).
+
+1. **Deterministic reliability**
+   - [ ] Measure baseline financial extraction on unseen companies (no model calls).
+   - [ ] Stop segment sentences being authorised as company-level causes (review finding F3).
+   - [ ] BC-59: use the filing's own statement classification, compare amounts as decimals.
+   - [ ] BC-60: recognise "consolidated operating revenues" and shared title variants.
+   - [ ] BC-64: reviewed, versioned concept registry, re-validated per filing.
+   - [ ] Consolidate duplicated statement identification.
+2. **Experiment: LLM-assisted statement identification (conditional)**
+   - [ ] Only if at least 10% of primary statements remain unresolved after step 1.
+   - [ ] Offline, outside the engine, one Mini call per filing, table IDs only; keep or reject on the criteria in section 12 of the review.
+3. **Confirmation**
+   - [ ] Evaluate the chosen version on filings not used during development.
+
+Deferred: LLM-assisted financial concept mapping.
 
 ## Chapter plan / 章節規劃
 
 Each chapter includes multiple English notebooks where needed, collaborative implementation, code review,
-tests, a progress update, and two presentation slides for interview and development reference.
-Slide content is confirmed by the user before the Canva prompt is saved.
+tests and a progress update.
 
-每章依需要拆成多份英文 Notebook，以迭代實作、程式審查及測試推進；每個主要階段完成兩張簡報，
-整頁內容由專案開發者確認後才保存 Canva Prompt。Notebook 數量依理解程度及風險調整。
+每章依需要拆成多份英文 Notebook，以迭代實作、程式審查及測試推進。Notebook 數量依理解程度及風險調整。
 
 ### A. Pre-Agent foundation / Agent 前置基礎（目前）
 

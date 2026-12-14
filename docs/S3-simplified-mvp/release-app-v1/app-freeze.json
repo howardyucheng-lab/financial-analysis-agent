@@ -25,7 +25,7 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "f025897932ec09367cb462f321ae3c54610c6f3387381e3faa35f9a07d8fc8c0",
+  "app_tree_sha256": "4c39de76a2d386282fff33b1dd923fe2670d2f6d17acee7da69c3d39aaf7cc1a",
   "file_count": 154,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
@@ -143,7 +143,7 @@
     "app/demo-data/VZ-bb9bd377/settings.json": "f38d6402973fc55b03290c6b3899622011120b127f6e6ffd04b994b69c9f0a8f",
     "app/demo-data/VZ-bb9bd377/ui-links.json": "2517ee0fb6687d004d66bc7425437bde4102b65ae9942f071af2955b08387cde",
     "app/demo-data/VZ-bb9bd377/workflow-trace.json": "2d1fd0f855f03f78e5951032507f6b848c36e55158cb8270897a539bf2037e0e",
-    "app/demo-data/catalog.json": "c40d28a59593e70b2c1c4c15e9523dbfc63f27473f4dfd42c199a8fdac0237d8",
+    "app/demo-data/catalog.json": "ca8e5c499882a866e32c73735f43235faa443f799bd8392c71a553481e4494a2",
     "app/metadata/question-rationale.draft.json": "199f5d424cb66bb32f87e5f4717d24380c3c9fb7cd314ab5e6ac5f9b06829102",
     "app/metadata/signal-display.draft.json": "dac0aca4719c8935cd74e1adc86551231f05f15b96527bbac3dc5b66ac689a47",
     "app/requirements-app-dev.txt": "37b509dbd30eab843cc7baba03142886fe2bc2e7b8d87a11f2167a6b4a418f86",
@@ -175,11 +175,11 @@
     "app/s3_ui/run_store.py": "8879166da3fefdaf617baebb3fa72f37cd3796b6566a95d8208967c5d3ffe8ee",
     "app/s3_ui/runtime_check.py": "5cdf4f52532b62b4f8faf2897a18d607a0b010de83c030599584e49a9415dda9",
     "app/s3_ui/sensitive.py": "8ed2e6a92cb297dab1c6d546150f00450b5df8ca70d5b8f0093816e40017bb81",
-    "app/s3_ui/shell.py": "56b689607a048b338b0ae24c523591ea2be03c550b3b1ba3f2823be9b7400b62",
+    "app/s3_ui/shell.py": "e51bb34255c40be39ec9322e39dab19091b8c67ad13fe6809c8400569b0b7e90",
     "app/s3_ui/theme.css": "2972e7a5e63083502fb1d4bff9384ae154ead1c4fcada056ad9cf457c56b4004",
     "app/s3_ui/theme.py": "c85ad782a2df6b1f9a6a3872a6d87364bb4ea01ac222d5f79bf1e4fd4068377c",
-    "app/streamlit_app.py": "aa5125af13c0d0ec0cefba6caeac5e3234bed951af2f8acfdbb796e6479f7ba8",
-    "app/tools/build_demo_data.py": "3429193419baf0d40054e92f95293428cb58545baf6c2d5e78e6609ea53813a9",
+    "app/streamlit_app.py": "0fef2c80198ece335c42966e121f1699295e49a213b61d3af74766eb091bd15b",
+    "app/tools/build_demo_data.py": "05cc60fcb7318d7013f498d04b91143f79d546fee0f241093442acebf85877b6",
     "app/tools/capture_screenshots.py": "77e5295ed0f291d42761f26b78abb2b9957e32781871689bd5c79ab97ac8d08d",
     "app/tools/start_live.ps1": "1bc89298bf92223f720e617260049e111bab863b505b606b7b1984904a0b15a6"
   },
@@ -198,7 +198,17 @@
       "previous_app_tree_sha256_prefix": "ed668cbf377b",
       "previous_version": "1.0.1",
       "reason": "Project developer, 2026-12-11: cancel Profile + PIN (reverted, never deployed); keep the shared password and remove Live operator names from everything sent to the browser. Core runtime unchanged."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "f025897932ec",
+      "previous_version": "1.0.2",
+      "reason": "Project developer, 2026-12-11: rebrand the visible UI as FINAI (header brand 'FINAI', subtitle 'Due Diligence Workbench', browser tab title). No behaviour, identifiers, file names or core runtime changed."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "31e56833c7d2",
+      "previous_version": "1.0.3",
+      "reason": "Project developer, 2026-12-12: hide the four development and re-run Cached Demo results (UNP, ORCL, SHW and VZ re-runs on 1c7a5f6b) from the saved-result selector by default, behind an 'Archived' checkbox. All 9 results stay packaged and reachable by link. Core runtime unchanged; V1.0.3 not yet released."
     }
   ],
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

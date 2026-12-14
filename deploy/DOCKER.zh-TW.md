@@ -1,4 +1,4 @@
-# S3 Workbench V1.0｜Docker 化
+# FINAI V1.0｜Docker 化
 
 2026-12-10，Claude 準備。分支 `deploy/docker-v1.0`，從 release commit `1a55b80`（tag `s3-workbench-v1.0`）建立。凍結的核心 `382dd147` 與應用 `e28996c0836c` 都沒有修改。
 

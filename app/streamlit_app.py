@@ -16,7 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from s3_ui import shell  # noqa: E402
 from s3_ui.pages import investigation, overview, reports, review  # noqa: E402
 
-st.set_page_config(page_title="S3 Workbench", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(
+    page_title="FINAI · Financial Due Diligence Workbench",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 shell.inject_css()
 shell.reviewer_input()
 ctx = shell.context()

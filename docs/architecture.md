@@ -1,6 +1,29 @@
 # Architecture / 系統架構
 
-## Implementation collaboration (current)
+## Current architecture: FINAI V1.0.3 / 目前架構
+
+This section describes the system in this repository (app V1.0.3). The Azure deployment still runs V1.0.2, which differs in the visible brand name and in which Cached Demo results the selector lists. The sections after this one are earlier design notes, kept as history.
+
+| Layer | Location | Responsibility |
+| --- | --- | --- |
+| Engine entry points | `scripts/run_s3_one_click.py`, `scripts/run_s3_mvp.py` | Select the latest two 10-K filings and run the analysis. |
+| Workflow | `scripts/s3_workflow/` (`company.py`, `question.py`, `routing.py`, `state.py`) | LangGraph Company Graph runs the Question Subgraph once for each selected question, one at a time. |
+| Deterministic components | `scripts/s3_components/`, `scripts/s3_*.py` | Verified financial rows, numeric assembly, accounting-basis and metric-alignment gates, reconciliation, report composer. |
+| Core package | `src/financial_analysis_agent/` (`ingestion/`, `tools/`, `agent/`, `domain/`) | SEC Company Facts client, metrics and the 13 screening signals, passage ranking and citation-ID checks, requirement registry and question selection. |
+| Workbench | `app/streamlit_app.py`, `app/s3_ui/` | Overview, Investigation, Review Center, Reports; Live runner; access control; audit trail. |
+| Deployment | `Dockerfile`, `deploy/`, `.github/workflows/` | Container image, Azure scripts, CI. |
+
+Question pipeline: SEC 10-K and Company Facts → verified financial rows and Python calculations → embedding retrieval (`text-embedding-3-small`, top 15) → requirement judgement by `gpt-5.4-mini`, with conditional review by `gpt-6.2-sol` → citation validation and authorization gates → final claims written by `gpt-5.4-mini` from authorized evidence only, citation-ID checked → deterministic report composer. Verified figures, authorized explanations and information gaps are stored separately.
+
+Frozen boundaries:
+- The engine is frozen at tree fingerprint `382dd147`, and the Workbench at app freeze `4c39de76a2d3` (V1.0.3). CI checks both. The deployed V1.0.2 is app freeze `f025897932ec`.
+- The Workbench reads engine outputs and starts Live runs through `app/s3_ui/live_entry.py`. It does not change calculations or authorization decisions.
+
+Runtime data lives under `S3_VAR_DIR` (`/data` on Azure Files): run artifacts, `reviews.sqlite`, `budget.sqlite`, and the hash-chained audit log. Diagrams: [README §5 and §9](../README.md#5-system-architecture).
+
+## Historical design notes / 早期設計紀錄
+
+### Implementation collaboration (early stage)
 
 The Project Developer participates in actual architecture and core implementation. New concepts are prototyped and verified in English notebooks before jointly implementing the production `.py` flow. See [Development collaboration](development-collaboration.md) for the agreed process, responsibilities and provisional module structure.
 
@@ -83,6 +106,7 @@ The exact SQL schema is intentionally deferred until the first supported input i
 
 | Decision | Reason | Revisit when |
 |---|---|---|
+| V1.1 (2026-12-13): model routing must be justified by measured reliability, escalation rate, cost and latency against a single-model baseline ([ADR-V11-001](S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.zh-TW.md)) | The tested Mini→Sol cascade escalated 39/50 and cost about 16% more than Sol alone at list rates, with identical authorisation results | Escalation rate, prices, models or workload change materially |
 | Python 3.11+ package with `src` layout | Clear imports and familiar portfolio structure | Deployment runtime requires another version |
 | No runtime dependency yet | Avoid choosing frameworks before a requirement needs them | First ingestion milestone begins |
 | Protocol for analysis tools | Easy testing and low coupling | Multiple tool capabilities need discovery/registration |

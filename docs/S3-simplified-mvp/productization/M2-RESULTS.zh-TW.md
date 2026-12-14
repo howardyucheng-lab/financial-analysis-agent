@@ -1,4 +1,4 @@
-# S3 Workbench V1｜M2 前補充確認與 M2 實作驗收結果
+# FINAI V1｜M2 前補充確認與 M2 實作驗收結果
 
 2026-12-10，Claude 實作，分支 `feature/web-ui`。依專案開發者 M1 條件式核准的指示進行：先完成 6 項補充確認，再實作 M2。**未經獨立覆核；API 呼叫 0 次；未修改核心引擎（`scripts/`、`src/`）、`pyproject.toml`、Runtime Fingerprint 或既有 Benchmark；原始實驗紀錄（`docs/S3-simplified-mvp/experiments/`）無變更。** M2 完成後停止，待核准再進入 M3。
 

@@ -1,0 +1,6536 @@
+{
+ "fingerprint": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "max_output_tokens": 2500,
+  "files": {
+   "assessment.py": "e92cf219a33dcb72516e01dd220f21cfd37b90f9a26ed790963e586900b245bc",
+   "gate.py": "2709acd12666c11dd3c5072cfa180f9bf5f8ab82d8b7918167fc51d726587586",
+   "run_p2.py": "cdd9c769edf803d1495a7a1b0f7e2447d33046eef5e2c6c71278807cf85541db",
+   "p2-plan.json": "95257fd98d3d025a37902fec6ae7d67c0b62d456f5223e91544175acfa293597",
+   "CRITERIA.zh-TW.md": "7ac97bd82c7ec2ea8f1798629258a289931811548c29c601f9e1ad5f5123b06c"
+  }
+ },
+ "rows": [
+  {
+   "unit_id": "batch:H01+H19",
+   "usage": {
+    "input_tokens": 2535,
+    "output_tokens": 1565,
+    "total_tokens": 4100,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 0,
+     "cache_creation": 2532
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 299
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H01",
+      "evidence_set": [
+       "0001065280-26-000034-live-p0205"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0204",
+         "text": "We also earn revenue from advertisements presented on our streaming service, consumer products, live experiences and various other sources."
+        }
+       ],
+       "explained_entity": "Netflix (NFLX)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "Revenues for the year ended December 31, 2025 increased 16% as compared to the year ended December 31, 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Revenues"
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0204",
+         "text": "Revenues earned from sources other than monthly membership fees were not a material component of revenues"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "Revenues for the year ended December 31, 2025 increased 16%"
+        }
+       ],
+       "value": "revenues"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "primarily due to the growth in memberships, price increases, and increased advertising revenue, partially offset by unfavorable changes in foreign exchange rates, net of hedging."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage explains why consolidated revenue rose in 2025 versus 2024, but does not link those drivers to the change in operating income."
+     },
+     {
+      "candidate_id": "H19",
+      "evidence_set": [
+       "0001065280-26-000034-live-p0202"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0200",
+         "text": "our use of constant currency revenue"
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "a $2,909 million increase in operating income"
+        }
+       ],
+       "explained_entity": "Netflix (NFLX)"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "for the year ended December 31, 2025 increased $2,270 million as compared to the prior comparative period"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations"
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "The impact of higher operating income was partially offset by a $487 million increase in the provision for income taxes."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "a $2,909 million increase in operating income, driven by a $6,182 million increase in revenues"
+        }
+       ],
+       "value": "operating_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "a $2,909 million increase in operating income, driven by a $6,182 million increase in revenues and partially offset by a $2,237 million increase in cost of revenues primarily due to the increase in content amortization and other cost of revenues."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "Within the net income discussion, the passage directly explains that revenue growth drove the 2025 operating income increase and that higher cost of revenues partly offset it. The comparison is identified only as the prior comparative period."
+     }
+    ]
+   },
+   "seconds": 20.02
+  },
+  {
+   "unit_id": "batch:H02",
+   "usage": {
+    "input_tokens": 1434,
+    "output_tokens": 409,
+    "total_tokens": 1843,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 160
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H02",
+      "evidence_set": [
+       "H02-0"
+      ],
+      "entity": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H02"
+        }
+       ],
+       "explained_entity": "not stated"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H02-0",
+         "text": "Higher subscription pricing and a richer product mix."
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H02"
+        }
+       ],
+       "value": "unknown",
+       "name": null
+      },
+      "metric": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H02-0",
+         "text": "Higher subscription pricing and a richer product mix."
+        }
+       ],
+       "value": "not stated"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H02-0",
+         "text": "Higher subscription pricing and a richer product mix."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The fragment lists potential drivers but does not identify whose results they affected, the reporting or comparison year, or whether they explain a change in consolidated revenue."
+     }
+    ]
+   },
+   "seconds": 6.71
+  },
+  {
+   "unit_id": "batch:H03",
+   "usage": {
+    "input_tokens": 2122,
+    "output_tokens": 748,
+    "total_tokens": 2870,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 848
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H03",
+      "evidence_set": [
+       "0000109198-26-000008-live-p0207",
+       "0000109198-26-000008-live-p0208"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0207",
+         "text": "Net sales from our e-commerce sites combined amounted to approximately 2% of total sales for both fiscal 2026 and fiscal 2025."
+        }
+       ],
+       "explained_entity": "TJX Companies (TJX)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0207",
+         "text": "Net sales for fiscal 2026 totaled $60.4 billion, a 7% increase versus net sales of $56.4 billion for fiscal 2025."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > RESULTS OF OPERATIONS > Net Sales"
+        },
+        {
+         "passage_id": "0000109198-26-000008-live-p0207",
+         "text": "Net sales from our e-commerce sites combined amounted to approximately 2% of total sales for both fiscal 2026 and fiscal 2025."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0207",
+         "text": "Net sales for fiscal 2026 totaled $60.4 billion, a 7% increase versus net sales of $56.4 billion for fiscal 2025."
+        }
+       ],
+       "value": "net sales"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0207",
+         "text": "The increase includes a 5% increase in comp sales, a 2% increase from non-comp sales, and a neutral impact from foreign currency exchange rates."
+        },
+        {
+         "passage_id": "0000109198-26-000008-live-p0208",
+         "text": "Comp sales for fiscal 2026 were driven by a higher average basket and an increase in customer transactions."
+        }
+       ],
+       "value": "contribution"
+      },
+      "support": "direct",
+      "reason": "The passages explain TJX's 7% consolidated net sales increase from fiscal 2025 to fiscal 2026 through comparable and non-comparable sales growth, with no currency impact. They also identify a higher average basket and more customer transactions as drivers of comparable sales growth."
+     }
+    ]
+   },
+   "seconds": 9.94
+  },
+  {
+   "unit_id": "batch:H04",
+   "usage": {
+    "input_tokens": 1500,
+    "output_tokens": 441,
+    "total_tokens": 1941,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 226
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H04",
+      "evidence_set": [
+       "H04-1"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H04-0",
+         "text": "We report two segments."
+        }
+       ],
+       "explained_entity": "The registrant"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H04-1",
+         "text": "Harbor Services revenue increased 12%"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "H04-0",
+         "text": "We report two segments."
+        },
+        {
+         "passage_id": "H04-1",
+         "text": "Harbor Services revenue"
+        }
+       ],
+       "value": "segment",
+       "name": "Harbor Services"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H04-1",
+         "text": "Harbor Services revenue increased 12%"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H04-1",
+         "text": "Harbor Services revenue increased 12% because of new long-term towage contracts."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "New long-term towage contracts explain the Harbor Services segment’s revenue increase, but the passage does not link that increase to a change in consolidated revenue or identify the reporting and comparison years."
+     }
+    ]
+   },
+   "seconds": 6.87
+  },
+  {
+   "unit_id": "batch:H05",
+   "usage": {
+    "input_tokens": 1867,
+    "output_tokens": 781,
+    "total_tokens": 2648,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 593
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H05",
+      "evidence_set": [
+       "0001065280-26-000034-live-p0202"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0200",
+         "text": "our use of constant currency revenue"
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "Net income for the year ended December 31, 2025 increased $2,270 million"
+        }
+       ],
+       "explained_entity": "Netflix (NFLX)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "for the year ended December 31, 2025 increased $2,270 million as compared to the prior comparative period"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations"
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "Net income for the year ended December 31, 2025 increased $2,270 million"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "Net income for the year ended December 31, 2025 increased $2,270 million"
+        }
+       ],
+       "value": "net_income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "Net income"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "primarily due to a $2,909 million increase in operating income, driven by a $6,182 million increase in revenues and partially offset by a $2,237 million increase in cost of revenues primarily due to the increase in content amortization and other cost of revenues."
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0202",
+         "text": "The impact of higher operating income was partially offset by a $487 million increase in the provision for income taxes."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The company-wide results discussion explains why 2025 net income rose from the prior annual period: revenue growth drove higher operating income despite higher cost of revenues, and a higher tax provision partly offset the gain. The passage does not specify whether net income is attributable to the parent."
+     }
+    ]
+   },
+   "seconds": 10.0
+  },
+  {
+   "unit_id": "batch:H06+H40",
+   "usage": {
+    "input_tokens": 3023,
+    "output_tokens": 1846,
+    "total_tokens": 4869,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1749
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 652
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H06",
+      "evidence_set": [
+       "0000107263-26-000006-live-p0574"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "explained_entity": "Williams Companies (WMB)"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0574",
+         "text": "the impact of a change in a practice related to payroll timing"
+        },
+        {
+         "passage_id": "0000107263-26-000006-live-p0575",
+         "text": "the acquisition of Sequent Energy Management, L.P. and Sequent Energy Canada, Corp. (Sequent) in 2021"
+        },
+        {
+         "passage_id": "0000107263-26-000006-live-p0577",
+         "text": "the sale of certain liquids pipelines in the Transmission, Power & Gulf segment in 2023"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": [
+        2021,
+        2023
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0574",
+         "text": "Operating and maintenance expenses increased"
+        }
+       ],
+       "value": "operating_and_maintenance_expenses"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0574",
+         "text": "Operating and maintenance expenses increased primarily due to operating costs of the assets acquired at the West and Transmission, Power & Gulf segments; as well as unfavorable changes in employee-related costs, including the impact of a change in a practice related to payroll timing; and the net imbalance liability due to changes in pricing."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains the increase in consolidated operating and maintenance expenses, not the change in consolidated operating income. The nearby dates identify historical transactions, not the reporting and comparison years for the expense increase."
+     },
+     {
+      "candidate_id": "H40",
+      "evidence_set": [
+       "0000107263-26-000006-live-p0552"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "explained_entity": "Williams Companies (WMB)"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0552",
+         "text": "partially offset by the absence of the impact of a 2024 change in practice related to payroll timing"
+        },
+        {
+         "passage_id": "0000107263-26-000006-live-p0555",
+         "text": "the write-off of certain DJ Basin region assets in the West segment in 2025"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": null,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0552",
+         "text": "Operating and maintenance expenses increased"
+        }
+       ],
+       "value": "operating_and_maintenance_expenses"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0552",
+         "text": "Operating and maintenance expenses increased primarily due to operating costs of the assets acquired at the Transmission, Power & Gulf and West segments, as well as upstream operations at Other, and higher electricity and fuel primarily in the Northeast G&P segment (substantially offset by higher Service revenues discussed above), partially offset by the absence of the impact of a 2024 change in practice related to payroll timing."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage states causes and offsets for the increase in consolidated operating and maintenance expenses but does not tie them to a change in consolidated operating income. The surrounding discussion points to 2025, while the reference to 2024 dates the payroll practice change without establishing the comparison year."
+     }
+    ]
+   },
+   "seconds": 21.97
+  },
+  {
+   "unit_id": "batch:H07",
+   "usage": {
+    "input_tokens": 1457,
+    "output_tokens": 431,
+    "total_tokens": 1888,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 183
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H07",
+      "evidence_set": [
+       "H07-0"
+      ],
+      "entity": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H07"
+        }
+       ],
+       "explained_entity": "Not stated"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H07-0",
+         "text": "Higher subscription pricing, which added $310 million, partially offset by customer losses in Europe."
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H07-0",
+         "text": "partially offset by customer losses in Europe."
+        }
+       ],
+       "value": "unknown",
+       "name": null
+      },
+      "metric": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H07-0",
+         "text": "Higher subscription pricing, which added $310 million"
+        }
+       ],
+       "value": "Not stated"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H07-0",
+         "text": "Higher subscription pricing, which added $310 million, partially offset by customer losses in Europe."
+        }
+       ],
+       "value": "contribution"
+      },
+      "support": null,
+      "reason": "The excerpt quantifies a pricing contribution and identifies an offset, but does not establish that they explain a change in the registrant’s consolidated revenue or identify the periods compared."
+     }
+    ]
+   },
+   "seconds": 6.09
+  },
+  {
+   "unit_id": "batch:H08",
+   "usage": {
+    "input_tokens": 2066,
+    "output_tokens": 628,
+    "total_tokens": 2694,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 792
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H08",
+      "evidence_set": [
+       "0001065280-26-000034-live-p0205"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0203",
+         "text": "We primarily derive revenues from monthly membership fees for services related to streaming content to our members."
+        }
+       ],
+       "explained_entity": "Netflix (NFLX)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "Revenues for the year ended December 31, 2025 increased 16% as compared to the year ended December 31, 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Revenues"
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0204",
+         "text": "We also earn revenue from advertisements presented on our streaming service, consumer products, live experiences and various other sources."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "Revenues for the year ended December 31, 2025 increased 16%"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "primarily due to the growth in memberships, price increases, and increased advertising revenue, partially offset by unfavorable changes in foreign exchange rates, net of hedging."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage directly explains Netflix’s 16% consolidated revenue increase in 2025 versus 2024: membership growth, higher prices, and increased advertising revenue drove the increase, while unfavorable exchange-rate changes net of hedging partly offset it."
+     }
+    ]
+   },
+   "seconds": 8.21
+  },
+  {
+   "unit_id": "batch:H09+H45",
+   "usage": {
+    "input_tokens": 2227,
+    "output_tokens": 1379,
+    "total_tokens": 3606,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 953
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 345
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H09",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0700"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "the Company no longer solicits or accepts new customers"
+        }
+       ],
+       "explained_entity": "CVS Health"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "in 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "Revenues primarily relate to products for which the Company no longer solicits or accepts new customers, such as large case pensions and long-term care insurance products."
+        }
+       ],
+       "value": "segment",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "Total revenues increased $33 million, or 7.3%"
+        }
+       ],
+       "value": "total_revenues"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "primarily driven by higher net investment income driven by higher fixed income assets"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why revenue increased in a narrower part of CVS Health’s business, not why consolidated net income changed."
+     },
+     {
+      "candidate_id": "H45",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0618"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "the Company’s results of operations"
+        }
+       ],
+       "explained_entity": "CVS Health"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "for 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "the Company’s results of operations"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "results of operations"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "The following information summarizes the Company’s results of operations for 2025 compared to 2024."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "This lead-in identifies the company-wide comparison period but neither names net income nor explains a change. The adjacent passage refers readers to the prior year’s filing rather than supplying a cause."
+     }
+    ]
+   },
+   "seconds": 16.77
+  },
+  {
+   "unit_id": "batch:H10",
+   "usage": {
+    "input_tokens": 1511,
+    "output_tokens": 655,
+    "total_tokens": 2166,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 237
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 125
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H10",
+      "evidence_set": [
+       "H10-1"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H10"
+        },
+        {
+         "passage_id": "H10-0",
+         "text": "Operating income was $940 million compared with $812 million."
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H10-0",
+         "text": "Operating income was $940 million compared with $812 million."
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H10"
+        },
+        {
+         "passage_id": "H10-0",
+         "text": "Operating income was $940 million compared with $812 million."
+        }
+       ],
+       "value": "unknown",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H10-0",
+         "text": "Operating income was $940 million compared with $812 million."
+        }
+       ],
+       "value": "operating_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H10-1",
+         "text": "The $128 million improvement mainly reflected lower fuel costs and, to a lesser extent, higher cargo yields."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The adjacent comparison identifies the $128 million improvement as a rise in operating income. The nominated passage directly explains the rise, citing primarily lower fuel costs and secondarily higher cargo yields. The excerpts do not establish either year or confirm consolidated scope."
+     }
+    ]
+   },
+   "seconds": 8.72
+  },
+  {
+   "unit_id": "batch:H11+H32",
+   "usage": {
+    "input_tokens": 2658,
+    "output_tokens": 1985,
+    "total_tokens": 4643,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1384
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 273
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H11",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0505",
+       "0001031296-26-000046-live-p0506",
+       "0001031296-26-000046-live-p0507",
+       "0001031296-26-000046-live-p0508"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0504",
+         "text": "FirstEnergy’s most significant sources of cash are derived from electric service provided by its operating subsidiaries."
+        }
+       ],
+       "explained_entity": "FirstEnergy"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0505",
+         "text": "The increase in cash from operating activities in 2025 from 2024 is primarily due to:"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0504",
+         "text": "FirstEnergy’s most significant sources of cash are derived from electric service provided by its operating subsidiaries."
+        },
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > CAPITAL RESOURCES AND LIQUIDITY > Cash Flows From Operating Activities"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0505",
+         "text": "Net cash provided from operating activities was $3,700 million during 2025, $2,891 million during 2024, and $1,387 million during 2023."
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0505",
+         "text": "The increase in cash from operating activities in 2025 from 2024 is primarily due to:"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0506",
+         "text": "•Higher revenues from the implementation of base rate cases in Pennsylvania, New Jersey, and West Virginia;"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0507",
+         "text": "•Higher return on regulated capital investment programs;"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0508",
+         "text": "•Higher net transmission revenue collection based on the timing of formula rate collections;"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The lead-in and three following bullets explicitly connect the increase in FirstEnergy’s 2025 consolidated operating cash flow to higher base-rate revenues, higher returns on regulated capital investment, and the timing of transmission collections."
+     },
+     {
+      "candidate_id": "H32",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0513",
+       "0001031296-26-000046-live-p0514",
+       "0001031296-26-000046-live-p0515",
+       "0001031296-26-000046-live-p0516"
+      ],
+      "entity": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0513",
+         "text": "The increase in cash provided from operating activities was partially offset by:"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0515",
+         "text": "Temporary rate credits that were provided to JCP&L residential customers"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0516",
+         "text": "Lower dividend distribution received by FEV from its equity investment in Global Holding"
+        }
+       ],
+       "explained_entity": "Unnamed reporting company"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0514",
+         "text": "•The absence of net proceeds from the shareholder derivative lawsuit settlement in the second quarter of 2024;"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0515",
+         "text": "•Temporary rate credits that were provided to JCP&L residential customers during the third quarter of 2025, net of recoveries, as further discussed below;"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024,
+        2025
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > CAPITAL RESOURCES AND LIQUIDITY > Cash Flows From Operating Activities"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0515",
+         "text": "Temporary rate credits that were provided to JCP&L residential customers"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0516",
+         "text": "Lower dividend distribution received by FEV from its equity investment in Global Holding"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0513",
+         "text": "The increase in cash provided from operating activities was partially offset by:"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0513",
+         "text": "The increase in cash provided from operating activities was partially offset by:"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0514",
+         "text": "•The absence of net proceeds from the shareholder derivative lawsuit settlement in the second quarter of 2024;"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0515",
+         "text": "•Temporary rate credits that were provided to JCP&L residential customers during the third quarter of 2025, net of recoveries, as further discussed below;"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0516",
+         "text": "•Lower dividend distribution received by FEV from its equity investment in Global Holding; and"
+        }
+       ],
+       "value": "offset"
+      },
+      "support": "partial",
+      "reason": "The selected passages explain what limited the operating cash flow increase, not what drove it. The company-wide discussion names JCP&L and FEV as contributors but does not explicitly name the reporting company."
+     }
+    ]
+   },
+   "seconds": 23.45
+  },
+  {
+   "unit_id": "batch:H12+H29",
+   "usage": {
+    "input_tokens": 3610,
+    "output_tokens": 1492,
+    "total_tokens": 5102,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 2336
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 289
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H12",
+      "evidence_set": [
+       "0001048695-26-000077-live-p0415"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0415",
+         "text": "growth of our business"
+        }
+       ],
+       "explained_entity": "F5, Inc."
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0415",
+         "text": "Cash provided by operating activities during fiscal year 2026 was $959.5 million compared to $949.7 million in fiscal year 2025."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Liquidity and Capital Resources"
+        },
+        {
+         "passage_id": "0001048695-26-000077-live-p0414",
+         "text": "our operations worldwide"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0415",
+         "text": "Cash provided by operating activities for fiscal year 2026 increased from the prior year"
+        }
+       ],
+       "value": "cash provided by operating activities"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0415",
+         "text": "Cash provided by operating activities for fiscal year 2026 increased from the prior year primarily due to growth of our business as reflected by increases in collections during fiscal 2026, partially offset by purchases of inventory and higher cash expenditure to support our business growth."
+        },
+        {
+         "passage_id": "0001048695-26-000077-live-p0415",
+         "text": "cash generated from net income of $722.1 million"
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage explains the increase in operating cash flow. It cites fiscal 2026 net income as an input to operating cash flow but does not explain how or why net income changed from fiscal 2025."
+     },
+     {
+      "candidate_id": "H29",
+      "evidence_set": [
+       "0001048695-26-000077-live-p0410"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0410",
+         "text": "We recorded a 16.8% provision for income taxes"
+        }
+       ],
+       "explained_entity": "F5, Inc."
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0410",
+         "text": "for fiscal year 2026, compared to 14.3% in fiscal year 2025."
+        },
+        {
+         "passage_id": "0001048695-26-000077-live-p0410",
+         "text": "non-recurring benefits from foreign operations recorded in fiscal year 2025"
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": [
+        2025
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations"
+        },
+        {
+         "passage_id": "0001048695-26-000077-live-p0412",
+         "text": "Our worldwide effective tax rate"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0410",
+         "text": "The increase in effective tax rate from fiscal year 2025 to 2026"
+        }
+       ],
+       "value": "effective tax rate"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0410",
+         "text": "The increase in effective tax rate from fiscal year 2025 to 2026 is primarily due to the tax impact of non-recurring benefits from foreign operations recorded in fiscal year 2025."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage explains why the effective tax rate rose, but does not link that increase to any stated change in net income."
+     }
+    ]
+   },
+   "seconds": 17.84
+  },
+  {
+   "unit_id": "batch:H13",
+   "usage": {
+    "input_tokens": 2015,
+    "output_tokens": 634,
+    "total_tokens": 2649,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 741
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H13",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0705"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0707",
+         "text": "the Company’s total capital expenditures"
+        },
+        {
+         "passage_id": "0000064803-26-000010-live-p0705",
+         "text": "the impact of improved operating performance in the Health Care Benefits segment"
+        }
+       ],
+       "explained_entity": "CVS Health (CVS)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0705",
+         "text": "increased by $1.5 billion in 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0705",
+         "text": "Net cash provided by operating activities increased by $1.5 billion in 2025 compared to 2024 primarily due to the timing of payments and receipts and the impact of improved operating performance in the Health Care Benefits segment."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0705",
+         "text": "Net cash provided by operating activities"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0705",
+         "text": "primarily due to the timing of payments and receipts and the impact of improved operating performance in the Health Care Benefits segment"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage directly attributes the $1.5 billion increase in CVS Health’s consolidated operating cash flow from 2024 to 2025 to payment and receipt timing and improved Health Care Benefits performance. The segment is a driver, not the scope of the cash flow metric."
+     }
+    ]
+   },
+   "seconds": 9.0
+  },
+  {
+   "unit_id": "batch:H14+H44",
+   "usage": {
+    "input_tokens": 3054,
+    "output_tokens": 1870,
+    "total_tokens": 4924,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1780
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 512
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H14",
+      "evidence_set": [
+       "0000092380-26-000004-live-p0484"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "the Company issued to Passengers during 2022 and prior"
+        }
+       ],
+       "explained_entity": "Southwest Airlines"
+      },
+      "period": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "2024 Compared with 2023"
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "On July 28, 2022, the Company modified its policy"
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "the Company determined a reversal of a portion of this prior breakage revenue was warranted in 2024"
+        }
+       ],
+       "reporting_year": 2024,
+       "comparison_year": 2023,
+       "event_years": [
+        2022,
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "This adjustment is not reflective of base business revenue trends in fourth quarter 2024 or beyond."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "Represents a change in breakage revenue estimate related to flight credits"
+        }
+       ],
+       "value": "flight-credit breakage revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "based on actual Customer redemptions throughout 2024, as well as projected redemptions beyond 2024, the Company determined a reversal of a portion of this prior breakage revenue was warranted in 2024."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why Southwest reversed previously recognized flight-credit breakage revenue in 2024. It does not connect that adjustment to the change in consolidated revenue from 2024 to 2025."
+     },
+     {
+      "candidate_id": "H44",
+      "evidence_set": [
+       "0000092380-26-000004-live-p0415"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "The Company's operating income"
+        }
+       ],
+       "explained_entity": "Southwest Airlines"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "for the year ended December 31, 2025, increased compared to the same prior year period"
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "became effective May 28, 2025"
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "the Company’s results for the year ended December 31, 2024, included a reversal of $116 million of breakage revenue recorded in prior years related to a portion of flight credits issued to Customers during 2022 and prior"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2022,
+        2024,
+        2025
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "the Company earned an outsized portion of its 2025 operating income during the period."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "The Company's operating income, as shown above on a GAAP and non-GAAP basis"
+        }
+       ],
+       "value": "operating income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "increased compared to the same prior year period primarily driven by revenue initiatives, including the Company's policy change related to certain Customers' first and second checked bags that became effective May 28, 2025."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explicitly explains the year-over-year increase in operating income. It identifies revenue initiatives as a driver of operating income, but does not explain the change in consolidated revenue from 2024 to 2025."
+     }
+    ]
+   },
+   "seconds": 21.97
+  },
+  {
+   "unit_id": "batch:H15+H24",
+   "usage": {
+    "input_tokens": 2824,
+    "output_tokens": 1188,
+    "total_tokens": 4012,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1550
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 130
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H15",
+      "evidence_set": [
+       "0000107263-26-000006-live-p0606"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Period-Over-Period Operating Results – Williams’ Segments"
+        }
+       ],
+       "explained_entity": "Williams Companies"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0606",
+         "text": "the MountainWest Acquisition in February 2023"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": [
+        2023
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Segments"
+        }
+       ],
+       "value": "segment",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0606",
+         "text": "A $38 million increase in primarily transportation and storage revenues"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0606",
+         "text": "A $38 million increase in primarily transportation and storage revenues due to the MountainWest Acquisition in February 2023"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The excerpt attributes a segment revenue increase to the MountainWest acquisition, but it does not tie that increase to Williams’ consolidated revenue change or establish a 2025–2024 comparison."
+     },
+     {
+      "candidate_id": "H24",
+      "evidence_set": [
+       "0000107263-26-000006-live-p0705",
+       "0000107263-26-000006-live-p0706"
+      ],
+      "entity": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "NWP - Results of Operations"
+        }
+       ],
+       "explained_entity": "NWP"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0705",
+         "text": "rate increases effective April 1, 2025, and an increase in long-term firm transportation, partially offset by one less billing day in 2025"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": null,
+       "event_years": [
+        2025
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "NWP - Results of Operations"
+        }
+       ],
+       "value": "subsidiary_group",
+       "name": "NWP"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0705",
+         "text": "An increase in Natural gas transportation service revenues"
+        },
+        {
+         "passage_id": "0000107263-26-000006-live-p0706",
+         "text": "a decrease in Other service revenues"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0705",
+         "text": "An increase in Natural gas transportation service revenues primarily due to rate increases effective April 1, 2025, and an increase in long-term firm transportation, partially offset by one less billing day in 2025 and a decrease in short-term firm transportation"
+        },
+        {
+         "passage_id": "0000107263-26-000006-live-p0706",
+         "text": "Partially offset by a decrease in Other service revenues from lower park and loan services."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passages explain NWP’s 2025 revenue drivers and offsets, not Williams’ consolidated revenue change. They do not establish that the comparison year is 2024."
+     }
+    ]
+   },
+   "seconds": 14.36
+  },
+  {
+   "unit_id": "batch:H16",
+   "usage": {
+    "input_tokens": 1456,
+    "output_tokens": 580,
+    "total_tokens": 2036,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 182
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 91
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H16",
+      "evidence_set": [
+       "H16-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H16-0",
+         "text": "our partially owned terminals"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H16-0",
+         "text": "Net income including noncontrolling interests rose 18%"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H16"
+        },
+        {
+         "passage_id": "H16-0",
+         "text": "Net income including noncontrolling interests"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H16-0",
+         "text": "Net income including noncontrolling interests rose 18%"
+        }
+       ],
+       "value": "net_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H16-0",
+         "text": "including noncontrolling interests"
+        }
+       ],
+       "value": "including_nci"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H16-0",
+         "text": "Net income including noncontrolling interests rose 18%, reflecting stronger results at our partially owned terminals."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The passage directly attributes the registrant’s 18% increase in consolidated net income, including noncontrolling interests, to stronger results at its partially owned terminals. It does not identify the reporting or comparison year."
+     }
+    ]
+   },
+   "seconds": 7.65
+  },
+  {
+   "unit_id": "batch:H17",
+   "usage": {
+    "input_tokens": 1468,
+    "output_tokens": 432,
+    "total_tokens": 1900,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 194
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H17",
+      "evidence_set": [
+       "H17-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Liquidity and Capital Resources > H17"
+        }
+       ],
+       "explained_entity": "the registrant that filed these passages"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H17-0",
+         "text": "in 2025 and $1.9 billion in 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Liquidity and Capital Resources > H17"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H17-0",
+         "text": "Cash from operations"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "H17-0",
+         "text": "Cash from operations was $2.3 billion in 2025 and $1.9 billion in 2024."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage shows that operating cash flow increased from 2024 to 2025, but it does not explain why."
+     }
+    ]
+   },
+   "seconds": 6.07
+  },
+  {
+   "unit_id": "batch:H18+H50",
+   "usage": {
+    "input_tokens": 3200,
+    "output_tokens": 1331,
+    "total_tokens": 4531,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1926
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 356
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H18",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0403",
+       "0001031296-26-000046-live-p0404",
+       "0001031296-26-000046-live-p0405",
+       "0001031296-26-000046-live-p0406"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "FIRSTENERGY'S CONSOLIDATED RESULTS OF OPERATIONS"
+        }
+       ],
+       "explained_entity": "FirstEnergy"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0403",
+         "text": "in 2025, as compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Integrated Segment — 2025 Compared with 2024"
+        }
+       ],
+       "value": "segment",
+       "name": "Integrated"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0403",
+         "text": "Total operating expenses increased $813 million"
+        }
+       ],
+       "value": "operating_expenses"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0403",
+         "text": "Total operating expenses increased $813 million in 2025, as compared to 2024, primarily due to:"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0404",
+         "text": "Fuel costs increased $188 million in 2025, as compared to 2024, primarily due to higher unit costs and higher consumption volumes."
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0405",
+         "text": "Purchased power costs, which have no material impact to earnings, increased $435 million in 2025, as compared to 2024, primarily due to higher unit costs and capacity expenses."
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0406",
+         "text": "Other operating expenses increased $162 million in 2025, as compared to 2024"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The adjacent bullets identify drivers of the Integrated segment’s operating-expense increase, but the evidence does not link those drivers to the change in FirstEnergy’s consolidated operating income."
+     },
+     {
+      "candidate_id": "H50",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0424"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "FIRSTENERGY'S CONSOLIDATED RESULTS OF OPERATIONS"
+        }
+       ],
+       "explained_entity": "FirstEnergy"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "in 2025, as compared to 2024"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "the absence of a $12 million impairment charge associated with the Akron general office in the third quarter of 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Stand-Alone Transmission Segment — 2025 Compared with 2024"
+        }
+       ],
+       "value": "segment",
+       "name": "Stand-Alone Transmission"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "Total operating expenses increased $26 million"
+        }
+       ],
+       "value": "operating_expenses"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "primarily due to higher depreciation and property tax expenses from a higher asset base, partially offset by lower operating and maintenance expenses and the absence of a $12 million impairment charge associated with the Akron general office in the third quarter of 2024."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why Stand-Alone Transmission’s operating expenses rose, including what offset the increase. It does not explain the change in FirstEnergy’s consolidated operating income."
+     }
+    ]
+   },
+   "seconds": 16.25
+  },
+  {
+   "unit_id": "batch:H20",
+   "usage": {
+    "input_tokens": 1468,
+    "output_tokens": 553,
+    "total_tokens": 2021,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 194
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 207
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H20",
+      "evidence_set": [
+       "H20-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Liquidity and Capital Resources > Cash Flows > H20"
+        }
+       ],
+       "explained_entity": "the registrant that filed these passages"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H20-0",
+         "text": "Operating cash flow decreased in the prior year primarily due to a one-time pension contribution made in 2023."
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": [
+        2023
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Liquidity and Capital Resources > Cash Flows > H20"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H20-0",
+         "text": "Operating cash flow decreased"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H20-0",
+         "text": "primarily due to a one-time pension contribution made in 2023."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The passage directly explains the prior-year decline in operating cash flow. It dates the pension contribution to 2023 but does not establish the reporting or comparison year."
+     }
+    ]
+   },
+   "seconds": 7.43
+  },
+  {
+   "unit_id": "batch:H21",
+   "usage": {
+    "input_tokens": 1464,
+    "output_tokens": 464,
+    "total_tokens": 1928,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 190
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H21",
+      "evidence_set": [
+       "H21-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H21-0",
+         "text": "Net earnings attributable to Larkspur"
+        }
+       ],
+       "explained_entity": "Larkspur"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H21-0",
+         "text": "increased $210 million"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H21-0",
+         "text": "Net earnings attributable to Larkspur"
+        },
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H21"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H21-0",
+         "text": "Net earnings attributable to Larkspur increased $210 million"
+        }
+       ],
+       "value": "net_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H21-0",
+         "text": "Net earnings attributable to Larkspur"
+        }
+       ],
+       "value": "parent"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H21-0",
+         "text": "driven by higher operating income and a lower effective tax rate."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The passage attributes the $210 million increase in net earnings attributable to Larkspur to higher operating income and a lower effective tax rate. It does not identify the reporting or comparison year."
+     }
+    ]
+   },
+   "seconds": 6.49
+  },
+  {
+   "unit_id": "batch:H22",
+   "usage": {
+    "input_tokens": 1469,
+    "output_tokens": 546,
+    "total_tokens": 2015,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 195
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 124
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H22",
+      "evidence_set": [
+       "H22-0"
+      ],
+      "entity": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "H22-0",
+         "text": "Operating cash flow of the Utility Group increased"
+        }
+       ],
+       "explained_entity": "Utility Group"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H22-0",
+         "text": "Operating cash flow of the Utility Group increased"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "H22-0",
+         "text": "of the Utility Group"
+        }
+       ],
+       "value": "subsidiary_group",
+       "name": "Utility Group"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H22-0",
+         "text": "Operating cash flow"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H22-0",
+         "text": "increased, reflecting recovery of deferred fuel balances."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "Recovery of deferred fuel balances directly explains the Utility Group’s increase, but the group excludes Northgate Capital and is not the full consolidated registrant. The passage does not identify the reporting or comparison year."
+     }
+    ]
+   },
+   "seconds": 7.27
+  },
+  {
+   "unit_id": "batch:H23",
+   "usage": {
+    "input_tokens": 1468,
+    "output_tokens": 443,
+    "total_tokens": 1911,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 194
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H23",
+      "evidence_set": [
+       "H23-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H23-0",
+         "text": "Our operating margin expanded"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H23-0",
+         "text": "expanded to 14.2% from 12.9%"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Executive Summary > H23"
+        },
+        {
+         "passage_id": "H23-0",
+         "text": "Our operating margin"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H23-0",
+         "text": "operating margin"
+        }
+       ],
+       "value": "operating_margin"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H23-0",
+         "text": "as labor productivity gains more than covered wage inflation."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The executive summary directly attributes the registrant’s operating margin increase from 12.9% to 14.2% to labor productivity gains that outweighed wage inflation. It does not identify the reporting or comparison year."
+     }
+    ]
+   },
+   "seconds": 6.1
+  },
+  {
+   "unit_id": "batch:H25",
+   "usage": {
+    "input_tokens": 2329,
+    "output_tokens": 700,
+    "total_tokens": 3029,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1055
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H25",
+      "evidence_set": [
+       "0000092380-26-000004-live-p0415"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "The Company's operating income"
+        }
+       ],
+       "explained_entity": "Southwest Airlines (LUV)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "for the year ended December 31, 2025, increased compared to the same prior year period"
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "became effective May 28, 2025"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2025
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "The Company's operating income, as shown above on a GAAP and non-GAAP basis"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "The Company's operating income"
+        }
+       ],
+       "value": "operating_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "increased compared to the same prior year period primarily driven by revenue initiatives, including the Company's policy change related to certain Customers' first and second checked bags that became effective May 28, 2025."
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0415",
+         "text": "This increase was combined with outperformance of cost reduction goals and lower year-over-year Fuel and oil expense primarily driven by lower jet fuel prices, partially offset by higher salaries, wages, and benefits expense."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage directly explains why Southwest's consolidated operating income rose in 2025 versus 2024: revenue initiatives, including the checked-bag policy change, drove the increase, while better-than-targeted cost reductions and lower jet fuel prices helped. Higher salaries, wages, and benefits partly offset those gains."
+     }
+    ]
+   },
+   "seconds": 9.37
+  },
+  {
+   "unit_id": "batch:H26+H42",
+   "usage": {
+    "input_tokens": 2212,
+    "output_tokens": 1453,
+    "total_tokens": 3665,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 938
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 293
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H26",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0725"
+      ],
+      "entity": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Distribution Segment"
+        }
+       ],
+       "explained_entity": "JCP&L"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "in 2025, as compared to 2024"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "the implementation of the base rate case in February 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Distribution Segment"
+        }
+       ],
+       "value": "segment",
+       "name": "Distribution"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "Net income increased $50 million"
+        }
+       ],
+       "value": "net income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "Net income increased $50 million"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "Net income increased $50 million in 2025, as compared to 2024, primarily due to higher revenues from the implementation of the base rate case in February 2024"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "partially offset by higher operating expenses"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains the increase in JCP&L’s Distribution segment net income. Higher revenues are cited as a driver, but the passage does not explain FirstEnergy’s consolidated revenue change."
+     },
+     {
+      "candidate_id": "H42",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0743"
+      ],
+      "entity": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Transmission Segment"
+        }
+       ],
+       "explained_entity": "JCP&L"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "in 2025, as compared to 2024"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "a non-recoverable charge related to an abandoned transmission project in the second quarter 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Transmission Segment"
+        }
+       ],
+       "value": "segment",
+       "name": "Transmission"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "Net income increased $14 million"
+        }
+       ],
+       "value": "net income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "Net income increased $14 million"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "Net income increased $14 million in 2025, as compared to 2024, primarily due to higher revenues from regulated transmission investments that increased rate base, higher capitalized financing costs and the absence of a non-recoverable charge related to an abandoned transmission project in the second quarter 2024."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains the increase in JCP&L’s Transmission segment net income. Higher revenues are one cause of that increase, not an explanation of FirstEnergy’s consolidated revenue change."
+     }
+    ]
+   },
+   "seconds": 17.35
+  },
+  {
+   "unit_id": "batch:H27",
+   "usage": {
+    "input_tokens": 1857,
+    "output_tokens": 850,
+    "total_tokens": 2707,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 583
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 123
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H27",
+      "evidence_set": [
+       "0000048465-26-000071-live-p0236"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0235",
+         "text": "the Company’s fiscal 2027 organic net sales outlook."
+        }
+       ],
+       "explained_entity": "Hormel Foods (HRL)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0236",
+         "text": "the divestitures that occurred in fiscal 2026"
+        },
+        {
+         "passage_id": "0000048465-26-000071-live-p0236",
+         "text": "compares fiscal 2026 net sales (GAAP) with fiscal 2025 net sales adjusted to exclude the impact of divestitures"
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": [
+        2026
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0235",
+         "text": "the divestitures related to the controlling equity interest in Justin’s, LLC, the Company's Brazil operations and the whole-bird turkey business."
+        },
+        {
+         "passage_id": "0000048465-26-000071-live-p0236",
+         "text": "fiscal 2026 net sales (GAAP)"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0236",
+         "text": "Organic net sales for fiscal 2026 presented elsewhere in this filing compares fiscal 2026 net sales (GAAP) with fiscal 2025 net sales adjusted to exclude the impact of divestitures"
+        }
+       ],
+       "value": "Organic net sales (non-GAAP)"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0236",
+         "text": "compares fiscal 2026 net sales (GAAP) with fiscal 2025 net sales adjusted to exclude the impact of divestitures and is used to evaluate fiscal 2026 performance against the prior year."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage defines the fiscal 2026 organic net sales comparison by adjusting fiscal 2025 sales for divestitures. It does not state why consolidated GAAP net sales changed from fiscal 2025 to fiscal 2026."
+     }
+    ]
+   },
+   "seconds": 10.79
+  },
+  {
+   "unit_id": "batch:H28",
+   "usage": {
+    "input_tokens": 1505,
+    "output_tokens": 553,
+    "total_tokens": 2058,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 231
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 93
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H28",
+      "evidence_set": [
+       "H28-1"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H28-1",
+         "text": "we retired eleven aircraft"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H28-1",
+         "text": "during the year"
+        },
+        {
+         "passage_id": "H28-0",
+         "text": "Operating income was $940 million compared with $812 million."
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > H28"
+        }
+       ],
+       "value": "unknown",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H28-0",
+         "text": "Operating income was $940 million compared with $812 million."
+        }
+       ],
+       "value": "operating_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "H28-1",
+         "text": "Fuel prices fell during the year, we retired eleven aircraft, and cargo demand was strong."
+        }
+       ],
+       "value": "co_movement"
+      },
+      "support": null,
+      "reason": "The adjacent passage reports an increase in operating income, but neither passage links that increase to fuel prices, aircraft retirements, or cargo demand. The excerpts do not identify the years or establish consolidated scope."
+     }
+    ]
+   },
+   "seconds": 7.46
+  },
+  {
+   "unit_id": "batch:H30",
+   "usage": {
+    "input_tokens": 2570,
+    "output_tokens": 595,
+    "total_tokens": 3165,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1296
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H30",
+      "evidence_set": [
+       "0000092380-26-000004-live-p0520"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0520",
+         "text": "the Company received significant financial assistance"
+        }
+       ],
+       "explained_entity": "Southwest Airlines (LUV)"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0520",
+         "text": "During 2025, cash flows were impacted through the early repayment of payroll support loans."
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0520",
+         "text": "this assistance had a significant impact on the Company's reported GAAP financial results through 2021"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": null,
+       "event_years": [
+        2021
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0520",
+         "text": "As detailed in Note 6 to the Consolidated Financial Statements"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0520",
+         "text": "During 2025, cash flows were impacted through the early repayment of payroll support loans."
+        }
+       ],
+       "value": "cash flows (not identified as operating cash flow)"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0520",
+         "text": "During 2025, cash flows were impacted through the early repayment of payroll support loans."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage links early loan repayment to 2025 cash flows generally, but it does not identify operating cash flow or explain how it changed from 2024."
+     }
+    ]
+   },
+   "seconds": 8.36
+  },
+  {
+   "unit_id": "batch:H31+H37",
+   "usage": {
+    "input_tokens": 2813,
+    "output_tokens": 1422,
+    "total_tokens": 4235,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1539
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 326
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H31",
+      "evidence_set": [
+       "0001104659-26-017410-live-p0177"
+      ],
+      "entity": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Consolidated Sales and Earnings"
+        }
+       ],
+       "explained_entity": "Unnamed filing company"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "income of $41 million in 2025 compared to charges of $420 million in 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Consolidated Sales and Earnings"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "Business consolidation and other activities resulted in income of $41 million in 2025 compared to charges of $420 million in 2024."
+        }
+       ],
+       "value": "Income and charges from business consolidation and other activities"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "The amounts in 2025 primarily include an $81 million gain related to the sale of the Saudi Arabian business and costs for previously announced facility closures and a loss related to the aluminum cups transaction."
+        },
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "The 2024 amounts primarily relate to a $233 million noncash charge to adjust the carrying value of the aluminum cups business to its fair value less cost to sell and facility shutdown costs."
+        }
+       ],
+       "value": "composition_only"
+      },
+      "support": null,
+      "reason": "The passage breaks down a consolidated line item for both years but does not link that line item's swing to the change in consolidated net income. The excerpt does not name the filing company."
+     },
+     {
+      "candidate_id": "H37",
+      "evidence_set": [
+       "0001104659-26-017410-live-p0176"
+      ],
+      "entity": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Consolidated Sales and Earnings"
+        }
+       ],
+       "explained_entity": "Unnamed filing company"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0176",
+         "text": "Selling, general and administrative (SG&A) was $566 million in 2025 compared to $647 million in 2024."
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Consolidated Sales and Earnings"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0176",
+         "text": "Selling, general and administrative (SG&A) was $566 million in 2025 compared to $647 million in 2024."
+        }
+       ],
+       "value": "Selling, general and administrative expense"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0176",
+         "text": "The decrease was primarily due to 2024 including $82 million of incremental cash bonuses and stock-based compensation cost from the successful sale of the aerospace business."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explicitly explains the decrease in consolidated SG&A, not the change in consolidated net income. The excerpt does not name the filing company."
+     }
+    ]
+   },
+   "seconds": 17.29
+  },
+  {
+   "unit_id": "batch:H33",
+   "usage": {
+    "input_tokens": 2478,
+    "output_tokens": 659,
+    "total_tokens": 3137,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1204
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H33",
+      "evidence_set": [
+       "0000109198-26-000008-live-p0257"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0257",
+         "text": "Our operating cash flows increased by $758 million compared to fiscal 2025"
+        }
+       ],
+       "explained_entity": "TJX Companies (TJX)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0257",
+         "text": "Net cash provided by operating activities was $6.9 billion in fiscal 2026 and $6.1 billion in fiscal 2025."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > ANALYSIS OF FINANCIAL CONDITION > Liquidity and Capital Resources"
+        },
+        {
+         "passage_id": "0000109198-26-000008-live-p0257",
+         "text": "Net cash provided by operating activities was $6.9 billion in fiscal 2026 and $6.1 billion in fiscal 2025."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0257",
+         "text": "Net cash provided by operating activities"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0257",
+         "text": "Our operating cash flows increased by $758 million compared to fiscal 2025 primarily due to an increase in net income and an increase in accrued expenses reflecting higher incentive compensation costs. This was partially offset by an increase in merchandise inventories net of accounts payable."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The passage directly explains TJX’s $758 million increase in consolidated operating cash flow from fiscal 2025 to fiscal 2026: higher net income and higher accrued expenses tied to incentive compensation drove the increase, while higher merchandise inventories net of accounts payable partially offset it."
+     }
+    ]
+   },
+   "seconds": 8.6
+  },
+  {
+   "unit_id": "batch:H34",
+   "usage": {
+    "input_tokens": 1458,
+    "output_tokens": 723,
+    "total_tokens": 2181,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 184
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 261
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H34",
+      "evidence_set": [
+       "H34-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H34-0",
+         "text": "we repaid our term loan"
+        }
+       ],
+       "explained_entity": "the registrant that filed these passages"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H34-0",
+         "text": "for the year"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Summary > H34"
+        }
+       ],
+       "value": "unknown",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H34-0",
+         "text": "which lifted net income for the year"
+        }
+       ],
+       "value": "net_income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H34-0",
+         "text": "net income for the year"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H34-0",
+         "text": "Interest expense fell $96 million because we repaid our term loan, which lifted net income for the year."
+        }
+       ],
+       "value": "contribution"
+      },
+      "support": "partial",
+      "reason": "The passage identifies lower interest expense from the term-loan repayment as a positive contributor to net income, but does not state the overall year-over-year change. It also does not identify the calendar years, confirm consolidated scope, or specify the attribution basis."
+     }
+    ]
+   },
+   "seconds": 9.23
+  },
+  {
+   "unit_id": "batch:H35",
+   "usage": {
+    "input_tokens": 1462,
+    "output_tokens": 451,
+    "total_tokens": 1913,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 188
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H35",
+      "evidence_set": [
+       "H35-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H35-0",
+         "text": "Company-wide revenue declined 4%, mainly because we exited the offshore charter business during the year."
+        }
+       ],
+       "explained_entity": "the registrant that filed these passages"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H35-0",
+         "text": "during the year"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H35-0",
+         "text": "Company-wide revenue"
+        },
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Harbor Services > H35"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H35-0",
+         "text": "revenue declined 4%"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H35-0",
+         "text": "Company-wide revenue declined 4%, mainly because we exited the offshore charter business during the year."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "Despite the Harbor Services heading, the sentence explicitly describes company-wide revenue and identifies the offshore charter exit as the main reason for the 4% decline. It does not specify calendar years."
+     }
+    ]
+   },
+   "seconds": 6.15
+  },
+  {
+   "unit_id": "batch:H36",
+   "usage": {
+    "input_tokens": 1956,
+    "output_tokens": 954,
+    "total_tokens": 2910,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 682
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 136
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H36",
+      "evidence_set": [
+       "0000048465-26-000071-live-p0252",
+       "0000048465-26-000071-live-p0253",
+       "0000048465-26-000071-live-p0254",
+       "0000048465-26-000071-live-p0255"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0252",
+         "text": "Cash flows from operating activities were impacted by changes in operating assets and liabilities and higher net earnings."
+        }
+       ],
+       "explained_entity": "Hormel Foods (HRL), the filing registrant"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0253",
+         "text": "In fiscal 2026, accounts receivable decreased $33 million due to lower sales. In fiscal 2025, accounts receivable was comparable to the prior year, decreasing $4 million."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > LIQUIDITY AND CAPITAL RESOURCES > Cash Provided by (Used in) Operating Activities"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0252",
+         "text": "Cash flows from operating activities"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000048465-26-000071-live-p0252",
+         "text": "Cash flows from operating activities were impacted by changes in operating assets and liabilities and higher net earnings."
+        },
+        {
+         "passage_id": "0000048465-26-000071-live-p0253",
+         "text": "In fiscal 2026, accounts receivable decreased $33 million due to lower sales."
+        },
+        {
+         "passage_id": "0000048465-26-000071-live-p0254",
+         "text": "Net income taxes payable benefited from the receipt of $89.2 million in federal income tax refunds during fiscal 2026."
+        },
+        {
+         "passage_id": "0000048465-26-000071-live-p0255",
+         "text": "Accounts payable and accrued expenses decreased $51 million in fiscal 2026 primarily due to the timing of payments and feed and livestock payment deferrals which were partially offset by higher marketing accruals."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The company-wide liquidity discussion attributes the fiscal 2026 change in operating cash flow versus fiscal 2025 to higher net earnings and changes in operating assets and liabilities. The following passages explain the receivables, tax refund, and payment-timing effects."
+     }
+    ]
+   },
+   "seconds": 11.97
+  },
+  {
+   "unit_id": "batch:H38+H39",
+   "usage": {
+    "input_tokens": 2473,
+    "output_tokens": 1306,
+    "total_tokens": 3779,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1199
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 273
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H38",
+      "evidence_set": [
+       "0001048695-26-000077-live-p0396"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0395",
+         "text": "our fiscal 2026 financial results"
+        }
+       ],
+       "explained_entity": "F5, Inc. (FFIV)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "Net product revenues increased 18.9% in fiscal year 2026 from fiscal year 2025."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "Net Product Revenues."
+        }
+       ],
+       "value": "product",
+       "name": "Product"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "The increase of $284.8 million in net product revenues"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "The increase of $284.8 million in net product revenues for fiscal year 2026 was due to an increase in revenues associated with systems and software of $217.6 million and $67.2 million, respectively."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "partial",
+      "reason": "Higher systems and software revenues explain the $284.8 million increase in product revenue, not the full change in consolidated revenue."
+     },
+     {
+      "candidate_id": "H39",
+      "evidence_set": [
+       "0001048695-26-000077-live-p0397"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0395",
+         "text": "our fiscal 2026 financial results"
+        }
+       ],
+       "explained_entity": "F5, Inc. (FFIV)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0397",
+         "text": "Net service revenues increased 2.8% in fiscal year 2026 from fiscal year 2025."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0397",
+         "text": "Net Service Revenues."
+        }
+       ],
+       "value": "product",
+       "name": "Service"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0397",
+         "text": "The increase of $43.8 million in service revenue"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0397",
+         "text": "The increase of $43.8 million in service revenue for fiscal year 2026 was primarily the result of increased sales of maintenance contracts."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "partial",
+      "reason": "Increased maintenance contract sales primarily explain the $43.8 million increase in service revenue, not the full change in consolidated revenue."
+     }
+    ]
+   },
+   "seconds": 15.69
+  },
+  {
+   "unit_id": "batch:H41+H46",
+   "usage": {
+    "input_tokens": 2487,
+    "output_tokens": 1229,
+    "total_tokens": 3716,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1213
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 162
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H41",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0700"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "products for which the Company no longer solicits or accepts new customers"
+        }
+       ],
+       "explained_entity": "CVS Health (CVS)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "in 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "Revenues primarily relate to products for which the Company no longer solicits or accepts new customers, such as large case pensions and long-term care insurance products."
+        }
+       ],
+       "value": "segment",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "Total revenues increased $33 million, or 7.3%"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "primarily driven by higher net investment income driven by higher fixed income assets."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The passage directly explains the $33 million revenue increase at the segment level, not the change in consolidated revenue. The surrounding text describes the segment’s revenue sources but does not name the segment."
+     },
+     {
+      "candidate_id": "H46",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0620"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0621",
+         "text": "the revenues of the Company’s segments"
+        }
+       ],
+       "explained_entity": "CVS Health (CVS)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0620",
+         "text": "in 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0620",
+         "text": "The increase in total revenues was driven by growth across all operating segments."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0620",
+         "text": "Total revenues increased $29.3 billion, or 7.8%"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0620",
+         "text": "The increase in total revenues was driven by growth across all operating segments."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage states that growth across all operating segments drove CVS Health’s $29.3 billion increase in consolidated revenue in 2025 versus 2024."
+     }
+    ]
+   },
+   "seconds": 14.85
+  },
+  {
+   "unit_id": "batch:H43",
+   "usage": {
+    "input_tokens": 1444,
+    "output_tokens": 616,
+    "total_tokens": 2060,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 170
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 181
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H43",
+      "evidence_set": [
+       "H43-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Executive Summary > H43"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "H43-0",
+         "text": "Adjusted operating margin expanded 90 basis points"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Executive Summary > H43"
+        }
+       ],
+       "value": "unknown",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "H43-0",
+         "text": "Adjusted operating margin"
+        }
+       ],
+       "value": "adjusted operating margin"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "H43-0",
+         "text": "Adjusted operating margin expanded 90 basis points, primarily from productivity gains."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The passage directly attributes the increase in adjusted operating margin to productivity gains. It does not establish that the same explanation applies to unadjusted operating margin, and it identifies neither the years nor the reporting scope."
+     }
+    ]
+   },
+   "seconds": 8.12
+  },
+  {
+   "unit_id": "batch:H47",
+   "usage": {
+    "input_tokens": 1805,
+    "output_tokens": 635,
+    "total_tokens": 2440,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 531
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H47",
+      "evidence_set": [
+       "0000107263-26-000006-live-p0475"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0475",
+         "text": "attributable to The Williams Companies, Inc."
+        }
+       ],
+       "explained_entity": "The Williams Companies, Inc."
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0475",
+         "text": "for the year ended December 31, 2025, increased $393 million compared to the year ended December 31, 2024."
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Overview of Year Ended December 31, 2025"
+        },
+        {
+         "passage_id": "0000107263-26-000006-live-p0475",
+         "text": "Net income (loss) attributable to The Williams Companies, Inc."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0475",
+         "text": "Net income (loss)"
+        }
+       ],
+       "value": "net_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0475",
+         "text": "Net income (loss) attributable to The Williams Companies, Inc."
+        }
+       ],
+       "value": "parent"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0475",
+         "text": "increased $393 million compared to the year ended December 31, 2024. Further discussion of the results is found in this report in the Results of Operations."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage reports a $393 million increase in consolidated net income attributable to Williams from 2024 to 2025, but refers readers elsewhere without explaining why it increased."
+     }
+    ]
+   },
+   "seconds": 8.17
+  },
+  {
+   "unit_id": "batch:H48",
+   "usage": {
+    "input_tokens": 1840,
+    "output_tokens": 870,
+    "total_tokens": 2710,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 566
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 149
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H48",
+      "evidence_set": [
+       "0000109198-26-000008-live-p0232"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0232",
+         "text": "Net income was $5.5 billion in fiscal 2026 compared to $4.9 billion in fiscal 2025."
+        }
+       ],
+       "explained_entity": "TJX Companies (TJX)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0232",
+         "text": "Net income was $5.5 billion in fiscal 2026 compared to $4.9 billion in fiscal 2025."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > RESULTS OF OPERATIONS > Net Income and Diluted Earnings Per Share"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0232",
+         "text": "Net income was $5.5 billion in fiscal 2026 compared to $4.9 billion in fiscal 2025."
+        }
+       ],
+       "value": "net_income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0232",
+         "text": "Net income was $5.5 billion in fiscal 2026 compared to $4.9 billion in fiscal 2025."
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000109198-26-000008-live-p0232",
+         "text": "The credit card interchange fees litigation settlement and related expenses resulted in a net benefit of $0.14 on diluted earnings per share in fiscal 2026."
+        },
+        {
+         "passage_id": "0000109198-26-000008-live-p0232",
+         "text": "Foreign currency had a $0.01 negative impact on diluted earnings per share in fiscal 2026 compared to a $0.01 positive impact on diluted earnings per share in fiscal 2025."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage reports TJX’s consolidated net income for both years but does not state the attribution basis or explain the increase. It links the settlement and currency effects only to diluted earnings per share."
+     }
+    ]
+   },
+   "seconds": 10.76
+  },
+  {
+   "unit_id": "batch:H49",
+   "usage": {
+    "input_tokens": 2616,
+    "output_tokens": 899,
+    "total_tokens": 3515,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1342
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 145
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H49",
+      "evidence_set": [
+       "0001104659-26-017410-live-p0196"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0199",
+         "text": "with limited recourse to Ball"
+        }
+       ],
+       "explained_entity": "Ball Corporation"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0196",
+         "text": "Cash flows provided by operating activities were $1.26 billion in 2025"
+        },
+        {
+         "passage_id": "0001104659-26-017410-live-p0196",
+         "text": "of which $766 million was paid in 2024 and $168 million was paid in 2025. In January 2026, the company received a refund of $104 million related to these payments."
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": null,
+       "event_years": [
+        2024,
+        2025,
+        2026
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0195",
+         "text": "Cash flows from the historical aerospace reportable segment are presented within each cash flow statement category in the consolidated statements of cash flows."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0196",
+         "text": "Cash flows provided by operating activities were $1.26 billion in 2025"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0196",
+         "text": "Cash flows provided by operating activities were $1.26 billion in 2025, primarily driven by earnings from continuing operations of $915 million, along with reconciling adjustments to operating cash flows of $478 million and working capital outflows of $131 million."
+        },
+        {
+         "passage_id": "0001104659-26-017410-live-p0196",
+         "text": "We have estimated a total cash tax of $830 million for the sale of the aerospace business, of which $766 million was paid in 2024 and $168 million was paid in 2025."
+        }
+       ],
+       "value": "composition_only"
+      },
+      "support": null,
+      "reason": "The passage breaks down Ball’s 2025 consolidated operating cash flow. It lists aerospace-sale tax payments for 2024 and 2025 but does not state that the difference contributed to a year-over-year change in operating cash flow."
+     }
+    ]
+   },
+   "seconds": 11.39
+  },
+  {
+   "unit_id": "single:H42",
+   "usage": {
+    "input_tokens": 1804,
+    "output_tokens": 678,
+    "total_tokens": 2482,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 530
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 95
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H42",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0743"
+      ],
+      "entity": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Transmission Segment"
+        }
+       ],
+       "explained_entity": "JCP&L"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "in 2025, as compared to 2024"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "a non-recoverable charge related to an abandoned transmission project in the second quarter 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Transmission Segment"
+        }
+       ],
+       "value": "segment",
+       "name": "Transmission"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "Net income increased $14 million"
+        }
+       ],
+       "value": "net income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "Net income increased $14 million"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0743",
+         "text": "primarily due to higher revenues from regulated transmission investments that increased rate base, higher capitalized financing costs and the absence of a non-recoverable charge related to an abandoned transmission project in the second quarter 2024."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why JCP&L’s Transmission segment net income rose in 2025 versus 2024. Higher segment revenue is cited as a cause of that increase; the passage does not explain FirstEnergy’s consolidated revenue change."
+     }
+    ]
+   },
+   "seconds": 8.8
+  },
+  {
+   "unit_id": "single:H01",
+   "usage": {
+    "input_tokens": 2067,
+    "output_tokens": 620,
+    "total_tokens": 2687,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 793
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H01",
+      "evidence_set": [
+       "0001065280-26-000034-live-p0205"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0203",
+         "text": "We primarily derive revenues from monthly membership fees for services related to streaming content to our members."
+        }
+       ],
+       "explained_entity": "Netflix (NFLX)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "Revenues for the year ended December 31, 2025 increased 16% as compared to the year ended December 31, 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Revenues"
+        },
+        {
+         "passage_id": "0001065280-26-000034-live-p0204",
+         "text": "We also earn revenue from advertisements presented on our streaming service, consumer products, live experiences and various other sources."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "Revenues for the year ended December 31, 2025 increased 16%"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001065280-26-000034-live-p0205",
+         "text": "primarily due to the growth in memberships, price increases, and increased advertising revenue, partially offset by unfavorable changes in foreign exchange rates, net of hedging."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why Netflix’s consolidated revenue increased in 2025 versus 2024, but it does not explain the change in operating income or link the revenue increase to a stated portion of that change."
+     }
+    ]
+   },
+   "seconds": 7.87
+  },
+  {
+   "unit_id": "single:H45",
+   "usage": {
+    "input_tokens": 1712,
+    "output_tokens": 531,
+    "total_tokens": 2243,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 438
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H45",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0618"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "the Company’s results of operations"
+        }
+       ],
+       "explained_entity": "CVS Health (CVS)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "for 2025 compared to 2024."
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "the Company’s results of operations"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "results of operations"
+        }
+       ],
+       "value": "not stated"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0618",
+         "text": "The following information summarizes the Company’s results of operations for 2025 compared to 2024."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The nominated passage introduces CVS Health’s company-wide 2025 versus 2024 results but does not identify net income or explain its change. The adjacent passage only refers readers to the prior year’s filing for the 2024 versus 2023 comparison."
+     }
+    ]
+   },
+   "seconds": 7.1
+  },
+  {
+   "unit_id": "single:H31",
+   "usage": {
+    "input_tokens": 2447,
+    "output_tokens": 749,
+    "total_tokens": 3196,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1173
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 71
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H31",
+      "evidence_set": [
+       "0001104659-26-017410-live-p0177"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "These amounts represented less than 1 percent and 4 percent of consolidated net sales for 2025 and 2024, respectively."
+        }
+       ],
+       "explained_entity": "Ball Corporation (BALL)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "Business consolidation and other activities resulted in income of $41 million in 2025 compared to charges of $420 million in 2024."
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > RESULTS OF OPERATIONS > Consolidated Sales and Earnings"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "Business consolidation and other activities resulted in income of $41 million in 2025 compared to charges of $420 million in 2024."
+        }
+       ],
+       "value": "Income or charges from business consolidation and other activities"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "The amounts in 2025 primarily include an $81 million gain related to the sale of the Saudi Arabian business and costs for previously announced facility closures and a loss related to the aluminum cups transaction."
+        },
+        {
+         "passage_id": "0001104659-26-017410-live-p0177",
+         "text": "The 2024 amounts primarily relate to a $233 million noncash charge to adjust the carrying value of the aluminum cups business to its fair value less cost to sell and facility shutdown costs."
+        }
+       ],
+       "value": "composition_only"
+      },
+      "support": null,
+      "reason": "The passage compares Ball’s business consolidation and other activities line item across the two years and identifies its major components. It does not state how that line item contributed to the change in consolidated net income."
+     }
+    ]
+   },
+   "seconds": 9.85
+  },
+  {
+   "unit_id": "single:H09",
+   "usage": {
+    "input_tokens": 1957,
+    "output_tokens": 814,
+    "total_tokens": 2771,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 683
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 243
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H09",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0700"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "Revenues primarily relate to products for which the Company no longer solicits or accepts new customers"
+        }
+       ],
+       "explained_entity": "CVS Health (CVS)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "in 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "Revenues primarily relate to products for which the Company no longer solicits or accepts new customers, such as large case pensions and long-term care insurance products."
+        }
+       ],
+       "value": "segment",
+       "name": "Corporate And Other"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "Total revenues increased $33 million, or 7.3%"
+        }
+       ],
+       "value": "total revenues"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "primarily driven by higher net investment income driven by higher fixed income assets"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why segment revenues rose in 2025 versus 2024. It names net investment income as a driver of revenue growth, but does not explain the change in CVS Health’s consolidated net income."
+     }
+    ]
+   },
+   "seconds": 10.48
+  },
+  {
+   "unit_id": "single:H06",
+   "usage": {
+    "input_tokens": 2277,
+    "output_tokens": 630,
+    "total_tokens": 2907,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1003
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 134
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H06",
+      "evidence_set": [
+       "0000107263-26-000006-live-p0574"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "explained_entity": "Williams Companies (WMB)"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0574",
+         "text": "Operating and maintenance expenses increased primarily due to"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0574",
+         "text": "Operating and maintenance expenses increased"
+        }
+       ],
+       "value": "operating and maintenance expenses"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0574",
+         "text": "Operating and maintenance expenses increased primarily due to operating costs of the assets acquired at the West and Transmission, Power & Gulf segments; as well as unfavorable changes in employee-related costs, including the impact of a change in a practice related to payroll timing; and the net imbalance liability due to changes in pricing."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why Williams’ consolidated operating and maintenance expenses increased, but it neither identifies the reporting and comparison years nor explicitly links the expense increase to a change in operating income."
+     }
+    ]
+   },
+   "seconds": 8.18
+  },
+  {
+   "unit_id": "single:H38",
+   "usage": {
+    "input_tokens": 2234,
+    "output_tokens": 857,
+    "total_tokens": 3091,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 960
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 290
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H38",
+      "evidence_set": [
+       "0001048695-26-000077-live-p0396"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0395",
+         "text": "our fiscal 2026 financial results"
+        }
+       ],
+       "explained_entity": "F5, Inc. (FFIV)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "Net product revenues increased 18.9% in fiscal year 2026 from fiscal year 2025."
+        }
+       ],
+       "reporting_year": 2026,
+       "comparison_year": 2025,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "Net Product Revenues."
+        }
+       ],
+       "value": "product",
+       "name": "Product"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "Net product revenues increased 18.9%"
+        }
+       ],
+       "value": "net product revenues"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001048695-26-000077-live-p0396",
+         "text": "The increase of $284.8 million in net product revenues for fiscal year 2026 was due to an increase in revenues associated with systems and software of $217.6 million and $67.2 million, respectively."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains F5’s fiscal 2026 increase in net product revenue versus fiscal 2025, but it does not state how that increase contributed to the change in consolidated revenue."
+     }
+    ]
+   },
+   "seconds": 10.69
+  },
+  {
+   "unit_id": "single:H40",
+   "usage": {
+    "input_tokens": 2274,
+    "output_tokens": 807,
+    "total_tokens": 3081,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1000
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 236
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H40",
+      "evidence_set": [
+       "0000107263-26-000006-live-p0552"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "explained_entity": "Williams Companies (WMB)"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0555",
+         "text": "in the West segment in 2025."
+        },
+        {
+         "passage_id": "0000107263-26-000006-live-p0552",
+         "text": "a 2024 change in practice related to payroll timing"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": null,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Williams’ Consolidated Overview"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0552",
+         "text": "Operating and maintenance expenses increased"
+        }
+       ],
+       "value": "operating and maintenance expenses"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000107263-26-000006-live-p0552",
+         "text": "Operating and maintenance expenses increased primarily due to operating costs of the assets acquired at the Transmission, Power & Gulf and West segments"
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage explains why Williams’ consolidated operating and maintenance expenses increased, but does not link that increase to a change in operating income. The surrounding text places the discussion in 2025; the nominated passage mentions 2024 as the year of a payroll practice change without establishing it as the comparison year."
+     }
+    ]
+   },
+   "seconds": 10.33
+  },
+  {
+   "unit_id": "single:H41",
+   "usage": {
+    "input_tokens": 1957,
+    "output_tokens": 684,
+    "total_tokens": 2641,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 683
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 130
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H41",
+      "evidence_set": [
+       "0000064803-26-000010-live-p0700"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "the Company no longer solicits or accepts new customers"
+        }
+       ],
+       "explained_entity": "CVS Health"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "in 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0699",
+         "text": "Revenues primarily relate to products for which the Company no longer solicits or accepts new customers, such as large case pensions and long-term care insurance products."
+        }
+       ],
+       "value": "segment",
+       "name": "Corporate And Other"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "Total revenues increased $33 million, or 7.3%"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000064803-26-000010-live-p0700",
+         "text": "primarily driven by higher net investment income driven by higher fixed income assets"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why Corporate and Other segment revenue rose in 2025 versus 2024, but it does not identify that increase as a driver of CVS Health’s consolidated revenue change."
+     }
+    ]
+   },
+   "seconds": 8.9
+  },
+  {
+   "unit_id": "single:H26",
+   "usage": {
+    "input_tokens": 1868,
+    "output_tokens": 745,
+    "total_tokens": 2613,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 594
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 178
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H26",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0725"
+      ],
+      "entity": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Distribution Segment - 2025 compared with 2024"
+        }
+       ],
+       "explained_entity": "JCP&L"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "Net income increased $50 million in 2025, as compared to 2024, primarily due to higher revenues from the implementation of the base rate case in February 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "JCP&L’s Distribution Segment"
+        }
+       ],
+       "value": "segment",
+       "name": "Distribution"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "Net income increased $50 million in 2025"
+        }
+       ],
+       "value": "net income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "Net income increased $50 million"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0725",
+         "text": "primarily due to higher revenues from the implementation of the base rate case in February 2024, the absence of a $53 million charge in connection with the base rate case settlement agreement"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why JCP&L’s Distribution segment net income rose in 2025 versus 2024. Higher segment revenue is cited as a driver of net income, not as an explanation of FirstEnergy’s consolidated revenue change."
+     }
+    ]
+   },
+   "seconds": 9.49
+  },
+  {
+   "unit_id": "single:H14",
+   "usage": {
+    "input_tokens": 2160,
+    "output_tokens": 794,
+    "total_tokens": 2954,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 886
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 157
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H14",
+      "evidence_set": [
+       "0000092380-26-000004-live-p0484"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "flight credits the Company issued to Passengers during 2022 and prior"
+        }
+       ],
+       "explained_entity": "Southwest Airlines (LUV)"
+      },
+      "period": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "2024 Compared with 2023"
+        },
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "On July 28, 2022, the Company modified its policy"
+        }
+       ],
+       "reporting_year": 2024,
+       "comparison_year": 2023,
+       "event_years": [
+        2022
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "breakage revenue estimate related to flight credits the Company issued to Passengers during 2022 and prior"
+        }
+       ],
+       "value": "product",
+       "name": "Passenger flight credits"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "a reversal of a portion of this prior breakage revenue was warranted in 2024"
+        }
+       ],
+       "value": "Passenger flight-credit breakage revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0000092380-26-000004-live-p0484",
+         "text": "based on actual Customer redemptions throughout 2024, as well as projected redemptions beyond 2024, the Company determined a reversal of a portion of this prior breakage revenue was warranted in 2024."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "Actual and projected flight-credit redemptions explain why Southwest reversed some previously recognized breakage revenue in 2024. The excerpt does not link that reversal to any portion of the change in consolidated revenue from 2024 to 2025."
+     }
+    ]
+   },
+   "seconds": 10.12
+  },
+  {
+   "unit_id": "single:H50",
+   "usage": {
+    "input_tokens": 2456,
+    "output_tokens": 680,
+    "total_tokens": 3136,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 1182
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 123
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "H50",
+      "evidence_set": [
+       "0001031296-26-000046-live-p0424"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "FIRSTENERGY'S CONSOLIDATED RESULTS OF OPERATIONS"
+        }
+       ],
+       "explained_entity": "FirstEnergy (FE)"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "in 2025, as compared to 2024"
+        },
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "the absence of a $12 million impairment charge associated with the Akron general office in the third quarter of 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Stand-Alone Transmission Segment — 2025 Compared with 2024"
+        }
+       ],
+       "value": "segment",
+       "name": "Stand-Alone Transmission"
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "Total operating expenses increased $26 million"
+        }
+       ],
+       "value": "operating_expenses"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "0001031296-26-000046-live-p0424",
+         "text": "primarily due to higher depreciation and property tax expenses from a higher asset base, partially offset by lower operating and maintenance expenses and the absence of a $12 million impairment charge associated with the Akron general office in the third quarter of 2024."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains why operating expenses rose in FirstEnergy’s Stand-Alone Transmission segment, not why FirstEnergy’s consolidated operating income changed."
+     }
+    ]
+   },
+   "seconds": 8.63
+  },
+  {
+   "unit_id": "batch:D14",
+   "usage": {
+    "input_tokens": 1499,
+    "output_tokens": 621,
+    "total_tokens": 2120,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 225
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 133
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D14",
+      "evidence_set": [
+       "D14-1"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Non-GAAP Financial Measures > D14"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "D14-1",
+         "text": "Adjusted net income increased 11%, primarily due to lower interest expense."
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Non-GAAP Financial Measures"
+        },
+        {
+         "passage_id": "D14-1",
+         "text": "Adjusted net income increased 11%"
+        }
+       ],
+       "value": "unknown",
+       "name": null
+      },
+      "metric": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "D14-1",
+         "text": "Adjusted net income"
+        }
+       ],
+       "value": "adjusted net income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "D14-1",
+         "text": "Adjusted net income"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D14-1",
+         "text": "Adjusted net income increased 11%, primarily due to lower interest expense."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "Lower interest expense is the stated primary cause of the increase in adjusted net income, not reported net income. The excerpt does not establish the years, consolidated scope, or attribution basis."
+     }
+    ]
+   },
+   "seconds": 8.28
+  },
+  {
+   "unit_id": "batch:D20",
+   "usage": {
+    "input_tokens": 1945,
+    "output_tokens": 486,
+    "total_tokens": 2431,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 671
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D20",
+      "evidence_set": [
+       "D20-2"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D20-2",
+         "text": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D20-2",
+         "text": "during 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D20-2",
+         "text": "Consolidated Net Income"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D20-2",
+         "text": "The changes in Consolidated Net Income"
+        }
+       ],
+       "value": "net_income"
+      },
+      "basis": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "D20-2",
+         "text": "Consolidated Net Income"
+        }
+       ],
+       "value": "not_stated"
+      },
+      "causal": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "D20-2",
+         "text": "were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses."
+        }
+       ],
+       "value": "none"
+      },
+      "support": null,
+      "reason": "The passage identifies the registrant’s consolidated net income change from 2024 to 2025 but refers to an earlier discussion without stating the drivers. The adjacent footnotes list amounts without explaining their effect on the net income change."
+     }
+    ]
+   },
+   "seconds": 6.73
+  },
+  {
+   "unit_id": "batch:D27",
+   "usage": {
+    "input_tokens": 1658,
+    "output_tokens": 518,
+    "total_tokens": 2176,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 384
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 60
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D27",
+      "evidence_set": [
+       "D27-0"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Machinery, Power & Energy"
+        }
+       ],
+       "explained_entity": "Caterpillar Inc."
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D27-0",
+         "text": "in 2025, compared with $11.437 billion in 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "mismatch",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Machinery, Power & Energy"
+        }
+       ],
+       "value": "subsidiary_group",
+       "name": "Machinery, Power & Energy"
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D27-0",
+         "text": "Net cash provided by operating activities"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D27-0",
+         "text": "The increase was primarily due to lower working capital requirements and lower cash taxes paid. These were partially offset by lower profit before taxes, adjusted for non-cash items."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": null,
+      "reason": "The passage explains the 2025 increase in operating cash flow for Machinery, Power & Energy, which excludes Financial Products. It does not explain the consolidated change or state how much this group contributed to it."
+     }
+    ]
+   },
+   "seconds": 7.02
+  },
+  {
+   "unit_id": "batch:D30",
+   "usage": {
+    "input_tokens": 2200,
+    "output_tokens": 795,
+    "total_tokens": 2995,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 926
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 142
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D30",
+      "evidence_set": [
+       "D30-0",
+       "D30-1",
+       "D30-2",
+       "D30-3"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D30-2",
+         "text": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix."
+        }
+       ],
+       "explained_entity": "the registrant that filed these passages"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D30-0",
+         "text": "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025"
+        },
+        {
+         "passage_id": "D30-3",
+         "text": "Total selling, general and administrative expenses decreased $266 million from 2024"
+        },
+        {
+         "passage_id": "D30-2",
+         "text": "the carryover impact of pricing actions taken in 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": [
+        2024
+       ]
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Consolidated Results of Operations"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D30-0",
+         "text": "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025"
+        }
+       ],
+       "value": "operating_income"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D30-0",
+         "text": "due to the following:"
+        },
+        {
+         "passage_id": "D30-2",
+         "text": "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix."
+        },
+        {
+         "passage_id": "D30-3",
+         "text": "Total selling, general and administrative expenses decreased $266 million from 2024"
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The consolidated operating-income lead-in links the 2025 decline to the drivers that follow: higher input costs and unfavorable volume/mix more than offset higher pricing, while lower selling, general and administrative expenses provided a favorable offset versus 2024."
+     }
+    ]
+   },
+   "seconds": 10.03
+  },
+  {
+   "unit_id": "batch:D04",
+   "usage": {
+    "input_tokens": 1525,
+    "output_tokens": 482,
+    "total_tokens": 2007,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 251
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D04",
+      "evidence_set": [
+       "D04-1"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > Results of Operations > D04"
+        },
+        {
+         "passage_id": "D04-1",
+         "text": "Total net sales increased 6%"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D04-1",
+         "text": "Total net sales increased 6%"
+        }
+       ],
+       "reporting_year": null,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D04-1",
+         "text": "Total net sales increased 6%, led by a 14% increase in Aftermarket Services, partly offset by lower equipment deliveries."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D04-1",
+         "text": "Total net sales"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D04-1",
+         "text": "led by a 14% increase in Aftermarket Services, partly offset by lower equipment deliveries."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The passage identifies growth in Aftermarket Services as the main driver of the registrant’s 6% increase in total net sales and lower equipment deliveries as a partial offset. It does not name either year."
+     }
+    ]
+   },
+   "seconds": 6.67
+  },
+  {
+   "unit_id": "batch:D06",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 505,
+    "total_tokens": 2538,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 759
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D06",
+      "evidence_set": [
+       "D06-2"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D06-2",
+         "text": "We generated $9.3 billion of cash provided by operating activities"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "2025 Results"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": null,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "EXECUTIVE SUMMARY > 2025 Results"
+        },
+        {
+         "passage_id": "D06-2",
+         "text": "We generated $9.3 billion of cash provided by operating activities"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D06-2",
+         "text": "Cash provided by operating activities was positively impacted by $0.3 billion"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "uncertain",
+       "evidence": [
+        {
+         "passage_id": "D06-2",
+         "text": "Cash provided by operating activities was positively impacted by $0.3 billion due to the enactment of H.R.1 and the reinstatement of 100% bonus depreciation."
+        }
+       ],
+       "value": "contribution"
+      },
+      "support": "partial",
+      "reason": "The passage identifies a $0.3 billion boost to 2025 consolidated operating cash flow from H.R.1 and reinstated bonus depreciation, but it does not establish the 2024 operating cash flow baseline or explain the full year-over-year change."
+     }
+    ]
+   },
+   "seconds": 7.13
+  },
+  {
+   "unit_id": "batch:D08",
+   "usage": {
+    "input_tokens": 1955,
+    "output_tokens": 562,
+    "total_tokens": 2517,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 681
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D08",
+      "evidence_set": [
+       "D08-2"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024 > D08"
+        },
+        {
+         "passage_id": "D08-2",
+         "text": "Interest expense decreased $19 million"
+        }
+       ],
+       "explained_entity": "the registrant that filed these passages"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "FISCAL 2025 COMPARED TO FISCAL 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024"
+        },
+        {
+         "passage_id": "D08-3",
+         "text": "the consolidated financial statements included in Item 8 of Part II of this 10-K"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D08-2",
+         "text": "Interest expense decreased $19 million"
+        }
+       ],
+       "value": "interest_expense"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D08-2",
+         "text": "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage directly explains the registrant’s $19 million decrease in consolidated interest expense from fiscal 2024 to fiscal 2025: hedging savings drove the decrease, while higher rates on refinanced long-term debt partially offset it."
+     }
+    ]
+   },
+   "seconds": 7.61
+  },
+  {
+   "unit_id": "batch:D16",
+   "usage": {
+    "input_tokens": 1961,
+    "output_tokens": 482,
+    "total_tokens": 2443,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 687
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D16",
+      "evidence_set": [
+       "D16-2"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D16-0",
+         "text": "During the first quarter of 2025, Verizon reclassified recurring device protection and insurance related plan revenues from Other revenue into Wireless service revenue."
+        },
+        {
+         "passage_id": "D16-2",
+         "text": "our Consumer segment"
+        }
+       ],
+       "explained_entity": "Verizon"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D16-2",
+         "text": "increased during 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D16-2",
+         "text": "Consolidated operating revenues"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D16-2",
+         "text": "operating revenues increased"
+        }
+       ],
+       "value": "revenue"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D16-2",
+         "text": "primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage directly explains Verizon’s consolidated revenue increase in 2025 versus 2024: higher Consumer segment revenue was the primary driver, and lower Business segment revenue partially offset the gain."
+     }
+    ]
+   },
+   "seconds": 6.55
+  },
+  {
+   "unit_id": "batch:D24",
+   "usage": {
+    "input_tokens": 1785,
+    "output_tokens": 554,
+    "total_tokens": 2339,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 511
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 77
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D24",
+      "evidence_set": [
+       "D24-2"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D24-3",
+         "text": "our cash provided by operating activities"
+        }
+       ],
+       "explained_entity": "the registrant"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D24-2",
+         "text": "decreased in 2025 compared to 2024"
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "heading",
+         "text": "Item 7. MD&A > LIQUIDITY AND CAPITAL RESOURCES > Operating activities > D24"
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D24-2",
+         "text": "Cash provided by operating activities"
+        }
+       ],
+       "value": "operating_cash_flow"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D24-2",
+         "text": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage directly attributes the registrant’s consolidated operating cash flow decline from 2024 to 2025 to the timing of payments to taxing authorities and purchased tax credits. No adjacent passage is needed to establish that explanation."
+     }
+    ]
+   },
+   "seconds": 7.39
+  },
+  {
+   "unit_id": "batch:D25",
+   "usage": {
+    "input_tokens": 2175,
+    "output_tokens": 617,
+    "total_tokens": 2792,
+    "input_token_details": {
+     "audio": 0,
+     "cache_read": 1271,
+     "cache_creation": 901
+    },
+    "output_token_details": {
+     "audio": 0,
+     "reasoning": 0
+    }
+   },
+   "output": {
+    "assessments": [
+     {
+      "candidate_id": "D25",
+      "evidence_set": [
+       "D25-2"
+      ],
+      "entity": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D25-0",
+         "text": "These actions, while driving more efficiency, accountability, and agility as a company, will lay the foundation for the future of Starbucks."
+        }
+       ],
+       "explained_entity": "Starbucks"
+      },
+      "period": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D25-2",
+         "text": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024."
+        }
+       ],
+       "reporting_year": 2025,
+       "comparison_year": 2024,
+       "event_years": []
+      },
+      "scope": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D25-2",
+         "text": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024."
+        }
+       ],
+       "value": "consolidated",
+       "name": null
+      },
+      "metric": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D25-2",
+         "text": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024."
+        }
+       ],
+       "value": "operating_margin"
+      },
+      "basis": {
+       "judgement": "aligned",
+       "evidence": [],
+       "value": "not_applicable"
+      },
+      "causal": {
+       "judgement": "aligned",
+       "evidence": [
+        {
+         "passage_id": "D25-2",
+         "text": "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+        }
+       ],
+       "value": "stated_cause"
+      },
+      "support": "direct",
+      "reason": "The nominated passage directly explains Starbucks’ 710-basis-point decline in consolidated operating margin from fiscal 2024 to fiscal 2025 and quantifies the primary drivers."
+     }
+    ]
+   },
+   "seconds": 8.2
+  }
+ ]
+}
