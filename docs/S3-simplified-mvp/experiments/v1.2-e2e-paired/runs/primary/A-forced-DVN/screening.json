@@ -1,0 +1,935 @@
+{
+  "screening": {
+    "ticker": "DVN",
+    "previous_year": 2024,
+    "current_year": 2025,
+    "signals": [
+      {
+        "name": "operating_margin_deterioration",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [],
+        "missing": [
+          "2024:revenue",
+          "2025:revenue",
+          "2024:operating_income",
+          "2025:operating_income"
+        ],
+        "rule": {
+          "operator": "lte",
+          "threshold": -0.02,
+          "unit": "margin_change"
+        },
+        "values": {
+          "previous_margin": null,
+          "current_margin": null,
+          "margin_change": null
+        }
+      },
+      {
+        "name": "net_margin_deterioration",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [],
+        "missing": [
+          "2024:revenue",
+          "2025:revenue",
+          "2024:net_income",
+          "2025:net_income"
+        ],
+        "rule": {
+          "operator": "lte",
+          "threshold": -0.02,
+          "unit": "margin_change"
+        },
+        "values": {
+          "previous_margin": null,
+          "current_margin": null,
+          "margin_change": null
+        }
+      },
+      {
+        "name": "revenue_profit_divergence",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [],
+        "missing": [
+          "2024:revenue",
+          "2025:revenue",
+          "2024:operating_income",
+          "2025:operating_income",
+          "2024:net_income",
+          "2025:net_income"
+        ],
+        "rule": {
+          "operator": "directional",
+          "description": "revenue rises and operating income or net income falls"
+        },
+        "values": {
+          "previous_revenue": null,
+          "previous_operating_income": null,
+          "previous_net_income": null,
+          "current_revenue": null,
+          "current_operating_income": null,
+          "current_net_income": null
+        }
+      },
+      {
+        "name": "weak_cash_conversion",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "operating_cash_flow",
+            "value": 6711000000,
+            "unit": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_8ea8ea0c-11c9-477f-9460-1116e365c4b7"
+          }
+        ],
+        "missing": [
+          "2025:net_income"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "lt",
+          "threshold": 0.8,
+          "unit": "ratio"
+        },
+        "values": {
+          "current_ratio": null
+        }
+      },
+      {
+        "name": "cash_conversion_deterioration",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "operating_cash_flow",
+            "value": 6600000000,
+            "unit": "USD",
+            "period_start": "2024-01-01",
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_864ab40a-4f86-480f-9e45-b5b2dfaf5c08"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "operating_cash_flow",
+            "value": 6711000000,
+            "unit": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_8ea8ea0c-11c9-477f-9460-1116e365c4b7"
+          }
+        ],
+        "missing": [
+          "2024:net_income",
+          "2025:net_income"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "lte",
+          "threshold": -0.25,
+          "unit": "ratio_change"
+        },
+        "values": {
+          "previous_ratio": null,
+          "current_ratio": null,
+          "ratio_change": null
+        }
+      },
+      {
+        "name": "income_cash_flow_divergence",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "operating_cash_flow",
+            "value": 6600000000,
+            "unit": "USD",
+            "period_start": "2024-01-01",
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_864ab40a-4f86-480f-9e45-b5b2dfaf5c08"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "operating_cash_flow",
+            "value": 6711000000,
+            "unit": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_8ea8ea0c-11c9-477f-9460-1116e365c4b7"
+          }
+        ],
+        "missing": [
+          "2024:net_income",
+          "2025:net_income"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "directional",
+          "description": "net income rises and operating cash flow falls"
+        },
+        "values": {
+          "previous_income": null,
+          "current_income": null,
+          "previous_cash": 6600000000,
+          "current_cash": 6711000000
+        }
+      },
+      {
+        "name": "receivables_outgrow_revenue",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "accounts_receivable",
+            "value": 1972000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_0b50b8ba-69f8-4f5c-8904-c910a32c313e"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "accounts_receivable",
+            "value": 1792000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_7ccea372-2b97-4003-8359-35b41b0d660c"
+          }
+        ],
+        "missing": [
+          "2024:revenue",
+          "2025:revenue"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "gte",
+          "threshold": 0.1,
+          "unit": "growth_rate_gap"
+        },
+        "values": {
+          "balance_growth": -0.09127789046653144,
+          "revenue_growth": null,
+          "growth_gap": null
+        }
+      },
+      {
+        "name": "inventory_outgrows_revenue",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "inventory",
+            "value": 294000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_dea56de5-aeae-4792-bbb0-f410314a9b01"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "inventory",
+            "value": 336000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_10d8a68c-4167-406e-9c6e-cd664ae551f6"
+          }
+        ],
+        "missing": [
+          "2024:revenue",
+          "2025:revenue"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "gte",
+          "threshold": 0.1,
+          "unit": "growth_rate_gap"
+        },
+        "values": {
+          "balance_growth": 0.14285714285714285,
+          "revenue_growth": null,
+          "growth_gap": null
+        }
+      },
+      {
+        "name": "low_current_ratio",
+        "status": "triggered",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "current_assets",
+            "value": 4006000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_dbd34634-f114-4f14-a428-8c382eac2f01"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "current_liabilities",
+            "value": 4086000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_e3e3654a-39c5-4604-aec6-5b084ad6ef50"
+          }
+        ],
+        "missing": [],
+        "reason": null,
+        "rule": {
+          "operator": "lt",
+          "threshold": 1.0,
+          "unit": "ratio"
+        },
+        "values": {
+          "current_ratio": 0.9804209495839452
+        }
+      },
+      {
+        "name": "current_ratio_deterioration",
+        "status": "not_triggered",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "current_assets",
+            "value": 3427000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_ca8a7d98-c18e-448a-91a1-8a2e5df20ac8"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "current_liabilities",
+            "value": 3309000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_03230677-3650-458d-a199-a94dbfe04c08"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "current_assets",
+            "value": 4006000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_dbd34634-f114-4f14-a428-8c382eac2f01"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "current_liabilities",
+            "value": 4086000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_e3e3654a-39c5-4604-aec6-5b084ad6ef50"
+          }
+        ],
+        "missing": [],
+        "reason": null,
+        "rule": {
+          "operator": "lte",
+          "threshold": -0.15,
+          "unit": "ratio_change"
+        },
+        "values": {
+          "previous_ratio": 1.0356603203384709,
+          "current_ratio": 0.9804209495839452,
+          "ratio_change": -0.055239370754525674
+        }
+      },
+      {
+        "name": "low_interest_coverage",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [],
+        "missing": [
+          "2025:operating_income",
+          "2025:interest_expense"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "lt",
+          "threshold": 3.0,
+          "unit": "ratio"
+        },
+        "values": {
+          "current_ratio": null
+        }
+      },
+      {
+        "name": "interest_coverage_deterioration",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [],
+        "missing": [
+          "2024:operating_income",
+          "2024:interest_expense",
+          "2025:operating_income",
+          "2025:interest_expense"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "lte",
+          "threshold": -0.25,
+          "unit": "relative_change"
+        },
+        "values": {
+          "previous_ratio": null,
+          "current_ratio": null,
+          "relative_change": null
+        }
+      },
+      {
+        "name": "cash_flow_debt_deterioration",
+        "status": "unavailable",
+        "previous_year": 2024,
+        "current_year": 2025,
+        "sources": [
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "operating_cash_flow",
+            "value": 6600000000,
+            "unit": "USD",
+            "period_start": "2024-01-01",
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_864ab40a-4f86-480f-9e45-b5b2dfaf5c08"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2024,
+            "name": "noncurrent_long_term_debt",
+            "value": 8398000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2024-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_6fc42107-36ef-4f6c-a94c-4e9dc70d00ff"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "operating_cash_flow",
+            "value": 6711000000,
+            "unit": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_8ea8ea0c-11c9-477f-9460-1116e365c4b7"
+          },
+          {
+            "ticker": "DVN",
+            "fiscal_year": 2025,
+            "name": "noncurrent_long_term_debt",
+            "value": 7391000000,
+            "unit": "USD",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "accession": "0001193125-26-056485",
+            "filed": "2026-02-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_ef7a3fb3-0c53-46ed-9f29-fe1025ee1353"
+          }
+        ],
+        "missing": [
+          "2024:current_long_term_debt",
+          "2025:current_long_term_debt"
+        ],
+        "reason": "missing facts",
+        "rule": {
+          "operator": "lte",
+          "threshold": -0.2,
+          "unit": "relative_change"
+        },
+        "values": {
+          "previous_ratio": null,
+          "current_ratio": null,
+          "relative_change": null
+        }
+      }
+    ],
+    "counts": {
+      "triggered": 1,
+      "not_triggered": 1,
+      "unavailable": 11
+    }
+  },
+  "selection": null,
+  "selected_facts": [
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2024,
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "name": "operating_cash_flow",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "value": 6600000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_864ab40a-4f86-480f-9e45-b5b2dfaf5c08"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2024,
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "name": "accounts_receivable",
+      "concept": "AccountsReceivableNetCurrent",
+      "value": 1972000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_0b50b8ba-69f8-4f5c-8904-c910a32c313e"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2024,
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "name": "inventory",
+      "concept": "InventoryNet",
+      "value": 294000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_dea56de5-aeae-4792-bbb0-f410314a9b01"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2024,
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "name": "current_assets",
+      "concept": "AssetsCurrent",
+      "value": 3427000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_ca8a7d98-c18e-448a-91a1-8a2e5df20ac8"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2024,
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "name": "current_liabilities",
+      "concept": "LiabilitiesCurrent",
+      "value": 3309000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_03230677-3650-458d-a199-a94dbfe04c08"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2024,
+      "period_start": null,
+      "period_end": "2024-12-31",
+      "name": "noncurrent_long_term_debt",
+      "concept": "LongTermDebtNoncurrent",
+      "value": 8398000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_6fc42107-36ef-4f6c-a94c-4e9dc70d00ff"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2025,
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "name": "operating_cash_flow",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "value": 6711000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_8ea8ea0c-11c9-477f-9460-1116e365c4b7"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2025,
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "name": "accounts_receivable",
+      "concept": "AccountsReceivableNetCurrent",
+      "value": 1792000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_7ccea372-2b97-4003-8359-35b41b0d660c"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2025,
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "name": "inventory",
+      "concept": "InventoryNet",
+      "value": 336000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_10d8a68c-4167-406e-9c6e-cd664ae551f6"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2025,
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "name": "current_assets",
+      "concept": "AssetsCurrent",
+      "value": 4006000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_dbd34634-f114-4f14-a428-8c382eac2f01"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2025,
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "name": "current_liabilities",
+      "concept": "LiabilitiesCurrent",
+      "value": 4086000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_e3e3654a-39c5-4604-aec6-5b084ad6ef50"
+    },
+    {
+      "company": "DEVON ENERGY CORP/DE",
+      "ticker": "DVN",
+      "cik": "0001090012",
+      "fiscal_year": 2025,
+      "period_start": null,
+      "period_end": "2025-12-31",
+      "name": "noncurrent_long_term_debt",
+      "concept": "LongTermDebtNoncurrent",
+      "value": 7391000000,
+      "unit": "USD",
+      "accession": "0001193125-26-056485",
+      "filed": "2026-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_ef7a3fb3-0c53-46ed-9f29-fe1025ee1353"
+    }
+  ],
+  "source": "SEC Company Facts selected for the same 10-K, dates and matched to original consolidated iXBRL",
+  "excluded_facts": [],
+  "original_mismatches": [
+    {
+      "name": "revenue",
+      "period_end": "2024-12-31",
+      "category": "concept_mismatch",
+      "reason": "Original mapped fact failed statement verification."
+    },
+    {
+      "name": "revenue",
+      "period_end": "2024-12-31",
+      "category": "candidate_not_found",
+      "reason": "No equal-value candidate passed the target statement, period and unit checks."
+    },
+    {
+      "name": "revenue",
+      "period_end": "2024-12-31",
+      "category": "statement_location_mismatch",
+      "reason": "Candidate facts require original-statement verification and accounting review.",
+      "candidate_ids": []
+    },
+    {
+      "name": "net_income",
+      "period_end": "2024-12-31",
+      "category": "concept_mismatch",
+      "reason": "Original mapped fact failed statement verification."
+    },
+    {
+      "name": "net_income",
+      "period_end": "2024-12-31",
+      "category": "candidate_not_found",
+      "reason": "No equal-value candidate passed the target statement, period and unit checks."
+    },
+    {
+      "name": "net_income",
+      "period_end": "2024-12-31",
+      "category": "statement_location_mismatch",
+      "reason": "Candidate facts require original-statement verification and accounting review.",
+      "candidate_ids": []
+    },
+    {
+      "name": "current_long_term_debt",
+      "period_end": "2024-12-31",
+      "category": "concept_mismatch",
+      "reason": "Original mapped fact failed statement verification.",
+      "candidate_ids": [
+        "803edffe0b6b3e85d9c1c41a7089df9dd79256b80b80083bef3df250313a8697"
+      ]
+    },
+    {
+      "name": "revenue",
+      "period_end": "2025-12-31",
+      "category": "concept_mismatch",
+      "reason": "Original mapped fact failed statement verification."
+    },
+    {
+      "name": "revenue",
+      "period_end": "2025-12-31",
+      "category": "candidate_not_found",
+      "reason": "No equal-value candidate passed the target statement, period and unit checks."
+    },
+    {
+      "name": "revenue",
+      "period_end": "2025-12-31",
+      "category": "statement_location_mismatch",
+      "reason": "Candidate facts require original-statement verification and accounting review.",
+      "candidate_ids": []
+    },
+    {
+      "name": "net_income",
+      "period_end": "2025-12-31",
+      "category": "concept_mismatch",
+      "reason": "Original mapped fact failed statement verification."
+    },
+    {
+      "name": "net_income",
+      "period_end": "2025-12-31",
+      "category": "candidate_not_found",
+      "reason": "No equal-value candidate passed the target statement, period and unit checks."
+    },
+    {
+      "name": "net_income",
+      "period_end": "2025-12-31",
+      "category": "statement_location_mismatch",
+      "reason": "Candidate facts require original-statement verification and accounting review.",
+      "candidate_ids": []
+    },
+    {
+      "name": "current_long_term_debt",
+      "period_end": "2025-12-31",
+      "category": "concept_mismatch",
+      "reason": "Original mapped fact failed statement verification.",
+      "candidate_ids": [
+        "9483275b4244bf843f6c0a5599756ea05d3b2d021bcf318fb0d37d695b8aa28a"
+      ]
+    },
+    {
+      "name": "operating_income",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    },
+    {
+      "name": "operating_income",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "label_aliases_not_configured",
+      "reason": "No label aliases configured."
+    },
+    {
+      "name": "operating_income",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "candidate_not_found",
+      "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+    },
+    {
+      "name": "interest_expense",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    },
+    {
+      "name": "interest_expense",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "label_aliases_not_configured",
+      "reason": "No label aliases configured."
+    },
+    {
+      "name": "interest_expense",
+      "period_end": "2024-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "candidate_not_found",
+      "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+    },
+    {
+      "name": "operating_income",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    },
+    {
+      "name": "operating_income",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "label_aliases_not_configured",
+      "reason": "No label aliases configured."
+    },
+    {
+      "name": "operating_income",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "candidate_not_found",
+      "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+    },
+    {
+      "name": "interest_expense",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "concept_not_found",
+      "reason": "No eligible fact for the mapped Company Facts concept."
+    },
+    {
+      "name": "interest_expense",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "label_aliases_not_configured",
+      "reason": "No label aliases configured."
+    },
+    {
+      "name": "interest_expense",
+      "period_end": "2025-12-31",
+      "statement": "consolidated balance sheet",
+      "label_aliases": [],
+      "category": "candidate_not_found",
+      "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+    }
+  ],
+  "missing": [
+    {
+      "fiscal_year": 2024,
+      "name": "operating_income",
+      "concept": "OperatingIncomeLoss",
+      "reason": "no_eligible_annual_fact"
+    },
+    {
+      "fiscal_year": 2024,
+      "name": "interest_expense",
+      "concept": "InterestExpense",
+      "reason": "no_eligible_annual_fact"
+    },
+    {
+      "fiscal_year": 2025,
+      "name": "operating_income",
+      "concept": "OperatingIncomeLoss",
+      "reason": "no_eligible_annual_fact"
+    },
+    {
+      "fiscal_year": 2025,
+      "name": "interest_expense",
+      "concept": "InterestExpense",
+      "reason": "no_eligible_annual_fact"
+    }
+  ]
+}

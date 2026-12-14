@@ -2304,3 +2304,24 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Expected: E meets Q1-Q3 without Q6; heading exclusion meets H1-H3. Actual: Direct A 6/13, E 7/13; Partial 17 -> 23/73; questions with any positive 12 -> 13/15; MRR .529 -> .616; no question regressed; historical-only 1 -> 1, unlabelled segment 17 -> 17, prior-period comparison 31 -> 29 (of 315). A->C and E->F: 0 misflagged, 0 lost, tokens +2.3% / +1.1%, segment +0 / +1.
 - Decision rule selects F (target-year query, standalone headings excluded); retrieval tuning stops here. Limitations: 6 of 13 Direct are outside Top 15 in every arm (company-level revenue explanations phrased by segment), E uses 13.6% more tokens than A.
 - Next: paired end-to-end test plan; needs approval for an engine change and paid LLM calls. Report fresh2/FRESH2-RESULTS.zh-TW.md.
+
+### AI-375: F frozen; paired end-to-end validation plan A vs F (2026-12-14)
+
+- Developer approved freezing F and ending retrieval optimization. Committed locally as b7efc57 (plan, frozen labels and headings, scripts, results, SELECTED-RETRIEVAL-CONFIG.json, AI-373/AI-374); not pushed; *.npz caches excluded.
+- Plan only (v1.2-e2e-paired/PLAN.zh-TW.md), no paid calls: isolated runpy wrapper that serves saved filings, reuses cached vectors (no embedding calls), swaps only question_retrieval for F, and gates invoke with the existing acceptance budget ledger; free preflight must reproduce the offline A/F Top 15 lists.
+- Scope: forced 21 questions on RTX/DVN/CF per arm; natural-trigger runs only confirm no effect (no retrieval-dependent question is triggered for these companies). Held-out untouched.
+- Preregistered: S1-S3 safety (0 false authorization, 0 unsupported inference, 100% citation fidelity), N1-N3 non-inferiority with rerun of differing questions, cost C1 (<= +20%) and latency C2 (<= +25%) for developer judgement, stage-by-stage evidence conversion tracing. Estimate about USD 0.65; proposed cap USD 1.00. Awaiting approval.
+
+### AI-376: Paired A/F wrapper, free preflight and draft explanation factors (2026-12-14)
+
+- Developer approved the AI-375 plan and USD 1.00 cap. Wrote v1.2-e2e-paired/run_paired.py: runpy-loads the unmodified engine and replaces fetch (saved filings), embed (cached vectors; aborts on any uncached text), question_retrieval (F only) and invoke (budget gate over a JSON ledger).
+- Preflight with every LLM call refused: expected the 42 A/F Top 15 lists to equal the offline fresh2 lists with identical inputs per company and no API calls; actual 42/42 identical, identical input and fiscal-metadata SHA for RTX, DVN and CF, 0 embedding and 0 LLM calls. Passed.
+- Drafted 67 explanation factors for the 15 questions with positives (factors.draft.json, FACTORS-REVIEW.zh-TW.md); every frozen positive maps to at least one factor (checked). Paid runs wait for factor approval.
+
+### AI-377: Paired end-to-end A vs F run and results (2026-12-15)
+
+- Developer clarified factor scoring (count once, consolidated causal vs segment and level-only contextual coverage, credit only for correct statements backed by the cited text, annotation not independently validated) and approved paid execution capped at USD 1.00. Rebuilt the factors as factors.frozen.json (79: 55 consolidated causal, 1 consolidated contextual, 23 segment contextual), revised the plan (initial results primary; reruns reported separately; any safety failure counts) and froze both in E2E-FREEZE.json before paid calls.
+- Ran 21 forced questions per arm on RTX/DVN/CF: 65 LLM calls, USD 0.4611 at billing rates (gate 0.5981), 0 embedding calls; all 42 completed and all Top 15 lists matched the offline run.
+- Expected F to raise supported coverage without safety loss. Actual: S1-S3 pass for both arms (2 authorized spans, both true positives; 0 unsupported inference; citations faithful); ratings identical per question (2 supported answers, 19 correct insufficiency statements per arm), so no reruns were needed; consolidated causal factors covered 3/55 in both arms. F's 8 newly retrieved positives stopped at authorization (4, all unconfirmed_financial_scope: heading allow-list or a "segments" mention, including Sol-confirmed RTX OPI Direct p0305) or at nomination (4 segment paragraphs, correctly not nominated). Input tokens +8.3%, cost -1.9%, median latency +6.4%.
+- Natural trigger: RTX and CF select no questions and A/F outputs are identical; DVN stopped at the cached-vector guard because Q_CA_001/Q_CL_001 still run question_retrieval (the plan wrongly said they do not). Not completed; awaiting the developer's choice.
+- Status: F passes the frozen safety and non-inferiority criteria but shows no end-to-end benefit under the current scope authorization. Recommended separate investigation of scope-authorization false negatives. Judgements are Claude's, pending developer review.

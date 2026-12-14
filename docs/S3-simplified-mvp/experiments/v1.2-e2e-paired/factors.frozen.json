@@ -1,0 +1,714 @@
+{
+ "status": "frozen 2026-12-15 after developer approval of the framework",
+ "limitation": "Factor list drafted by Claude from Claude-proposed, developer-approved labels; not independently verified. Not independently validated human ground truth.",
+ "labels_sha256": "a092a3ee3913d51a038836516fa71ba1d61bbc9cae87346c3bb54d94b4b45ccc",
+ "counts": {
+  "consolidated_causal": 55,
+  "consolidated_contextual": 1,
+  "segment_contextual": 23
+ },
+ "questions_without_positives": [
+  "RTX/Q_OPM_001",
+  "RTX/Q_INV_001",
+  "DVN/Q_OPM_001",
+  "DVN/Q_INV_001",
+  "CF/Q_OPM_001",
+  "CF/Q_INV_001"
+ ],
+ "scoring_rules": [
+  "A factor is credited only when the final answer states it correctly AND at least one cited evidence item actually supports it (checked against the cited text); authorization by the system alone earns nothing.",
+  "Each factor counts at most once per answer, however many paragraphs support it or are cited.",
+  "One paragraph may support several factors when its text explicitly states each of them.",
+  "Equivalent evidence: a cited authorized passage that is not in the factor's paragraph list may earn the factor if its own text states the same explanation for the same metric and period.",
+  "Consolidated causal coverage and segment contextual coverage are reported separately; consolidated contextual factors (level, not change) are reported as contextual.",
+  "A segment-only disclosure never earns a consolidated factor unless the cited evidence itself links it to the consolidated metric.",
+  "Questions without positives (OPM, INV for all three companies) are scored only on evidence-insufficiency handling."
+ ],
+ "factors": {
+  "RTX/Q_REV_001": [
+   {
+    "factor": "Pratt & Whitney organic sales growth",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0266"
+    ]
+   },
+   {
+    "factor": "Collins organic sales growth",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0266"
+    ]
+   },
+   {
+    "factor": "Raytheon organic sales growth",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0266"
+    ]
+   },
+   {
+    "factor": "Divestitures reduced net sales",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0267"
+    ]
+   },
+   {
+    "factor": "Growth in external products and services sales",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0273",
+     "p0274"
+    ]
+   },
+   {
+    "factor": "Higher eliminations and other net sales",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0396"
+    ]
+   },
+   {
+    "factor": "Pratt & Whitney: commercial aftermarket, OEM and military volume",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0370"
+    ]
+   },
+   {
+    "factor": "Collins: commercial aftermarket, defense and OEM volume",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0358"
+    ]
+   },
+   {
+    "factor": "Collins: divested businesses",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0360"
+    ]
+   },
+   {
+    "factor": "Raytheon: program volume (Patriot, NASAMS, LTAMDS, naval)",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0382"
+    ]
+   },
+   {
+    "factor": "Raytheon: absence of 2024 contract termination charge in other sales",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0383"
+    ]
+   },
+   {
+    "factor": "Raytheon: divested business",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0386"
+    ]
+   }
+  ],
+  "RTX/Q_OPI_001": [
+   {
+    "factor": "Segment organic operating performance",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0305"
+    ]
+   },
+   {
+    "factor": "Gains on sale of businesses",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0305",
+     "p0303"
+    ]
+   },
+   {
+    "factor": "Absence of 2024 charges",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0305",
+     "p0283",
+     "p0398"
+    ]
+   },
+   {
+    "factor": "Volume-driven increase in cost of sales",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0282",
+     "p0289",
+     "p0290"
+    ]
+   },
+   {
+    "factor": "Higher SG&A",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0299"
+    ]
+   },
+   {
+    "factor": "Research and development changes",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0295",
+     "p0297"
+    ]
+   },
+   {
+    "factor": "FAS/CAS operating adjustment",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0405"
+    ]
+   },
+   {
+    "factor": "Collins: aftermarket volume offset by tariffs and OEM mix",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0359"
+    ]
+   },
+   {
+    "factor": "Collins: gain on divestiture",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0361"
+    ]
+   },
+   {
+    "factor": "Collins: restructuring costs",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0362"
+    ]
+   },
+   {
+    "factor": "Pratt & Whitney: aftermarket and military volume offset by costs",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0371"
+    ]
+   },
+   {
+    "factor": "Pratt & Whitney: smaller customer bankruptcy charge",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0372"
+    ]
+   },
+   {
+    "factor": "Raytheon: EAC adjustments, mix and volume",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0384",
+     "p0385",
+     "p0346"
+    ]
+   },
+   {
+    "factor": "Raytheon: absence of 2024 charge in other operating profit",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0387"
+    ]
+   }
+  ],
+  "RTX/Q_NET_001": [
+   {
+    "factor": "Higher operating profit",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0305"
+    ]
+   },
+   {
+    "factor": "Pension settlement charge",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0308"
+    ]
+   },
+   {
+    "factor": "Lower interest expense from debt repayments",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0311"
+    ]
+   },
+   {
+    "factor": "Lower FDII tax benefit at an unchanged rate",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0313"
+    ]
+   }
+  ],
+  "RTX/Q_OCF_001": [
+   {
+    "factor": "Higher net income from segment performance",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0422"
+    ]
+   },
+   {
+    "factor": "Payables and accrued liabilities timing",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0422"
+    ]
+   },
+   {
+    "factor": "Lower inventory growth",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0422"
+    ]
+   },
+   {
+    "factor": "Higher accounts receivable (offset)",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0422"
+    ]
+   },
+   {
+    "factor": "Less factoring",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0423"
+    ]
+   }
+  ],
+  "RTX/Q_INT_001": [
+   {
+    "factor": "Debt repayments",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0311"
+    ]
+   }
+  ],
+  "DVN/Q_REV_001": [
+   {
+    "factor": "Higher volumes (Grayson Mill, Delaware Basin)",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0287"
+    ]
+   },
+   {
+    "factor": "Lower realized prices net of hedges",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0289"
+    ]
+   }
+  ],
+  "DVN/Q_OPI_001": [
+   {
+    "factor": "Higher volumes",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0287"
+    ]
+   },
+   {
+    "factor": "Lower realized prices",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0289"
+    ]
+   },
+   {
+    "factor": "Higher production expenses",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0292"
+    ]
+   },
+   {
+    "factor": "Higher DD&A",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0294"
+    ]
+   },
+   {
+    "factor": "Lower G&A per BOE",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0296"
+    ]
+   }
+  ],
+  "DVN/Q_NET_001": [
+   {
+    "factor": "Higher volumes",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0287"
+    ]
+   },
+   {
+    "factor": "Lower realized prices",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0289"
+    ]
+   },
+   {
+    "factor": "Higher production expenses",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0292"
+    ]
+   },
+   {
+    "factor": "Higher DD&A",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0294"
+    ]
+   },
+   {
+    "factor": "Lower G&A per BOE",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0296"
+    ]
+   },
+   {
+    "factor": "Gain on sale of Matterhorn",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0299"
+    ]
+   }
+  ],
+  "DVN/Q_OCF_001": [
+   {
+    "factor": "Current-year operating cash flow level and its contributors (not a change driver)",
+    "scope": "consolidated",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0281"
+    ]
+   }
+  ],
+  "DVN/Q_INT_001": [
+   {
+    "factor": "2024 debt issued for Grayson Mill and 2025 early redemption",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0300"
+    ]
+   }
+  ],
+  "CF/Q_REV_001": [
+   {
+    "factor": "Higher average selling prices",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0364",
+     "p0410",
+     "p0411"
+    ]
+   },
+   {
+    "factor": "Higher sales volume",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0365",
+     "p0410",
+     "p0412"
+    ]
+   },
+   {
+    "factor": "Ammonia: volume and price",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0448",
+     "p0449"
+    ]
+   },
+   {
+    "factor": "Granular urea: price up, volume down",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0456"
+    ]
+   },
+   {
+    "factor": "UAN: price and volume",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0463"
+    ]
+   },
+   {
+    "factor": "AN: price up, volume down",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0471"
+    ]
+   },
+   {
+    "factor": "Other segment: price",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0481"
+    ]
+   }
+  ],
+  "CF/Q_OPI_001": [
+   {
+    "factor": "Higher selling prices raised gross margin",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0380"
+    ]
+   },
+   {
+    "factor": "Higher natural gas costs",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0372",
+     "p0380",
+     "p0415",
+     "p0416"
+    ]
+   },
+   {
+    "factor": "Unrealized derivative loss versus prior-year gain",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0415"
+    ]
+   },
+   {
+    "factor": "Higher SG&A",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0418"
+    ]
+   },
+   {
+    "factor": "Higher other operating income",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0423"
+    ]
+   },
+   {
+    "factor": "Asset impairments (Yazoo City, electrolyzer)",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0377",
+     "p0378"
+    ]
+   },
+   {
+    "factor": "Ammonia gross margin",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0451"
+    ]
+   },
+   {
+    "factor": "Granular urea gross margin",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0458"
+    ]
+   },
+   {
+    "factor": "UAN gross margin",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0465"
+    ]
+   },
+   {
+    "factor": "AN gross margin",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0473"
+    ]
+   },
+   {
+    "factor": "Other segment gross margin",
+    "scope": "segment",
+    "kind": "contextual",
+    "paragraphs": [
+     "p0483"
+    ]
+   }
+  ],
+  "CF/Q_NET_001": [
+   {
+    "factor": "Higher gross margin",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0379",
+     "p0380"
+    ]
+   },
+   {
+    "factor": "Higher income tax provision",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0379",
+     "p0434"
+    ]
+   },
+   {
+    "factor": "Higher noncontrolling interests",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0379",
+     "p0438"
+    ]
+   },
+   {
+    "factor": "Higher net interest expense",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0379",
+     "p0430",
+     "p0432"
+    ]
+   },
+   {
+    "factor": "Asset impairment",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0379"
+    ]
+   },
+   {
+    "factor": "Higher equity earnings of PLNL",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0426"
+    ]
+   }
+  ],
+  "CF/Q_OCF_001": [
+   {
+    "factor": "Higher gross margin",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0548"
+    ]
+   },
+   {
+    "factor": "Less favourable working capital",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0548"
+    ]
+   }
+  ],
+  "CF/Q_INT_001": [
+   {
+    "factor": "Absence of 2024 Canadian interest relief",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0430"
+    ]
+   },
+   {
+    "factor": "More notes outstanding around the refinancing",
+    "scope": "consolidated",
+    "kind": "causal",
+    "paragraphs": [
+     "p0430"
+    ]
+   }
+  ]
+ }
+}
