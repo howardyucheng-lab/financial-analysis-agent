@@ -17,7 +17,7 @@ By combining rule-based financial analysis, retrieval-augmented generation (RAG)
 
 **[Live Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [Architecture](docs/architecture.md) · [Evaluation](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [Documentation](docs/README.md) · [繁體中文](README.zh-TW.md)
 
-> **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs release V1.0.2 under the earlier name "S3 Workbench". The screenshots show V1.0.3 (FINAI branding), which is in this repository but not yet deployed.
+> **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs release V1.0.3 (FINAI branding).
 
 <p align="center">
   <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation view: verified figures, authorised evidence and recorded gaps for Mondelez operating income" width="760">
@@ -137,8 +137,7 @@ The app scales to zero when idle, so the first visit can take up to about a minu
 <details>
 <summary>Which saved analyses are listed, and other demo details</summary>
 
-- The live demo (V1.0.2) lists all nine saved results: MSFT, NVDA, MDLZ, UNP, ORCL, and two versions each of the held-out companies SHW and VZ.
-- The repository version (V1.0.3) lists MSFT, NVDA, MDLZ and the original held-out results by default; the other four appear when **Archived** is ticked.
+- The live demo (V1.0.3) lists MSFT, NVDA, MDLZ and the original held-out results (SHW, VZ) by default. The other four saved results (UNP, ORCL and the SHW and VZ re-runs) appear when **Archived** is ticked.
 - Past Live runs are viewable by everyone, without operator names.
 
 </details>

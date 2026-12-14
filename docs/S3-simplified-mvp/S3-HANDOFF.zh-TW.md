@@ -8,14 +8,13 @@
 
 - **核心 runtime：** 凍結於 `382dd147`，不修改 `scripts/`、`src/`、`pyproject.toml`、歷史 Benchmark 與原始實驗紀錄。
 - **Repo：** 產品名稱 FINAI（app V1.0.3），app freeze `5e511e3973ba`，工作分支 `deploy/docker-v1.0`。實際 HEAD 與工作樹以 `git status`、`git log` 為準。
-- **線上部署：** Azure Container Apps（Japan East）執行 V1.0.2，Live 為開啟狀態。V1.0.3 尚未部署，需專案開發者核准。
+- **線上部署：** Azure Container Apps（Japan East）執行 V1.0.3（FINAI，映像 `0107367d7888`，2026-12-14 部署），Live 為開啟狀態。映像套件已公開，不需拉取 token。退回用映像 `0600a2a43f25`（V1.0.2）。
   - 網址：https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
   - [驗收與搬遷紀錄](../../deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
 - **Cached Demo：** 9 筆皆保留；選單預設顯示 MSFT、NVDA、MDLZ 與 SHW、VZ 原始 Held-out 結果，其餘 4 筆在「Archived」勾選框下。
 - **待辦：**
-  - 部署 V1.0.3（含新品牌與選單調整）。
   - 2026-12-25 請專案開發者決定是否刪除 East Asia 的 `rg-s3-workbench`（原始 `/data` 備份）。
-  - 確認 GHCR 唯讀 token 的到期日與 Azure 費用。
+  - 確認 Azure 費用與 Azure for Students 額度、到期日。
   - V1.1 Backlog：BC-64、BC-65、核心問題 C1–C3、PDF 匯出、Node.js 警告。
 - **相關文件：** [README](../../README.zh-TW.md)、[架構](../architecture.md)、[訊號與問題對照](../signals-and-questions.md)、[AI 協作開發紀錄](../ai-assisted-development-log.md)（英文）。
 
