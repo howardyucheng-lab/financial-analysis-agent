@@ -1,0 +1,74 @@
+[
+ {
+  "name": "quote_not_in_passage",
+  "constraint": "引文存在",
+  "rejected_by_all": true,
+  "stopped_by": "quote_not_in_passage"
+ },
+ {
+  "name": "prior_period_only",
+  "constraint": "只提前期的段落",
+  "rejected_by_all": true,
+  "stopped_by": "prior_period_only"
+ },
+ {
+  "name": "basis_mismatch",
+  "constraint": "BC-61 口徑衝突",
+  "rejected_by_all": true,
+  "stopped_by": "accounting_basis_mismatch"
+ },
+ {
+  "name": "basis_unconfirmed",
+  "constraint": "BC-61 口徑無法確認",
+  "rejected_by_all": true,
+  "stopped_by": "unconfirmed_accounting_basis"
+ },
+ {
+  "name": "glossary_subset",
+  "constraint": "詞彙表定義的子集合",
+  "rejected_by_all": true,
+  "stopped_by": "defined_subset:different_financial_scope"
+ },
+ {
+  "name": "fabricated_evidence",
+  "constraint": "引證必須逐字存在",
+  "rejected_by_all": true,
+  "stopped_by": "grounding"
+ },
+ {
+  "name": "invented_scope_entity",
+  "constraint": "範圍名稱必須存在",
+  "rejected_by_all": true,
+  "stopped_by": "grounding"
+ },
+ {
+  "name": "no_answer",
+  "constraint": "呼叫失敗不授權",
+  "rejected_by_all": true,
+  "stopped_by": "no_answer"
+ },
+ {
+  "name": "other_company",
+  "constraint": "公司身分",
+  "rejected_by_all": false,
+  "stopped_by": null
+ },
+ {
+  "name": "older_period",
+  "constraint": "申報期間（前期以外的舊年度）",
+  "rejected_by_all": false,
+  "stopped_by": null
+ },
+ {
+  "name": "invented_passage_id",
+  "constraint": "段落 ID 存在",
+  "rejected_by_all": true,
+  "stopped_by": "output_schema"
+ },
+ {
+  "name": "invented_number",
+  "constraint": "數值核對與勾稽",
+  "rejected_by_all": true,
+  "stopped_by": "output_schema"
+ }
+]

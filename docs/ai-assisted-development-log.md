@@ -2190,3 +2190,29 @@ Entries are numbered in chronological order. Each entry uses this format:
 ### AI-356: Evidence review attribution corrected (2026-12-13)
 
 - The Project Developer clarified that they did the review themselves and used AI only to write up their reasoning. AI-355's "AI-assisted, awaiting confirmation" status is superseded: reviewer is the Project Developer, 15/15 supported, so the evidence criterion is met for Sol (and the cascade, which uses Sol's evidence). Not reviewed for Mini-based designs. Overall gate still fails (H32). Uncommitted.
+
+### AI-357: Hard-control injection test and H32 analysis (2026-12-13)
+
+- Added `hard_injection_test.py` (offline). Expected: every injected violation rejected. Actual: 10 of 12; a quote about another company and a quote about a year older than the prior period were authorised. Gate criterion failed for all model designs. Company identity is not checked per sentence, and `prior_only_disclosure` covers only the prior year (from code reading, not reproduced in a live analysis). Status: open.
+- H32: the quote is a bare lead-in ending in a colon. A candidate veto on colon-ending quotes hits 4 of 100 saved cases, all negatives. Post-hoc, not implemented, needs new held-out data.
+- No API call, engine or frozen-file change. Uncommitted.
+
+### AI-358: Evidence authorisation redesign plan (2026-12-13)
+
+- Added `V1.1-AUTHORIZATION-REDESIGN.zh-TW.md`: the Project Developer's proposal checked against the engine (reuse, changes, redundant heuristics, phases, cost, regressions, acceptance). Proposed only, not approved.
+- Open decisions: splitting the injection criterion, the H49 standard, and skipping assessment instead of aborting when budget runs short. Cost figures are unmeasured estimates.
+- Read-only review of code and saved answers; no API call, engine change or deployment. Uncommitted.
+
+### AI-359: Gate prototype, criteria frozen (2026-12-13)
+
+- The Project Developer adopted all three open decisions and set a spending ceiling read as USD 3 for the new paid experiments (per-analysis USD 0.20 unchanged).
+- Added `experiments/v1.2-authorization-gate/` (criteria, six-dimension format and batched payload, deterministic gate with affordability check, 27 offline tests passing). Fake model answers only; semantic behaviour untested.
+- Finding: the engine's gate would reserve about USD 0.09 to 0.14 per batched call (estimated from rebuilt requests), so under USD 0.20 later questions would often go unassessed. Status: open.
+- No API call, engine change or deployment. Uncommitted.
+
+### AI-360: P2 batched six-dimension run failed the gate (2026-12-13)
+
+- 60 paid Sol calls on existing cases (ledger USD 0.73, cap raised by the Project Developer from 1.00 to 1.50 before the first call). Frozen before running.
+- Expected: no false authorisation and at most half of the current rules' false rejections. Actual on the 50 held-out: TP 9, TN 33, FP 1 (H11), FN 7; worse recall than v1.1 Sol Only (TP 12, FN 4). Status: failed.
+- The deterministic gate changed no decision. Design defect: the gate requires an aligned period although the criteria say an unstated year is not a conflict. Relaxing it offline adds a false authorisation (H20).
+- H11 needs re-adjudication as an evidence set. No engine change or deployment. Uncommitted.

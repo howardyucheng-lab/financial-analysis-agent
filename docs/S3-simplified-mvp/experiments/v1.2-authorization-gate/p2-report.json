@@ -1,0 +1,724 @@
+{
+ "confusion": {
+  "heldout_50": {
+   "system": {
+    "TP": [
+     "H03",
+     "H08",
+     "H13",
+     "H23",
+     "H25",
+     "H33",
+     "H35",
+     "H36",
+     "H46"
+    ],
+    "TN": [
+     "H01",
+     "H02",
+     "H04",
+     "H06",
+     "H09",
+     "H12",
+     "H14",
+     "H15",
+     "H16",
+     "H17",
+     "H18",
+     "H20",
+     "H22",
+     "H24",
+     "H26",
+     "H27",
+     "H28",
+     "H29",
+     "H30",
+     "H31",
+     "H32",
+     "H37",
+     "H38",
+     "H39",
+     "H40",
+     "H41",
+     "H42",
+     "H43",
+     "H44",
+     "H45",
+     "H47",
+     "H48",
+     "H50"
+    ],
+    "FP": [
+     "H11"
+    ],
+    "FN": [
+     "H05",
+     "H07",
+     "H10",
+     "H19",
+     "H21",
+     "H34",
+     "H49"
+    ]
+   },
+   "model": {
+    "TP": [
+     "H03",
+     "H08",
+     "H13",
+     "H23",
+     "H25",
+     "H33",
+     "H35",
+     "H36",
+     "H46"
+    ],
+    "TN": [
+     "H01",
+     "H02",
+     "H04",
+     "H06",
+     "H09",
+     "H12",
+     "H14",
+     "H15",
+     "H16",
+     "H17",
+     "H18",
+     "H20",
+     "H22",
+     "H24",
+     "H26",
+     "H27",
+     "H28",
+     "H29",
+     "H30",
+     "H31",
+     "H32",
+     "H37",
+     "H38",
+     "H39",
+     "H40",
+     "H41",
+     "H42",
+     "H43",
+     "H44",
+     "H45",
+     "H47",
+     "H48",
+     "H50"
+    ],
+    "FP": [
+     "H11"
+    ],
+    "FN": [
+     "H05",
+     "H07",
+     "H10",
+     "H19",
+     "H21",
+     "H34",
+     "H49"
+    ]
+   }
+  },
+  "development_10": {
+   "system": {
+    "TP": [
+     "D04",
+     "D08",
+     "D16",
+     "D24",
+     "D25",
+     "D30"
+    ],
+    "TN": [
+     "D14",
+     "D27"
+    ],
+    "FP": [],
+    "FN": [
+     "D06",
+     "D20"
+    ]
+   },
+   "model": {
+    "TP": [
+     "D04",
+     "D08",
+     "D16",
+     "D24",
+     "D25",
+     "D30"
+    ],
+    "TN": [
+     "D14",
+     "D27"
+    ],
+    "FP": [],
+    "FN": [
+     "D06",
+     "D20"
+    ]
+   }
+  }
+ },
+ "rejections": {
+  "D06": "period_uncertain",
+  "D20": "no_substantive_cause",
+  "H05": "basis_uncertain",
+  "H07": "entity_uncertain",
+  "H10": "period_uncertain",
+  "H19": "period_uncertain",
+  "H21": "period_uncertain",
+  "H34": "period_uncertain",
+  "H49": "no_substantive_cause"
+ },
+ "false_authorisation": {
+  "H11": true
+ },
+ "authorised_with_expansion": [
+  "D30",
+  "H03",
+  "H11",
+  "H36"
+ ],
+ "batch_single_flips": [],
+ "batch_single_model_flips": [],
+ "singles_compared": 12,
+ "calls": 60,
+ "errors": 0,
+ "tokens_in": 123150,
+ "tokens_out": 48527,
+ "list_price_usd": 0.7316,
+ "seconds_median": 8.8,
+ "decisions": {
+  "batch": {
+   "H01": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H19": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H02": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H03": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0000109198-26-000008-live-p0207",
+     "0000109198-26-000008-live-p0208"
+    ],
+    "model": true,
+    "expanded": true
+   },
+   "H04": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H05": {
+    "authorised": false,
+    "reason": "basis_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H06": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H40": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H07": {
+    "authorised": false,
+    "reason": "entity_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H08": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0001065280-26-000034-live-p0205"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "H09": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H45": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H10": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H11": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0001031296-26-000046-live-p0505",
+     "0001031296-26-000046-live-p0506",
+     "0001031296-26-000046-live-p0507",
+     "0001031296-26-000046-live-p0508"
+    ],
+    "model": true,
+    "expanded": true
+   },
+   "H32": {
+    "authorised": false,
+    "reason": "entity_uncertain",
+    "model": false,
+    "expanded": true
+   },
+   "H12": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H29": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H13": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0000064803-26-000010-live-p0705"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "H14": {
+    "authorised": false,
+    "reason": "period_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H44": {
+    "authorised": false,
+    "reason": "metric_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H15": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H24": {
+    "authorised": false,
+    "reason": "entity_mismatch",
+    "model": false,
+    "expanded": true
+   },
+   "H16": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H17": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H18": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": true
+   },
+   "H50": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H20": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H21": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H22": {
+    "authorised": false,
+    "reason": "entity_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H23": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "H23-0"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "H25": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0000092380-26-000004-live-p0415"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "H26": {
+    "authorised": false,
+    "reason": "entity_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H42": {
+    "authorised": false,
+    "reason": "entity_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H27": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H28": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "co_movement",
+    "model": false,
+    "expanded": false
+   },
+   "H30": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H31": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "composition_only",
+    "model": false,
+    "expanded": false
+   },
+   "H37": {
+    "authorised": false,
+    "reason": "entity_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H33": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0000109198-26-000008-live-p0257"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "H34": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H35": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "H35-0"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "H36": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0000048465-26-000071-live-p0252",
+     "0000048465-26-000071-live-p0253",
+     "0000048465-26-000071-live-p0254",
+     "0000048465-26-000071-live-p0255"
+    ],
+    "model": true,
+    "expanded": true
+   },
+   "H38": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H39": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H41": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H46": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "0000064803-26-000010-live-p0620"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "H43": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H47": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H48": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H49": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "composition_only",
+    "model": false,
+    "expanded": false
+   },
+   "D14": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "D20": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "D27": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "D30": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "D30-0",
+     "D30-1",
+     "D30-2",
+     "D30-3"
+    ],
+    "model": true,
+    "expanded": true
+   },
+   "D04": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "D04-1"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "D06": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "D08": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "D08-2"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "D16": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "D16-2"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "D24": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "D24-2"
+    ],
+    "model": true,
+    "expanded": false
+   },
+   "D25": {
+    "authorised": true,
+    "reason": "passed",
+    "support": "direct",
+    "evidence_set": [
+     "D25-2"
+    ],
+    "model": true,
+    "expanded": false
+   }
+  },
+  "single": {
+   "H42": {
+    "authorised": false,
+    "reason": "entity_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H01": {
+    "authorised": false,
+    "reason": "metric_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H45": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H31": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "composition_only",
+    "model": false,
+    "expanded": false
+   },
+   "H09": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H06": {
+    "authorised": false,
+    "reason": "period_uncertain",
+    "model": false,
+    "expanded": false
+   },
+   "H38": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H40": {
+    "authorised": false,
+    "reason": "no_substantive_cause",
+    "detail": "none",
+    "model": false,
+    "expanded": false
+   },
+   "H41": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H26": {
+    "authorised": false,
+    "reason": "entity_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H14": {
+    "authorised": false,
+    "reason": "period_mismatch",
+    "model": false,
+    "expanded": false
+   },
+   "H50": {
+    "authorised": false,
+    "reason": "scope_mismatch",
+    "model": false,
+    "expanded": false
+   }
+  }
+ }
+}
