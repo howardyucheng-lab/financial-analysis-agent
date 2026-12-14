@@ -2216,3 +2216,8 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Expected: no false authorisation and at most half of the current rules' false rejections. Actual on the 50 held-out: TP 9, TN 33, FP 1 (H11), FN 7; worse recall than v1.1 Sol Only (TP 12, FN 4). Status: failed.
 - The deterministic gate changed no decision. Design defect: the gate requires an aligned period although the criteria say an unstated year is not a conflict. Relaxing it offline adds a false authorisation (H20).
 - H11 needs re-adjudication as an evidence set. No engine change or deployment. Uncommitted.
+
+### AI-361: Workbench CI lint fix and public links (2026-12-14)
+
+- Expected: green badges on the now public repository. Actual: `Workbench CI` failed on one 106-character line in `app/s3_ui/shell.py` (present since 8cbc322). Split the line and refreshed the app freeze from `4c39de76a2d3` to `5e511e3973ba`; core runtime unchanged, nothing deployed.
+- Same day: the Project Developer made the repository and the GHCR package public and removed the registry credential from the Azure app, so the pull token no longer matters; the demo answered 200 afterwards.

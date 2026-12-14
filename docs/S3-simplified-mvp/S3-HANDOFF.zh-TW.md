@@ -7,7 +7,7 @@
 接手時先讀本節。下方「目前基準與驗收狀態」起的各節是截至 2026-12-10 的歷史紀錄；其中的下一步、分支與 HEAD 已經過時，但技術邊界與驗收紀律仍適用。
 
 - **核心 runtime：** 凍結於 `382dd147`，不修改 `scripts/`、`src/`、`pyproject.toml`、歷史 Benchmark 與原始實驗紀錄。
-- **Repo：** 產品名稱 FINAI（app V1.0.3），app freeze `4c39de76a2d3`，工作分支 `deploy/docker-v1.0`。實際 HEAD 與工作樹以 `git status`、`git log` 為準。
+- **Repo：** 產品名稱 FINAI（app V1.0.3），app freeze `5e511e3973ba`，工作分支 `deploy/docker-v1.0`。實際 HEAD 與工作樹以 `git status`、`git log` 為準。
 - **線上部署：** Azure Container Apps（Japan East）執行 V1.0.2，Live 為開啟狀態。V1.0.3 尚未部署，需專案開發者核准。
   - 網址：https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
   - [驗收與搬遷紀錄](../../deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
