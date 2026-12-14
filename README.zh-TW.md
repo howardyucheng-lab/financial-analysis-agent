@@ -17,7 +17,7 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 
 **[線上 Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [架構](docs/architecture.md) · [評估](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [文件索引](docs/README.md) · [English](README.md)
 
-> **狀態：** 這是作品集性質的 MVP，不是正式的銀行或法遵系統，也不提供投資建議。線上 Demo 執行的是 V1.0.2，沿用舊名「S3 Workbench」；截圖是 V1.0.3（FINAI 品牌），已在本 repo 中，尚未部署。
+> **狀態：** 這是作品集性質的 MVP，不是正式的銀行或法遵系統，也不提供投資建議。線上 Demo 執行的是 V1.0.3（FINAI 品牌）。
 
 <p align="center">
   <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation 畫面：Mondelez 營業利益的已驗證數字、已授權證據與資訊缺口" width="760">
@@ -137,8 +137,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 <details>
 <summary>選單列出哪些已存分析，以及其他 Demo 細節</summary>
 
-- 線上 Demo（V1.0.2）列出全部 9 筆已存結果：MSFT、NVDA、MDLZ、UNP、ORCL，以及 held-out 公司 SHW、VZ 各兩個版本。
-- Repo 版本（V1.0.3）預設列出 MSFT、NVDA、MDLZ 和原始 held-out 結果；其餘 4 筆勾選 **Archived** 後出現。
+- 線上 Demo（V1.0.3）預設列出 MSFT、NVDA、MDLZ 和原始 held-out 結果（SHW、VZ）；其餘 4 筆（UNP、ORCL、SHW 與 VZ 重跑版）勾選 **Archived** 後出現。
 - 過去的 Live 執行紀錄所有人都看得到，但不顯示操作者名稱。
 
 </details>

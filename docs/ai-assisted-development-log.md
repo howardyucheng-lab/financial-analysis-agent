@@ -2221,3 +2221,9 @@ Entries are numbered in chronological order. Each entry uses this format:
 
 - Expected: green badges on the now public repository. Actual: `Workbench CI` failed on one 106-character line in `app/s3_ui/shell.py` (present since 8cbc322). Split the line and refreshed the app freeze from `4c39de76a2d3` to `5e511e3973ba`; core runtime unchanged, nothing deployed.
 - Same day: the Project Developer made the repository and the GHCR package public and removed the registry credential from the Azure app, so the pull token no longer matters; the demo answered 200 afterwards.
+
+### AI-362: FINAI V1.0.3 deployed to Azure (2026-12-14)
+
+- On the Project Developer's approval, updated the container app image to `0107367d7888` (revision `s3-workbench--0000003`), from `0600a2a43f25` (V1.0.2). No new resource, no model call.
+- Checked: revision Healthy, health 200, title and header show FINAI, runtime 382dd147 verified, Live on, Overview and Investigation of the default cached result render with no console errors. Not re-run: full cloud acceptance (password unlock, Live run, review persistence, report download).
+- Updated both READMEs, architecture notes and the handoff. Rollback image: `0600a2a43f25`.
