@@ -16,7 +16,7 @@ This section describes the system in this repository (app V1.0.3). The Azure dep
 Question pipeline: SEC 10-K and Company Facts → verified financial rows and Python calculations → embedding retrieval (`text-embedding-3-small`, top 15) → requirement judgement by `gpt-5.4-mini`, with conditional review by `gpt-6.2-sol` → citation validation and authorization gates → final claims written by `gpt-5.4-mini` from authorized evidence only, citation-ID checked → deterministic report composer. Verified figures, authorized explanations and information gaps are stored separately.
 
 Frozen boundaries:
-- The engine is frozen at tree fingerprint `382dd147`, and the Workbench at app freeze `5e511e3973ba` (V1.0.3). CI checks both. The deployed image (`0107367d7888`) is built from that state; the previous V1.0.2 was app freeze `f025897932ec`.
+- The engine is frozen at tree fingerprint `382dd147`, and the Workbench at app freeze `1b6e45d81e1d` (V1.0.3). CI checks both. The deployed image (`1b897c9497ec`) is built from that state; the previous V1.0.2 was app freeze `f025897932ec`.
 - The Workbench reads engine outputs and starts Live runs through `app/s3_ui/live_entry.py`. It does not change calculations or authorization decisions.
 
 Runtime data lives under `S3_VAR_DIR` (`/data` on Azure Files): run artifacts, `reviews.sqlite`, `budget.sqlite`, and the hash-chained audit log. Diagrams: [README §5 and §9](../README.md#5-system-architecture).

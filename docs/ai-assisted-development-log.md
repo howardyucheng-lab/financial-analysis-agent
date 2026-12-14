@@ -2244,3 +2244,8 @@ Entries are numbered in chronological order. Each entry uses this format:
 
 - Docker acceptance failed on `03d38fcb960b`: `deploy/container_check.py` still expected 9 results and MSFT as default, which Claude missed in AI-364 (the local suite does not run this script). The GHCR image for that commit was published anyway and was not deployed.
 - Updated to 10 results and `SBUX-382dd147`. Run locally, every condition holds except the excluded-paths one, which is expected outside a container. No app or runtime file changed.
+
+### AI-366: Deployed the SBUX default to Azure (2026-12-14)
+
+- Docker acceptance, CI, Workbench CI and GHCR publish passed for `1b897c9497ec`; deployed as revision `s3-workbench--0000005` (Healthy). Rollback image `0107367d7888`.
+- Checked in the built-in browser: health 200, default SBUX FY2025 with 5 answered / 2 partial / 1 partial reconciliation / 3 insufficient, Overview and Investigation render, no console errors. Not re-checked after deploy: password unlock, Live run, review persistence, report download.

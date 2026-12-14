@@ -7,11 +7,11 @@
 接手時先讀本節。下方「目前基準與驗收狀態」起的各節是截至 2026-12-10 的歷史紀錄；其中的下一步、分支與 HEAD 已經過時，但技術邊界與驗收紀律仍適用。
 
 - **核心 runtime：** 凍結於 `382dd147`，不修改 `scripts/`、`src/`、`pyproject.toml`、歷史 Benchmark 與原始實驗紀錄。
-- **Repo：** 產品名稱 FINAI（app V1.0.3），app freeze `5e511e3973ba`，工作分支 `deploy/docker-v1.0`。實際 HEAD 與工作樹以 `git status`、`git log` 為準。
-- **線上部署：** Azure Container Apps（Japan East）執行 V1.0.3（FINAI，映像 `0107367d7888`，2026-12-14 部署），Live 為開啟狀態。映像套件已公開，不需拉取 token。退回用映像 `0600a2a43f25`（V1.0.2）。
+- **Repo：** 產品名稱 FINAI（app V1.0.3），app freeze `1b6e45d81e1d`，工作分支 `deploy/docker-v1.0`。實際 HEAD 與工作樹以 `git status`、`git log` 為準。
+- **線上部署：** Azure Container Apps（Japan East）執行 V1.0.3（FINAI，映像 `1b897c9497ec`，2026-12-14 部署），Live 為開啟狀態，單次上限 USD 0.50（每日 1.00、每月 5.00）。映像套件已公開，不需拉取 token。退回用映像 `0107367d7888`（V1.0.3，預設 MSFT）。
   - 網址：https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
   - [驗收與搬遷紀錄](../../deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
-- **Cached Demo：** 9 筆皆保留；選單預設顯示 MSFT、NVDA、MDLZ 與 SHW、VZ 原始 Held-out 結果，其餘 4 筆在「Archived」勾選框下。
+- **Cached Demo：** 10 筆皆保留；預設開啟 SBUX FY2025（2026-12-14 線上 Live 結果，看過輸出後選定，開發公司）；選單顯示 SBUX、MSFT、NVDA、MDLZ 與 SHW、VZ 原始 Held-out 結果，其餘 4 筆在「Archived」勾選框下。
 - **待辦：**
   - 2026-12-25 請專案開發者決定是否刪除 East Asia 的 `rg-s3-workbench`（原始 `/data` 備份）。
   - 確認 Azure 費用與 Azure for Students 額度、到期日。
