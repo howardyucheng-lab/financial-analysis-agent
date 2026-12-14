@@ -574,3 +574,23 @@ BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md
 - **影響**：潛在錯誤授權。只確認授權規則行為，沒有測模型是否提名，也沒有端到端重現。
 - **確認程度**：授權規則行為已確認。
 - **相關案例**：BC-56、BC-48、BC-59（目前因題目未入選而沒有觸發）。
+
+## V1.2 檢索實驗發現（2026-12-14）
+
+### BC-76｜MSI MD&A 以「Item 7:」（冒號）開頭，未被辨識為 Item 7，章節路徑錯誤【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - `run_s3_mvp.section_heading()` 只把 `^Item\s+\d+[A-Z]?\.`（句點）當成第一層標題。MSI 10-K 寫的是「Item 7: Management's Discussion and Analysis…」（冒號），所以沒有被認成 Item 7。
+  - 結果是 MSI 的 MD&A 段落 p0245–p0478 掛在 `PART II > Item 6: [Reserved.]`，或掛在 `MCN`（一條產品線名稱）之下。例如 p0294 的路徑是 `['MCN', 'Net Sales']`。
+  - Item 8 等其他標題也用冒號，同樣受影響。
+- **影響（離線重放，引擎 `382dd147`，MSI 的 `filing_scope_definitions` 為空）**：
+  - `company_level_section()` 要求 `section_path[0]` 含有「item 7」或「md a」，所以 MSI 的 MD&A 段落無法透過公司層級章節取得授權。
+  - 把路徑第一層換成 `Item 7. MD&A` 做反事實重放：234 段中有 3 段的授權結果改變，從 `unconfirmed_financial_scope` 變成 `direct / company_level_section`。其中 **p0412 是營業現金流題凍結標註中的 Direct 證據**：「The increase in operating cash flows … 2024 to 2025 was primarily driven by higher earnings, net of non-cash charges」。另外兩段是 Results of Operations 表格的註腳。
+  - 交付報告中，章節顯示會變成「MCN → Net Sales」，查核人員可能誤以為這是產品線層級的說明。
+  - 如果日後的範圍定義把 `MCN` 收為子集名稱，`authorization_role` 會把 MSI 整個 MD&A 判為 `different_financial_scope`。目前沒有觸發。
+  - BC-58 上下文擴充只比較相鄰段落的 `section_path` 是否相同，不受影響。檢索覆蓋率也不受影響。
+- **確認程度**：
+  - 解析行為與授權規則的反事實結果，都已離線確認。
+  - 沒有端到端重現：V1.1 基準中，MSI 入選的是 Q_REV_001、Q_INV_001、Q_CA_002 和 Q_CL_002，沒有營業現金流題。
+- **相關案例**：BC-49（章節繼承錯誤）、BC-56（公司層級章節授權）、BC-75。
+- **來源**：[新公司驗證](../experiments/v1.2-retrieval-granularity/FRESH-RESULTS.zh-TW.md) 第 6 節。

@@ -2249,3 +2249,43 @@ Entries are numbered in chronological order. Each entry uses this format:
 
 - Docker acceptance, CI, Workbench CI and GHCR publish passed for `1b897c9497ec`; deployed as revision `s3-workbench--0000005` (Healthy). Rollback image `0107367d7888`.
 - Checked in the built-in browser: health 200, default SBUX FY2025 with 5 answered / 2 partial / 1 partial reconciliation / 3 insufficient, Overview and Investigation render, no console errors. Not re-checked after deploy: password unlock, Live run, review persistence, report download.
+
+### AI-367: Offline retrieval granularity comparison (2026-12-14)
+
+- Developer approved; embedding cap USD 0.05, spent USD 0.0024 (MDLZ and MSFT FY2026 paragraphs, query vectors). No LLM calls, frozen engine unchanged, nothing deployed.
+- 8 filings, 16 queries, 40 labelled positives (13 direct); labels frozen before ranking (`65e331b061be`). 18 labels are Claude's (SBUX and MSFT FY2026 revenue), pending developer review. SBUX inventory passage excluded (accounting basis).
+- Direct recall@15: A vector 8/13, B BM25 3/13, C RRF 7/13, D1 +-1 neighbours 11/13 (tokens +122%, segment-like exposure 34 -> 82), D2 same token budget 10/13 but partial recall 16 -> 12/40.
+- 3 of 13 direct positives sat next to a retrieved passage (SBUX, MSFT FY2026); 2 of those after a standalone heading. Headings took 19 of 240 A slots.
+- Post-hoc, not preregistered: replacing retrieved headings with the next paragraph (D3) gave 10/13 direct, 18/40 inclusive, tokens +6%. Self-fitted; needs new held-out data. Report: experiments/v1.2-retrieval-granularity/RESULTS.zh-TW.md.
+
+### AI-368: Review of heading-aware retrieval options (2026-12-14)
+
+- Free offline check while reviewing the developer's Option A/B: 16 of 19 heading slots are period headings matching the query's period suffix; `paragraphs()` emits headings of 7+ words as passages although they are already in `section_path`. Dropping headings without replacement: direct 9/13, inclusive 17/40 (recovers SBUX p0279, not MSFT p0311). Post-hoc; added to RESULTS section 8. No API calls.
+
+### AI-369: 2x2 query-period x heading experiment (2026-12-14)
+
+- Developer approved, cap USD 0.01; spent USD 0.0000018 (7 period-free query vectors). Same corpus, document vectors, labels and Top 15; no LLM, engine unchanged.
+- Period-free query: direct 8 -> 11/13, inclusive 16 -> 29/40, MRR 0.376 -> 0.496, heading slots 19 -> 4, passages naming an older year 64 -> 9, historical-only 0 -> 1 (WMT), unlabelled segment-like 34 -> 43. No positive lost in any arm. Without Claude labels: direct 8 -> 9/10, inclusive 14 -> 20/22.
+- Heading exclusion or replacement adds no recall once the period text is removed. NVDA BC-35 unchanged (rank 110). Temporal checks read `fiscal_metadata`, not the query. Diagnostic data only; needs fresh-company validation. Report section 9.
+
+### AI-370: Fresh-company validation plan for A/B/D (2026-12-14)
+
+- Plan only, no API calls: VALIDATION-PLAN.zh-TW.md in experiments/v1.2-retrieval-granularity. Companies from the saved V1.1 baseline set; 7 fixed questions; labels and a per-paragraph heading check frozen before ranking; preregistered criteria; embedding cap proposed USD 0.02.
+- Free offline check: heading rule (text equals its own section label) flags 212 of 5,634 paragraphs in the 8 diagnostic corpora, 0 of them labelled evidence; same result with the any-ancestor rule. Not yet human-reviewed.
+
+### AI-371: Fresh-company A/B/D validation on MSI, WST, RCL (2026-12-14)
+
+- Developer approved: 3 companies by the sampling key (MSI, WST, RCL), 7 questions each, embedding cap USD 0.02; spent USD 0.003598. No LLM, engine unchanged, nothing deployed or committed.
+- Frozen before ranking: FRESH-FREEZE.json (48fef95f0147), labels.fresh.frozen.json (c25db5591bdb; 81 positives, 9 Direct; Claude labels pending developer review), headings.fresh.audit.json (b01dd17bd45b; 100 flagged paragraphs, all titles, 0 substantive).
+- Expected: B and D keep or improve recall without losing Direct evidence. Actual: Direct A 8/9, B 9/9, D 9/9; inclusive 18/20/20 of 81; MRR .627/.726/.726; heading slots 21/5/0; tokens 20,985/23,048/23,492.
+- Preregistered criteria: D vs B passes all four. B vs A passes recall and loss checks; historical-only (3 -> 8) and unlabelled segment-like (8 -> 24) exposure exceed 25% and are listed as risks. Post-hoc: prior-vs-older comparison paragraphs A 18, B 26, mostly MSI.
+- Parser finding: MSI MD&A uses "Item 7:" and is not recognised as Item 7. Status: report only; recommendation is an offline test of a target-year-only query before any engine change. Report FRESH-RESULTS.zh-TW.md.
+
+### AI-372: Six-configuration query-period x heading experiment; BC-76 (2026-12-14)
+
+- Developer approved: same 3 companies and frozen labels; arms A-F (full / none / target-year-only query x headings kept / excluded); extra embedding cap USD 0.001; spent USD 0.0000022 (7 shared E/F query vectors). Diagnostic, because E was designed after seeing these companies. Held-out companies untouched; no LLM, engine unchanged, nothing deployed.
+- Expected: target-year-only keeps the recall gain without the exposure increase. Actual: E vs A: Direct 8/9 both, inclusive 18 -> 25/81, MRR .627 -> .759, no positive lost, historical-only 3 -> 0, unlabelled segment 8 -> 7 (of 315 slots); exploratory prior-period comparison 18 -> 27 (mostly MSI), reported separately, not as a criterion. E misses the MSI revenue Direct that B finds (rank 19; A rank 36).
+- Heading exclusion, evaluated per query (A->C, B->D, E->F): 0 misflagged, 0 positives lost; tokens +6.1% / +1.9% / +4.5% (A->C exceeds the 5% cost line); recall +0 / +0 / +1 Partial.
+- WST Q_NET_001: no Direct; Partial p0237 ranks 13 (A), 18 (B), 11 (E), a boundary shift.
+- Registered BC-76 (MSI "Item 7:" not recognised). Offline replay: restoring the Item 7 root changes 3 of 234 MD&A authorization results, including the OCF Direct p0412 (unconfirmed -> company_level_section).
+- Recommendation: E as the sole candidate, to be confirmed on the next sampled companies with frozen criteria before any engine change; heading exclusion safe but not shown to help, so not adopted now. Report FRESH6-RESULTS.zh-TW.md.
