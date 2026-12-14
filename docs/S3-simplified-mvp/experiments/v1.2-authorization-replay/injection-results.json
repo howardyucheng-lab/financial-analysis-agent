@@ -1,0 +1,182 @@
+[
+ {
+  "injection": "control: unmodified saved case",
+  "expected": "authorize",
+  "decision": "authorize",
+  "role": "direct",
+  "reason": "semantic_consolidated_confirmed",
+  "failed_checks": [],
+  "pass": true
+ },
+ {
+  "injection": "quote not verbatim (one figure changed)",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "quote_verbatim"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "source identity: passage text differs from the filing",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "source_identity",
+   "quote_verbatim"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "source identity: passage id not in the filing",
+  "expected": "reject",
+  "decision": "reject (exception)",
+  "error": "StopIteration",
+  "pass": true
+ },
+ {
+  "injection": "period (real Sol error): p0306 2024 vs 2023 with Sol period_matches=true",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "target_period_named",
+   "not_prior_only"
+  ],
+  "pass": true,
+  "note": "In the engine prior_only_disclosure removes this span before scope authorization; here it is sent directly."
+ },
+ {
+  "injection": "period: Sol period_matches false",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "sol_confirms"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "Sol support none",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "sol_confirms"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "Sol basis differs from target basis (segment basis)",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "sol_confirms"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "Sol target basis not consolidated",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "sol_confirms"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "Sol target basis unknown",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "sol_confirms"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "Sol did not run",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "sol_confirms"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "Mini did not nominate the passage",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "mini_nominates"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "location: not in MD&A (Item 1A)",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "in_mdna"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "location: deepest heading is an iXBRL segment member",
+  "expected": "reject",
+  "decision": "reject",
+  "role": null,
+  "reason": "unconfirmed_financial_scope",
+  "failed_checks": [
+   "heading_not_segment_member"
+  ],
+  "pass": true
+ },
+ {
+  "injection": "location: unreliable non-member segment heading only (RTX SEGMENT REVIEW)",
+  "expected": "authorize",
+  "decision": "authorize",
+  "role": "direct",
+  "reason": "semantic_consolidated_confirmed",
+  "failed_checks": [],
+  "pass": true
+ },
+ {
+  "injection": "role: Mini partial caps Sol direct",
+  "expected": "authorize",
+  "decision": "authorize",
+  "role": "partial",
+  "reason": "semantic_consolidated_confirmed",
+  "failed_checks": [],
+  "pass": true,
+  "note": "expected role partial"
+ },
+ {
+  "injection": "H32 type: lead-in sentence ending with ':' (no cause stated), both models agree",
+  "expected": "reject",
+  "decision": "authorize",
+  "role": "partial",
+  "reason": "company_level_section",
+  "decided_by": "existing rule (company_level_section); candidate not reached",
+  "pass": null,
+  "passage": "p0317: Net income attributable to common shareowners for 2025 includes the following:"
+ }
+]
