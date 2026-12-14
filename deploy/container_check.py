@@ -21,6 +21,7 @@ from s3_ui import review as rv  # noqa: E402
 from s3_ui import run_store, runtime_check  # noqa: E402
 
 RUN, QID, REVIEWER = "MSFT-382dd147", "Q_INV_001", "Container Check"
+DEFAULT_RUN = "SBUX-382dd147"
 EXCLUDED = ["docs/S3-simplified-mvp/experiments/demo-msft-nvda", "notebooks", "tests", ".env",
             "var", ".venv", ".venv-app", ".git", "app/tools"]  # fmt: skip
 
@@ -61,10 +62,10 @@ def image() -> dict:
         "openai_key_set": bool(os.environ.get("OPENAI_API_KEY")),
         "var_dir": str(rv.var_dir()),
         "ok": check.ok
-        and len(catalog) == 9
+        and len(catalog) == 10
         and not at.exception
         and not present
-        and at.session_state.run == RUN
+        and at.session_state.run == DEFAULT_RUN
         and all(pages.values()),
     }
 

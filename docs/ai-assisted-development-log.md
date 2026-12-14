@@ -2239,3 +2239,8 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Claude compared the answered questions with their cited quotes; no mismatch seen (not an independent review). Name, email and key scan of the source found nothing; the output path is removed when packaging.
 - Added as `SBUX-382dd147`, first in the catalog. Labelled as chosen after seeing the result, development company. MDLZ-as-default was drafted locally and dropped before commit.
 - Offline: full suite had one failure (saved-link count 34 -> 45), fixed and that file rerun; ruff, app freeze (`5e511e3973ba` -> `1b6e45d81e1d`) and demo-data checks pass. Deployment recorded separately.
+
+### AI-365: Docker acceptance fix for the SBUX default (2026-12-14)
+
+- Docker acceptance failed on `03d38fcb960b`: `deploy/container_check.py` still expected 9 results and MSFT as default, which Claude missed in AI-364 (the local suite does not run this script). The GHCR image for that commit was published anyway and was not deployed.
+- Updated to 10 results and `SBUX-382dd147`. Run locally, every condition holds except the excluded-paths one, which is expected outside a container. No app or runtime file changed.
