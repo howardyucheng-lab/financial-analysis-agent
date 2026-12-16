@@ -2348,3 +2348,15 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Wrote `experiments/v1.2-luna-replacement/PLAN.zh-TW.md`: Mini + Sol vs Luna + Sol with Retrieval F, current parser, original authorization and identical prompts; Luna replaces both Mini roles (review and final). Arms B0 (saved), L1, L2, B1; estimated USD 0.5-0.85, requested cap USD 1.00. Official docs checked: `gpt-6-luna` USD 0.10/0.50 per 1M tokens, alias only (no dated snapshot), no published comparison of semantic ability with Mini.
 - Expected vs actual: expected documentation and plans only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
 - Status: Bad Cases registered; both plans await developer approval (model choice, B1 arm, USD 1.00 cap for the Luna plan).
+
+### AI-381: Section-metadata counterfactual replay (2026-12-16)
+
+- Developer approved the zero-cost counterfactual. `annotate.py` encodes per-filing format-to-level judgments (bold/italic/underline/case) for CF, DVN and RTX Item 7; `manual-paths.json` (sha `be3f46c3…`) and an addendum of predictions were frozen in `FREEZE.json` before `counterfactual.py` was written or run.
+- Annotation findings: CF repeated page header parsed as a level-2 heading (BC-77 confirmed); DVN "Results of Operations" and its apparent sub-sections have identical markup and no index, so 7 candidates were marked ambiguous (BC-78 corrected: format does not establish the hierarchy); RTX headings that share a `<div>` with the following table are skipped by `paragraphs()` (BC-79 root cause).
+- Fidelity: original paths reproduced all saved decisions (42/42); passage texts given to the models were unchanged in all 42 records.
+- Primary result (original authorization, manual paths), per arm: CF p0410 and p0430 recovered via explicit_consolidated (+2); RTX p0311, an existing true-positive authorization, lost (-1) because its correct deepest heading "Interest Expense, Net" fails `company_level_section`; 0 new false authorizations. All seven frozen predictions matched.
+- Secondary (candidate authorization with manual paths): adds DVN p0289 (A) / p0287 and RTX p0305 (F), same as the earlier A1/F1 replay; does not restore p0311 because Sol's target_basis `interest_expense_net` does not start with "consolidated".
+- Rule-level: RTX p0317 (BC-80) is no longer authorized under its correct path.
+- Expected vs actual: expected CF-only recovery; actual matches, plus the predicted loss of p0311. Conclusion: parser fixes and `company_level_section` cannot be improved independently; the CF page-header fix is low risk on its own.
+- Limits: single annotator; saved model outputs were produced with the wrong paths; retrieval not rerun; 45 candidates outside Item 7 not annotated; authorization only, no final answers.
+- No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; Luna evaluation awaits the developer's decisions.

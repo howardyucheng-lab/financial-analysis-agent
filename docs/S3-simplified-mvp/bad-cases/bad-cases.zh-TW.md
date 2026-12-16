@@ -607,12 +607,12 @@ BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md
   - 受影響的證據：p0410（營收題，凍結標註為 Direct）、p0430（利息費用題）。
 - **影響**：
   - 兩段都被拒絕為 `unconfirmed_financial_scope`，造成「授權偽陰性」棄答（A、F 兩組都是）。
-  - 依現行規則推論：路徑如果包含「Consolidated Results of Operations」，`authorization_role` 會以 `explicit_consolidated` 授權。這只是程式邏輯推論，尚未以修正後的路徑重放；反事實重放計畫見 `v1.2-section-counterfactual/`。
+  - **反事實重放已確認**（[章節反事實重放](../experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）：路徑改為 `Consolidated Results of Operations > Net Sales／Interest Expense` 後，p0410、p0430 在 A、F 兩組都以 `direct／explicit_consolidated` 授權，沒有新增錯誤授權；CF p0548 的既有授權不變。
   - 候選語意授權只救回 p0430（有 Sol 輸出）；p0410 沒有 Sol 輸出，無法用語意授權補救。
-- **確認程度**：路徑錯誤與拒絕結果已在保存紀錄中確認。頁首被誤判的解析器原因尚未逐行追蹤。
+- **確認程度**：解析器原因已確認：頁首是粗體全大寫，`section_heading()` 把它當成第二層標題。修正後的授權結果已以離線重放確認（使用保存的模型輸出）。
 - **相關案例**：BC-49、BC-76。
 
-### BC-78｜DVN MD&A 標題層級遺失，原因小節與「Results of Operations」同層【V1.2 Diagnostic｜Open｜未實作】
+### BC-78｜DVN MD&A 小節層級無法從格式判斷，原因小節與「Results of Operations」同層【V1.2 Diagnostic｜Open｜格式本身不提供層級】
 
 - **現象與原因**：
   - DVN 的「Production Volumes」「Realized Prices」原本是「Results of Operations」之下的小節，但解析器把它們放在同一層。
@@ -621,7 +621,8 @@ BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md
   - 淨利題 p0287、p0289 被拒絕為 `unconfirmed_financial_scope`。
   - **修正層級不一定就能授權**：現行 `company_level_section` 只看最深一層標題，要求它完全符合公司層級標題。即使路徑改成 `[..., 'Results of Operations', 'Realized Prices']`，最深一層仍是「Realized Prices」。這是要在反事實重放中驗證的預測，不是已確認的結果。
   - 候選語意授權在 A1 救回 p0289、在 F1 救回 p0287（都是 partial）。
-- **確認程度**：路徑錯誤與拒絕結果已確認。「earnings 指淨利」的判讀待開發者覆核。
+- **反事實重放的修正**（[章節反事實重放](../experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）：「Results of Operations」和「Production Volumes」等小節的 HTML 標記完全相同（粗斜體 10pt），Item 7 也沒有目錄。單從格式無法判斷前者包含後者，所以這**不一定是解析器錯誤**，而是財報格式沒有提供層級。7 個候選段落標為無法判定，維持原路徑。要判斷這種層級需要讀內容，屬於語意問題。
+- **確認程度**：拒絕結果已確認；格式層級已逐一核對 HTML。「earnings 指淨利」的判讀待開發者覆核。
 - **相關案例**：BC-49（同類的章節繼承問題）、BC-56。
 
 ### BC-79｜RTX 流動性與現金流段落被放在 SEGMENT REVIEW 之下【V1.2 Diagnostic｜Open｜未實作】
@@ -634,8 +635,13 @@ BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md
   - **修正路徑不一定就能授權**：「Cash Flow - Operating Activities」正規化後不完全符合 `COMPANY_LEVEL_HEADING`（規則只接受「cash flows?」或「operating activities」單獨出現）；p0422 也會被 `LOCAL_SCOPE_TERM` 擋下。這是要在反事實重放中驗證的預測。
   - 這兩段沒有 Sol 輸出，語意授權無法補救。
   - 「SEGMENT REVIEW」不是 iXBRL 分部成員，候選規則不會因此否決（注入測試已確認）。
-- **確認程度**：路徑錯誤與拒絕結果已確認，章節錯置的解析器原因尚未追蹤。
-- **相關案例**：BC-49、BC-72（同一份 RTX 財報的附註表格混淆）。
+- **根本原因（反事實重放時找到，[章節反事實重放](../experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）**：標題和其後的表格放在同一個 `<div>` 中，而 `paragraphs()` 會跳過任何含表格的節點，所以這些標題完全沒有被看到：「LIQUIDITY AND FINANCIAL CONDITION」、分部名稱（Collins Aerospace、Pratt & Whitney、Raytheon），以及 RESULTS OF OPERATIONS 之下的小標題（Operating Profit、Interest Expense, Net、Net Income Attributable to Common Shareowners 等）。
+- **反事實重放結果**：
+  - p0422、p0423 在正確路徑下仍被拒絕，與預測相同（最深標題是「2025 Compared with 2024 Operating Activities」）。
+  - **既有的正確授權 RTX p0311（利息費用）會丟失**：正確路徑的最深標題變成「Interest Expense, Net」，`company_level_section` 只看最深一層，因此不再接受。原本能授權，是因為解析器漏掉了小標題。
+  - 所以這個問題**不能單獨修正解析器**，必須與 `company_level_section` 的祖先標題規則一起設計，同時保留分部標題之下不繼承的保護。
+- **確認程度**：根本原因與授權結果已離線確認。
+- **相關案例**：BC-49、BC-56、BC-72（同一份 RTX 財報的附註表格混淆）。
 
 ### BC-80｜沒有說明原因的引言句被現行規則授權為原因證據（RTX p0317，V1.1 H32 類型）【V1.2 Diagnostic｜Open｜未實作】
 
@@ -646,5 +652,6 @@ BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md
 - **影響**：
   - 潛在的過度授權：最終回答可能引用一句沒有實質原因的引言。是否實際造成錯誤回答，尚未以端到端確認。
   - 這與 V1.1 semantic shadow 的 H32 是同一類型，但 shadow 紀錄的格式與引擎不相容，無法直接重放 H32 本身。
+- **與 BC-79 的關係**：在正確路徑 `RESULTS OF OPERATIONS > Net Income Attributable to Common Shareowners` 下，現行規則不再授權 p0317（規則層級確認，[章節反事實重放](../experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）。這個過度授權其實是 BC-79 漏掉小標題造成的副作用。
 - **確認程度**：授權規則行為已以注入確認；最終回答的影響未確認。
 - **相關案例**：BC-58（因果引言後的原因段落）、BC-62（引言擴充段落被用於另一項指標）、BC-75。
