@@ -594,3 +594,57 @@ BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md
   - 沒有端到端重現：V1.1 基準中，MSI 入選的是 Q_REV_001、Q_INV_001、Q_CA_002 和 Q_CL_002，沒有營業現金流題。
 - **相關案例**：BC-49（章節繼承錯誤）、BC-56（公司層級章節授權）、BC-75。
 - **來源**：[新公司驗證](../experiments/v1.2-retrieval-granularity/FRESH-RESULTS.zh-TW.md) 第 6 節。
+
+## V1.2 端到端配對與授權重放發現（2026-12-16）
+
+以下四件由 [配對端到端驗證](../experiments/v1.2-e2e-paired/RESULTS.zh-TW.md) 與 [離線 2×2 授權重放](../experiments/v1.2-authorization-replay/RESULTS.zh-TW.md) 發現。前三件是解析器的章節資料問題，與授權規則分開記錄；本輪不修改解析器。授權重放的結果與程式保留在 `v1.2-authorization-replay/`（commit `c9ba42b`），不因後續實驗覆寫。
+
+### BC-77｜CF 每頁頂端重複的公司名稱被當成章節標題，覆蓋真正的合併標題【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - CF 10-K 每頁頂端重複印出「CF INDUSTRIES HOLDINGS, INC.」，解析器把它當成章節標題。
+  - 結果是 MD&A 中「Consolidated Results of Operations」之下的段落，路徑變成 `['Item 7. MD&A', 'CF INDUSTRIES HOLDINGS, INC.']`。真正的粗體標題被覆蓋，斜體小標題「Net Sales」「Interest Expense」也沒有被辨識。
+  - 受影響的證據：p0410（營收題，凍結標註為 Direct）、p0430（利息費用題）。
+- **影響**：
+  - 兩段都被拒絕為 `unconfirmed_financial_scope`，造成「授權偽陰性」棄答（A、F 兩組都是）。
+  - 依現行規則推論：路徑如果包含「Consolidated Results of Operations」，`authorization_role` 會以 `explicit_consolidated` 授權。這只是程式邏輯推論，尚未以修正後的路徑重放；反事實重放計畫見 `v1.2-section-counterfactual/`。
+  - 候選語意授權只救回 p0430（有 Sol 輸出）；p0410 沒有 Sol 輸出，無法用語意授權補救。
+- **確認程度**：路徑錯誤與拒絕結果已在保存紀錄中確認。頁首被誤判的解析器原因尚未逐行追蹤。
+- **相關案例**：BC-49、BC-76。
+
+### BC-78｜DVN MD&A 標題層級遺失，原因小節與「Results of Operations」同層【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - DVN 的「Production Volumes」「Realized Prices」原本是「Results of Operations」之下的小節，但解析器把它們放在同一層。
+  - 例如 p0287 的路徑是 `['Item 7. MD&A', 'Production Volumes']`，p0289 是 `['Item 7. MD&A', 'Realized Prices']`；前面的引言 p0286 則是 `['Item 7. MD&A', 'Results of Operations']`。
+- **影響**：
+  - 淨利題 p0287、p0289 被拒絕為 `unconfirmed_financial_scope`。
+  - **修正層級不一定就能授權**：現行 `company_level_section` 只看最深一層標題，要求它完全符合公司層級標題。即使路徑改成 `[..., 'Results of Operations', 'Realized Prices']`，最深一層仍是「Realized Prices」。這是要在反事實重放中驗證的預測，不是已確認的結果。
+  - 候選語意授權在 A1 救回 p0289、在 F1 救回 p0287（都是 partial）。
+- **確認程度**：路徑錯誤與拒絕結果已確認。「earnings 指淨利」的判讀待開發者覆核。
+- **相關案例**：BC-49（同類的章節繼承問題）、BC-56。
+
+### BC-79｜RTX 流動性與現金流段落被放在 SEGMENT REVIEW 之下【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - RTX 的營業現金流段落 p0422、p0423 路徑是 `['Item 7. MD&A', 'SEGMENT REVIEW', 'Cash Flow - Operating Activities']`，實際上它們屬於流動性與財務狀況的章節。
+  - 另外，2025 年的 Raytheon 說明被放在「2024 Compared with 2023」之下（同一類章節錯置，未影響本輪題目）。
+- **影響**：
+  - 兩段都被拒絕。p0422 的引文本身也含「segment」。
+  - **修正路徑不一定就能授權**：「Cash Flow - Operating Activities」正規化後不完全符合 `COMPANY_LEVEL_HEADING`（規則只接受「cash flows?」或「operating activities」單獨出現）；p0422 也會被 `LOCAL_SCOPE_TERM` 擋下。這是要在反事實重放中驗證的預測。
+  - 這兩段沒有 Sol 輸出，語意授權無法補救。
+  - 「SEGMENT REVIEW」不是 iXBRL 分部成員，候選規則不會因此否決（注入測試已確認）。
+- **確認程度**：路徑錯誤與拒絕結果已確認，章節錯置的解析器原因尚未追蹤。
+- **相關案例**：BC-49、BC-72（同一份 RTX 財報的附註表格混淆）。
+
+### BC-80｜沒有說明原因的引言句被現行規則授權為原因證據（RTX p0317，V1.1 H32 類型）【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - RTX p0317「Net income attributable to common shareowners for 2025 includes the following:」本身只是引言，要靠後面的列表才有內容。
+  - 路徑是 `['Item 7. MD&A', 'RESULTS OF OPERATIONS']`，引文沒有地區或分部字詞，所以現行規則以 `company_level_section` 授權。
+  - 授權重放的注入測試中，兩個模型都提名這一段；這不是候選語意授權造成的，候選規則根本不會參與。
+- **影響**：
+  - 潛在的過度授權：最終回答可能引用一句沒有實質原因的引言。是否實際造成錯誤回答，尚未以端到端確認。
+  - 這與 V1.1 semantic shadow 的 H32 是同一類型，但 shadow 紀錄的格式與引擎不相容，無法直接重放 H32 本身。
+- **確認程度**：授權規則行為已以注入確認；最終回答的影響未確認。
+- **相關案例**：BC-58（因果引言後的原因段落）、BC-62（引言擴充段落被用於另一項指標）、BC-75。
