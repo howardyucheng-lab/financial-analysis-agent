@@ -2360,3 +2360,12 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Expected vs actual: expected CF-only recovery; actual matches, plus the predicted loss of p0311. Conclusion: parser fixes and `company_level_section` cannot be improved independently; the CF page-header fix is low risk on its own.
 - Limits: single annotator; saved model outputs were produced with the wrong paths; retrieval not rerun; 45 candidates outside Item 7 not annotated; authorization only, no final answers.
 - No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; Luna evaluation awaits the developer's decisions.
+
+### AI-382: Freeze the Mini-to-Luna PoC plan for the evidence-review stage (2026-12-19)
+
+- Developer agreed to limit the PoC to the evidence-review (nomination) stage, with RTX Q_OPI_001 as the showcase question, and asked for a frozen plan before any paid call.
+- Wrote `experiments/v1.2-luna-replacement/poc/PLAN.zh-TW.md` and `FREEZE.json`: 7 questions on saved Retrieval F inputs (RTX Q_OPI_001, CF Q_REV_001, CF Q_INT_001, DVN Q_NET_001, RTX Q_INT_001, RTX Q_OCF_001, CF Q_OPM_001); `question_mini` only, no Sol or final answer; Luna x3 and Mini x2 new runs plus the saved Mini run; deterministic scoring against the frozen labels; pre-registered pass rules (no schema failures, recall not lower, traps not higher, no-answer question not worse, lower cost).
+- Added RTX Q_OCF_001 and the Mini reruns compared with the earlier proposal; estimated USD 0.10, cap USD 0.20.
+- Confirmed with the engine's `prior_only_disclosure()` that the passages Mini nominated in the saved runs (RTX p0306, p0312, p0425) are prior-year only; they serve as traps.
+- Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: awaiting developer approval of the PoC plan, the gpt-6-luna model and the USD 0.20 cap.
