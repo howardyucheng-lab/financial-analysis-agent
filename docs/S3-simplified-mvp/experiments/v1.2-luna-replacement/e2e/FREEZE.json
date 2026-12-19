@@ -1,0 +1,137 @@
+{
+ "frozen_at": "2026-12-19, before any code for this validation was written or any call was made",
+ "plan_sha256": "080fce93623fc81707ca5763bbe7ed9c5b2a5c767d258bc057a2a56ad26deefc",
+ "final_cases_sha256": "3aa89b7107578152c6292910ea21388ee81e147f0bd627faa9629a812a53bc96",
+ "part1": {
+  "questions": [
+   [
+    "RTX",
+    "Q_REV_001"
+   ],
+   [
+    "RTX",
+    "Q_OPI_001"
+   ],
+   [
+    "RTX",
+    "Q_OPM_001"
+   ],
+   [
+    "RTX",
+    "Q_NET_001"
+   ],
+   [
+    "RTX",
+    "Q_OCF_001"
+   ],
+   [
+    "RTX",
+    "Q_INV_001"
+   ],
+   [
+    "RTX",
+    "Q_INT_001"
+   ],
+   [
+    "DVN",
+    "Q_REV_001"
+   ],
+   [
+    "DVN",
+    "Q_OPI_001"
+   ],
+   [
+    "DVN",
+    "Q_OPM_001"
+   ],
+   [
+    "DVN",
+    "Q_NET_001"
+   ],
+   [
+    "DVN",
+    "Q_OCF_001"
+   ],
+   [
+    "DVN",
+    "Q_INV_001"
+   ],
+   [
+    "DVN",
+    "Q_INT_001"
+   ],
+   [
+    "CF",
+    "Q_REV_001"
+   ],
+   [
+    "CF",
+    "Q_OPI_001"
+   ],
+   [
+    "CF",
+    "Q_OPM_001"
+   ],
+   [
+    "CF",
+    "Q_NET_001"
+   ],
+   [
+    "CF",
+    "Q_OCF_001"
+   ],
+   [
+    "CF",
+    "Q_INV_001"
+   ],
+   [
+    "CF",
+    "Q_INT_001"
+   ]
+  ],
+  "review_outputs_reused": "replicates r1 and r2 of each model (../poc/runs for the PoC's 8 questions, ../review21/runs for the other 13)",
+  "downstream": "Sol (real call when the engine routes to it), authorization (deterministic), final answer by the model under test",
+  "runs_per_model": 2
+ },
+ "part2": {
+  "cases": "final-cases.json (18; one final_input per company x question, latest git commit time)",
+  "runs_per_model": 3
+ },
+ "models": {
+  "luna": "gpt-6-luna",
+  "mini": "gpt-5.4-mini-2026-03-17",
+  "sol": "gpt-6.2-sol"
+ },
+ "rates_usd_per_1M": {
+  "gpt-6-luna": [
+   0.1,
+   0.5
+  ],
+  "gpt-5.4-mini-2026-03-17": [
+   0.75,
+   4.5
+  ],
+  "gpt-6.2-sol": [
+   2.0,
+   10.0
+  ]
+ },
+ "options": {
+  "recommended": {
+   "part1_runs": 2,
+   "estimate_usd": 0.57,
+   "cap_usd": 0.7
+  },
+  "economy": {
+   "part1_runs": 1,
+   "estimate_usd": 0.38,
+   "cap_usd": 0.5
+  }
+ },
+ "order": "part 2 first, then part 1 run 1 (Luna and Mini alternating), then part 1 run 2",
+ "review_ledgers_sha256": {
+  "poc": "d3353c697aab31ae81c57a694a05582581038e96955592ab8803480663ac9d58",
+  "review21": "7f0248e5cd632e7e1f3da64cdf2daa4635a059550bbfb3ea061089a99e790771"
+ },
+ "engine_sha256": "8f8759b1b8f48c1c9671f99d6b5b85ff089d439412f5e8f8be302e015e8709a1"
+}

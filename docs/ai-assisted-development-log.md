@@ -2410,3 +2410,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Error types: Mini nominated lead-in sentences as direct (RTX p0317, CF p0408) and segment passages in a no-answer question; Luna did not. Luna nominated RTX p0303/p0398 for the net income question in all runs (not frozen positives; label gap or error, for review) and missed RTX p0398, RTX p0423 and CF p0438 more often.
 - Expected vs actual: all four pre-registered predictions held. Covers the review stage only; Sol, authorization and Luna's final-answer role are untested, so not a basis for deployment.
 - No Sol calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; next step per plan section 7.4 is a Luna + Sol end-to-end plan, pending developer approval.
+
+### AI-387: Plan the Luna + Sol end-to-end validation (2026-12-19)
+
+- Developer approved writing the end-to-end plan that follows the 21-question review result.
+- Design point: with the current parser and original authorization only 2 of 21 questions reached the final answer in the paired run, so an end-to-end run alone would barely test Luna's final-answer role. The plan therefore has two parts.
+- Part 1 (end-to-end, RTX/DVN/CF 21 questions): reuse each model's saved review outputs from replicates r1 and r2 and run the engine downstream: real Sol calls where routed, deterministic authorization, final answer by the model under test; 2 runs per model; the saved paired F arm as reference only.
+- Part 2 (final answer on identical inputs): 18 saved `final_input` payloads in the current format, one per company x question (latest git commit time), from 10 non-held-out companies (`final-cases.json`); Luna x3 and Mini x3 fresh; deterministic checks (schema, citation ids, authorized evidence only, numeric fidelity, open questions, language) plus a blinded rubric review by Claude with a sealed key.
+- Decision rules aim at model selection: regression (false authorization, citation/number errors, unsupported causal claims, fewer supported answers, schema failure) versus non-inferiority with lower total cost; otherwise inconclusive.
+- Cost: about USD 0.57, cap USD 0.70; economy option (Part 1 single run) about USD 0.38, cap USD 0.50.
+- Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: frozen; awaiting developer choice of option and cap.
