@@ -2390,3 +2390,13 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Verdict under the frozen rules: inconclusive (no regression; no improvement beyond thresholds: error-total difference 3.33 vs threshold 4; recall difference 1.67 vs threshold 2 passages). Luna review cost is about 1/8 of Mini; median latency 5.6 s vs 4.3 s.
 - Expected vs actual: expected a classification under the frozen rules; actual inconclusive. Not a basis for switching the primary model.
 - No Sol calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; a larger review-only comparison (21 questions, about USD 0.40) is suggested pending developer approval and label review of DVN p0287/p0296.
+
+### AI-385: Plan the 21-question Luna vs Mini review comparison (2026-12-19)
+
+- Developer asked for a plan for the 21-question review comparison after the inconclusive PoC.
+- Wrote and froze `experiments/v1.2-luna-replacement/review21/PLAN.zh-TW.md`, `FREEZE.json` and a separate `additional-labels.json`: all 21 forced questions (7 with Direct evidence, 6 Partial-only, 8 with no positive in Top 15), review stage only, Retrieval F inputs, same engine, prompts, schema and parameters as the PoC.
+- Sets: 7 Direct, 20 consolidated positives, 10 segment-only passages (BC-75-type control), 35 prior-year trap passages over 14 questions; RTX p0321, p0424 and DVN p0366 newly read and confirmed as prior-year only; DVN p0286 still excluded. Disputed DVN p0287/p0296 kept in the primary analysis, with a sensitivity analysis excluding them.
+- Acceptance rules carried over from the PoC (fresh-run averages primary, range-based thresholds), plus a secondary question-level tally, a no-answer improvement criterion, pre-written follow-up directions and pre-registered predictions.
+- Options: A (recommended) reuses the PoC's 3 runs for its 8 questions and runs the other 13 fresh, 78 calls, about USD 0.23, cap USD 0.30; B reruns all 21, 126 calls, about USD 0.39, cap USD 0.45. Risk of A (alias drift of gpt-6-luna) mitigated by checking returned model names and reporting reused and new questions separately.
+- Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: awaiting developer choice of option and cap.

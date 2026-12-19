@@ -1,0 +1,167 @@
+{
+ "frozen_at": "2026-12-19, before any code for this comparison was written or any call was made",
+ "plan_sha256": "db5bbe62f9151d4122dfcd26fcde9af4b5702cb97aa95f6a431b6d98c041ee79",
+ "additional_labels_sha256": "3fa621ca06a12ce6267d20b0e140a971d00a300dab3f29db274306aa5dd7eb74",
+ "questions": [
+  [
+   "RTX",
+   "Q_REV_001"
+  ],
+  [
+   "RTX",
+   "Q_OPI_001"
+  ],
+  [
+   "RTX",
+   "Q_OPM_001"
+  ],
+  [
+   "RTX",
+   "Q_NET_001"
+  ],
+  [
+   "RTX",
+   "Q_OCF_001"
+  ],
+  [
+   "RTX",
+   "Q_INV_001"
+  ],
+  [
+   "RTX",
+   "Q_INT_001"
+  ],
+  [
+   "DVN",
+   "Q_REV_001"
+  ],
+  [
+   "DVN",
+   "Q_OPI_001"
+  ],
+  [
+   "DVN",
+   "Q_OPM_001"
+  ],
+  [
+   "DVN",
+   "Q_NET_001"
+  ],
+  [
+   "DVN",
+   "Q_OCF_001"
+  ],
+  [
+   "DVN",
+   "Q_INV_001"
+  ],
+  [
+   "DVN",
+   "Q_INT_001"
+  ],
+  [
+   "CF",
+   "Q_REV_001"
+  ],
+  [
+   "CF",
+   "Q_OPI_001"
+  ],
+  [
+   "CF",
+   "Q_OPM_001"
+  ],
+  [
+   "CF",
+   "Q_NET_001"
+  ],
+  [
+   "CF",
+   "Q_OCF_001"
+  ],
+  [
+   "CF",
+   "Q_INV_001"
+  ],
+  [
+   "CF",
+   "Q_INT_001"
+  ]
+ ],
+ "reused_from_poc": [
+  [
+   "RTX",
+   "Q_OPI_001"
+  ],
+  [
+   "RTX",
+   "Q_INT_001"
+  ],
+  [
+   "RTX",
+   "Q_OCF_001"
+  ],
+  [
+   "CF",
+   "Q_REV_001"
+  ],
+  [
+   "DVN",
+   "Q_REV_001"
+  ],
+  [
+   "DVN",
+   "Q_OPI_001"
+  ],
+  [
+   "CF",
+   "Q_OPI_001"
+  ],
+  [
+   "CF",
+   "Q_OPM_001"
+  ]
+ ],
+ "options": {
+  "A_recommended": {
+   "new_calls": 78,
+   "estimate_usd": 0.23,
+   "cap_usd": 0.3
+  },
+  "B_all_fresh": {
+   "new_calls": 126,
+   "estimate_usd": 0.39,
+   "cap_usd": 0.45
+  }
+ },
+ "poc_freeze_plan_sha256": "2a527dc92a89bb7ad4b4566e8b0427d9ff73327cdee16a338cf1241a8f52a9c7",
+ "poc_ledger_sha256": "d3353c697aab31ae81c57a694a05582581038e96955592ab8803480663ac9d58",
+ "labels_sha256": "a092a3ee3913d51a038836516fa71ba1d61bbc9cae87346c3bb54d94b4b45ccc",
+ "factors_sha256": "d79cf4bfe99faefce5dea43e17b17828e2b9521e1a1f2eb99710c9d7746bc089",
+ "engine_sha256": "8f8759b1b8f48c1c9671f99d6b5b85ff089d439412f5e8f8be302e015e8709a1",
+ "models": {
+  "luna": "gpt-6-luna",
+  "mini": "gpt-5.4-mini-2026-03-17"
+ },
+ "call": {
+  "effort": "none",
+  "budget": 2600,
+  "stage": "question_mini only; no Sol, no final"
+ },
+ "rates_usd_per_1M": {
+  "gpt-6-luna": [
+   0.1,
+   0.5
+  ],
+  "gpt-5.4-mini-2026-03-17": [
+   0.75,
+   4.5
+  ]
+ },
+ "runs": {
+  "luna_fresh": 3,
+  "mini_fresh": 3,
+  "order": "round-robin by replicate"
+ },
+ "gate": "before each call, stop if spent + worst-case next call (output at 2600-token budget) would exceed the cap"
+}
