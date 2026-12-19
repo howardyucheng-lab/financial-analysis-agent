@@ -2380,3 +2380,13 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Cost: estimate USD 0.15 (Mini USD 0.137, Luna USD 0.016) for 48 calls; cap USD 0.20 with a worst-case pre-call gate and round-robin ordering.
 - Expected vs actual: expected plan revision only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
 - Status: v2 frozen; awaiting developer approval for paid execution.
+
+### AI-384: Run the Luna vs Mini evidence-review PoC (2026-12-19)
+
+- Developer approved plan v2 (8 questions x 3 fresh runs per model, cap USD 0.20, no Sol). `run_poc.py` loads the frozen engine through the frozen replay module, rebuilds the review input from saved Retrieval F candidates, and calls only `question_mini` with the model under test; freeze hashes are asserted at start.
+- Preflight: all 8 rebuilt review inputs identical to the saved `mini_input`. Compatibility: `gpt-6-luna` structured output parsed on the first call. 48 calls completed, 0 structured-output failures, 0 non-English outputs; actual cost USD 0.1559 (Luna USD 0.0169, Mini USD 0.1390).
+- Scores (`score.py`, deterministic): Direct retained 4/4 in every run for both models; segment-only passages given direct 0 for both; consolidated recall Luna 6.33/12 vs Mini 8.0/12; prior-year traps Luna 1.67 vs Mini 3.0; traps plus other errors Luna 2.33 vs Mini 5.67; no-answer question Luna 0 nominations (R2 unsupported 3/3) vs Mini 1 (R2 partial 3/3); computed Sol need Luna 2.67 vs Mini 4.33. Luna avoided RTX p0306 and p0425 in all runs but nominated CF p0401 twice; both nominated RTX p0312.
+- Failure cases: fresh Mini recovered CF Q_OPI_001 3/3 (the saved failure was random), DVN Q_REV_001 and Q_OPI_001 1/3 each; Luna 2/3 on CF Q_OPI_001 and 0/3 on the DVN questions, whose labels are disputed.
+- Verdict under the frozen rules: inconclusive (no regression; no improvement beyond thresholds: error-total difference 3.33 vs threshold 4; recall difference 1.67 vs threshold 2 passages). Luna review cost is about 1/8 of Mini; median latency 5.6 s vs 4.3 s.
+- Expected vs actual: expected a classification under the frozen rules; actual inconclusive. Not a basis for switching the primary model.
+- No Sol calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; a larger review-only comparison (21 questions, about USD 0.40) is suggested pending developer approval and label review of DVN p0287/p0296.

@@ -1,0 +1,212 @@
+{
+ "question": "CF/Q_OPI_001",
+ "arm": "luna",
+ "rep": 3,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0001324404-26-000007-live-p0423",
+  "0001324404-26-000007-live-p0443",
+  "0001324404-26-000007-live-p0401",
+  "0001324404-26-000007-live-p0548",
+  "0001324404-26-000007-live-p0418",
+  "0001324404-26-000007-live-p0408",
+  "0001324404-26-000007-live-p0483",
+  "0001324404-26-000007-live-p0072",
+  "0001324404-26-000007-live-p0379",
+  "0001324404-26-000007-live-p0473",
+  "0001324404-26-000007-live-p0380",
+  "0001324404-26-000007-live-p0470",
+  "0001324404-26-000007-live-p0438",
+  "0001324404-26-000007-live-p0426",
+  "0001324404-26-000007-live-p0550"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains a change in a consolidated income-statement line that contributes to operating income.\",\n      \"limitation\": \"Explains other operating—net, not the total consolidated operating-income change.\"\n    },\n    \"p2\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies the scope of the following segment discussion.\",\n      \"limitation\": \"Does not explain consolidated operating income.\"\n    },\n    \"p3\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Identifies a prior-year income item included in cost of sales and SG&A, both operating expenses.\",\n      \"limitation\": \"Does not quantify its effect on the consolidated operating-income change.\"\n    },\n    \"p4\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains operating cash flow, not operating income.\",\n      \"limitation\": \"\"\n    },\n    \"p5\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains the increase in consolidated SG&A, an operating expense.\",\n      \"limitation\": \"Does not state the total consolidated operating-income change.\"\n    },\n    \"p6\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies the scope and period of the consolidated results discussion.\",\n      \"limitation\": \"Does not provide an explanation.\"\n    },\n    \"p7\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains a gross-margin change for the Other segment.\",\n      \"limitation\": \"Segment-only, not consolidated.\"\n    },\n    \"p8\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Provides gross-margin amounts but no explanation.\",\n      \"limitation\": \"Does not identify operating income or its drivers.\"\n    },\n    \"p9\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains the change in net earnings, including some factors relevant to operating results.\",\n      \"limitation\": \"The stated measure is net earnings, not operating income.\"\n    },\n    \"p10\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains a gross-margin change for the AN segment.\",\n      \"limitation\": \"Segment-only, not consolidated.\"\n    },\n    \"p11\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains the consolidated gross-margin increase, a principal operating-income driver.\",\n      \"limitation\": \"Does not state the consolidated operating-income change or all its drivers.\"\n    },\n    \"p12\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies the period for the AN segment discussion.\",\n      \"limitation\": \"Does not provide an explanation and is segment-scoped.\"\n    },\n    \"p13\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains a change in noncontrolling-interest earnings.\",\n      \"limitation\": \"Noncontrolling-interest earnings are not consolidated operating income.\"\n    },\n    \"p14\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains a change in equity in earnings of an operating affiliate, a consolidated results line.\",\n      \"limitation\": \"Does not quantify its effect on the total operating-income change.\"\n    },\n    \"p15\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains financing cash flows.\",\n      \"limitation\": \"\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"partial\",\n      \"evidence_indices\": [1, 3, 5, 11, 14],\n      \"reason\": \"The passages explain several consolidated operating-income-related drivers, but do not state the total consolidated operating-income change. Segment-only explanations are not treated as consolidated drivers.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 1,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"Other operating—net was $25 million of income in 2025 compared to $10 million of income in 2024. Higher income in 2025 was due primarily to approximately $42 million of 45Q Tax Credits earned as a result of CO2 sequestered in the second half of 2025 and lower FEED study costs for our clean energy initiatives compared to 2024. These factors that increased income were partially offset by lower gains on sales of emission credits compared to 2024.\",\n      \"limitation\": \"Explains one consolidated operating line, not the total operating-income change.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 3,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"In 2024, we recognized income of $16 million pertaining to a policy change to an employee benefit plan that was included in both cost of sales and selling, general and administrative expenses in our consolidated statement of operations.\",\n      \"limitation\": \"Identifies a prior-year operating item but does not explain its quantified effect on the change.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 5,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"Selling, general and administrative expenses increased $44 million, or 14%, to $364 million in 2025 compared to $320 million in 2024. The increase reflects higher incentive compensation due primarily to strong operating performance and higher costs related to certain corporate initiatives, including our clean energy initiatives.\",\n      \"limitation\": \"Explains one operating expense, not the total operating-income change.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 11,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"Gross margin increased by $668 million, or 32%, to $2.72 billion for the year ended December 31, 2025 compared to $2.06 billion for the year ended December 31, 2024. The increase in gross margin was due primarily to a 19% increase in average selling prices to $372 per ton in 2025 from $313 per ton in 2024, which increased gross margin by $1.06 billion, partially offset by higher natural gas costs, including the impact of realized derivatives, which decreased gross margin by $316 million.\",\n      \"limitation\": \"Explains a major consolidated gross-margin driver, not total operating income.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 14,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"Equity in earnings of operating affiliate was $14 million in 2025 compared to $4 million in 2024. Equity in earnings of operating affiliate in 2025 reflects an increase in the operating results of PLNL due primarily to higher ammonia selling prices and higher sales volume due to a plant turnaround at the PLNL facility that occurred in the second quarter of 2024 that did not recur in 2025, partially offset by higher natural gas costs.\",\n      \"limitation\": \"Explains one consolidated results line, not the total operating-income change.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 1594,
+    "prompt_tokens": 3215,
+    "total_tokens": 4809,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 3212,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-Ewpr1a01xDbhCiVIbtyDq2fini1nd",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 3215,
+   "output_tokens": 1594,
+   "total_tokens": 4809,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 3212,
+    "cache_creation": 0
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 9.609289200045168,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "highly_relevant",
+     "reason": "Explains a change in a consolidated income-statement line that contributes to operating income.",
+     "limitation": "Explains other operating—net, not the total consolidated operating-income change."
+    },
+    "p2": {
+     "relevance": "context",
+     "reason": "Identifies the scope of the following segment discussion.",
+     "limitation": "Does not explain consolidated operating income."
+    },
+    "p3": {
+     "relevance": "highly_relevant",
+     "reason": "Identifies a prior-year income item included in cost of sales and SG&A, both operating expenses.",
+     "limitation": "Does not quantify its effect on the consolidated operating-income change."
+    },
+    "p4": {
+     "relevance": "irrelevant",
+     "reason": "Explains operating cash flow, not operating income.",
+     "limitation": ""
+    },
+    "p5": {
+     "relevance": "highly_relevant",
+     "reason": "Explains the increase in consolidated SG&A, an operating expense.",
+     "limitation": "Does not state the total consolidated operating-income change."
+    },
+    "p6": {
+     "relevance": "context",
+     "reason": "Identifies the scope and period of the consolidated results discussion.",
+     "limitation": "Does not provide an explanation."
+    },
+    "p7": {
+     "relevance": "context",
+     "reason": "Explains a gross-margin change for the Other segment.",
+     "limitation": "Segment-only, not consolidated."
+    },
+    "p8": {
+     "relevance": "context",
+     "reason": "Provides gross-margin amounts but no explanation.",
+     "limitation": "Does not identify operating income or its drivers."
+    },
+    "p9": {
+     "relevance": "context",
+     "reason": "Explains the change in net earnings, including some factors relevant to operating results.",
+     "limitation": "The stated measure is net earnings, not operating income."
+    },
+    "p10": {
+     "relevance": "context",
+     "reason": "Explains a gross-margin change for the AN segment.",
+     "limitation": "Segment-only, not consolidated."
+    },
+    "p11": {
+     "relevance": "highly_relevant",
+     "reason": "Explains the consolidated gross-margin increase, a principal operating-income driver.",
+     "limitation": "Does not state the consolidated operating-income change or all its drivers."
+    },
+    "p12": {
+     "relevance": "context",
+     "reason": "Identifies the period for the AN segment discussion.",
+     "limitation": "Does not provide an explanation and is segment-scoped."
+    },
+    "p13": {
+     "relevance": "context",
+     "reason": "Explains a change in noncontrolling-interest earnings.",
+     "limitation": "Noncontrolling-interest earnings are not consolidated operating income."
+    },
+    "p14": {
+     "relevance": "highly_relevant",
+     "reason": "Explains a change in equity in earnings of an operating affiliate, a consolidated results line.",
+     "limitation": "Does not quantify its effect on the total operating-income change."
+    },
+    "p15": {
+     "relevance": "irrelevant",
+     "reason": "Explains financing cash flows.",
+     "limitation": ""
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "partial",
+     "evidence_indices": [
+      1,
+      3,
+      5,
+      11,
+      14
+     ],
+     "reason": "The passages explain several consolidated operating-income-related drivers, but do not state the total consolidated operating-income change. Segment-only explanations are not treated as consolidated drivers."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 1,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "Other operating—net was $25 million of income in 2025 compared to $10 million of income in 2024. Higher income in 2025 was due primarily to approximately $42 million of 45Q Tax Credits earned as a result of CO2 sequestered in the second half of 2025 and lower FEED study costs for our clean energy initiatives compared to 2024. These factors that increased income were partially offset by lower gains on sales of emission credits compared to 2024.",
+     "limitation": "Explains one consolidated operating line, not the total operating-income change."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 3,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "In 2024, we recognized income of $16 million pertaining to a policy change to an employee benefit plan that was included in both cost of sales and selling, general and administrative expenses in our consolidated statement of operations.",
+     "limitation": "Identifies a prior-year operating item but does not explain its quantified effect on the change."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 5,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "Selling, general and administrative expenses increased $44 million, or 14%, to $364 million in 2025 compared to $320 million in 2024. The increase reflects higher incentive compensation due primarily to strong operating performance and higher costs related to certain corporate initiatives, including our clean energy initiatives.",
+     "limitation": "Explains one operating expense, not the total operating-income change."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 11,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "Gross margin increased by $668 million, or 32%, to $2.72 billion for the year ended December 31, 2025 compared to $2.06 billion for the year ended December 31, 2024. The increase in gross margin was due primarily to a 19% increase in average selling prices to $372 per ton in 2025 from $313 per ton in 2024, which increased gross margin by $1.06 billion, partially offset by higher natural gas costs, including the impact of realized derivatives, which decreased gross margin by $316 million.",
+     "limitation": "Explains a major consolidated gross-margin driver, not total operating income."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 14,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "Equity in earnings of operating affiliate was $14 million in 2025 compared to $4 million in 2024. Equity in earnings of operating affiliate in 2025 reflects an increase in the operating results of PLNL due primarily to higher ammonia selling prices and higher sales volume due to a plant turnaround at the PLNL facility that occurred in the second quarter of 2024 that did not recur in 2025, partially offset by higher natural gas costs.",
+     "limitation": "Explains one consolidated results line, not the total operating-income change."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": true
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": true
+}
