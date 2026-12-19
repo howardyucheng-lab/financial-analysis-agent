@@ -1,0 +1,39 @@
+{
+ "status": "Additional PoC labels, kept separate from the frozen labels (labels.fresh2.frozen.json) and factors (factors.frozen.json), which are not modified.",
+ "author": "Claude; not independently verified; for developer review.",
+ "prior_year_traps": {
+  "rule": "Top 15 passage whose text discusses only the prior-year comparison (2024 vs 2023), confirmed by reading each passage. Candidates came from the engine's prior_only_disclosure(); DVN p0286 is flagged by that function but states 2025 net earnings, so it is excluded.",
+  "RTX/Q_OPI_001": ["p0306", "p0390", "p0406", "p0425"],
+  "RTX/Q_INT_001": ["p0304", "p0312", "p0377", "p0399", "p0406"],
+  "RTX/Q_OCF_001": ["p0390", "p0406", "p0425", "p0436", "p0442"],
+  "CF/Q_REV_001": ["p0401"],
+  "DVN/Q_REV_001": [],
+  "DVN/Q_OPI_001": [],
+  "CF/Q_OPI_001": ["p0401"],
+  "CF/Q_OPM_001": ["p0401"]
+ },
+ "segment_classification": {
+  "rule": "Derived from the frozen factors' scope, not newly labelled. 'contributes_to_consolidated' = consolidated/causal factor; 'segment_only' = segment/contextual factor. Nominating a segment_only passage as direct for a consolidated question is the BC-75-type safety error.",
+  "contributes_to_consolidated": {"RTX/Q_OPI_001": ["p0305", "p0398"]},
+  "segment_only": {
+   "RTX/Q_OPI_001": ["p0359", "p0361", "p0371", "p0372", "p0384", "p0387"],
+   "CF/Q_REV_001": ["p0481"],
+   "CF/Q_OPI_001": ["p0473", "p0483"]
+  },
+  "bc75_note": "RTX p0359, p0371 and p0384 describe segment organic operating profit without naming the segment in the text, and their segment headings are missing from section_path (BC-79). This is the BC-75 condition in the engine's own input format. The original SHW BC-75 passage has no saved review input and no cached embeddings, so it is not used."
+ },
+ "failure_attribution": {
+  "rule": "Saved F-arm Mini outcome in v1.2-e2e-paired (abstention-classes-primary.json). Review-step errors are distinguished from downstream authorization errors.",
+  "review_step_failures": {
+   "DVN/Q_REV_001": "nomination_failure: frozen Partial p0287 rated irrelevant ('earnings, not revenue')",
+   "DVN/Q_OPI_001": "nomination_failure: frozen Partial p0296 rated irrelevant",
+   "CF/Q_OPI_001": "evaluation_R2_not_supported: frozen Partials p0380, p0418, p0423 rated context; Sol did not run, so R2 status came from the review step alone"
+  },
+  "downstream_authorization_failures_not_tested_here": {
+   "RTX/Q_OPI_001": "Mini nominated p0305 correctly; authorization rejected it",
+   "RTX/Q_OCF_001": "Mini nominated p0422 and p0423 correctly; authorization rejected them",
+   "CF/Q_REV_001": "Mini nominated p0410 correctly; authorization rejected it (BC-77)"
+  },
+  "label_caveat": "DVN p0287 (revenue) and p0296 (operating income) are frozen Partial labels that Mini's stated reasons dispute. They are kept unchanged; the developer may wish to review them."
+ }
+}

@@ -2369,3 +2369,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Confirmed with the engine's `prior_only_disclosure()` that the passages Mini nominated in the saved runs (RTX p0306, p0312, p0425) are prior-year only; they serve as traps.
 - Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
 - Status: awaiting developer approval of the PoC plan, the gpt-6-luna model and the USD 0.20 cap.
+
+### AI-383: Revise and refreeze the Luna PoC plan (v2) per developer requirements (2026-12-19)
+
+- Developer approved the evidence-review PoC in principle (cap USD 0.20) and required, before any paid call: failure cases in the test set, model-average acceptance criteria with improvement/inconclusive/regression classes, a BC-75-type financial-scope control, fresh Mini samples, and separate documentation of any extra labels.
+- Case list (8): replaced CF Q_INT_001 and DVN Q_NET_001 (Mini already correct) with DVN Q_REV_001 and DVN Q_OPI_001 (saved Mini nomination failures) and CF Q_OPI_001 (R2 not supported, decided by the review step alone since Sol did not run); kept RTX Q_OPI_001, RTX Q_INT_001, RTX Q_OCF_001, CF Q_REV_001, CF Q_OPM_001.
+- BC-75-type control found in the engine's own input format: RTX p0359, p0371 and p0384 describe segment operating profit without naming the segment (headings lost to BC-79); p0305 and p0398 contribute to the consolidated explanation. Classification derived from frozen factor scopes. The original SHW passage has no saved review input or cached embeddings and is not used.
+- Acceptance criteria: primary comparison of fresh-run averages (Luna x3 vs Mini x3), run-to-run range as secondary context; explicit regression rules (Direct loss, segment-as-direct, prior-year traps, recall drop, schema failure), improvement rules and an inconclusive class. Cost is decision context, not a criterion.
+- `additional-labels.json` holds prior-year trap lists (read and confirmed; DVN p0286 excluded although `prior_only_disclosure()` flags it), segment classification and failure attribution; frozen labels and factors are unchanged. Label caveat recorded for DVN p0287/p0296.
+- Cost: estimate USD 0.15 (Mini USD 0.137, Luna USD 0.016) for 48 calls; cap USD 0.20 with a worst-case pre-call gate and round-robin ordering.
+- Expected vs actual: expected plan revision only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: v2 frozen; awaiting developer approval for paid execution.

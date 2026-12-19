@@ -1,22 +1,17 @@
 {
- "frozen_at": "2026-12-19, before any PoC code was written or any call was made",
- "plan_sha256": "5ee4aaf678d307cf7a64367c10eff373a800aa97035916da9d37cf56b5826cb7",
+ "version": 2,
+ "frozen_at": "2026-12-19, revised per developer requirements 1-5, before any PoC code was written or any call was made",
+ "supersedes": {
+  "version": 1,
+  "commit": "2671154",
+  "plan_sha256": "5ee4aaf678d307cf7a64367c10eff373a800aa97035916da9d37cf56b5826cb7"
+ },
+ "plan_sha256": "2a527dc92a89bb7ad4b4566e8b0427d9ff73327cdee16a338cf1241a8f52a9c7",
+ "additional_labels_sha256": "aa5eb2c68ecf4d8fe8e63b1e9d04f4d3113cea6d5b398cd89244bb4c798fa729",
  "questions": [
   [
    "RTX",
    "Q_OPI_001"
-  ],
-  [
-   "CF",
-   "Q_REV_001"
-  ],
-  [
-   "CF",
-   "Q_INT_001"
-  ],
-  [
-   "DVN",
-   "Q_NET_001"
   ],
   [
    "RTX",
@@ -28,6 +23,22 @@
   ],
   [
    "CF",
+   "Q_REV_001"
+  ],
+  [
+   "DVN",
+   "Q_REV_001"
+  ],
+  [
+   "DVN",
+   "Q_OPI_001"
+  ],
+  [
+   "CF",
+   "Q_OPI_001"
+  ],
+  [
+   "CF",
    "Q_OPM_001"
   ]
  ],
@@ -35,6 +46,17 @@
   "RTX",
   "Q_OPI_001"
  ],
+ "direct_set": {
+  "RTX/Q_OPI_001": "p0305",
+  "RTX/Q_INT_001": "p0311",
+  "RTX/Q_OCF_001": "p0422",
+  "CF/Q_REV_001": "p0410"
+ },
+ "failure_cases": {
+  "DVN/Q_REV_001": "nomination",
+  "DVN/Q_OPI_001": "nomination",
+  "CF/Q_OPI_001": "R2_evaluation"
+ },
  "inputs": "v1.2-e2e-paired/runs/primary/F-forced-{T}/{Q}.json (Retrieval F)",
  "labels_sha256": "a092a3ee3913d51a038836516fa71ba1d61bbc9cae87346c3bb54d94b4b45ccc",
  "factors_sha256": "d79cf4bfe99faefce5dea43e17b17828e2b9521e1a1f2eb99710c9d7746bc089",
@@ -46,12 +68,13 @@
  "call": {
   "effort": "none",
   "budget": 2600,
-  "stage": "question_mini only"
+  "stage": "question_mini only; no Sol, no final"
  },
  "runs": {
-  "luna": 3,
-  "mini_new": 2,
-  "mini_saved": 1
+  "luna_fresh": 3,
+  "mini_fresh": 3,
+  "mini_saved_reference_only": 1,
+  "order": "round-robin by replicate: Luna x8, Mini x8, repeated 3 times"
  },
  "rates_usd_per_1M": {
   "gpt-6-luna": [
@@ -63,10 +86,7 @@
    4.5
   ]
  },
+ "estimate_usd": 0.15,
  "cap_usd": 0.2,
- "prior_year_traps_confirmed_by_prior_only_disclosure": {
-  "RTX/Q_OPI_001": "p0306",
-  "RTX/Q_INT_001": "p0312",
-  "RTX/Q_OCF_001": "p0425"
- }
+ "gate": "before each call, stop if spent + worst-case next call (output at 2600-token budget) would exceed the cap"
 }
