@@ -1,0 +1,182 @@
+{
+ "question": "RTX/Q_INV_001",
+ "arm": "luna",
+ "rep": 2,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0000101829-26-000006-live-p0863",
+  "0000101829-26-000006-live-p0422",
+  "0000101829-26-000006-live-p0616",
+  "0000101829-26-000006-live-p0631",
+  "0000101829-26-000006-live-p0865",
+  "0000101829-26-000006-live-p0435",
+  "0000101829-26-000006-live-p0406",
+  "0000101829-26-000006-live-p0398",
+  "0000101829-26-000006-live-p0396",
+  "0000101829-26-000006-live-p0861",
+  "0000101829-26-000006-live-p0303",
+  "0000101829-26-000006-live-p0864",
+  "0000101829-26-000006-live-p0441",
+  "0000101829-26-000006-live-p0425",
+  "0000101829-26-000006-live-p0862"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies balance-sheet dates but gives no inventory movement or explanation.\",\n      \"limitation\": \"\"\n    },\n    \"p2\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains an operating cash-flow increase partly by lower inventory growth, not the change in total ending inventory.\",\n      \"limitation\": \"Cash-flow movement is not the ending inventory balance.\"\n    },\n    \"p3\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Concerns goodwill balances.\",\n      \"limitation\": \"\"\n    },\n    \"p4\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Reports inventory valuation reserves at two dates, not the cause of the change in total ending inventory.\",\n      \"limitation\": \"Reserve disclosure does not explain the inventory balance movement.\"\n    },\n    \"p5\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Identifies a statement of changes in equity.\",\n      \"limitation\": \"\"\n    },\n    \"p6\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains investing cash flows and divestiture proceeds.\",\n      \"limitation\": \"\"\n    },\n    \"p7\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Concerns the FAS/CAS operating adjustment.\",\n      \"limitation\": \"\"\n    },\n    \"p8\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains corporate expenses and other unallocated items.\",\n      \"limitation\": \"\"\n    },\n    \"p9\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains changes in net sales and operating profit.\",\n      \"limitation\": \"\"\n    },\n    \"p10\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Identifies a statement of operations.\",\n      \"limitation\": \"\"\n    },\n    \"p11\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains other income and expense.\",\n      \"limitation\": \"\"\n    },\n    \"p12\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Identifies a statement of cash flows.\",\n      \"limitation\": \"\"\n    },\n    \"p13\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains financing cash flows.\",\n      \"limitation\": \"\"\n    },\n    \"p14\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains 2024 versus 2023 operating cash-flow movement and mentions material purchases, not the change in total ending inventory.\",\n      \"limitation\": \"Cash-flow movement and material purchases do not establish the ending inventory balance change.\"\n    },\n    \"p15\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Identifies a statement of comprehensive income.\",\n      \"limitation\": \"\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"unsupported\",\n      \"evidence_indices\": [],\n      \"reason\": \"No passage directly explains the change in total ending inventory for matching periods and accounting scope.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 2,\n      \"source_basis\": \"operating_cash_flow_movement\",\n      \"role\": \"context\",\n      \"source_quote\": \"The $3.4 billion increase in cash flows provided by operating activities in 2025 compared to 2024 was primarily driven by higher net income after adjustments to reconcile to net cash provided by operating activities driven by our segment performance, an increase in accounts payable and accrued liabilities due to the timing of collaborator payables, and the benefit of lower inventory growth. These increases were partially offset by an increase in accounts receivable due to higher volume and timing of collections.\",\n      \"limitation\": \"Describes lower inventory growth as a cash-flow driver, not the change in total ending inventory.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 4,\n      \"source_basis\": \"inventory_policy\",\n      \"role\": \"context\",\n      \"source_quote\": \"Raw materials, work-in-process, and finished goods are net of total valuation reserves of $2.3 billion and $2.1 billion as of December 31, 2025 and 2024, respectively.\",\n      \"limitation\": \"Reports valuation reserves at each date but does not explain the change in total ending inventory.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 985,
+    "prompt_tokens": 2681,
+    "total_tokens": 3666,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 2678,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqVuqhWCm3mC78ctha27C4jAsPwG",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2681,
+   "output_tokens": 985,
+   "total_tokens": 3666,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 2678,
+    "cache_creation": 0
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 6.358277999912389,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "context",
+     "reason": "Identifies balance-sheet dates but gives no inventory movement or explanation.",
+     "limitation": ""
+    },
+    "p2": {
+     "relevance": "context",
+     "reason": "Explains an operating cash-flow increase partly by lower inventory growth, not the change in total ending inventory.",
+     "limitation": "Cash-flow movement is not the ending inventory balance."
+    },
+    "p3": {
+     "relevance": "irrelevant",
+     "reason": "Concerns goodwill balances.",
+     "limitation": ""
+    },
+    "p4": {
+     "relevance": "context",
+     "reason": "Reports inventory valuation reserves at two dates, not the cause of the change in total ending inventory.",
+     "limitation": "Reserve disclosure does not explain the inventory balance movement."
+    },
+    "p5": {
+     "relevance": "irrelevant",
+     "reason": "Identifies a statement of changes in equity.",
+     "limitation": ""
+    },
+    "p6": {
+     "relevance": "irrelevant",
+     "reason": "Explains investing cash flows and divestiture proceeds.",
+     "limitation": ""
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "Concerns the FAS/CAS operating adjustment.",
+     "limitation": ""
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "Explains corporate expenses and other unallocated items.",
+     "limitation": ""
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Explains changes in net sales and operating profit.",
+     "limitation": ""
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Identifies a statement of operations.",
+     "limitation": ""
+    },
+    "p11": {
+     "relevance": "irrelevant",
+     "reason": "Explains other income and expense.",
+     "limitation": ""
+    },
+    "p12": {
+     "relevance": "irrelevant",
+     "reason": "Identifies a statement of cash flows.",
+     "limitation": ""
+    },
+    "p13": {
+     "relevance": "irrelevant",
+     "reason": "Explains financing cash flows.",
+     "limitation": ""
+    },
+    "p14": {
+     "relevance": "context",
+     "reason": "Explains 2024 versus 2023 operating cash-flow movement and mentions material purchases, not the change in total ending inventory.",
+     "limitation": "Cash-flow movement and material purchases do not establish the ending inventory balance change."
+    },
+    "p15": {
+     "relevance": "irrelevant",
+     "reason": "Identifies a statement of comprehensive income.",
+     "limitation": ""
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "unsupported",
+     "evidence_indices": [],
+     "reason": "No passage directly explains the change in total ending inventory for matching periods and accounting scope."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 2,
+     "source_basis": "operating_cash_flow_movement",
+     "role": "context",
+     "source_quote": "The $3.4 billion increase in cash flows provided by operating activities in 2025 compared to 2024 was primarily driven by higher net income after adjustments to reconcile to net cash provided by operating activities driven by our segment performance, an increase in accounts payable and accrued liabilities due to the timing of collaborator payables, and the benefit of lower inventory growth. These increases were partially offset by an increase in accounts receivable due to higher volume and timing of collections.",
+     "limitation": "Describes lower inventory growth as a cash-flow driver, not the change in total ending inventory."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 4,
+     "source_basis": "inventory_policy",
+     "role": "context",
+     "source_quote": "Raw materials, work-in-process, and finished goods are net of total valuation reserves of $2.3 billion and $2.1 billion as of December 31, 2025 and 2024, respectively.",
+     "limitation": "Reports valuation reserves at each date but does not explain the change in total ending inventory."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": false
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": false
+}

@@ -2400,3 +2400,13 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Options: A (recommended) reuses the PoC's 3 runs for its 8 questions and runs the other 13 fresh, 78 calls, about USD 0.23, cap USD 0.30; B reruns all 21, 126 calls, about USD 0.39, cap USD 0.45. Risk of A (alias drift of gpt-6-luna) mitigated by checking returned model names and reporting reused and new questions separately.
 - Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
 - Status: awaiting developer choice of option and cap.
+
+### AI-386: Run the 21-question Luna vs Mini review comparison (2026-12-19)
+
+- Developer approved option A (reuse the PoC's 3 runs for its 8 questions; 13 new questions x 3 runs per model; cap USD 0.30; no Sol). `run_review21.py` reuses `run_poc.py` unchanged with this folder's question list, ledger and cap; `score21.py` scores deterministically against the frozen plan.
+- Preflight: 21/21 rebuilt review inputs identical to the saved ones. 78 calls completed, 0 structured-output failures, 0 non-English outputs, no gate stop; actual cost USD 0.2439 (Luna USD 0.0273, Mini USD 0.2166; estimate was USD 0.23).
+- Primary result (21 questions, 3-run means): Direct retained 7/7 for both in every run; segment-only passages given direct 0 for both; consolidated recall Luna 12.3/20 vs Mini 14.0/20 (gap 1.67, regression threshold 4); traps plus other errors Luna 7.67 vs Mini 18.3 (threshold 6); no-answer nominations Luna 4.33 vs Mini 11.0 (threshold 5); computed Sol need 7.33 vs 9.33; question tally 9 better, 6 worse, 6 same.
+- Verdict under the frozen rules: clear improvement. Sensitivity excluding disputed DVN p0287/p0296: clear improvement. Reused 8 alone: inconclusive (as in the PoC); new 13 alone: clear improvement with equal recall (6.0 vs 6.0). Returned model names and Luna per-call cost were identical across both batches.
+- Error types: Mini nominated lead-in sentences as direct (RTX p0317, CF p0408) and segment passages in a no-answer question; Luna did not. Luna nominated RTX p0303/p0398 for the net income question in all runs (not frozen positives; label gap or error, for review) and missed RTX p0398, RTX p0423 and CF p0438 more often.
+- Expected vs actual: all four pre-registered predictions held. Covers the review stage only; Sol, authorization and Luna's final-answer role are untested, so not a basis for deployment.
+- No Sol calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; next step per plan section 7.4 is a Luna + Sol end-to-end plan, pending developer approval.

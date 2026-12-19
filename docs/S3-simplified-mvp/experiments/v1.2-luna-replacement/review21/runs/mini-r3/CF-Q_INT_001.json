@@ -1,0 +1,184 @@
+{
+ "question": "CF/Q_INT_001",
+ "arm": "mini",
+ "rep": 3,
+ "model": "gpt-5.4-mini-2026-03-17",
+ "candidate_ids": [
+  "0001324404-26-000007-live-p0430",
+  "0001324404-26-000007-live-p0780",
+  "0001324404-26-000007-live-p0858",
+  "0001324404-26-000007-live-p0718",
+  "0001324404-26-000007-live-p0401",
+  "0001324404-26-000007-live-p0550",
+  "0001324404-26-000007-live-p0418",
+  "0001324404-26-000007-live-p0432",
+  "0001324404-26-000007-live-p0389",
+  "0001324404-26-000007-live-p0727",
+  "0001324404-26-000007-live-p0849",
+  "0001324404-26-000007-live-p0433",
+  "0001324404-26-000007-live-p0428",
+  "0001324404-26-000007-live-p0408",
+  "0001324404-26-000007-live-p0403"
+ ],
+ "mini": {
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"highly_relevant\",\"reason\":\"Gives management’s explanation of the change in interest expense year over year and names the drivers.\",\"limitation\":\"Covers 2025 versus 2024 only.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Heading introducing interest expense details, not an explanation of the change.\",\"limitation\":\"No driver or comparison.\"},\"p3\":{\"relevance\":\"context\",\"reason\":\"Explains a prior-year interest reduction from CRA relief, which helps interpret the comparison but is not the year-over-year change statement itself.\",\"limitation\":\"Prior-year-specific and not the full management explanation.\"},\"p4\":{\"relevance\":\"context\",\"reason\":\"Describes interest expense and penalties on unrecognized tax benefits, but not the period-over-period change explanation.\",\"limitation\":\"No comparative driver.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses employee benefit plan policy change, unrelated to interest expense.\",\"limitation\":\"Different line item.\"},\"p6\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow from financing activities, not interest expense.\",\"limitation\":\"Different measure.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Selling, general and administrative expense change, not interest expense.\",\"limitation\":\"Different expense line.\"},\"p8\":{\"relevance\":\"context\",\"reason\":\"Explains a change in interest income, not interest expense.\",\"limitation\":\"Different measure.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Cross-reference note about where amounts are included, not an explanation.\",\"limitation\":\"No substantive driver.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Pension assumption change, unrelated to interest expense.\",\"limitation\":\"Different topic.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Depreciation and amortization note, unrelated to interest expense.\",\"limitation\":\"Different measure.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Debt extinguishment loss, not interest expense.\",\"limitation\":\"Different item.\"},\"p13\":{\"relevance\":\"context\",\"reason\":\"Defines what interest expense includes, but does not explain the change in the period.\",\"limitation\":\"Descriptive only.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Introductory sentence for the MD&A period, not a driver of interest expense change.\",\"limitation\":\"No substantive explanation.\"},\"p15\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides the prior-year relief that was one of the stated drivers of the 2025 versus 2024 interest expense change.\",\"limitation\":\"Explains the 2024 relief component only.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"supported\",\"evidence_indices\":[1,15],\"reason\":\"Management explained the change in interest expense as mainly due to the nonrecurrence of 2024 discretionary interest relief on Canadian tax matters, plus higher interest expense from a higher outstanding principal balance of senior notes.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":1,\"source_basis\":\"unknown\",\"role\":\"direct\",\"source_quote\":\"Interest expense was $155 million in 2025 compared to $121 million in 2024. The increase of $34 million was due primarily to a $36 million reduction in interest expense recognized in 2024 that did not recur in 2025 related to discretionary interest relief on Canadian tax matters. This is further described above under “Items Affecting Comparability of Results—Canada Revenue Agency Competent Authority Matter.” In addition, higher interest expense in 2025 reflects the higher outstanding principal balance of senior notes outstanding for the one-month period between the issuance of the 2035 Notes in November 2025 and the redemption of the 2026 Notes in December 2025.\",\"limitation\":\"Basis is an explanatory comparison, not a standard financial-measure label.\"},{\"requirement_id\":\"R2\",\"evidence_index\":15,\"source_basis\":\"unknown\",\"role\":\"partial\",\"source_quote\":\"As a result, in our consolidated statement of operations for the year ended December 31, 2024, we recognized $39 million of income consisting of a $36 million reduction in interest expense and $3 million of interest income.\",\"limitation\":\"Supports the prior-year Canadian tax relief component only.\"}]}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 891,
+    "prompt_tokens": 2950,
+    "total_tokens": 3841,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": null,
+     "cached_tokens": 2816,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-5.4-mini-2026-03-17",
+   "system_fingerprint": null,
+   "id": "chatcmpl-Ewqdu9c4v7WRHuRhUBF1KwfBe986M",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2950,
+   "output_tokens": 891,
+   "total_tokens": 3841,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 2816
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 4.952469100011513,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "highly_relevant",
+     "reason": "Gives management’s explanation of the change in interest expense year over year and names the drivers.",
+     "limitation": "Covers 2025 versus 2024 only."
+    },
+    "p2": {
+     "relevance": "irrelevant",
+     "reason": "Heading introducing interest expense details, not an explanation of the change.",
+     "limitation": "No driver or comparison."
+    },
+    "p3": {
+     "relevance": "context",
+     "reason": "Explains a prior-year interest reduction from CRA relief, which helps interpret the comparison but is not the year-over-year change statement itself.",
+     "limitation": "Prior-year-specific and not the full management explanation."
+    },
+    "p4": {
+     "relevance": "context",
+     "reason": "Describes interest expense and penalties on unrecognized tax benefits, but not the period-over-period change explanation.",
+     "limitation": "No comparative driver."
+    },
+    "p5": {
+     "relevance": "irrelevant",
+     "reason": "Discusses employee benefit plan policy change, unrelated to interest expense.",
+     "limitation": "Different line item."
+    },
+    "p6": {
+     "relevance": "irrelevant",
+     "reason": "Cash flow from financing activities, not interest expense.",
+     "limitation": "Different measure."
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "Selling, general and administrative expense change, not interest expense.",
+     "limitation": "Different expense line."
+    },
+    "p8": {
+     "relevance": "context",
+     "reason": "Explains a change in interest income, not interest expense.",
+     "limitation": "Different measure."
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Cross-reference note about where amounts are included, not an explanation.",
+     "limitation": "No substantive driver."
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Pension assumption change, unrelated to interest expense.",
+     "limitation": "Different topic."
+    },
+    "p11": {
+     "relevance": "irrelevant",
+     "reason": "Depreciation and amortization note, unrelated to interest expense.",
+     "limitation": "Different measure."
+    },
+    "p12": {
+     "relevance": "irrelevant",
+     "reason": "Debt extinguishment loss, not interest expense.",
+     "limitation": "Different item."
+    },
+    "p13": {
+     "relevance": "context",
+     "reason": "Defines what interest expense includes, but does not explain the change in the period.",
+     "limitation": "Descriptive only."
+    },
+    "p14": {
+     "relevance": "irrelevant",
+     "reason": "Introductory sentence for the MD&A period, not a driver of interest expense change.",
+     "limitation": "No substantive explanation."
+    },
+    "p15": {
+     "relevance": "highly_relevant",
+     "reason": "Provides the prior-year relief that was one of the stated drivers of the 2025 versus 2024 interest expense change.",
+     "limitation": "Explains the 2024 relief component only."
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "supported",
+     "evidence_indices": [
+      1,
+      15
+     ],
+     "reason": "Management explained the change in interest expense as mainly due to the nonrecurrence of 2024 discretionary interest relief on Canadian tax matters, plus higher interest expense from a higher outstanding principal balance of senior notes."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 1,
+     "source_basis": "unknown",
+     "role": "direct",
+     "source_quote": "Interest expense was $155 million in 2025 compared to $121 million in 2024. The increase of $34 million was due primarily to a $36 million reduction in interest expense recognized in 2024 that did not recur in 2025 related to discretionary interest relief on Canadian tax matters. This is further described above under “Items Affecting Comparability of Results—Canada Revenue Agency Competent Authority Matter.” In addition, higher interest expense in 2025 reflects the higher outstanding principal balance of senior notes outstanding for the one-month period between the issuance of the 2035 Notes in November 2025 and the redemption of the 2026 Notes in December 2025.",
+     "limitation": "Basis is an explanatory comparison, not a standard financial-measure label."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 15,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "As a result, in our consolidated statement of operations for the year ended December 31, 2024, we recognized $39 million of income consisting of a $36 million reduction in interest expense and $3 million of interest income.",
+     "limitation": "Supports the prior-year Canadian tax relief component only."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": true
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": true
+}

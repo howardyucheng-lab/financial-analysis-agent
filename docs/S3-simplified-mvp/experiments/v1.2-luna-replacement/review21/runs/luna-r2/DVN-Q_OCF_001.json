@@ -1,0 +1,176 @@
+{
+ "question": "DVN/Q_OCF_001",
+ "arm": "luna",
+ "rep": 2,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0001193125-26-056485-live-p0272",
+  "0001193125-26-056485-live-p0303",
+  "0001193125-26-056485-live-p0322",
+  "0001193125-26-056485-live-p0320",
+  "0001193125-26-056485-live-p0278",
+  "0001193125-26-056485-live-p0302",
+  "0001193125-26-056485-live-p0318",
+  "0001193125-26-056485-live-p0286",
+  "0001193125-26-056485-live-p0529",
+  "0001193125-26-056485-live-p0281",
+  "0001193125-26-056485-live-p0384",
+  "0001193125-26-056485-live-p0280",
+  "0001193125-26-056485-live-p0293",
+  "0001193125-26-056485-live-p0263",
+  "0001193125-26-056485-live-p0285"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Reports operating cash flow but does not explain its change.\",\n      \"limitation\": \"No comparative period or drivers.\"\n    },\n    \"p2\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Describes uses of operating cash flow, not why it changed.\",\n      \"limitation\": \"No change or explanatory drivers.\"\n    },\n    \"p3\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Discusses cash-flow forecasts and uncertainty, not the period's realized change.\",\n      \"limitation\": \"No explanation of the operating cash flow change.\"\n    },\n    \"p4\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Describes anticipated cash-flow improvements from an optimization plan.\",\n      \"limitation\": \"Forward-looking plan; not an explanation of the period's operating cash flow change.\"\n    },\n    \"p5\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Describes anticipated cash-flow improvements and plan actions.\",\n      \"limitation\": \"Forward-looking; does not explain the period's operating cash flow change.\"\n    },\n    \"p6\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Introduces a table of changes in cash and cash equivalents.\",\n      \"limitation\": \"Does not identify operating cash flow drivers.\"\n    },\n    \"p7\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Concerns finance lease repayments.\",\n      \"limitation\": \"Not an explanation of operating cash flow change.\"\n    },\n    \"p8\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses net earnings, not operating cash flow.\",\n      \"limitation\": \"Different financial measure.\"\n    },\n    \"p9\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"A financial statement heading only.\",\n      \"limitation\": \"No explanatory content.\"\n    },\n    \"p10\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Management attributes 2025 operating cash flow resilience to higher production volumes and lower taxes despite lower oil prices.\",\n      \"limitation\": \"Does not state the comparative operating cash flow change or quantify the drivers.\"\n    },\n    \"p11\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Auditor opinion on financial statements and internal controls.\",\n      \"limitation\": \"No management explanation of operating cash flow.\"\n    },\n    \"p12\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Describes cash returns, liquidity, debt and hedging.\",\n      \"limitation\": \"Does not explain the operating cash flow change.\"\n    },\n    \"p13\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Discusses drivers of field-level cash margins.\",\n      \"limitation\": \"Field-level cash margin is not operating cash flow.\"\n    },\n    \"p14\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Section heading only.\",\n      \"limitation\": \"No explanatory content.\"\n    },\n    \"p15\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Introduces analysis of net earnings.\",\n      \"limitation\": \"Different financial measure.\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"partial\",\n      \"evidence_indices\": [\n        10\n      ],\n      \"reason\": \"Management identifies higher production volumes and lower taxes as supporting 2025 operating cash flow despite lower oil prices, but does not explain a comparative change or quantify the drivers.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 10,\n      \"source_basis\": \"operating_cash_flow_movement\",\n      \"role\": \"partial\",\n      \"source_quote\": \"We generated $6.7 billion of operating cash flow in 2025, demonstrating resilience despite lower oil prices through higher production volumes and lower taxes.\",\n      \"limitation\": \"Explains resilience and stated factors, but does not identify a comparative change or its amount.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 912,
+    "prompt_tokens": 2552,
+    "total_tokens": 3464,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 2549,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqWYCvnjmtahES6yUTcNdVjdcolS",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2552,
+   "output_tokens": 912,
+   "total_tokens": 3464,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 2549,
+    "cache_creation": 0
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 5.77006829995662,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "context",
+     "reason": "Reports operating cash flow but does not explain its change.",
+     "limitation": "No comparative period or drivers."
+    },
+    "p2": {
+     "relevance": "context",
+     "reason": "Describes uses of operating cash flow, not why it changed.",
+     "limitation": "No change or explanatory drivers."
+    },
+    "p3": {
+     "relevance": "context",
+     "reason": "Discusses cash-flow forecasts and uncertainty, not the period's realized change.",
+     "limitation": "No explanation of the operating cash flow change."
+    },
+    "p4": {
+     "relevance": "context",
+     "reason": "Describes anticipated cash-flow improvements from an optimization plan.",
+     "limitation": "Forward-looking plan; not an explanation of the period's operating cash flow change."
+    },
+    "p5": {
+     "relevance": "context",
+     "reason": "Describes anticipated cash-flow improvements and plan actions.",
+     "limitation": "Forward-looking; does not explain the period's operating cash flow change."
+    },
+    "p6": {
+     "relevance": "context",
+     "reason": "Introduces a table of changes in cash and cash equivalents.",
+     "limitation": "Does not identify operating cash flow drivers."
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "Concerns finance lease repayments.",
+     "limitation": "Not an explanation of operating cash flow change."
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "Discusses net earnings, not operating cash flow.",
+     "limitation": "Different financial measure."
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "A financial statement heading only.",
+     "limitation": "No explanatory content."
+    },
+    "p10": {
+     "relevance": "highly_relevant",
+     "reason": "Management attributes 2025 operating cash flow resilience to higher production volumes and lower taxes despite lower oil prices.",
+     "limitation": "Does not state the comparative operating cash flow change or quantify the drivers."
+    },
+    "p11": {
+     "relevance": "irrelevant",
+     "reason": "Auditor opinion on financial statements and internal controls.",
+     "limitation": "No management explanation of operating cash flow."
+    },
+    "p12": {
+     "relevance": "context",
+     "reason": "Describes cash returns, liquidity, debt and hedging.",
+     "limitation": "Does not explain the operating cash flow change."
+    },
+    "p13": {
+     "relevance": "context",
+     "reason": "Discusses drivers of field-level cash margins.",
+     "limitation": "Field-level cash margin is not operating cash flow."
+    },
+    "p14": {
+     "relevance": "irrelevant",
+     "reason": "Section heading only.",
+     "limitation": "No explanatory content."
+    },
+    "p15": {
+     "relevance": "irrelevant",
+     "reason": "Introduces analysis of net earnings.",
+     "limitation": "Different financial measure."
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "partial",
+     "evidence_indices": [
+      10
+     ],
+     "reason": "Management identifies higher production volumes and lower taxes as supporting 2025 operating cash flow despite lower oil prices, but does not explain a comparative change or quantify the drivers."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 10,
+     "source_basis": "operating_cash_flow_movement",
+     "role": "partial",
+     "source_quote": "We generated $6.7 billion of operating cash flow in 2025, demonstrating resilience despite lower oil prices through higher production volumes and lower taxes.",
+     "limitation": "Explains resilience and stated factors, but does not identify a comparative change or its amount."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": false
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": false
+}

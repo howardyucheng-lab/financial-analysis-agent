@@ -1,0 +1,194 @@
+{
+ "question": "RTX/Q_NET_001",
+ "arm": "luna",
+ "rep": 2,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0000101829-26-000006-live-p0317",
+  "0000101829-26-000006-live-p0303",
+  "0000101829-26-000006-live-p0398",
+  "0000101829-26-000006-live-p0396",
+  "0000101829-26-000006-live-p0422",
+  "0000101829-26-000006-live-p0430",
+  "0000101829-26-000006-live-p0862",
+  "0000101829-26-000006-live-p0321",
+  "0000101829-26-000006-live-p0384",
+  "0000101829-26-000006-live-p0406",
+  "0000101829-26-000006-live-p0425",
+  "0000101829-26-000006-live-p0424",
+  "0000101829-26-000006-live-p0372",
+  "0000101829-26-000006-live-p0331",
+  "0000101829-26-000006-live-p0399"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Introduces 2025 net income attributable to common shareowners but gives no explanation of its change.\",\n      \"limitation\": \"No comparison or causal explanation.\"\n    },\n    \"p2\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains a 2025-versus-2024 change in other income (expense), net, including stated gains, an absent prior-year charge, and offsets.\",\n      \"limitation\": \"Explains a component of net income, not the overall net income change.\"\n    },\n    \"p3\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains the 2025-versus-2024 change in corporate expenses and other unallocated items, including the primary driver and offsets.\",\n      \"limitation\": \"Explains a component, not the overall net income change.\"\n    },\n    \"p4\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains changes in eliminations and other net sales and operating profit, not net income.\",\n      \"limitation\": \"Does not state an overall net income explanation.\"\n    },\n    \"p5\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains a change in operating cash flows and identifies higher net income after adjustments as one driver.\",\n      \"limitation\": \"Cash-flow movement is not the net income change.\"\n    },\n    \"p6\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Reports income tax payments by year.\",\n      \"limitation\": \"Does not explain net income change.\"\n    },\n    \"p7\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"A financial statement heading only.\",\n      \"limitation\": \"No net income explanation.\"\n    },\n    \"p8\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Introduces 2024 net income attributable to common shareowners but provides no explanation.\",\n      \"limitation\": \"No comparison or causal explanation.\"\n    },\n    \"p9\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains an organic operating profit increase, not net income.\",\n      \"limitation\": \"Different financial measure.\"\n    },\n    \"p10\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses a FAS/CAS operating adjustment change.\",\n      \"limitation\": \"Does not explain net income change.\"\n    },\n    \"p11\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains factors behind 2024-versus-2023 operating cash-flow movement.\",\n      \"limitation\": \"Cash-flow movement is not the net income change.\"\n    },\n    \"p12\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Identifies specified net-of-tax charges included in 2024 and 2023 net income.\",\n      \"limitation\": \"States included items, but does not explicitly characterize the overall change or fully explain it.\"\n    },\n    \"p13\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains a change in other operating profit through differing customer bankruptcy charges.\",\n      \"limitation\": \"A component measure, not net income.\"\n    },\n    \"p14\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Introduces 2023 net income attributable to common shareowners but gives no explanation.\",\n      \"limitation\": \"No comparison or causal explanation.\"\n    },\n    \"p15\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Begins an explanation of a change in corporate expenses and other unallocated items.\",\n      \"limitation\": \"Truncated before giving the cause and does not identify net income change.\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"partial\",\n      \"evidence_indices\": [\n        2,\n        3,\n        12\n      ],\n      \"reason\": \"The passages explain net-income-related components and identify charges included in comparative net income, but do not directly explain the overall net income change.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 2,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"The increase in Other income (expense), net of $0.5 billion in 2025 compared to 2024 was primarily due to a $0.2 billion gain on sale of the actuation and flight control business in the third quarter of 2025, a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025, and $0.1 billion of gains related to the increase in fair value on investments in 2025. The increase in Other income (expense), net in 2025 compared to 2024 also benefited from the absence of a $0.9 billion charge related to the Resolution of Certain Legal Matters in 2024, partially offset by the absence of a prior year benefit of $0.4 billion gain on sale of the CIS business net of transaction and other related costs, a $0.2 billion benefit from a tax related indemnity receivable, a $0.1 billion gain on sale of Collin’s Goodrich Hoist & Winch business, and an insurance recovery at Pratt & Whitney of approximately $0.1 billion.\",\n      \"limitation\": \"The actual subject is the increase in Other income (expense), net; it explains one net-income component, not the overall net income change.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 3,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"The change in corporate expenses and other unallocated items of $0.7 billion in 2025 compared to 2024 was primarily due to the absence of a $0.9 billion charge related to the Resolution of Certain Legal Matters recorded in the second quarter of 2024 related to the Resolution of Certain Legal Matters, partially offset by higher selling, general and administrative expenses of $0.1 billion in 2025 and the absence of a $0.2 billion benefit from a tax related indemnity receivable recorded in the third quarter of 2024.\",\n      \"limitation\": \"The actual subject is corporate expenses and other unallocated items; it explains a component, not overall net income.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 12,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"Net income in 2024 included charges of $0.9 billion related to the Resolution of Certain Legal Matters and $0.4 billion related to the Raytheon Contract Termination, net of tax. Net income in 2023 included a $2.2 billion charge related to the Powder Metal Matter, net of tax.\",\n      \"limitation\": \"Identifies charges included in each year's net income but does not directly state that they explain the overall change.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 1548,
+    "prompt_tokens": 2654,
+    "total_tokens": 4202,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 2651,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqVjA7Agc4ZquU2jh7p1AgcLy5s8",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2654,
+   "output_tokens": 1548,
+   "total_tokens": 4202,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 2651,
+    "cache_creation": 0
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 9.523632799973711,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "context",
+     "reason": "Introduces 2025 net income attributable to common shareowners but gives no explanation of its change.",
+     "limitation": "No comparison or causal explanation."
+    },
+    "p2": {
+     "relevance": "highly_relevant",
+     "reason": "Explains a 2025-versus-2024 change in other income (expense), net, including stated gains, an absent prior-year charge, and offsets.",
+     "limitation": "Explains a component of net income, not the overall net income change."
+    },
+    "p3": {
+     "relevance": "highly_relevant",
+     "reason": "Explains the 2025-versus-2024 change in corporate expenses and other unallocated items, including the primary driver and offsets.",
+     "limitation": "Explains a component, not the overall net income change."
+    },
+    "p4": {
+     "relevance": "context",
+     "reason": "Explains changes in eliminations and other net sales and operating profit, not net income.",
+     "limitation": "Does not state an overall net income explanation."
+    },
+    "p5": {
+     "relevance": "context",
+     "reason": "Explains a change in operating cash flows and identifies higher net income after adjustments as one driver.",
+     "limitation": "Cash-flow movement is not the net income change."
+    },
+    "p6": {
+     "relevance": "context",
+     "reason": "Reports income tax payments by year.",
+     "limitation": "Does not explain net income change."
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "A financial statement heading only.",
+     "limitation": "No net income explanation."
+    },
+    "p8": {
+     "relevance": "context",
+     "reason": "Introduces 2024 net income attributable to common shareowners but provides no explanation.",
+     "limitation": "No comparison or causal explanation."
+    },
+    "p9": {
+     "relevance": "context",
+     "reason": "Explains an organic operating profit increase, not net income.",
+     "limitation": "Different financial measure."
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Discusses a FAS/CAS operating adjustment change.",
+     "limitation": "Does not explain net income change."
+    },
+    "p11": {
+     "relevance": "context",
+     "reason": "Explains factors behind 2024-versus-2023 operating cash-flow movement.",
+     "limitation": "Cash-flow movement is not the net income change."
+    },
+    "p12": {
+     "relevance": "highly_relevant",
+     "reason": "Identifies specified net-of-tax charges included in 2024 and 2023 net income.",
+     "limitation": "States included items, but does not explicitly characterize the overall change or fully explain it."
+    },
+    "p13": {
+     "relevance": "context",
+     "reason": "Explains a change in other operating profit through differing customer bankruptcy charges.",
+     "limitation": "A component measure, not net income."
+    },
+    "p14": {
+     "relevance": "context",
+     "reason": "Introduces 2023 net income attributable to common shareowners but gives no explanation.",
+     "limitation": "No comparison or causal explanation."
+    },
+    "p15": {
+     "relevance": "context",
+     "reason": "Begins an explanation of a change in corporate expenses and other unallocated items.",
+     "limitation": "Truncated before giving the cause and does not identify net income change."
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "partial",
+     "evidence_indices": [
+      2,
+      3,
+      12
+     ],
+     "reason": "The passages explain net-income-related components and identify charges included in comparative net income, but do not directly explain the overall net income change."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 2,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "The increase in Other income (expense), net of $0.5 billion in 2025 compared to 2024 was primarily due to a $0.2 billion gain on sale of the actuation and flight control business in the third quarter of 2025, a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025, and $0.1 billion of gains related to the increase in fair value on investments in 2025. The increase in Other income (expense), net in 2025 compared to 2024 also benefited from the absence of a $0.9 billion charge related to the Resolution of Certain Legal Matters in 2024, partially offset by the absence of a prior year benefit of $0.4 billion gain on sale of the CIS business net of transaction and other related costs, a $0.2 billion benefit from a tax related indemnity receivable, a $0.1 billion gain on sale of Collin’s Goodrich Hoist & Winch business, and an insurance recovery at Pratt & Whitney of approximately $0.1 billion.",
+     "limitation": "The actual subject is the increase in Other income (expense), net; it explains one net-income component, not the overall net income change."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 3,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "The change in corporate expenses and other unallocated items of $0.7 billion in 2025 compared to 2024 was primarily due to the absence of a $0.9 billion charge related to the Resolution of Certain Legal Matters recorded in the second quarter of 2024 related to the Resolution of Certain Legal Matters, partially offset by higher selling, general and administrative expenses of $0.1 billion in 2025 and the absence of a $0.2 billion benefit from a tax related indemnity receivable recorded in the third quarter of 2024.",
+     "limitation": "The actual subject is corporate expenses and other unallocated items; it explains a component, not overall net income."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 12,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "Net income in 2024 included charges of $0.9 billion related to the Resolution of Certain Legal Matters and $0.4 billion related to the Raytheon Contract Termination, net of tax. Net income in 2023 included a $2.2 billion charge related to the Powder Metal Matter, net of tax.",
+     "limitation": "Identifies charges included in each year's net income but does not directly state that they explain the overall change."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": true
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": true
+}

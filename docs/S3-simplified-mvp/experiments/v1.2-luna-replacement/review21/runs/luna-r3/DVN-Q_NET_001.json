@@ -1,0 +1,176 @@
+{
+ "question": "DVN/Q_NET_001",
+ "arm": "luna",
+ "rep": 3,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0001193125-26-056485-live-p0286",
+  "0001193125-26-056485-live-p0285",
+  "0001193125-26-056485-live-p0589",
+  "0001193125-26-056485-live-p0001",
+  "0001193125-26-056485-live-p0365",
+  "0001193125-26-056485-live-p0309",
+  "0001193125-26-056485-live-p0265",
+  "0001193125-26-056485-live-p0384",
+  "0001193125-26-056485-live-p0672",
+  "0001193125-26-056485-live-p0318",
+  "0001193125-26-056485-live-p0263",
+  "0001193125-26-056485-live-p0264",
+  "0001193125-26-056485-live-p0275",
+  "0001193125-26-056485-live-p0287",
+  "0001193125-26-056485-live-p0277"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"States net earnings for both years and introduces the year-over-year change.\",\n      \"limitation\": \"Does not explain the causes of the change.\"\n    },\n    \"p2\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Identifies the analysis as addressing the change in net earnings.\",\n      \"limitation\": \"Does not provide the explanation itself.\"\n    },\n    \"p3\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Describes reclassification of benefit costs, not the net income change.\",\n      \"limitation\": \"\"\n    },\n    \"p4\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"A reporting-period heading only.\",\n      \"limitation\": \"\"\n    },\n    \"p5\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Lists exclusions from a non-GAAP measure, not the explanation for the change in net earnings.\",\n      \"limitation\": \"Concerns non-GAAP core earnings.\"\n    },\n    \"p6\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses contingent earnout payments, not the net income change.\",\n      \"limitation\": \"\"\n    },\n    \"p7\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Defines the periods covered by the year-to-year comparisons.\",\n      \"limitation\": \"No explanation of the net earnings change.\"\n    },\n    \"p8\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Auditor opinion on the financial statements and controls.\",\n      \"limitation\": \"\"\n    },\n    \"p9\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Addresses internal control changes, not net income.\",\n      \"limitation\": \"\"\n    },\n    \"p10\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses finance lease cash repayments, not the net income change.\",\n      \"limitation\": \"\"\n    },\n    \"p11\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies the MD&A section.\",\n      \"limitation\": \"No explanation of the change.\"\n    },\n    \"p12\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Describes the purpose of management’s discussion and analysis.\",\n      \"limitation\": \"No explanation of the net income change.\"\n    },\n    \"p13\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Reports progress on a business optimization plan without linking it to net earnings.\",\n      \"limitation\": \"\"\n    },\n    \"p14\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Management attributes a quantified increase in earnings to volume changes and explains the volume increase.\",\n      \"limitation\": \"Addresses one earnings driver; does not establish the full net earnings reconciliation.\"\n    },\n    \"p15\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Reports core earnings, a non-GAAP measure.\",\n      \"limitation\": \"Does not explain the change in net income.\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"partial\",\n      \"evidence_indices\": [14],\n      \"reason\": \"Management directly explains one earnings change: higher volumes contributed $1.4 billion, primarily due to the acquisition and new well activity. The supplied evidence does not provide a full explanation of the change in net earnings.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 14,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"From 2024 to 2025, the change in volumes contributed to a $1.4 billion increase in earnings. Volumes increased primarily due to the Grayson Mill acquisition in the Rockies, which closed in the third quarter of 2024, as well as new well activity in the Delaware Basin.\",\n      \"limitation\": \"Explains a volume-related earnings increase but does not identify it as a complete net earnings change reconciliation.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 913,
+    "prompt_tokens": 2230,
+    "total_tokens": 3143,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 2227,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-Ewqafb847fEiM5RGYFOkhAJo8Dm5v",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2230,
+   "output_tokens": 913,
+   "total_tokens": 3143,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 2227,
+    "cache_creation": 0
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 6.121739899972454,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "highly_relevant",
+     "reason": "States net earnings for both years and introduces the year-over-year change.",
+     "limitation": "Does not explain the causes of the change."
+    },
+    "p2": {
+     "relevance": "highly_relevant",
+     "reason": "Identifies the analysis as addressing the change in net earnings.",
+     "limitation": "Does not provide the explanation itself."
+    },
+    "p3": {
+     "relevance": "irrelevant",
+     "reason": "Describes reclassification of benefit costs, not the net income change.",
+     "limitation": ""
+    },
+    "p4": {
+     "relevance": "irrelevant",
+     "reason": "A reporting-period heading only.",
+     "limitation": ""
+    },
+    "p5": {
+     "relevance": "context",
+     "reason": "Lists exclusions from a non-GAAP measure, not the explanation for the change in net earnings.",
+     "limitation": "Concerns non-GAAP core earnings."
+    },
+    "p6": {
+     "relevance": "irrelevant",
+     "reason": "Discusses contingent earnout payments, not the net income change.",
+     "limitation": ""
+    },
+    "p7": {
+     "relevance": "context",
+     "reason": "Defines the periods covered by the year-to-year comparisons.",
+     "limitation": "No explanation of the net earnings change."
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "Auditor opinion on the financial statements and controls.",
+     "limitation": ""
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Addresses internal control changes, not net income.",
+     "limitation": ""
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Discusses finance lease cash repayments, not the net income change.",
+     "limitation": ""
+    },
+    "p11": {
+     "relevance": "context",
+     "reason": "Identifies the MD&A section.",
+     "limitation": "No explanation of the change."
+    },
+    "p12": {
+     "relevance": "context",
+     "reason": "Describes the purpose of management’s discussion and analysis.",
+     "limitation": "No explanation of the net income change."
+    },
+    "p13": {
+     "relevance": "irrelevant",
+     "reason": "Reports progress on a business optimization plan without linking it to net earnings.",
+     "limitation": ""
+    },
+    "p14": {
+     "relevance": "highly_relevant",
+     "reason": "Management attributes a quantified increase in earnings to volume changes and explains the volume increase.",
+     "limitation": "Addresses one earnings driver; does not establish the full net earnings reconciliation."
+    },
+    "p15": {
+     "relevance": "context",
+     "reason": "Reports core earnings, a non-GAAP measure.",
+     "limitation": "Does not explain the change in net income."
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "partial",
+     "evidence_indices": [
+      14
+     ],
+     "reason": "Management directly explains one earnings change: higher volumes contributed $1.4 billion, primarily due to the acquisition and new well activity. The supplied evidence does not provide a full explanation of the change in net earnings."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 14,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "From 2024 to 2025, the change in volumes contributed to a $1.4 billion increase in earnings. Volumes increased primarily due to the Grayson Mill acquisition in the Rockies, which closed in the third quarter of 2024, as well as new well activity in the Delaware Basin.",
+     "limitation": "Explains a volume-related earnings increase but does not identify it as a complete net earnings change reconciliation."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": true
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": true
+}

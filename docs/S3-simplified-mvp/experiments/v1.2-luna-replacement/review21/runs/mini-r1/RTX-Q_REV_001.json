@@ -1,0 +1,175 @@
+{
+ "question": "RTX/Q_REV_001",
+ "arm": "mini",
+ "rep": 1,
+ "model": "gpt-5.4-mini-2026-03-17",
+ "candidate_ids": [
+  "0000101829-26-000006-live-p0398",
+  "0000101829-26-000006-live-p0422",
+  "0000101829-26-000006-live-p0861",
+  "0000101829-26-000006-live-p0303",
+  "0000101829-26-000006-live-p0396",
+  "0000101829-26-000006-live-p0361",
+  "0000101829-26-000006-live-p0406",
+  "0000101829-26-000006-live-p0372",
+  "0000101829-26-000006-live-p0387",
+  "0000101829-26-000006-live-p0383",
+  "0000101829-26-000006-live-p0435",
+  "0000101829-26-000006-live-p0862",
+  "0000101829-26-000006-live-p0390",
+  "0000101829-26-000006-live-p0384",
+  "0000101829-26-000006-live-p0305"
+ ],
+ "mini": {
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Discusses corporate expenses and other unallocated items, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p2\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains operating cash flow, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a heading for financial statements.\",\"limitation\":\"No explanatory content.\"},\"p4\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains other income (expense), net, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p5\":{\"relevance\":\"highly_relevant\",\"reason\":\"Contains consolidated revenue-related explanation via net sales and eliminations.\",\"limitation\":\"Limited to eliminations and other net sales, not full consolidated revenue.\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains other operating profit, not revenue, though it is adjacent results discussion.\",\"limitation\":\"No revenue disclosure.\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow adjustment, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains other operating profit, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains other operating profit and other net sales, not revenue.\",\"limitation\":\"No consolidated revenue explanation.\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains other net sales, not revenue.\",\"limitation\":\"No consolidated revenue disclosure.\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Investing cash flows, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a heading for financial statements.\",\"limitation\":\"No explanatory content.\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains organic operating profit, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p14\":{\"relevance\":\"irrelevant\",\"reason\":\"Explains organic operating profit, not revenue.\",\"limitation\":\"No revenue disclosure.\"},\"p15\":{\"relevance\":\"context\",\"reason\":\"Explains operating profit and includes revenue-related offsets only indirectly through operating profit drivers, not revenue itself.\",\"limitation\":\"No consolidated revenue explanation.\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"partial\",\"evidence_indices\":[5],\"reason\":\"Only one passage directly explains a revenue-related line item; the set does not provide a broader consolidated revenue explanation with all material drivers and offsets.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":5,\"source_basis\":\"net_sales\",\"role\":\"partial\",\"source_quote\":\"The increase in eliminations and other net sales of $0.2 billion in 2025 compared to 2024 was primarily due to an increase in intersegment eliminations, principally driven by Collins.\",\"limitation\":\"Applies only to eliminations and other net sales, not consolidated revenue overall.\"}]}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 617,
+    "prompt_tokens": 3038,
+    "total_tokens": 3655,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-5.4-mini-2026-03-17",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqTSadrQwj7J6I6ImGtYDbdWSy20",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 3038,
+   "output_tokens": 617,
+   "total_tokens": 3655,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 0
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 3.6327858000295237,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "irrelevant",
+     "reason": "Discusses corporate expenses and other unallocated items, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p2": {
+     "relevance": "irrelevant",
+     "reason": "Explains operating cash flow, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p3": {
+     "relevance": "irrelevant",
+     "reason": "Only a heading for financial statements.",
+     "limitation": "No explanatory content."
+    },
+    "p4": {
+     "relevance": "irrelevant",
+     "reason": "Explains other income (expense), net, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p5": {
+     "relevance": "highly_relevant",
+     "reason": "Contains consolidated revenue-related explanation via net sales and eliminations.",
+     "limitation": "Limited to eliminations and other net sales, not full consolidated revenue."
+    },
+    "p6": {
+     "relevance": "context",
+     "reason": "Explains other operating profit, not revenue, though it is adjacent results discussion.",
+     "limitation": "No revenue disclosure."
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "Cash flow adjustment, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "Explains other operating profit, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Explains other operating profit and other net sales, not revenue.",
+     "limitation": "No consolidated revenue explanation."
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Explains other net sales, not revenue.",
+     "limitation": "No consolidated revenue disclosure."
+    },
+    "p11": {
+     "relevance": "irrelevant",
+     "reason": "Investing cash flows, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p12": {
+     "relevance": "irrelevant",
+     "reason": "Only a heading for financial statements.",
+     "limitation": "No explanatory content."
+    },
+    "p13": {
+     "relevance": "irrelevant",
+     "reason": "Explains organic operating profit, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p14": {
+     "relevance": "irrelevant",
+     "reason": "Explains organic operating profit, not revenue.",
+     "limitation": "No revenue disclosure."
+    },
+    "p15": {
+     "relevance": "context",
+     "reason": "Explains operating profit and includes revenue-related offsets only indirectly through operating profit drivers, not revenue itself.",
+     "limitation": "No consolidated revenue explanation."
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "partial",
+     "evidence_indices": [
+      5
+     ],
+     "reason": "Only one passage directly explains a revenue-related line item; the set does not provide a broader consolidated revenue explanation with all material drivers and offsets."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 5,
+     "source_basis": "net_sales",
+     "role": "partial",
+     "source_quote": "The increase in eliminations and other net sales of $0.2 billion in 2025 compared to 2024 was primarily due to an increase in intersegment eliminations, principally driven by Collins.",
+     "limitation": "Applies only to eliminations and other net sales, not consolidated revenue overall."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": false
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": false
+}
