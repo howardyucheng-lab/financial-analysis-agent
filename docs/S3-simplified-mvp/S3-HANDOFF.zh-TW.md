@@ -10,13 +10,13 @@
 - **Repo：** 產品名稱 FINAI（app V1.0.3），app freeze `1b6e45d81e1d`，工作分支 `deploy/docker-v1.0`。實際 HEAD 與工作樹以 `git status`、`git log` 為準。
 - **線上部署：** Azure Container Apps（Japan East）執行 V1.0.3（FINAI，映像 `1b897c9497ec`，2026-12-14 部署），Live 為開啟狀態，單次上限 USD 0.50（每日 1.00、每月 5.00）。映像套件已公開，不需拉取 token。退回用映像 `0107367d7888`（V1.0.3，預設 MSFT）。
   - 網址：https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
-  - [驗收與搬遷紀錄](../../deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
+  - [驗收與搬遷紀錄](../zh-TW/deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
 - **Cached Demo：** 10 筆皆保留；預設開啟 SBUX FY2025（2026-12-14 線上 Live 結果，看過輸出後選定，開發公司）；選單顯示 SBUX、MSFT、NVDA、MDLZ 與 SHW、VZ 原始 Held-out 結果，其餘 4 筆在「Archived」勾選框下。
 - **待辦：**
   - 2026-12-25 請專案開發者決定是否刪除 East Asia 的 `rg-s3-workbench`（原始 `/data` 備份）。
   - 確認 Azure 費用與 Azure for Students 額度、到期日。
   - V1.1 Backlog：BC-64、BC-65、核心問題 C1–C3、PDF 匯出、Node.js 警告。
-- **相關文件：** [README](../../README.zh-TW.md)、[架構](../architecture.md)、[訊號與問題對照](../signals-and-questions.md)、[AI 協作開發紀錄](../ai-assisted-development-log.md)（英文）。
+- **相關文件：** [README](../zh-TW/README.zh-TW.md)、[架構](../architecture.md)、[訊號與問題對照](../signals-and-questions.md)、[AI 協作開發紀錄](../ai-assisted-development-log.md)（英文）。
 
 ## 目前基準與驗收狀態（歷史，截至 2026-12-10）
 
@@ -60,7 +60,7 @@
 | Company Graph、Question Subgraph、狀態與路由 | [Company](../../scripts/s3_workflow/company.py)、[Question](../../scripts/s3_workflow/question.py)、[State](../../scripts/s3_workflow/state.py)、[Routing](../../scripts/s3_workflow/routing.py)、[流程圖與節點對照](experiments/langgraph-modular-integration/README.zh-TW.md) |
 | BC-53 原表區塊與回歸 | [結構化原表解析](experiments/stage7-costco-holdout/prototype.py)、[BC-53 測試](../../tests/test_s3_current_subtotal_boundaries.py) |
 | 財務範圍、勾稽、報告 | [Scope](../../scripts/s3_scope.py)、[Reconciliation](../../scripts/s3_reconciliation.py)、[Report Composer](../../scripts/s3_report_composer.py) |
-| 已知限制與實驗決策 | [Bad Cases](bad-cases/bad-cases.zh-TW.md)、[S3 實驗索引](experiments/README.zh-TW.md)、[開發紀錄](development-log.md) |
+| 已知限制與實驗決策 | [Bad Cases](../zh-TW/docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)、[S3 實驗索引](experiments/README.zh-TW.md)、[開發紀錄](development-log.md) |
 
 ## 分工與下一個決策（歷史，截至 2026-12-10）
 

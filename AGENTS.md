@@ -1,93 +1,93 @@
-# Financial Analysis Agent｜開發指引
+# Financial Analysis Agent | Development Guide
 
-## 1. 專案定位
+## 1. Project positioning
 
-本專案是企業財務分析與授信查核輔助工具，結合結構化財務資料、Python 計算、Agent 與 RAG，提供財務觀察、文件證據、分析方向及資訊缺口。系統輸出供查核人員參考，最終風險評估與授信決策由人類負責。
+This project is an assistant for corporate financial analysis and credit due diligence. It combines structured financial data, Python calculations, an Agent and RAG to provide financial observations, documentary evidence, analysis directions and information gaps. Its output is reference material for reviewers. Humans are responsible for the final risk assessment and credit decision.
 
-不得將實驗成果、未驗證分析或規劃中的架構描述為已正式完成的功能。
+Do not describe experimental results, unverified analysis or planned architecture as completed production features.
 
-## 2. 開發合作方式
+## 2. How we work together
 
-- Codex 與 Claude 共用本文件及 [S3 目前交接](docs/S3-simplified-mvp/S3-HANDOFF.zh-TW.md)。接手前核對工作樹與任務分工，保留他人既有變更。若同時實作，先劃分檔案或使用獨立 worktree。
+- Codex and Claude share this document and the [current S3 handoff](docs/S3-simplified-mvp/S3-HANDOFF.zh-TW.md). Before taking over, check the working tree and the division of tasks, and keep changes made by others. When working in parallel, divide the files first or use separate worktrees.
 
-- 稱呼使用者為「專案開發者」；對話與開發說明以繁體中文為主。
-- 重要新概念先說明用途、輸入、輸出與預期結果，優先使用英文 Notebook 建立可觀察的實驗；Reflect 附參考解釋。
-- 核心 Agent 架構與程式開發應保留專案開發者的參與；明確授權 AI 實作時，依任務範圍執行。
-- 詳細合作方式參見 [開發合作規範](docs/development-collaboration.md)。
+- Address the user as 「專案開發者」 (Project Developer). Use Traditional Chinese as the main language for conversation and development explanations.
+- For important new concepts, first explain the purpose, inputs, outputs and expected results. Prefer English notebooks for building observable experiments, and include reference explanations with Reflect questions.
+- Keep the Project Developer involved in core Agent architecture and code development. When AI implementation is explicitly authorised, stay within the scope of the task.
+- For the detailed working process, see [Development collaboration](docs/development-collaboration.md).
 
-## 3. 財務數據與分析
+## 3. Financial data and analysis
 
-- 財務指標優先使用有來源的結構化數據與可重現的 Python 計算。10-K 直接揭露的數值可以使用，但須確認期間、科目、單位及來源。
-- 保留公司、財務期間、會計口徑及必要的資料限制。不得直接比較不同會計概念，例如期末存貨餘額與現金流量表存貨調整。
-- 資料不足、期間不明或無法計算時須明確標示，不得自行補造數值。
-- 區分財務事實、管理階層說明、模型推論及待確認事項；不因單一訊號直接認定原因或得出授信結論。
+- For financial metrics, prefer sourced structured data and reproducible Python calculations. Figures disclosed directly in a 10-K may be used, but confirm the period, line item, unit and source.
+- Keep the company, fiscal period, accounting basis and any necessary data limitations. Do not directly compare different accounting concepts, such as the ending inventory balance and the inventory adjustment in the cash flow statement.
+- When data is insufficient, the period is unclear or a value cannot be calculated, say so explicitly. Do not make up values.
+- Distinguish financial facts, management explanations, model inferences and items still to be confirmed. Do not conclude a cause or a credit decision from a single signal.
 
-## 4. Agent、RAG 與證據
+## 4. Agent, RAG and evidence
 
-- Agent 應在明確的工具、資料來源及執行邊界內運作。
-- RAG 的相關段落不一定構成直接證據，應依查核問題的必要資訊評估；產業背景不能單獨證明公司當期財務事實。
-- 回答須保留可追溯引用及未確認事項。引用 ID 有效不代表引用內容一定支持主張。
-- 區分證據不足、未找到揭露及執行失敗；不自行宣稱系統已符合金融監理或法規要求。
+- The Agent operates within explicit boundaries for tools, data sources and execution.
+- A relevant RAG passage is not necessarily direct evidence. Assess it against the information the investigation question requires. Industry background alone cannot prove a company's financial facts for the period.
+- Answers must keep traceable citations and unconfirmed items. A valid citation ID does not mean the cited content supports the claim.
+- Distinguish insufficient evidence, disclosure not found and execution failure. Do not claim that the system complies with financial supervision or regulatory requirements.
 
-## 5. 策略實驗與開始工作前的檢查
+## 5. Strategy experiments and checks before starting work
 
-S1、S2、S3 是不同 RAG 策略或實驗路線的識別碼，不代表正式發布版本、成熟度排序或先後取代關係。目前主要探索 S3，S1、S2 仍保留研究與比較價值；未來可新增其他策略。
+S1, S2 and S3 identify different RAG strategies or experiment tracks. They do not represent release versions, a maturity ranking or a succession in which one replaces another. S3 is the current focus. S1 and S2 still have research and comparison value, and other strategies may be added later.
 
-- 開工先定位本次策略、題目或 Bad Case，從索引跳到相關章節，只讀受影響的函式、測試與必要輸出。新對話接續 S3 時先看 [S3 開發入口](docs/S3-simplified-mvp/experiments/README.zh-TW.md#s3-開發入口)。
-- 程式搜尋先限定目錄與副檔名，排除 Graphify 產物、向量快取及原始實驗輸出。Notebook 只取相關 cell。大型 JSON 先取所需欄位，失敗再展開細節。
-- 優先沿用既有介面並只改必要範圍。文件變更核對章節與連結，局部程式變更先跑對應測試（`pytest -q --tb=short`）。共用介面、正式流程或發布驗收依影響擴大測試，CI 維持既有完整檢查。
-- 優先以保存的輸入、輸出與人工判準離線重播。只有需要驗證模型或檢索的新行為時，才呼叫受影響的階段。分開記錄 Codex 開發用量（可取得時）與 Agent API 的呼叫數及 tokens。
-- 各策略的架構、Prompt、參數、結果與限制分開記錄；不得將一項策略的測試直接視為另一項策略的驗證。
-- 可共用相容的財務工具、資料處理及其他模組；未經專案開發者確認，不將策略專屬流程直接混入另一項策略。
-- 不因較新策略出現，就將先前策略標示為淘汰、失敗或已完成。區分已實作、已驗證原型、實驗中及尚未實作；具體架構與進度以相關文件、實際程式及最新確認事項為準。
+- Before starting, identify the strategy, question or Bad Case involved. Go from the index to the relevant section, and read only the affected functions, tests and necessary outputs. When continuing S3 in a new conversation, start from the [S3 development entry point](docs/S3-simplified-mvp/experiments/README.zh-TW.md#s3-%E9%96%8B%E7%99%BC%E5%85%A5%E5%8F%A3).
+- Limit code searches to specific directories and file extensions first. Exclude Graphify output, vector caches and raw experiment output. Read only the relevant cells of a notebook. For large JSON files, extract the needed fields first and expand the details only on failure.
+- Prefer existing interfaces and change only what is necessary. For documentation changes, check sections and links. For local code changes, run the corresponding tests first (`pytest -q --tb=short`). Widen testing according to impact for shared interfaces, the production flow or release acceptance. CI keeps its existing full checks.
+- Prefer offline replay using saved inputs, outputs and human criteria. Call an affected stage only when new model or retrieval behaviour must be verified. Record Codex development usage (when available) separately from the Agent API's call counts and tokens.
+- Record the architecture, prompts, parameters, results and limitations of each strategy separately. Do not treat a test of one strategy as verification of another.
+- Compatible financial tools, data processing and other modules may be shared. Do not mix a strategy-specific flow into another strategy without the Project Developer's confirmation.
+- Do not label an earlier strategy as obsolete, failed or completed because a newer one appears. Distinguish implemented, verified prototype, in experiment and not yet implemented. For specific architecture and progress, rely on the relevant documents, the actual code and the latest confirmed items.
 
-## 6. 題庫與 Bad Case
+## 6. Question bank and Bad Cases
 
-- Bad Case 一律以淺白、具體的繁體中文說明發生了什麼、為什麼是問題、如何改善及目前是否驗證；必要術語搭配簡短解釋。區分已觀察事實、可能原因與尚待確認事項，避免把猜測寫成已證實。
-- 題目以明確查核目的為原則，保留訊號及問題 ID。修改題目、必查範圍或狀態時，檢查原始查核目的是否流失，記錄版本與影響；尚未審閱的問題維持草稿狀態。
-- Bad Case 記錄重要的未達預期現象、原因、修復方法及驗證狀態。一般已修正且無持續影響的操作失誤可記於開發日誌，不必另建案例。
-- 標註案例所屬策略並保留原始情境；不因其他策略改進而變更歸屬。跨策略問題可互相引用，避免重複紀錄及狀態不一致。
+- Always write Bad Cases in plain, concrete Traditional Chinese: what happened, why it is a problem, how to improve it and whether the fix is verified. Add a short explanation to necessary technical terms. Distinguish observed facts, possible causes and items still to be confirmed, and avoid presenting guesses as proven.
+- Each question should have a clear investigation purpose, and signal and question IDs are kept. When changing a question, its required scope or its status, check whether the original purpose has been lost, and record the version and impact. Questions not yet reviewed stay in draft status.
+- Bad Cases record important unexpected behaviour, its cause, the fix and the verification status. Ordinary operating mistakes that have been corrected and have no lasting effect can go in the development log and need no separate case.
+- Label the strategy each case belongs to and keep the original context. Do not reassign a case because another strategy improved. Cross-strategy problems may reference each other, to avoid duplicate records and inconsistent statuses.
 
-## 7. 測試與結果回報
+## 7. Testing and reporting results
 
-- S3 正式一鍵入口派送至 compiled Company Graph。公司與題目狀態見 scripts/s3_workflow/state.py，條件路由集中在 routing.py，節點接法見 company.py 與 question.py。財務與證據行為調整優先定位 run_s3_mvp.py 的共用階段；直接 CLI 作為循序回歸基線。節點對照及圖檔見 [LangGraph 工作流程](docs/S3-simplified-mvp/experiments/langgraph-modular-integration/README.zh-TW.md)。
+- The S3 one-click production entry point dispatches to the compiled Company Graph. Company and question state are in scripts/s3_workflow/state.py, conditional routing is centralised in routing.py, and node wiring is in company.py and question.py. For changes to financial or evidence behaviour, look first at the shared stages in run_s3_mvp.py. The direct CLI serves as the sequential regression baseline. For the node reference and diagrams, see [LangGraph workflow](docs/S3-simplified-mvp/experiments/langgraph-modular-integration/README.zh-TW.md).
 
-- S3 的 E2E、回歸驗收及檢索比較報告正文須包含 Evaluation Scorecard。列出財務數值正確率、訊號覆蓋與判定正確率、自動選題數、Strict／Inclusive Recall@K、Precision@K、Hit Rate@K、MRR@K、證據分類正確率、Requirement 狀態分布、敘事回答覆蓋、Final Answer 觸發次數、主張與引用正確率、錯誤授權數，以及各階段 API 次數、Token、成本與延遲。檢索報告另列逐題命中、漏檢、排名及來源，區分未索引、排名漏檢、分類及授權拒絕。
-- 每項指標須註明分子、分母、範圍、統計口徑及評估依據。適用時列出宏平均與微平均，並分開客觀原表題和敘事題。Ground Truth 仍待覆核時標示 provisional。缺少適用的正例、模型輸出或可信分母時保留該欄並標示 N/A 及原因。正文呈現主要數據，逐筆原文與明細可連至保存產物。
+- The body of every S3 E2E, regression acceptance and retrieval comparison report must include an Evaluation Scorecard. List financial value accuracy, signal coverage and decision accuracy, the number of automatically selected questions, Strict/Inclusive Recall@K, Precision@K, Hit Rate@K, MRR@K, evidence classification accuracy, the distribution of Requirement states, narrative answer coverage, the number of times the Final Answer was triggered, claim and citation accuracy, the number of false authorizations, and the API calls, tokens, cost and latency of each stage. Retrieval reports also list per-question hits, misses, ranks and sources, and distinguish not indexed, missed in ranking, classification and authorization rejection.
+- For each metric, state the numerator, denominator, scope, measurement basis and evaluation basis. Where applicable, list macro and micro averages, and separate objective source-table questions from narrative questions. Mark results as provisional while the Ground Truth is awaiting review. When there are no applicable positives, model outputs or reliable denominators, keep the field and mark it N/A with the reason. Present the main figures in the body. Item-level source text and details may link to saved artifacts.
 
-- 測試前定義預期行為及驗收標準；區分離線模擬、真實 API 測試與多案例 Evaluation。
-- 回報實際結果、已驗證項目與未解限制。Graph 成功執行不等於財務分析或引用正確；單次成功不代表跨公司或全面可靠。
-- 付費模型呼叫記錄測試目的與可取得的 token 用量。比較策略時盡可能使用一致的問題、文件範圍及評估標準，並記錄實驗條件差異。
+- Define the expected behaviour and acceptance criteria before testing. Distinguish offline simulation, real API tests and multi-case evaluation.
+- Report actual results, verified items and unresolved limitations. A successful Graph run does not mean the financial analysis or citations are correct, and a single success does not show reliability across companies or in general.
+- For paid model calls, record the test purpose and the token usage when available. When comparing strategies, use the same questions, document scope and evaluation criteria where possible, and record differences in experimental conditions.
 
-## 8. 文件與開發紀錄
+## 8. Documentation and development records
 
-- 每次更新功能、Notebook、提示或檢索流程，都在同一次變更更新 [AI 協作開發紀錄](docs/ai-assisted-development-log.md)。以驗收結果為主，記錄日期、變更位置、測試情境、預期行為、實際觀察與佐證，逐項標示達成、部分達成、未達成或未驗證。
-- 清楚標示結論來自離線重播、模擬或即時測試；未驗證項目說明驗證範圍或證據缺口。紀錄中的「問題」專指結果與預期的落差；連線、環境設定、重試及除錯過程留在執行紀錄。
-- 區分專案開發者與 AI 的實際貢獻；重要策略架構、題庫或設計變更時同步相關文件並保留必要紀錄。
-- 各策略的開發紀錄、實驗結果及 Bad Case 分開存放；共用元件與跨策略規範放在通用文件或共用模組，不必重複建立。新增策略時建立對應實驗紀錄位置，不覆寫既有資料。
+- Every update to a feature, notebook, prompt or retrieval flow also updates the [AI-assisted development log](docs/ai-assisted-development-log.md) in the same change. Focus on acceptance results: record the date, the location of the change, the test scenario, the expected behaviour, the actual observation and the supporting evidence, and mark each item as met, partially met, not met or not verified.
+- State clearly whether a conclusion comes from offline replay, simulation or a live test. For unverified items, explain the verification scope or the evidence gap. In these records, a "problem" means a gap between the result and the expectation. Connection issues, environment setup, retries and debugging steps stay in the execution records.
+- Distinguish the actual contributions of the Project Developer and AI. When important strategy architecture, question banks or designs change, update the related documents and keep the necessary records.
+- Store the development records, experiment results and Bad Cases of each strategy separately. Shared components and cross-strategy rules belong in general documents or shared modules and need not be duplicated. When adding a strategy, create its own location for experiment records and do not overwrite existing data.
 
-## 9. 環境與檔案安全
+## 9. Environment and file safety
 
-- Windows PowerShell 處理中文檔案時使用明確 UTF-8 編碼或 Unicode escape。
-- 執行前確認 Repository 根目錄與 Python 環境；不將 API key、機密資料或敏感設定寫入程式或日誌。
-- 未經確認，不刪除、清除或覆寫重要資料與實驗成果。
+- When handling Chinese files in Windows PowerShell, use explicit UTF-8 encoding or Unicode escapes.
+- Before running anything, confirm the repository root and the Python environment. Do not write API keys, confidential data or sensitive settings into code or logs.
+- Do not delete, clear or overwrite important data or experiment results without confirmation.
 
-## 10. 文件索引
+## 10. Document index
 
-通用文件：
+General documents:
 
-- [開發合作規範](docs/development-collaboration.md)
-- [AI 協作與驗證紀錄](docs/ai-assisted-development-log.md)
-- [調查問題知識庫](docs/investigation-directions.json)
-- [中文題庫說明](docs/investigation-directions.zh-TW.md)
-- [整體開發方向](docs/roadmap.md)
+- [Development collaboration](docs/development-collaboration.md)
+- [AI-assisted development and verification log](docs/ai-assisted-development-log.md)
+- [Investigation question knowledge base](docs/investigation-directions.json)
+- [Question bank notes (Traditional Chinese)](docs/investigation-directions.zh-TW.md)
+- [Overall development direction](docs/roadmap.md)
 
-RAG 策略實驗：
+RAG strategy experiments:
 
-- [S1 策略與實驗紀錄](docs/S1-early-development/)
-- [S2 多階段證據評估與歸因覆核策略](docs/S2-multi-stage-rag/)
-- [S3 簡化 RAG 策略](docs/S3-simplified-mvp/)
+- [S1 strategy and experiment records](docs/S1-early-development/)
+- [S2 multi-stage evidence assessment and attribution review strategy](docs/S2-multi-stage-rag/)
+- [S3 simplified RAG strategy](docs/S3-simplified-mvp/)
 
-新增策略時更新索引；以上路徑以 Repository 實際存在的目錄為準。
+Update this index when adding a strategy. The directories that actually exist in the repository take precedence over the paths above.
 
-**核心原則：以可重現的實驗比較 RAG 策略，在保留財務正確性、證據可追溯性與人工覆核的前提下，逐步尋找可靠且有效率的設計。**
+**Core principle: compare RAG strategies through reproducible experiments, and work step by step towards a reliable and efficient design while preserving financial correctness, evidence traceability and human review.**

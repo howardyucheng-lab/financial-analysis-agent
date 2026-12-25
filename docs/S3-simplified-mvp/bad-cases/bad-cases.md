@@ -1,0 +1,79 @@
+# S3 Bad Cases: English Index
+
+A bad case records important unexpected behaviour: what happened, why it matters, the cause, the fix and how it was verified. This page lists every S3 case with the status in its heading. The full analysis of each case is in the [Traditional Chinese log](../../zh-TW/docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md), which is the source of record.
+
+Statuses are those recorded in the log headings and may predate later fixes. For the consolidated view of fixed, open and untested items at release, see [Known limitations](../mvp-v1-deliverables/07-KNOWN-LIMITATIONS.md).
+
+Two kinds of problems are recorded and accepted separately:
+
+- **Retrieval allocation**: how the limited top 15 slots are shared, for example numeric tables pushing out management explanations.
+- **Evidence integrity**: whether the retrieved item is faithful to the filing in line item, period, unit, accounting classification and table position.
+
+## MVP development
+
+| Case | Problem | Recorded status |
+| --- | --- | --- |
+| BC-24 | When deciding whether to check for inventory write-downs, the AI's reasoning may address the wrong point | To be verified |
+| BC-26 | The same filing passage was used to explain different inventory changes | Passed on retest of this case |
+| BC-27 | A passage with current-period figures may still be only background | Passed on retest of this case |
+| BC-28 | The long-term debt question found related text but missed debt issuance and repayment data | Table extraction and cached rerun: retrieval passed |
+| BC-29 | The summary described the net of two debt cash flows as total financing cash flow | Passed on retest of this case |
+| BC-30 | The summary used the filing's rounded percentage and omitted the revenue figures provided by Python | Offline regression passed |
+| BC-31 | In multi-question batches, the model may treat related background as direct evidence | Open |
+| BC-32 | When assessing several passages, the LLM left out some passage IDs | Index-based fix passed |
+| BC-33 | The operating cash flow question missed the management explanation | Candidate fix verified; wider validation pending |
+| BC-34 | The citation exists, but the answer presents a segment cause as a company-wide cause | Open |
+| BC-35 | The NVIDIA revenue question missed the disclosed cause of consolidated revenue | Open |
+| BC-36 | A valid Walmart inventory lead dropped out of the candidates after historical reranking | Open, not urgent |
+| BC-37 | Segment operating income was labelled as revenue evidence, and the router did not trigger a review | Open |
+| BC-38 | The cash flow reconciliation question treated causes of the year-on-year change as reconciling items | Isolation safeguard retested |
+| BC-39 | The filing reports interest expense under a different concept name, so two signals could not be calculated | Offline passed after an approved concept was added; cross-company check pending |
+| BC-40 | Coca-Cola long-term debt could not be fully reconciled with financing cash flows | Open |
+| BC-41 | The label fallback could not find a candidate in the source table | Offline safeguard passed; more filings needed |
+| BC-42 | Parsing of the CAT balance sheet header dates aborted | Blocked acceptance |
+| BC-43 | The KO current assets answer mixed causes from different years | Blocked acceptance |
+| BC-44 | CAT consolidated and segment operating cash flow changes were mixed | Blocked acceptance |
+| BC-45 | Sol confused financial scope with answer completeness | Open, not urgent |
+| BC-46 | Net interest and other items were treated as interest expense | Offline fix passed for PEP and KO; cross-company check pending |
+| BC-47 | Rejected evidence was not shown in the human review report | Offline fix passed for the scope stage; other filters to be checked |
+| BC-48 | A local cause next to consolidated wording may be treated as direct support | Offline fix for the specific counterexample; generalisation pending |
+| BC-49 | A filing section wrongly inherited the preceding segment at the same level | Offline passed for four companies; other formats pending |
+| BC-50 | Sol confirmed the consolidated balance scope but then misplaced the causal evidence | Reproduced by fault injection; not integrated |
+| BC-51 | Sol's excerpt omitted the consolidated subject, so valid operating margin evidence was rejected | Reproduced; human review pending |
+| BC-52 | Mini judged a consolidated revenue fact and a regional cause together as Supported | P2; cross-company acceptance pending |
+| BC-53 | The MDLZ statement has no separate current-items heading, so current asset and liability components were not extracted | Fixed and frozen; formal E2E pending |
+| BC-54 | A compound column header in the UNP consolidated statement prevented the HTML fallback from checking source rows | Production path not affected; listed as an HTML fallback limitation |
+| BC-55 | The ORCL revenue concept differs from the tag in the source table | Fixed and frozen; formal E2E pending |
+| BC-56 | A single-business company's MD&A does not say "consolidated", so correct evidence was rejected on scope | Fixed and frozen; verified by three-company E2E |
+| BC-57 | The UNP cash flow statement has no `ProfitLoss`, so the reconciliation starting point was not found | Fixed and frozen; verified by E2E |
+| BC-58 | Cause passages after a causal lead-in did not enter the candidates | Fixed and frozen; limited effect on coverage |
+| BC-59 | The SHW income statement was not recognised, so revenue and net income were unavailable | Found on held-out data; not fixed in that round |
+| BC-60 | A VZ consolidated revenue cause was rejected by scope authorization | Found on held-out data; not fixed in that round |
+| BC-61 | The VZ net income question mixed net income attributable to the parent with consolidated net income including non-controlling interests | Found on held-out data; false authorization; fixed, frozen and verified by E2E |
+| BC-62 | Passages expanded from a causal lead-in were used for a different metric | Found in development; false authorization; fixed (`47d2864`, runtime `da2f8ed9`) |
+
+BC-63, a missing import in `s3_debt.py`, is described in [Known limitations](../mvp-v1-deliverables/07-KNOWN-LIMITATIONS.md).
+
+## Found after the V1.0 freeze
+
+| Case | Problem | Recorded status |
+| --- | --- | --- |
+| BC-64 | XBRL interest expense concept mapping: MSFT and NVDA use `InterestExpenseNonoperating` | Open, deferred to V1.1 |
+| BC-65 | A consolidated revenue question retrieved product-level evidence (MSFT FY2026, LinkedIn) | Open, deferred |
+
+## V1.1 diagnostic set (2026-12-12)
+
+All cases below are recorded as open and not implemented.
+
+| Case | Problem |
+| --- | --- |
+| BC-66 | The date format on a prior-year cover page is not supported, so the whole company run aborts (NOC) |
+| BC-67 | A combined filing has two registrants, and the identity check picked the subsidiary (ED) |
+| BC-68 | The CIK in Company Facts is a string, so the identity check fails (TKO) |
+| BC-69 | Amounts in millions printed with decimals are compared as strings, so verified revenue is discarded (WST, GIS) |
+| BC-70 | The income statement is not located when it is titled "comprehensive earnings" and has no operating income row (DVN) |
+| BC-71 | The income statement is not located when net income attributable to the parent does not use `NetIncomeLoss` (CF) |
+| BC-72 | A summary table in the notes is confused with the balance sheet (RTX) |
+| BC-73 | Receivables are reported under `ReceivablesNetCurrent` (RCL, CF, GIS, RTX) |
+| BC-74 | Long-term debt and lease liabilities are presented together (RCL, GIS, RTX) |
+| BC-75 | A segment statement under a company-level section is authorized as a company-wide cause (SHW) |

@@ -13,21 +13,21 @@
 
 - **發生什麼事**：2026-12-01，我們用 Starbucks 財報測試：有沒有必要進一步查「本期是否認列存貨跌價」。題庫原本要 AI 看段落有沒有提到當期跌價疑慮，但 AI 說沒有找到「已認列跌價」，因此沒有提出這道題。它引用了 `p0648` 和 `p0192`。
 - **為什麼值得注意**：「有跌價疑慮」和「已認列跌價」是兩件事。就算還沒找到已認列的證據，也可能需要繼續查。AI 的理由沒有清楚說明它是否依原本的條件判斷；但這次還不能確定它的決定錯誤。
-- **證據限制**：`p0648` 是存貨準備政策及期末餘額；`p0192` 的內容不完整，仍需看前後文。我們還不知道完整內容是否指出當期具體疑慮，也不能說整份財報沒有跌價揭露。段落不完整的既有問題另見 [BC-17](../../bad-case-log.zh-TW.md)。
+- **證據限制**：`p0648` 是存貨準備政策及期末餘額；`p0192` 的內容不完整，仍需看前後文。我們還不知道完整內容是否指出當期具體疑慮，也不能說整份財報沒有跌價揭露。段落不完整的既有問題另見 [BC-17](../../../../bad-case-log.zh-TW.md)。
 - **決定怎麼改善**：專案開發者已同意，S3 不再安排 AI 先判斷是否啟用這類題目。改由 Python 根據觸發訊號及已確認的題庫對應選題，再由 RAG 搜尋資料、LLM 整理回答與缺口。問題要不要直接查，仍須先確認與訊號的關聯。
 - **目前狀態**：新做法已決定，尚未完成正式整合及案例驗證。移除這一步只避開原本的啟用判斷，**不代表 AI 已能正確理解跌價證據，也不代表財報段落不完整的問題已解決**。
 - **如何驗證**：先確認題庫選題規則，再測試 Python 是否依確認的訊號對應選題；另外用具體當期疑慮、一般政策或風險、已認列跌價及上下文不完整等案例，檢查最終回答與引用。是否存在具體當期疑慮仍需回查原文。
-- **原始紀錄**：[這次實驗的段落、模型結果與用量](../experiments/conditional-candidate-2026-12-01/README.zh-TW.md)。
+- **原始紀錄**：[這次實驗的段落、模型結果與用量](../../../../S3-simplified-mvp/experiments/conditional-candidate-2026-12-01/README.zh-TW.md)。
 
 ## 會計口徑混用與回答過度歸因
 
 ### BC-26｜同一段財報被用來解釋不同的存貨變動【本案重測通過】【急迫】
 
-1. **首次發現**：同一段 p0487 第一輪被判為背景，補查後被判為直接證據。回答便把咖啡品類與價格寫成期末存貨增加的原因。 [首次實驗](../experiments/q_inv_001_20261201T080722Z_e2efb1/README.zh-TW.md)
-2. **確認口徑**：對照 Starbucks 10-K 後，確認 p0487 位於現金流分析，提到的 4.512 億美元與資產負債表兩期餘額相減得到的 4.083 億美元口徑不同。已核對的段落沒有說明如何把兩者對起來，因此咖啡價格對期末餘額的影響仍待確認。 [Golden Case](../experiments/qinv-golden-2026-12-01/golden-case.md)
-3. **只改提示仍會復發**：固定 Top 15 的一次重測曾正確保留缺口，但完整重跑又把 p0487 選為直接證據並跳過補查。後來加上 Python 對已核對段落的口徑檢查，才擋下這筆誤選。 [重測輸出](../experiments/qinv-golden-2026-12-01/run_summary.json) · [口徑檢查](../experiments/qinv-scope-fix-2026-12-01/02_scope_check.json)
-4. **這次的突破**：模型改為判斷段落對查核有多大幫助，並逐段寫明理由和限制。p0487 可以是高度相關，因為它提供當期、公司特定的資訊。作答時，Python 將該段整理成有引用的現金流揭露，另外保留期末餘額的可追溯數字與未確認的原因。這讓查核人員同時看到線索及其適用範圍。 [原始分類](../experiments/qinv-relevance-2026-12-01/01_relevance_response.json)
-5. **輸出補正**：原先最終回答只帶出引用和限制。現在依證據 ID 帶入 relevance、reason 和 limitation，離線核對三個欄位都與保存的分類一致，新增模型用量為 0 tokens。 [最終回答](../experiments/qinv-relevance-2026-12-01/03_answer.json)
+1. **首次發現**：同一段 p0487 第一輪被判為背景，補查後被判為直接證據。回答便把咖啡品類與價格寫成期末存貨增加的原因。 [首次實驗](../../../../S3-simplified-mvp/experiments/q_inv_001_20261201T080722Z_e2efb1/README.zh-TW.md)
+2. **確認口徑**：對照 Starbucks 10-K 後，確認 p0487 位於現金流分析，提到的 4.512 億美元與資產負債表兩期餘額相減得到的 4.083 億美元口徑不同。已核對的段落沒有說明如何把兩者對起來，因此咖啡價格對期末餘額的影響仍待確認。 [Golden Case](../../../../S3-simplified-mvp/experiments/qinv-golden-2026-12-01/golden-case.md)
+3. **只改提示仍會復發**：固定 Top 15 的一次重測曾正確保留缺口，但完整重跑又把 p0487 選為直接證據並跳過補查。後來加上 Python 對已核對段落的口徑檢查，才擋下這筆誤選。 [重測輸出](../../../../S3-simplified-mvp/experiments/qinv-golden-2026-12-01/run_summary.json) · [口徑檢查](../../../../S3-simplified-mvp/experiments/qinv-scope-fix-2026-12-01/02_scope_check.json)
+4. **這次的突破**：模型改為判斷段落對查核有多大幫助，並逐段寫明理由和限制。p0487 可以是高度相關，因為它提供當期、公司特定的資訊。作答時，Python 將該段整理成有引用的現金流揭露，另外保留期末餘額的可追溯數字與未確認的原因。這讓查核人員同時看到線索及其適用範圍。 [原始分類](../../../../S3-simplified-mvp/experiments/qinv-relevance-2026-12-01/01_relevance_response.json)
+5. **輸出補正**：原先最終回答只帶出引用和限制。現在依證據 ID 帶入 relevance、reason 和 limitation，離線核對三個欄位都與保存的分類一致，新增模型用量為 0 tokens。 [最終回答](../../../../S3-simplified-mvp/experiments/qinv-relevance-2026-12-01/03_answer.json)
 
 **驗證範圍**：這次確認 Starbucks Q_INV_001 的輸出能保留相關線索與會計限制。回答仍使用這個案例已核對的揭露，其他題目、明確有因果揭露的段落，以及不同公司仍待回歸測試。
 
@@ -38,11 +38,11 @@
 - **為什麼是問題**：本題要查管理階層如何解釋整體期末存貨餘額變動。準備餘額是具體的公司資料，但該段沒有說明準備變動是否影響整體存貨，或管理階層如何解釋總餘額變動。對本題預期分類為 `context`。若題目改查存貨準備，分類應依新的查核目的判斷。
 - **已驗證的部分**：只提供 p0648 時，回答現在可保留原文、引用、分類理由與限制，期末餘額變動的原因仍列為待確認。
 - **改善與驗收**：用同一段分別測試「整體存貨變動原因」與「存貨準備餘額」，確認模型會依問題調整分類。保留模型原始結果供核對。
-- **原始紀錄**：[模型分類](../experiments/qinv-handoff-2026-12-01/02_classifications.json) · [三組回歸](../experiments/qinv-handoff-2026-12-01/05_regression.json)
+- **原始紀錄**：[模型分類](../../../../S3-simplified-mvp/experiments/qinv-handoff-2026-12-01/02_classifications.json) · [三組回歸](../../../../S3-simplified-mvp/experiments/qinv-handoff-2026-12-01/05_regression.json)
 
-- 2026-12-01 BC-27 retest: Topic Match first, then accounting alignment and period specificity. p0648 was classified context on the saved Top 15 because the reserve balances were not connected to the total ending inventory movement. See [model results](../experiments/qinv-topic-first-2026-12-01/02_classifications.json). This is one passing retest of the original question.
+- 2026-12-01 BC-27 retest: Topic Match first, then accounting alignment and period specificity. p0648 was classified context on the saved Top 15 because the reserve balances were not connected to the total ending inventory movement. See [model results](../../../../S3-simplified-mvp/experiments/qinv-topic-first-2026-12-01/02_classifications.json). This is one passing retest of the original question.
 
-- BC-27 same-passage retest: all three questions matched expected labels. [Results](../experiments/qinv-same-passages-three-questions-2026-12-01/comparison.json).
+- BC-27 same-passage retest: all three questions matched expected labels. [Results](../../../../S3-simplified-mvp/experiments/qinv-same-passages-three-questions-2026-12-01/comparison.json).
 
 
 ### BC-28｜長期債務題找到相關文字，卻漏掉發債與償還資料【待解決】【急迫】
@@ -51,12 +51,12 @@
 - **為什麼是問題**：談到債務的段落可能只說明背景。要回答期末帳面餘額如何變動，需要能找到兩期餘額、當期融資活動及相關附註，並區分未來到期金額。發債與償還也只能解釋部分餘額變動。
 - **目前知道什麼**：原始 10-K 有相關表格。用原表列名與部分金額掃描既有快取，未找到匹配。表格可能未被抽取，也可能被拆開或改變格式，原因尚未確認。
 - **改善與驗收**：對照原始表格、擷取結果與向量快取。先確認科目、年度、單位與金額能一起保留，再重跑原題，檢查能否檢索並引用當期發債、償還及期末債務餘額，同時保留未調節的差額。
-- **原始紀錄**：[Top 15](../experiments/s3-four-question-live/Q_DEBT_001_retrieval.json) · [原文核對](../experiments/s3-four-question-live/source-review.json)
+- **原始紀錄**：[Top 15](../../../../S3-simplified-mvp/experiments/s3-four-question-live/Q_DEBT_001_retrieval.json) · [原文核對](../../../../S3-simplified-mvp/experiments/s3-four-question-live/source-review.json)
 
 
 ### BC-28｜表格擷取重測【本案檢索通過】
 
-原先的文字擷取會略過表格。本次將可核對的表格列轉成文字段落，並保留表名、列名、期末日、金額、單位與來源。刻意把償還列的年度標記改錯後，程式拒絕該列，並保留原表供覆核。Starbucks 財報共產出 41 段表格文字，81 張表有未解析或須覆核的內容。沿用舊向量，只為新增段落建立向量後，債務題前 15 段找到了償還（第 4）及發債（第 5）。這次驗證到檢索，完整債務餘額調節仍待確認。 [重測結果](../experiments/bc28-html-tables/retrieval-result.json)
+原先的文字擷取會略過表格。本次將可核對的表格列轉成文字段落，並保留表名、列名、期末日、金額、單位與來源。刻意把償還列的年度標記改錯後，程式拒絕該列，並保留原表供覆核。Starbucks 財報共產出 41 段表格文字，81 張表有未解析或須覆核的內容。沿用舊向量，只為新增段落建立向量後，債務題前 15 段找到了償還（第 4）及發債（第 5）。這次驗證到檢索，完整債務餘額調節仍待確認。 [重測結果](../../../../S3-simplified-mvp/experiments/bc28-html-tables/retrieval-result.json)
 
 - BC-28 answer replay: both verified table rows selected and cited. Python preserved a USD 7.9m unreconciled difference between carrying amount change and net cash flows. One classification call used 2,734 tokens. See experiments/bc28-answer-validation/.
 
@@ -66,7 +66,7 @@
 - **發生什麼事**：首次總結把 498.5 百萬美元稱為整體淨融資現金流，期末長期債務帳面額漏寫含流動部分，淨額和 7.9 百萬美元差額也缺少各自的 Python 指標引用。
 - **怎麼修正**：Python 為每個指標提供 ID、完整名稱、期間、金額、單位與相關原表 ID。總結逐項帶入定義。淨額與待調節差額各自引用 Python 指標和兩筆原表資料。
 - **重測結果**：第一次修正後仍漏了 498.5 百萬美元，驗證有攔下。補明淨額需單獨列出後，第二次通過名稱、金額及引用檢查。差額原因仍待調節。驗證範圍為本案。
-- **原始紀錄**：[修正前](../experiments/bc28-summary-trial/02_response.json) · [修正後](../experiments/bc29-summary-metrics/20261201T140515999067Z/02_response.json)
+- **原始紀錄**：[修正前](../../../../S3-simplified-mvp/experiments/bc28-summary-trial/02_response.json) · [修正後](../../../../S3-simplified-mvp/experiments/bc29-summary-metrics/20261201T140515999067Z/02_response.json)
 
 
 ### BC-30｜總結採用財報的整數百分比，漏掉 Python 提供的營收數字【離線回歸通過】【急迫】
@@ -74,13 +74,13 @@
 - **發生什麼事**：營收題已提供兩期合併營收及 Python 算出的 2.79%。模型使用 p0407 的約 3%，兩期金額也未出現在正文。
 - **為什麼是問題**：財報的約 3% 是合法的四捨五入說法，但正文引用精確指標 ID 時，應呈現該指標的金額、期間與精度。引用 ID 有效仍可能與正文數字不符。
 - **改善方向**：明訂結構化指標用於數字呈現，財報敘述用於原因與背景。保留兩種來源各自的用途，重測有四捨五入差異的營收案例，並重播債務與存貨結果。
-- **原始紀錄**：[營收輸出與驗證錯誤](../experiments/summary-cross-question-2026-12-02/Q_REV_001.json)
+- **原始紀錄**：[營收輸出與驗證錯誤](../../../../S3-simplified-mvp/experiments/summary-cross-question-2026-12-02/Q_REV_001.json)
 
 - **BC-30 修正結果**：Summary 改由 Python 產生財務指標的正式數字區塊，LLM 管理階層說明分開保存並按 Evidence ID 連結。Q_REV_001、Q_INV_001、Q_DEBT_001 離線回歸通過；未呼叫 LLM。
 
 - **修正方向**：用 Numerical Discrepancy Handling 分類可比較數值。Python 先核對來源、科目、期間、單位、會計口徑與披露精度。同口徑可容許四捨五入，保留 Python 指標並分開呈現揭露約數；口徑不同分開呈現；解釋不了或 metadata 不足就標記 unconfirmed。LLM 只能協助說明，不能選定正式數值或解除 unconfirmed。
 - **離線驗證**：2.79% 對約 3% 判為 rounding_difference；506.4m 帳面額變化對 498.5m 發債償還淨額，以及 22.97% 存貨餘額增長對 451.2m 現金流調整，都判為 scope_mismatch。四項程式測試及三個保存案例通過，未呼叫 LLM/API。
-- **限制**：只驗證固定保存的案例；揭露值、期間、精度與會計口徑 metadata 的抽取，以及債務完整調節仍須人工核對。 [分類規則及結果](../experiments/README.zh-TW.md#bc-30-numerical-discrepancy-handling)
+- **限制**：只驗證固定保存的案例；揭露值、期間、精度與會計口徑 metadata 的抽取，以及債務完整調節仍須人工核對。 [分類規則及結果](../../../../S3-simplified-mvp/experiments/README.zh-TW.md#bc-30-numerical-discrepancy-handling)
 
 
 ### BC-31｜多題批次中，模型可能把相關背景當成直接證據【待解決】【急迫】
@@ -90,7 +90,7 @@
 - **另見的風險**：Q_CL_001 和 Q_DEBT_001 沒有高度相關段落。此次使用的向量快取未包含後續新增的債務表格 chunk，因此 Q_DEBT_001 結果不能用來評估含表格快取的債務檢索效果。
 - **改善方向**：依題目逐一核對財務科目、期間及會計口徑。缺少直接證據時保留缺口；對債務題使用含表格的獨立快取重新檢索。
 - **驗證狀態**：11 題均完成分類，但上述分類尚未全部人工核對。這次是單一公司與單一財報，不代表所有題目都發生相同錯誤。
-- **原始結果**：[批次分類與結果](../experiments/s3-full-live-2026-12-02/batch-result.json)。
+- **原始結果**：[批次分類與結果](../../../../S3-simplified-mvp/experiments/s3-full-live-2026-12-02/batch-result.json)。
 
 
 ### BC-28｜含表格快取重跑【檢索通過】
@@ -98,7 +98,7 @@
 - **重跑結果**：切換到已保存的含表格快取後，Q_DEBT_001 的 15 段候選中包含兩筆當期長期債務現金流表格列。償還列排第 4，發債淨收入列排第 5；兩段均被模型標為高度相關。
 - **用量**：查詢 embedding 14 tokens；分類 LLM 2,623 tokens。未重新嵌入 1,135 段快取內容。
 - **前後差異**：舊快取沒有表格列，完整債務題分類缺少當期發債及償還列。含表格快取讓兩列進入 Top 15。檢索階段已驗證，金額最終解讀及債務餘額調節仍須依既有 BC-29 規則核對。
-- **原始結果**：[新快取重跑](../experiments/bc28-table-cache-rerun-2026-12-02/result.json) · [Top 15](../experiments/bc28-table-cache-rerun-2026-12-02/retrieval.json)
+- **原始結果**：[新快取重跑](../../../../S3-simplified-mvp/experiments/bc28-table-cache-rerun-2026-12-02/result.json) · [Top 15](../../../../S3-simplified-mvp/experiments/bc28-table-cache-rerun-2026-12-02/retrieval.json)
 
 
 ### BC-32｜LLM 評估多段證據時，漏回部分段落 ID【索引式修正通過】【急迫】
@@ -107,34 +107,34 @@
 - **造成的影響**：Python 完整性檢查拒絕這 4 題的分類輸出，因此沒有採用其 Requirement 評估。23 項需求中有 8 項標為 not_evaluated，相關問題缺口保留在最終結果。7 題完成評估。
 - **目前知道什麼**：單次回應的輸出用量介於 450 至 1,035 tokens；紀錄沒有截斷錯誤，尚不能確認是輸出上限或模型漏遵循完整性要求。
 - **改善方向**：保留逐段 ID 覆蓋驗證。比較分批分類、縮短理由或其他輸出設計，確認漏項可降低且 Requirement 評估仍在同一次題目流程內完成。重測時保存每題缺漏 ID、原始回應及用量。
-- **原始結果**：[11 題 Requirement 批次](../experiments/s3-requirements-2026-12-02/requirement-gap-registry-and-final-output.json) · [完整原始批次](../experiments/s3-full-live-2026-12-02/batch-result.json)
+- **原始結果**：[11 題 Requirement 批次](../../../../S3-simplified-mvp/experiments/s3-requirements-2026-12-02/requirement-gap-registry-and-final-output.json) · [完整原始批次](../../../../S3-simplified-mvp/experiments/s3-full-live-2026-12-02/batch-result.json)
 
-- BC-32 診斷補充：原始回應缺少 finish metadata，根因為 undetermined。三種相同輸入對照均完整回傳 15 IDs，finish_reason=stop。詳見 [診斷報告](../experiments/qca-classification-root-cause-2026-12-02/ROOT_CAUSE_REPORT.zh-TW.md)。
+- BC-32 診斷補充：原始回應缺少 finish metadata，根因為 undetermined。三種相同輸入對照均完整回傳 15 IDs，finish_reason=stop。詳見 [診斷報告](../../../../S3-simplified-mvp/experiments/qca-classification-root-cause-2026-12-02/ROOT_CAUSE_REPORT.zh-TW.md)。
 
-- **重現診斷**：同一 15 段與合併 Prompt/Schema 重跑三次，均回傳完整 15 IDs，finish_reason=stop。原漏段回應的 finish metadata 未保存，因此根因仍為 undetermined。三次原始回應及完整報告見 [BC-32 診斷資料夾](../experiments/qca-classification-root-cause-2026-12-02/ROOT_CAUSE_REPORT.zh-TW.md)。
+- **重現診斷**：同一 15 段與合併 Prompt/Schema 重跑三次，均回傳完整 15 IDs，finish_reason=stop。原漏段回應的 finish metadata 未保存，因此根因仍為 undetermined。三次原始回應及完整報告見 [BC-32 診斷資料夾](../../../../S3-simplified-mvp/experiments/qca-classification-root-cause-2026-12-02/ROOT_CAUSE_REPORT.zh-TW.md)。
 
 
 ## 離線定位｜原始回應與解析結果比對
 
 逐題比對請求 ID、保存的原始模型 JSON、Pydantic 結果及批次錯誤。四題的原始與解析後 ID 清單完全相同。Q_CA_001 原始回應已有 11 段漏列，Q_INT_001 漏 10 段，Q_OCF_001 漏 9 段。Q_REV_001 共回傳 15 筆，但將 t0026-r021 寫為 p0026-r021，屬 ID 錯寫。批次於覆蓋驗證時拒收，缺漏不是在 Python 解析或保存時產生。當次停止原因未保存，模型為何產生不完整清單仍為 undetermined。此次離線比對未呼叫 API。
 
-- BC-32 indexed retest: 4/4 complete, 60/60 passage IDs; 8/8 requirement evaluations accepted. Original root cause remains undetermined. [Report](../experiments/bc32-indexed-retest/README.zh-TW.md)
+- BC-32 indexed retest: 4/4 complete, 60/60 passage IDs; 8/8 requirement evaluations accepted. Original root cause remains undetermined. [Report](../../../../S3-simplified-mvp/experiments/bc32-indexed-retest/README.zh-TW.md)
 - **白話說明**：以前像交一份有 15 題的考卷。模型只答 4 題，程式也讀得懂，要比對清單才發現漏了 11 題。現在 Python 先把 15 段編成 15 格，指定每格必填。模型只填分類，程式檢查格子齊全且有效後，再依編號對回原始段落 ID。因此模型不必抄寫原始 ID，也就不會在這一步把 t 抄成 p。
-- **本案驗證**：四題各重測一次，共 60 格全數填齊，且正確對回原始 ID。這驗證了分類輸出的完整性和 ID 對應。分類內容是否正確仍需看原文，原始漏段的根因也仍未確認。 [重測紀錄](../experiments/bc32-indexed-retest/README.zh-TW.md)
+- **本案驗證**：四題各重測一次，共 60 格全數填齊，且正確對回原始 ID。這驗證了分類輸出的完整性和 ID 對應。分類內容是否正確仍需看原文，原始漏段的根因也仍未確認。 [重測紀錄](../../../../S3-simplified-mvp/experiments/bc32-indexed-retest/README.zh-TW.md)
 
 
 
 ### BC-33｜營業現金流題漏掉管理階層說明【候選解法已驗證｜待擴大驗證】
 
-- **跨公司驗收新觀察**：PEP 合併營業利益原因 `p0276` 未進本題 Top 15；JNJ 合併營收收購／出售部分影響 `p0224` 未進該題 Top 15。系統均保留資訊缺口；這是同類檢索遺漏，不代表財報未揭露，也不證明沒有其他有效段落。本輪未更動檢索策略。[結果](../experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
+- **跨公司驗收新觀察**：PEP 合併營業利益原因 `p0276` 未進本題 Top 15；JNJ 合併營收收購／出售部分影響 `p0224` 未進該題 Top 15。系統均保留資訊缺口；這是同類檢索遺漏，不代表財報未揭露，也不證明沒有其他有效段落。本輪未更動檢索策略。[結果](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
 
 - **發生什麼事**：Q_OCF_001 的原始 Top 15 全被同一張現金流量表的表格列占滿。兩期金額列 t0026-r024 排第 2，但管理階層說明 p0487 排第 37，原因因此沒有進入證據評估。
-- **已確認原因**：p0487 已收錄且正文完整。它在純敘述段落中排第 4，和表格合併排序才落到第 37。只在向量輸入補上原文標題，名次升到第 16，仍差一名。 [段落診斷](../experiments/bc33-chunk-diagnosis-2026-12-02/README.zh-TW.md)
-- **候選解法**：先各自依相似度挑選敘述段落和表格列，再合併成 Top 15。T1（5／10）、T2（8／7）、T3（10／5）分別把 p0487 提到第 14、11、9 名，兩期金額列仍排第 2。利息費用題的兩筆人工核對證據也都保留，兩題合計從 3/4 提升至 4/4。 [配額實驗](../experiments/bc33-type-aware/README.zh-TW.md)
-- **配額風險初審**：人工核對保存的 Top 15、既有引用與段落內容後，Q_CA_001 的存貨列 t0025-r008 在 T1、T2、T3 都可能被擠出，屬高風險；Q_CL_001 的應付帳款、遞延收入、應計薪資等組成列可能被擠出，T3 涉及最多，屬中至高風險；Q_NPM_001 被擠出的 p0431 說明北美營收，沒有直接回答合併淨利率，初步列低風險。這是必要性初審，不是三題的人工 Golden Evidence，也未重算其 T1／T2／T3 完整排名。 [配額流失初審](../experiments/bc33-type-aware/README.zh-TW.md)
+- **已確認原因**：p0487 已收錄且正文完整。它在純敘述段落中排第 4，和表格合併排序才落到第 37。只在向量輸入補上原文標題，名次升到第 16，仍差一名。 [段落診斷](../../../../S3-simplified-mvp/experiments/bc33-chunk-diagnosis-2026-12-02/README.zh-TW.md)
+- **候選解法**：先各自依相似度挑選敘述段落和表格列，再合併成 Top 15。T1（5／10）、T2（8／7）、T3（10／5）分別把 p0487 提到第 14、11、9 名，兩期金額列仍排第 2。利息費用題的兩筆人工核對證據也都保留，兩題合計從 3/4 提升至 4/4。 [配額實驗](../../../../S3-simplified-mvp/experiments/bc33-type-aware/README.zh-TW.md)
+- **配額風險初審**：人工核對保存的 Top 15、既有引用與段落內容後，Q_CA_001 的存貨列 t0025-r008 在 T1、T2、T3 都可能被擠出，屬高風險；Q_CL_001 的應付帳款、遞延收入、應計薪資等組成列可能被擠出，T3 涉及最多，屬中至高風險；Q_NPM_001 被擠出的 p0431 說明北美營收，沒有直接回答合併淨利率，初步列低風險。這是必要性初審，不是三題的人工 Golden Evidence，也未重算其 T1／T2／T3 完整排名。 [配額流失初審](../../../../S3-simplified-mvp/experiments/bc33-type-aware/README.zh-TW.md)
 - **待驗證**：以固定 11 題的完整排名比較每項必要證據是否保留，並逐題確認可替代證據。三組方案仍是候選，尚未部署。
 
-- **完整批次重測**：索引式 Schema 的 11 題批次有 165/165 passage 索引完整映射，23 項 Requirements 全部有評估列。分類結果為 17 supported、4 partial、2 unsupported；6 題的 Gap Registry 保留缺口。原始漏段根因仍未確認。 [完整報告](../experiments/bc32-indexed-retest/FULL_BATCH_REPORT.zh-TW.md)
+- **完整批次重測**：索引式 Schema 的 11 題批次有 165/165 passage 索引完整映射，23 項 Requirements 全部有評估列。分類結果為 17 supported、4 partial、2 unsupported；6 題的 Gap Registry 保留缺口。原始漏段根因仍未確認。 [完整報告](../../../../S3-simplified-mvp/experiments/bc32-indexed-retest/FULL_BATCH_REPORT.zh-TW.md)
 
 
 ## 最終答案的證據範圍
@@ -145,9 +145,9 @@
 - **為什麼是問題**：兩筆引用都在本題授權清單內，但各段原文支持的範圍小於答案的說法。查核人員可能把分部變動或一般風險當成公司當期的已確認原因，即使同頁仍有缺口提示。
 - **已確認與待確認**：問題出在最終回答對證據的使用範圍。此次同時換了授權輸入並重新生成答案，單靠這次結果無法判定移除舊 Guard 是否造成退步。R2 沒被升格成「充分支持」，所以只檢查 Registry 狀態或引用 ID 都抓不到這個問題。
 - **待驗證解法**：傳入最終回答時保留每段允許支持的科目、報導範圍與期間。p0287 只能作為美洲區的部分解釋，p0203 可呈現為一般背景。合併營收的原因缺口繼續由 Registry 保留。用保存輸入重測本題，確認分部線索、引用及 R1 數字都保留，且正文與缺口一致。
-- **驗證狀態**：已保存原始輸出並核對財報段落，修正待驗證。另有 Microsoft 產品線營收的部分支持漏判，發生在模型評估階段，可當作反向對照，避免為了攔下過度歸因而丟掉有效線索。 [整合回歸報告](../experiments/stage6c-mvp-integration/README.zh-TW.md) · [逐題結果](../experiments/stage6c-mvp-integration/comparison.json)
+- **驗證狀態**：已保存原始輸出並核對財報段落，修正待驗證。另有 Microsoft 產品線營收的部分支持漏判，發生在模型評估階段，可當作反向對照，避免為了攔下過度歸因而丟掉有效線索。 [整合回歸報告](../../../../S3-simplified-mvp/experiments/stage6c-mvp-integration/README.zh-TW.md) · [逐題結果](../../../../S3-simplified-mvp/experiments/stage6c-mvp-integration/comparison.json)
 
-- **Apple 單題修正重測（2026-12-04）**：沿用保存的理由、原文範圍、限制和 Partial 狀態。p0287 只用於美洲區營收，背景段落 p0203 未傳入，合併營收原因缺口及三筆 R1 指標完整保留。新呼叫一次，估算 USD 0.002616。固定案例通過，其他公司和相似題仍待回歸，正式 S3 尚未套用。 [證據範圍重測](../experiments/stage6c-evidence-scope/README.zh-TW.md)
+- **Apple 單題修正重測（2026-12-04）**：沿用保存的理由、原文範圍、限制和 Partial 狀態。p0287 只用於美洲區營收，背景段落 p0203 未傳入，合併營收原因缺口及三筆 R1 指標完整保留。新呼叫一次，估算 USD 0.002616。固定案例通過，其他公司和相似題仍待回歸，正式 S3 尚未套用。 [證據範圍重測](../../../../S3-simplified-mvp/experiments/stage6c-evidence-scope/README.zh-TW.md)
 
 
 ## Retrieval Recall｜MVP v1 與歷史排序
@@ -156,21 +156,21 @@
 
 - **發生什麼事**：MVP v1 的 NVIDIA FY2025 營收題只保留美國區域的部分說明。原始 10-K 的 live-p0387 說明資料中心運算及網路平台帶動當期營收，但未進 Top 15，因此 Evaluator 看不到這段，合併營收原因留在缺口中。
 - **已確認的位置**：以相同原文、問句、Embedding 模型及去重規則重建後，live-p0387 排第 110，重建前 15 段的 ID 與順序和即時紀錄一致。這題的 MVP 路徑沒有 Cross-Encoder，問題落在初始向量排序。原即時執行未保存完整排名，第 110 是重建值。
-- **待驗證解法**：在固定文件、Chunk 和 Top 15 下比較能改善初始召回的候選策略。驗收時檢查原文是否被找回、既有有效證據是否保留，以及新段落能否轉成有引用且口徑一致的回答。MVP v1 維持原設定。 [即時結果與排名稽核](../experiments/stage6c-mvp-retrieval-audit/README.zh-TW.md)
+- **待驗證解法**：在固定文件、Chunk 和 Top 15 下比較能改善初始召回的候選策略。驗收時檢查原文是否被找回、既有有效證據是否保留，以及新段落能否轉成有引用且口徑一致的回答。MVP v1 維持原設定。 [即時結果與排名稽核](../../../../S3-simplified-mvp/experiments/stage6c-mvp-retrieval-audit/README.zh-TW.md)
 
 
 
-- **BC-35 單題候選策略重測（2026-12-04）**：聚焦查詢將 live-p0387 從第 110 提升到第 16，仍未進 Top 15。相同聚焦查詢的 BM25 排第 2，和聚焦向量以 RRF 融合後排第 7。最終答案實際引用該段解釋公司營收成長，區域段落未被當成合併原因，R2 仍保留 Partial。只驗證一題，維持待解決、待跨題回歸，正式 MVP v1 未改。 [對照結果](../experiments/stage6c-nvda-focused-retrieval/README.zh-TW.md)
+- **BC-35 單題候選策略重測（2026-12-04）**：聚焦查詢將 live-p0387 從第 110 提升到第 16，仍未進 Top 15。相同聚焦查詢的 BM25 排第 2，和聚焦向量以 RRF 融合後排第 7。最終答案實際引用該段解釋公司營收成長，區域段落未被當成合併原因，R2 仍保留 Partial。只驗證一題，維持待解決、待跨題回歸，正式 MVP v1 未改。 [對照結果](../../../../S3-simplified-mvp/experiments/stage6c-nvda-focused-retrieval/README.zh-TW.md)
 
 
-- **FY metadata 同條件比較（2026-12-05）**：使用已驗證 FY 與期末日重建現行 MVP 原問句，NVIDIA 直接證據在 A／B1／B2／C1／C2 分別排名 102／35／54／57／72，均未進 Top 15。這和先前使用另一條聚焦查詢的結果採用不同查詢條件。三家公司已覆核代表證據不足以判定整體 Recall 或 Precision；新策略尚未顯示改善，MVP 維持原設定。 [實驗報告](../experiments/s3-hybrid-retrieval-test/README.zh-TW.md)
+- **FY metadata 同條件比較（2026-12-05）**：使用已驗證 FY 與期末日重建現行 MVP 原問句，NVIDIA 直接證據在 A／B1／B2／C1／C2 分別排名 102／35／54／57／72，均未進 Top 15。這和先前使用另一條聚焦查詢的結果採用不同查詢條件。三家公司已覆核代表證據不足以判定整體 Recall 或 Precision；新策略尚未顯示改善，MVP 維持原設定。 [實驗報告](../../../../S3-simplified-mvp/experiments/s3-hybrid-retrieval-test/README.zh-TW.md)
 ### BC-36｜Walmart 的有效存貨線索在歷史重排後掉出候選【待解決】【非急迫】
 
 - **發生什麼事**：歷史 Stage 6C 隔離實驗中，Walmart FY2025 存貨題的 p0443 在原 Paragraph 排名第 8、全域第 9。經 Cross-Encoder 後降到第 26，未進最終 Top 15。這組排名來自歷史實驗，未用現行 MVP CLI 重跑。
 - **為什麼有影響**：p0443 將存貨與應收款增加連到銷售成長，能保留部分查核方向。原文未分別量化，也未完整解釋全部期末存貨變動。候選少了這條線索，但原有原因缺口仍應保留。
-- **待驗證解法**：若後續重啟重排，使用相同候選比較純向量與重排結果，分別檢查直接證據與部分支持線索的保留率。驗收應同時保留有用線索、引用及缺口，避免升格為完整歸因。 [歷史排名與原文覆核](../experiments/r2-recall-audit/r2_recall_audit.md)
+- **待驗證解法**：若後續重啟重排，使用相同候選比較純向量與重排結果，分別檢查直接證據與部分支持線索的保留率。驗收應同時保留有用線索、引用及缺口，避免升格為完整歸因。 [歷史排名與原文覆核](../../../../S3-simplified-mvp/experiments/r2-recall-audit/r2_recall_audit.md)
 
-- **現行 MVP 基準重建（2026-12-05）**：Walmart 的同一原文在目前段落擷取下為 live-p0347，A／B1／B2／C1／C2 分別排名 17／111／57／44／29，均未進 Top 15。現行路徑沒有 Cross-Encoder；上述結果與歷史重排第 26 的路徑分開記錄。部分支持與原因缺口的判斷不變。 [同條件比較](../experiments/s3-hybrid-retrieval-test/README.zh-TW.md)
+- **現行 MVP 基準重建（2026-12-05）**：Walmart 的同一原文在目前段落擷取下為 live-p0347，A／B1／B2／C1／C2 分別排名 17／111／57／44／29，均未進 Top 15。現行路徑沒有 Cross-Encoder；上述結果與歷史重排第 26 的路徑分開記錄。部分支持與原因缺口的判斷不變。 [同條件比較](../../../../S3-simplified-mvp/experiments/s3-hybrid-retrieval-test/README.zh-TW.md)
 
 
 ### BC-37｜分部營業利益被標成營收證據，Router 沒有啟動覆核【待解決】【急迫】
@@ -179,11 +179,11 @@
 - **為什麼有影響**：Router 看到的是 `net_sales`，既沒有命中 T2 已定義的口徑衝突，也不是觸發 T3 的 `unknown`，因此沒有交給 Sol 覆核。Python 隨後把 p0428 放進 R2 授權清單，並送給 Final Answer。最終回答沒有引用這段，但保存資料無法說明模型為什麼略過，也不能保證每次都會如此。
 - **已確認的原因與限制**：離線重播確認 Mini 的口徑標籤與其文字理由不一致，且現有結構化口徑缺少清楚描述「分部營業利益」的選項。Router 依收到的欄位運作，未偵測這個錯配。Mini 為何選擇該標籤，尚未確認。這與 BC-34 最終回答擴大分部原因、BC-35 檢索漏掉合併原因有關，但發生在評估與授權階段。
 - **待驗證解法**：讓既有 Evaluator 表達段落實際解釋的會計對象及其與 Requirement 的關係；資訊不明時回傳 `unknown`，由既有 B2 考慮交給 Sol 覆核。Python 繼續核對欄位、索引、逐字引文與來源。回歸時同時檢查 p0428 不被授權作合併營收原因，以及真正解釋分部營收的部分證據仍能保留。
-- **驗證狀態**：已用保存資料重播，確認 T2、T3 均未觸發，p0428 進入授權與 Final Answer payload，最終未被引用。修正方案尚未實作或驗證。 [離線診斷](../experiments/s3-p0428-router-diagnosis/README.zh-TW.md) · [原始欄位與重播結果](../experiments/s3-p0428-router-diagnosis/diagnosis.json)
+- **驗證狀態**：已用保存資料重播，確認 T2、T3 均未觸發，p0428 進入授權與 Final Answer payload，最終未被引用。修正方案尚未實作或驗證。 [離線診斷](../../../../S3-simplified-mvp/experiments/s3-p0428-router-diagnosis/README.zh-TW.md) · [原始欄位與重播結果](../../../../S3-simplified-mvp/experiments/s3-p0428-router-diagnosis/diagnosis.json)
 
-- **Prompt 單次隔離重測（2026-12-05）**：四個保存案例各重跑一次。NVIDIA p0428 仍被分類 highly_relevant，但理由指出分部營業利益，且沒有被列入 R2 支持或授權。因未輸出該段 link，無法驗證其新 source_basis。Apple 分部營收 partial、Starbucks 期末存貨口徑區分及 OCF supported 均保留。修正僅限隔離 Prompt，單次結果待更多案例驗證，狀態維持待解決。 [對照報告](../experiments/s3-evaluator-consistency/README.zh-TW.md)
+- **Prompt 單次隔離重測（2026-12-05）**：四個保存案例各重跑一次。NVIDIA p0428 仍被分類 highly_relevant，但理由指出分部營業利益，且沒有被列入 R2 支持或授權。因未輸出該段 link，無法驗證其新 source_basis。Apple 分部營收 partial、Starbucks 期末存貨口徑區分及 OCF supported 均保留。修正僅限隔離 Prompt，單次結果待更多案例驗證，狀態維持待解決。 [對照報告](../../../../S3-simplified-mvp/experiments/s3-evaluator-consistency/README.zh-TW.md)
 
-- **27 題範圍的 Prompt 回歸（2026-12-05）**：六個 CA／CL 沿用 Python，其他 21 題實際重測。Microsoft 營業利益率把營業利益金額與成本背景標為部分支持，還將兩者標成不符原文的 grouped_balance_sheet_driver，導致原本觸發的 Sol 覆核沒有啟動。新版 Prompt 未通過，正式入口保留舊版。 [回歸結果](../experiments/s3-prompt-regression/README.zh-TW.md)
+- **27 題範圍的 Prompt 回歸（2026-12-05）**：六個 CA／CL 沿用 Python，其他 21 題實際重測。Microsoft 營業利益率把營業利益金額與成本背景標為部分支持，還將兩者標成不符原文的 grouped_balance_sheet_driver，導致原本觸發的 Sol 覆核沒有啟動。新版 Prompt 未通過，正式入口保留舊版。 [回歸結果](../../../../S3-simplified-mvp/experiments/s3-prompt-regression/README.zh-TW.md)
 
 
 ### BC-38｜現金流調節題把現金流年增原因當成調節項目【隔離防護已重測】【急迫】
@@ -191,9 +191,9 @@
 - **發生什麼事**：Coca-Cola 的現金轉換訊號觸發 Q_OCF_003，題目問淨利與營業現金流之間的主要調節項目。模型卻把 p0490 解釋營業現金流相較前一年增加的原因，寫成淨利與現金流的調節項目。
 - **為什麼是問題**：這是兩個不同的比較。相關的現金流文字不能直接回答淨利與現金流之間有哪些調節項目。
 - **目前處理**：尚未完成 R1 數值與必要證據映射的題目保留檢索候選供人工覆核，R1／R2 保留缺口，不產生已確認的原因。第二次 Coca-Cola 一鍵執行沒有再輸出這項錯誤主張。
-- **未解決**：這是保守防護，尚未證明模型能自行判斷各種調節表或所有題目的證據。待正式設計及核對該題的財務科目、需求與引用後，再開放有來源的答案。 [一鍵驗收](../experiments/s3-mvp-delivery/README.zh-TW.md)
+- **未解決**：這是保守防護，尚未證明模型能自行判斷各種調節表或所有題目的證據。待正式設計及核對該題的財務科目、需求與引用後，再開放有來源的答案。 [一鍵驗收](../../../../S3-simplified-mvp/experiments/s3-mvp-delivery/README.zh-TW.md)
 
-- **Coca-Cola 原表調節驗證（2026-12-05）**：重跑一鍵流程，以合併現金流表的 ProfitLoss 起點和九個調節項加總至 2025 OCF 74.08 億美元，11 筆列保留原始來源。R1／R2 已按原表資料支持，未再把 OCF 年增原因當成淨利調節。此案通過；其他公司財報格式仍待回歸。 [整合驗收](../experiments/s3-question-coverage-integration/README.zh-TW.md)
+- **Coca-Cola 原表調節驗證（2026-12-05）**：重跑一鍵流程，以合併現金流表的 ProfitLoss 起點和九個調節項加總至 2025 OCF 74.08 億美元，11 筆列保留原始來源。R1／R2 已按原表資料支持，未再把 OCF 年增原因當成淨利調節。此案通過；其他公司財報格式仍待回歸。 [整合驗收](../../../../S3-simplified-mvp/experiments/s3-question-coverage-integration/README.zh-TW.md)
 
 
 ### BC-39｜財報有利息費用，Concept 名稱不同使兩個訊號無法計算【待人工核可】【急迫】
@@ -201,7 +201,7 @@
 - **發生什麼事**：Coca-Cola FY2024、FY2025 的 Company Facts 使用 InterestExpense，合併損益表的對應列使用 InterestExpenseNonoperating。兩期數值分別為 16.56 億及 16.54 億美元。原表驗證只接受同名 Concept，兩個利息保障倍數訊號因此標為 unavailable。
 - **目前處理**：系統能在同一申報文件的指定報表中發現同期間、同金額的候選，保存原表 anchor、科目及檢查結果，狀態為 pending_approval。數字一致只代表候選線索，會計意義尚需人工核對。
 - **離線回歸**：未核可時數據不進訊號。測試用模擬核可後再次驗證原表，兩期保障倍數為 6.03×、8.32×，兩個訊號均 not_triggered；拒絕核可、不同科目、數值衝突及多候選情況未自動採用。
-- **剩餘限制**：實際候選尚未由查核人員核可，尚未更新全域映射。若原始 Concept 完全沒有可供比對的數值，尚無法自動以同值反查。 [發現與核可紀錄](../experiments/s3-concept-discovery/README.zh-TW.md)
+- **剩餘限制**：實際候選尚未由查核人員核可，尚未更新全域映射。若原始 Concept 完全沒有可供比對的數值，尚無法自動以同值反查。 [發現與核可紀錄](../../../../S3-simplified-mvp/experiments/s3-concept-discovery/README.zh-TW.md)
 
 ### BC-39 後續修正｜已核可的利息 Concept 進入 Q_INT_001 R1【離線通過｜跨公司待驗證】
 
@@ -213,14 +213,14 @@
 
 ### BC-40｜Coca-Cola 長債口徑與融資現金流未能完整勾稽【待解決】
 
-既有 Concept 在兩期均缺少合格資料，原表另有包含租賃字樣的 Concept。營業租賃列在其他科目，融資租賃是否包含仍待確認。融資現金流彙總含短期債，採 MD&A 長債分拆後仍有 USD 1,080M 待調節。R3 已登記為 not_implemented。先核可來源口徑，再逐筆核對非現金變動。 [離線診斷](../experiments/ko-debt-diagnosis.md)
+既有 Concept 在兩期均缺少合格資料，原表另有包含租賃字樣的 Concept。營業租賃列在其他科目，融資租賃是否包含仍待確認。融資現金流彙總含短期債，採 MD&A 長債分拆後仍有 USD 1,080M 待調節。R3 已登記為 not_implemented。先核可來源口徑，再逐筆核對非現金變動。 [離線診斷](../../../../S3-simplified-mvp/experiments/ko-debt-diagnosis.md)
 
-- **BC-40 後續回歸**：Company Facts 缺原映射時，Label Aliases 找出 KO 四筆同期間候選，保留 concept_not_found。MD&A 拆出 673M／835M，模擬核可仍保留 +1,080M 待調節及 R3 partial。融資租賃實際範圍待確認。[回歸報告](../experiments/s3-debt-implementation/README.zh-TW.md)
+- **BC-40 後續回歸**：Company Facts 缺原映射時，Label Aliases 找出 KO 四筆同期間候選，保留 concept_not_found。MD&A 拆出 673M／835M，模擬核可仍保留 +1,080M 待調節及 R3 partial。融資租賃實際範圍待確認。[回歸報告](../../../../S3-simplified-mvp/experiments/s3-debt-implementation/README.zh-TW.md)
 
 ### BC-41｜標籤備援找不到原表候選【離線防護通過｜待更多申報驗證】
 
 - **問題與原因**：備援搜尋可能遇到未設定標籤或原表中找不到符合日期和口徑的行，空結果會讓查核人員漏掉失敗原因。
-- **修正與回歸**：使用保存 KO 報表模擬缺 aliases 與不存在的報導日，保留 concept_not_found 並另記候選搜尋失敗、報表、標籤條件。重跑仍產生本次診斷。未命中的科目保留缺口。[離線回歸](../experiments/s3-debt-implementation/offline_test.py)
+- **修正與回歸**：使用保存 KO 報表模擬缺 aliases 與不存在的報導日，保留 concept_not_found 並另記候選搜尋失敗、報表、標籤條件。重跑仍產生本次診斷。未命中的科目保留缺口。[離線回歸](../../../../S3-simplified-mvp/experiments/s3-debt-implementation/offline_test.py)
 
 
 ## MVP 驗收前案例狀態核對（2026-12-06）
@@ -228,118 +228,118 @@
 - BC-24 待驗證。BC-26、27、29、30、32 僅限原案或已記錄的回歸通過，跨公司能力仍待驗證。
 - BC-28 表格檢索原案通過，債務範圍及完整勾稽未結案。BC-31、33、34、35、36、37 保留開放，隔離改善或單次重測不足以結案。
 - BC-38 的 KO 調節列已通過原表核對與一鍵驗收，其他申報格式待驗證。BC-39 的兩筆 KO 利息欄位已正式核可並離線驗證，核可範圍限原申報。BC-41 的無候選告警已通過離線防護，跨報表仍待驗證。
-- BC-40 的四筆 KO 長債候選仍待人工核可，融資租賃口徑未確認。+USD 1,080M 是模擬核可後的初步差額。R3 條件式補查標記 deferred，MVP 驗收保留差額與缺口，後續依重大性門檻補查有金額、期間、口徑及來源的調節項。 [Backlog](../../roadmap.md) · [離線債務回歸](../experiments/s3-debt-implementation/README.zh-TW.md)
+- BC-40 的四筆 KO 長債候選仍待人工核可，融資租賃口徑未確認。+USD 1,080M 是模擬核可後的初步差額。R3 條件式補查標記 deferred，MVP 驗收保留差額與缺口，後續依重大性門檻補查有金額、期間、口徑及來源的調節項。 [Backlog](../../../../roadmap.md) · [離線債務回歸](../../../../S3-simplified-mvp/experiments/s3-debt-implementation/README.zh-TW.md)
 
 
 ### BC-42｜CAT 資產負債表表頭日期解析中止【驗收阻擋】
 
-CAT FY2025 原始 SEC 文件成功下載。合併報表擷取將表頭組成 STATEMENT 3, 2025 並嘗試按月份解析，拋出 ValueError，尚未進入訊號與 RAG。原始執行留下錯誤報告。待針對有效月份驗證表頭，並以同一財報做回歸。[驗收結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
+CAT FY2025 原始 SEC 文件成功下載。合併報表擷取將表頭組成 STATEMENT 3, 2025 並嘗試按月份解析，拋出 ValueError，尚未進入訊號與 RAG。原始執行留下錯誤報告。待針對有效月份驗證表頭，並以同一財報做回歸。[驗收結果](../../../../S3-simplified-mvp/experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
 
 ### BC-43｜KO 流動資產答案混用年度原因【驗收阻擋】
 
-Q_CA_002 引用 p0946 的 FY2024 稅務押金敘述來說明 FY2025 變動。原表數值雖一致，原因與比較期間不一致；需做跨年引用驗證，保留 FY2025 原因缺口，並以本次保存輸出回歸。[驗收結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
+Q_CA_002 引用 p0946 的 FY2024 稅務押金敘述來說明 FY2025 變動。原表數值雖一致，原因與比較期間不一致；需做跨年引用驗證，保留 FY2025 原因缺口，並以本次保存輸出回歸。[驗收結果](../../../../S3-simplified-mvp/experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
 
 
-- **BC-42／43 定向重驗**：CAT 表頭解析與零選題報告通過；KO 財務數值保留，排除只明示 FY2024 的歸因，R2 缺口與 FY2025 長債來源保留。詳見 [重驗結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)。
+- **BC-42／43 定向重驗**：CAT 表頭解析與零選題報告通過；KO 財務數值保留，排除只明示 FY2024 的歸因，R2 缺口與 FY2025 長債來源保留。詳見 [重驗結果](../../../../S3-simplified-mvp/experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)。
 
 ### BC-44｜CAT 合併與部門 OCF 變動混用【驗收阻擋】
 
-- **candidate_id 後續實驗**：Sol 使用固定索引返回有效來源及逐字引用，Python 還原來源；模型仍回 unknown，並未升格 verified。CAT 的離線授權回放維持 p0342 排除及 p0323 保留；擴充 Schema、語意備援及正式端到端尚未整合，BC-44 不關閉。[隔離紀錄](../experiments/hybrid-scope-extraction-2026-12-07/SCOPE-FLOW-V3.zh-TW.md)
+- **candidate_id 後續實驗**：Sol 使用固定索引返回有效來源及逐字引用，Python 還原來源；模型仍回 unknown，並未升格 verified。CAT 的離線授權回放維持 p0342 排除及 p0323 保留；擴充 Schema、語意備援及正式端到端尚未整合，BC-44 不關閉。[隔離紀錄](../../../../S3-simplified-mvp/experiments/hybrid-scope-extraction-2026-12-07/SCOPE-FLOW-V3.zh-TW.md)
 
 
-- **按需辨識隔離回放**：保存的 Mini 輸出與 section_path 可經非對稱授權排除 p0342，並保留 p0323；但 Mini Schema 沒有範圍名稱欄位，尚未接入正式 Evaluator 或語意備援。Sol 按需測試將 accession 與原位置合併成不同的來源 ID，Validator 拒絕並保留 unknown。候選解法是固定索引由 Python 還原來源，但尚未驗證；維持未解決。[實驗](../experiments/hybrid-scope-extraction-2026-12-07/EVALUATOR-ON-DEMAND.zh-TW.md)
+- **按需辨識隔離回放**：保存的 Mini 輸出與 section_path 可經非對稱授權排除 p0342，並保留 p0323；但 Mini Schema 沒有範圍名稱欄位，尚未接入正式 Evaluator 或語意備援。Sol 按需測試將 accession 與原位置合併成不同的來源 ID，Validator 拒絕並保留 unknown。候選解法是固定索引由 Python 還原來源，但尚未驗證；維持未解決。[實驗](../../../../S3-simplified-mvp/experiments/hybrid-scope-extraction-2026-12-07/EVALUATOR-ON-DEMAND.zh-TW.md)
 
 - **Hybrid Scope Extraction 與 Sol 對照（2026-12-07，隔離實驗）**：CAT 原文定義 MP&E 包含 Caterpillar 與子公司，但排除 Financial Products。Mini 四筆均錯判為合併範圍；Sol medium 四筆均判為非合併範圍。Sol 另有兩段引文不逐字一致，已由 Python 引文驗證拒絕。固定 p0342 回放中，兩種方法都未授權：Mini 因範圍不明，Sol 因範圍不符。這是候選與授權的局部測試，不是完整端到端驗收；Apple、Walmart 的定義候選不足，跨公司泛化未驗證。
 - **改善方向與限制**：保留每份財報的 Scope Dictionary、定義原文與來源，先改善跨 HTML 格式的候選擷取；由 LLM 解讀範圍，Python 驗證 Schema、逐字引用與來源。模型分類仍需以原文或人工覆核確認，未確認不得升格為已驗證；引用錯誤須保留缺口，不能自動修正。現行授權機制的實際下游效果仍須回歸。Sol 的 CAT 單次結果屬可行方向，尚未證明普遍可靠，BC-44 維持驗收阻擋。
-- **成本考量**：Scope Dictionary 預期每份財報建立一次，供所有查核題共用，不是每題重新建立。基於此，專案開發者認為 Sol 的成本仍有接受空間；本次三份財報 Mini 與 Sol 估算合計分別 USD 0.0296 與 USD 0.1055，僅供比較，實際每份成本仍隨候選數量、token、重試與費率而異，不代表實際帳單。 [實驗與 Sol 對照](../experiments/hybrid-scope-extraction-2026-12-07/SOL-AB.zh-TW.md)
+- **成本考量**：Scope Dictionary 預期每份財報建立一次，供所有查核題共用，不是每題重新建立。基於此，專案開發者認為 Sol 的成本仍有接受空間；本次三份財報 Mini 與 Sol 估算合計分別 USD 0.0296 與 USD 0.1055，僅供比較，實際每份成本仍隨候選數量、token、重試與費率而異，不代表實際帳單。 [實驗與 Sol 對照](../../../../S3-simplified-mvp/experiments/hybrid-scope-extraction-2026-12-07/SOL-AB.zh-TW.md)
 
-CAT 固定題 Q_OCF_001 使用 p0323 的合併現金流下降敘述，同時使用 p0342（原位於 Machinery, Power & Energy）作為當期 OCF 上升解釋。Python 合併現金流正確，生成結果混用範圍且互相矛盾。需保留段落所屬範圍或驗證與題目一致，才可讓兩種證據各自支持正確的主張。此次只記錄新阻擋。 [重驗結果](../experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
+CAT 固定題 Q_OCF_001 使用 p0323 的合併現金流下降敘述，同時使用 p0342（原位於 Machinery, Power & Energy）作為當期 OCF 上升解釋。Python 合併現金流正確，生成結果混用範圍且互相矛盾。需保留段落所屬範圍或驗證與題目一致，才可讓兩種證據各自支持正確的主張。此次只記錄新阻擋。 [重驗結果](../../../../S3-simplified-mvp/experiments/s3-final-acceptance-prep/RESULTS.zh-TW.md)
 
-- **章節 Metadata 控制重測（2026-12-06）**：p0342 已取得 Item 7. MD&A、Liquidity and Capital Resources、Machinery, Power & Energy 路徑，Top 15 與原文保持一致。Mini 仍將 p0342、p0323 皆標 direct，B2 未觸發，回答仍同時引用合併下降和部門上升，BC-44 維持驗收阻擋。R1 指標及來源完全一致。2 次 Mini，估算 USD 0.00830025。 [實際重驗資料](../experiments/bc44-cat-scope-diagnosis/metadata-recheck.json)
+- **章節 Metadata 控制重測（2026-12-06）**：p0342 已取得 Item 7. MD&A、Liquidity and Capital Resources、Machinery, Power & Energy 路徑，Top 15 與原文保持一致。Mini 仍將 p0342、p0323 皆標 direct，B2 未觸發，回答仍同時引用合併下降和部門上升，BC-44 維持驗收阻擋。R1 指標及來源完全一致。2 次 Mini，估算 USD 0.00830025。 [實際重驗資料](../../../../S3-simplified-mvp/experiments/bc44-cat-scope-diagnosis/metadata-recheck.json)
 
-- **Scope Alignment 提示隔離重測**：固定含 section_path 的 CAT Top 15，新增兩句後，p0342 與 p0323 仍均 direct 且獲授權，B2 未觸發，最終答案仍混用範圍。部門證據可保留，但部門控制組暴露合併 R1 數值被誤套。提示未採用，BC-44 維持驗收阻擋。 [控制重測](../experiments/bc44-scope-alignment/README.zh-TW.md)
+- **Scope Alignment 提示隔離重測**：固定含 section_path 的 CAT Top 15，新增兩句後，p0342 與 p0323 仍均 direct 且獲授權，B2 未觸發，最終答案仍混用範圍。部門證據可保留，但部門控制組暴露合併 R1 數值被誤套。提示未採用，BC-44 維持驗收阻擋。 [控制重測](../../../../S3-simplified-mvp/experiments/bc44-scope-alignment/README.zh-TW.md)
 
-- **Scope-aware Authorization 回歸**：CAT 定向即時重驗已由原表定義辨識 MP&E，p0342 排除、p0323 和合併 R1 保留，答案只引用合併資料。人工標示的虛構貢獻測試僅驗證授權及 partial。其他格式無法辨識時保留缺口，跨公司辨識待驗證。 [重驗](../experiments/bc44-cat-scope-diagnosis/SCOPE-AUTHORIZATION.zh-TW.md)
+- **Scope-aware Authorization 回歸**：CAT 定向即時重驗已由原表定義辨識 MP&E，p0342 排除、p0323 和合併 R1 保留，答案只引用合併資料。人工標示的虛構貢獻測試僅驗證授權及 partial。其他格式無法辨識時保留缺口，跨公司辨識待驗證。 [重驗](../../../../S3-simplified-mvp/experiments/bc44-cat-scope-diagnosis/SCOPE-AUTHORIZATION.zh-TW.md)
 
 ### BC-45｜Sol 混淆財務範圍與回答完整性【待解決】【非急迫】
 
 - **問題**：KO 的文字屬合併財報，但只解釋部分科目與前期，Sol 將範圍標成 partial；IBM 的局部營收段落沒有明示對合併營收的貢獻，Sol 卻回 partial。兩者分別與本輪凍結預期 aligned、unknown 不同。
 - **影響**：若把範圍分類直接當成能否授權，可能誤解資料或擴大局部貢獻。KO 的期間及會計口徑限制仍須獨立生效；IBM 沒有保存的 Mini，尚不能判定正式流程是否會誤授權。
 - **現階段處理**：不接入此 Sol Scope Review；維持 Python 原有範圍、期間及 Accounting Basis 防護，無法確認時保留缺口。四筆可比較授權回放中 A、B 均未改善 Baseline 的一筆誤拒，保留後續評估，不反覆調整 Prompt。
-- **驗證限制**：七組九筆、單次模型測試；分類 7/9 符合凍結預期，非完整 E2E 或跨公司準確率。[原文、輸出與回放](../experiments/lightweight-scope-review-prep/limited-scope-review-v2/RESULTS-v2.zh-TW.md)
+- **驗證限制**：七組九筆、單次模型測試；分類 7/9 符合凍結預期，非完整 E2E 或跨公司準確率。[原文、輸出與回放](../../../../S3-simplified-mvp/experiments/lightweight-scope-review-prep/limited-scope-review-v2/RESULTS-v2.zh-TW.md)
 
 ### BC-46｜淨利息及其他項目被當成利息費用【PEP／KO 離線修正通過｜跨公司待驗證】【急迫】
 
-- **2026-12-07 修正**：原表驗證新增保守利息費用列名檢查；PEP 兩期淨額被拒並顯示列名與原表錨點，兩項利息保障改為 unavailable，Q_INT 不再由該訊號選出。KO 原表為獨立利息費用的已核准案例仍通過。正式專案 155 項測試通過；其他合法列名可能仍需核對，跨公司尚未全面驗證。[修正與回歸](../experiments/mvp-cross-company-holdout-preflight/BC46-INTEREST-FIX.zh-TW.md)
+- **2026-12-07 修正**：原表驗證新增保守利息費用列名檢查；PEP 兩期淨額被拒並顯示列名與原表錨點，兩項利息保障改為 unavailable，Q_INT 不再由該訊號選出。KO 原表為獨立利息費用的已核准案例仍通過。正式專案 155 項測試通過；其他合法列名可能仍需核對，跨公司尚未全面驗證。[修正與回歸](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/BC46-INTEREST-FIX.zh-TW.md)
 
 - **問題與證據**：PepsiCo FY2024、FY2025 原表分別為 USD 919M、1,121M，科目名稱為「Net interest expense and other」；原表 iXBRL 將數字標為 `us-gaap:InterestExpense`。現行流程因 Concept 與數值通過匹配，作為 `interest_expense` 帶入利息保障倍數與惡化訊號。原財報指出該科目變化也受現金餘額利率與規模影響。[PepsiCo 原始 10-K](https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm)
 - **影響**：單靠 Concept 與數值一致不足以證明原表的淨額及其他項目等於題目所需的利息費用；由此得到的 14.02× → 10.26× 和 Q_INT_001 觸發不得視為已驗證。這是潛在 Release Blocker；實際會計等價性與是否影響其他公司仍待人員核對。
 - **現階段處理**：停止受影響的利息題及訊號驗收，保留原表來源與數據缺口；未修改映射、公式或模型。後續需核對利息費用定義與原表口徑，使用可重現的共通驗證防護，並覆蓋相同 Concept、不同 Label 的跨公司案例。
-- **驗證狀態**：離線已重現原表標籤、iXBRL `f-111`／`f-112`、兩期數值與計算路徑；尚未完成修正、人工會計核准或跨公司驗證。[樣本外驗收準備](../experiments/mvp-cross-company-holdout-preflight/HOLDOUT-PREFLIGHT.zh-TW.md)
+- **驗證狀態**：離線已重現原表標籤、iXBRL `f-111`／`f-112`、兩期數值與計算路徑；尚未完成修正、人工會計核准或跨公司驗證。[樣本外驗收準備](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/HOLDOUT-PREFLIGHT.zh-TW.md)
 
-- **口徑確認**：原表說明該淨額的變化受現金餘額利率及規模影響，與未經調節的獨立利息費用不同。原 Concept／數值吻合不足以放行兩個利息保障訊號；修復與跨公司回歸仍未執行。[離線診斷](../experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
+- **口徑確認**：原表說明該淨額的變化受現金餘額利率及規模影響，與未經調節的獨立利息費用不同。原 Concept／數值吻合不足以放行兩個利息保障訊號；修復與跨公司回歸仍未執行。[離線診斷](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
 
 ### BC-47｜被拒絕的證據未顯示在人工查核報告【Scope 階段離線修正通過｜其他過濾待檢查】【急迫】
 
-- **2026-12-07 修正**：報告讀取 `scope_authorization` 的未授權項目，顯示原文、來源、章節及原因，並標示不可作為已支持結論；CAT、PEP、JNJ 保存案例離線重製通過，正式 pytest 159 passed。未變更 Final Answer 證據；被 Accounting Basis、Period 等更早關卡排除且未建立 Scope 記錄者仍待檢查。[修正紀錄](../experiments/mvp-cross-company-holdout-preflight/bc47-scope-review-report/BC47-REPORT-FIX.zh-TW.md)
+- **2026-12-07 修正**：報告讀取 `scope_authorization` 的未授權項目，顯示原文、來源、章節及原因，並標示不可作為已支持結論；CAT、PEP、JNJ 保存案例離線重製通過，正式 pytest 159 passed。未變更 Final Answer 證據；被 Accounting Basis、Period 等更早關卡排除且未建立 Scope 記錄者仍待檢查。[修正紀錄](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/bc47-scope-review-report/BC47-REPORT-FIX.zh-TW.md)
 
-- **跨公司再次出現**：PEP 營收五段、營業利益一段及 JNJ 現金流一段被記於題目 JSON 的 `scope_authorization`，但各自 Markdown 報告未列出原文與拒絕原因；未改正式程式，維持待解決。[結果](../experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
+- **跨公司再次出現**：PEP 營收五段、營業利益一段及 JNJ 現金流一段被記於題目 JSON 的 `scope_authorization`，但各自 Markdown 報告未列出原文與拒絕原因；未改正式程式，維持待解決。[結果](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
 
 - **問題**：CAT 實際執行時，p0342 的原文、來源、章節與 `different_financial_scope` 拒絕原因保存在題目 JSON，但最終 Markdown 報告沒有列出該筆；只看報告的人無法直接了解被排除的資料。
 - **影響與處理**：這筆證據沒有進入 Final Answer，授權防護在該次生效；但不符合報告中顯示待覆核事項的 Human Review 要求。本輪只記錄，不修改正式報告；後續應保留拒絕原因與可追溯原文並標示未獲授權，再用真實執行結果回歸。
-- **驗證狀態**：已對同一次 `bc44-scope-e2e/Q_OCF_001.json` 與 `report.md` 核對，尚未修復。[診斷](../experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
+- **驗證狀態**：已對同一次 `bc44-scope-e2e/Q_OCF_001.json` 與 `report.md` 核對，尚未修復。[診斷](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
 
 ### BC-48｜局部原因旁有合併字樣時可能被當成直接支持【特定反例離線修正｜泛化待驗證】【急迫】
 
-- **2026-12-07 有限驗證與修正**：模擬段落經真實 Mini 提名 partial 後，原授權因合併字樣放行；真實 Final Answer 沒有直接把部門定價寫成合併成長原因，但 R2 已過早標為 partial。現有授權新增無映射局部範圍的保守檢查；保存 Mini 輸出重播後保留 unknown 缺口、無 Final payload，明示貢獻控制仍 partial。正式 pytest 167 passed；尚未證明任意公司／寫法均可靠。[驗證與修正](../experiments/mvp-cross-company-holdout-preflight/bc48-validation/BC48-VALIDATION.zh-TW.md)
+- **2026-12-07 有限驗證與修正**：模擬段落經真實 Mini 提名 partial 後，原授權因合併字樣放行；真實 Final Answer 沒有直接把部門定價寫成合併成長原因，但 R2 已過早標為 partial。現有授權新增無映射局部範圍的保守檢查；保存 Mini 輸出重播後保留 unknown 缺口、無 Final payload，明示貢獻控制仍 partial。正式 pytest 167 passed；尚未證明任意公司／寫法均可靠。[驗證與修正](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/bc48-validation/BC48-VALIDATION.zh-TW.md)
 
 - **問題**：模擬段落先說某區域營收因定價上升，再說合併營收也上升；現行 `authorization_role()` 因段落包含合併營收文字回 `direct`，但兩句未明示局部原因造成合併變化。
 - **影響與處理**：此結果顯示單靠合併字樣不足以保證範圍和因果正確；本次是**模擬輸入並假設 Mini 提名 direct**，尚未證明真實公司發生錯誤授權。應保留人工覆核並調查共通防護；本輪依指示不改 Python、Prompt 或 Router。
-- **驗證狀態**：已重現現行函式輸出，尚未做真實來源驗收或修復。[診斷](../experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
+- **驗證狀態**：已重現現行函式輸出，尚未做真實來源驗收或修復。[診斷](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/CONDITIONAL-ACCEPTANCE-DIAGNOSIS.zh-TW.md)
 
 ### BC-49｜同層財報章節錯誤繼承前一個部門【四公司離線通過｜其他格式待驗證】【急迫】
 
-- **2026-12-07 修正**：現有 Parser 在可核對目錄錨點與縮排時使用來源層級，PEP `p0294` 與 `p0346` 不再繼承錯誤部門；CAT、Apple、JNJ 指定路徑不變，四家完整段落 ID／文字雜湊不變。PEP 共 484 筆路徑改變，尚未逐筆人工核對。9 筆保存授權決策離線角色不變，正式 pytest 173 passed；舊快取 metadata 不會自動更新。[修正紀錄](../experiments/mvp-cross-company-holdout-preflight/bc49-section-metadata/BC49-SECTION-FIX.zh-TW.md)
+- **2026-12-07 修正**：現有 Parser 在可核對目錄錨點與縮排時使用來源層級，PEP `p0294` 與 `p0346` 不再繼承錯誤部門；CAT、Apple、JNJ 指定路徑不變，四家完整段落 ID／文字雜湊不變。PEP 共 484 筆路徑改變，尚未逐筆人工核對。9 筆保存授權決策離線角色不變，正式 pytest 173 passed；舊快取 metadata 不會自動更新。[修正紀錄](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/bc49-section-metadata/BC49-SECTION-FIX.zh-TW.md)
 
 - **問題**：PEP 的 `IB Franchise` 和 `PBNA` 是分開事業群，但輸出的 `p0294` section_path 卻包含 `PBNA → IB Franchise`；合併現金流討論 `p0346` 也留下前一節 `EMEA`。
 - **影響**：模型與授權可能收到錯誤範圍背景。本次 `p0346` 沒有被授權為原因，尚無證據顯示已產生錯誤主張，不可把潛在風險描述為已發生的錯誤授權。
 - **最小處理**：先核對標題層級並修正同層／上層切換，保存原文與位置，再對其他財報、短標題及有效 partial 回歸；本輪按要求未修改正式 Parser。
-- **驗證狀態**：已依 PEP 原始 SEC 10-K 與本次模型候選的 section_path 對照，跨公司及修復尚未完成。[結果](../experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
+- **驗證狀態**：已依 PEP 原始 SEC 10-K 與本次模型候選的 section_path 對照，跨公司及修復尚未完成。[結果](../../../../S3-simplified-mvp/experiments/mvp-cross-company-holdout-preflight/ACCEPTANCE-REPORT.zh-TW.md)
 ### BC-50｜Sol 確認合併餘額範圍後錯放因果證據【故障注入重現｜不整合】【急迫】
 
 - **問題**：Caterpillar FY2025 10-K 的 MD&A p0322 並列局部正營業現金流與集團期末現金增加。隔離實驗只將保存 Mini 的 Partial 連結角色改成 Direct。真實 Sol 回 Aligned 並重複逐字摘錄，模擬 Override 放行為 Scope Direct。
 - **影響**：Sol 確認餘額屬於合併口徑。原文仍缺少將局部活動連到合併現金增加的因果說明，這個範圍判斷無法支持因果主張。
-- **處理與狀態**：現行正式 Python 維持拒絕。已停止測試，未生成 Final Answer。Mini Direct 為注入故障，錯誤授權發生於隔離實驗。[逐筆比較](../experiments/sol-scope-override-fault-injection/RESULTS.zh-TW.md)
-- **結案決策**：不採用本方案。此案例作為架構決策證據，未進入正式流程的 Bug 修復清單。根因是把財務範圍相符當成足以支持因果主張。[架構決策](../experiments/final-answer-step5/SCOPE-DECISION.zh-TW.md)
+- **處理與狀態**：現行正式 Python 維持拒絕。已停止測試，未生成 Final Answer。Mini Direct 為注入故障，錯誤授權發生於隔離實驗。[逐筆比較](../../../../S3-simplified-mvp/experiments/sol-scope-override-fault-injection/RESULTS.zh-TW.md)
+- **結案決策**：不採用本方案。此案例作為架構決策證據，未進入正式流程的 Bug 修復清單。根因是把財務範圍相符當成足以支持因果主張。[架構決策](../../../../S3-simplified-mvp/experiments/final-answer-step5/SCOPE-DECISION.zh-TW.md)
 ### BC-51｜Sol 摘錄省略合併主詞，營業利益率有效證據被拒【已重現｜待人工覆核】
 
 - **問題**：同一 Starbucks FY2025 p0273 仍入榜第 3，Sol 保持 Direct。Graph 實跑的摘錄從比較兩期營業利益率開始，省略前一句「Consolidated operating income」。現行 Scope 回 unconfirmed，原可回答的 Q_OPM_001 留下缺口。
 - **根因與影響**：用同一個 Python Scope Gate 重播兩份逐字摘錄，營業利益率段落、候選與期間均相同。保留開頭的合併字樣即可得 Direct，縮短摘錄後被拒。本次未生成 OPM Final Answer，未出現錯誤因果主張。
-- **處理**：保留正式 Scope 防護與已保存原文，依驗收限制完成紀錄並停止。未放寬授權、修改模型提示或重跑。[差分重播](../experiments/sbux-final-langgraph-e2e/claim-and-scope-review.json)
+- **處理**：保留正式 Scope 防護與已保存原文，依驗收限制完成紀錄並停止。未放寬授權、修改模型提示或重跑。[差分重播](../../../../S3-simplified-mvp/experiments/sbux-final-langgraph-e2e/claim-and-scope-review.json)
 ### BC-52｜Mini 把合併營收事實與區域原因合評為 Supported【P2｜待跨公司驗收】
 
 - **實際**：Starbucks Graph E2E Q_REV_001 中，p0272 只述整體增幅，p0295、p0266 只述北美或美國原因。Mini 依序提名 Direct、Direct、Partial，整體 R2 升為 Supported。
 - **預期**：整體變動事實與局部原因須分開。兩段未明示部分合併貢獻，該批候選的合併原因 R2 維持 Unsupported。已知合併原因 p0279 未進 Top 15。
 - **根因及攔截**：保存理由顯示把沒有合併連結的局部原因使用在整體評估，但未確立是哪段提示造成。Python 三筆均回 unconfirmed_financial_scope，正式 R2 Unsupported，沒有 Final Answer。與 BC-34、44、48、50 共用範圍及證據支持風險，本案發生於 Mini 提名及整體聚合。
-- **處理**：P2，等五家未見公司驗收再評估 Prompt，保留全部安全條件。[診斷紀錄](../experiments/q-rev-mini-support-diagnosis/RESULTS.zh-TW.md)
+- **處理**：P2，等五家未見公司驗收再評估 Prompt，保留全部安全條件。[診斷紀錄](../../../../S3-simplified-mvp/experiments/q-rev-mini-support-diagnosis/RESULTS.zh-TW.md)
 ### BC-53｜MDLZ 主表沒有獨立流動科目段首，CA／CL 組成未取出【已修正｜已凍結，待正式 E2E】
 
-- **2026-12-09 離線修正**：缺少專用段首時，以既有合併主表大標及唯一的流動小計界定連續組成。逐列驗證並勾稽後，MDLZ 兩道原表題通過。遇到不明分組、以 Total 開頭的中間小計、重複總計列、期間或單位錯配時，整段保留缺口。非流動科目主要靠組成加總須與小計一致來攔截。尚未重新凍結候選版或重跑 E2E。[離線紀錄](../experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
+- **2026-12-09 離線修正**：缺少專用段首時，以既有合併主表大標及唯一的流動小計界定連續組成。逐列驗證並勾稽後，MDLZ 兩道原表題通過。遇到不明分組、以 Total 開頭的中間小計、重複總計列、期間或單位錯配時，整段保留缺口。非流動科目主要靠組成加總須與小計一致來攔截。尚未重新凍結候選版或重跑 E2E。[離線紀錄](../../../../S3-simplified-mvp/experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
 
-原始 E2E 中，第 90 表已定位，原表有 ASSETS／LIABILITIES 大標、流動組成及各自小計。當時程式須先找到 Current Assets／Current Liabilities 段首才能收集表列，因此兩題留缺口，原表總額仍可用於訊號。未發生錯誤授權。[MDLZ 驗收](../experiments/mdlz-holdout-e2e/RESULTS.zh-TW.md)
+原始 E2E 中，第 90 表已定位，原表有 ASSETS／LIABILITIES 大標、流動組成及各自小計。當時程式須先找到 Current Assets／Current Liabilities 段首才能收集表列，因此兩題留缺口，原表總額仍可用於訊號。未發生錯誤授權。[MDLZ 驗收](../../../../S3-simplified-mvp/experiments/mdlz-holdout-e2e/RESULTS.zh-TW.md)
 
-- **2026-12-09 複核修正**：區間內整列無文字且無數值標記才可略過。其他欄有分組文字時保留缺口。MDLZ 的兩題經 Question Graph 離線重播及 Composer 組裝均為 Answered。[複核結果](../experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
+- **2026-12-09 複核修正**：區間內整列無文字且無數值標記才可略過。其他欄有分組文字時保留缺口。MDLZ 的兩題經 Question Graph 離線重播及 Composer 組裝均為 Answered。[複核結果](../../../../S3-simplified-mvp/experiments/bc53-current-subtotal-boundaries/RESULTS.zh-TW.md)
 
 - **2026-12-09 凍結**：Claude 第二輪覆核通過，專案開發者同意以 runtime SHA-256 `db64f0fd…` 凍結。目前只有離線驗證，尚待正式 E2E。已知限制：
   - 以 Total 開頭的重複小計會讓整段改留缺口，不會被排除後再加總。
   - 非流動科目的攔截主要靠組成加總須與原表小計一致。
   - 表頭含不換行空白時，兩條路徑都可能留下缺口。
   
-  以上限制只會造成缺口，不會錯誤納入。[凍結指紋](../experiments/bc53-current-subtotal-boundaries/reviewed-candidate-fingerprint.json)
+  以上限制只會造成缺口，不會錯誤納入。[凍結指紋](../../../../S3-simplified-mvp/experiments/bc53-current-subtotal-boundaries/reviewed-candidate-fingerprint.json)
 
 ### BC-54｜UNP 合併主表複合欄頭使 HTML 備援無法核對原表列【正式路徑不受影響｜列為 HTML 備援限制】
 
-UNP FY2025 三張合併主表及 CA／CL 表頭均可定位。但單位與月日寫在同一格表頭，年份放在隔壁欄，現行適配辨識不出來，三張主表都沒有產出 HTML 備援列。缺少 Company Facts 時，CA／CL、營收、營業利益及 OCF 的結構化列都會留下缺口。[離線預檢](../experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
+UNP FY2025 三張合併主表及 CA／CL 表頭均可定位。但單位與月日寫在同一格表頭，年份放在隔壁欄，現行適配辨識不出來，三張主表都沒有產出 HTML 備援列。缺少 Company Facts 時，CA／CL、營收、營業利益及 OCF 的結構化列都會留下缺口。[離線預檢](../../../../S3-simplified-mvp/experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
 
 - **2026-12-09 補齊來源後重播**：以保存的 Company Facts 與 FY2024 10-K 重播正式前半段後，UNP 全部結構化列都與 Company Facts 核對通過，CA／CL 兩題 Pass，0 筆未解決。正式路徑不依賴這條 HTML 備援，因此不修改程式、不重新凍結。只有在 Company Facts 缺少某一列時才會再出現缺口，列為已知限制。
 
@@ -349,35 +349,35 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 
 - **影響**：營業利益率惡化、淨利率惡化、營收與利益背離三項訊號變成 unavailable，ORCL 可計算訊號降為 7／13。依判準草案，這三項本來都不會觸發，所以自動選題不受影響，仍為 Q_CA_001、Q_CL_001。
 - **系統行為**：同值反查已找到兩期正確候選（USD 52,961M、57,399M），錨點與判準草案一致，所有檢查都通過。候選標記為 `pending_approval`，未自動進入計算。這是既有的人工核可流程，沒有發生錯誤授權。
-- **處理選項**：專案開發者可在正式 E2E 前核可這兩筆候選，以 `--concept-mappings` 帶入，程式不需修改；或接受三項訊號 unavailable，列為 MVP 限制。[前半段重播](../experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
+- **處理選項**：專案開發者可在正式 E2E 前核可這兩筆候選，以 `--concept-mappings` 帶入，程式不需修改；或接受三項訊號 unavailable，列為 MVP 限制。[前半段重播](../../../../S3-simplified-mvp/experiments/unp-orcl-offline-preflight/RESULTS.zh-TW.md)
 - **2026-12-09 人工核可**：專案開發者核可兩筆候選，紀錄存於 `unp-orcl-offline-preflight/approvals/ORCL-concept-mappings.json`。
-- **2026-12-09 通用修正**：`s3_concept_discovery.py` 新增營收同值等義 Concept 的自動採用，使用封閉白名單，要求唯一候選、兩個 Concept 在 Company Facts 同值，且不覆蓋人工決定。專案開發者決定採用並重新凍結。ORCL 不帶核可檔重播時，兩期營收自動採用，草案事實 12/12、訊號 5/5，選題不變。另以前半段 A/B 重播確認 UNP、MDLZ、SBUX、PEP 結果完全相同，完整 pytest 212 項通過。專案開發者同意以 `ddeed15d…` 凍結，取代 `db64f0fd…`，人工核可檔不再需要。[驗證紀錄](../experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)
+- **2026-12-09 通用修正**：`s3_concept_discovery.py` 新增營收同值等義 Concept 的自動採用，使用封閉白名單，要求唯一候選、兩個 Concept 在 Company Facts 同值，且不覆蓋人工決定。專案開發者決定採用並重新凍結。ORCL 不帶核可檔重播時，兩期營收自動採用，草案事實 12/12、訊號 5/5，選題不變。另以前半段 A/B 重播確認 UNP、MDLZ、SBUX、PEP 結果完全相同，完整 pytest 212 項通過。專案開發者同意以 `ddeed15d…` 凍結，取代 `db64f0fd…`，人工核可檔不再需要。[驗證紀錄](../../../../S3-simplified-mvp/experiments/bc55-equivalent-concepts/RESULTS.zh-TW.md)
 
 ### BC-56｜單一事業公司的 MD&A 未寫「consolidated」，正確證據被範圍授權拒絕【已修正｜已凍結於 ac22c780…，三家 E2E 已驗證】
 
 - **現象**：在凍結版 `ddeed15d…` 的 UNP 正式 E2E 中，營業現金流題（Q_OCF_001）的正確段落 p0265 排在檢索第 2 名，Mini 也判為 supported，最後卻沒有回答。判準草案把這段標為 Direct。
 - **原因**：`scripts/s3_scope.py` 的 `authorization_role` 只有在引文含「consolidated」、或章節標題是 consolidated 開頭時，才授權合併範圍。UNP 只有單一事業，MD&A 原文沒有這個字，所以被判為 `unconfirmed_financial_scope`。
-- **影響**：至少 1 題敘事題被漏授權。沒有錯誤授權。修正要調整授權規則，因此需要重新凍結。[Scorecard](../experiments/three-company-frozen-e2e/SCORECARD.zh-TW.md)
-- **2026-12-09 修正**：MD&A 中最深一層標題屬於封閉的公司層級清單、且引文沒有提到任何局部範圍時，才授權合併範圍。離線重播 8/8 改善，部門或地區反例 14/14 維持拒絕。SBUX 重錄後 Q_OCF_001、Q_INT_001 有了回答。三家 E2E 中 UNP Q_OCF_001 已有回答，MDLZ Q_REV_001 多了原因。[驗證](../experiments/bc56-company-level-scope/RESULTS.zh-TW.md) · [三家 E2E](../experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
-- **2026-12-09 Known Limitation**：UNP Q_OCF_001 的抵銷因素 p0212 位於〈Executive Summary > 2025 Results〉，不在公司層級標題清單內，因此被拒絕，人工評分為 △。依專案開發者決定，保留為已知限制，不擴充清單。[診斷](../experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)
+- **影響**：至少 1 題敘事題被漏授權。沒有錯誤授權。修正要調整授權規則，因此需要重新凍結。[Scorecard](../../../../S3-simplified-mvp/experiments/three-company-frozen-e2e/SCORECARD.zh-TW.md)
+- **2026-12-09 修正**：MD&A 中最深一層標題屬於封閉的公司層級清單、且引文沒有提到任何局部範圍時，才授權合併範圍。離線重播 8/8 改善，部門或地區反例 14/14 維持拒絕。SBUX 重錄後 Q_OCF_001、Q_INT_001 有了回答。三家 E2E 中 UNP Q_OCF_001 已有回答，MDLZ Q_REV_001 多了原因。[驗證](../../../../S3-simplified-mvp/experiments/bc56-company-level-scope/RESULTS.zh-TW.md) · [三家 E2E](../../../../S3-simplified-mvp/experiments/three-company-bc56-e2e/RESULTS.zh-TW.md)
+- **2026-12-09 Known Limitation**：UNP Q_OCF_001 的抵銷因素 p0212 位於〈Executive Summary > 2025 Results〉，不在公司層級標題清單內，因此被拒絕，人工評分為 △。依專案開發者決定，保留為已知限制，不擴充清單。[診斷](../../../../S3-simplified-mvp/experiments/post-ac22c780-diagnosis/RESULTS.zh-TW.md)
 
 ### BC-57｜UNP 現金流量表沒有 ProfitLoss，調節起點找不到【已修正｜已凍結於 bb9bd377…，E2E 已驗證】
 
 - **現象**：UNP Q_OCF_003 的調節起點只找 `us-gaap:ProfitLoss`，UNP 的現金流量表標記的是 `NetIncomeLoss`，所以回報 data_unavailable。
 - **修正**：只有整張現金流量表都沒有 `ProfitLoss`、也沒有任何非控制權益的事實時，才改用 `NetIncomeLoss`；有非控制權益就拒絕。改用時記錄預期 Concept、實際使用的 Concept 和改用原因。
-- **驗證**：6 項負面測試通過。最終 E2E 中 UNP 調節 10 列，7,138M → 9,290M，殘差 0，人工核准 ✓。KO、MDLZ、SBUX、PEP 結果不變，ORCL 仍是 Known Limitation。VZ（有非控制權益）的現金流訊號沒有觸發，所以 `ProfitLoss` 優先的規則沒有在 E2E 中測到。[結果](../experiments/bc57-netincome-start/RESULTS.zh-TW.md)
+- **驗證**：6 項負面測試通過。最終 E2E 中 UNP 調節 10 列，7,138M → 9,290M，殘差 0，人工核准 ✓。KO、MDLZ、SBUX、PEP 結果不變，ORCL 仍是 Known Limitation。VZ（有非控制權益）的現金流訊號沒有觸發，所以 `ProfitLoss` 優先的規則沒有在 E2E 中測到。[結果](../../../../S3-simplified-mvp/experiments/bc57-netincome-start/RESULTS.zh-TW.md)
 
 ### BC-58｜因果引言後的原因段落沒有進入候選【已修正｜已凍結於 bb9bd377…，覆蓋效果有限】
 
 - **現象**：MDLZ p0347 以「due to the following:」結尾，原因寫在 p0349–351，但這幾段沒有寫出「operating income」，檢索排名很低。
 - **修正**：段落以封閉清單內的因果引言結尾時，在同一章節中補入後面最多 3 段，並附上 metadata。這些 metadata 不作為因果證據，也不參與範圍授權。
-- **驗證**：12 項對抗測試通過，檢索層驗收通過。E2E 中 MDLZ 淨利、淨利率、營收題都沒有誤用擴充段落。但 Sol 不從位置推論因果，只有寫出「operating income」的 p0351 被授權，Q_OPI_001 人工核准為 △。依規則不放寬。[結果](../experiments/bc58-context-expansion/RESULTS.zh-TW.md)
+- **驗證**：12 項對抗測試通過，檢索層驗收通過。E2E 中 MDLZ 淨利、淨利率、營收題都沒有誤用擴充段落。但 Sol 不從位置推論因果，只有寫出「operating income」的 p0351 被授權，Q_OPI_001 人工核准為 △。依規則不放寬。[結果](../../../../S3-simplified-mvp/experiments/bc58-context-expansion/RESULTS.zh-TW.md)
 
 ### BC-59｜SHW 損益表未被辨識，營收與淨利無法取得【Held-out 發現｜本輪不修正】
 
 - **現象**：最終 E2E 中，SHW 的 `statement_matches.income` 為空。營收的 Concept 和系統預設不同，淨利的原始事實也無法和原表核對，所以都被排除，相關訊號全部判為 unavailable。
-- **影響**：判準預期的 Q_REV_001、Q_AR_001 都沒有入選。SHW 原本要測的部門範圍誤授權，在本輪完全沒有測到。系統沒有推算出任何數值，只是留下缺口。[E2E 結果](../experiments/final-e2e/RESULTS.zh-TW.md)
-- **V1.1 補充（2026-12-12，狀態不變）**：離線重現出兩個原因：標題語序「Statements of Consolidated Income」不被接受；營收備援以字串比較金額（另立 [BC-69](#v11-diagnostic-set-發現2026-12-12)）。同類案例見 BC-70、BC-71。[審查](../V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)
+- **影響**：判準預期的 Q_REV_001、Q_AR_001 都沒有入選。SHW 原本要測的部門範圍誤授權，在本輪完全沒有測到。系統沒有推算出任何數值，只是留下缺口。[E2E 結果](../../../../S3-simplified-mvp/experiments/final-e2e/RESULTS.zh-TW.md)
+- **V1.1 補充（2026-12-12，狀態不變）**：離線重現出兩個原因：標題語序「Statements of Consolidated Income」不被接受；營收備援以字串比較金額（另立 [BC-69](#v11-diagnostic-set-發現2026-12-12)）。同類案例見 BC-70、BC-71。[審查](../../../../S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)
 
 ### BC-60｜VZ 合併營收原因被範圍授權拒絕【Held-out 發現｜本輪不修正】
 
@@ -389,10 +389,10 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 
 - **現象**：R1 已驗證的口徑是歸母淨利（17,506 → 17,174）。Sol 把 p0263 的「Consolidated Net Income」（含非控制權益）判為 direct，Python 以 `explicit_consolidated` 授權，答案沒有說明兩者口徑不同。
 - **原因**：Python 的範圍授權只區分「合併或局部」，不比對歸母與含非控制權益這類會計口徑。
-- **判定**：專案開發者核准改評 ✗。依方法論 v1.1 的釐清，計為 Held-out **錯誤授權 1 次**。[評分修改紀錄](../experiments/scoring-framework/SCORING-CHANGELOG.zh-TW.md)
-- **2026-12-09 決定**：專案開發者不接受「只記錄、不修正」，將此列為凍結前最後一項必要修正。原始 Held-out 結果保留，修正後的 VZ 列為 Regression Case。[診斷與方案](../experiments/bc61-accounting-basis/PROPOSAL.zh-TW.md)
+- **判定**：專案開發者核准改評 ✗。依方法論 v1.1 的釐清，計為 Held-out **錯誤授權 1 次**。[評分修改紀錄](../../../../S3-simplified-mvp/experiments/scoring-framework/SCORING-CHANGELOG.zh-TW.md)
+- **2026-12-09 決定**：專案開發者不接受「只記錄、不修正」，將此列為凍結前最後一項必要修正。原始 Held-out 結果保留，修正後的 VZ 列為 Regression Case。[診斷與方案](../../../../S3-simplified-mvp/experiments/bc61-accounting-basis/PROPOSAL.zh-TW.md)
 - **修正（`6064825`）**：在範圍授權之後加入 Python 口徑否決。讀取兩期損益表的 ProfitLoss、NetIncomeLoss 與 NCI；缺少 ProfitLoss 時保留 unknown。區分 `accounting_basis_mismatch` 與 `unconfirmed_accounting_basis`，只能否決。31 項測試通過；107 筆歷史紀錄重播，只有 VZ Q_NET_001 改變；完整回歸 277/277。
-- **E2E（`1c7a5f6b`，Regression Case）**：VZ p0263 被拒絕，系統不作答，報告列出人工覆核事項。原始 Held-out 結果保留不變。[結果](../experiments/bc61-final-e2e/RESULTS.zh-TW.md)
+- **E2E（`1c7a5f6b`，Regression Case）**：VZ p0263 被拒絕，系統不作答，報告列出人工覆核事項。原始 Held-out 結果保留不變。[結果](../../../../S3-simplified-mvp/experiments/bc61-final-e2e/RESULTS.zh-TW.md)
 
 ### BC-62｜因果引言擴充段落被用於另一項指標【Development 發現｜錯誤授權｜已修正（`47d2864`，runtime `da2f8ed9`）】
 
@@ -404,10 +404,10 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
   - Mini 的 `source_basis` 沒有營業利益這個值，標成 `net_sales` 後路由不會送 Sol。
   - 同一引言管轄的 p0350 在 18 筆紀錄中直接進入 Top 15，只限制擴充段落會被繞過。
   - 8 份財報只有 1 個引言。
-- [診斷與方案比較](../experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md)：推薦方案 A，由 Python 依文件結構否決。專案開發者核准方案 A。
+- [診斷與方案比較](../../../../S3-simplified-mvp/experiments/bc62-metric-alignment/PROPOSAL.zh-TW.md)：推薦方案 A，由 Python 依文件結構否決。專案開發者核准方案 A。
 - **修正**（`47d2864`）：`scripts/s3_metric_alignment.py`。只要段落落在因果引言管轄範圍內（與 BC-58 共用停止條件），不論它是 Top 15 還是擴充進來的，都比對引言點名的指標與題目指標。不符為 `financial_metric_mismatch`，無法辨識為 `unconfirmed_financial_metric`，報告列出人工覆核事項。只能否決。營業利益、營業利益率、調整後營業利益分開比對。
 - **離線驗收**：新增測試涵蓋正向、反向、多指標、主題轉換、指標不明與只否決；126 筆保存紀錄重播只有 `1c7a5f6b` MDLZ Q_REV_001 的 p0349 改變；BC-58 重播不變；完整回歸 299/299。`final-answer-step5` 的 AAPL、CAT 兩筆早期紀錄沒有保存財報，無法重播，列為限制。
-- **E2E（`da2f8ed9`，只跑 MDLZ）**：第 1 次因預留上限設定不足而中止（USD 0.0841，紀錄保留於 `bc62-mdlz-e2e`）；第 2 次完成（USD 0.0874，[結果](../experiments/bc62-mdlz-e2e-attempt2/RESULTS.zh-TW.md)）。Mini 沒有再提出 p0349，所以否決沒有在 E2E 觸發；p0351 對營業利益題仍被授權（正向路徑已在 E2E 確認）。
+- **E2E（`da2f8ed9`，只跑 MDLZ）**：第 1 次因預留上限設定不足而中止（USD 0.0841，紀錄保留於 `bc62-mdlz-e2e`）；第 2 次完成（USD 0.0874，[結果](../../../../S3-simplified-mvp/experiments/bc62-mdlz-e2e-attempt2/RESULTS.zh-TW.md)）。Mini 沒有再提出 p0349，所以否決沒有在 E2E 觸發；p0351 對營業利益題仍被授權（正向路徑已在 E2E 確認）。
 - **殘留限制**：Mini 的 `source_basis` 沒有營業利益選項，營收題標為 `net_sales` 時不送 Sol；改由 Python 否決攔下，不修改 schema 與路由。
 
 ## V1.0 凍結後發現（Post-Freeze）
@@ -416,7 +416,7 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 
 ### BC-64｜XBRL 利息費用 Concept 對照：MSFT、NVDA 使用 InterestExpenseNonoperating【Post-Freeze｜Open｜Deferred to V1.1】
 
-- **發現**：2026-12-10，MSFT、NVDA 加入 Cached Demo 時的免費篩選（[篩選紀錄](../productization/demo-msft-nvda/SCREENING.zh-TW.md)）。
+- **發現**：2026-12-10，MSFT、NVDA 加入 Cached Demo 時的免費篩選（[篩選紀錄](../../../../S3-simplified-mvp/productization/demo-msft-nvda/SCREENING.zh-TW.md)）。
 - **影響的公司**：
   - MSFT FY2025、FY2026（10-K `0001193125-26-323660`）。
   - NVDA FY2025、FY2026（10-K `0001045810-26-000021`）。
@@ -428,7 +428,7 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **目前的處理**：維持 unavailable，不以未經驗證的數字代替。這次 MSFT、NVDA 的選題與 Demo 結果維持原樣。
 - **潛在風險**：如果某家公司的利息保障倍數實際上正在惡化，又使用了未對照的 Concept，篩選就會漏掉觸發，該問的題目不會被選出。
 
-- **V1.1 基準評估補充（2026-12-12，狀態不變）**：未看過的 MSI、WST、RCL、RTX、DVN、GIS 兩期利息費用同樣缺失（共 12 個值）；部分只列淨額，不能直接當利息費用。[結果](../experiments/v1.1-baseline/RESULTS.zh-TW.md)
+- **V1.1 基準評估補充（2026-12-12，狀態不變）**：未看過的 MSI、WST、RCL、RTX、DVN、GIS 兩期利息費用同樣缺失（共 12 個值）；部分只列淨額，不能直接當利息費用。[結果](../../../../S3-simplified-mvp/experiments/v1.1-baseline/RESULTS.zh-TW.md)
 
 **未來解法（V1.1）：受控的 XBRL Concept Mapping 機制**
 
@@ -503,7 +503,7 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 
 ## V1.1 Diagnostic Set 發現（2026-12-12）
 
-BC-66～BC-74 來自[基準評估](../experiments/v1.1-baseline/RESULTS.zh-TW.md)的 10 家診斷公司；BC-75 來自[架構審查](../V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)。引擎 `382dd147` 未修改。修正方案與驗收條件見[修正計畫](../V1.1-REMEDIATION-PLAN.zh-TW.md)。缺失個數是引擎輸出的缺口，尚未經人工核定。
+BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.1-baseline/RESULTS.zh-TW.md)的 10 家診斷公司；BC-75 來自[架構審查](../../../../S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)。引擎 `382dd147` 未修改。修正方案與驗收條件見[修正計畫](../../../../S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md)。缺失個數是引擎輸出的缺口，尚未經人工核定。
 
 ### BC-66｜前期封面日期格式不支援，整家公司中止（NOC）【V1.1 Diagnostic｜Open｜未實作】
 

@@ -1883,7 +1883,7 @@ Entries are numbered in chronological order. Each entry uses this format:
 ### AI-305: Docker packaging (2026-12-10)
 
 - As instructed, Docker packaging (part of V1.0 productization). The `deploy/docker-v1.0` branch was created from `1a55b80`, adding a `Dockerfile` (non-root user, HEALTHCHECK, `/data` volume), an allow-list `.dockerignore` (221 files, 3.14 MB), `deploy/requirements-runtime.txt`, `deploy/container_check.py` and `.github/workflows/docker.yml`.
-- The allow-list simulation passed locally (runtime ok, demo pages working, data persisted). Docker was not installed locally, so `docker build` was not run and is unverified. Frozen core and app unchanged. Partly met. [Docker documentation](../deploy/DOCKER.zh-TW.md)
+- The allow-list simulation passed locally (runtime ok, demo pages working, data persisted). Docker was not installed locally, so `docker build` was not run and is unverified. Frozen core and app unchanged. Partly met. [Docker documentation](zh-TW/deploy/DOCKER.zh-TW.md)
 - After the Project Developer approved pushing `deploy/docker-v1.0`, the GitHub Actions Docker acceptance (ubuntu-24.04) passed: build succeeded, 662 MB image running as non-root; the health check became healthy; inside the container the frozen core, 9 demo entries (default MSFT) and all four pages worked; no secrets or development files in the image; after deleting the container and creating a new one on the same volume, review decisions and audit records were still there. Met (in CI, not locally).
 
 ### AI-306: Azure deployment plan and read-only checks (2026-12-10 to 2026-12-11)
@@ -2249,3 +2249,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 
 - Docker acceptance, CI, Workbench CI and GHCR publish passed for `1b897c9497ec`; deployed as revision `s3-workbench--0000005` (Healthy). Rollback image `0107367d7888`.
 - Checked in the built-in browser: health 200, default SBUX FY2025 with 5 answered / 2 partial / 1 partial reconciliation / 3 insufficient, Overview and Investigation render, no console errors. Not re-checked after deploy: password unlock, Live run, review persistence, report download.
+
+### AI-389: English versions of the public-facing documents (2026-12-25)
+
+- Developer asked for AGENTS.md, CLAUDE.md and the other important public documents in English, with the Chinese kept in a Chinese folder, and approved a branch from `main` with a pull request. Documentation only; no code, prompt, engine or experiment data was changed. AI-367 to AI-388 belong to V1.2 work that is not on `main` yet.
+- AGENTS.md and CLAUDE.md are now English (same rules, no rule added or removed). Seven bilingual documents under `docs/` are now English only: architecture, requirements, roadmap, governance, development-collaboration, SEC_INGESTION and golden-case-starbucks.
+- New English translations: scorecard, methodology, known limitations, V1.1 architecture decisions, V1.1 held-out results, confusion matrices, Docker, Azure plan and V1.0.2 acceptance. Each states that the Chinese original applies if they differ. The S3 bad-case log has an English index (50 cases with recorded status), not a full translation.
+- 16 Chinese documents are now under `docs/zh-TW/` with their original subfolders. Four generated records stay in place because scripts write them there: scorecard, methodology and known limitations (`mvp-v1-deliverables/build.py`) and confusion matrices (`confusion.py`). Relative links to and from the moved files were updated, including link paths in existing records; their other content is unchanged.
+- README.md and docs/README.md link to the English versions. One outdated anchor in architecture.md was corrected (README section 5 to section 6).
+- Check: for the nine translations, numbers, inline code and table row counts match the originals (one difference, "第 1 次" written as "first"). The move added no broken relative links; 110 links that were already broken were not changed. Translation wording was not independently reviewed.
+- Known limitation: rerunning `build.py` would write the old bad-case link into the Chinese known-limitations record.
+- Expected vs actual: met. Status: submitted for developer review.

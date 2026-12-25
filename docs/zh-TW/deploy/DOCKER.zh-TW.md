@@ -7,7 +7,7 @@
 | 檔案 | 用途 |
 | --- | --- |
 | `Dockerfile` | `python:3.13-slim`，以非 root 使用者（uid 10001）執行 Streamlit，對外開放 8501，設定 `HEALTHCHECK` 呼叫 `/_stcore/health`，`S3_VAR_DIR=/data`，並把 `/data` 設為 `VOLUME` |
-| `.dockerignore` | 白名單，依 [REPOSITORY-SCOPE](../docs/S3-simplified-mvp/release-app-v1/REPOSITORY-SCOPE.zh-TW.md) 第 4 節：核心 71 個檔案、2 個凍結紀錄、`app/s3_ui`、`streamlit_app.py`、`metadata`、`demo-data`、`.streamlit/config.toml`；其餘全部排除 |
+| `.dockerignore` | 白名單，依 [REPOSITORY-SCOPE](../../S3-simplified-mvp/release-app-v1/REPOSITORY-SCOPE.zh-TW.md) 第 4 節：核心 71 個檔案、2 個凍結紀錄、`app/s3_ui`、`streamlit_app.py`、`metadata`、`demo-data`、`.streamlit/config.toml`；其餘全部排除 |
 | `deploy/requirements-runtime.txt` | 執行時需要的套件，版本與 CI 相同，不含 pytest 與 playwright |
 | `deploy/container_check.py` | 在 container 內執行的驗收：`image`、`write`、`read` |
 | `.github/workflows/docker.yml` | 在 `deploy/**` 分支上 build image 並驗收；不推送到 registry，不使用 secret |
