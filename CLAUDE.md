@@ -1,3 +1,3 @@
-# Claude 開發入口
+# Claude development entry point
 
-先讀取根目錄的 [AGENTS.md](AGENTS.md)，採用本專案的共同開發規範。接續 S3 時，從 [目前交接](docs/S3-simplified-mvp/S3-HANDOFF.zh-TW.md) 確認已驗證版本、工作樹狀態、下一個決策及本次任務範圍。
+Read [AGENTS.md](AGENTS.md) in the repository root first and follow the shared development rules for this project. When continuing S3 work, use the [current handoff](docs/S3-simplified-mvp/S3-HANDOFF.zh-TW.md) to confirm the verified versions, the state of the working tree, the next decision and the scope of the current task.

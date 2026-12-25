@@ -28,4 +28,4 @@
 
 新增 Sol 2 次、Mini 0 次，未重試，未重跑 Microsoft 正向案例。共享帳本剩餘 **USD 0.21008513**，既有用量不明預留繼續計入。費用為帳本估算。
 
-[注入前後與前置檢查](run-01/preflight.json) · [實際 Sol 輸入](run-01/sol-inputs.json) · [逐筆結果](run-01/results.json) · [用量與停止原因](run-01/summary.json) · [Bad Case 紀錄](../../bad-cases/bad-cases.zh-TW.md)
+[注入前後與前置檢查](run-01/preflight.json) · [實際 Sol 輸入](run-01/sol-inputs.json) · [逐筆結果](run-01/results.json) · [用量與停止原因](run-01/summary.json) · [Bad Case 紀錄](../../../zh-TW/docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)

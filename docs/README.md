@@ -1,6 +1,6 @@
 # Documentation Index
 
-Supporting documentation for [FINAI](../README.md). Most detailed records are in Traditional Chinese (`*.zh-TW.md`).
+Supporting documentation for [FINAI](../README.md). The main documents are in English. Most detailed records are in Traditional Chinese (`*.zh-TW.md`), which are kept as the original records. Chinese versions of the translated documents are in [zh-TW](zh-TW/), except four generated records that stay next to their English versions.
 
 ## Start here
 
@@ -15,13 +15,13 @@ Supporting documentation for [FINAI](../README.md). Most detailed records are in
 
 | Document | Purpose |
 | --- | --- |
-| [Final scorecard](S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) | Development and held-out results, with numerators, denominators and runtime |
+| [Final scorecard](S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) | Development and held-out results, with numerators, denominators and runtime |
 | [Citation quality](S3-simplified-mvp/mvp-v1-deliverables/02-CITATION-QUALITY.zh-TW.md) | Citation validity, entailment and completeness |
 | [Before / after](S3-simplified-mvp/mvp-v1-deliverables/03-BEFORE-AFTER.zh-TW.md) | Effect of each fix across runtimes |
 | [benchmark.json](S3-simplified-mvp/mvp-v1-deliverables/04-benchmark.json) | Machine-readable results |
-| [Methodology](S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) | Scoring rules and sample design |
+| [Methodology](S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.md) | Scoring rules and sample design |
 | [Human review record](S3-simplified-mvp/mvp-v1-deliverables/06-HUMAN-REVIEW-RECORD.zh-TW.md) | Human approval of the scores |
-| [Known limitations](S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md) | Unresolved issues, untested areas and post-freeze findings |
+| [Known limitations](S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.md) | Unresolved issues, untested areas and post-freeze findings |
 
 ## Engine and workflow
 
@@ -43,10 +43,10 @@ Supporting documentation for [FINAI](../README.md). Most detailed records are in
 
 | Document | Purpose |
 | --- | --- |
-| [Docker](../deploy/DOCKER.zh-TW.md) | Container build and local acceptance |
-| [Azure plan](../deploy/azure/AZURE-PLAN.zh-TW.md) | Architecture, cost estimate and controls |
+| [Docker](../deploy/DOCKER.md) | Container build and local acceptance |
+| [Azure plan](../deploy/azure/AZURE-PLAN.md) | Architecture, cost estimate and controls |
 | [Cloud acceptance](../deploy/azure/CLOUD-ACCEPTANCE.zh-TW.md) | First cloud deployment acceptance |
-| [V1.0.2 acceptance](../deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md) | Operator privacy, real Live runs, Japan East migration and troubleshooting |
+| [V1.0.2 acceptance](../deploy/azure/V1.0.2-ACCEPTANCE.md) | Operator privacy, real Live runs, Japan East migration and troubleshooting |
 | [Access model](../deploy/azure/ACCESS-MODEL-PLAN.zh-TW.md) | Shared-password model (the Profile + PIN plan was cancelled) |
 
 ## Development history
@@ -55,6 +55,6 @@ Supporting documentation for [FINAI](../README.md). Most detailed records are in
 | --- | --- |
 | [AI-assisted development log](ai-assisted-development-log.md) | Dated record of every change and its verification status |
 | [S3 development log](S3-simplified-mvp/development-log.md) | S3 stage history |
-| [S3 bad cases](S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md) · [Earlier bad-case log](bad-case-log.zh-TW.md) | Failure analysis and fixes |
+| [S3 bad cases](S3-simplified-mvp/bad-cases/bad-cases.md) · [Earlier bad-case log](bad-case-log.zh-TW.md) | Failure analysis and fixes |
 | [S1 early development](S1-early-development/development-log.md) · [S2 multi-stage RAG](S2-multi-stage-rag/S2-development-report.zh-TW.md) | Earlier stages |
 | [Development collaboration](development-collaboration.md) | Working process between the developer and AI assistants |
