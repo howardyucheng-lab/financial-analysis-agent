@@ -2464,3 +2464,13 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Nine locally saved filings are sealed for one-time validation. They were used in the V1.1 semantic test but not to study heading structure. The nine final held-out companies are not read.
 - Predictions and acceptance rules are written before any code. BC-78 (DVN) is out of scope because the filing's format gives no hierarchy.
 - No code written, no paid API call, no engine or parser change. Status: approved by the developer on 2026-12-26 (zero-cost investigation, local commits only).
+
+### AI-393: Parser section-structure investigation executed (2026-12-26)
+
+- Zero-cost run of the frozen plan; results in `experiments/v1.2-parser-investigation/RESULTS.zh-TW.md`. No paid API call, no engine, parser, prompt or authorization change; the nine final held-out companies were not read.
+- Safety conditions passed for the full candidate (S3): paragraph ids and texts identical in 29 filings, 211/211 saved decisions reproduced at baseline, 0 correct authorizations lost, 0 wrong ones added, and the 65 existing section and scope tests passed with the candidate loaded. CF revenue and interest evidence was recovered in every replay.
+- Generalization failed: on nine sealed companies exact section paths stayed at 34 of 99. 64 of the 65 remaining errors are unseen italic sub-headings or lost parent levels, which P1 to P3 do not address.
+- Whole-MD&A injection found that the Item punctuation fix alone would authorize subsidiary-only text in a combined filing (ED). The authorization candidate gained safeguards before the freeze.
+- The annotation outline tool was corrected once after the sealed filings were opened (it missed `<b>` headings); the candidate and scoring code did not change after the freeze.
+- Expected vs actual: expected the candidate to improve unseen companies; it did not. Decision under the frozen rules: do not adopt now. Proposed next: format-based heading levels (P4), validated with the paired authorization rule on newly selected companies.
+- Status: investigation complete; next step awaits the developer's decision.
