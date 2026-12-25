@@ -25,7 +25,7 @@
 - 選題與缺項從 [選題實驗模組](../../../src/financial_analysis_agent/agent/experiments/s3_question_selection.py) 及 [對應測試](../../../tests/test_s3_question_selection.py) 開始。查詢批次輸出時，先看 [離線回放入口](s3-triggered-selection-replay/s3_selected_batch.py)。
 - 分類、引用及 Summary 先按題號或 Bad Case 找下方報告段落，並使用該次保存的結果。需要檢查模型行為時，再重跑受影響的階段。
 - 檢索比較依本頁 **Retrieval Strategy Baseline & Evaluation Plan**。Vector 是比較基準，固定資料版本、人工 Golden Evidence 與 Hybrid 比較仍是待辦。
-- 更新本頁時附預期、結果、驗證範圍及原始結果連結。一般操作與測試資訊寫入開發日誌，涉及架構或判斷邊界的案例寫入 [S3 Bad Case](../bad-cases/bad-cases.zh-TW.md)。
+- 更新本頁時附預期、結果、驗證範圍及原始結果連結。一般操作與測試資訊寫入開發日誌，涉及架構或判斷邊界的案例寫入 [S3 Bad Case](../../zh-TW/docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)。
 
 ## 1. Q_INV_001 分類修改前後
 

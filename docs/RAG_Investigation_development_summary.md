@@ -59,5 +59,5 @@ S2 的實驗和驗證狀態應另行參照 [S2 開發紀錄](S2-multi-stage-rag/
 
 - [S1 開發紀錄](S1-early-development/development-log.md)：各次實驗的結果、成本及限制。
 - [S1 Bad Case](S1-early-development/bad-cases/bad-cases.zh-TW.md)：已記錄的問題與狀態。
-- [Starbucks Golden Case](golden-case-starbucks.zh-TW.md)：案例背景與人工參考方向。
+- [Starbucks Golden Case](zh-TW/docs/golden-case-starbucks.zh-TW.md)：案例背景與人工參考方向。
 - [AI 協作開發紀錄](ai-assisted-development-log.md)：跨階段歷史與協作紀錄。

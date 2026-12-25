@@ -1,4 +1,4 @@
-# Development Roadmap / 專案開發 Roadmap
+# Development Roadmap
 
 ## Collaboration agreement (current)
 
@@ -6,17 +6,17 @@ Follow [Development collaboration](development-collaboration.md): every new conc
 
 Notebook folders: `notebooks/financial_foundations/` (01-34) and `notebooks/agent_development/` (current Agent prototypes). Notebook counts are flexible; progress toward working project features.
 
-## Current status (2026-12-12) / 目前狀態
+## Current status (2026-12-12)
 
 The chapter plan and M1–M12 below are the original planning records. They show how the work was planned, not what is finished today.
 
 - **Implemented:** SEC data import, financial metrics and the 13 screening signals, question selection, evidence retrieval and assessment, the LangGraph workflow, the Streamlit Workbench with human review and an audit trail, and deployment on Azure Container Apps.
 - **Not implemented:** Guide Mode, human-supplied evidence, reusable investigation directions, and uploading documents into the Workbench (it analyses public SEC 10-K filings only).
-- **Evaluation:** completed for the S3 MVP with a small sample; see the [final scorecard](S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) and [known limitations](S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md).
+- **Evaluation:** completed for the S3 MVP with a small sample; see the [final scorecard](S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) and [known limitations](S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.md).
 
-For what the product does now, read the [README](../README.md) and [architecture](architecture.md). 以下章節為原始規劃紀錄，不代表目前進度。
+For what the product does now, read the [README](../README.md) and [architecture](architecture.md). The sections below are the original planning records and do not represent current progress.
 
-## V1.1 cross-company robustness (proposed, not started) / 跨公司穩健性（提案，尚未開始）
+## V1.1 cross-company robustness (proposed, not started)
 
 Basis: [V1.1 robustness review](S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md). Code changes to the frozen engine need the Project Developer's approval and a new freeze. Current stage order and acceptance criteria: [V1.1 remediation plan](S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md) (not approved for implementation).
 
@@ -35,14 +35,12 @@ Basis: [V1.1 robustness review](S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-
 
 Deferred: LLM-assisted financial concept mapping.
 
-## Chapter plan / 章節規劃
+## Chapter plan
 
 Each chapter includes multiple English notebooks where needed, collaborative implementation, code review,
-tests and a progress update.
+tests and a progress update. The number of notebooks is adjusted to the level of understanding and risk.
 
-每章依需要拆成多份英文 Notebook，以迭代實作、程式審查及測試推進。Notebook 數量依理解程度及風險調整。
-
-### A. Pre-Agent foundation / Agent 前置基礎（目前）
+### A. Pre-Agent foundation (current when written)
 
 - Finish merging calculation details into the 13-signal screening result; test values, thresholds,
   source provenance, missing data, ambiguous facts, and the agreed Starbucks historical case.
@@ -50,7 +48,7 @@ tests and a progress update.
 - Define Tool input/output, failure modes, selected-data permissions, and evaluation cases.
 - The Project Developer implements and verifies representative cases; AI assists with implementation as explicitly recorded.
 
-### B. Agent architecture and LangGraph / Agent 架構與 LangGraph
+### B. Agent architecture and LangGraph
 
 - Discuss the corporate-credit workflow, user handoffs, business value, accountable ownership,
   suitability of dynamic planning, data access, and risk controls before building.
@@ -101,7 +99,7 @@ Key design challenges:
 
 Initial scope: review and approve a small set of reusable directions. Display their origin and applicability when suggested, and recheck them against the current case. First complete the general-mode investigation and core Guide Mode before implementation.
 
-#### Optional Graphify pilot / Graphify 開發工具試點
+#### Optional Graphify pilot
 
 After the first formal LangGraph workflow runs, try [Graphify](https://github.com/Graphify-Labs/graphify)
 as a local code navigation tool. Scan only `src/` with the LLM backend disabled. Compare it with
@@ -110,16 +108,14 @@ Check navigation accuracy and time before deciding whether to keep it. Use LangG
 tests to verify routing behavior. Treat Graphify as an optional development tool outside Agent
 runtime dependencies. Any token savings being evaluated concern code exploration.
 
-第一段正式 LangGraph 流程可執行後，先限定掃描 `src/` 並停用 LLM 後端。用實際的跨檔查詢與 `rg` 比較，再決定是否保留。
-
-### C. Filing evidence and RAG / 財報證據與檢索
+### C. Filing evidence and RAG
 
 - Discuss business evidence needs, permitted documents, attribution, limitations and cost.
 - Split implementation into document preparation, chunking/metadata, retrieval, citations, insufficient
   or conflicting evidence, prompt injection, and retrieval evaluation as needed.
 - Preserve original source location and distinguish management claims from verified facts.
 
-### D. Evaluation and governance / 評估與治理
+### D. Evaluation and governance
 
 - Compare deterministic calculation, retrieval quality, grounded claims, decision routing, failure
   cases, privacy, latency and cost; include negative cases and material mitigating evidence.
@@ -156,7 +152,7 @@ to each reference group. Review new relevant passages and version the labels.
 Begin with retrieval and the first two leakage checks. Evaluate escalation and Guide
 Mode when their workflows exist. Report sample counts with each result.
 
-### E. UI and deployment / 介面與部署
+### E. UI and deployment
 
 - Explore analyst workflow, usability, business value and traceability before building Streamlit.
 - Split implementation into input/validation, financial results, evidence and review workflows as needed.
@@ -169,9 +165,6 @@ and explicitly delegates suitable tasks to AI; record actual contributions and v
 
 Each milestone should be a small GitHub issue and pull request. The Project Developer writes the core implementation;
 support focuses on examples, questions, review, and debugging.
-
-每個里程碑都拆成小型 GitHub Issue 與 Pull Request。核心實作由專案開發者親自撰寫，協助內容以範例、提問、
-程式審查與除錯為主。
 
 ## M0 - Project foundation (completed)
 
@@ -256,7 +249,7 @@ support focuses on examples, questions, review, and debugging.
   robustness, latency, and cost.
 - Publish a model card/system card style summary and a reproducible demo.
 
-## Suggested next milestone / 建議下一個里程碑
+## Suggested next milestone
 
 Define the primary corporate-credit due-diligence scenario. Start with the user, business trigger,
 decision being supported, required inputs, expected output, and current workflow. Do not propose an
@@ -278,6 +271,6 @@ For the first version, treat the 10-K amounts as previously checked, as requeste
 Detailed automated checks of accounting meaning, period naming, units, filing revisions and comparability are deferred to later development. The first-version assumption concerns source figures and does not establish that the comparison or model-generated interpretation is correct. Evaluate the comparison using saved examples before treating it as reliable.
 
 
-## S3 Backlog｜Q_DEBT_001 R3 條件式補查（deferred）
+## S3 backlog: Q_DEBT_001 R3 conditional follow-up search (deferred)
 
-Python 先計算帳面額與同口徑融資現金流的初步差額。差額達未來確認的重大性門檻時才觸發 RAG 補查匯率、避險、折溢價攤銷、非現金及其他變動。只有明示金額、期間、口徑及來源的項目可交回 Python 重算。證據不足時保留 partial 或 unsupported、尚未調節的金額與理由。未來回歸使用 Coca-Cola FY2025 待調節 USD 1,080M。此項 deferred，不列入本版 MVP 必要驗收。
+Python first calculates the preliminary difference between the carrying amount and financing cash flows on the same basis. Only when the difference reaches a materiality threshold, to be confirmed later, does it trigger a follow-up RAG search for foreign exchange, hedging, discount and premium amortisation, non-cash and other changes. Only items that state an amount, period, basis and source can go back to Python for recalculation. When evidence is insufficient, keep the partial or unsupported status, the unreconciled amount and the reason. Future regression will use the unreconciled USD 1,080M in Coca-Cola FY2025. This item is deferred and is not part of the required acceptance for this MVP version.

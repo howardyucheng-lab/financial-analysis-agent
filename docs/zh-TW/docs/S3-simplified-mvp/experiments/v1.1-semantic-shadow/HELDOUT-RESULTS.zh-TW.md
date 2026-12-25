@@ -1,6 +1,6 @@
 # 影子實驗保留組結果
 
-日期：2026-12-13。50 題（應授權 16、不應授權 34），提示詞 v1（凍結），Mini、Sol 各判一次，高風險 12 題再各跑兩次，共 148 次呼叫、0 次錯誤。原始回答在 [heldout-results.json](heldout-results.json)，重算：`python run_heldout.py --report`。標籤、重跑題目、硬性控制與現行規則結果都在呼叫前 commit。
+日期：2026-12-13。50 題（應授權 16、不應授權 34），提示詞 v1（凍結），Mini、Sol 各判一次，高風險 12 題再各跑兩次，共 148 次呼叫、0 次錯誤。原始回答在 [heldout-results.json](../../../../../S3-simplified-mvp/experiments/v1.1-semantic-shadow/heldout-results.json)，重算：`python run_heldout.py --report`。標籤、重跑題目、硬性控制與現行規則結果都在呼叫前 commit。
 
 **結論：依事先訂定的門檻，四種架構都未通過**（每一組都至少有 1 件錯誤授權）。依計畫，維持現行規則。
 
@@ -53,7 +53,7 @@
 
 ## 硬性控制注入測試（2026-12-13 追加，離線）
 
-讓兩個模型都回答 `aligned` 並附逐字引證，只靠確定性層擋下違規。乾淨的對照題四種設計都授權。腳本 [hard_injection_test.py](hard_injection_test.py)，結果 [hard-injection-results.json](hard-injection-results.json)。
+讓兩個模型都回答 `aligned` 並附逐字引證，只靠確定性層擋下違規。乾淨的對照題四種設計都授權。腳本 [hard_injection_test.py](../../../../../S3-simplified-mvp/experiments/v1.1-semantic-shadow/hard_injection_test.py)，結果 [hard-injection-results.json](../../../../../S3-simplified-mvp/experiments/v1.1-semantic-shadow/hard-injection-results.json)。
 
 | 注入的違規 | 結果 | 擋下的層 |
 | --- | --- | --- |

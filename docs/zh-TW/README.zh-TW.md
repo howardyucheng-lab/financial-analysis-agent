@@ -15,13 +15,13 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.45-FF4B4B)
 ![Azure Container Apps](https://img.shields.io/badge/Azure-Container%20Apps-0078D4)
 
-**[線上 Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [架構](docs/architecture.md) · [評估](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [文件索引](docs/README.md) · [English](README.md)
+**[線上 Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [架構](../architecture.md) · [評估](../S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [文件索引](../README.md) · [English](../../README.md)
 
 > **狀態：** 這是作品集性質的 MVP，不是正式的銀行或法遵系統，也不提供投資建議。線上 Demo 執行的是 V1.0.3（FINAI 品牌）。
 
 <p align="center">
-  <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation 畫面：Mondelez 營業利益的已驗證數字、已授權證據與資訊缺口" width="760">
-  <br><sub>① 篩選規則標記訊號 ② Python 計算數字 ③ 通過授權的說明 ④ 明確列出的缺口 ⑤ 等待分析人員覆核 · <a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/02-investigation-MDLZ-Q_OPI_001-annotated.png">完整頁面</a> · <a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001.png">無標註版</a>（截圖介面為英文）</sub>
+  <img src="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation 畫面：Mondelez 營業利益的已驗證數字、已授權證據與資訊缺口" width="760">
+  <br><sub>① 篩選規則標記訊號 ② Python 計算數字 ③ 通過授權的說明 ④ 明確列出的缺口 ⑤ 等待分析人員覆核 · <a href="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/02-investigation-MDLZ-Q_OPI_001-annotated.png">完整頁面</a> · <a href="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001.png">無標註版</a>（截圖介面為英文）</sub>
 </p>
 
 ## 專案重點
@@ -145,7 +145,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 ### Evidence Decision Trace：一個答案是怎麼得出的
 
 <p align="center">
-  <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/03-trace-MDLZ-Q_OPI_001-annotated.png" alt="MDLZ 營業利益問題的 Evidence Decision Trace" width="760">
+  <img src="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/03-trace-MDLZ-Q_OPI_001-annotated.png" alt="MDLZ 營業利益問題的 Evidence Decision Trace" width="760">
 </p>
 
 每個檢索、模型和 Python 階段都讀自已存的執行紀錄，不會事後生成理由。
@@ -164,9 +164,9 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
     <th width="33%">Reports</th>
   </tr>
   <tr valign="top">
-    <td><a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/01-overview-MDLZ-da2f8ed9-annotated.png"><img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/01-overview-MDLZ-da2f8ed9-annotated.png" alt="Overview 頁面" width="260"></a></td>
-    <td><a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/10-review-center-approved-annotated.png"><img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/10-review-center-approved-annotated.png" alt="Review Center 頁面" width="260"></a></td>
-    <td><a href="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/11-reports-approved-annotated.png"><img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/11-reports-approved-annotated.png" alt="Reports 頁面" width="260"></a></td>
+    <td><a href="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/01-overview-MDLZ-da2f8ed9-annotated.png"><img src="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/01-overview-MDLZ-da2f8ed9-annotated.png" alt="Overview 頁面" width="260"></a></td>
+    <td><a href="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/10-review-center-approved-annotated.png"><img src="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/10-review-center-approved-annotated.png" alt="Review Center 頁面" width="260"></a></td>
+    <td><a href="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/11-reports-approved-annotated.png"><img src="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/11-reports-approved-annotated.png" alt="Reports 頁面" width="260"></a></td>
   </tr>
 </table>
 
@@ -177,7 +177,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 - **Review Center**（ORCL 核准後）：① 逐題決定 ② AI 結果，唯讀 ③ 決定表單，Reject 需填備註 ④ 報告核准關卡 ⑤ 可偵測竄改的稽核紀錄。
 - **Reports**（ORCL 核准後）：① AI 結果 ② 人工核准 ③ 下載 ④ 所有已存的執行紀錄，包括原始 held-out 結果。
 - 外框顏色：**藍**＝確定性處理、**橘**＝檢索或模型、**灰虛線**＝資訊缺口、**綠**＝人工。
-- 2026-12-11 以本機執行的 V1.0.3 和 Cached Demo 拍攝，沒有呼叫模型。外框和標籤是在截圖用的瀏覽器中加上的，不屬於 app。「Analyst A」是測試用的覆核者名稱。無標註版本在[同一資料夾](docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/)。
+- 2026-12-11 以本機執行的 V1.0.3 和 Cached Demo 拍攝，沒有呼叫模型。外框和標籤是在截圖用的瀏覽器中加上的，不屬於 app。「Analyst A」是測試用的覆核者名稱。無標註版本在[同一資料夾](../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/)。
 
 </details>
 
@@ -206,7 +206,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 
 </details>
 
-門檻是 MVP 固定的篩選規則，不是產業基準。公式、問題與對應關係見[訊號與問題對照表](docs/signals-and-questions.md)（英文）。
+門檻是 MVP 固定的篩選規則，不是產業基準。公式、問題與對應關係見[訊號與問題對照表](../signals-and-questions.md)（英文）。
 
 ## 5. 關鍵設計決策
 
@@ -375,7 +375,7 @@ flowchart TB
 
 </details>
 
-元件路徑、版本與設計沿革：[docs/architecture.md](docs/architecture.md)。
+元件路徑、版本與設計沿革：[docs/architecture.md](../architecture.md)。
 
 ## 7. 評估與主要發現
 
@@ -431,7 +431,7 @@ flowchart TB
 - **以只用 Sol 作為主要開發候選。** 它和兩種雙模型設計一樣可靠、比兩者便宜，也最簡單。只用 Mini 更便宜，但可靠度不足。
 - **沒有任何改動上線。** 沒有設計通過全部事先訂定的驗收條件（第一項「零錯誤授權」就未達到），因此正式引擎維持不變。
 
-樣本小、50 題中有 14 題是為實驗撰寫、只有一位標註者，且部分驗收條件未評估。方法、失敗分析與限制見：[決策紀錄](docs/S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.zh-TW.md) · [實驗報告](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/HELDOUT-RESULTS.zh-TW.md) · [混淆矩陣](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/CONFUSION-MATRICES.zh-TW.md)。
+樣本小、50 題中有 14 題是為實驗撰寫、只有一位標註者，且部分驗收條件未評估。方法、失敗分析與限制見：[決策紀錄](docs/S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.zh-TW.md) · [實驗報告](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/HELDOUT-RESULTS.zh-TW.md) · [混淆矩陣](../S3-simplified-mvp/experiments/v1.1-semantic-shadow/CONFUSION-MATRICES.zh-TW.md)。
 
 ### 歷史評估
 
@@ -479,7 +479,7 @@ flowchart TB
 
 </details>
 
-來源：[評分表](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [方法論](docs/S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) · [benchmark.json](docs/S3-simplified-mvp/mvp-v1-deliverables/04-benchmark.json) · [V1.0.2 驗收](deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
+來源：[評分表](../S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [方法論](../S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) · [benchmark.json](../S3-simplified-mvp/mvp-v1-deliverables/04-benchmark.json) · [V1.0.2 驗收](deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
 
 ## 8. 負責任的 AI 與治理
 
@@ -506,7 +506,7 @@ flowchart TB
 
 </details>
 
-更多說明：[docs/governance.md](docs/governance.md)。
+更多說明：[docs/governance.md](../governance.md)。
 
 ## 9. 技術堆疊與雲端部署
 
@@ -524,7 +524,7 @@ flowchart TB
 部署在 Azure Container Apps（Japan East），replica 在 0 到 1 之間縮放。
 
 - **自動化：** 持續整合、Docker 驗收，以及把 image 發布到 GHCR。
-- **人工：** Azure 部署，由操作者執行 [`deploy/azure/`](deploy/azure/) 中的腳本，透過隱藏輸入的提示輸入機密。這不是全自動的 CI/CD。
+- **人工：** Azure 部署，由操作者執行 [`deploy/azure/`](../../deploy/azure/) 中的腳本，透過隱藏輸入的提示輸入機密。這不是全自動的 CI/CD。
 
 <details>
 <summary>部署圖</summary>
@@ -552,7 +552,7 @@ flowchart LR
 
 </details>
 
-部署文件：[Docker](deploy/DOCKER.zh-TW.md) · [Azure 規劃](deploy/azure/AZURE-PLAN.zh-TW.md) · [部署紀錄](docs/README.md#deployment-and-operations)。
+部署文件：[Docker](deploy/DOCKER.zh-TW.md) · [Azure 規劃](deploy/azure/AZURE-PLAN.zh-TW.md) · [部署紀錄](../README.md#deployment-and-operations)。
 
 ## 10. 快速開始
 
@@ -583,7 +583,7 @@ docker build -t finai-workbench .
 docker run -p 8501:8501 -v s3data:/data finai-workbench
 ```
 
-**本機 Live 分析（選用，會產生 OpenAI 費用）：** 把 `.env.example` 複製為 `.env`，設定 `OPENAI_API_KEY` 和 `SEC_USER_AGENT`（SEC 要求的聯絡字串），再啟動 `Start S3 Workbench (Live).cmd`。啟動時還需要本機的存取碼雜湊檔，見 [`app/tools/start_live.ps1`](app/tools/start_live.ps1)。不要把 `.env` commit 進版本庫。
+**本機 Live 分析（選用，會產生 OpenAI 費用）：** 把 `.env.example` 複製為 `.env`，設定 `OPENAI_API_KEY` 和 `SEC_USER_AGENT`（SEC 要求的聯絡字串），再啟動 `Start S3 Workbench (Live).cmd`。啟動時還需要本機的存取碼雜湊檔，見 [`app/tools/start_live.ps1`](../../app/tools/start_live.ps1)。不要把 `.env` commit 進版本庫。
 
 ## 11. 限制與路線圖
 
@@ -606,18 +606,18 @@ docker run -p 8501:8501 -v s3data:/data finai-workbench
 - **人工補充證據：** 覆核者補上引擎漏掉的段落，以相同的檢查驗證。
 - **可重複使用的調查方向：** 經核准的方向在新案例中提出，並依新的申報文件重新驗證。
 
-詳見：[Guide Mode 需求](docs/requirements.md) · [路線圖](docs/roadmap.md) · [已知限制](docs/S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md) · [Bad case 紀錄](docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)
+詳見：[Guide Mode 需求](../requirements.md) · [路線圖](../roadmap.md) · [已知限制](../S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md) · [Bad case 紀錄](docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)
 
 ## 文件
 
 | 主題 | 連結 |
 | --- | --- |
-| 完整文件索引 | [docs/README.md](docs/README.md) |
-| 架構與元件路徑 | [docs/architecture.md](docs/architecture.md) |
-| 篩選訊號與調查問題 | [docs/signals-and-questions.md](docs/signals-and-questions.md) |
-| 評估評分表與方法論 | [評分表](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [方法論](docs/S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) |
-| 治理 | [docs/governance.md](docs/governance.md) |
-| 開發日誌 | [docs/ai-assisted-development-log.md](docs/ai-assisted-development-log.md) |
+| 完整文件索引 | [docs/README.md](../README.md) |
+| 架構與元件路徑 | [docs/architecture.md](../architecture.md) |
+| 篩選訊號與調查問題 | [docs/signals-and-questions.md](../signals-and-questions.md) |
+| 評估評分表與方法論 | [評分表](../S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [方法論](../S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) |
+| 治理 | [docs/governance.md](../governance.md) |
+| 開發日誌 | [docs/ai-assisted-development-log.md](../ai-assisted-development-log.md) |
 
 大部分詳細紀錄以繁體中文撰寫。
 

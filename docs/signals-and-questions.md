@@ -75,4 +75,4 @@ Fifteen questions can be selected automatically. For most of them, **R1** is the
 
 - [README §4–5](../README.md#4-core-capabilities): how screening fits into the full workflow.
 - [Investigation directions (historical, Chinese)](investigation-directions.zh-TW.md): an earlier per-signal knowledge base with older question IDs.
-- [Bad cases](S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md): known screening issues, for example interest expense concept mapping (BC-64).
+- [Bad cases](S3-simplified-mvp/bad-cases/bad-cases.md): known screening issues, for example interest expense concept mapping (BC-64).

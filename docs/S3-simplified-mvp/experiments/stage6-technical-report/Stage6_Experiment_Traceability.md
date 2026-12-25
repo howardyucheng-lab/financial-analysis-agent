@@ -25,7 +25,7 @@
 | AAPL／WMT INV | AAPL t0025-r009、WMT t0052-r008 | A15 比較期間序列化缺漏，見 Claim Audit 更正 |
 | WMT OPM | t0050-r007、t0050-r011；p0371、p0382、p0426 | 數值推導與口徑，見 closeout.before／after |
 
-[既有 Bad Cases](../../bad-cases/bad-cases.zh-TW.md) · [AI 開發紀錄](../../../ai-assisted-development-log.md) · [題庫](../../question-bank-s3-draft.json)
+[既有 Bad Cases](../../../zh-TW/docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md) · [AI 開發紀錄](../../../ai-assisted-development-log.md) · [題庫](../../question-bank-s3-draft.json)
 
 Stage 7 續驗：[Microsoft 修正回歸](../stage7-parser-statements/result.json) · [Costco Holdout 結果](../stage7-costco-holdout/result.json) · [重跑說明](../stage7-costco-holdout/README.zh-TW.md)。歷史 Microsoft 5/6、0/6 保留在原 Holdout。
 

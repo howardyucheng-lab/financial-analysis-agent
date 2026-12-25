@@ -5,8 +5,9 @@
 The baseline is confirmed from SEC Company Facts, and the first manual evidence review of the 2025
 Form 10-K is complete. Source locations still need conversion into a machine-readable evidence fixture.
 
-本文件是 Agent MVP 的第一份標準測試案例，用來驗證資料匯入、財務計算、候選訊號、追加分析、
-優先調查事項、證據檢索與人工覆核流程。
+This document is the first standard test case for the Agent MVP. It is used to verify data import,
+financial calculations, candidate signals, follow-up analysis, investigation priorities, evidence
+retrieval and the human review process.
 
 ## Case definition
 
@@ -17,7 +18,7 @@ Form 10-K is complete. Source locations still need conversion into a machine-rea
 | SEC CIK | 0000829224 |
 | Market | United States |
 | Period | Fiscal 2023–2025 |
-| Review objective | Earnings quality / 盈餘品質 |
+| Review objective | Earnings quality |
 | Structured source | SEC Company Facts |
 | Evidence source | Starbucks 2025 Form 10-K |
 

@@ -110,4 +110,4 @@ E 對 B：E 少了 3 個 B 有的正例，其中 MSI 營收的 Direct p0294 在 
 
 ## 8. 相關 Bad Case
 
-本輪標註發現的 MSI「Item 7:」解析問題，已登記為 BC-76（見 [Bad Case 紀錄](../../bad-cases/bad-cases.zh-TW.md)）。離線重放顯示，它會讓 MSI 的營業現金流 Direct 證據 p0412 無法通過公司層級章節的授權。
+本輪標註發現的 MSI「Item 7:」解析問題，已登記為 BC-76（見 [Bad Case 紀錄](../../../zh-TW/docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)）。離線重放顯示，它會讓 MSI 的營業現金流 Direct 證據 p0412 無法通過公司層級章節的授權。

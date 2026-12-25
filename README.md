@@ -15,7 +15,7 @@ By combining rule-based financial analysis, retrieval-augmented generation (RAG)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.45-FF4B4B)
 ![Azure Container Apps](https://img.shields.io/badge/Azure-Container%20Apps-0078D4)
 
-**[Live Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [Architecture](docs/architecture.md) · [Evaluation](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [Documentation](docs/README.md) · [繁體中文](README.zh-TW.md)
+**[Live Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [Architecture](docs/architecture.md) · [Evaluation](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) · [Documentation](docs/README.md) · [繁體中文](docs/zh-TW/README.zh-TW.md)
 
 > **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs release V1.0.3 (FINAI branding).
 
@@ -431,7 +431,7 @@ Break-even: Mini → Sol saves money only if the escalation rate is below 1 − 
 - **Sol only is the primary development candidate.** It was as reliable as either two-model design, cost less than both and is the simplest of the three. Mini only was cheaper but not reliable enough.
 - **Nothing was shipped.** No design passed all predefined acceptance criteria (the first one, zero false authorisations, already failed), so the production engine is unchanged.
 
-The sample is small, 14 of the 50 cases were written for the experiment, there was one labeller, and some criteria were not evaluated. Method, failure analysis and limitations: [decision records](docs/S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.zh-TW.md) · [experiment report](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/HELDOUT-RESULTS.zh-TW.md) · [confusion matrices](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/CONFUSION-MATRICES.zh-TW.md) (detailed records are in Traditional Chinese).
+The sample is small, 14 of the 50 cases were written for the experiment, there was one labeller, and some criteria were not evaluated. Method, failure analysis and limitations: [decision records](docs/S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.md) · [experiment report](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/HELDOUT-RESULTS.md) · [confusion matrices](docs/S3-simplified-mvp/experiments/v1.1-semantic-shadow/CONFUSION-MATRICES.md) (detailed records are in Traditional Chinese).
 
 ### Historical evaluation
 
@@ -479,7 +479,7 @@ These show that the software behaves as specified. They are **not** evidence of 
 
 </details>
 
-Sources: [Scorecard](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [Methodology](docs/S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) · [benchmark.json](docs/S3-simplified-mvp/mvp-v1-deliverables/04-benchmark.json) · [V1.0.2 acceptance](deploy/azure/V1.0.2-ACCEPTANCE.zh-TW.md)
+Sources: [Scorecard](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) · [Methodology](docs/S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.md) · [benchmark.json](docs/S3-simplified-mvp/mvp-v1-deliverables/04-benchmark.json) · [V1.0.2 acceptance](deploy/azure/V1.0.2-ACCEPTANCE.md)
 
 ## 8. Responsible AI & Governance
 
@@ -552,7 +552,7 @@ The container runs as a non-root user and health probes use Streamlit's health e
 
 </details>
 
-Deployment documentation: [Docker](deploy/DOCKER.zh-TW.md) · [Azure plan](deploy/azure/AZURE-PLAN.zh-TW.md) · [Deployment records](docs/README.md#deployment-and-operations).
+Deployment documentation: [Docker](deploy/DOCKER.md) · [Azure plan](deploy/azure/AZURE-PLAN.md) · [Deployment records](docs/README.md#deployment-and-operations).
 
 ## 10. Getting Started
 
@@ -606,7 +606,7 @@ docker run -p 8501:8501 -v s3data:/data finai-workbench
 - **Human-supplied evidence:** a reviewer adds a passage the engine missed, to be validated by the same checks.
 - **Reusable investigation directions:** approved directions are suggested in new cases and rechecked against the new filing.
 
-Details: [Guide Mode requirements](docs/requirements.md) · [Roadmap](docs/roadmap.md) · [Known limitations](docs/S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.zh-TW.md) · [Bad-case log](docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)
+Details: [Guide Mode requirements](docs/requirements.md) · [Roadmap](docs/roadmap.md) · [Known limitations](docs/S3-simplified-mvp/mvp-v1-deliverables/07-KNOWN-LIMITATIONS.md) · [Bad-case log](docs/S3-simplified-mvp/bad-cases/bad-cases.md)
 
 ## Documentation
 
@@ -615,7 +615,7 @@ Details: [Guide Mode requirements](docs/requirements.md) · [Roadmap](docs/roadm
 | Full documentation index | [docs/README.md](docs/README.md) |
 | Architecture and component paths | [docs/architecture.md](docs/architecture.md) |
 | Screening signals and investigation questions | [docs/signals-and-questions.md](docs/signals-and-questions.md) |
-| Evaluation scorecard and methodology | [Scorecard](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [Methodology](docs/S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.zh-TW.md) |
+| Evaluation scorecard and methodology | [Scorecard](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) · [Methodology](docs/S3-simplified-mvp/mvp-v1-deliverables/05-METHODOLOGY.md) |
 | Governance | [docs/governance.md](docs/governance.md) |
 | Development log | [docs/ai-assisted-development-log.md](docs/ai-assisted-development-log.md) |
 

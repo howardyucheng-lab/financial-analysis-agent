@@ -1,6 +1,6 @@
-# Architecture / 系統架構
+# Architecture
 
-## Current architecture: FINAI V1.0.3 / 目前架構
+## Current architecture: FINAI V1.0.3
 
 This section describes the system in this repository (app V1.0.3). The Azure deployment runs V1.0.3 (deployed 2026-12-14). The sections after this one are earlier design notes, kept as history.
 
@@ -19,9 +19,9 @@ Frozen boundaries:
 - The engine is frozen at tree fingerprint `382dd147`, and the Workbench at app freeze `1b6e45d81e1d` (V1.0.3). CI checks both. The deployed image (`1b897c9497ec`) is built from that state; the previous V1.0.2 was app freeze `f025897932ec`.
 - The Workbench reads engine outputs and starts Live runs through `app/s3_ui/live_entry.py`. It does not change calculations or authorization decisions.
 
-Runtime data lives under `S3_VAR_DIR` (`/data` on Azure Files): run artifacts, `reviews.sqlite`, `budget.sqlite`, and the hash-chained audit log. Diagrams: [README §5 and §9](../README.md#5-system-architecture).
+Runtime data lives under `S3_VAR_DIR` (`/data` on Azure Files): run artifacts, `reviews.sqlite`, `budget.sqlite`, and the hash-chained audit log. Diagrams: [README §6 and §9](../README.md#6-system-architecture).
 
-## Historical design notes / 早期設計紀錄
+## Historical design notes
 
 ### Implementation collaboration (early stage)
 
@@ -29,14 +29,12 @@ The Project Developer participates in actual architecture and core implementatio
 
 The proposed `agent/state.py`, `nodes.py`, `graph.py` and later `prompts.py` are candidates to discuss before creation, not completed modules. The older architecture outline below is historical context and must be reconciled with the agreed Agent workflow during implementation.
 
-## Design goal / 設計目標
+## Design goal
 
 Keep deterministic financial work separate from probabilistic language generation. The system can
 later replace storage, model, orchestration, or UI components without rewriting the financial rules.
 
-將可重現的財務計算與機率性的文字生成分開。未來更換儲存、模型、流程框架或 UI 時，不必重寫財務規則。
-
-## Logical components / 邏輯元件
+## Logical components
 
 ```text
 [Input file]
@@ -62,7 +60,7 @@ Later infrastructure adapters may persist facts and evidence in SQL, use a vecto
 run the workflow with LangGraph, call a configured model, and deploy to Azure. They are adapters,
 not places for financial rules.
 
-## Module boundaries / 模組界線
+## Module boundaries
 
 - `domain`: stable data types and business meaning; no framework imports.
 - `tools`: small analysis contracts and, later, deterministic implementations.
@@ -73,7 +71,7 @@ not places for financial rules.
 - future `interfaces`: Streamlit or API presentation.
 - future `infrastructure`: SQL, model providers, Azure, and telemetry adapters.
 
-## Data flow and trust boundaries / 資料流與信任邊界
+## Data flow and trust boundaries
 
 1. Treat user files and retrieved text as untrusted input.
 2. Validate schema, type, period, unit, currency, and duplicate identifiers before analysis.
@@ -83,13 +81,13 @@ not places for financial rules.
 6. Generated text may summarize structured results but cannot alter calculated values.
 7. A human reviews material outputs before they are relied upon or shared.
 
-## Initial interface decision / 初始介面決策
+## Initial interface decision
 
 `AnalysisTool` is a Python protocol with one `run(request)` method. This small seam lets us begin
 with plain Python, create a fake in tests, and later wrap a SQL-backed calculator or LangGraph node
 without coupling the domain to either technology.
 
-## Planned data model / 預計資料模型
+## Planned data model
 
 A future canonical fact should include at least:
 
@@ -102,11 +100,11 @@ A future canonical fact should include at least:
 
 The exact SQL schema is intentionally deferred until the first supported input is chosen and explored.
 
-## Architecture decision log / 架構決策紀錄
+## Architecture decision log
 
 | Decision | Reason | Revisit when |
 |---|---|---|
-| V1.1 (2026-12-13): model routing must be justified by measured reliability, escalation rate, cost and latency against a single-model baseline ([ADR-V11-001](S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.zh-TW.md)) | The tested Mini→Sol cascade escalated 39/50 and cost about 16% more than Sol alone at list rates, with identical authorisation results | Escalation rate, prices, models or workload change materially |
+| V1.1 (2026-12-13): model routing must be justified by measured reliability, escalation rate, cost and latency against a single-model baseline ([ADR-V11-001](S3-simplified-mvp/V1.1-ARCHITECTURE-DECISIONS.md)) | The tested Mini→Sol cascade escalated 39/50 and cost about 16% more than Sol alone at list rates, with identical authorisation results | Escalation rate, prices, models or workload change materially |
 | Python 3.11+ package with `src` layout | Clear imports and familiar portfolio structure | Deployment runtime requires another version |
 | No runtime dependency yet | Avoid choosing frameworks before a requirement needs them | First ingestion milestone begins |
 | Protocol for analysis tools | Easy testing and low coupling | Multiple tool capabilities need discovery/registration |
@@ -114,9 +112,9 @@ The exact SQL schema is intentionally deferred until the first supported input i
 
 
 
-## S3 MVP 實際執行入口
+## S3 MVP execution entry point
 
-Stage 6C 新增 `scripts/run_s3_mvp.py`。流程依序為 SEC 10-K 與 Company Facts、已驗證財務列與 Python 計算、Vector Top 15、Mini 評估與 B2 條件式 Sol 覆核、引用驗證與 Requirement Registry、受限證據上的最終回答。已驗證數值、原因及資訊缺口分開保存。舊版 S3 腳本可用於回退。詳細介面、輸入與限制見 [S3 MVP HANDOFF](S3-simplified-mvp/experiments/stage6c-mvp-live/HANDOFF.md)。
+Stage 6C added `scripts/run_s3_mvp.py`. The flow runs in this order: SEC 10-K and Company Facts, verified financial rows and Python calculations, vector top 15, Mini assessment with conditional B2 review by Sol, citation validation and the Requirement Registry, and a final answer limited to the authorized evidence. Verified values, causes and information gaps are stored separately. Earlier S3 scripts remain available for rollback. For the detailed interface, inputs and limitations, see the [S3 MVP handoff](S3-simplified-mvp/experiments/stage6c-mvp-live/HANDOFF.md)。
 
 
 ## S3 signal-driven report

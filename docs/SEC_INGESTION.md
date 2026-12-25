@@ -1,11 +1,12 @@
-# SEC data ingestion / SEC 資料匯入
+# SEC data ingestion
 
 The first data adapter retrieves annual US-GAAP facts from SEC Company Facts. It resolves
 the ticker through the SEC company list, keeps filing provenance, and raises an error
 when a required fact is absent or ambiguous. It does not calculate financial ratios.
 
-第一版以 SEC 官方資料取得年度財務數字。執行時需提供描述性的 `User-Agent`，並保留
-來源申報編號與日期。年度損益／現金流數字須涵蓋約一年；資產負債數字則是期末餘額。
+A descriptive `User-Agent` must be supplied at run time. The source accession number and filing date
+are kept. Annual income statement and cash flow figures must cover about one year; balance sheet
+figures are period-end balances.
 
 Example for the confirmed Starbucks evaluation case:
 
