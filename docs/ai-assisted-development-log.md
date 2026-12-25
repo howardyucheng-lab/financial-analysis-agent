@@ -2456,3 +2456,11 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Deviation found before the paid run: 16 of the 18 saved inputs are git-ignored and had no commit time, so the planned "latest commit" selection became path order for them. The frozen list was used as is and both models received identical inputs.
 - Expected vs actual: expected a decision on the main model; actual matches. Limits: 3 companies in part 1, only 2 answered questions, imperfect blinding, no independent reviewer.
 - No engine, parser, prompt or authorization change, no deployment, no push. Status: complete offline experiment; adoption awaits the developer's decision.
+
+### AI-392: Parser section-structure investigation plan (2026-12-25)
+
+- Developer agreed to use Luna as the main model for later experiments (production stays on Mini) and asked for a parser improvement plan only.
+- Plan: `experiments/v1.2-parser-investigation/PLAN.zh-TW.md`. Three structural parser candidates (repeated page headers, Item punctuation, headings sharing a node with a table) and one paired authorization candidate (ancestor headings), added one at a time so parser and authorization effects stay separable.
+- Nine locally saved filings are sealed for one-time validation. They were used in the V1.1 semantic test but not to study heading structure. The nine final held-out companies are not read.
+- Predictions and acceptance rules are written before any code. BC-78 (DVN) is out of scope because the filing's format gives no hierarchy.
+- No code written, no paid API call, no engine or parser change. Status: approved by the developer on 2026-12-26 (zero-cost investigation, local commits only).
