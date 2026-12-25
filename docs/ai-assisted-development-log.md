@@ -2445,3 +2445,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - After pull request 1 was merged, `main` was merged locally into `deploy/docker-v1.0`. The only conflict was this log; all entries from both sides were kept. Links between V1.2 records and documents moved to `docs/zh-TW/` were updated.
 - The English bad-case index now also lists BC-76 to BC-80 (55 cases), matching the Chinese log on this branch.
 - Documentation only; no code, prompt, engine or experiment data was changed. Status: complete locally; not pushed.
+
+### AI-391: Luna + Sol end-to-end validation executed (2026-12-25)
+
+- Developer approved the recommended option (estimate USD 0.57, cap USD 0.70). 147 paid calls, USD 0.584, no failed call. Files are in `experiments/v1.2-luna-replacement/e2e/` (`RESULTS.zh-TW.md`).
+- Free preflight first: 18/18 final-answer inputs identical, and the saved Retrieval F arm was reproduced for 21/21 questions.
+- Part 1 (21 questions x 2 runs per model): both models had 0 wrong authorizations and 2 grounded answers per run. Sol was needed for 7 and 7 questions with Luna, 8 and 9 with Mini. Cost for both runs USD 0.219 vs 0.475. Changing the model did not increase the number of answered questions; every authorization rejection was `unconfirmed_financial_scope`.
+- Part 2 (18 identical inputs x 3 runs per model): 0 structured-output, citation or number errors for both. Blinded review by Claude: unsupported statements 0 (Luna) vs 4 (Mini); Luna added a correct limitation sentence inside the claim in 26 of 54 answers.
+- Verdict under the frozen rules: not inferior. Luna is recommended as the main-model candidate for the parser investigation. Same verdict with label revision rev1.
+- Deviation found before the paid run: 16 of the 18 saved inputs are git-ignored and had no commit time, so the planned "latest commit" selection became path order for them. The frozen list was used as is and both models received identical inputs.
+- Expected vs actual: expected a decision on the main model; actual matches. Limits: 3 companies in part 1, only 2 answered questions, imperfect blinding, no independent reviewer.
+- No engine, parser, prompt or authorization change, no deployment, no push. Status: complete offline experiment; adoption awaits the developer's decision.
