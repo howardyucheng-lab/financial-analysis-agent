@@ -2473,4 +2473,5 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Whole-MD&A injection found that the Item punctuation fix alone would authorize subsidiary-only text in a combined filing (ED). The authorization candidate gained safeguards before the freeze.
 - The annotation outline tool was corrected once after the sealed filings were opened (it missed `<b>` headings); the candidate and scoring code did not change after the freeze.
 - Expected vs actual: expected the candidate to improve unseen companies; it did not. Decision under the frozen rules: do not adopt now. Proposed next: format-based heading levels (P4), validated with the paired authorization rule on newly selected companies.
+- Correction after the first commit: one borderline passage (WST p0217, company R&D cost that relates entirely to one segment) is newly authorized in the injection test. It was seen before the freeze but neither handled nor reported; the results now disclose it.
 - Status: investigation complete; next step awaits the developer's decision.
