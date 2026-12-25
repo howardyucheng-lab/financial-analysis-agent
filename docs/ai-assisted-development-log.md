@@ -2422,6 +2422,13 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
 - Status: frozen; awaiting developer choice of option and cap.
 
+### AI-388: Label revision rev1 for DVN and RTX net-income questions (2026-12-19)
+
+- Developer reviewed four passages and approved two label changes: DVN Q_NET_001 p0296 Partial -> background (per-BOE G&A only, no amount or stated effect on net earnings); RTX Q_NET_001 p0303 not positive -> Partial (consolidated Other income change with amounts and causes, consistent with labelled p0308 and p0311). DVN p0287 kept Partial; RTX p0398 kept not positive.
+- Saved as `experiments/v1.2-retrieval-granularity/fresh2/labels.fresh2.rev1.json` with base SHA and change reasons; the frozen `labels.fresh2.frozen.json` is unchanged, so earlier results remain reproducible.
+- Expected vs actual: expected a new revision file only; actual matches. Results already reported (paired experiment, PoC) still use the frozen labels; any rescoring with rev1 must be reported alongside the original scores.
+- No paid API calls, no engine/parser/prompt changes, no deployment, no push.
+
 ### AI-389: English versions of the public-facing documents (2026-12-25)
 
 - Developer asked for AGENTS.md, CLAUDE.md and the other important public documents in English, with the Chinese kept in a Chinese folder, and approved a branch from `main` with a pull request. Documentation only; no code, prompt, engine or experiment data was changed. AI-367 to AI-388 belong to V1.2 work that is not on `main` yet.
