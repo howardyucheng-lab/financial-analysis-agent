@@ -77,3 +77,15 @@ All cases below are recorded as open and not implemented.
 | BC-73 | Receivables are reported under `ReceivablesNetCurrent` (RCL, CF, GIS, RTX) |
 | BC-74 | Long-term debt and lease liabilities are presented together (RCL, GIS, RTX) |
 | BC-75 | A segment statement under a company-level section is authorized as a company-wide cause (SHW) |
+
+## V1.2 experiments (2026-12-14 to 2026-12-16)
+
+All cases below are recorded as open. BC-78 is noted as a limitation of the filing format itself.
+
+| Case | Problem |
+| --- | --- |
+| BC-76 | The MSI MD&A starts with "Item 7:" (with a colon) and is not recognised as Item 7, so section paths are wrong |
+| BC-77 | The company name repeated at the top of each CF page is treated as a section heading and overrides the real consolidated heading |
+| BC-78 | The level of DVN MD&A subsections cannot be determined from formatting; cause subsections appear at the same level as "Results of Operations" |
+| BC-79 | RTX liquidity and cash flow passages are placed under SEGMENT REVIEW |
+| BC-80 | The current rule authorizes a lead-in sentence that states no cause as causal evidence (RTX p0317, same type as H32 in V1.1) |

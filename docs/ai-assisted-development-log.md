@@ -2432,3 +2432,9 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Check: for the nine translations, numbers, inline code and table row counts match the originals (one difference, "第 1 次" written as "first"). The move added no broken relative links; 110 links that were already broken were not changed. Translation wording was not independently reviewed.
 - Known limitation: rerunning `build.py` would write the old bad-case link into the Chinese known-limitations record.
 - Expected vs actual: met. Status: submitted for developer review.
+
+### AI-390: Bring the English documents into the V1.2 branch (2026-12-25)
+
+- After pull request 1 was merged, `main` was merged locally into `deploy/docker-v1.0`. The only conflict was this log; all entries from both sides were kept. Links between V1.2 records and documents moved to `docs/zh-TW/` were updated.
+- The English bad-case index now also lists BC-76 to BC-80 (55 cases), matching the Chinese log on this branch.
+- Documentation only; no code, prompt, engine or experiment data was changed. Status: complete locally; not pushed.
