@@ -2508,3 +2508,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - `InterestExpenseNonoperating` stays in review because BC-39 requires accounting approval. TKO stays refused (BC-68).
 - Checks: 55 related engine tests passed; app freeze `1b6e45d81e1d` unchanged.
 - Status: offline validation complete; not integrated. Independent validation on new filings is still needed. Numerical anchoring remains not adopted. Committed locally with this entry; not pushed.
+
+### AI-397: Layer 3 presentation design and offline sample report (2026-12-26)
+
+- The developer approved committing Layer 1 locally (`369eed1`, not pushed), then writing the Layer 3 design and offline samples. No paid API call; no change to the engine, prompts, retrieval, parser or authorization rules; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-presentation-layer/`: design, sample page for CF, DVN, RTX and SHW, the classification into four categories (fact, calculation, explanation, gap), a line-by-line split of printed totals, checks and fault injection.
+- Expected: saved results can be sorted without a model call and no explanation is gained or lost. Actual: as expected. Of 23 saved questions, 19 show a verified number (11 in the current report); all 8 extra come from the Layer 1 fallback, which is not integrated. Supported explanations stay at 2 questions.
+- Found: 12 of 47 items in the current "verified facts" section are calculated percentages, and the current "authorized explanations" show model paraphrases instead of the filing text.
+- The split requires an exact sum in every printed year and a single solution. Over the 34 comparable Layer 1 filings, 150 of 160 totals could be split; the other 10 are refused.
+- Fault injection failed at first: in 52 of 502 cases the split fell back to a coarser subtotal without telling the reader (the amounts were correct). After the fix: 0 wrong amounts, 52 labelled. Tests and fixes used the same data, so this is not independent validation.
+- Checks: all sample checks passed; app freeze unchanged.
+- Status: design and samples await the developer's review; nothing is integrated. Committed locally with this entry; not pushed.
