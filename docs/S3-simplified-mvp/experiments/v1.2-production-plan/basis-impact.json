@@ -1,0 +1,110 @@
+{
+ "filings_using_fallback": {
+  "BALL": [
+   "unknown",
+   "unknown"
+  ],
+  "CAT": [
+   "unknown",
+   "unknown"
+  ],
+  "CF-2025": [
+   "unknown",
+   "unknown"
+  ],
+  "DVN-2025": [
+   "unknown",
+   "nci_present"
+  ],
+  "HRL": [
+   "unknown",
+   "nci_present"
+  ],
+  "KO-2025": [
+   "nci_present",
+   "nci_present"
+  ],
+  "NFLX": [
+   "unknown",
+   "unknown"
+  ],
+  "RCL-2025": [
+   "nci_present",
+   "nci_present"
+  ],
+  "RTX-2025": [
+   "nci_present",
+   "nci_present"
+  ],
+  "SHW-2025": [
+   "unknown",
+   "unknown"
+  ],
+  "TJX": [
+   "unknown",
+   "unknown"
+  ]
+ },
+ "transitions": {
+  "unknown -> nci_present": {
+   "cases": 75,
+   "outcome_changed": 0,
+   "to": [],
+   "examples": []
+  },
+  "unknown -> no_nci": {
+   "cases": 75,
+   "outcome_changed": 18,
+   "to": [
+    "Sol review -> authorized",
+    "rejected -> authorized"
+   ],
+   "examples": [
+    "Consolidated net income increased.",
+    "Consolidated net income increased."
+   ]
+  },
+  "nci_present -> unknown": {
+   "cases": 75,
+   "outcome_changed": 0,
+   "to": [],
+   "examples": []
+  },
+  "nci_present -> no_nci": {
+   "cases": 75,
+   "outcome_changed": 18,
+   "to": [
+    "Sol review -> authorized",
+    "rejected -> authorized"
+   ],
+   "examples": [
+    "Consolidated net income increased.",
+    "Consolidated net income increased."
+   ]
+  },
+  "no_nci -> unknown": {
+   "cases": 75,
+   "outcome_changed": 18,
+   "to": [
+    "authorized -> Sol review",
+    "authorized -> rejected"
+   ],
+   "examples": [
+    "Consolidated net income increased.",
+    "Consolidated net income increased."
+   ]
+  },
+  "no_nci -> nci_present": {
+   "cases": 75,
+   "outcome_changed": 18,
+   "to": [
+    "authorized -> Sol review",
+    "authorized -> rejected"
+   ],
+   "examples": [
+    "Consolidated net income increased.",
+    "Consolidated net income increased."
+   ]
+  }
+ }
+}

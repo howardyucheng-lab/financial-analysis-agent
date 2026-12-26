@@ -2519,3 +2519,12 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Fault injection failed at first: in 52 of 502 cases the split fell back to a coarser subtotal without telling the reader (the amounts were correct). After the fix: 0 wrong amounts, 52 labelled. Tests and fixes used the same data, so this is not independent validation.
 - Checks: all sample checks passed; app freeze unchanged.
 - Status: design and samples await the developer's review; nothing is integrated. Committed locally with this entry; not pushed.
+
+### AI-398: Production implementation plan for Layer 1 and Layer 3 (2026-12-26)
+
+- The developer approved committing the Layer 3 design locally (`9981202`, not pushed) and asked for an implementation plan only. No production code changed, no paid API call, no download, deployment or push; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-production-plan/`: the plan (scope, file-level changes, switches that default to off, regression tests, acceptance criteria, independent validation, rollback, attribution, three decisions with recommendations) and two offline measurements.
+- Approach A keeps `verified_rows.py` unchanged: the fallback is connected around `company_validation`, where every statement lookup happens. The four-category report is a new file; the saved `investigation-report.json` stays as it is, so existing reviews remain valid.
+- Expected: Layer 1 does not affect question selection or explanations. Actual: automatic selection changes from 64 to 65 questions over 20 filings (DVN +1), and the net income basis check could authorize more passages, but only when a statement proves there is no noncontrolling interest; none of the 11 filings that use the fallback does. The Layer 3 design's "no extra cost" is therefore not fully accurate for Layer 1 and is corrected in the plan.
+- A first version of the basis measurement matched no saved passage; it was replaced by an exhaustive check of the engine's own rule instead of being reported as "no effect". A draft that named V1.0.2 as the deployed version was corrected to V1.0.3.
+- Status: the developer agreed to all three recommendations and approved implementing phase 1 (Layer 1) on a new local branch, with the switch off by default. Committed locally with this entry; not pushed.
