@@ -2496,3 +2496,15 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Faults: 0 wrong authorizations in 1,474 (validation) and 7,859 (development) cases. Replay: 211/211 reproduced, 0 existing authorizations changed; CF p0379 is still vetoed by the accounting-basis check.
 - Found after unsealing: the population missed three JNJ "worldwide sales" passages; counting them gives 4/14 (29%), below the 30% criterion. AAPL was effectively untested.
 - Status: safe on this small sample but coverage too low. Not adopted, and no paid answer test. Not committed.
+
+### AI-396: Layer 1 financial statement reader, offline fallback validation (2026-12-26)
+
+- The developer approved committing AI-394 and AI-395 locally (`c1536a0`, not pushed; AI-395 still says "Not committed") and a zero-cost validation of an alternative statement reader as a fallback. No paid API call; no change to the engine, prompts, retrieval or parser; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-statement-reader/`: plan, engine baseline (the engine's own functions, network disabled), fallback reader, combination rule, hand-copied answers for CF, DVN and SHW (hashed before the reader existed), comparison, fault injection, engine replay, results.
+- Expected: the income statements of CF, DVN and SHW are found, no engine value changes, MSFT is not found by the fallback. Actual: as expected. 377/377 engine-verified values unchanged, 355/355 shared values equal, 0 real conflicts; 2,130 simulated disagreements were all flagged with no value selected.
+- Recovered values: 23 in filings with saved Company Facts (CF 8, RTX 6, DVN 4, SHW 4, MSI 1), all equal to Company Facts. The 160 fallback-only values in HTML-only filings are not counted as recovered, because the engine lacked its Company Facts input there.
+- Fault injection failed at first (76 suspected leaks in 9,296; six real defects). After fixes and an extended test of every printed line: 0 in 34,016. Tests and fixes used the same filings, so this is a development result.
+- Replay with the fallback only locating the table: 27 of 38 outputs identical, no value lost, 20 new values verified by the engine's own checks, 14 R1 statuses changed from Unresolved to Pass.
+- `InterestExpenseNonoperating` stays in review because BC-39 requires accounting approval. TKO stays refused (BC-68).
+- Checks: 55 related engine tests passed; app freeze `1b6e45d81e1d` unchanged.
+- Status: offline validation complete; not integrated. Independent validation on new filings is still needed. Numerical anchoring remains not adopted. Committed locally with this entry; not pushed.
