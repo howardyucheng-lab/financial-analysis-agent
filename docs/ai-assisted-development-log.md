@@ -2475,3 +2475,24 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Expected vs actual: expected the candidate to improve unseen companies; it did not. Decision under the frozen rules: do not adopt now. Proposed next: format-based heading levels (P4), validated with the paired authorization rule on newly selected companies.
 - Correction after the first commit: one borderline passage (WST p0217, company R&D cost that relates entirely to one segment) is newly authorized in the injection test. It was seen before the freeze but neither handled nor reported; the results now disclose it.
 - Status: investigation complete; next step awaits the developer's decision.
+
+### AI-394: Architectural feasibility of financial scope authorization (2026-12-26)
+
+- The developer asked, before any P4 work, whether complete heading reconstruction is the best way to improve evidence authorization. Zero-cost study in `experiments/v1.2-scope-feasibility/FINDINGS.zh-TW.md`.
+- Heading paths: 531 of 703 annotated passages have a wrong path, but correcting it leaves the authorization unchanged for 421. On 126 saved question records, perfect paths recover nothing beyond P1.
+- P1 alone: 65 tests pass, no authorization lost, and only CF changes in the 29-filing injection. New side effect found: running headers that Retrieval F excludes today would re-enter the candidate pool in DVN (37) and RCL (35).
+- Number anchor (diagnostic only): amounts in the sentence that names the metric equal the company's undimensioned iXBRL change, or its current and prior values. It raises questions with authorized evidence from 2 to 5-6 of 21 in replay, was right on scope for all 66 matched passages and accepted 0 of 42 negative controls. The conditions were tuned on these filings, so this is not independent validation.
+- Sol already returns a usable scope label but gave none for 8 of the 16 company-level cases; model agreement alone remains insufficient.
+- Recommendation: pause P4, use a hybrid design, and next freeze and validate the number anchor on six locally stored filings not used here.
+- Expected vs actual: the parser was expected to be the main bottleneck; narrow heading lists and keyword vetoes matter more. No paid API call, download, engine, parser or prompt change, deployment or push. Status: findings submitted; uncommitted pending approval.
+
+### AI-395: Numerical anchoring, frozen offline validation (2026-12-26)
+
+- Scope: offline steps 1-3 only. No paid API call; no change to the engine, prompts, retrieval or parser; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-number-anchor/`: frozen plan and rule, replay adapter, fault injection, real-coincidence test, independently selected population, labels, evaluation, results.
+- Consolidated amounts must come from a primary statement titled as consolidated; the absence of iXBRL dimensions is not accepted as proof. Two strengths are reported separately: LEVELS (current and prior) and CHANGE (change only).
+- Rule, predictions and criteria were hashed before AAPL, CAT, COST, INTC, JNJ and WMT were opened. They are rule-specific validation data, not unseen filings. Labels were hashed before the rule ran.
+- Expected: no scope error, 35-50% of company-level causal passages, at least 4 of 6 filings. Actual: 0 scope errors in 4 accepted passages (3 LEVELS, 1 CHANGE); 4/12 (33%); only 1 of 6 filings (CAT). Criterion G5 failed.
+- Faults: 0 wrong authorizations in 1,474 (validation) and 7,859 (development) cases. Replay: 211/211 reproduced, 0 existing authorizations changed; CF p0379 is still vetoed by the accounting-basis check.
+- Found after unsealing: the population missed three JNJ "worldwide sales" passages; counting them gives 4/14 (29%), below the 30% criterion. AAPL was effectively untested.
+- Status: safe on this small sample but coverage too low. Not adopted, and no paid answer test. Not committed.
