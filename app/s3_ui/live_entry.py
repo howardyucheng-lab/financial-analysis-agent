@@ -2,13 +2,13 @@
 
 Started by live_runner.py as its own process (never imported by the Streamlit app):
 
-  python app/s3_ui/live_entry.py --ledger L --limit-usd 0.20 --stage S one-click TICKER --output O
+  python app/s3_ui/live_entry.py --ledger L --limit-usd 0.27 --stage S one-click TICKER --output O
 
 The engine already has a pre-dispatch spending gate, scripts/s3_acceptance_budget.py (part of the
 frozen runtime, used unchanged): before each OpenAI request it reserves a conservative worst-case
 cost in a SQLite ledger and refuses the request when committed + reserved would pass the limit.
 Its command line fixes that limit at USD 1.00 and re-invokes itself for the graph child. This
-wrapper reuses the same Ledger and gated_send but passes the Workbench limit (USD 0.20 per run),
+wrapper reuses the same Ledger and gated_send but passes the Workbench limit (default USD 0.27),
 and routes the graph child through this file so the child gets the same limit and ledger.
 
 Exit codes: the engine's own code, or BUDGET_STOP_EXIT (75) when the gate refused a request.

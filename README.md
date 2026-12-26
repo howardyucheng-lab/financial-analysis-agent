@@ -500,7 +500,7 @@ Prompt-injection resistance against hostile filing text has not been adversarial
 <summary>Implementation details</summary>
 
 - **Access:** a shared password stored as a salted PBKDF2 hash in Azure Container Apps secrets.
-- **Spending limits:** USD 0.20 per run, USD 1 per day, USD 5 per month; one run at a time; duplicate-request window; timeout; monthly Azure budget alert. Costs are internal ledger estimates, not the provider's bill.
+- **Spending limits:** USD 0.27 per run by default (USD 0.50 on the public demo), USD 1 per day, USD 5 per month; one run at a time; duplicate-request window; timeout; monthly Azure budget alert. Costs are internal ledger estimates, not the provider's bill.
 - **Audit trail:** append-only JSONL with a SHA-256 hash chain and an anchor in SQLite. Edits, insertions and truncation are detected on verification; someone with write access to both files could rebuild a consistent chain. Operator names stay server-side.
 - **Storage:** an Azure Files share mounted at `/data`, locally redundant in one region, with no separate backup.
 

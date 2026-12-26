@@ -26,5 +26,7 @@ $port = if ($env:S3_PORT) { $env:S3_PORT } else { "8501" }
 
 Write-Host ""
 Write-Host "S3 Workbench (Live Analysis on): http://localhost:$port"
-Write-Host "Per run USD 0.20, per day USD 1.00. Close this window to stop the Workbench."
+$perRun = if ($env:S3_LIVE_PER_RUN_USD) { $env:S3_LIVE_PER_RUN_USD } else { "0.27" }
+$perDay = if ($env:S3_LIVE_DAILY_USD) { $env:S3_LIVE_DAILY_USD } else { "1.00" }
+Write-Host "Per run USD $perRun, per day USD $perDay. Close this window to stop the Workbench."
 & "$root\.venv-app\Scripts\python.exe" -m streamlit run app/streamlit_app.py --server.port $port --server.headless false

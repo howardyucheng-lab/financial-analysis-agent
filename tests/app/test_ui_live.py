@@ -515,3 +515,12 @@ def test_zero_question_review_in_the_page(tmp_path, mock_env):
     next(b for b in at.button if b.label == "Submit report decision").click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert rv.NO_QUESTION_LABEL in " ".join(m.value for m in at.markdown)
+
+
+def test_the_default_per_run_limit_fits_the_saved_runs_and_can_be_overridden(monkeypatch):
+    monkeypatch.delenv("S3_LIVE_PER_RUN_USD", raising=False)
+    assert lr.LiveConfig().per_run_usd == lr.LiveConfig.from_env().per_run_usd == 0.27
+    monkeypatch.setenv("S3_LIVE_PER_RUN_USD", "0.50")  # the value of the public demo
+    assert lr.LiveConfig.from_env().per_run_usd == 0.50
+    start = (lr.ROOT / "app/tools/start_live.ps1").read_text(encoding="utf-8-sig")
+    assert 'else { "0.27" }' in start  # the start script shows the limit that is in force
