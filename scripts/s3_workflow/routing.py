@@ -14,7 +14,8 @@ def needs_sol(ctx):
         return False
     flags = ctx.rec["routing"]
     # B1: a Python-detected semantic risk (F1/F3) also needs Sol; an existing Sol route is reused, not duplicated.
-    return flags["T2"] or flags["T3"] or bool(ctx.rec.get("semantic_risk"))
+    # BC-83: so does a passage that only the first review supports (recorded only with S3_SECOND_REVIEW=on).
+    return flags["T2"] or flags["T3"] or bool(ctx.rec.get("semantic_risk")) or bool(ctx.rec.get("second_review"))
 
 
 def needs_final(ctx):

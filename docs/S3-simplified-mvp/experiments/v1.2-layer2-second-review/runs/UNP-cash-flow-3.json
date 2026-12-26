@@ -1,0 +1,42 @@
+{
+ "case": "UNP-cash-flow",
+ "replicate": 3,
+ "answer": {
+  "target_basis": "operating_cash_flow",
+  "status": "partial",
+  "claims": [
+   {
+    "index": 2,
+    "basis": "operating_cash_flow",
+    "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "Management explicitly identifies the drivers of the 2025 year-over-year decrease but does not identify an offset in this passage."
+   },
+   {
+    "index": 1,
+    "basis": "operating_cash_flow",
+    "quote": "Cash provided by operating activities was positively impacted by $0.3 billion due to the enactment of H.R.1 and the reinstatement of 100% bonus depreciation.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "The passage identifies a positive impact on 2025 operating cash flow but does not explicitly tie it to the change from 2024."
+   }
+  ],
+  "reason": "Management explains why operating cash flow fell from 2024 to 2025. It separately reports a $0.3 billion benefit to 2025 operating cash flow without explicitly identifying it as an offset to the year-over-year decline."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2255,
+  "output_tokens": 331,
+  "total_tokens": 2586,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 2252,
+   "cache_creation": 0
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 36
+  }
+ }
+}

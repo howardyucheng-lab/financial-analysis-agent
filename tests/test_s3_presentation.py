@@ -511,3 +511,31 @@ def test_every_shown_sum_adds_up_or_says_why(saved_runs):
             assert (shown == P.shown_value(c["total"])) == (c["rounding"] is None)
             disclosed += c["rounding"] is not None
     assert disclosed
+
+
+# ---- a review that failed (BC-86) ------------------------------------------------------------------------------
+
+def failed(record):
+    record.pop("sol"), record.pop("scope_authorization")
+    record["evaluation_error"] = "TimeoutError: stub"
+
+
+def nothing_authorized(report):
+    report["questions"][0]["authorized_explanations"] = []
+    report["questions"][0]["evidence_cards"] = []
+
+
+def test_a_review_that_failed_is_not_reported_as_a_search_without_a_result(tmp_path):
+    q = show(tmp_path / "run", record=failed, report=nothing_authorized)
+    assert q["cause"] == "not_examined" and q["explanations"] == []
+    reasons = {g["id"]: g["reason"] for g in q["gaps"] if g["kind"] == "passage"}
+    assert reasons == {"p1": "unfinished"}
+    text = json.dumps(q["gaps"]) + json.dumps(q["summary"])
+    assert "did not finish" in text and "None was confirmed" not in text and "did not pass the later checks" not in text
+
+
+def test_a_review_that_finished_still_reports_the_search(tmp_path):
+    def none_found(record):
+        record["sol"]["parsed"]["claims"], record["scope_authorization"] = [], []
+    q = show(tmp_path / "run", record=none_found, report=nothing_authorized)
+    assert q["cause"] == "not_identified" and "None was confirmed" in json.dumps(q["gaps"])

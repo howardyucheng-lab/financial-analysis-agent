@@ -321,7 +321,7 @@ def test_review_package_is_complete_and_matches_the_freeze():
     assert ai == (svc.run.folder / "composer/investigation-report.json").read_bytes()
     freeze = json.loads(
         (
-            run_store.APP.parent / "docs/S3-simplified-mvp/experiments/v1.2-layer3-integration/"
+            run_store.APP.parent / "docs/S3-simplified-mvp/experiments/v1.2-layer2-integration/"
             "freeze.json"
         ).read_text(encoding="utf-8")
     )

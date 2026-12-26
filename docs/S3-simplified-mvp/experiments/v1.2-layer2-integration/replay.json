@@ -1,0 +1,776 @@
+{
+ "SBUX": {
+  "saved_run": "demo-sbux/live-SBUX",
+  "number_of_questions": 11,
+  "off": {
+   "records_equal_to_the_saved_run": 11,
+   "calls_mini_sol_final": [
+    9,
+    4,
+    5
+   ]
+  },
+  "on": {
+   "questions_that_changed": [
+    [
+     "Q_OCF_001",
+     "Q_REV_001"
+    ],
+    [
+     "Q_OCF_001",
+     "Q_REV_001"
+    ],
+    [
+     "Q_OCF_001",
+     "Q_REV_001"
+    ]
+   ],
+   "expected": [
+    "Q_OCF_001",
+    "Q_REV_001"
+   ],
+   "calls_mini_sol_final": [
+    [
+     9,
+     6,
+     4
+    ],
+    [
+     9,
+     6,
+     4
+    ],
+    [
+     9,
+     6,
+     4
+    ]
+   ],
+   "second_review_recorded": [
+    {
+     "Q_OCF_001": [
+      "p0327"
+     ],
+     "Q_REV_001": [
+      "p0272"
+     ]
+    },
+    {
+     "Q_OCF_001": [
+      "p0327"
+     ],
+     "Q_REV_001": [
+      "p0272"
+     ]
+    },
+    {
+     "Q_OCF_001": [
+      "p0327"
+     ],
+     "Q_REV_001": [
+      "p0272"
+     ]
+    }
+   ],
+   "stand_in_final_answers": [
+    [
+     "Q_OCF_001"
+    ],
+    [
+     "Q_OCF_001"
+    ],
+    [
+     "Q_OCF_001"
+    ]
+   ],
+   "errors": [
+    {},
+    {},
+    {}
+   ],
+   "authorized_without_a_second_review": [
+    [],
+    [],
+    []
+   ]
+  },
+  "questions": {
+   "Q_OCF_001": {
+    "off": {
+     "authorized": {
+      "p0327": "direct"
+     },
+     "report": {
+      "cause": "unconfirmed",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0327",
+        "cause_open"
+       ]
+      ]
+     }
+    },
+    "on": [
+     {
+      "authorized": {
+       "p0327": "direct"
+      },
+      "report": {
+       "cause": "explained",
+       "supported_block": [
+        [
+         "p0327",
+         "supported"
+        ]
+       ],
+       "waiting_block": []
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {
+       "p0327": "direct"
+      },
+      "report": {
+       "cause": "explained",
+       "supported_block": [
+        [
+         "p0327",
+         "supported"
+        ]
+       ],
+       "waiting_block": []
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {
+       "p0327": "direct"
+      },
+      "report": {
+       "cause": "explained",
+       "supported_block": [
+        [
+         "p0327",
+         "supported"
+        ]
+       ],
+       "waiting_block": []
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     }
+    ],
+    "second_model_does_not_answer": {
+     "authorized": {},
+     "error": "TimeoutError: stub: the second model does not answer",
+     "report": {
+      "cause": "not_examined",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0327",
+        "unfinished"
+       ]
+      ]
+     }
+    }
+   },
+   "Q_REV_001": {
+    "off": {
+     "authorized": {
+      "p0272": "direct"
+     },
+     "report": {
+      "cause": "unconfirmed",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0272",
+        "cause_open"
+       ]
+      ]
+     }
+    },
+    "on": [
+     {
+      "authorized": {},
+      "report": {
+       "cause": "not_identified",
+       "supported_block": [],
+       "waiting_block": [
+        [
+         "p0272",
+         "no_reason"
+        ]
+       ]
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {},
+      "report": {
+       "cause": "not_identified",
+       "supported_block": [],
+       "waiting_block": [
+        [
+         "p0272",
+         "no_reason"
+        ]
+       ]
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {},
+      "report": {
+       "cause": "not_identified",
+       "supported_block": [],
+       "waiting_block": [
+        [
+         "p0272",
+         "no_reason"
+        ]
+       ]
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "question_result"
+      ]
+     }
+    ],
+    "second_model_does_not_answer": {
+     "authorized": {},
+     "error": "TimeoutError: stub: the second model does not answer",
+     "report": {
+      "cause": "not_examined",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0272",
+        "unfinished"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "second_model_does_not_answer": {
+   "every_question_saved": true,
+   "exit_code": 1,
+   "report_written": true,
+   "other_questions_changed": []
+  },
+  "cli_records_equal_to_the_graph": true
+ },
+ "MDLZ": {
+  "saved_run": "bc62-mdlz-e2e-attempt2/live-MDLZ",
+  "number_of_questions": 7,
+  "off": {
+   "records_equal_to_the_saved_run": 7,
+   "calls_mini_sol_final": [
+    5,
+    2,
+    3
+   ]
+  },
+  "on": {
+   "questions_that_changed": [
+    [
+     "Q_REV_001"
+    ],
+    [
+     "Q_REV_001"
+    ],
+    [
+     "Q_REV_001"
+    ]
+   ],
+   "expected": [
+    "Q_REV_001"
+   ],
+   "calls_mini_sol_final": [
+    [
+     5,
+     3,
+     3
+    ],
+    [
+     5,
+     3,
+     3
+    ],
+    [
+     5,
+     3,
+     3
+    ]
+   ],
+   "second_review_recorded": [
+    {
+     "Q_REV_001": [
+      "p0338",
+      "p0343"
+     ]
+    },
+    {
+     "Q_REV_001": [
+      "p0338",
+      "p0343"
+     ]
+    },
+    {
+     "Q_REV_001": [
+      "p0338",
+      "p0343"
+     ]
+    }
+   ],
+   "stand_in_final_answers": [
+    [
+     "Q_REV_001"
+    ],
+    [
+     "Q_REV_001"
+    ],
+    [
+     "Q_REV_001"
+    ]
+   ],
+   "errors": [
+    {},
+    {},
+    {}
+   ],
+   "authorized_without_a_second_review": [
+    [],
+    [],
+    []
+   ]
+  },
+  "questions": {
+   "Q_REV_001": {
+    "off": {
+     "authorized": {
+      "p0338": "direct",
+      "p0343": "direct"
+     },
+     "report": {
+      "cause": "unconfirmed",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0338",
+        "cause_open"
+       ],
+       [
+        "p0343",
+        "cause_open"
+       ]
+      ]
+     }
+    },
+    "on": [
+     {
+      "authorized": {
+       "p0338": "direct"
+      },
+      "report": {
+       "cause": "explained",
+       "supported_block": [
+        [
+         "p0338",
+         "supported"
+        ]
+       ],
+       "waiting_block": [
+        [
+         "p0343",
+         "not_passed"
+        ]
+       ]
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {
+       "p0338": "direct"
+      },
+      "report": {
+       "cause": "explained",
+       "supported_block": [
+        [
+         "p0338",
+         "supported"
+        ]
+       ],
+       "waiting_block": [
+        [
+         "p0343",
+         "not_passed"
+        ]
+       ]
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {
+       "p0338": "direct"
+      },
+      "report": {
+       "cause": "explained",
+       "supported_block": [
+        [
+         "p0338",
+         "supported"
+        ]
+       ],
+       "waiting_block": [
+        [
+         "p0343",
+         "not_passed"
+        ]
+       ]
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     }
+    ],
+    "second_model_does_not_answer": {
+     "authorized": {},
+     "error": "TimeoutError: stub: the second model does not answer",
+     "report": {
+      "cause": "not_examined",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0338",
+        "unfinished"
+       ],
+       [
+        "p0343",
+        "unfinished"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "second_model_does_not_answer": {
+   "every_question_saved": true,
+   "exit_code": 1,
+   "report_written": true,
+   "other_questions_changed": []
+  }
+ },
+ "UNP": {
+  "saved_run": "final-e2e/live-UNP",
+  "number_of_questions": 5,
+  "off": {
+   "records_equal_to_the_saved_run": 4,
+   "calls_mini_sol_final": [
+    2,
+    1,
+    1
+   ]
+  },
+  "on": {
+   "questions_that_changed": [
+    [
+     "Q_OCF_001"
+    ],
+    [
+     "Q_OCF_001"
+    ],
+    [
+     "Q_OCF_001"
+    ]
+   ],
+   "expected": [
+    "Q_OCF_001"
+   ],
+   "calls_mini_sol_final": [
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     2,
+     1
+    ]
+   ],
+   "second_review_recorded": [
+    {
+     "Q_OCF_001": [
+      "p0265"
+     ]
+    },
+    {
+     "Q_OCF_001": [
+      "p0265"
+     ]
+    },
+    {
+     "Q_OCF_001": [
+      "p0265"
+     ]
+    }
+   ],
+   "stand_in_final_answers": [
+    [
+     "Q_OCF_001"
+    ],
+    [
+     "Q_OCF_001"
+    ],
+    [
+     "Q_OCF_001"
+    ]
+   ],
+   "errors": [
+    {},
+    {},
+    {}
+   ],
+   "authorized_without_a_second_review": [
+    [],
+    [],
+    []
+   ]
+  },
+  "questions": {
+   "Q_OCF_001": {
+    "off": {
+     "authorized": {
+      "p0265": "direct"
+     },
+     "report": {
+      "cause": "unconfirmed",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0265",
+        "cause_open"
+       ]
+      ]
+     }
+    },
+    "on": [
+     {
+      "authorized": {
+       "p0265": "partial"
+      },
+      "report": {
+       "cause": "partly_explained",
+       "supported_block": [
+        [
+         "p0265",
+         "partial"
+        ]
+       ],
+       "waiting_block": []
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {
+       "p0265": "partial"
+      },
+      "report": {
+       "cause": "partly_explained",
+       "supported_block": [
+        [
+         "p0265",
+         "partial"
+        ]
+       ],
+       "waiting_block": []
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     },
+     {
+      "authorized": {
+       "p0265": "partial"
+      },
+      "report": {
+       "cause": "partly_explained",
+       "supported_block": [
+        [
+         "p0265",
+         "partial"
+        ]
+       ],
+       "waiting_block": []
+      },
+      "nodes": [
+       "r1",
+       "retrieval",
+       "review_setup",
+       "mini",
+       "sol",
+       "authorization",
+       "r2_registry",
+       "registry_finalize",
+       "final_answer_gate",
+       "final_answer",
+       "question_result"
+      ]
+     }
+    ],
+    "second_model_does_not_answer": {
+     "authorized": {},
+     "error": "TimeoutError: stub: the second model does not answer",
+     "report": {
+      "cause": "not_examined",
+      "supported_block": [],
+      "waiting_block": [
+       [
+        "p0265",
+        "unfinished"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "second_model_does_not_answer": {
+   "every_question_saved": true,
+   "exit_code": 1,
+   "report_written": true,
+   "other_questions_changed": []
+  },
+  "cli_records_equal_to_the_graph": true
+ }
+}

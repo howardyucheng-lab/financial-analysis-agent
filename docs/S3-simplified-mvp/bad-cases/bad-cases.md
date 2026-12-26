@@ -91,6 +91,7 @@ Cases below are open unless noted. BC-78 is noted as a limitation of the filing 
 | BC-80 | The current rule authorizes a lead-in sentence that states no cause as causal evidence (RTX p0317, same type as H32 in V1.1) |
 | BC-81 | When SEC Company Facts has no value, "Verified" only means that the same table was read consistently, not that the right table was chosen (existing engine behaviour, found with damaged filings) |
 | BC-82 | The four-category report reused saved authorizations without repeating rules added later (Verizon net income, BC-61). Presentation defect; fixed on the local branch, developer review pending |
-| BC-83 | A sentence that only states the change is authorized as a reason when only the first model reviewed it (SBUX and MDLZ revenue). Layer 2 defect, open; the four-category report no longer shows it as supported |
+| BC-83 | A sentence that only states the change is authorized as a reason when only the first model reviewed it (SBUX and MDLZ revenue). Layer 2 defect; a second review before use is implemented behind S3_SECOND_REVIEW (off by default), independent validation pending |
 | BC-84 | A passage that explains a related measure is shown under this question (SBUX operating margin, RTX interest expense, net). Fixed in the four-category report; the second model's judgement varies between runs, open |
 | BC-85 | "See block 4" pointed to an empty block. Presentation defect; fixed on the local branch |
+| BC-86 | When a review failed, the four-category report said that the passages were checked and nothing was found. Presentation defect; fixed on the local branch |

@@ -37,7 +37,8 @@ NOT_RECORDED = "Not recorded"
 REGISTRY_ONLY = {"Q_CA_001", "Q_CL_001"}  # scripts/s3_workflow/routing.py review_route
 
 # Engine rule text (scripts/s3_components/routing_rules.py flags, scripts/run_s3_mvp.py
-# semantic_risk and needs_sol). T1 is recorded but is not a routing condition.
+# semantic_risk, awaiting_second_review and needs_sol). T1 is recorded but is not a routing
+# condition.
 ROUTING_FLAGS = {
     "T1": ("Inventory question whose proposed sources use only conflicting inventory bases", False),
     "T2": ("A proposed source uses a basis known to conflict with the question's metric", True),
@@ -47,6 +48,7 @@ SEMANTIC_RISK = {
     "F3_metric": "Python could not resolve which financial metric the passage explains",
     "F1_basis": "Python could not resolve the passage's net income basis",
 }
+SECOND_REVIEW = "Only the first review supports the passage; it must be confirmed before it is used"
 # scripts/s3_scope.py authorization_role: reasons a passage keeps its role.
 PASS_REASONS = {
     "explicit_consolidated": (
@@ -181,7 +183,9 @@ def _model(block: dict) -> str:
 
 def _escalated(rec: dict) -> bool:
     flags = rec.get("routing") or {}
-    return bool(flags.get("T2") or flags.get("T3") or rec.get("semantic_risk"))
+    return bool(
+        flags.get("T2") or flags.get("T3") or rec.get("semantic_risk") or rec.get("second_review")
+    )
 
 
 ROUTE_NOTE = {
@@ -383,11 +387,16 @@ def _routing(rec: dict, route: str) -> Stage:
         f"{r.get('trigger')}: {SEMANTIC_RISK.get(r.get('trigger'), NOT_RECORDED)} ({r.get('id')})"
         for r in risks
     ]
+    waiting = (rec.get("second_review") or {}).get("passages") or []  # S3_SECOND_REVIEW=on only
+    if waiting:
+        reasons.append(f"Second review: {SECOND_REVIEW} ({', '.join(waiting)})")
     details = [
         (k, ("raised" if flags.get(k) else "not raised") + f" — {ROUTING_FLAGS[k][0]}")
         for k in ("T1", "T2", "T3")
     ]
     details.append(("Semantic risk (F1/F3)", f"{len(risks)} passages" if risks else "None"))
+    if waiting:
+        details.append(("Second review required", f"{len(waiting)} passages"))
     return _stage(
         "routing",
         execution="executed",

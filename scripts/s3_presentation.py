@@ -84,6 +84,7 @@ PASSAGE_GAPS = {  # reason: (label, meaning, next step), most useful first
     "not_rechecked": ("Could not be checked again", "The saved record is not enough to apply the current checks to this passage.", "Run the question again, or read the passage in the filing."),
     "scope": ("Scope not confirmed", "This passage may relate to the question, but the system could not confirm whether it is about the whole company or one part of it.", "Read the surrounding text and confirm what the passage covers."),
     "pending": ("Waiting for review", "This passage is waiting for a person to confirm it.", "Read the passage and decide."),
+    "unfinished": ("Check not finished", "The first review selected this passage, but a later step failed, so it was never checked. It cannot be used to explain the change in {subject}.", "Run the question again."),
     "not_passed": ("Did not pass the checks", "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in {subject}.", "Read the passage and check its subject, period and completeness."),
     "no_reason": ("No reason in this passage", "A model judged that this passage is about {subject} but does not give a reason for the change. That judgement is not verified.", "Background only. Low priority."),
     "other_subject": ("About something else", "A model judged that this passage is about a different subject. That judgement is not verified.", "Background only. Low priority."),
@@ -628,7 +629,7 @@ def passages(run, question, record, subject, similar, on_page):
                 accepted(source["id"], [source.get("text")])
     for item in ((record.get("mini") or {}).get("parsed") or {}).get("links") or []:
         other = item.get("source_basis") in {"operating_cash_flow_movement", "inventory_policy"} and qid == "Q_INV_001"
-        put(at(item.get("evidence_index")), "background" if item.get("role") == "context" else "other_subject" if other else "not_passed", [item.get("source_quote")], item.get("source_basis"))
+        put(at(item.get("evidence_index")), "background" if item.get("role") == "context" else "other_subject" if other else "unfinished" if record.get("evaluation_error") else "not_passed", [item.get("source_quote")], item.get("source_basis"))
     for card in question["evidence_cards"]:                 # whatever the current report shows also has a place here
         put(card["id"] or f"unidentified:{card['spans'][:1]}", {"Authorized": "not_passed", "Context Only": "background"}.get(card["state"], "not_passed"), card["spans"])
     decided = {r.get("id") for r in scope}
@@ -678,7 +679,7 @@ def cause_status(question, record, subject, explanations, passages_out, gaps):
     second = next(((r.get("llm_evaluation") or {}).get("status") for r in question["requirements"] if r.get("requirement_id") == "R2"), None)
     if not subject:
         return "not_applicable"
-    if not record or record.get("candidates") is None:
+    if not record or record.get("candidates") is None or record.get("evaluation_error"):     # a review that failed is not a search without a result
         gaps.append(gap("cause", "not_examined", "Not examined", "The search for a reason did not run or did not finish for this question, so it is unknown whether the filing gives one.", "Run the question again if needed."))
         return "not_examined"
     if explanations:

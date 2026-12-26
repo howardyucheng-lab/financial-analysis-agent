@@ -1,6 +1,7 @@
 """Run the Stage 6C S3 MVP on a fresh SEC filing; the existing S3 scripts remain rollback entry points."""
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -51,6 +52,7 @@ from s3_components.final_rules import RULES as FINAL_RULES
 FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+FINAL_RULES
 MINI="gpt-5.4-mini-2026-03-17"
 SOL="gpt-6.2-sol"
+SECOND_REVIEW="S3_SECOND_REVIEW"
 EMBED="text-embedding-3-small"
 
 def dump(path,data):
@@ -439,6 +441,20 @@ def question_mini(ctx):
     ctx.status=status
     ctx.reason=reason
     ctx.links=links
+    waiting=awaiting_second_review(ctx)  # BC-83: also routes the question to Sol
+    if waiting:
+        rec["second_review"]={"trigger":"first_review_only","passages":waiting}
+
+
+def awaiting_second_review(ctx):
+    """BC-83: passages the rules below would authorize on Mini's word alone. Mini's role means relevance, not that a reason is
+    stated, so with S3_SECOND_REVIEW=on (default off) Sol reviews them first. What the rules reject anyway is not sent to Sol."""
+    flags=ctx.rec["routing"]
+    if os.getenv(SECOND_REVIEW,"").strip().lower()!="on" or flags["T2"] or flags["T3"] or ctx.rec.get("semantic_risk"):
+        return []  # off, or Sol reviews this question anyway
+    trial=SimpleNamespace(**{**vars(ctx),"rec":{},"causes":{}})  # question_authorization itself, on a copy; nothing is kept
+    question_authorization(trial)
+    return list(trial.causes)
 
 
 def semantic_risk(ctx,links):

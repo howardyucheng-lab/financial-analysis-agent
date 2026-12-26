@@ -2572,3 +2572,33 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Tests: 697, of which 54 are new. The first full run had one failure, caused by my own change to build the demo data in parallel. After the fix all app and report tests (310) were run again and passed; the other 387 were not repeated because their code did not change. Putting each old behaviour back makes 7, 9, 4 and 3 tests fail.
 - The runtime is now `75c5a225` (76 files) and the app `10ef637a4ab7` (186 files). They replace `9b006963` and `cae6ea39108f` in AI-400, which were never committed.
 - Status: not committed; both switches stay off by default. The classic report still shows the old decisions. Development data only; no independent validation.
+
+### AI-402: Small paid check of the second review for restated changes (2026-12-26)
+
+- The developer approved 18 calls to the second model (Sol) on saved development passages, cap USD 0.30, without changing production code. Question: does it separate "how much changed" from "why it changed" (BC-83)?
+- Added `docs/S3-simplified-mvp/experiments/v1.2-layer2-second-review/`: plan, labels, criteria and input hashes frozen before the first call; a runner with a worst-case reservation before each call; the engine's own model, prompt, schema and authorization rules.
+- Correction to the proposal: one Sol call reviews a whole question, so the six passages belong to only five questions. The sixth input is a second saved run of the MDLZ revenue question.
+- Expected: most real reasons kept and most restated changes refused. Actual: 0 of 9 change-only decisions authorized, 15 of 15 real reasons authorized, the same result in all three repeats of every passage, no additional passage authorized, no failed call.
+- Cost: USD 0.157 at the official standard price (USD 0.178 at the stricter rate used for the cap), computed from tokens, not a bill. Mean 6 seconds per call.
+- Limits: five questions of development data; the "reason" and "change only" labels are mine, written before the calls, and await the developer. Not tested: passages about a related measure (BC-84) and sentences that only point to other text.
+- Status: supports option A (send every passage the first model accepts to the second model). Not implemented; needs separate approval. The phase 2 changes and B10 are unaffected. Nothing committed.
+
+### AI-403: Second review before an explanation is used, off by default (2026-12-26)
+
+- The developer approved implementing the Layer 2 condition on the local branch with a switch that is off by default, tested with saved data. No paid API call, download, commit, push or deployment; the nine final held-out companies were not accessed.
+- With `S3_SECOND_REVIEW=on`, a passage that the current rules would authorize on the first model's word alone sends the question to the existing second review (BC-83). `scripts/run_s3_mvp.py` tries the engine's own authorization on a copy; `scripts/s3_workflow/routing.py` reads the result. Models, prompts, schemas and authorization rules are unchanged.
+- Narrower than the proposal: passages that the rules reject anyway are not sent. Over the 49 saved runs this means 24 additional calls instead of 42.
+- Expected: nothing changes when off; when on, only questions whose passage lacked a second review change. Actual: as expected. Full workflow replays of SBUX, MDLZ and UNP with the 18 paid answers change 2, 1 and 1 questions in all three repeats; the other 19 records are identical and no explanation is used without a second review. Over 49 saved runs, 60 questions have such a passage: 35 were already routed, 25 are sent by the new condition, none is missed.
+- First version corrected before acceptance: it also wrote the new field for questions that were reviewed anyway.
+- Defect found and fixed: when a review failed, the four-category report said the passages were checked and nothing was found (BC-86).
+- Cost: at most two more calls in a saved run. The Live spending gate reserves the worst case; at USD 0.20 per run, 12 of 33 saved runs would already need more, 15 with the switch on (highest USD 0.262). The limit was not changed; it is the developer's decision.
+- Tests: 719 passed, 22 of them new; the 697 earlier tests have the same results. An intermediate run had one timeout in the browser download test while other heavy checks were running; it passed three times alone and in the final full run. The phase 2 acceptance scripts were repeated: 0 classification errors, 0 wrong items in 5,380 faults, 44 questions without a problem in the browser. The four B10 sample reports are byte-identical.
+- Limits: development data only. The final answer after a changed evidence set was replaced by the saved one, so its wording is untested. Passages about a related measure (BC-84) are not improved.
+- The runtime is now `4b4bd462` (76 files, record in `v1.2-layer2-integration/`) and the app `18966c11c339`; the phase 2 record `75c5a225` is unchanged.
+- Status: implemented on the local branch, off by default, not committed. B10 is still pending.
+
+### AI-404: B10 accepted; phase 2 and Layer 2 committed separately (2026-12-26)
+
+- The developer read the revised sample reports and accepted B10, and approved two local commits without a push.
+- First commit: the four-category report (runtime `75c5a225`, app `10ef637a4ab7`). Second commit: the paid check of the second review and its implementation (runtime `4b4bd462`, app `18966c11c339`). The content of each commit was exported and checked on its own before committing.
+- Both switches stay off by default. Not pushed, merged or deployed. Open decision: the Live spending limit per run (AI-403).
