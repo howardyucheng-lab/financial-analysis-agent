@@ -45,6 +45,7 @@ from s3_components import numeric_assembly as adapter
 from s3_components import routing_rules as router
 from s3_components import evaluator_schema as span
 from s3_components import semantic_review as semantic
+from s3_components import statement_fallback
 from s3_components.final_rules import RULES as FINAL_RULES
 
 FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+FINAL_RULES
@@ -741,6 +742,7 @@ def company_acquisition(ctx):
     ctx.out=out
 
 
+@statement_fallback.applied(structured)  # Layer 1, off unless S3_STATEMENT_FALLBACK=on
 def company_validation(ctx):
     args=ctx.args
     out=ctx.out

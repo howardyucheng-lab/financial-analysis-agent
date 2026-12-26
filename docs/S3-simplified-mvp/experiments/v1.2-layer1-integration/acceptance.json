@@ -1,0 +1,203 @@
+{
+ "filings": 38,
+ "A1_off_identical_to_engine": 38,
+ "A1_different": [],
+ "A2_html_only": {
+  "filings": 15,
+  "identical_to_engine": 15,
+  "identical_to_replay_without_the_company_facts_check": 15
+ },
+ "A2_with_company_facts": {
+  "filings": 23,
+  "identical_to_replay": 23
+ },
+ "A2_on_identical_to_replay": 33,
+ "A2_different": [
+  "CAT",
+  "BALL",
+  "HRL",
+  "TJX",
+  "NFLX"
+ ],
+ "A2_same_fallback_use": false,
+ "A2_unchanged_filings": 32,
+ "A2_fallback_used": {
+  "DVN-2025": {
+   "income": [
+    [],
+    37
+   ]
+  },
+  "CF-2025": {
+   "income": [
+    [],
+    31
+   ]
+  },
+  "KO-2025": {
+   "income": [
+    [
+     24,
+     47
+    ],
+    24
+   ],
+   "balance": [
+    [
+     26,
+     48
+    ],
+    26
+   ]
+  },
+  "RTX-2025": {
+   "balance": [
+    [
+     58,
+     108
+    ],
+    58
+   ]
+  },
+  "SHW-2025": {
+   "income": [
+    [],
+    25
+   ]
+  },
+  "RCL-2025": {
+   "balance": [
+    [
+     43,
+     56
+    ],
+    43
+   ]
+  }
+ },
+ "A2_new_fact_values": {
+  "DVN-2025": [
+   "net_income|2024-12-31",
+   "net_income|2025-12-31",
+   "revenue|2024-12-31",
+   "revenue|2025-12-31"
+  ],
+  "CF-2025": [
+   "interest_expense|2024-12-31",
+   "interest_expense|2025-12-31",
+   "operating_income|2024-12-31",
+   "operating_income|2025-12-31",
+   "revenue|2024-12-31",
+   "revenue|2025-12-31"
+  ],
+  "RTX-2025": [
+   "current_assets|2024-12-31",
+   "current_assets|2025-12-31",
+   "current_liabilities|2024-12-31",
+   "current_liabilities|2025-12-31",
+   "inventory|2024-12-31",
+   "inventory|2025-12-31"
+  ],
+  "SHW-2025": [
+   "net_income|2024-12-31",
+   "net_income|2025-12-31"
+  ]
+ },
+ "A2_r1_changed": {
+  "DVN-2025": [
+   "Q_REV_001"
+  ],
+  "CF-2025": [
+   "Q_REV_001",
+   "Q_OPM_001"
+  ],
+  "KO-2025": [
+   "Q_REV_001",
+   "Q_OPM_001",
+   "Q_INV_001",
+   "Q_CL_001"
+  ],
+  "RTX-2025": [
+   "Q_INV_001",
+   "Q_CA_001",
+   "Q_CL_001"
+  ],
+  "SHW-2025": [
+   "Q_REV_001"
+  ],
+  "RCL-2025": [
+   "Q_INV_001",
+   "Q_CA_001",
+   "Q_CL_001"
+  ]
+ },
+ "A3_engine_verified_items": 497,
+ "A3_lost_or_changed": 0,
+ "A5_never": {
+  "TKO-2025": {},
+  "FE": {},
+  "ED-2025": {},
+  "WMB": {}
+ },
+ "not_used": {
+  "CAT": {
+   "income": "not_confirmed_by_company_facts"
+  },
+  "BALL": {
+   "income": "not_confirmed_by_company_facts"
+  },
+  "HRL": {
+   "income": "not_confirmed_by_company_facts"
+  },
+  "TJX": {
+   "income": "not_confirmed_by_company_facts"
+  },
+  "NFLX": {
+   "income": "not_confirmed_by_company_facts"
+  }
+ },
+ "A6_broken_reader_identical_to_engine": {
+  "crash": [
+   6,
+   6
+  ],
+  "timeout": [
+   6,
+   6
+  ],
+  "wrong_table": [
+   6,
+   6
+  ]
+ },
+ "A6_records": {
+  "DVN-2025 crash": [
+   "reader_failed",
+   {}
+  ],
+  "DVN-2025 timeout": [
+   "reader_timeout",
+   {}
+  ],
+  "DVN-2025 wrong_table": [
+   null,
+   {
+    "income": "table_does_not_match"
+   }
+  ],
+  "HRL crash": [
+   "reader_failed",
+   {}
+  ],
+  "HRL timeout": [
+   "reader_timeout",
+   {}
+  ],
+  "HRL wrong_table": [
+   null,
+   {
+    "income": "table_does_not_match"
+   }
+  ]
+ }
+}

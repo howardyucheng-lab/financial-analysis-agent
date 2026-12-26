@@ -3,7 +3,7 @@
 File set: every git-tracked file under app/ (code, styles, metadata, requirements, tools, the 90
 saved Cached Demo files) and the desktop launcher. Hashing: SHA-256 of each file with CRLF
 normalized to LF (same rule as the core runtime fingerprint), then SHA-256 of the sorted JSON map.
-The core analysis runtime is frozen separately (382dd147, s3-components-refactor/freeze.json).
+The core analysis runtime is frozen separately (see core_runtime in app-freeze.json).
 
   python docs/S3-simplified-mvp/release-app-v1/app_freeze.py           # write app-freeze.json
   python docs/S3-simplified-mvp/release-app-v1/app_freeze.py --check   # compare with it

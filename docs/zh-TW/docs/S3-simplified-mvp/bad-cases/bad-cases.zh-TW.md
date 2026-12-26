@@ -378,6 +378,7 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **現象**：最終 E2E 中，SHW 的 `statement_matches.income` 為空。營收的 Concept 和系統預設不同，淨利的原始事實也無法和原表核對，所以都被排除，相關訊號全部判為 unavailable。
 - **影響**：判準預期的 Q_REV_001、Q_AR_001 都沒有入選。SHW 原本要測的部門範圍誤授權，在本輪完全沒有測到。系統沒有推算出任何數值，只是留下缺口。[E2E 結果](../../../../S3-simplified-mvp/experiments/final-e2e/RESULTS.zh-TW.md)
 - **V1.1 補充（2026-12-12，狀態不變）**：離線重現出兩個原因：標題語序「Statements of Consolidated Income」不被接受；營收備援以字串比較金額（另立 [BC-69](#v11-diagnostic-set-發現2026-12-12)）。同類案例見 BC-70、BC-71。[審查](../../../../S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)
+- **V1.2 補充（2026-12-26）**：備援讀取器能找到這張損益表。開啟後，營收和淨利兩期共 4 個數字通過引擎驗證；利息費用仍待核可（BC-39）。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
 
 ### BC-60｜VZ 合併營收原因被範圍授權拒絕【Held-out 發現｜本輪不修正】
 
@@ -539,6 +540,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：營收、淨利兩期共 4 個值缺失。
 - **確認程度**：已確認損益表未定位；標題是主因屬推論，未做反事實測試。
 - **相關案例**：BC-59。
+- **V1.2 補充（2026-12-26）**：備援讀取器能找到這張損益表。開啟後，4 個缺少的數字全部通過引擎驗證。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
 
 ### BC-71｜歸母淨利未用 NetIncomeLoss，損益表未定位（CF）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -546,6 +548,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：營收、營業利益、淨利、利息費用共 8 個值缺失；利息費用原本以 `InterestExpense` 正確標記。
 - **確認程度**：已確認損益表未定位與概念組合；單一概念為主因屬推論。
 - **相關案例**：BC-59、BC-57。
+- **V1.2 補充（2026-12-26）**：備援讀取器能找到這張損益表。開啟後，8 個缺少的數字補回 6 個；淨利兩期需要另外的引擎規則，列在階段 1b。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
 
 ### BC-72｜附註中的摘要表與資產負債表混淆（RTX）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -553,6 +556,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：RTX 應收、存貨、流動資產、流動負債兩期共 8 個值缺失。
 - **確認程度**：已確認。
 - **相關案例**：BC-53、BC-59。
+- **V1.2 補充（2026-12-26）**：備援讀取器能從兩個候選中指出主表。開啟後，8 個缺少的數字補回 6 個；應收帳款仍缺。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
 
 ### BC-73｜應收帳款以 ReceivablesNetCurrent 列報（RCL、CF、GIS、RTX）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -655,3 +659,14 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **與 BC-79 的關係**：在正確路徑 `RESULTS OF OPERATIONS > Net Income Attributable to Common Shareowners` 下，現行規則不再授權 p0317（規則層級確認，[章節反事實重放](../../../../S3-simplified-mvp/experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）。這個過度授權其實是 BC-79 漏掉小標題造成的副作用。
 - **確認程度**：授權規則行為已以注入確認；最終回答的影響未確認。
 - **相關案例**：BC-58（因果引言後的原因段落）、BC-62（引言擴充段落被用於另一項指標）、BC-75。
+
+### BC-81｜Company Facts 沒有資料時，「已驗證」只代表讀得一致（引擎原有行為）【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：`verify_row` 在 SEC Company Facts 沒有該筆金額時，改用 HTML 解析結果核對。兩邊讀的是同一張表，所以只能證明金額讀得一致，不能證明選對了表。
+- **如何發現**：驗收 V1.2 第 1 層備援時，故意在財報中加入一張金額不同的假報表，並拿掉 Company Facts。
+- **影響**：
+  - 引擎單獨執行時，69 次故障中有 1 次把錯誤金額標成 Verified（SHW 營收兩期）。
+  - 備援的第一版會放大這個問題（7 次、53 列）。備援已修正：Company Facts 必須確認整張表，否則不使用備援。引擎原有的 1 次沒有修改。
+  - 可能發生的時機：財報剛發布，還沒有進入 Company Facts。Company Facts 整個下載失敗時，自動選題會直接停止。
+- **確認程度**：已用人為損壞的財報在 `run_company` 層級確認；沒有在真實財報中見過，也沒有端到端測試。
+- **相關案例**：BC-59、BC-72。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)

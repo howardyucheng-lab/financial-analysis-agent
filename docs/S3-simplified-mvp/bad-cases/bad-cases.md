@@ -47,7 +47,7 @@ Two kinds of problems are recorded and accepted separately:
 | BC-56 | A single-business company's MD&A does not say "consolidated", so correct evidence was rejected on scope | Fixed and frozen; verified by three-company E2E |
 | BC-57 | The UNP cash flow statement has no `ProfitLoss`, so the reconciliation starting point was not found | Fixed and frozen; verified by E2E |
 | BC-58 | Cause passages after a causal lead-in did not enter the candidates | Fixed and frozen; limited effect on coverage |
-| BC-59 | The SHW income statement was not recognised, so revenue and net income were unavailable | Found on held-out data; not fixed in that round |
+| BC-59 | The SHW income statement was not recognised, so revenue and net income were unavailable | Found on held-out data; not fixed in that round; V1.2 fallback connected but off by default, not independently validated |
 | BC-60 | A VZ consolidated revenue cause was rejected by scope authorization | Found on held-out data; not fixed in that round |
 | BC-61 | The VZ net income question mixed net income attributable to the parent with consolidated net income including non-controlling interests | Found on held-out data; false authorization; fixed, frozen and verified by E2E |
 | BC-62 | Passages expanded from a causal lead-in were used for a different metric | Found in development; false authorization; fixed (`47d2864`, runtime `da2f8ed9`) |
@@ -71,9 +71,9 @@ All cases below are recorded as open and not implemented.
 | BC-67 | A combined filing has two registrants, and the identity check picked the subsidiary (ED) |
 | BC-68 | The CIK in Company Facts is a string, so the identity check fails (TKO) |
 | BC-69 | Amounts in millions printed with decimals are compared as strings, so verified revenue is discarded (WST, GIS) |
-| BC-70 | The income statement is not located when it is titled "comprehensive earnings" and has no operating income row (DVN) |
-| BC-71 | The income statement is not located when net income attributable to the parent does not use `NetIncomeLoss` (CF) |
-| BC-72 | A summary table in the notes is confused with the balance sheet (RTX) |
+| BC-70 | The income statement is not located when it is titled "comprehensive earnings" and has no operating income row (DVN); V1.2 fallback connected but off by default, not independently validated |
+| BC-71 | The income statement is not located when net income attributable to the parent does not use `NetIncomeLoss` (CF); V1.2 fallback connected but off by default, not independently validated |
+| BC-72 | A summary table in the notes is confused with the balance sheet (RTX); V1.2 fallback connected but off by default, not independently validated |
 | BC-73 | Receivables are reported under `ReceivablesNetCurrent` (RCL, CF, GIS, RTX) |
 | BC-74 | Long-term debt and lease liabilities are presented together (RCL, GIS, RTX) |
 | BC-75 | A segment statement under a company-level section is authorized as a company-wide cause (SHW) |
@@ -89,3 +89,4 @@ All cases below are recorded as open. BC-78 is noted as a limitation of the fili
 | BC-78 | The level of DVN MD&A subsections cannot be determined from formatting; cause subsections appear at the same level as "Results of Operations" |
 | BC-79 | RTX liquidity and cash flow passages are placed under SEGMENT REVIEW |
 | BC-80 | The current rule authorizes a lead-in sentence that states no cause as causal evidence (RTX p0317, same type as H32 in V1.1) |
+| BC-81 | When SEC Company Facts has no value, "Verified" only means that the same table was read consistently, not that the right table was chosen (existing engine behaviour, found with damaged filings) |

@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "d87ce72d00b783c3f9ca43affce5eff5b82a246b63ca066a4e312d9708626bc8",
+  "replaces": "382dd147be40aea6b12dbafcf078cda55cb877286516a778385f50423bfba366",
+  "approval": "Project developer, 2026-12-26: approved implementing phase 1 (Layer 1, approach A) on a new local branch, including the change to the frozen core, with the switch off by default. Not approved: push, merge, deployment, paid calls, turning the switch on.",
+  "change": "scripts/run_s3_mvp.py connects the fallback at company_validation; two new modules in scripts/s3_components/. verified_rows.py and table_merge.py are unchanged. The fallback is used only when SEC Company Facts confirms the table.",
+  "switch": "S3_STATEMENT_FALLBACK, off unless exactly \"on\". Off: same output as 382dd147 on the 38 saved filings (acceptance.json).",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline, development filings only. No new end-to-end run, no independent validation on new filings, not independently reviewed. Benchmark, held-out and demo results still come from the earlier runtimes named in s3-components-refactor/freeze.json.",
+  "rollback": "Set the switch to off; or restore 382dd147 by reverting the phase 1 commit (record: s3-components-refactor/)."
+}

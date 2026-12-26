@@ -128,7 +128,9 @@ def fingerprint() -> dict:
         "computed_runtime": check.actual,
         "matches_freeze": check.ok and check.actual == freeze["runtime_tree_sha256"],
         "files_checked": check.files,
-        "freeze_record": "docs/S3-simplified-mvp/experiments/s3-components-refactor/freeze.json",
+        "freeze_record": (runtime_check.FREEZE_DIR / "freeze.json")
+        .relative_to(runtime_check.ROOT)
+        .as_posix(),
     }
 
 
