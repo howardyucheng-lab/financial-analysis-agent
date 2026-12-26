@@ -1,0 +1,733 @@
+{
+ "presentation_version": 2,
+ "rule_files": {
+  "run_s3_mvp.py": "c48240bcd9c2c65e747e0eba887abcc0fbbf9e46b0909983b5421981002c1dfb",
+  "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+  "s3_authorization_recheck.py": "fa7cb989f574258cc57eed1bc9bff2512b98b919a546075e98f7ad147f74016b",
+  "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+  "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+  "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+  "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+  "s3_presentation.py": "6bd18f5b32156f74eb6b0319523d2d3a164a80c805e27680663d0e6e06c38584",
+  "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+ },
+ "ticker": "SHW",
+ "filing": {
+  "ticker": "SHW",
+  "accession": "0000089800-26-000008",
+  "filing_date": "2026-02-19",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm"
+ },
+ "current": "2025-12-31",
+ "prior": "2024-12-31",
+ "years": {
+  "2025-12-31": "FY2025",
+  "2024-12-31": "FY2024"
+ },
+ "tables_from_fallback": [],
+ "report_sha256": "46ac93fc692fe34ca091bebd28b80e5ac854449034fa6baa7a72ff9ae9141869",
+ "questions": [
+  {
+   "question_id": "Q_CA_001",
+   "question": "What were the main components of current assets at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current assets: USD 6,007.4 million in FY2025, USD 5,400.8 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current assets: USD +606.6 million (+11.2%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Accounts receivable, net (46.5%), Inventories (38.6%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Cash and cash equivalents",
+     "printed_label": "Cash and cash equivalents",
+     "period": "2025-12-31",
+     "value": "207200000.0",
+     "unit": "USD",
+     "display": "207.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-151",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r006:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "accounts_receivable",
+     "name": "Accounts receivable",
+     "printed_label": "Accounts receivable, net",
+     "period": "2025-12-31",
+     "value": "2791200000.0",
+     "unit": "USD",
+     "display": "2,791.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-154",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r007:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2025-12-31",
+     "value": "2318200000.0",
+     "unit": "USD",
+     "display": "2,318.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-157",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r008:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current assets",
+     "printed_label": "Other current assets",
+     "period": "2025-12-31",
+     "value": "690800000.0",
+     "unit": "USD",
+     "display": "690.8",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-160",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r009:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2025-12-31",
+     "value": "6007400000.0",
+     "unit": "USD",
+     "display": "6,007.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-163",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r010:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2024-12-31",
+     "value": "5400800000",
+     "unit": "USD",
+     "display": "5,400.8",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-164",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Cash and cash equivalents",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "accounts_receivable",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "inventory",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current assets",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current assets",
+     "formula": "current year − prior year",
+     "current": "6,007.4",
+     "prior": "5,400.8",
+     "change": "+606.6",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "6,007.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-163"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "5,400.8",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-164"
+      }
+     ],
+     "exact": {
+      "USD": "606600000.0",
+      "%": "75825/6751"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+11.2%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.87x",
+     "prior": "0.79x",
+     "change": "+0.07x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "6,007.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-163"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "5,400.8",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-164"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "6,920.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-205"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "6,808.7",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-206"
+      }
+     ],
+     "exact": {
+      "x": "352742814/4711824661"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give 0.08x; the unrounded amounts give 0.07x."
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Accounts receivable, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-154",
+       "current": "2,791.2",
+       "prior": "2,388.8",
+       "effect": "46.5%",
+       "sign": 1,
+       "printed": [
+        "2791.2",
+        "2388.8"
+       ],
+       "exact": "13956/30037"
+      },
+      {
+       "label": "Inventories",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-157",
+       "current": "2,318.2",
+       "prior": "2,288.1",
+       "effect": "38.6%",
+       "sign": 1,
+       "printed": [
+        "2318.2",
+        "2288.1"
+       ],
+       "exact": "11591/30037"
+      },
+      {
+       "label": "Other current assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-160",
+       "current": "690.8",
+       "prior": "513.5",
+       "effect": "11.5%",
+       "sign": 1,
+       "printed": [
+        "690.8",
+        "513.5"
+       ],
+       "exact": "3454/30037"
+      },
+      {
+       "label": "Cash and cash equivalents",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-151",
+       "current": "207.2",
+       "prior": "210.4",
+       "effect": "3.4%",
+       "sign": 1,
+       "printed": [
+        "207.2",
+        "210.4"
+       ],
+       "exact": "148/4291"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "6,007.4",
+      "5,400.8"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current asset line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CL_001",
+   "question": "What were the main components of current liabilities at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current liabilities: USD 6,920.3 million in FY2025, USD 6,808.7 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current liabilities: USD +111.6 million (+1.6%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Accounts payable (34.0%), Other accruals (21.8%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Short-term borrowings",
+     "printed_label": "Short-term borrowings",
+     "period": "2025-12-31",
+     "value": "1200500000.0",
+     "unit": "USD",
+     "display": "1,200.5",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-184",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r020:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable",
+     "printed_label": "Accounts payable",
+     "period": "2025-12-31",
+     "value": "2354200000.0",
+     "unit": "USD",
+     "display": "2,354.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-187",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r021:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Compensation and taxes withheld",
+     "printed_label": "Compensation and taxes withheld",
+     "period": "2025-12-31",
+     "value": "839400000.0",
+     "unit": "USD",
+     "display": "839.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-190",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r022:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accrued taxes",
+     "printed_label": "Accrued taxes",
+     "period": "2025-12-31",
+     "value": "187400000.0",
+     "unit": "USD",
+     "display": "187.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-193",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r023:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_long_term_debt",
+     "name": "Long-term debt, current portion",
+     "printed_label": "Current portion of long-term debt",
+     "period": "2025-12-31",
+     "value": "350100000.0",
+     "unit": "USD",
+     "display": "350.1",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-196",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r024:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Current portion of operating lease liabilities",
+     "printed_label": "Current portion of operating lease liabilities",
+     "period": "2025-12-31",
+     "value": "479800000.0",
+     "unit": "USD",
+     "display": "479.8",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-199",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r025:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other accruals",
+     "printed_label": "Other accruals",
+     "period": "2025-12-31",
+     "value": "1508900000.0",
+     "unit": "USD",
+     "display": "1,508.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-202",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r026:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2025-12-31",
+     "value": "6920300000.0",
+     "unit": "USD",
+     "display": "6,920.3",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-205",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000089800-26-000008-t0027-r027:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2024-12-31",
+     "value": "6808700000",
+     "unit": "USD",
+     "display": "6,808.7",
+     "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-206",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Short-term borrowings",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts payable",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Compensation and taxes withheld",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accrued taxes",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "current_long_term_debt",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Current portion of operating lease liabilities",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other accruals",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current liabilities",
+     "formula": "current year − prior year",
+     "current": "6,920.3",
+     "prior": "6,808.7",
+     "change": "+111.6",
+     "inputs": [
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "6,920.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-205"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "6,808.7",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-206"
+      }
+     ],
+     "exact": {
+      "USD": "111600000.0",
+      "%": "111600/68087"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+1.6%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.87x",
+     "prior": "0.79x",
+     "change": "+0.07x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "6,007.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-163"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "5,400.8",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-164"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "6,920.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-205"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "6,808.7",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-206"
+      }
+     ],
+     "exact": {
+      "x": "352742814/4711824661"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give 0.08x; the unrounded amounts give 0.07x."
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": "Rounding: the rounded figures shown give 99.9%; the unrounded amounts give 100.0%.",
+     "rest_rounding": null,
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-187",
+       "current": "2,354.2",
+       "prior": "2,253.2",
+       "effect": "34.0%",
+       "sign": 1,
+       "printed": [
+        "2354.2",
+        "2253.2"
+       ],
+       "exact": "23542/69203"
+      },
+      {
+       "label": "Other accruals",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-202",
+       "current": "1,508.9",
+       "prior": "1,360.2",
+       "effect": "21.8%",
+       "sign": 1,
+       "printed": [
+        "1508.9",
+        "1360.2"
+       ],
+       "exact": "15089/69203"
+      },
+      {
+       "label": "Short-term borrowings",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-184",
+       "current": "1,200.5",
+       "prior": "662.4",
+       "effect": "17.3%",
+       "sign": 1,
+       "printed": [
+        "1200.5",
+        "662.4"
+       ],
+       "exact": "12005/69203"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Compensation and taxes withheld",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-190",
+       "current": "839.4",
+       "prior": "842.8",
+       "effect": "12.1%",
+       "sign": 1,
+       "printed": [
+        "839.4",
+        "842.8"
+       ],
+       "exact": "8394/69203"
+      },
+      {
+       "label": "Current portion of operating lease liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-199",
+       "current": "479.8",
+       "prior": "466.6",
+       "effect": "6.9%",
+       "sign": 1,
+       "printed": [
+        "479.8",
+        "466.6"
+       ],
+       "exact": "4798/69203"
+      },
+      {
+       "label": "Current portion of long-term debt",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-196",
+       "current": "350.1",
+       "prior": "1,049.2",
+       "effect": "5.1%",
+       "sign": 1,
+       "printed": [
+        "350.1",
+        "1049.2"
+       ],
+       "exact": "3501/69203"
+      },
+      {
+       "label": "Accrued taxes",
+       "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-193",
+       "current": "187.4",
+       "prior": "174.3",
+       "effect": "2.7%",
+       "sign": 1,
+       "printed": [
+        "187.4",
+        "174.3"
+       ],
+       "exact": "1874/69203"
+      }
+     ],
+     "rest_effect": "26.8%",
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "6,920.3",
+      "6,808.7"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current liability line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  }
+ ]
+}

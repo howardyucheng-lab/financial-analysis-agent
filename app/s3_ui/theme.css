@@ -164,3 +164,23 @@ ol.s3-steps li { margin: 0 0 6px; }
 .s3-stage:not(:last-child)::after { content: "\203A"; position: absolute; right: -6px; top: 44%; color: #8A8A8A;
   font-size: 15px; background: #F5F5F5; line-height: 1; }
 .s3-compact { padding: 8px 12px; }
+
+/* Four-category report (S3_REPORT_VIEW=four): one colour per category, always with its name */
+.s3-cat { background: #FFFFFF; border: 1px solid #E0E0E0; border-left: 4px solid var(--c); border-radius: 6px;
+  padding: 12px 16px; margin: 0 0 10px; font-size: 14px; line-height: 1.55; }
+.s3-cat.fact, .s3-cat-tag.fact { --c: #0F6CBD; --t: #E5F1FB; }
+.s3-cat.calculation, .s3-cat-tag.calculation { --c: #616161; --t: #F0F0F0; }
+.s3-cat.explanation, .s3-cat-tag.explanation { --c: #107C10; --t: #DFF6DD; }
+.s3-cat.gap, .s3-cat-tag.gap { --c: #835E09; --t: #FFF4CE; }
+.s3 .s3-cat h3 { color: var(--c); font-size: 15.5px; font-weight: 600; margin: 0 0 8px; padding: 0; line-height: 1.6; }
+.s3-cat h3 b { display: inline-block; width: 1.7em; height: 1.7em; line-height: 1.7em; text-align: center; border-radius: 50%;
+  background: var(--t); margin-right: 8px; }
+.s3-cat p { margin: 4px 0 8px; max-width: 92ch; }
+.s3-cat .s3-quote { border-left-color: var(--c); overflow-wrap: anywhere; }
+.s3-cat .s3-total td { font-weight: 600; }
+.s3-cat .s3-mono, .s3-cat-record .s3-mono { overflow-wrap: anywhere; }
+.s3 ul.s3-cat-summary { list-style: none; margin: 0; padding: 0; }
+.s3 ul.s3-cat-summary li { display: flex; gap: 10px; align-items: baseline; margin: 3px 0; padding: 0; font-size: 14px; }
+.s3-cat-tag { flex: none; width: 7em; text-align: center; font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 4px;
+  color: var(--c); background: var(--t); }
+.s3-cat-record summary { cursor: pointer; color: #0F6CBD; font-size: 13px; }

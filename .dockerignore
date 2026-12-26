@@ -1,7 +1,7 @@
 # Whitelist (approved production file set, REPOSITORY-SCOPE section 4). Everything else is excluded:
 # experiments, notebooks, tests, docs, .env and other local files, var/, virtual environments.
 *
-# Core runtime d87ce72d (candidate-fingerprint.json, 73 files)
+# Core runtime 75c5a225 (candidate-fingerprint.json, 76 files)
 !pyproject.toml
 !scripts/fiscal_metadata.py
 !scripts/review_concept_mapping.py
@@ -12,6 +12,7 @@
 !scripts/run_s3_one_click.py
 !scripts/s3_acceptance_budget.py
 !scripts/s3_accounting_basis.py
+!scripts/s3_authorization_recheck.py
 !scripts/s3_components/__init__.py
 !scripts/s3_components/data/question-bank-s3-draft.json
 !scripts/s3_components/evaluator_schema.py
@@ -28,10 +29,12 @@
 !scripts/s3_debt.py
 !scripts/s3_delivery_report.py
 !scripts/s3_metric_alignment.py
+!scripts/s3_presentation.py
 !scripts/s3_r1_mapping.py
 !scripts/s3_reconciliation.py
 !scripts/s3_report_composer.py
 !scripts/s3_scope.py
+!scripts/s3_statement_split.py
 !scripts/s3_workflow/__init__.py
 !scripts/s3_workflow/company.py
 !scripts/s3_workflow/question.py
@@ -76,8 +79,8 @@
 !src/financial_analysis_agent/tools/signals.py
 !src/financial_analysis_agent/tools/working_capital_screening.py
 # Freeze records read by app/s3_ui/runtime_check.py
-!docs/S3-simplified-mvp/experiments/v1.2-layer1-integration/freeze.json
-!docs/S3-simplified-mvp/experiments/v1.2-layer1-integration/candidate-fingerprint.json
+!docs/S3-simplified-mvp/experiments/v1.2-layer3-integration/freeze.json
+!docs/S3-simplified-mvp/experiments/v1.2-layer3-integration/candidate-fingerprint.json
 # Application (app freeze e28996c0836c) without dev tools
 !app/s3_ui/
 !app/streamlit_app.py

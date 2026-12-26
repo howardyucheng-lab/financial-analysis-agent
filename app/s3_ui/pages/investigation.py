@@ -10,6 +10,7 @@ from __future__ import annotations
 import streamlit as st
 
 from .. import answer as ans
+from .. import categories as cat
 from .. import charts
 from .. import presentation as p
 from .. import review as rv
@@ -28,6 +29,7 @@ from ..shell import (
     record_once,
 )
 from .answer_view import render_answer
+from .category_view import render_categories, render_record, status_badges
 from .review import decision_badge
 from .trace_view import render_human_evidence, render_trace
 
@@ -83,13 +85,20 @@ def _review_label(decisions: dict, qid: str) -> str:
     return rv.DECISIONS[d["decision"]] if d else rv.NOT_REVIEWED
 
 
+def _status_caption(run: RunView, q: dict) -> str:
+    four = cat.shown(run, q["question_id"])
+    if four:
+        return f"Numbers: {cat.numbers_badge(four)[0]} · Reason: {cat.cause_badge(four)[0]}"
+    return f"AI {p.status_label(q.get('display_status'))[0]}"
+
+
 def _question_list(run: RunView, decisions: dict) -> None:
     labels = {
         q["question_id"]: p.question_title(q["question_id"], q.get("question"))
         for q in run.questions
     }
     captions = [
-        f"{q['question_id']} · AI {p.status_label(q.get('display_status'))[0]} · "
+        f"{q['question_id']} · {_status_caption(run, q)} · "
         f"{_review_label(decisions, q['question_id'])}"
         for q in run.questions
     ]
@@ -184,6 +193,11 @@ def _findings(ctx: Context, q: dict, decisions: dict) -> None:
     run = ctx.run
     current = decisions.get(q["question_id"])
     label, tone, description = p.status_label(q.get("display_status"))
+    four = cat.shown(run, q["question_id"])
+    status = f"AI analysis {badge(label, tone)}"
+    note = "" if four else ans.status_note(q, description)
+    if four:
+        status = status_badges(four)
     ids = [x["question_id"] for x in run.questions]
     st.divider()
     head, nav = st.columns([7, 3], vertical_alignment="center")
@@ -193,9 +207,9 @@ def _findings(ctx: Context, q: dict, decisions: dict) -> None:
             f'<span class="s3-mono">{esc(q["question_id"])} · question '
             f"{ids.index(q['question_id']) + 1} of {len(ids)}</span></div>"
             f'<p style="margin:0 0 2px">{esc(q.get("question"))}</p>'
-            f'<div class="s3-statusline">AI analysis {badge(label, tone)} '
+            f'<div class="s3-statusline">{status} '
             f"Human review {decision_badge(current)} "
-            f'<span class="s3-muted">{esc(ans.status_note(q, description))}</span></div>'
+            f'<span class="s3-muted">{esc(note)}</span></div>'
         )
     with nav:
         b1, b2 = st.columns(2)
@@ -216,6 +230,14 @@ def _findings(ctx: Context, q: dict, decisions: dict) -> None:
 
 def _findings_body(ctx: Context, q: dict, current: dict | None) -> None:
     run = ctx.run
+    four = cat.shown(run, q["question_id"])
+    if four:
+        render_categories(run, four, lambda i: saved_passage(run, i) if run.passage(i) else "")
+        render_record(run, four, lambda i: "")
+        _human_review(ctx, q, current)
+        return
+    if cat.enabled():
+        html_block(f'<div class="s3-insufficient">{esc(cat.UNAVAILABLE)}</div>')
     render_answer(run, q)
     html_block(layer("Evidence assessment", "neutral"))
     left, right = st.columns([1, 1])
@@ -230,24 +252,28 @@ def _findings_body(ctx: Context, q: dict, current: dict | None) -> None:
     with left:
         _gaps(q)
     with right:
-        notes = ctx.service.store.notes(ctx.service.scope, q["question_id"]) if ctx.service else []
-        detail = (
-            f"<p>{decision_badge(current)} by {esc(current['reviewer'])} (self-entered) at "
-            f"{esc(current['created_at'][:19])} UTC</p>"
-            + (f"<p>{esc(current['note'])}</p>" if current["note"] else "")
-            if current
-            else "<p>Not reviewed yet.</p>"
-        )
-        html_block(
-            f'<div class="s3-panel">{layer("Human · Review", "human")}{detail}'
-            f'<p class="s3-muted">Reviewer notes on this question: {len(notes)}</p></div>'
-        )
-        if st.button("Review this question", key=f"review-{q['question_id']}", type="primary"):
-            st.session_state.focus_q = q["question_id"]
-            if PAGES.get("review"):
-                st.switch_page(PAGES["review"])
+        _human_review(ctx, q, current)
     with st.expander("Technical details (model review)"):
         st.json(q.get("model_review") or {}, expanded=False)
+
+
+def _human_review(ctx: Context, q: dict, current: dict | None) -> None:
+    notes = ctx.service.store.notes(ctx.service.scope, q["question_id"]) if ctx.service else []
+    detail = (
+        f"<p>{decision_badge(current)} by {esc(current['reviewer'])} (self-entered) at "
+        f"{esc(current['created_at'][:19])} UTC</p>"
+        + (f"<p>{esc(current['note'])}</p>" if current["note"] else "")
+        if current
+        else "<p>Not reviewed yet.</p>"
+    )
+    html_block(
+        f'<div class="s3-panel">{layer("Human · Review", "human")}{detail}'
+        f'<p class="s3-muted">Reviewer notes on this question: {len(notes)}</p></div>'
+    )
+    if st.button("Review this question", key=f"review-{q['question_id']}", type="primary"):
+        st.session_state.focus_q = q["question_id"]
+        if PAGES.get("review"):
+            st.switch_page(PAGES["review"])
 
 
 def _requirements(q: dict) -> None:

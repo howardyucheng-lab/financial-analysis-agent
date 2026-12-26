@@ -7,6 +7,7 @@ from collections import Counter
 
 import streamlit as st
 
+from .. import categories as cat
 from .. import export, live_runner, run_store
 from .. import presentation as p
 from .. import review as rv
@@ -25,6 +26,7 @@ from ..shell import (
     record_once,
     runner,
 )
+from .category_view import status_badges
 from .review import decision_badge, need_reviewer
 
 
@@ -53,7 +55,7 @@ def render(ctx: Context) -> None:
     decisions = svc.decisions()
     left, right = st.columns(2)
     with left:
-        counts = Counter(p.status_label(q.get("display_status"))[0] for q in run.questions)
+        counts = Counter(export.status_text(run, q) for q in run.questions)
         items = "".join(
             f"<tr><td>{esc(k)}</td><td class='s3-num'>{v}</td></tr>" for k, v in counts.items()
         )
@@ -133,13 +135,18 @@ def _downloads(ctx: Context, svc: rv.ReviewService) -> None:
             st.caption("Available after a report decision in the Review Center.")
 
 
+def _ai_status(run: run_store.RunView, q: dict) -> str:
+    four = cat.shown(run, q["question_id"])
+    return status_badges(four) if four else badge(*p.status_label(q.get("display_status"))[:2])
+
+
 def _contents(svc: rv.ReviewService) -> None:
     decisions = svc.decisions()
     notes = svc.store.notes(svc.scope)
     rows = "".join(
         f"<tr><td class='s3-mono'>{esc(q['question_id'])}</td>"
         f"<td>{esc(p.question_title(q['question_id'], q.get('question')))}</td>"
-        f"<td>{badge(*p.status_label(q.get('display_status'))[:2])}</td>"
+        f"<td>{_ai_status(svc.run, q)}</td>"
         f"<td>{decision_badge(decisions.get(q['question_id']))}</td>"
         f"<td>{esc((decisions.get(q['question_id']) or {}).get('reviewer', ''))}</td>"
         f"<td class='s3-num'>{sum(1 for n in notes if n['question_id'] == q['question_id'])}</td>"

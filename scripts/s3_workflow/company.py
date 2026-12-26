@@ -3,6 +3,7 @@
 from langgraph.graph import END, START, StateGraph
 
 import run_s3_mvp as engine
+from s3_presentation import write_after_report
 from s3_report_composer import write_report
 from . import routing
 from .question import build_question_graph
@@ -42,6 +43,7 @@ def report_composer(state: CompanyState):
     out = state["execution"].out
     engine.generate_report(out)
     write_report(out, out / "composer")
+    write_after_report(out)                                 # only with S3_REPORT_VIEW=four; never changes the report
     updates = traced(state, "report_composer")
     engine.dump(out / "workflow-trace.json", {"company_nodes": updates["trace"],
                 "questions": state["question_traces"]})

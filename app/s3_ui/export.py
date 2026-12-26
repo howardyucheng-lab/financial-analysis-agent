@@ -8,6 +8,7 @@
 - Review package: only when the report has a decision in force. It holds the report, the AI JSON,
   every decision and note (history included), the audit trail with its verification result, and a
   manifest with the file hashes and the runtime fingerprint compared with the freeze record.
+  With the four-category view it also holds composer/presentation.json, the data of that view.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import json
 import zipfile
 from datetime import UTC, datetime
 
+from . import categories as cat
 from . import presentation as p
 from . import report_md, runtime_check
 from .review import DECISIONS, IDENTITY_NOTE, ReviewService, signal_groups
@@ -39,6 +41,13 @@ def _tag(service: ReviewService) -> str:
         "rejected": "RETURNED-REJECTED",
         "further_investigation": "RETURNED-FURTHER-INVESTIGATION",
     }.get(status.state, UNREVIEWED)
+
+
+def status_text(run, q: dict) -> str:
+    four = cat.shown(run, q["question_id"])
+    if four:
+        return f"Numbers: {cat.numbers_badge(four)[0]}; reason: {cat.cause_badge(four)[0]}"
+    return p.status_label(q.get("display_status"))[0]
 
 
 def status_block(service: ReviewService) -> str:
@@ -89,7 +98,7 @@ def status_block(service: ReviewService) -> str:
         d = decisions.get(q["question_id"])
         cells = [
             q["question_id"],
-            p.status_label(q.get("display_status"))[0],
+            status_text(run, q),
             DECISIONS[d["decision"]] if d else "Not reviewed",
             d["reviewer"] if d else "",
             (d["note"] if d else "").replace("|", "\\|").replace("\n", " "),
@@ -161,6 +170,9 @@ def review_package(service: ReviewService, entry: dict | None = None) -> tuple[s
         "review/review.json": review_bytes,
         "review/audit-trail.jsonl": audit_bytes,
     }
+    if cat.enabled() and run.presentation:
+        name = f"ai/{run.run_id}-four-categories.json"
+        files[name] = (run.folder / "composer/presentation.json").read_bytes()
     manifest = {
         "package": "S3 Workbench review package",
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),

@@ -11,6 +11,9 @@ SEC HTML
 10-K, so the
 filing does not have to be in the repository.
 
+composer/presentation.json (the four-category view) is computed here from the same saved run; it
+only sorts and links what the run already holds, without a model call.
+
 Changes made while copying (nothing else is edited):
 - settings.json: the `output` field is removed (it holds the development machine's absolute path).
 Every packaged file is then scanned for local paths, e-mail addresses and API-key patterns; any
@@ -24,10 +27,12 @@ import hashlib
 import json
 import shutil
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "app"))
+sys.path[:0] = [str(ROOT / "app"), str(ROOT / "scripts")]
+import s3_presentation  # noqa: E402
 from s3_ui.passage_links import passage_links  # noqa: E402
 from s3_ui.sensitive import scan  # noqa: E402
 
@@ -154,21 +159,25 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
-def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
-    source = EX / spec["folder"] / f"live-{spec['ticker']}"
+def source(spec: dict) -> Path:
+    return EX / spec["folder"] / f"live-{spec['ticker']}"
+
+
+def package(spec: dict, presentation: dict) -> tuple[dict, dict[str, bytes]]:
+    folder = source(spec)
     summary = json.loads((EX / spec["folder"] / "summary.json").read_bytes())
     company_summary = summary["companies"][spec["ticker"]]
     files: dict[str, bytes] = {}
-    names = FILES + sorted(p.name for p in source.glob("Q_*.json"))
+    names = FILES + sorted(p.name for p in folder.glob("Q_*.json"))
     for name in names:
-        data = (source / name).read_bytes()
+        data = (folder / name).read_bytes()
         if name == "settings.json":
             settings = json.loads(data)
             settings.pop("output", None)
             data = (json.dumps(settings, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         files[name] = data
     report = json.loads(files["composer/investigation-report.json"])
-    filing_html = (source / f"{spec['ticker']}.html").read_text(encoding="utf-8", errors="replace")
+    filing_html = (folder / f"{spec['ticker']}.html").read_text(encoding="utf-8", errors="replace")
     links = passage_links(report, filing_html)
     files["ui-links.json"] = (
         json.dumps(
@@ -178,6 +187,7 @@ def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
         )
         + "\n"
     ).encode("utf-8")
+    files[s3_presentation.FILE] = s3_presentation.dumps(presentation).encode("utf-8")
     screening = json.loads(files["screening.json"])
     company = next(
         (f.get("company") for f in screening.get("selected_facts") or [] if f.get("company")),
@@ -207,8 +217,10 @@ def package(spec: dict) -> tuple[dict, dict[str, bytes]]:
 
 def build() -> tuple[dict, dict[str, dict[str, bytes]]]:
     entries, payload = [], {}
-    for spec in RUNS:
-        entry, files = package(spec)
+    with ProcessPoolExecutor(4) as pool:  # each run is checked again by the engine rules (seconds)
+        four = list(pool.map(s3_presentation.build, [source(spec) for spec in RUNS]))
+    for spec, presentation in zip(RUNS, four, strict=True):
+        entry, files = package(spec, presentation)
         entries.append(entry)
         payload[spec["run_id"]] = files
     catalog = {
