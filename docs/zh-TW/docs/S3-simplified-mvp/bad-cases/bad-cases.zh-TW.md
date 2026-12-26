@@ -705,6 +705,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **還沒解決**：現行引擎仍會授權這類句子，舊版報告也仍會這樣顯示。修正方式見[提案](../../../../S3-simplified-mvp/experiments/v1.2-layer3-integration/LAYER2-PROPOSAL.zh-TW.md)。
 - **小型付費驗證**（2026-12-26，[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer2-second-review/RESULTS.zh-TW.md)）：同樣的段落交給 Sol 確認後，只有變動的 9 次全部沒有授權，有原因的 15 次全部授權，每段 3 次判斷相同。只用了開發資料的 5 題。
 - **修正**（2026-12-26，[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer2-integration/RESULTS.zh-TW.md)）：開關 `S3_SECOND_REVIEW=on` 時，規則本來會只憑第一個模型就授權的段落，要先經過 Sol 確認。本來就會被規則拒絕的段落不會送出。預設關閉，所以預設的引擎仍有這個問題。
+- **付費完整執行**（2026-12-27，[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-second-review-live/RESULTS.zh-TW.md)）：Starbucks 開啟後，「成長 3%」沒有被授權，營業現金流的原因有保留。只有一家公司、一次執行。
 - **確認程度**：授權行為已用現行引擎重算確認。
 - **相關案例**：BC-80（同一類：沒有原因的引言句被授權）。
 
@@ -735,3 +736,13 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：不會顯示錯誤的說明，但會讓人以為已經查過。保存的正式執行沒有這種情況；只有「不准呼叫模型」的預檢紀錄會出現。開啟第二次審查後，呼叫變多，比較容易遇到。
 - **修正**：改為顯示「沒有檢查：搜尋沒有執行或沒有完成」，第一個模型選中的段落標示「檢查沒有完成」。
 - **確認程度**：已用模擬逾時的完整流程重播確認，並加入回歸測試。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer2-integration/RESULTS.zh-TW.md)
+
+### BC-87｜「比前一年增加」的句子被當成只談前一年【V1.2 Diagnostic｜授權規則缺陷｜Open｜未實作】
+
+- **現象**：Starbucks 財報寫「Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to…」（p0279）。這是本年度營收成長的原因，但現行規則會把它排除。
+- **原因**：規則（`prior_only_disclosure`）只看句子有沒有提到年份。提到前一年、沒有提到本年度，就認定只談前一年，沒有分辨前一年是不是「比較基準」。「compared to fiscal 2024」這種寫法也會被誤擋。
+- **影響**：目前還沒有已知的損失，因為 p0279 本來就沒有被檢索到。保存的 62 個執行資料夾中，這條規則排除過 6 句，都真的只談前一年。檢索改善後，這個問題就會出現。
+- **調查**（2026-12-27，[結果](../../../../S3-simplified-mvp/experiments/v1.2-period-role-check/RESULTS.zh-TW.md)）：依專案開發者的建議，先檢查現有輸出。Sol 有 `period_matches` 欄位，但系統沒有告訴它本年度是哪一年，所以 8 個談 2024 年的 RTX 引文中，7 個被判為相符。現在不能直接使用。
+- **建議的方向**：把已驗證的本年度交給 Sol 判斷語意；Python 只檢查明確的年度衝突並做最後授權。不增加句型規則，不改輸出格式。需要先做小型付費驗證。
+- **確認程度**：已用現行引擎的規則直接測試原文確認。[發現經過](../../../../S3-simplified-mvp/experiments/v1.2-sbux-second-review-live/RESULTS.zh-TW.md)
+- **相關**：營收題漏掉 p0279 的檢索問題是先前已知的。

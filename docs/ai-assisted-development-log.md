@@ -2602,3 +2602,29 @@ Entries are numbered in chronological order. Each entry uses this format:
 - The developer read the revised sample reports and accepted B10, and approved two local commits without a push.
 - First commit: the four-category report (runtime `75c5a225`, app `10ef637a4ab7`). Second commit: the paid check of the second review and its implementation (runtime `4b4bd462`, app `18966c11c339`). The content of each commit was exported and checked on its own before committing.
 - Both switches stay off by default. Not pushed, merged or deployed. Open decision: the Live spending limit per run (AI-403).
+
+### AI-405: One paid Starbucks run with the second review and the four-category report on (2026-12-27)
+
+- The developer approved one local run with a limit of USD 0.27. Same filing as the saved run (FY2025 10-K), committed code `2398ba5` unchanged, criteria and scoring script frozen before the run. The scoring script was first tried on the old run and found its two known problems. The Live limit was not changed; nothing was deployed, committed or pushed.
+- Expected: the restated revenue change is not used as a reason, the cash flow reason is kept, and the new final answers match their evidence. Actual: as expected. 11 questions completed in 151 seconds, 35 calls, USD 0.151 at the gate's rates (about USD 0.120 at the standard price, from tokens, not a bill). The run needed up to USD 0.245, so it would have stopped at a limit of USD 0.20 (the default at that time; the public demo uses USD 0.50, see AI-407).
+- Criteria: G1 and G3 to G7 passed. G2 failed in the script because it compares file bytes and SEC pages end with a script address that changes per download; all 631 passages and all verified amounts are the same. The frozen script was not changed. G8 (reading) passed in my view and awaits the developer.
+- Correction: I had said that this run would test final answers after a changed evidence set. It did so only for operating cash flow; revenue had no authorized evidence, so no answer was written. A question that keeps one passage and loses another (MDLZ revenue) is still untested.
+- Found: the filing does explain the revenue growth (p0279). It was not retrieved (known problem, a heading takes a slot), and the earlier-year rule would also exclude it, because the sentence names only its base year (BC-87, new). Better retrieval alone would not be enough.
+- Status: run and documents complete; not committed. Fixing BC-87 needs approval.
+
+### AI-406: BC-87: can the saved model outputs already tell which year a passage is about? (2026-12-27)
+
+- The developer advised against more year-pattern rules: check first whether the existing structured outputs are enough, let the model understand the role of a year, and let Python verify and authorize. Offline check of saved data only; no model call, download or change to the engine.
+- Expected: `period_matches` of the second review might be used directly. Actual: not yet. None of the 69 saved second-review requests states the target year, and 7 of the 8 excluded RTX quotes (2024 versus 2023, target year 2025) were marked as matching. Trusting the field as it is would authorize one wrong RTX explanation (interest expense, both saved runs). The first review (Mini in production; Luna only in experiments, same schema) has no period field.
+- More patterns would not solve it: "increased over fiscal 2024" (Starbucks, about 2025) and "increased in 2024" (RTX, about 2024) both name only the prior year. In 21 development filings the current rule excludes 84 of 2,898 MD&A passages; 9 of them are about the target year (my labels, for the developer to spot-check).
+- Proposed, not implemented: give the second review the verified target and prior year as input; Python rejects only an explicit conflict; a passage that names only the prior year needs a confirmed `period_matches`. No change to the output schema or the prompt text. Replaying saved answers: all 8 RTX quotes stay excluded, no additional authorization, no additional call.
+- Not verified: whether the second review judges correctly once it knows the year. A paid check of 21 calls is proposed (cap USD 0.35). BC-87 alone does not answer the Starbucks revenue question; the passage must also be retrieved.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-period-role-check/`. Status: awaiting the developer's decision; not committed.
+
+### AI-407: Default Live limit raised to USD 0.27 per run; earlier statement corrected (2026-12-27)
+
+- The developer agreed to raise the per-run limit. Changed the default in `app/s3_ui/live_runner.py` from USD 0.20 to 0.27 (the highest need of the saved runs is 0.262 with the second review on). `start_live.ps1` now prints the limit in force. Daily USD 1.00 and monthly USD 5.00 are unchanged.
+- Correction: AI-403, the commit message of `2398ba5` and my reports called USD 0.20 "the Live limit". That was only the code default, used for local starts. The Azure app has been set to USD 0.50 since AI-363; a read-only query on 2026-12-27 confirmed it. It therefore did not need raising, and it was not changed.
+- Expected: only the default changes; an environment variable still overrides it. Actual: as expected, covered by a new test; 315 app and presentation tests passed (a comment line was shortened afterwards for the style check). The engine is unchanged (`4b4bd462`); the app is now `abc0b0c47ee3`. The tests of the engine do not use the changed files and were not repeated.
+- Also corrected: README (English and Chinese), which named only USD 0.20.
+- Status: local only, not committed, not deployed.

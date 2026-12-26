@@ -95,3 +95,4 @@ Cases below are open unless noted. BC-78 is noted as a limitation of the filing 
 | BC-84 | A passage that explains a related measure is shown under this question (SBUX operating margin, RTX interest expense, net). Fixed in the four-category report; the second model's judgement varies between runs, open |
 | BC-85 | "See block 4" pointed to an empty block. Presentation defect; fixed on the local branch |
 | BC-86 | When a review failed, the four-category report said that the passages were checked and nothing was found. Presentation defect; fixed on the local branch |
+| BC-87 | The earlier-year rule excludes a comparison sentence that names only its base year ("increased 3% over fiscal 2024, primarily due to…", Starbucks revenue). Diagnostic, open; no loss in saved runs yet because the passage was not retrieved |
