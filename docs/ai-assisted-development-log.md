@@ -2685,3 +2685,13 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Cost: USD 0.238 at the gate's rates (about USD 0.22 at standard prices, not a bill).
 - Not done: the engine does not use the new requirement yet, so the original report format can still show the wrong sentence. That is step 2 and needs approval.
 - Engine `8e00c622` (was `32158384`), app `38fdb92dd115`. Files: `v1.2-net-margin-report/`, `v1.2-net-margin-attribution/`. Status: the Project Developer approved committing it locally and implementing step 2 on the local branch.
+
+### AI-413: The net margin question asks for an explanation of net margin itself (BC-88, step 2) (2026-12-27)
+
+- The Project Developer approved committing step 1 and the paid check locally (`3d7841f`) and implementing step 2 on the local branch: off by default, offline tests only, review before commit.
+- Change, `scripts/run_s3_mvp.py` only: with `S3_SECOND_REVIEW=on`, R2 of `Q_NPM_001` uses the text of the paid check of AI-412 instead of the question bank text, which also accepts the inputs of net margin. The question bank file, other questions, prompts, models, output schemas, retrieval and authorization are unchanged. No new switch.
+- Expected: the wrong Starbucks sentence no longer appears and nothing else changes. Actual, offline replay of the complete workflow with saved paid answers: in 4 of 4 complete runs (graph and command line) the net margin question ends as insufficient evidence in the original report and the four-category report, and the other 10 questions equal the paid run. When the question is forced to the second review, Sol's saved answers refuse every passage (3 of 3). Made-up sentences that do explain net margin still pass (6 of 6).
+- The input of the first review in the replay equals the input of the paid check exactly, so its saved answers apply.
+- 770 tests passed: the 759 of AI-412 unchanged (one has a new name because its name holds the requirement text), 11 new.
+- Limits: one company in the replay; the positive sentences and their final answers are made up; no complete paid run with the new text yet. With the switch off the old text stays in use and the error remains possible.
+- Engine `af90c736` (was `8e00c622`), app `40d185418d2b`. Files: `v1.2-net-margin-requirement/`, `tests/test_s3_net_margin_requirement.py`. Status: the Project Developer approved a local commit once all tests passed; not pushed.

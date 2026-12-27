@@ -54,6 +54,10 @@ MINI="gpt-5.4-mini-2026-03-17"
 SOL="gpt-6.2-sol"
 SECOND_REVIEW="S3_SECOND_REVIEW"
 RETRIEVAL_F="S3_RETRIEVAL_F"
+# BC-88: the question bank also accepts evidence about the inputs of net margin, and a revenue passage then became "management explained
+# that net margin fell because revenue increased". With S3_SECOND_REVIEW=on this text is asked for instead (R2; paid check of 2026-12-27).
+DIRECT_REQUIREMENT={"Q_NPM_001":"Identify management explanation that directly addresses why net margin changed. A passage that only reports or "
+                    "explains net income, revenue or operating margin addresses a related measure and is insufficient."}
 EMBED="text-embedding-3-small"
 
 def switched_on(name):
@@ -310,6 +314,8 @@ def question_r1(ctx):
     reqs=question.get("required_evidence") or [
         {"requirement_id":"R1","description":"Verify the financial inputs needed for this question."},
         {"requirement_id":"R2","description":question["question"]}]
+    if switched_on(SECOND_REVIEW) and qid in DIRECT_REQUIREMENT:
+        reqs=[{**r,"description":DIRECT_REQUIREMENT[qid]} if r["requirement_id"]=="R2" else r for r in reqs]
     r2,=[r for r in reqs if r["requirement_id"]=="R2"]
     start=time.perf_counter()
     mapped=None

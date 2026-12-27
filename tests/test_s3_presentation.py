@@ -547,7 +547,7 @@ def test_a_review_that_finished_still_reports_the_search(tmp_path):
 # ---- BC-88: net margin. Arithmetic, explanations of related numbers and explanations of net margin itself are three things
 
 MARGIN = "In our consolidated financial results, net margin decreased due to higher cost of sales."
-DIRECT = "Identify management explanation that directly addresses why net margin changed."
+DIRECT = engine.DIRECT_REQUIREMENT["Q_NPM_001"]                    # asked for with S3_SECOND_REVIEW=on
 
 
 def margin_run(folder, asked=P.ACCEPTS_INPUTS["Q_NPM_001"], structured=None, operating_income=None):
