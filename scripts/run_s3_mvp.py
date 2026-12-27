@@ -53,7 +53,13 @@ FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verifie
 MINI="gpt-5.4-mini-2026-03-17"
 SOL="gpt-6.2-sol"
 SECOND_REVIEW="S3_SECOND_REVIEW"
+RETRIEVAL_F="S3_RETRIEVAL_F"
 EMBED="text-embedding-3-small"
+
+def switched_on(name):
+    """Every switch is off unless its value is "on"."""
+    return os.getenv(name,"").strip().lower()=="on"
+
 
 def dump(path,data):
     path.write_text(json.dumps(data,indent=2,ensure_ascii=False,default=str)+"\n",encoding="utf8")
@@ -264,6 +270,25 @@ def prior_only_disclosure(text, fiscal_metadata):
     return mentions(prior) and not mentions(target)
 
 
+def names_even_earlier_year(text, fiscal_metadata):
+    """BC-87: by plain year numbers, no phrases. A year before the prior year is named and the target year is not."""
+    years={int(y) for y in re.findall(r"\b(20[0-4]\d)\b",text)}
+    return fiscal_metadata["target"]["fiscal_year"] not in years and any(y<fiscal_metadata["prior"]["fiscal_year"] for y in years)
+
+
+def excluded_for_year(link,ctx):
+    """A quote that names the prior year but not the target year is excluded. BC-87: "increased 3% over fiscal 2024" is such a quote
+    and is about fiscal 2025. Which year a sentence is about is for Sol to say, once its input states both years (question_sol);
+    Python then excludes only an explicit conflict. Without that answer the quote stays excluded."""
+    fiscal_metadata=ctx.args.fiscal_metadata
+    if not prior_only_disclosure(link["quote"],fiscal_metadata):
+        return False
+    told="comparison_period" in (ctx.rec.get("sol_input") or {}) and link.get("period_matches") is True
+    if told or getattr(ctx,"before_second_review",False):
+        return names_even_earlier_year(link["quote"],fiscal_metadata)
+    return True
+
+
 def question_context(qid,question,company,docs,vectors,client,args,rec):
     return SimpleNamespace(qid=qid,question=question,company=company,docs=docs,vectors=vectors,
                            client=client,args=args,rec=rec,failed_evaluation=False)
@@ -355,6 +380,21 @@ def question_objective_reconciliation(ctx):
                information_gaps=registry["unconfirmed"],reconciliation=data)
 
 
+def without_headings(ranked,top_k):
+    """The first top_k passages that are not just the heading of their own section, and the headings ranked before the last of them."""
+    plain=lambda s:" ".join(s.split()).strip(" .:").casefold()
+    kept,headings=[],[]
+    for row in ranked:
+        if len(kept)==top_k:
+            break
+        path=row["passage"].get("section_path") or []
+        if path and plain(row["passage"]["text"])==plain(path[-1]):
+            headings.append(row["passage"]["id"])
+        else:
+            kept.append(row)
+    return kept,headings
+
+
 def question_retrieval(ctx):
     args=ctx.args
     question=ctx.question
@@ -367,15 +407,20 @@ def question_retrieval(ctx):
     query_text=question["question"]
     if fy_info["status"] == "verified":
         query_text += f" FY{fy_info['fiscal_year']}"
+    retrieval_f=switched_on(RETRIEVAL_F)  # the configuration selected in v1.2-retrieval-granularity/
     prior_info=args.fiscal_metadata["prior"]
-    if prior_info["status"] == "verified":
+    if prior_info["status"] == "verified" and not retrieval_f:
         query_text += f" FY{prior_info['fiscal_year']}"
-    query_text += f" periods ending {args.current} and {args.prior}"
+    if not retrieval_f:
+        query_text += f" periods ending {args.current} and {args.prior}"
     rec["retrieval_query"]=query_text
     rec["fiscal_metadata"]=args.fiscal_metadata
     query=embed(client,[query_text],rec.setdefault("query_embedding",{}))[0]
     start=time.perf_counter()
-    ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=15)
+    ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=len(docs) if retrieval_f else 15)
+    if retrieval_f:
+        ranked,headings=without_headings(ranked,15)
+        rec["retrieval_f"]={"headings_left_out":headings}
     candidates=[r["passage"] for r in ranked]
     candidates,expansion=expand_context(candidates,docs)
     if expansion:
@@ -450,9 +495,10 @@ def awaiting_second_review(ctx):
     """BC-83: passages the rules below would authorize on Mini's word alone. Mini's role means relevance, not that a reason is
     stated, so with S3_SECOND_REVIEW=on (default off) Sol reviews them first. What the rules reject anyway is not sent to Sol."""
     flags=ctx.rec["routing"]
-    if os.getenv(SECOND_REVIEW,"").strip().lower()!="on" or flags["T2"] or flags["T3"] or ctx.rec.get("semantic_risk"):
+    if not switched_on(SECOND_REVIEW) or flags["T2"] or flags["T3"] or ctx.rec.get("semantic_risk"):
         return []  # off, or Sol reviews this question anyway
-    trial=SimpleNamespace(**{**vars(ctx),"rec":{},"causes":{}})  # question_authorization itself, on a copy; nothing is kept
+    # question_authorization itself, on a copy; nothing is kept. BC-87: a quote whose year only Sol can judge is sent to Sol as well.
+    trial=SimpleNamespace(**{**vars(ctx),"rec":{},"causes":{},"before_second_review":True})
     question_authorization(trial)
     return list(trial.causes)
 
@@ -491,6 +537,10 @@ def question_sol(ctx):
     m=ctx.m
     rec=ctx.rec
     payload={"requirement":descriptions,"passages":inputs["passages"],"mini":m}
+    if switched_on(SECOND_REVIEW):  # BC-87: tell Sol which years are compared, so that period_matches can mean something
+        periods={k:ctx.args.fiscal_metadata[k] for k in ("target","prior")}
+        if all(p.get("status")=="verified" for p in periods.values()):
+            payload["comparison_period"]={k:{"fiscal_year":p["fiscal_year"],"period_end":p["period_end"]} for k,p in periods.items()}
     rec["sol_input"]=payload
     sol=invoke(SOL,"medium",5200,semantic.Review,semantic.prompt,payload,rec.setdefault("sol",{}))
     rec["sol"]["parsed"]=sol
@@ -505,7 +555,6 @@ def question_authorization(ctx):
     status=ctx.status
     links=ctx.links
     candidates=ctx.candidates
-    args=ctx.args
     scope_definitions=ctx.scope_definitions
     target_scope=ctx.target_scope
     qid=ctx.qid
@@ -518,7 +567,7 @@ def question_authorization(ctx):
     governed=metric_governance(ctx.docs)  # BC-62: lead-in governance from document structure, not retrieval route
     for l in allowed:
         source=candidates[l["index"]-1]
-        if prior_only_disclosure(l["quote"],args.fiscal_metadata):
+        if excluded_for_year(l,ctx):
             excluded.append(source["id"])
             continue
         role,scope_reason=authorization_role(source,l,target_scope,scope_definitions,

@@ -100,6 +100,7 @@ class _Filing:
             engine.question_mini(ctx)
             if saved["sol"]:
                 engine.question_sol(ctx)
+                ctx.rec["sol_input"] = record.get("sol_input") or {}  # what the saved answer was given for, not what would be asked today
             engine.question_authorization(ctx)
         finally:
             engine.invoke = original
