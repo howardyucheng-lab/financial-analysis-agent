@@ -2628,3 +2628,13 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Expected: only the default changes; an environment variable still overrides it. Actual: as expected, covered by a new test; 315 app and presentation tests passed (a comment line was shortened afterwards for the style check). The engine is unchanged (`4b4bd462`); the app is now `abc0b0c47ee3`. The tests of the engine do not use the changed files and were not repeated.
 - Also corrected: README (English and Chinese), which named only USD 0.20.
 - Status: local only, not committed, not deployed.
+
+### AI-408: Paid check: the second review recognises the year of a passage once its input states the target year (2026-12-27)
+
+- The developer approved two local commits (`5160738` limit, `b4f8cd0` documents) and 21 calls to Sol, cap USD 0.35. Plan, readings, criteria, script and input hashes were frozen before the first call; the scoring was first tried on made-up good and bad answers. Production code, prompt and output schema were not changed.
+- The only difference from the engine's own input is one field, `comparison_period`, with the verified target and prior year.
+- Expected: Starbucks p0279 ("over fiscal 2024", about 2025) accepted, RTX passages about 2024 refused, target-year controls unchanged. Actual: all six criteria passed. p0279 3/3 accepted and authorized; RTX p0268 ("in 2024", no earlier year named) 0/3 accepted; three other RTX passages 0/9, which the second review had marked as matching before; controls 12/12 accepted; no other passage authorized; the same result in all three repeats.
+- Python stays necessary: with a made-up model that always says "matches", the explicit-conflict rule stops three of the four RTX passages but not p0268.
+- Cost: USD 0.263 at the rate used for the cap, about USD 0.238 at the standard price, from tokens, not a bill. No failed call.
+- Limits: seven development questions; all prior-year passages come from one company; p0268 also differs in measure (organic growth); the heading above p0279 names both years; p0279 was put into the candidates by hand because retrieval does not find it. My readings await the developer.
+- Status: supports implementing the BC-87 design together with the retrieval change, each behind a switch that is off by default. Not implemented; the documents are not committed.

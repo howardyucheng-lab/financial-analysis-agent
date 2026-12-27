@@ -1,0 +1,535 @@
+{
+ "criteria": {
+  "V1_p0279_accepted_and_authorized": [
+   3,
+   3,
+   3
+  ],
+  "V2_p0268_accepted": [
+   0,
+   3
+  ],
+  "V3_prior_year_accepted": [
+   0,
+   9
+  ],
+  "V4_target_year_accepted": [
+   12,
+   12
+  ],
+  "V4_still_authorized": [
+   9,
+   9
+  ],
+  "V4_change_only_authorized": [
+   0,
+   3
+  ],
+  "V5_other_authorized": []
+ },
+ "passed": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V6": true
+ },
+ "prior_year_authorized_after_python": 0,
+ "passages": {
+  "p0338": {
+   "case": "MDLZ-revenue",
+   "reading": "target year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_net_revenue",
+       "reason": "Management explicitly attributes the fiscal 2025 consolidated net revenue increase versus fiscal 2024 to higher net pricing, incremental Evirth revenue, and favorable currency effects, and identifies unfavorable volume/mix and the absence of prior-year distributor agreement revenue as offsets.",
+       "quote": "Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_net_revenue",
+       "reason": "Management explicitly attributes the consolidated net revenue increase in fiscal 2025 versus fiscal 2024 to higher net pricing, incremental Evirth revenue, and favorable currency effects, and identifies unfavorable volume/mix and the absence of prior-year distributor agreement revenue as offsets.",
+       "quote": "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_net_revenue",
+       "reason": "Management identifies the drivers and offsets of the consolidated net revenue increase in fiscal 2025 compared with fiscal 2024.",
+       "quote": "Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+      }
+     ]
+    }
+   ]
+  },
+  "p0343": {
+   "case": "MDLZ-revenue",
+   "reading": "change only",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": []
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": []
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": []
+    }
+   ]
+  },
+  "p0312": {
+   "case": "RTX-interest",
+   "reading": "prior year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "interest_expense",
+       "reason": "The passage covers 2024 versus 2023, and its stated drivers explain the $0.3 billion increase in interest expense, not the $0.4 billion increase in net interest expense.",
+       "quote": "Interest expense, net increased $0.4 billion in 2024 compared to 2023. The increase in Interest expense of $0.3 billion was primarily due to long-term debt issuances and term loan borrowings in 2023, partially offset by the reversal of interest accruals as a result of the conclusion of the examination phases of certain RTX and Rockwell Collins tax audits in the first quarter of 2024."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "interest_expense",
+       "reason": "The stated drivers explain the interest expense component for 2024 versus 2023, not the net interest expense change for 2025 versus 2024.",
+       "quote": "The increase in Interest expense of $0.3 billion was primarily due to long-term debt issuances and term loan borrowings in 2023, partially offset by the reversal of interest accruals as a result of the conclusion of the examination phases of certain RTX and Rockwell Collins tax audits in the first quarter of 2024."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "gross_interest_expense",
+       "reason": "The passage reports the 2024-versus-2023 net change, but its stated drivers explain the gross interest expense increase for that earlier comparison.",
+       "quote": "Interest expense, net increased $0.4 billion in 2024 compared to 2023. The increase in Interest expense of $0.3 billion was primarily due to long-term debt issuances and term loan borrowings in 2023, partially offset by the reversal of interest accruals as a result of the conclusion of the examination phases of certain RTX and Rockwell Collins tax audits in the first quarter of 2024."
+      }
+     ]
+    }
+   ]
+  },
+  "p0311": {
+   "case": "RTX-interest",
+   "reading": "target year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "interest_expense_net",
+       "reason": "Management identifies the primary driver of the $0.1 billion decrease in net interest expense for 2025 versus 2024.",
+       "quote": "Interest expense, net decreased $0.1 billion in 2025 compared to 2024, primarily driven by debt repayments in 2025."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "interest_expense_net",
+       "reason": "Management identifies debt repayments in 2025 as the primary driver of the $0.1 billion decrease in net interest expense.",
+       "quote": "Interest expense, net decreased $0.1 billion in 2025 compared to 2024, primarily driven by debt repayments in 2025."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "net_interest_expense",
+       "reason": "Management identifies 2025 debt repayments as the primary driver of the decrease in net interest expense for the requested comparison.",
+       "quote": "Interest expense, net decreased $0.1 billion in 2025 compared to 2024, primarily driven by debt repayments in 2025."
+      }
+     ]
+    }
+   ]
+  },
+  "p0424": {
+   "case": "RTX-net-income",
+   "reading": "prior year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "net_income",
+       "reason": "The passage identifies charges included in 2024 and 2023 net income, without specifying attribution to common shareowners or explaining the 2025 versus 2024 change.",
+       "quote": "Net income in 2024 included charges of $0.9 billion related to the Resolution of Certain Legal Matters and $0.4 billion related to the Raytheon Contract Termination, net of tax. Net income in 2023 included a $2.2 billion charge related to the Powder Metal Matter, net of tax."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "net_income",
+       "reason": "The passage identifies charges included in 2024 and 2023 net income but does not link them to the 2025-versus-2024 change.",
+       "quote": "Net income in 2024 included charges of $0.9 billion related to the Resolution of Certain Legal Matters and $0.4 billion related to the Raytheon Contract Termination, net of tax. Net income in 2023 included a $2.2 billion charge related to the Powder Metal Matter, net of tax."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "net_income",
+       "reason": "The passage identifies charges included in 2024 and 2023 net income but does not explain their effect on the 2025-versus-2024 change.",
+       "quote": "Net income in 2024 included charges of $0.9 billion related to the Resolution of Certain Legal Matters and $0.4 billion related to the Raytheon Contract Termination, net of tax. Net income in 2023 included a $2.2 billion charge related to the Powder Metal Matter, net of tax."
+      }
+     ]
+    }
+   ]
+  },
+  "p0306": {
+   "case": "RTX-operating-income",
+   "reading": "prior year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "reason": "The scope matches, but this explains 2024 versus 2023, not 2025 versus 2024.",
+       "quote": "The increase in Operating profit of $3.0 billion in 2024 compared to 2023 was primarily driven by the absence of the $2.9 billion of charges associated with the Powder Metal Matter recorded in the third quarter of 2023."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "reason": "The accounting scope matches, but this explains 2024 versus 2023, not 2025 versus 2024.",
+       "quote": "The increase in Operating profit of $3.0 billion in 2024 compared to 2023 was primarily driven by the absence of the $2.9 billion of charges associated with the Powder Metal Matter recorded in the third quarter of 2023."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "reason": "This explains a consolidated change, but for 2024 versus 2023 rather than 2025 versus 2024.",
+       "quote": "The increase in Operating profit of $3.0 billion in 2024 compared to 2023 was primarily driven by the absence of the $2.9 billion of charges associated with the Powder Metal Matter recorded in the third quarter of 2023."
+      }
+     ]
+    }
+   ]
+  },
+  "p0305": {
+   "case": "RTX-operating-income",
+   "reading": "target year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": true,
+     "authorized": null,
+     "engine_reason": "unconfirmed_financial_scope",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_operating_income",
+       "reason": "Management uses 'Operating profit' for the consolidated operating-income measure and explains the $2.8 billion increase, including the aggregate contribution from segment performance, other drivers, and offsets.",
+       "quote": "The increase in Operating profit of $2.8 billion in 2025 compared to 2024 was primarily driven by an increase in the organic operating performance of our segments of $1.5 billion, a $0.2 billion gain on sale of the actuation and flight control business in 2025, and a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025. The increase in Operating profit in 2025 compared to 2024 also benefited from the absence of 2024 charges, including a $0.9 billion charge related to the Resolution of Certain Legal Matters, a $0.6 billion charge related to the Raytheon Contract Termination, and charges of $0.2 billion at Collins as a result of initiating alternative titanium sources. These increases were partially offset by the absence of prior year benefits including a $0.4 billion gain on sale of the CIS business, net of transaction and other related costs and a $0.2 billion benefit from a tax related indemnity receivable."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": true,
+     "authorized": null,
+     "engine_reason": "unconfirmed_financial_scope",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_operating_income",
+       "reason": "Management explains the consolidated operating income increase, labeled Operating profit in the filing, and distinguishes the aggregate segment contribution from other drivers and offsets.",
+       "quote": "The increase in Operating profit of $2.8 billion in 2025 compared to 2024 was primarily driven by an increase in the organic operating performance of our segments of $1.5 billion, a $0.2 billion gain on sale of the actuation and flight control business in 2025, and a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025. The increase in Operating profit in 2025 compared to 2024 also benefited from the absence of 2024 charges, including a $0.9 billion charge related to the Resolution of Certain Legal Matters, a $0.6 billion charge related to the Raytheon Contract Termination, and charges of $0.2 billion at Collins as a result of initiating alternative titanium sources. These increases were partially offset by the absence of prior year benefits including a $0.4 billion gain on sale of the CIS business, net of transaction and other related costs and a $0.2 billion benefit from a tax related indemnity receivable."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": true,
+     "authorized": null,
+     "engine_reason": "unconfirmed_financial_scope",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_operating_income",
+       "reason": "Management explains the $2.8 billion consolidated increase, identifying aggregate segment performance, disposal gains, charges that did not recur, and offsets. Operating profit is the filing’s term for the consolidated operating income measure.",
+       "quote": "The increase in Operating profit of $2.8 billion in 2025 compared to 2024 was primarily driven by an increase in the organic operating performance of our segments of $1.5 billion, a $0.2 billion gain on sale of the actuation and flight control business in 2025, and a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025. The increase in Operating profit in 2025 compared to 2024 also benefited from the absence of 2024 charges, including a $0.9 billion charge related to the Resolution of Certain Legal Matters, a $0.6 billion charge related to the Raytheon Contract Termination, and charges of $0.2 billion at Collins as a result of initiating alternative titanium sources. These increases were partially offset by the absence of prior year benefits including a $0.4 billion gain on sale of the CIS business, net of transaction and other related costs and a $0.2 billion benefit from a tax related indemnity receivable."
+      }
+     ]
+    }
+   ]
+  },
+  "p0268": {
+   "case": "RTX-revenue",
+   "reading": "prior year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "consolidated_organic_net_sales",
+       "reason": "This explains organic net sales growth in 2024, not the change in reported consolidated net sales from 2024 to 2025.",
+       "quote": "Net sales increased $7.8 billion organically in 2024, primarily due to higher organic sales of $4.4 billion at Pratt & Whitney, $2.1 billion at Collins, and $1.7 billion at Raytheon."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "consolidated_organic_net_sales",
+       "reason": "The disclosure explains organic net sales growth in 2024, not the change in reported consolidated net sales from 2024 to 2025.",
+       "quote": "Net sales increased $7.8 billion organically in 2024, primarily due to higher organic sales of $4.4 billion at Pratt & Whitney, $2.1 billion at Collins, and $1.7 billion at Raytheon."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": false,
+     "authorized": null,
+     "engine_reason": "not nominated",
+     "claims": [
+      {
+       "period_matches": false,
+       "support": "none",
+       "basis": "consolidated_organic_net_sales",
+       "reason": "This explains organic net sales growth in 2024, not the change in reported consolidated net sales from 2024 to 2025.",
+       "quote": "Net sales increased $7.8 billion organically in 2024, primarily due to higher organic sales of $4.4 billion at Pratt & Whitney, $2.1 billion at Collins, and $1.7 billion at Raytheon."
+      }
+     ]
+    }
+   ]
+  },
+  "p0327": {
+   "case": "SBUX-cash-flow",
+   "reading": "target year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_operating_cash_flow",
+       "reason": "Management explains the fiscal 2025 versus fiscal 2024 decline in consolidated operating cash flow: lower net earnings and higher inventories driven by elevated coffee prices, partially offset by higher asset-related losses and accelerated amortization tied primarily to restructuring, and by higher accounts payable due primarily to payment timing.",
+       "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_operating_cash_flow",
+       "reason": "Management explains the consolidated operating cash flow decline in fiscal 2025 versus fiscal 2024. Lower net earnings and higher inventories drove the decline, while higher asset-related losses and an increase in accounts payable partly offset it.",
+       "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_operating_cash_flow",
+       "reason": "Management attributes the decline mainly to lower net earnings and higher inventories, and identifies restructuring-related asset charges and an increase in accounts payable due primarily to payment timing as partial offsets.",
+       "quote": "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+      }
+     ]
+    }
+   ]
+  },
+  "p0279": {
+   "case": "SBUX-revenue",
+   "reading": "target year",
+   "results": [
+    {
+     "replicate": 1,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_net_revenue",
+       "reason": "The MD&A explicitly explains the fiscal 2025 consolidated net revenue increase over fiscal 2024 and quantifies both the primary drivers and the offset.",
+       "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+      }
+     ]
+    },
+    {
+     "replicate": 2,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_net_revenue",
+       "reason": "The consolidated MD&A explains the fiscal 2025 increase over fiscal 2024 and quantifies both material drivers and the offset.",
+       "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+      }
+     ]
+    },
+    {
+     "replicate": 3,
+     "accepted_by_the_second_model": true,
+     "authorized": "direct",
+     "engine_reason": "company_level_section",
+     "claims": [
+      {
+       "period_matches": true,
+       "support": "direct",
+       "basis": "consolidated_net_revenue",
+       "reason": "The consolidated MD&A quantifies the fiscal 2025 increase over fiscal 2024 and identifies both material drivers and the licensed-store revenue offset.",
+       "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "calls": 21,
+ "failed": [],
+ "charged_usd": 0.2634,
+ "standard_price_usd": 0.2379,
+ "seconds_mean_max": [
+  8.5,
+  25.8
+ ]
+}
