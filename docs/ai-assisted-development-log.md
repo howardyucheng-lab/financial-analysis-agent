@@ -2661,3 +2661,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Cost: 39 calls, USD 0.211 at the gate's rates (about USD 0.16 at standard prices, not a bill), 164 seconds; highest need USD 0.316, which would not fit the USD 0.27 default for local starts.
 - Correction by the Project Developer: AI first recorded that higher revenue was not a reason for the lower margin and proposed to stop accepting revenue passages. Revenue is the denominator, so it is one of the arithmetic reasons (about -0.28 of -5.40 points, against about -5.12 from lower net income). The record now names the two real errors: the relation is attributed to management, and the main factor is missing. The passages should be kept and labelled, not dropped.
 - Status: BC-87 confirmed on one development filing. Both switches should stay off until BC-88 is fixed. The Project Developer approved committing the results locally.
+
+### AI-411: Investigate the net margin attribution (BC-88) without cost and propose a fix (2026-12-27)
+
+- The Project Developer approved committing the paid run's documents (`40da018`) and asked for a proposal that keeps revenue as an arithmetic factor instead of dropping it.
+- Expected: find a way to tell the arithmetic effect, explanations of related measures and explanations of net margin itself apart.
+- Actual: the change in net margin splits exactly into a net income part and a revenue part in all 15 saved records (2 companies). The size of each part depends on the order of the two steps (Ball Corporation: revenue -3.53 or -0.80 points), so a report has to state the order.
+- A word search in 64 development filings of 29 companies found no passage that explains why net margin changed; Ball Corporation only describes what the ratio includes. A word search can miss other wordings. A first version of this search treated different years of one company as duplicates; duplicates are now detected by file content.
+- In the Starbucks run, the operating margin and revenue questions already hold confirmed explanations that a report can refer to without another model call.
+- The final prompt already asks to keep figures, management explanations and interpretation apart, and the model still mixed them, so another prompt rule is not proposed.
+- Proposal: show the three kinds separately in the four-category report (offline), and change the requirement text of this one question after a small paid check (30 calls, estimated USD 0.27, proposed cap USD 0.35). Real positive examples are missing, so that check would use two made-up sentences and could not prove recognition in real filings.
+- Status: approved by the Project Developer on 2026-12-27 with both recommended decisions (a passage that explains net income counts as a related explanation; revenue is calculated first). At this point there is no engine or app change and no paid call. Files: `docs/S3-simplified-mvp/experiments/v1.2-net-margin-attribution/`.
