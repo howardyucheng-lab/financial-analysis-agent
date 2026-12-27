@@ -1,0 +1,119 @@
+{
+ "group": "D",
+ "replicate": 2,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "Discusses operating margin change, not net margin.",
+    "limitation": "Related profitability measure only."
+   },
+   "p2": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin change, not net margin.",
+    "limitation": "Segment-level operating margin is not the requested measure."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Reports net revenues only, with no margin explanation.",
+    "limitation": "No margin basis."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Explains net revenues by segment, not net margin.",
+    "limitation": "Revenue driver only."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "Cash flow explanation, unrelated to net margin.",
+    "limitation": "Different financial statement measure."
+   },
+   "p6": {
+    "relevance": "context",
+    "reason": "Explains operating margin contraction, not net margin.",
+    "limitation": "Operating margin is not net margin."
+   },
+   "p7": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains why net margin declined, including an offset.",
+    "limitation": "None."
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Explains operating expense ratios, not net margin.",
+    "limitation": "Related but not the requested measure."
+   },
+   "p9": {
+    "relevance": "context",
+    "reason": "Explains North America operating margin contraction, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue changes, not net margin.",
+    "limitation": "No margin explanation."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Notes impairment and disposition charges, but does not explain net margin change.",
+    "limitation": "Accounting charge detail only."
+   },
+   "p12": {
+    "relevance": "context",
+    "reason": "Explains operating loss increase, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p13": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Segment-level operating margin only."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Explains product and distribution cost ratio, not net margin.",
+    "limitation": "Cost ratio only."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Explains net revenue increase, not net margin.",
+    "limitation": "Revenue only."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly states the reasons net margin declined and includes the partial offset from lower income tax expense."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 7,
+    "source_basis": "unknown",
+    "role": "direct",
+    "source_quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense.",
+    "limitation": "Direct net margin explanation; basis is unknown because the passage does not specify a different measure."
+   }
+  ]
+ },
+ "sol": {
+  "target_basis": "consolidated_net_margin",
+  "status": "supported",
+  "claims": [
+   {
+    "index": 7,
+    "basis": "consolidated_net_margin",
+    "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense.",
+    "period_matches": true,
+    "support": "direct",
+    "reason": "Management explicitly identifies the primary drivers of the consolidated net margin decline and the partial offset for fiscal 2025 versus fiscal 2024."
+   }
+  ],
+  "reason": "Passage 7 directly explains the change in consolidated net margin for the requested fiscal-year comparison."
+ },
+ "error": null
+}

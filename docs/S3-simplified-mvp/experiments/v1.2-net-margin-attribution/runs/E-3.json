@@ -1,0 +1,119 @@
+{
+ "group": "E",
+ "replicate": 3,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "Explains operating margin change, not net margin.",
+    "limitation": "Different measure from net margin."
+   },
+   "p2": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Segment-level operating margin only."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Reports total net revenues, not margin change.",
+    "limitation": "No margin explanation."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue change, not margin change.",
+    "limitation": "Revenue drivers only."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "Cash flow movement unrelated to net margin.",
+    "limitation": "Not a margin measure."
+   },
+   "p6": {
+    "relevance": "context",
+    "reason": "Explains operating margin contraction, not net margin.",
+    "limitation": "Operating margin only."
+   },
+   "p7": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains why net margin changed.",
+    "limitation": "Partial explanation only; says 'due in part'."
+   },
+   "p8": {
+    "relevance": "context",
+    "reason": "Explains expense ratio changes, not net margin directly.",
+    "limitation": "Cost ratio, not net margin."
+   },
+   "p9": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue change, not margin change.",
+    "limitation": "No margin discussion."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Impairment and disposition charges note, not net margin explanation.",
+    "limitation": "Accounting note only."
+   },
+   "p12": {
+    "relevance": "context",
+    "reason": "Explains operating loss change, not net margin.",
+    "limitation": "Different profit measure."
+   },
+   "p13": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p14": {
+    "relevance": "context",
+    "reason": "Explains product and distribution costs ratio, not net margin directly.",
+    "limitation": "Cost ratio only."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue change, not margin change.",
+    "limitation": "No margin explanation."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "One passage directly attributes the net margin decline to restructuring and impairment costs, but it gives only part of the explanation and no fuller causal breakdown."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 7,
+    "source_basis": "unknown",
+    "role": "direct",
+    "source_quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs.",
+    "limitation": "Directly addresses net margin change, but only as a partial explanation."
+   }
+  ]
+ },
+ "sol": {
+  "target_basis": "consolidated_net_margin",
+  "status": "partial",
+  "claims": [
+   {
+    "index": 7,
+    "basis": "consolidated_net_margin",
+    "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "Management explicitly attributes part of the consolidated net margin decline to restructuring and impairment costs. The phrase “due in part” makes clear that this is not the complete explanation."
+   }
+  ],
+  "reason": "The filing identifies a cause of the fiscal 2025 net margin decline versus fiscal 2024, but the supplied passages do not explain the rest. Explanations of operating margin, revenue, or other measures do not fill that gap."
+ },
+ "error": null
+}

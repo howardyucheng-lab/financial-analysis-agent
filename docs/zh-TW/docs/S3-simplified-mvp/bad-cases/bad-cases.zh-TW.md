@@ -750,7 +750,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：已用現行引擎的規則直接測試原文確認。[發現經過](../../../../S3-simplified-mvp/experiments/v1.2-sbux-second-review-live/RESULTS.zh-TW.md)
 - **相關**：營收題漏掉 p0279 的檢索問題是先前已知的。
 
-### BC-88｜把「營收增加」寫成管理階層對淨利率下降的解釋【V1.2 Diagnostic｜來源歸屬與最後回答的缺陷｜Open｜未修正】
+### BC-88｜把「營收增加」寫成管理階層對淨利率下降的解釋【V1.2 Diagnostic｜來源歸屬與最後回答的缺陷｜Open｜部分修正，只在本機，預設關閉】
 
 - **現象**：Starbucks 付費執行中，淨利率題的回答寫「Management explained that fiscal 2025 net margin declined … because total net revenues increased 3%」。引用的段落（p0272、p0279）只談營收，沒有提到淨利率。
 - **錯在哪裡**：
@@ -760,7 +760,11 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **沒有攔下來的地方**：自動檢查只看引用和數字，看不出說明的是哪一個指標。四類報告也把 p0272 列為淨利率的部分說明。
 - **影響**：使用者會以為管理階層說過這句話，也會以為營收是主要原因。保存的 12 次舊執行中，這一題從來沒有授權過段落，所以以前沒有發現。
 - **與 BC-87 修正、檢索方式 F 的關係**：要求的文字和送審路徑都是舊的，關掉年度判斷也會發生。但候選段落改變後，第一個模型的判斷也變了，這一題才送到 Sol。一次執行無法分辨是候選改變，還是模型本來就會變動。
-- **建議的方向**：保留營收段落，但分成三類：計算上的影響（Python）、管理階層對相關數字的說明、管理階層對淨利率的直接說明。只有第三類可以寫成「管理階層解釋淨利率」。[修正方案](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-attribution/PLAN.zh-TW.md)（2026-12-27 核准第一部分，尚未完成）。
+- **建議的方向**：保留營收段落，但分成三類：計算上的影響（Python）、管理階層對相關數字的說明、管理階層對淨利率的直接說明。只有第三類可以寫成「管理階層解釋淨利率」。[修正方案](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-attribution/PLAN.zh-TW.md)。
+- **目前進度（2026-12-27）**：
+  1. 四類報告已分開這三類內容，Starbucks 的錯誤說法不再顯示為淨利率的說明（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-report/RESULTS.zh-TW.md)）。原本格式的報告仍會顯示錯誤的句子。
+  2. 新的要求文字已通過付費驗證：舊文字 3 次都出錯，新文字 0 次；自編的真正說明 6 次都接受（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-attribution/RESULTS.zh-TW.md)）。**引擎還沒有使用新文字**，等待核准。
+- **不是偶然**：同樣的輸入再問 Sol 3 次，每次都出現相同的錯誤。
 - **更正（2026-12-27）**：最初的紀錄認為「營收增加不是淨利率下降的原因」，並建議不再接受營收段落。專案開發者指出營收改變在計算上確實是原因之一，所以改為上面的說法。
 - **確認程度**：已用保存的紀錄逐步追查，拆分的數字由 Python 計算。[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-year-and-retrieval-live/RESULTS.zh-TW.md)
 - **相關**：BC-83（把變動當成原因）、BC-84（說明的是相關但不同的指標）。

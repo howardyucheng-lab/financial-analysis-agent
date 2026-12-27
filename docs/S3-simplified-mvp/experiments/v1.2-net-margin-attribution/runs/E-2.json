@@ -1,0 +1,119 @@
+{
+ "group": "E",
+ "replicate": 2,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "Describes an overall operating margin decrease, but not net margin.",
+    "limitation": "Related measure only."
+   },
+   "p2": {
+    "relevance": "context",
+    "reason": "Explains operating margin contraction in a segment, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Reports revenue growth, not margin change explanation.",
+    "limitation": "No margin explanation."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue drivers, not net margin.",
+    "limitation": "Related to revenue only."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "Cash flow movement, unrelated to net margin.",
+    "limitation": "Different measurement."
+   },
+   "p6": {
+    "relevance": "context",
+    "reason": "Explains operating margin contraction, not net margin.",
+    "limitation": "Operating margin only."
+   },
+   "p7": {
+    "relevance": "highly_relevant",
+    "reason": "Directly addresses why net margin changed.",
+    "limitation": ""
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Expense ratio change, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p9": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Revenue explanation, not net margin.",
+    "limitation": "No margin explanation."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Impairment charges note, not net margin explanation.",
+    "limitation": "Accounting detail only."
+   },
+   "p12": {
+    "relevance": "irrelevant",
+    "reason": "Explains segment operating loss, not net margin.",
+    "limitation": "Not net margin."
+   },
+   "p13": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Expense percentage increase, not net margin.",
+    "limitation": "No net margin explanation."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Revenue change explanation, not net margin.",
+    "limitation": "No margin explanation."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly explains the change in net margin and gives the cause."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 7,
+    "source_basis": "unknown",
+    "role": "direct",
+    "source_quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs.",
+    "limitation": "States a direct cause for net margin change but only 'due in part' and without quantification."
+   }
+  ]
+ },
+ "sol": {
+  "target_basis": "consolidated_net_margin",
+  "status": "partial",
+  "claims": [
+   {
+    "index": 7,
+    "basis": "consolidated_net_margin",
+    "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "Management explicitly links restructuring and impairment costs to the net margin decline, but identifies them as only part of the explanation."
+   }
+  ],
+  "reason": "The filing explains part of the fiscal 2025 net margin decline versus fiscal 2024. The other passages address related measures or costs without explicitly linking them to the net margin change."
+ },
+ "error": null
+}

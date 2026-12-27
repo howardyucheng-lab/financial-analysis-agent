@@ -1,7 +1,7 @@
 # Whitelist (approved production file set, REPOSITORY-SCOPE section 4). Everything else is excluded:
 # experiments, notebooks, tests, docs, .env and other local files, var/, virtual environments.
 *
-# Core runtime 32158384 (candidate-fingerprint.json, 76 files)
+# Core runtime 8e00c622 (candidate-fingerprint.json, 76 files)
 !pyproject.toml
 !scripts/fiscal_metadata.py
 !scripts/review_concept_mapping.py
@@ -79,8 +79,8 @@
 !src/financial_analysis_agent/tools/signals.py
 !src/financial_analysis_agent/tools/working_capital_screening.py
 # Freeze records read by app/s3_ui/runtime_check.py
-!docs/S3-simplified-mvp/experiments/v1.2-period-retrieval-integration/freeze.json
-!docs/S3-simplified-mvp/experiments/v1.2-period-retrieval-integration/candidate-fingerprint.json
+!docs/S3-simplified-mvp/experiments/v1.2-net-margin-report/freeze.json
+!docs/S3-simplified-mvp/experiments/v1.2-net-margin-report/candidate-fingerprint.json
 # Application (app freeze e28996c0836c) without dev tools
 !app/s3_ui/
 !app/streamlit_app.py

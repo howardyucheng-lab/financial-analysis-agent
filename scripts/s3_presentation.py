@@ -9,8 +9,11 @@ Rules, in order (everything that fits none of the first three is a gap):
 3. explanation  a passage the run accepted, the current engine rules still accept (s3_authorization_recheck.py), and the second
                 model review marked as giving the reason, or part of it, for this very measure; quoted word for word;
 4. gap          missing, contradictory, unconfirmed or not examined. Every item has a number (4.1, 4.2, ...) that other places refer to.
+The net margin question keeps three things apart (BC-88): the arithmetic effect of net income and revenue (calculation), explanations the
+same run confirmed for related numbers (block 3, under their own names), and explanations of net margin itself.
 Sentences written by a model are kept only under record.model_text.
 """
+import copy
 import hashlib
 import json
 import os
@@ -60,6 +63,12 @@ QUESTIONS = {  # id: (metrics shown as facts, what an explanation has to be abou
     "Q_DEBT_001": (["current_long_term_debt", "noncurrent_long_term_debt"], "long-term debt", None),
 }
 SECTIONS = {"Q_CA_001": "current assets", "Q_CL_001": "current liabilities"}
+# BC-88: a passage about net income or revenue explains an input of net margin, not net margin. The confirmed explanations of these
+# questions are therefore shown under their own names. Nothing is decided again here.
+RELATED_QUESTIONS = {"Q_NPM_001": ("Q_OPM_001", "Q_OPI_001", "Q_NET_001", "Q_REV_001")}
+# The requirement that saved runs were reviewed with. It also accepted evidence about the inputs of net margin, so a passage accepted under
+# it is not known to explain net margin itself.
+ACCEPTS_INPUTS = {"Q_NPM_001": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."}
 ROW_METRICS = {"ocf": "operating_cash_flow", "revenue": "revenue", "operating_income": "operating_income", "inventory": "inventory"}
 STATEMENTS = {"income": "income statement", "balance": "balance sheet", "flow": "cash flow statement"}
 # Concepts whose use as the metric is still to be decided by the project developer (V1.2 plan, decision 3).
@@ -79,6 +88,7 @@ PASSAGE_GAPS = {  # reason: (label, meaning, next step), most useful first
     "basis": ("Different accounting basis", "This passage is about net income on another basis than the verified amount, which is the parent company share. It cannot explain that amount.", "Check whether the filing explains the parent company share separately."),
     "measure": ("Different measure", "This passage belongs to an explanation of another measure, not of {subject}.", "Not usable for this question unless the filing links the two measures."),
     "related": ("Explains a related measure", "This passage explains {other}. It was not confirmed as a full explanation of {subject}.", "Decide whether the explanation of {other} also answers this question."),
+    "input": ("Not confirmed for net margin itself", "This passage was accepted under a requirement that also allowed evidence about net income and revenue, the inputs of net margin. It was not confirmed that it says why net margin changed.", "Read the passage. If it is about net income or revenue only, it does not answer this question."),
     "basis_open": ("Accounting basis not confirmed", "This passage does not make clear which net income it means. The verified amount is the parent company share.", "Read the surrounding text and confirm the basis."),
     "measure_open": ("Measure not confirmed", "The system could not confirm that this passage is about {subject}.", "Read the surrounding text and confirm the measure."),
     "not_rechecked": ("Could not be checked again", "The saved record is not enough to apply the current checks to this passage.", "Run the question again, or read the passage in the filing."),
@@ -107,7 +117,7 @@ CAUSE_TEXT = {
     "not_examined": "The reason was not examined.",
 }
 CAUSE_REASONS = {  # status of the reason: the passages that lead to it, in this order
-    "unconfirmed": ("cause_open", "basis_open", "measure_open", "not_rechecked"), "related": ("basis", "measure", "related"),
+    "unconfirmed": ("cause_open", "basis_open", "measure_open", "not_rechecked"), "related": ("basis", "measure", "related", "input"),
     "candidates_waiting": ("scope", "pending"),
 }
 CELL_STATES = {"conflict": "Conflicting values", "definition_pending": "Pending review", "different_definition": "Not available"}
@@ -372,6 +382,23 @@ class Calculator:
         else:
             self.add(name, formula, number(now, 2) + "x", number(before, 2) + "x", number(now - before, 2, True) + "x", [top, bottom], {"x": now - before})
 
+    def margin_effects(self):
+        """Net margin = net income / revenue. Revenue is changed first, then net income; the two effects add up exactly. Changed in the
+        other order they differ, so both are given (BC-88)."""
+        income, sales = self.pair("net_income"), self.pair("revenue")
+        if None in income + sales or min(sales) <= 0:
+            return                                          # the ratio already reports what is missing
+        (n1, n0), (r1, r0) = ([Fraction(x) for x in pair] for pair in (income, sales))
+        total = (n1 / r1 - n0 / r0) * 100
+        effects = {"net_income": (n1 / r1 - n0 / r1) * 100, "revenue": (n0 / r1 - n0 / r0) * 100}
+        other = {"net_income": (n1 / r0 - n0 / r0) * 100, "revenue": (n1 / r1 - n1 / r0) * 100}
+        show = lambda v: number(v, 2, True)  # noqa: E731
+        rows = [{"metric": m, "name": METRICS[m][0], "change": number((pair[0] - pair[1]).scaleb(-6), self.run.digits, True), "effect": show(effects[m]),
+                 "other_order": show(other[m]), "exact": str(effects[m]), "exact_other_order": str(other[m])} for m, pair in (("net_income", income), ("revenue", sales))]
+        rows.sort(key=lambda x: -abs(effects[x["metric"]]))
+        self.items.append({"category": "calculation", "kind": "effects", "name": "Net margin", "rows": rows, "total": show(total), "exact_total": str(total),
+                           "rounding": rounding([x["effect"] for x in rows], show(total)), "inputs": self.inputs(["net_income", "revenue"])})
+
     def growth_gap(self):
         pairs = {m: self.pair(m) for m in ("inventory", "revenue")}
         absent = [m for m, pair in pairs.items() if None in pair]
@@ -503,6 +530,7 @@ def calculations(run, question, facts_out, derived, gaps):
         calc.ratio("Operating margin", "operating income ÷ revenue", "operating_income", "revenue", True)
     if qid == "Q_NPM_001":
         calc.ratio("Net margin", "net income (parent company share) ÷ revenue", "net_income", "revenue", True)
+        calc.margin_effects()
     if qid == "Q_DEBT_001":
         debt(run, calc, question, facts_out, gaps)
     elif qid == "Q_OCF_003":
@@ -554,6 +582,12 @@ def decided_now(run, qid, identity):
     return "direct" if any(r["role"] == "direct" for r in good) else "partial", None, [r["quote"] for r in good]
 
 
+def accepted_for_inputs(qid, record):
+    """The saved review was asked for the inputs of the measure too. Without a saved requirement text the same is assumed."""
+    asked = [e.get("description") for e in (record.get("mini_input") or {}).get("required_evidence") or [] if e.get("requirement_id") == "R2"]
+    return qid in ACCEPTS_INPUTS and asked in ([], [None], [ACCEPTS_INPUTS[qid]])
+
+
 def strength(run, qid, identity):
     """(supported | partial | related | cause_open, the measure explained if it is another one)."""
     role, _, _ = decided_now(run, qid, identity)
@@ -598,6 +632,8 @@ def passages(run, question, record, subject, similar, on_page):
         line = next((n for n in similar if n.lower() in words), None)          # the filing's own line name decides what is explained
         if line and kind in ("supported", "partial"):
             kind, other = "related", line
+        if kind in ("supported", "partial") and accepted_for_inputs(qid, record):
+            kind = "input"
         return put(identity, kind, [q for q in quotes if q in current] or quotes, used=True, other=other)
 
     authorized = {s["id"] for e in question["authorized_explanations"] for s in e["sources"]}
@@ -744,6 +780,8 @@ def summary(run, metrics, facts_out, calcs, explanations, gaps, cause):
             out.append(["calculation", f"{item['name']}: USD {item['change'] or item['current']} million{rate}."])
         else:
             out.append(["calculation", f"{item['name']}: {item['prior']} to {item['current']}, {item['change']}."])
+    for item in (c for c in calcs if c["kind"] == "effects"):
+        out.append(["calculation", f"Arithmetic effect on {item['name'].lower()}: " + ", ".join(f"{x['name'].lower()} {x['effect']} pp" for x in item["rows"]) + "."])
     for item in (c for c in calcs if c["kind"] == "split"):
         if item["mode"] == "level":
             out.append(["calculation", "Largest lines: " + ", ".join(f"{x['label']} ({x['effect']})" for x in item["lines"][:2]) + "."])
@@ -766,6 +804,30 @@ def summary(run, metrics, facts_out, calcs, explanations, gaps, cause):
         listed = [g for g in gaps if g["kind"] == "passage" and g["reason"] in kinds] or [g for g in gaps if g["kind"] == "cause"]
         out.append(["gap", CAUSE_TEXT[cause].format(n=len(listed)) + f" See {items(listed)}."])
     return out
+
+
+def related_explanations(questions):
+    """BC-88: for the net margin question, what the same run confirmed about related numbers. Called when all questions are done; it only
+    refers to their results: "explained" with the passages, "not_confirmed", "not_examined", or "not_in_this_run"."""
+    done = {q["question_id"]: q for q in questions}
+    for q in questions:
+        out = []
+        for qid in RELATED_QUESTIONS.get(q["question_id"], ()):
+            other = done.get(qid)
+            state = "not_in_this_run" if other is None else "explained" if other["explanations"] else "not_examined" if other["cause"] == "not_examined" else "not_confirmed"
+            out.append({"question_id": qid, "subject": QUESTIONS[qid][1], "state": state, "explanations": copy.deepcopy(other["explanations"]) if other else []})
+        if not out:
+            continue
+        q["related_explanations"] = out
+        names = [x["subject"] for x in out if x["state"] == "explained"]
+        if names:
+            at = next((i for i, (kind, _) in enumerate(q["summary"]) if kind == "gap"), len(q["summary"]))
+            listed = ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
+            q["summary"].insert(at, ["explanation", f"For related numbers, not for {QUESTIONS[q['question_id']][1]} itself: block 3 quotes the company's explanation of {listed}."])
+        shown = {e["id"]: x["subject"] for x in out for e in x["explanations"]}
+        for g in q["gaps"]:
+            if g["kind"] == "passage" and g["id"] in shown:
+                g["next"], g["see"] = f"None. Block 3 shows this passage as an explanation of {shown[g['id']]}.", None
 
 
 def items(gaps):
@@ -868,10 +930,12 @@ def build(folder, report=None):
     saved = folder / "composer/investigation-report.json"
     report = report or read(saved) or compose_run(folder)
     run = Run(folder, report)
+    questions = [present(run, question) for question in report["questions"]]
+    related_explanations(questions)
     return {"presentation_version": VERSION, "rule_files": rule_files(), "ticker": report["ticker"], "filing": report["filing"], "current": run.current, "prior": run.prior,
             "years": {e: run.year(e) for e in (run.current, run.prior)}, "tables_from_fallback": sorted(run.fallback),
             "report_sha256": hashlib.sha256(saved.read_bytes().replace(b"\r\n", b"\n")).hexdigest() if saved.is_file() else None,
-            "questions": [present(run, question) for question in report["questions"]]}
+            "questions": questions}
 
 
 def dumps(data):

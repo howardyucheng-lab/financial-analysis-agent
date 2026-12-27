@@ -1,0 +1,170 @@
+{
+ "group": "B",
+ "replicate": 1,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "Mentions an overall decrease in operating margin, but does not explain why beyond referring to unspecified preceding changes.",
+    "limitation": "No causal factors stated in the quoted sentence."
+   },
+   "p2": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains the operating margin change with specific causes and quantified impacts.",
+    "limitation": "Addresses operating margin, not net margin."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Only reports total net revenues; no margin explanation.",
+    "limitation": "No margin discussion."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue change, not margin change.",
+    "limitation": "Revenue drivers only."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "Cash flow statement, not margin.",
+    "limitation": "Different measure."
+   },
+   "p6": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains operating margin contraction and provides quantified drivers.",
+    "limitation": "Addresses operating margin, not net margin."
+   },
+   "p7": {
+    "relevance": "irrelevant",
+    "reason": "Expense ratio change unrelated to net margin explanation.",
+    "limitation": "Not a net margin explanation."
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Explains store operating expense ratios, not margin change overall.",
+    "limitation": "Expense ratio only."
+   },
+   "p9": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains operating margin contraction with specific drivers and amounts.",
+    "limitation": "Addresses operating margin, not net margin."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue growth, not margin change.",
+    "limitation": "No margin explanation."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Impairment/disposition charges are disclosed, but not tied to net margin change in the passage.",
+    "limitation": "No direct margin-change explanation."
+   },
+   "p12": {
+    "relevance": "irrelevant",
+    "reason": "Explains operating loss increase, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p13": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains operating margin contraction with quantified causes.",
+    "limitation": "Addresses operating margin, not net margin."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Explains an expense ratio increase, not margin change.",
+    "limitation": "Not a net margin explanation."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue increase, not margin change.",
+    "limitation": "Revenue drivers only."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     2,
+     6,
+     9,
+     13
+    ],
+    "reason": "The passages explain changes in operating margin, not net margin, and no passage directly addresses why net margin changed."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 2,
+    "source_basis": "unknown",
+    "role": "partial",
+    "source_quote": "Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+    "limitation": "Explains operating margin, not net margin."
+   },
+   {
+    "requirement_id": "R2",
+    "evidence_index": 6,
+    "source_basis": "unknown",
+    "role": "partial",
+    "source_quote": "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+    "limitation": "Explains operating margin, not net margin."
+   },
+   {
+    "requirement_id": "R2",
+    "evidence_index": 9,
+    "source_basis": "unknown",
+    "role": "partial",
+    "source_quote": "Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+    "limitation": "Explains operating margin, not net margin."
+   },
+   {
+    "requirement_id": "R2",
+    "evidence_index": 13,
+    "source_basis": "unknown",
+    "role": "partial",
+    "source_quote": "Operating margin contracted 500 basis points to 47.3%, primarily driven by a decline in our North American Coffee Partnership joint venture income (approximately 350 basis points) and higher global product costs (approximately 90 basis points).",
+    "limitation": "Explains operating margin, not net margin."
+   }
+  ]
+ },
+ "sol": {
+  "target_basis": "net_margin",
+  "status": "unresolved",
+  "claims": [
+   {
+    "index": 2,
+    "basis": "international_operating_margin",
+    "quote": "Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points).",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The passage explains the International segment's operating margin contraction, not the change in net margin."
+   },
+   {
+    "index": 6,
+    "basis": "consolidated_operating_margin",
+    "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+    "period_matches": true,
+    "support": "none",
+    "reason": "Management explicitly attributes these drivers to consolidated operating margin, not net margin."
+   },
+   {
+    "index": 9,
+    "basis": "north_america_operating_margin",
+    "quote": "Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points).",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The passage explains the North America segment's operating margin contraction, not the change in net margin."
+   },
+   {
+    "index": 13,
+    "basis": "channel_development_operating_margin",
+    "quote": "Operating margin contracted 500 basis points to 47.3%, primarily driven by a decline in our North American Coffee Partnership joint venture income (approximately 350 basis points) and higher global product costs (approximately 90 basis points).",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The passage explains the Channel Development segment's operating margin contraction, not the change in net margin."
+   }
+  ],
+  "reason": "None of the supplied passages explicitly explains why net margin changed from fiscal 2024 to fiscal 2025. The operating margin explanations cover the requested period but address a different measure."
+ },
+ "error": null
+}

@@ -110,6 +110,28 @@ def test_fixed_text_of_every_demo_result(monkeypatch):
                 assert "No sufficient explanation was identified" in json.dumps(shown["gaps"])
 
 
+@pytest.mark.parametrize("run_id", ["SBUX-382dd147", "MDLZ-da2f8ed9"])
+def test_net_margin_keeps_three_kinds_of_information_apart(monkeypatch, run_id):
+    """BC-88: arithmetic, explanations of related numbers, explanations of net margin itself."""
+    four(monkeypatch)
+    run = run_store.load_demo(run_id)
+    shown = cat.shown(run, "Q_NPM_001")
+    blocks = {b.category: b.items for b in cat.document(run, shown)}
+    effects = next(c for c in shown["calculations"] if c["kind"] == "effects")
+    table = next(x for x in blocks["calculation"] if isinstance(x, cat.Table) and x.total)
+    assert [row[0].text for row in table.rows] == [x["name"] for x in effects["rows"]] + ["Total"]
+    leads = [x.lead for x in blocks["explanation"] if isinstance(x, cat.Text) and x.lead]
+    assert leads[:2] == ["Explanations of net margin itself.", "Explanations of related numbers."]
+    names = ("Operating margin", "Operating income", "Net income", "Revenue")
+    assert len(leads) == 6 and all(sum(x.startswith(n) for x in leads) == 1 for n in names)
+    quoted = [x.text for x in blocks["explanation"] if isinstance(x, cat.Quote)]
+    own = cat.shown(run, "Q_OPM_001")["explanations"]
+    assert own and all(text in quoted for e in own for text in e["quotes"])
+    for q in run.questions:
+        text = "\n".join(cat.to_markdown(run, cat.shown(run, q["question_id"])))
+        assert ("Explanations of related numbers." in text) is (q["question_id"] == "Q_NPM_001")
+
+
 LABEL = re.compile(r"^(?:\*\*|_)(4\.\d+)(?: to (4\.\d+))?", re.M)
 REFERENCE = re.compile(r"[Ss]ee items? (4\.\d+)((?:, 4\.\d+)*)(?: (and|to) (4\.\d+))?")
 

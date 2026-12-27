@@ -386,6 +386,9 @@ SAVED = [  # run, question, end of the passage id, where the passage is now, sta
     ("demo-sbux/live-SBUX", "Q_OPM_001", "p0273", "supported", "explained"),
     ("demo-sbux/live-SBUX", "Q_INT_001", "p0292", "supported", "explained"),
     ("bc62-mdlz-e2e-attempt2/live-MDLZ", "Q_OPI_001", "p0351", "partial", "partly_explained"),
+    ("v1.2-sbux-year-and-retrieval-live/live-SBUX", "Q_NPM_001", "p0272", "input", "related"),    # BC-88: only states that revenue increased
+    ("v1.2-sbux-year-and-retrieval-live/live-SBUX", "Q_NPM_001", "p0279", "related", "related"),  # BC-88: explains revenue
+    ("v1.2-sbux-year-and-retrieval-live/live-SBUX", "Q_REV_001", "p0279", "supported", "explained"),
 ]
 
 
@@ -539,3 +542,77 @@ def test_a_review_that_finished_still_reports_the_search(tmp_path):
         record["sol"]["parsed"]["claims"], record["scope_authorization"] = [], []
     q = show(tmp_path / "run", record=none_found, report=nothing_authorized)
     assert q["cause"] == "not_identified" and "None was confirmed" in json.dumps(q["gaps"])
+
+
+# ---- BC-88: net margin. Arithmetic, explanations of related numbers and explanations of net margin itself are three things
+
+MARGIN = "In our consolidated financial results, net margin decreased due to higher cost of sales."
+DIRECT = "Identify management explanation that directly addresses why net margin changed."
+
+
+def margin_run(folder, asked=P.ACCEPTS_INPUTS["Q_NPM_001"], structured=None, operating_income=None):
+    """The synthetic run with the net margin question added. Its passage names net margin and both reviews accept it."""
+    make(folder, html=filing().replace("</body>", f"<p>{MARGIN} The year was 2024.</p></body>"), structured=structured, record=operating_income)
+    report = P.read(folder / "composer/investigation-report.json")
+    p3 = next(d["id"] for d in engine.paragraphs((folder / "EXM.html").read_text(encoding="utf-8"), report["filing"]) if MARGIN in d["text"])
+    record = {"candidates": [{"id": p3, "text": f"{MARGIN} The year was 2024.", "section_path": ["Item 7. MD&A"], "source_url": URL}], "mini": mini(quote=MARGIN),
+              "sol": sol(basis="consolidated_net_margin", target="consolidated_net_margin", quote=MARGIN), "mini_input": {"required_evidence": [{"requirement_id": "R2", "description": asked}]},
+              "scope_authorization": [{"id": p3, "quote": MARGIN, "role": "direct", "reason": "explicit_consolidated"}]}
+    record["mini"]["parsed"]["passages"].pop("p2")
+    question = {**copy.deepcopy(report["questions"][0]), "question_id": "Q_NPM_001", "question": "Why did net margin change?", "verified_findings": [],
+                "authorized_explanations": [{"claim": {"claim": "The model's sentence."}, "sources": [{"id": p3, "text": MARGIN, "source_url": URL}]}],
+                "evidence_cards": [{"id": p3, "state": "Authorized", "spans": [MARGIN], "source_url": URL, "section_path": [], "records": []}]}
+    report["questions"].append(question)
+    (folder / "Q_NPM_001.json").write_text(json.dumps(record), encoding="utf-8")
+    (folder / "composer/investigation-report.json").write_text(json.dumps(report), encoding="utf-8")
+    return {q["question_id"]: q for q in P.build(folder)["questions"]}
+
+
+def test_net_margin_effects_add_up_exactly_in_both_orders(tmp_path):
+    q = margin_run(tmp_path / "run")["Q_NPM_001"]
+    item, = [c for c in q["calculations"] if c["kind"] == "effects"]
+    shown = {x["metric"]: (x["change"], x["effect"], x["other_order"]) for x in item["rows"]}
+    assert shown == {"revenue": ("+100", "−1.44", "−1.33"), "net_income": ("−10", "−1.00", "−1.11")} and item["total"] == "−2.44"      # 120 / 1,000 and 130 / 900
+    total = (P.Fraction(120, 1000) - P.Fraction(130, 900)) * 100
+    assert all(sum(P.Fraction(x[k]) for x in item["rows"]) == total == P.Fraction(item["exact_total"]) for k in ("exact", "exact_other_order"))
+    assert ["calculation", "Arithmetic effect on net margin: revenue −1.44 pp, net income (parent company share) −1.00 pp."] in q["summary"]
+
+
+def test_no_effect_is_shown_without_all_four_amounts(tmp_path):
+    def lose(s):
+        s["validated_facts"] = [f for f in s["validated_facts"] if (f["name"], f["period_end"]) != ("net_income", PRIOR)]
+    q = margin_run(tmp_path / "run", structured=lose)["Q_NPM_001"]
+    assert not [c for c in q["calculations"] if c["kind"] == "effects"] and "missing_input" in reasons(q, "calculation")
+
+
+@pytest.mark.parametrize("asked, place, cause", [
+    (P.ACCEPTS_INPUTS["Q_NPM_001"], "input", "related"), (None, "input", "related"), (DIRECT, "supported", "explained")])
+def test_a_requirement_that_accepted_inputs_does_not_confirm_a_reason_for_net_margin(tmp_path, asked, place, cause):
+    q = margin_run(tmp_path / "run", asked)["Q_NPM_001"]
+    assert ([e["support"] for e in q["explanations"]] + reasons(q, "passage"), q["cause"]) == ([place], cause)
+    if place == "input":
+        item = next(g for g in q["gaps"] if g["kind"] == "passage")
+        assert item["used_by_run"] and item["quotes"] == [MARGIN] and not item["low"]
+
+
+def test_related_numbers_keep_their_own_names_and_states(tmp_path):
+    done = margin_run(tmp_path / "run")
+    related = {x["question_id"]: x for x in done["Q_NPM_001"]["related_explanations"]}
+    assert {k: x["state"] for k, x in related.items()} == {"Q_OPM_001": "not_in_this_run", "Q_OPI_001": "explained", "Q_NET_001": "not_in_this_run", "Q_REV_001": "not_in_this_run"}
+    assert related["Q_OPI_001"]["explanations"] == done["Q_OPI_001"]["explanations"] and related["Q_OPI_001"]["explanations"][0]["subject"] == "operating income"
+    assert "related_explanations" not in done["Q_OPI_001"] and not [c for c in done["Q_OPI_001"]["calculations"] if c["kind"] == "effects"]
+    assert ["explanation", "For related numbers, not for net margin itself: block 3 quotes the company's explanation of operating income."] in done["Q_NPM_001"]["summary"]
+
+
+@pytest.mark.parametrize("change, state", [(lambda r: r.update(sol=None), "not_confirmed"), (lambda r: r.update(evaluation_error="x", scope_authorization=[]), "not_examined")])
+def test_only_a_confirmed_explanation_is_used_for_a_related_number(tmp_path, change, state):
+    q = margin_run(tmp_path / "run", operating_income=change)["Q_NPM_001"]
+    row = next(x for x in q["related_explanations"] if x["question_id"] == "Q_OPI_001")
+    assert (row["state"], row["explanations"]) == (state, []) and not any("For related numbers" in t for _, t in q["summary"])
+
+
+def test_the_question_bank_still_has_the_requirement_known_here():
+    """If the requirement of the net margin question is changed, ACCEPTS_INPUTS must keep the old text: saved runs were reviewed with it."""
+    bank = json.loads((ROOT / "scripts/s3_components/data/question-bank-s3-draft.json").read_text(encoding="utf-8"))["questions"]
+    texts = [r["description"] for r in bank["Q_NPM_001"]["required_evidence"] if r["requirement_id"] == "R2"]
+    assert texts == [P.ACCEPTS_INPUTS["Q_NPM_001"]]

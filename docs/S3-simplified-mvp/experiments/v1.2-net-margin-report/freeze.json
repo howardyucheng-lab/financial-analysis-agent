@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "8e00c62262c52e7acd8530845dea518596cd9be942ceafd8f2a0473519fbe54c",
+  "replaces": "32158384fa99f1070114323f304571a868801145e6b32f9b8789972cda149d9d",
+  "approval": "Project Developer, 2026-12-27: approved step 1 of v1.2-net-margin-attribution/PLAN.zh-TW.md on the local branch, tested offline, and the paid check of a new requirement text (cap USD 0.35). Not approved: commit of the code before review, the new requirement text in the engine (step 2), push, merge, deployment, other paid calls.",
+  "change": "scripts/s3_presentation.py only. The four-category report of the net margin question keeps three things apart (BC-88): the exact arithmetic effect of net income and of revenue, in both orders; explanations that the same run confirmed for operating margin, operating income, net income and revenue, under their own names; and explanations of net margin itself. A passage accepted under the requirement that also allowed the inputs of net margin is listed as not confirmed for net margin itself. Questions, prompts, models, output schemas, retrieval and authorization are unchanged.",
+  "switch": "S3_REPORT_VIEW=four, off by default. Off: same calls, records and reports as 32158384. No new switch.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline: 51 saved development runs (2 companies with the net margin question) and synthetic runs. The original report format still shows the model's sentence. Not independently reviewed.",
+  "rollback": "Unset S3_REPORT_VIEW; or restore 32158384 by reverting this change (record: v1.2-period-retrieval-integration/)."
+}

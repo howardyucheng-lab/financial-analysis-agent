@@ -1,0 +1,119 @@
+{
+ "group": "D",
+ "replicate": 3,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "Mentions operating margin decrease, not net margin.",
+    "limitation": "Does not address net margin."
+   },
+   "p2": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin change, not net margin.",
+    "limitation": "Related but not the requested measure."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Reports net revenues only.",
+    "limitation": "No margin explanation."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue changes only.",
+    "limitation": "No margin explanation."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "Cash flow movement, unrelated to net margin.",
+    "limitation": "Different financial measure."
+   },
+   "p6": {
+    "relevance": "context",
+    "reason": "Explains operating margin contraction, not net margin.",
+    "limitation": "Related but insufficient for net margin."
+   },
+   "p7": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains why net margin declined, including the offset of lower income tax expense.",
+    "limitation": ""
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Explains expense ratio changes, not net margin.",
+    "limitation": "No net margin explanation."
+   },
+   "p9": {
+    "relevance": "context",
+    "reason": "Explains North America operating margin contraction, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue changes only.",
+    "limitation": "No net margin explanation."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Discusses impairment/disposition charges, but not net margin change explanation.",
+    "limitation": "Not tied to net margin."
+   },
+   "p12": {
+    "relevance": "irrelevant",
+    "reason": "Explains operating loss increase, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p13": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Not the requested measure."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Expense ratio change only.",
+    "limitation": "No net margin explanation."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue growth only.",
+    "limitation": "No net margin explanation."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly states why net margin declined and includes the offset from lower income tax expense."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 7,
+    "source_basis": "unknown",
+    "role": "direct",
+    "source_quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense.",
+    "limitation": ""
+   }
+  ]
+ },
+ "sol": {
+  "target_basis": "consolidated_net_margin",
+  "status": "supported",
+  "claims": [
+   {
+    "index": 7,
+    "basis": "consolidated_net_margin",
+    "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense.",
+    "period_matches": true,
+    "support": "direct",
+    "reason": "Management explicitly identifies the primary drivers of the consolidated net margin decline and the offset from lower income tax expense for fiscal 2025 versus fiscal 2024."
+   }
+  ],
+  "reason": "Passage 7 directly explains the change in consolidated net margin for the requested fiscal-year comparison."
+ },
+ "error": null
+}

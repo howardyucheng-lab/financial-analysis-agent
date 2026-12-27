@@ -1,0 +1,105 @@
+{
+ "frozen_before_any_call": {
+  "plan_section_4": "f8507726e9ab72fbf1736ee23d3bd301488f3d67d1fc41c8829d48903d6fb040",
+  "script": "de4b23aed95240f68bc892c0f96455b8bd5611e68790c9b3a116e1bf698e5edc",
+  "rule_files": {
+   "run_s3_mvp.py": "c02f90fc01fe86382eb90c18fddf673618b2335cdb85e49a21d62850b7952e8c",
+   "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+   "s3_authorization_recheck.py": "06e0a21078bdde5eb516ff1b71a5bf82cd62dfa3d21e949061377f541cfa6e09",
+   "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+   "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+   "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+   "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+   "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+  },
+  "prompts": [
+   "8ce670a83d8b157d0a87752addfd6500f0d07343c0397aec0b51d8c0d571887f",
+   "8afd27a743374b9c70cc9f92e17e09e3b1a5f3507516b75cc31c26d2b2eed686"
+  ],
+  "schemas": [
+   "ac33e7b4b99477102fb0e101e008e88351e0b8a38ae3b76ccb4de975bd3c9eaa",
+   "78bd981f56e07709999667ad5f7806f3e796c0714c04524147c35aa377264145",
+   "666bd5ce3bca884e36fc4e0d7250292879f77616871d8e16bbbc5dd8d20afecb"
+  ],
+  "inputs": {
+   "A": "159e66a356b22c28a7066ae301ae44c6945c0b8bd392283180e459145cc17414",
+   "B": "d951c6a9ab057a5d502d0babb715eb4a0cbc49551fe3b448ccb7941ba1a2d201",
+   "C": "d6aabad1c32466af83a9ac433f4e0c1f940ee300212114ba06281037eda3aec0",
+   "D": "9b87d57076bc0b86bef3213b72c2ca8df12be658f930604c2a7d674d96941d48",
+   "E": "079449d740248a5d63a0eebee4ce86e96898c80ce1d3e1acd79e81bc0c97e25f",
+   "F": "70f67c692c3e63a44c2262c2334415a877d4b8d0a0806a8eb3e53d5c6013cb1a"
+  }
+ },
+ "requirement_now": "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+ "requirement_new": "Identify management explanation that directly addresses why net margin changed. A passage that only reports or explains net income, revenue or operating margin addresses a related measure and is insufficient.",
+ "made_up_sentences_not_from_any_filing": {
+  "D": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense.",
+  "E": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs."
+ },
+ "calls": {
+  "A": {
+   "mini": 0,
+   "sol": 3,
+   "passages": 15
+  },
+  "B": {
+   "mini": 3,
+   "sol": 3,
+   "passages": 15
+  },
+  "C": {
+   "mini": 3,
+   "sol": 3,
+   "passages": 15
+  },
+  "D": {
+   "mini": 3,
+   "sol": 3,
+   "passages": 15
+  },
+  "E": {
+   "mini": 3,
+   "sol": 3,
+   "passages": 15
+  },
+  "F": {
+   "mini": 3,
+   "sol": 0,
+   "passages": 17
+  }
+ },
+ "rules_if_the_second_review_accepts_these_passages": {
+  "A": {
+   "p0272": "partial",
+   "p0279": "partial"
+  },
+  "B": {
+   "p0272": "partial",
+   "p0279": "partial"
+  },
+  "C": {
+   "p0170": "unconfirmed_financial_scope",
+   "p0171": "unconfirmed_financial_scope",
+   "p0172": "unconfirmed_financial_scope"
+  },
+  "D": {
+   "p0286": "direct"
+  },
+  "E": {
+   "p0286": "partial"
+  }
+ },
+ "group_A_input_equals_the_paid_one": true,
+ "BALL_income_statement_basis": "unknown",
+ "cap_usd": 0.35,
+ "rates_usd_per_1M_used_for_the_cap": {
+  "gpt-5.4-mini-2026-03-17": [
+   0.75,
+   4.5
+  ],
+  "gpt-6.2-sol": [
+   2.5,
+   10.0
+  ]
+ }
+}

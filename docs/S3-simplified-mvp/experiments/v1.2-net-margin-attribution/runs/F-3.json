@@ -1,0 +1,115 @@
+{
+ "group": "F",
+ "replicate": 3,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "irrelevant",
+    "reason": "Only states the comparison period; does not explain net margin change.",
+    "limitation": "No margin driver."
+   },
+   "p2": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains why operating income margin decreased, which is the closest margin-change explanation in the passages.",
+    "limitation": "Addresses operating income margin, not net margin specifically."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Points to another filing for prior-year discussion; no explanation of margin change here.",
+    "limitation": "No basis for net margin change."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Explains operating cash flow, not margin change.",
+    "limitation": "Different measure."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "About internal control over financial reporting, unrelated to margin.",
+    "limitation": "No financial performance explanation."
+   },
+   "p6": {
+    "relevance": "context",
+    "reason": "Reports operating income and adjusted operating income changes and introduces a list of drivers, but it does not itself explain net margin change.",
+    "limitation": "Measure is operating income, not net margin."
+   },
+   "p7": {
+    "relevance": "irrelevant",
+    "reason": "Only identifies the fiscal year; no explanation.",
+    "limitation": "No margin content."
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Explains SG&A expense change, not net margin change.",
+    "limitation": "Expense line item only."
+   },
+   "p9": {
+    "relevance": "context",
+    "reason": "Explains net revenues and drivers, which may affect margin indirectly, but does not directly address net margin change.",
+    "limitation": "Revenue measure only."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Introductory statement about currency-related items; no margin explanation.",
+    "limitation": "No direct driver statement."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Explains segment operating income, not net margin.",
+    "limitation": "Segment-level operating income only."
+   },
+   "p12": {
+    "relevance": "context",
+    "reason": "States net revenue and Organic Net Revenue changes and notes underlying changes are detailed below, but it does not explain net margin change.",
+    "limitation": "Revenue measure only."
+   },
+   "p13": {
+    "relevance": "context",
+    "reason": "Explains net revenue changes in Europe, not net margin change.",
+    "limitation": "Revenue measure only."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Explains segment operating income change, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p15": {
+    "relevance": "context",
+    "reason": "Explains net revenue growth drivers and some pricing/currency factors, but not net margin change.",
+    "limitation": "Revenue-focused, not margin."
+   },
+   "p16": {
+    "relevance": "context",
+    "reason": "Explains pricing, input costs, and volume/mix effects on operating results, but it still does not directly address net margin change.",
+    "limitation": "Operating result discussion, not net margin."
+   },
+   "p17": {
+    "relevance": "irrelevant",
+    "reason": "Explains operating income impact from currency-related items, not net margin.",
+    "limitation": "Different measure."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     2
+    ],
+    "reason": "The passages provide an explanation for operating income margin, but none directly explain why net margin changed."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 2,
+    "source_basis": "unknown",
+    "role": "partial",
+    "source_quote": "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges.",
+    "limitation": "Explains operating income margin, not net margin."
+   }
+  ]
+ },
+ "sol": null,
+ "error": null
+}

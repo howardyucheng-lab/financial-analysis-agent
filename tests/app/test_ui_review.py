@@ -322,7 +322,7 @@ def test_review_package_is_complete_and_matches_the_freeze():
     freeze = json.loads(
         (
             run_store.APP.parent
-            / "docs/S3-simplified-mvp/experiments/v1.2-period-retrieval-integration"
+            / "docs/S3-simplified-mvp/experiments/v1.2-net-margin-report"
             / "freeze.json"
         ).read_text(encoding="utf-8")
     )

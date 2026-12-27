@@ -1,0 +1,119 @@
+{
+ "group": "D",
+ "replicate": 1,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "Mentions an overall decrease in operating margin, but not net margin.",
+    "limitation": "Related measure only."
+   },
+   "p2": {
+    "relevance": "context",
+    "reason": "Explains a segment operating margin change, not net margin.",
+    "limitation": "Segment-level operating margin."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Revenue change only.",
+    "limitation": "No margin explanation."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Revenue drivers only.",
+    "limitation": "No margin explanation."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "Cash flow movement only.",
+    "limitation": "No margin explanation."
+   },
+   "p6": {
+    "relevance": "context",
+    "reason": "Explains operating margin contraction, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p7": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains why net margin declined during the period.",
+    "limitation": ""
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Expense ratio change, not net margin.",
+    "limitation": "Related but not net margin."
+   },
+   "p9": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Revenue explanation only.",
+    "limitation": "No net margin explanation."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Impairment/disposition charges note, not net margin explanation.",
+    "limitation": "No margin change discussion."
+   },
+   "p12": {
+    "relevance": "context",
+    "reason": "Explains operating loss change, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p13": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Different measure."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Cost ratio change only.",
+    "limitation": "No net margin explanation."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Revenue change only.",
+    "limitation": "No margin explanation."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly states the causes of the net margin decline and includes a partial offset."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 7,
+    "source_basis": "unknown",
+    "role": "direct",
+    "source_quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense.",
+    "limitation": ""
+   }
+  ]
+ },
+ "sol": {
+  "target_basis": "consolidated_net_margin",
+  "status": "supported",
+  "claims": [
+   {
+    "index": 7,
+    "basis": "consolidated_net_margin",
+    "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense.",
+    "period_matches": true,
+    "support": "direct",
+    "reason": "The MD&A directly identifies the primary drivers of the decline in consolidated net margin and the partial offset, for fiscal 2025 compared with fiscal 2024."
+   }
+  ],
+  "reason": "Passage 7 explains the requested change in net margin itself, rather than a change in a related measure."
+ },
+ "error": null
+}

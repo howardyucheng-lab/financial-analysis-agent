@@ -1,0 +1,127 @@
+{
+ "group": "C",
+ "replicate": 1,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "Introduces that MD&A quantifies material factors, but does not explain net margin change itself.",
+    "limitation": "No specific margin driver."
+   },
+   "p2": {
+    "relevance": "context",
+    "reason": "Provides basis of presentation and discontinued operations context, not a net margin explanation.",
+    "limitation": "Does not address margin change directly."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Explains sales increase, which is related but not net margin.",
+    "limitation": "Revenue-only explanation."
+   },
+   "p4": {
+    "relevance": "highly_relevant",
+    "reason": "Directly explains the change in net earnings attributable to Ball Corporation with quantified drivers, which is the closest available explanation tied to net margin change.",
+    "limitation": "Explains net earnings, not net margin expressly."
+   },
+   "p5": {
+    "relevance": "context",
+    "reason": "Clarifies how net earnings and net sales are presented, but does not explain the change in margin.",
+    "limitation": "Presentation note only."
+   },
+   "p6": {
+    "relevance": "irrelevant",
+    "reason": "Section heading only; no explanation.",
+    "limitation": "Not substantive."
+   },
+   "p7": {
+    "relevance": "irrelevant",
+    "reason": "Explains cost of sales increase, not net margin directly.",
+    "limitation": "Input cost explanation only."
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Reports depreciation and amortization amounts without margin explanation.",
+    "limitation": "No causal discussion."
+   },
+   "p9": {
+    "relevance": "irrelevant",
+    "reason": "Explains SG&A decrease, a related expense line, but not net margin directly.",
+    "limitation": "Single expense line only."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Explains business consolidation and other activities, not net margin directly.",
+    "limitation": "Special items only."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Explains interest income change, not net margin directly.",
+    "limitation": "Single income line only."
+   },
+   "p12": {
+    "relevance": "irrelevant",
+    "reason": "Explains interest expense change, not net margin directly.",
+    "limitation": "Single expense line only."
+   },
+   "p13": {
+    "relevance": "irrelevant",
+    "reason": "General tax-rate discussion only.",
+    "limitation": "No period-specific margin change."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Explains effective tax rate, not net margin directly.",
+    "limitation": "Tax rate discussion only."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Reference to further tax details only.",
+    "limitation": "No explanation of margin change."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     4
+    ],
+    "reason": "The passages do not expressly explain net margin, but p4 gives the main quantified explanation for the change in net earnings attributable to Ball Corporation, which is the closest direct narrative available."
+   }
+  ],
+  "links": [
+   {
+    "requirement_id": "R2",
+    "evidence_index": 4,
+    "source_basis": "unknown",
+    "role": "partial",
+    "source_quote": "Net earnings attributable to Ball Corporation in 2025 decreased $3.10 billion compared to 2024 primarily due to decreases of $3.58 billion from discontinued operations, net of tax, $107 million from a higher provision for income taxes and $41 million from lower interest income in corporate undistributed expenses, net, partially offset by decreases in costs of $461 million from business consolidation and other activities, $82 million from lower incremental compensation costs related to the successful sale of the aerospace business in 2024 and $135 million from the results of the reportable segments discussed below.",
+    "limitation": "Explains net earnings, not net margin expressly; no direct net margin discussion is provided."
+   }
+  ]
+ },
+ "sol": {
+  "target_basis": "consolidated_net_margin",
+  "status": "partial",
+  "claims": [
+   {
+    "index": 5,
+    "basis": "consolidated_net_margin",
+    "quote": "When analyzing net earnings attributable to Ball Corporation as a percentage of net sales, it is important to note that net earnings attributable to Ball Corporation includes discontinued operations, net of tax resulting from the net sales attributable to the historical aerospace reportable segment through the date of the divestiture on February 16, 2024, that are now reported as discontinued operations. However, net sales attributable to the historical aerospace reportable segment are not included in the net sales figures in the table above.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "Management explicitly identifies a comparability issue for the ratio: the numerator includes discontinued aerospace results through the 2024 divestiture, but the denominator excludes aerospace sales. The passage does not state how much this affected the year-over-year margin change or explain the change as a whole."
+   },
+   {
+    "index": 4,
+    "basis": "consolidated_net_earnings_attributable_to_ball",
+    "quote": "Net earnings attributable to Ball Corporation in 2025 decreased $3.10 billion compared to 2024 primarily due to decreases of $3.58 billion from discontinued operations, net of tax, $107 million from a higher provision for income taxes and $41 million from lower interest income in corporate undistributed expenses, net, partially offset by decreases in costs of $461 million from business consolidation and other activities, $82 million from lower incremental compensation costs related to the successful sale of the aerospace business in 2024 and $135 million from the results of the reportable segments discussed below.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "This explains the change in net earnings, not the change in net earnings as a percentage of net sales."
+   }
+  ],
+  "reason": "Management flags how the 2024 aerospace divestiture affects the comparability of consolidated net margin, but the supplied passages do not directly explain why the margin changed from 2024 to 2025."
+ },
+ "error": null
+}

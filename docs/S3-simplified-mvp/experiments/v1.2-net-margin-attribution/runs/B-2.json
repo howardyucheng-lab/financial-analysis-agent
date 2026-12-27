@@ -1,0 +1,108 @@
+{
+ "group": "B",
+ "replicate": 2,
+ "mini": {
+  "passages": {
+   "p1": {
+    "relevance": "context",
+    "reason": "States an overall decrease in operating margin, but does not explain why net margin changed.",
+    "limitation": "Related measure, not net margin."
+   },
+   "p2": {
+    "relevance": "context",
+    "reason": "Explains a segment operating margin change, not net margin.",
+    "limitation": "Segment-level operating margin only."
+   },
+   "p3": {
+    "relevance": "irrelevant",
+    "reason": "Reports total net revenues, not margin change.",
+    "limitation": "No margin explanation."
+   },
+   "p4": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue drivers, not margin change.",
+    "limitation": "No margin discussion."
+   },
+   "p5": {
+    "relevance": "irrelevant",
+    "reason": "Discusses cash used in investing activities, unrelated to margin.",
+    "limitation": "Different topic."
+   },
+   "p6": {
+    "relevance": "context",
+    "reason": "Explains consolidated operating margin contraction, but the requirement asks for net margin specifically.",
+    "limitation": "Operating margin, not net margin."
+   },
+   "p7": {
+    "relevance": "irrelevant",
+    "reason": "Gives a percentage change in depreciation and amortization expense, not margin explanation.",
+    "limitation": "No margin explanation."
+   },
+   "p8": {
+    "relevance": "irrelevant",
+    "reason": "Explains store operating expense ratios, not net margin.",
+    "limitation": "Related expense ratio only."
+   },
+   "p9": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, not net margin.",
+    "limitation": "Segment operating margin only."
+   },
+   "p10": {
+    "relevance": "irrelevant",
+    "reason": "Discusses revenue growth drivers, not margin change.",
+    "limitation": "No margin explanation."
+   },
+   "p11": {
+    "relevance": "irrelevant",
+    "reason": "Discusses impairment and disposition charges, not margin change.",
+    "limitation": "No margin explanation."
+   },
+   "p12": {
+    "relevance": "irrelevant",
+    "reason": "Explains an operating loss increase, not net margin.",
+    "limitation": "Not net margin."
+   },
+   "p13": {
+    "relevance": "context",
+    "reason": "Explains segment operating margin contraction, but not net margin.",
+    "limitation": "Operating margin only."
+   },
+   "p14": {
+    "relevance": "irrelevant",
+    "reason": "Explains product and distribution costs, not margin change.",
+    "limitation": "No net margin discussion."
+   },
+   "p15": {
+    "relevance": "irrelevant",
+    "reason": "Explains revenue increase, not margin change.",
+    "limitation": "No margin explanation."
+   }
+  },
+  "requirement_evaluations": [
+   {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [],
+    "reason": "No passage directly explains a change in net margin; the available passages discuss operating margin, revenues, expenses, or cash flow instead."
+   }
+  ],
+  "links": []
+ },
+ "sol": {
+  "target_basis": "consolidated_net_margin",
+  "status": "unresolved",
+  "claims": [
+   {
+    "index": 6,
+    "basis": "consolidated_operating_margin",
+    "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The fiscal years match, but management attributes the decline to these factors for operating margin, not net margin."
+   }
+  ],
+  "reason": "None of the supplied passages explicitly explains why consolidated net margin changed from fiscal 2024 to fiscal 2025."
+ },
+ "error": null
+}

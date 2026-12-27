@@ -8,7 +8,7 @@
   "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
   "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
   "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
-  "s3_presentation.py": "db14b26917de7cd79556309e501598beac5048297667c572c441a5186084d6dc",
+  "s3_presentation.py": "13605395673748f5e3cbbdb0e9aa81403955eb53da258c15597b979b3c2f654b",
   "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
  },
  "ticker": "MDLZ",
@@ -455,7 +455,15 @@
     ],
     [
      "calculation",
+     "Arithmetic effect on net margin: net income (parent company share) −5.61 pp, revenue −0.69 pp."
+    ],
+    [
+     "calculation",
      "Largest arithmetic contributions: Operating income (−8.20 pp), Income tax provision (+2.00 pp)."
+    ],
+    [
+     "explanation",
+     "For related numbers, not for net margin itself: block 3 quotes the company's explanation of operating margin and operating income."
     ],
     [
      "gap",
@@ -567,6 +575,60 @@
       "Q_NPM_001:net_margin_change"
      ],
      "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "effects",
+     "name": "Net margin",
+     "rows": [
+      {
+       "metric": "net_income",
+       "name": "Net income (parent company share)",
+       "change": "−2,160",
+       "effect": "−5.61",
+       "other_order": "−5.93",
+       "exact": "-216000/38537",
+       "exact_other_order": "-24000/4049"
+      },
+      {
+       "metric": "revenue",
+       "name": "Revenue",
+       "change": "+2,096",
+       "effect": "−0.69",
+       "other_order": "−0.37",
+       "exact": "-322155200/468108939",
+       "exact_other_order": "-171243200/468108939"
+      }
+     ],
+     "total": "−6.29",
+     "exact_total": "-2945907200/468108939",
+     "rounding": "Rounding: the rounded figures shown give −6.30; the unrounded amounts give −6.29.",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "2,451",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "4,611",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ]
     },
     {
      "category": "calculation",
@@ -777,7 +839,7 @@
      "reason": "not_passed",
      "label": "Did not pass the checks",
      "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net margin.",
-     "next": "Read the passage and check whether it explains the line “Operating income”.",
+     "next": "None. Block 3 shows this passage as an explanation of operating margin.",
      "id": "0001628280-26-005345-live-p0352",
      "quotes": [
       "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges."
@@ -908,7 +970,61 @@
     ],
     "execution_error": null,
     "model_text": []
-   }
+   },
+   "related_explanations": [
+    {
+     "question_id": "Q_OPM_001",
+     "subject": "operating margin",
+     "state": "explained",
+     "explanations": [
+      {
+       "category": "explanation",
+       "id": "0001628280-26-005345-live-p0352",
+       "quotes": [
+        "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs."
+       ],
+       "section": "Item 7. MD&A → Consolidated Results of Operations",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+       "verbatim": true,
+       "support": "supported",
+       "subject": "operating margin",
+       "periods": "FY2025 compared with FY2024"
+      }
+     ]
+    },
+    {
+     "question_id": "Q_OPI_001",
+     "subject": "operating income",
+     "state": "explained",
+     "explanations": [
+      {
+       "category": "explanation",
+       "id": "0001628280-26-005345-live-p0351",
+       "quotes": [
+        "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million."
+       ],
+       "section": "Item 7. MD&A → Consolidated Results of Operations",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+       "verbatim": true,
+       "support": "partial",
+       "subject": "operating income",
+       "periods": "FY2025 compared with FY2024"
+      }
+     ]
+    },
+    {
+     "question_id": "Q_NET_001",
+     "subject": "net income",
+     "state": "not_confirmed",
+     "explanations": []
+    },
+    {
+     "question_id": "Q_REV_001",
+     "subject": "revenue",
+     "state": "not_confirmed",
+     "explanations": []
+    }
+   ]
   },
   {
    "question_id": "Q_REV_001",

@@ -8,7 +8,7 @@
   "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
   "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
   "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
-  "s3_presentation.py": "db14b26917de7cd79556309e501598beac5048297667c572c441a5186084d6dc",
+  "s3_presentation.py": "13605395673748f5e3cbbdb0e9aa81403955eb53da258c15597b979b3c2f654b",
   "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
  },
  "ticker": "SBUX",
@@ -425,7 +425,15 @@
     ],
     [
      "calculation",
+     "Arithmetic effect on net margin: net income (parent company share) −5.12 pp, revenue −0.28 pp."
+    ],
+    [
+     "calculation",
      "Largest arithmetic contributions: Operating income (−7.05 pp), Income tax expense (+1.59 pp)."
+    ],
+    [
+     "explanation",
+     "For related numbers, not for net margin itself: block 3 quotes the company's explanation of operating margin."
     ],
     [
      "gap",
@@ -537,6 +545,60 @@
       "Q_NPM_001:net_margin_change"
      ],
      "rounding": "Rounding: the rounded figures shown give −5.41 pp; the unrounded amounts give −5.40 pp."
+    },
+    {
+     "category": "calculation",
+     "kind": "effects",
+     "name": "Net margin",
+     "rows": [
+      {
+       "metric": "net_income",
+       "name": "Net income (parent company share)",
+       "change": "−1,904.5",
+       "effect": "−5.12",
+       "other_order": "−5.26",
+       "exact": "-476125/92961",
+       "exact_other_order": "-952250/180881"
+      },
+      {
+       "metric": "revenue",
+       "name": "Revenue",
+       "change": "+1,008.2",
+       "effect": "−0.28",
+       "other_order": "−0.14",
+       "exact": "-430879475/1528625331",
+       "exact_other_order": "-779842700/5604959547"
+      }
+     ],
+     "total": "−5.40",
+     "exact_total": "-30287213450/5604959547",
+     "rounding": null,
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-09-28",
+       "display": "1,856.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-09-29",
+       "display": "3,760.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ]
     },
     {
      "category": "calculation",
@@ -707,7 +769,7 @@
      "reason": "not_passed",
      "label": "Did not pass the checks",
      "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net margin.",
-     "next": "Read the passage and check whether it explains the line “Operating income”.",
+     "next": "None. Block 3 shows this passage as an explanation of operating margin.",
      "id": "0000829224-25-000114-live-p0273",
      "quotes": [
       "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
@@ -746,7 +808,47 @@
     ],
     "execution_error": null,
     "model_text": []
-   }
+   },
+   "related_explanations": [
+    {
+     "question_id": "Q_OPM_001",
+     "subject": "operating margin",
+     "state": "explained",
+     "explanations": [
+      {
+       "category": "explanation",
+       "id": "0000829224-25-000114-live-p0273",
+       "quotes": [
+        "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+       ],
+       "section": "Item 7. MD&A → Financial Highlights",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+       "verbatim": true,
+       "support": "supported",
+       "subject": "operating margin",
+       "periods": "FY2025 compared with FY2024"
+      }
+     ]
+    },
+    {
+     "question_id": "Q_OPI_001",
+     "subject": "operating income",
+     "state": "not_confirmed",
+     "explanations": []
+    },
+    {
+     "question_id": "Q_NET_001",
+     "subject": "net income",
+     "state": "not_confirmed",
+     "explanations": []
+    },
+    {
+     "question_id": "Q_REV_001",
+     "subject": "revenue",
+     "state": "not_confirmed",
+     "explanations": []
+    }
+   ]
   },
   {
    "question_id": "Q_REV_001",

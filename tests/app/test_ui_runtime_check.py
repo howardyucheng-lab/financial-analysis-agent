@@ -1,8 +1,8 @@
 """AC1 and AC2: the engine runtime stays frozen, and the startup check catches any change.
 
-32158384 is d87ce72d (382dd147 plus the Layer 1 statement fallback) plus the four-category report
-(75c5a225) plus the second-review condition (4b4bd462), the year judgement and retrieval F;
-all switches are off by default.
+8e00c622 is d87ce72d (382dd147 plus the Layer 1 statement fallback) plus the four-category report
+(75c5a225) plus the second-review condition (4b4bd462), the year judgement and retrieval F
+(32158384), and the net margin report (BC-88); all switches are off by default.
 """
 
 import json
@@ -10,7 +10,7 @@ import shutil
 
 from s3_ui import runtime_check
 
-FROZEN = "32158384fa99f1070114323f304571a868801145e6b32f9b8789972cda149d9d"
+FROZEN = "8e00c62262c52e7acd8530845dea518596cd9be942ceafd8f2a0473519fbe54c"
 
 
 def test_expected_runtime_is_the_frozen_release():
