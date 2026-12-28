@@ -2792,3 +2792,90 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Offline results: 64 names and 6 accounting basis cases, 0 wrong; 7 kinds of explicit conflicts on all 66 passages, 0 let through; replay of the 46 saved answers: 13 of 13 right passages, nothing lost, wrongly authorized 4 -> 2 (p0273, p0281); scoring agrees with a result worked out by hand.
 - Cost: 108 calls, estimated USD 1.33, cap USD 1.70. This is more than the earlier estimate of USD 0.6-0.7 and needs approval. The program refuses to freeze, and so to call a model, while a label is missing.
 - No paid call, download, engine, prompt, schema or parser change; the nine held-out companies were not used. Status: local, not committed; waiting for the labels and the approval.
+
+### AI-423: Submitted labels recorded and checked offline, ten candidates added (2026-12-28)
+
+- The Project Developer submitted labels for the 66 passages (A 20, B 6, C 39, one open) and stated that they are AI-assisted suggestions until confirmed. `labels.json` stores them with the status `suggested`, the kind of every C and the history. Freezing now requires the status `confirmed` for every passage, so a paid run is still impossible. Earlier labels, freezes and results are unchanged.
+- Open passage 30 (NOC p0331): the row is "Net earnings", the filing mentions no noncontrolling interest, total assets equal liabilities plus shareholders' equity in both years, and earnings divided by diluted shares give the reported 28.34. Recorded as A by the rule the developer set; still to be confirmed.
+- Context the model receives for passages 5, 13, 41 and 54 supports the labels.
+- Own mistake found: the labelling document defined interest expense as before capitalized interest, and gave the wrong row name for WST. Interest expense in the income statement is already after capitalized interest, and the approved rule of the engine (BC-46) accepts it. The document is kept as it was; the correction is in `LABEL-REVIEW.zh-TW.md`. Suggested: passages 58 and 61 become A. Not changed, waiting for the decision. Registered as BC-92. A first draft said the row check stops RCL online; the saved run showed an earlier cause (SEC tag not mapped, BC-64), so the text was corrected.
+- Ten more passages (figures only, definitions, general statements, unclear comparison) in `LABELLING-2.zh-TW.md`, without suggestions; no C label was changed to fill the distribution. Now 29 questions, 76 passages, 71 distinct texts, 116 calls, estimated USD 1.43, cap USD 1.70.
+- Known before any call: passages 11, 18 and 30 are right evidence that other rules refuse, so the best possible share is 24 of 27 (88.9%; the criterion is 80%). The rules were not changed for them, because the labels are already known.
+- Scoring additionally reports distinct texts, the five texts asked under two measures, and category D on its own. The plan now defines "better" for the choice between the two steps (at least two more right passages); waiting for approval.
+- Checks: 7 kinds of conflicts on 76 passages, 0 let through; scoring agrees with the hand calculation; replay unchanged (13 of 13, nothing lost, wrong 4 -> 2); engine and app fingerprints ok; freezing refused.
+- No paid call, download, engine, prompt, schema or parser change; the nine held-out companies were not used. Status: local, not committed; waiting for the developer.
+
+### AI-424: Text for the first LinkedIn posts (2026-12-28)
+
+- The Project Developer paused the validation and asked for the material of a first LinkedIn post. No label, plan or program of the validation was changed.
+- `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git): text of the first post in English and Chinese for the existing 60-second video, a second post for the four images, alternative texts, a project entry, likely questions and a checklist. Only the online version V1.0.3 is described; V1.2 is not mentioned as an improvement.
+- Checked on the day: the public demo answered after 29 seconds, the repository is public, the last runs of the automated tests on `main` passed, the video decodes completely (60 seconds, 1080 x 1350) and its figures agree with the README. The website field of the GitHub repository is empty.
+- The texts state the limits: 0 of 4 valid answers on two unseen companies, small evaluation, AI-assisted scoring, built with AI assistance, not investment advice.
+- Changed on request: the first post now has four parts (what was built, intended value, shortcomings, open problems). The value is described as design goals that have not been measured.
+- Status: local; nothing was published.
+
+### AI-425: Small test of a clearer requirement text, prepared without a paid call (2026-12-28)
+
+- Question of the Project Developer: why does the second model call a passage "partial" when its reasons are given for the operating margin and the question asks about operating income, and can a clearer prompt help? The saved answers show that the model sees the difference: its own reason says that management does not attribute the dollar decline to these drivers. "Partial" is not defined as "part of the change in the asked measure" in the prompt.
+- Correction of an earlier statement in the conversation: the comparison of names does not reliably stop this case. In the accepted answer the model wrote the asked measure into `basis`, so the comparison lets it pass (p0273 is one of the two errors left in the replay).
+- Prepared in `v1.2-prompt-clarity-test/`: three sentences added to the requirement text (what partial means, reasons for a ratio do not count for an amount and the reverse, `basis` names the measure the reason explains); four questions on development filings, among them the same Starbucks passage asked about the amount and about the margin; criteria fixed before any call. The 76 validation passages and the nine held-out companies are not used.
+- Free checks: only the requirement differs between the two arms; made-up right answers pass all criteria and made-up wrong answers fail the criteria they should.
+- 28 calls, estimated USD 0.39, cap USD 0.50. Status: local, not committed; waiting for the approval of the paid calls. System prompt, schema, engine and parser are not changed.
+
+### AI-426: Small paid test: a clearer requirement stops the ratio-for-amount error (2026-12-28)
+
+- The Project Developer saw the wording and approved the run, cap USD 0.50. Plan, criteria, program and inputs were frozen before the first call.
+- Expected: with the clearer text the second model never accepts the Starbucks passage p0273 for operating income and still accepts every right passage. Actual, over the 24 calls made: p0273 accepted 4 of 4 times with today's text and 0 of 4 with the clearer text; the same passage is still accepted for operating margin (2 of 2); the right passages of Mondelez and RTX are accepted 5 of 5 times.
+- With today's text the model writes "operating income" into `basis`, so the comparison of names lets the error pass 4 of 4 times. With the clearer text it writes "operating margin" 4 of 4 times, so the program can compare. The two steps support each other.
+- Not completed as planned: 4 of 28 calls were not made, because the gate stopped before the cap. They were not repeated. The frozen scoring expects 28 answers, so `score_completed.py` counts the calls made; the frozen program is unchanged.
+- Own mistake in the estimate: the mean output of all question types (603 tokens) was used, although operating income questions had needed 1,188 in the earlier check. Actual cost USD 0.446 for 24 calls (estimate USD 0.385 for 28). Weighted by question type, the validation run would cost about USD 1.50 instead of 1.43; a cap of USD 1.90 is suggested instead of 1.70.
+- Limits: three development filings, few repetitions, one type of error; the first model was not tested; two Mondelez readings are not confirmed by the developer.
+- Status: local, not committed. System prompt, schema, engine and parser are not changed.
+
+### AI-427: The first LinkedIn post lists only problems without a known solution (2026-12-29)
+
+- Expected by the Project Developer: the problems in the post are those for which no solution is known, not those that already have a tested one. Before: the draft also listed "too strict", "matching the measure, period and scope" and "AI or fixed rules", which have a tested or planned improvement.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese: the section now lists the same model judging the same passage differently (Devon, BC-89), no way to know whether a missing explanation is absent from the report or was missed, and no way to tell whether management's explanation is complete or true. The result on new companies (0 of 4) and the size of the evaluation stay in the post, because the online version still has these limits.
+- The first problem is recorded in saved answers. The second and third follow from how the system works and were not measured. The previous text is kept in `var/linkedin-kit/work/`.
+- Status: local; nothing was published. No program change.
+
+### AI-428: The first LinkedIn post explains the limits of the system with earlier cases (2026-12-29)
+
+- Requested by the Project Developer: describe the boundaries of the system through problems that were met, such as scope or a passage that was not selected. This replaces the list of AI-427.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese: four limits. Retrieval (NVIDIA FY2025 revenue, BC-35: the passage ranks 102 to 110 in the saved tests, the model reads 15), scope (Verizon revenue, BC-60: accepted by the first model, refused by the rules as `unconfirmed_financial_scope`; one of the four questions on new companies), changing judgements (Devon, BC-89), and management's statement as a limit of what can be shown.
+- Checked against the saved records: the texts of the NVIDIA and Verizon passages, the rank, the refusal, and both Devon answers. The sentence about loosening the scope rule rests on the replay of development answers, not on a new test. The fourth limit follows from the design and was not measured.
+- Status: local; nothing was published. No program change.
+
+### AI-429: The first LinkedIn post centres on the balance between rules and AI judgement (2026-12-29)
+
+- Requested by the Project Developer: remove the limits on changing judgements and on management's statement; make the balance between strict rules and AI judgement the main shortcoming, for example when the AI accepts a passage and Python refuses to authorize it.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese: Verizon revenue (BC-60, accepted by the first model, refused by the rules), the effect of a looser scope rule, NVIDIA revenue (BC-35, not among the 15 passages), and a closing question about missed and wrong explanations.
+- The effect of a looser rule comes from `v1.2-evidence-standard/REASSESSMENT.zh-TW.md`: right passages accepted 6 to 13 of 13, wrong passages accepted at least once 4 to 7 of 37. 40 of these 50 labels are provisional readings, so the post gives the direction and no figures.
+- Status: local; nothing was published. No program change.
+
+### AI-430: The first LinkedIn post says why the four questions on new companies failed (2026-12-29)
+
+- The Project Developer: "none of the 4 questions got a valid answer" does not tell a reader why. Expected: the result is easy to understand.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese. Causes taken from the approved scores and `final-e2e/RESULTS.zh-TW.md`: Sherwin-Williams revenue and receivables were not raised, because the income statement was not recognized (BC-59, also the cause of the 4 missing figures); Verizon revenue was refused by the scope rule (BC-60); Verizon net income was explained with net income including noncontrolling interests (BC-61).
+- "None got a valid answer" became "all 4 failed", because two of the questions were never raised.
+- The new text exceeded LinkedIn's limit of 3,000 characters (3,109). Repeated wording was shortened to 2,925; no fact or limitation was removed.
+- Status: local; nothing was published. No program change.
+
+### AI-431: Every statement of the first LinkedIn post checked against the latest local version (2026-12-29)
+
+- The Project Developer: a problem that the latest development version already changes should not be listed; check the whole text. Expected: only problems that are still open in the latest version.
+- New offline check `docs/S3-simplified-mvp/experiments/v1.2-first-post-check/` (`check.py`, `results.json`), saved filings and saved answers, no model call. With `S3_STATEMENT_FALLBACK=on` the five companies give 58 of 58 expected figures, 0 wrong (online version: 54 of 58). These filings were known when the fallback was written, so this is no independent test.
+- Changed already, removed from the post: the 4 missing Sherwin-Williams figures and its two questions, which are now selected (not answered in a live run yet); Verizon net income, which is now refused as `accounting_basis_mismatch`.
+- Still open, kept: Verizon revenue p0224 (`unconfirmed_financial_scope`); NVIDIA FY2025 p0387, rank 110 with the new search as well.
+- Found by the check: for Sherwin-Williams revenue the rules accept the right passage p0259, but also p0260 and p0262, which describe single divisions, although the model marked them as part of the company in both saved answers (BC-75). Used in the post as the example of a rule that is too loose. The model's mark is an extra field of a paid test; the engine does not have it.
+- The bullet that looser rules let more wrong explanations in was removed: with the comparison of names, the replay lets fewer wrong passages through than today.
+- Kept on purpose: one sentence that the first test on two new companies failed on all 4 questions, because no new test exists, and that the video and the demo show the earlier online version.
+- Own mistake: running several companies at once stopped with a broken process pool at about 2 GB of free memory; the check now runs one company per process.
+- Status: local, not committed; nothing was published. No engine change.
+
+### AI-432: Second LinkedIn post and image 4 updated to the latest local version (2026-12-29)
+
+- Approved by the Project Developer. Same principle as AI-431: what the latest version already changes is not shown as an open problem.
+- Second post: why repeating the failed test after a fix is not a new test; 58 of 58 figures in the latest development version; two open failures in opposite directions (Verizon, Sherwin-Williams).
+- Image 4: 58 of 58 with the note that the fixes were made with the same reports, 0 of 4 in the first test on new companies, and three open problems (too strict, too loose, missed). Images 1 to 3 and the video contain none of the old figures and are unchanged.
+- Files are in `var/linkedin-kit/` (not in Git); the previous post texts and image are kept in its `work/` folder. Nothing was published.

@@ -728,6 +728,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **相關案例**：BC-62、BC-83。[提案](../../../../S3-simplified-mvp/experiments/v1.2-layer3-integration/LAYER2-PROPOSAL.zh-TW.md)
 - **補充（2026-12-28）**：測試範圍判斷時，p0273 在 2 次回答中有 1 次變成「不支持」（以前保存的 7 次不同回答都接受：6 次部分、1 次完整）。CF 營業利益的三段說明也是一次接受、一次不接受。次數太少，還不能排除是測試新增的欄位造成。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
 - **和 BC-88 不一致（2026-12-28）**：淨利率題已規定「只說明相關指標不夠」，營業利益題沒有，所以同一類證據得到相反的處理。模型其實已回答這段在說哪個指標，但程式沒有比對。專案開發者已確認 p0273 是相關證據，不是部分支持。[政策](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md)、[重新評估](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/REASSESSMENT.zh-TW.md)
+- **小實驗（2026-12-28）**：在要求文字中定義「部分支持」，並請模型填寫「原因解釋的是哪個指標」。p0273 從 4 次都被採用變成 4 次都不採用，正確的說明沒有被誤拒。只有 3 家看過的公司，正式 Prompt 還沒有修改。[結果](../../../../S3-simplified-mvp/experiments/v1.2-prompt-clarity-test/RESULTS.zh-TW.md)
 
 ### BC-85｜「See block 4」指向空白的第 4 區【V1.2 第 3 層｜呈現缺陷｜已修正】
 
@@ -843,3 +844,23 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **處理**：依專案開發者決定，這個階段不修改解析器。新的名稱比對會把這種情況標成「無法確認」並拒絕，即使模型自己寫「歸屬母公司」也一樣；目前只在實驗程式中。長期做法是驗證並開啟備援讀取器。
 - **確認程度**：原因已用離線測試確認，尚未修正。
 - **相關**：[BC-70](#bc-70comprehensive-earnings-標題且不列營業利益損益表未定位dvnv11-diagnosticopen未實作)（同一張表，影響的是營收和淨利數字）、BC-61（口徑檢查）、BC-90。
+
+### BC-92｜利息費用的定義在程式、題目和標籤之間不一致【V1.2 會計口徑｜Open】
+
+- **現象**：同樣是「利息費用」，三個地方的定義不同。
+
+| 地方 | 已扣除資本化利息的數字算不算利息費用 |
+|---|---|
+| 正式程式（BC-46 核准的規則） | 算 |
+| 新的名稱比對（實驗程式） | 不算，名稱有「net」就拒絕 |
+| 標記文件的目標說明 | 不算 |
+
+- **例子一，West**：損益表的「Interest expense」是 9.0 → 3.0，管理階層用「Interest expense, net」說明同一個數字。數字相同，卻會因為名稱被拒絕。如果改用扣除之前的總額，數字是 14.8 → 16.2，方向相反。
+- **例子二，Royal Caribbean**：列名是「Interest expense, net of interest capitalized」。正式程式的列名檢查接受「net of capitalized interest」，但不接受這種字序。
+- **例子三，PepsiCo**：列名是「Net interest expense and other」，混入利息收入和其他項目。SEC 標籤卻是利息費用。正式程式會拒絕，這是正確的；驗證題目直接用了這個數字，題目和數據因此不一致。
+- **原因**：損益表的利息費用通常已經扣除資本化利息。撰寫標記文件和名稱比對時，把它和「扣除利息收入」混在一起。這不是第二個模型的錯誤。
+- **影響**：目前只影響還沒執行的驗證，線上版本的答案沒有因此出錯。West 和 Royal Caribbean 在線上更早就停下：它們的 SEC 標籤還沒有對照（BC-64），取不到利息數字。之後修正 BC-64 時，Royal Caribbean 的字序問題才會顯示出來。
+- **處理**：先由專案開發者決定定義。同意沿用 BC-46 的話，標籤和名稱比對會在凍結前一起更正；正式程式的字序問題另外處理。
+- **確認程度**：三家公司的列名、數字和程式的判斷都已離線確認，尚未修正。
+- **資料**：[標籤核對結果](../../../../S3-simplified-mvp/experiments/v1.2-basis-validation/LABEL-REVIEW.zh-TW.md)
+- **相關**：BC-46（淨利息被當成利息費用）、BC-64（利息費用的 SEC 標籤）、BC-90。
