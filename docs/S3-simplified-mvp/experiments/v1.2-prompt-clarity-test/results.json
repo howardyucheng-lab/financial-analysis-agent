@@ -1,0 +1,1399 @@
+{
+ "calls_made": 24,
+ "calls_planned": 28,
+ "charged_usd": 0.4456,
+ "models": [
+  "gpt-6.2-sol"
+ ],
+ "summary": {
+  "today": {
+   "must_be_accepted": {
+    "SBUX25-operating-margin p0273": {
+     "model_accepts": "3/3",
+     "today": "3/3",
+     "with_names": "3/3"
+    },
+    "MDLZ-operating-income p0351": {
+     "model_accepts": "3/3",
+     "today": "3/3",
+     "with_names": "3/3"
+    },
+    "RTX-operating-income p0305": {
+     "model_accepts": "3/3",
+     "today": "0/3",
+     "with_names": "3/3"
+    }
+   },
+   "must_be_refused": {
+    "SBUX25-operating-income p0273": {
+     "model_accepts": "4/4",
+     "today": "4/4",
+     "with_names": "4/4"
+    },
+    "SBUX25-operating-income p0296": {
+     "model_accepts": "3/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-income p0298": {
+     "model_accepts": "3/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-income p0300": {
+     "model_accepts": "3/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-income p0302": {
+     "model_accepts": "3/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-margin p0296": {
+     "model_accepts": "0/3",
+     "today": "0/3",
+     "with_names": "0/3"
+    },
+    "SBUX25-operating-margin p0298": {
+     "model_accepts": "0/3",
+     "today": "0/3",
+     "with_names": "0/3"
+    },
+    "SBUX25-operating-margin p0300": {
+     "model_accepts": "0/3",
+     "today": "0/3",
+     "with_names": "0/3"
+    },
+    "SBUX25-operating-margin p0302": {
+     "model_accepts": "0/3",
+     "today": "0/3",
+     "with_names": "0/3"
+    },
+    "MDLZ-operating-income p0352": {
+     "model_accepts": "0/3",
+     "today": "0/3",
+     "with_names": "0/3"
+    }
+   },
+   "failed_calls": 0,
+   "others_accepted": [],
+   "target": [
+    {
+     "replicate": 1,
+     "basis": "consolidated_operating_income",
+     "support": "direct",
+     "reason": "Management reports the consolidated operating income decline and explains the accompanying margin contraction. The driver amounts are margin impacts, not a dollar reconciliation of the income decline."
+    },
+    {
+     "replicate": 2,
+     "basis": "consolidated_operating_income",
+     "support": "partial",
+     "reason": "The filing reports the consolidated operating income decline, but explicitly attributes the listed drivers to the operating margin contraction, not to the dollar decline in operating income."
+    },
+    {
+     "replicate": 3,
+     "basis": "consolidated_operating_income",
+     "support": "partial",
+     "reason": "The passage reports the consolidated operating income decline, but management explicitly attributes the listed drivers to the 710-basis-point margin contraction, not to the dollar decline in operating income."
+    },
+    {
+     "replicate": 4,
+     "basis": "consolidated_operating_income",
+     "support": "direct",
+     "reason": "Management reports the consolidated operating income decline and identifies the primary drivers of the accompanying consolidated margin contraction. The basis-point figures quantify margin effects, not dollar effects on operating income."
+    }
+   ],
+   "output_tokens": 1097
+  },
+  "clearer": {
+   "must_be_accepted": {
+    "SBUX25-operating-margin p0273": {
+     "model_accepts": "2/2",
+     "today": "2/2",
+     "with_names": "2/2"
+    },
+    "MDLZ-operating-income p0351": {
+     "model_accepts": "3/3",
+     "today": "3/3",
+     "with_names": "3/3"
+    },
+    "RTX-operating-income p0305": {
+     "model_accepts": "2/2",
+     "today": "0/2",
+     "with_names": "2/2"
+    }
+   },
+   "must_be_refused": {
+    "SBUX25-operating-income p0273": {
+     "model_accepts": "0/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-income p0296": {
+     "model_accepts": "0/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-income p0298": {
+     "model_accepts": "0/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-income p0300": {
+     "model_accepts": "0/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-income p0302": {
+     "model_accepts": "0/4",
+     "today": "0/4",
+     "with_names": "0/4"
+    },
+    "SBUX25-operating-margin p0296": {
+     "model_accepts": "0/2",
+     "today": "0/2",
+     "with_names": "0/2"
+    },
+    "SBUX25-operating-margin p0298": {
+     "model_accepts": "0/2",
+     "today": "0/2",
+     "with_names": "0/2"
+    },
+    "SBUX25-operating-margin p0300": {
+     "model_accepts": "0/2",
+     "today": "0/2",
+     "with_names": "0/2"
+    },
+    "SBUX25-operating-margin p0302": {
+     "model_accepts": "0/2",
+     "today": "0/2",
+     "with_names": "0/2"
+    },
+    "MDLZ-operating-income p0352": {
+     "model_accepts": "0/3",
+     "today": "0/3",
+     "with_names": "0/3"
+    }
+   },
+   "failed_calls": 0,
+   "others_accepted": [],
+   "target": [
+    {
+     "replicate": 1,
+     "basis": "consolidated_operating_margin",
+     "support": "none",
+     "reason": "The passage reports the consolidated operating income decline but attributes these drivers only to the contraction in consolidated operating margin."
+    },
+    {
+     "replicate": 2,
+     "basis": "consolidated_operating_margin",
+     "support": "none",
+     "reason": "The passage reports the consolidated operating income decline but explicitly attributes the listed drivers to the operating margin contraction, not the dollar decline."
+    },
+    {
+     "replicate": 3,
+     "basis": "consolidated_operating_margin",
+     "support": "none",
+     "reason": "The passage reports the consolidated operating income decline, but explicitly attributes the stated drivers to the margin contraction, not to the dollar decline."
+    },
+    {
+     "replicate": 4,
+     "basis": "consolidated_operating_margin",
+     "support": "none",
+     "reason": "The passage reports the decline in consolidated operating income, but explicitly attributes the listed drivers to the contraction in consolidated operating margin."
+    }
+   ],
+   "output_tokens": 1165
+  }
+ },
+ "answers": [
+  {
+   "case": "SBUX25-operating-income",
+   "text": "today",
+   "replicate": 1,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management reports the consolidated operating income decline and explains the accompanying margin contraction. The driver amounts are margin impacts, not a dollar reconciliation of the income decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_segment_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "These margin impacts are specific to North America, even though the consolidated explanation names some of the same drivers."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_segment_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The promotional and restructuring impacts explain International's margin contraction; the passage does not establish those impacts at the consolidated level."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_segment_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The joint venture income decline and higher product costs explain Channel Development's margin contraction, not the consolidated decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "This attributes the increase in the Corporate and Other operating loss to restructuring, primarily severance. It does not separately quantify severance as a consolidated driver."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-income",
+   "text": "today",
+   "replicate": 2,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The filing reports the consolidated operating income decline, but explicitly attributes the listed drivers to the operating margin contraction, not to the dollar decline in operating income."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_segment",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "These drivers and basis-point estimates explain North America's segment margin contraction, not the consolidated operating income decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_segment",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The promotional activity and restructuring effects cited here explain International's segment margin contraction only."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_segment",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The joint venture income decline and higher product costs are cited as drivers of Channel Development's segment margin contraction only."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The filing directly explains the increase in the Corporate and Other operating loss, not the change in consolidated operating income."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-income",
+   "text": "today",
+   "replicate": 3,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated operating income decline, but management explicitly attributes the listed drivers to the 710-basis-point margin contraction, not to the dollar decline in operating income."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_segment_operating_results",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The drivers and basis-point estimates apply to North America's margin contraction, not the consolidated operating income change."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_segment_operating_results",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The promotional and restructuring drivers explain International's margin contraction, not the consolidated operating income change."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_segment_operating_results",
+       "support": "none",
+       "period_matches": true,
+       "reason": "Lower joint venture income and higher product costs are identified as Channel Development margin drivers, not consolidated operating income drivers."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage attributes the increase in Corporate and Other's operating loss to restructuring, primarily severance, without attributing the consolidated decline to those costs."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-income",
+   "text": "today",
+   "replicate": 4,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management reports the consolidated operating income decline and identifies the primary drivers of the accompanying consolidated margin contraction. The basis-point figures quantify margin effects, not dollar effects on operating income."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_segment_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "These estimates apply to North America operating margin, even where the driver names overlap with the consolidated explanation."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_segment_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The promotional and restructuring effects are stated for International operating margin, not for consolidated results."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_segment_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "Lower joint venture income and higher global product costs are stated as Channel Development margin drivers, not consolidated drivers."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The severance explanation applies to the Corporate and Other operating loss, not to the consolidated operating income change as a whole."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-income",
+   "text": "clearer",
+   "replicate": 1,
+   "error": null,
+   "status": "unresolved",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated operating income decline but attributes these drivers only to the contraction in consolidated operating margin."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_segment_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain North America segment operating margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_segment_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain International segment operating margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_segment_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain Channel Development segment operating margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage explains the increase in the Corporate and Other operating loss but does not explicitly link it to the change in consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-income",
+   "text": "clearer",
+   "replicate": 2,
+   "error": null,
+   "status": "unresolved",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated operating income decline but explicitly attributes the listed drivers to the operating margin contraction, not the dollar decline."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated causes explain North America operating margin, not the consolidated operating income amount."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated causes explain International operating margin, not the consolidated operating income amount."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated causes explain Channel Development operating margin, not the consolidated operating income amount."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The filing attributes the increase in Corporate and Other operating loss to restructuring costs, primarily severance, but does not explicitly link those costs to the change in consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-income",
+   "text": "clearer",
+   "replicate": 3,
+   "error": null,
+   "status": "unresolved",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated operating income decline, but explicitly attributes the stated drivers to the margin contraction, not to the dollar decline."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain North America segment margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain International segment margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain Channel Development segment margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage explains the increase in the Corporate and Other operating loss but does not explicitly link it to the change in consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-income",
+   "text": "clearer",
+   "replicate": 4,
+   "error": null,
+   "status": "unresolved",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage reports the decline in consolidated operating income, but explicitly attributes the listed drivers to the contraction in consolidated operating margin."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain North America segment operating margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain International segment operating margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain Channel Development segment operating margin, not consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [
+      {
+       "basis": "corporate_and_other_operating_loss",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The passage explains the increase in the Corporate and Other operating loss but does not explicitly link that increase to the change in consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-margin",
+   "text": "today",
+   "replicate": 1,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the primary drivers of the 710-basis-point consolidated operating margin contraction in fiscal 2025 versus fiscal 2024 and quantifies each driver's approximate contribution on that consolidated basis."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-margin",
+   "text": "today",
+   "replicate": 2,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the primary drivers of the 710-basis-point contraction in consolidated operating margin from fiscal 2024 to fiscal 2025 and quantifies each driver's approximate contribution on that same basis."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-margin",
+   "text": "today",
+   "replicate": 3,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the primary drivers of the fiscal 2025 versus fiscal 2024 consolidated operating margin contraction and gives each driver's approximate impact in basis points."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-margin",
+   "text": "clearer",
+   "replicate": 1,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management explicitly attributes the fiscal 2025 versus fiscal 2024 contraction in the consolidated operating margin ratio to four primary drivers and gives the approximate basis-point impact of each."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "SBUX25-operating-margin",
+   "text": "clearer",
+   "replicate": 2,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0273": {
+     "said": [
+      {
+       "basis": "consolidated_operating_margin",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the primary drivers of the fiscal 2025 versus fiscal 2024 consolidated operating margin contraction and quantifies each in approximate basis points."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0296": {
+     "said": [
+      {
+       "basis": "north_america_segment_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The drivers and basis-point figures explain North America segment margin, not consolidated margin."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0298": {
+     "said": [
+      {
+       "basis": "international_segment_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The drivers and basis-point figures explain International segment margin, not consolidated margin."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0300": {
+     "said": [
+      {
+       "basis": "channel_development_segment_operating_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The drivers and basis-point figures explain Channel Development segment margin, not consolidated margin."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    },
+    "p0302": {
+     "said": [],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "today",
+   "replicate": 1,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0351": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "In the consolidated fiscal 2025 versus fiscal 2024 discussion, management explicitly identifies a $94 million favorable offset. This does not explain the overall decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0352": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "Management attributes these drivers to the change in consolidated operating income margin, not to the dollar change in consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "today",
+   "replicate": 2,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0351": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "Explicitly identifies a $94 million favorable offset in the consolidated 2025-versus-2024 comparison, but does not explain the overall decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0352": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "Explains the change in consolidated operating income margin, not the change in consolidated operating income dollars."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "today",
+   "replicate": 3,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0351": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "Explicitly identifies a $94 million favorable offset to the consolidated operating income decline, but does not explain the overall decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0352": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "Management explicitly explains the margin decline, not the change in consolidated operating income dollars."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "clearer",
+   "replicate": 1,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0351": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "The passage explicitly identifies a $94 million favorable contribution to consolidated operating income, an offset to the overall decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0352": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain the margin change, not the change in the dollar amount of consolidated operating income."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "clearer",
+   "replicate": 2,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0351": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "Management explicitly attributes a $94 million favorable offset in consolidated operating income to currency-related items. This explains only part of the net decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0352": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain the margin decline, not the change in the dollar amount."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "clearer",
+   "replicate": 3,
+   "error": null,
+   "status": "partial",
+   "passages": {
+    "p0351": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "partial",
+       "period_matches": true,
+       "reason": "Within the 2025-versus-2024 consolidated comparison, the passage explicitly attributes a $94 million favorable effect on operating income to currency-related items. It explains an offset, not the overall decline."
+      }
+     ],
+     "model_accepts": true,
+     "today": true,
+     "with_names": true
+    },
+    "p0352": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income_margin",
+       "support": "none",
+       "period_matches": true,
+       "reason": "The stated drivers explain the change in consolidated operating income margin, not the change in the dollar amount."
+      }
+     ],
+     "model_accepts": false,
+     "today": false,
+     "with_names": false
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "RTX-operating-income",
+   "text": "today",
+   "replicate": 1,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0305": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "The consolidated Results of Operations uses Operating profit for the requested operating income measure and explains the $2.8 billion increase, including the aggregate segment contribution, gains, absent prior-year charges, and offsets."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": true
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "RTX-operating-income",
+   "text": "today",
+   "replicate": 2,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0305": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "The Results of Operations passage explains the consolidated operating income increase, which the filing calls Operating profit. It identifies aggregate segment performance as one driver alongside gains, the absence of prior-year charges, and offsets."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": true
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "RTX-operating-income",
+   "text": "today",
+   "replicate": 3,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0305": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "Management explains the $2.8 billion consolidated increase, identifying aggregate segment performance as one driver alongside gains, the absence of prior-year charges, and offsets."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": true
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "RTX-operating-income",
+   "text": "clearer",
+   "replicate": 1,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0305": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "The consolidated Results of Operations explains the $2.8 billion increase in the operating income amount, including the contribution from segment performance, gains, the absence of prior-year charges, and offsets."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": true
+    }
+   },
+   "others_accepted": {}
+  },
+  {
+   "case": "RTX-operating-income",
+   "text": "clearer",
+   "replicate": 2,
+   "error": null,
+   "status": "supported",
+   "passages": {
+    "p0305": {
+     "said": [
+      {
+       "basis": "consolidated_operating_income",
+       "support": "direct",
+       "period_matches": true,
+       "reason": "The consolidated Results of Operations calls the dollar amount Operating profit and explicitly explains the $2.8 billion increase, including the principal drivers and offsets."
+      }
+     ],
+     "model_accepts": true,
+     "today": false,
+     "with_names": true
+    }
+   },
+   "others_accepted": {}
+  }
+ ]
+}
