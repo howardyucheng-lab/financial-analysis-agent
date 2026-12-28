@@ -1,7 +1,7 @@
 {
- "questions": 27,
- "passages": 66,
- "calls": 108,
+ "questions": 29,
+ "passages": 76,
+ "calls": 116,
  "wording_already_seen_by_a_model_over_60_percent": {},
  "wording_seen_30_to_60_percent": {
   "KO-operating-income p0463": 0.41,
@@ -12,6 +12,7 @@
   "CF-revenue p0408": 0.35,
   "CF-interest p0390": 0.38,
   "CF-interest p0392": 0.43,
+  "NOC-cash-flow p0382": 0.31,
   "ORCL-cash-flow p0425": 0.43,
   "SBUX-revenue p0343": 0.41,
   "SBUX-revenue p0356": 0.31,
@@ -22,7 +23,9 @@
   "SBUX-operating-margin p0350": 0.38,
   "SBUX-operating-margin p0370": 0.31,
   "UNP-cash-flow p0173": 0.48,
+  "UNP-operating-income p0172": 0.43,
   "WST-operating-income p0230": 0.44,
+  "RCL-interest p0429": 0.4,
   "RCL-cash-flow p0473": 0.42,
   "DVN-net-income p0266": 0.33
  },
@@ -57,13 +60,13 @@
  "scoring_agrees_with_a_result_worked_out_by_hand": true,
  "whole_scoring_right_on_made_up_answers": true,
  "cost_estimate_usd": {
-  "today": 0.651,
-  "standard": 0.676,
-  "total": 1.33,
+  "today": 0.703,
+  "standard": 0.731,
+  "total": 1.43,
   "cap": 1.7,
   "input_tokens_per_call": {
-   "today": 2407,
-   "standard": 2599
+   "today": 2436,
+   "standard": 2628
   },
   "output_tokens_per_call_measured_in_the_last_paid_check": 603
  },
@@ -218,6 +221,7 @@
   "KO-operating-income p0464": 0.25,
   "KO-operating-income p0465": 0.5,
   "KO-operating-income p0466": 0.6,
+  "KO-operating-margin p0461": 0.02,
   "KO-operating-margin p0463": 0.41,
   "KO-operating-margin p0464": 0.25,
   "KO-operating-margin p0465": 0.5,
@@ -244,12 +248,16 @@
   "NOC-net-income p0331": 0.02,
   "NOC-net-income p0336": 0.21,
   "NOC-cash-flow p0381": 0.09,
+  "NOC-cash-flow p0382": 0.31,
   "NOC-cash-flow p0385": 0.18,
   "ORCL-cash-flow p0422": 0.28,
+  "ORCL-cash-flow p0424": 0.0,
   "ORCL-cash-flow p0425": 0.43,
   "PEP-operating-income p0285": 0.1,
   "PEP-operating-income p0305": 0.0,
   "PEP-operating-income p0316": 0.23,
+  "PEP-operating-income p0406": 0.01,
+  "PEP-revenue p0274": 0.0,
   "PEP-interest p0287": 0.04,
   "SBUX-revenue p0343": 0.41,
   "SBUX-revenue p0356": 0.31,
@@ -261,17 +269,22 @@
   "SBUX-operating-income p0370": 0.31,
   "SBUX-operating-margin p0350": 0.38,
   "SBUX-operating-margin p0370": 0.31,
+  "SHW-revenue p0249": 0.25,
+  "SHW-revenue p0255": 0.0,
   "SHW-revenue p0260": 0.15,
   "SHW-revenue p0262": 0.21,
   "SHW-revenue p0263": 0.0,
   "SHW-interest p0273": 0.07,
   "UNP-cash-flow p0173": 0.48,
   "UNP-cash-flow p0225": 0.0,
+  "UNP-operating-income p0172": 0.43,
   "WST-operating-income p0230": 0.44,
   "WST-operating-income p0231": 0.17,
   "WST-interest p0235": 0.11,
   "RCL-revenue p0407": 0.19,
+  "RCL-revenue p0409": 0.0,
   "RCL-revenue p0412": 0.12,
+  "RCL-interest p0429": 0.4,
   "RCL-interest p0468": 0.15,
   "WST-cash-flow p0244": 0.0,
   "WST-cash-flow p0245": 0.0,
@@ -312,12 +325,12 @@
    "question": "Q_OPM_001",
    "passages_sent": 15,
    "characters": {
-    "today": 10247,
-    "standard": 11016
+    "today": 10889,
+    "standard": 11658
    },
    "input": {
-    "today": "4915ee0ac3c86cd1fd79da4b8d599ca27bf0600e609f0121682f83efc86865b9",
-    "standard": "9c4a55508f24bd071f6baa9b13fb68c49ff1ceb3f3a1ea3a060992333958ef55"
+    "today": "0659c024c7e7e9678d5ed354e1c834e0ed19d43deab5e23f78bc3f69224a79aa",
+    "standard": "600ac29b243d8dc28123053b4ae1f2461dd503aa03226fc85be3a824fd5eddf8"
    },
    "requirement": {
     "today": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
@@ -558,12 +571,12 @@
    "question": "Q_OCF_001",
    "passages_sent": 15,
    "characters": {
-    "today": 9469,
-    "standard": 10206
+    "today": 9472,
+    "standard": 10209
    },
    "input": {
-    "today": "a4a8ec2f944df18fa7a24c8b0606cb5d12c0af8f85266f1f4695cdba64e4b351",
-    "standard": "1839438ca9ac9c257a7a366183b0c77e336d8595286b9d167ecccd6082cba07d"
+    "today": "613660c28190827fb85fd5cb17b4020e8980ba332f772d7fedbb7755dcbf532e",
+    "standard": "246258ebeb4bc0bc12863c81d07c49775a755ba0f44b1c1b8f51867e10ea2fed"
    },
    "requirement": {
     "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
@@ -584,12 +597,12 @@
    "question": "Q_OCF_001",
    "passages_sent": 15,
    "characters": {
-    "today": 10858,
-    "standard": 11595
+    "today": 10861,
+    "standard": 11598
    },
    "input": {
-    "today": "e3189ac83aba632d5414b1c7471b05e37541ebbf33602914bc282c8498c19535",
-    "standard": "9531c796789a259ea17f700824ed27b61567a9c6ed76681fa5ce060107fee946"
+    "today": "06b4a7f893ee02bca4bb0f6e9948f3eae518935318b9e65cfb2f3043d42bedef",
+    "standard": "7a7c8b1cc04027ffaac8c3077ab17014730c3d93d7e048a9f1ef1dd84c59f636"
    },
    "requirement": {
     "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
@@ -610,12 +623,12 @@
    "question": "Q_OPI_001",
    "passages_sent": 15,
    "characters": {
-    "today": 8924,
-    "standard": 9695
+    "today": 10084,
+    "standard": 10855
    },
    "input": {
-    "today": "e48b91476d2f3d3530c483e92faceeefafa35a05f793b800c50d4ba681121740",
-    "standard": "306ef4eaa9007034998ff1db409ff9fcd7532db04198f8b7e28d958a4b9dbb83"
+    "today": "8b7d22dce728d6960a4422cd8d30d9cf441f32e00047fa13eb037c752efa54c0",
+    "standard": "398536f2c216d51a37e14820000c1a64dc4c36bad408c007eff1e39433e35fde"
    },
    "requirement": {
     "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
@@ -624,6 +637,32 @@
    "refused_although_named_right": {
     "p0316": "part_of_company"
    },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "PEP-revenue": {
+   "question": "Q_REV_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10237,
+    "standard": 10926
+   },
+   "input": {
+    "today": "80f3cf40937543ed9b2904001360b00ece8c4dd248839606a613209348712c8b",
+    "standard": "2e9f3ba87a09c41ded3b01458c6c6e745c223d7423d5023da6dffdefd0d2ea87"
+   },
+   "requirement": {
+    "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "standard": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets. Count a passage only if the filing itself gives a reason for the change in total net revenue from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in total net revenue itself."
+   },
+   "refused_although_named_right": {},
    "conflicts_let_through": {
     "another measure": [],
     "neighbouring measure or accounting basis": [],
@@ -744,12 +783,12 @@
    "question": "Q_REV_001",
    "passages_sent": 15,
    "characters": {
-    "today": 11791,
-    "standard": 12480
+    "today": 9446,
+    "standard": 10135
    },
    "input": {
-    "today": "a5e872bd18083e8ca37166612e1721caec3d6c9ad80212949798d41cf7f50920",
-    "standard": "300369c3e2637a6fed9069488c4a4101f87aa61741a56dd309d0286ef49a16e2"
+    "today": "8ba56e0d62a73b8b3135d8a8ea396ece58406c2afc95dc3ab92cc8bdeda6ed64",
+    "standard": "76c2ff143e282dc6e0a83445798d62c034c675755b8e87840b15edceb5201636"
    },
    "requirement": {
     "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
@@ -808,6 +847,32 @@
    "requirement": {
     "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
     "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "UNP-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 12021,
+    "standard": 12792
+   },
+   "input": {
+    "today": "87648a6ba3f2aa7286a7225f522128acc5a79d8372b6f7c4c365eafc6e0d9e76",
+    "standard": "dc3742b16f788df778c83ed5b9f4c524c0c713fa13dfe8dc272aecc1537292d1"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
    },
    "refused_although_named_right": {},
    "conflicts_let_through": {
@@ -879,12 +944,12 @@
    "question": "Q_REV_001",
    "passages_sent": 15,
    "characters": {
-    "today": 9136,
-    "standard": 9825
+    "today": 9139,
+    "standard": 9828
    },
    "input": {
-    "today": "abc4b4b1e6d3c50c36f6da213128bb5b978ed137c3c7f2dd344e5c66ecb5593a",
-    "standard": "7a965658bea7905b0d343f0ffa3944a80aef071e138d7873c1ddaa156be7b956"
+    "today": "4076be7ce59817e3c8857eaa65d0f7d026100f9550c4e529a77ef0786da3327c",
+    "standard": "c63a47b07fbdabe4e985a65b4758a55e49d63f26631c03ab9cfeb1c091f5b8dc"
    },
    "requirement": {
     "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
@@ -905,12 +970,12 @@
    "question": "Q_INT_001",
    "passages_sent": 15,
    "characters": {
-    "today": 7987,
-    "standard": 8746
+    "today": 8301,
+    "standard": 9060
    },
    "input": {
-    "today": "eb91d8c50a408492384259f2caa718d3f33ad80e97bd23a1d74b4b3d63c4ec86",
-    "standard": "a83da7bd72593e95f688c2f7b8cb1befe71c4b78b4a6c488e69c70934aadb9cc"
+    "today": "4572c38cf5daf76a85a10c8514e17004eb42127d7d2b46def2d7ffd9a951980f",
+    "standard": "967af490ffad9d55de4c82837e3fb400b99657993bae2db32ad340d89565d634"
    },
    "requirement": {
     "today": "Identify management explanation of the interest expense change and retain its stated drivers.",
