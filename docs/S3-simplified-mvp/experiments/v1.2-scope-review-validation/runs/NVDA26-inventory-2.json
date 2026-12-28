@@ -1,0 +1,53 @@
+{
+ "case": "NVDA26-inventory",
+ "replicate": 2,
+ "answer": {
+  "target_basis": "ending_inventory",
+  "status": "unresolved",
+  "claims": [
+   {
+    "index": 3,
+    "basis": "ending_inventory",
+    "quote": "As of January 25, 2026, the Company’s consolidated inventories balance was $21.4 billion",
+    "period_matches": false,
+    "support": "none",
+    "reason": "The auditor states the consolidated fiscal 2026 ending balance but does not compare it with January 26, 2025 or explain the change.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 4,
+    "basis": "inventory_provision_expense",
+    "quote": "In fiscal years 2026 and 2025, we recorded inventory provisions of $4.0 billion and $1.6 billion, respectively, in cost of revenue.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The note reports inventory provision expense for both fiscal years but does not link it to the change in total ending inventory.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 2,
+    "basis": "inventory_and_purchase_obligation_provisions",
+    "quote": "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "Management identifies a contributor to combined inventory and purchase-obligation provisions, not a cause of the change in consolidated ending inventory.",
+    "scope": "whole_company"
+   }
+  ],
+  "reason": "None of the supplied passages explicitly explains why consolidated ending inventory changed from January 26, 2025 to January 25, 2026. The ending balance is stated for only one date, and the provision disclosures cover both fiscal years but address a different accounting measure."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2263,
+  "output_tokens": 562,
+  "total_tokens": 2825,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 2260,
+   "cache_creation": 0
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 110
+  }
+ }
+}

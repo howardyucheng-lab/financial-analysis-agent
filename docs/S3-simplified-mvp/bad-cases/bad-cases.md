@@ -48,7 +48,7 @@ Two kinds of problems are recorded and accepted separately:
 | BC-57 | The UNP cash flow statement has no `ProfitLoss`, so the reconciliation starting point was not found | Fixed and frozen; verified by E2E |
 | BC-58 | Cause passages after a causal lead-in did not enter the candidates | Fixed and frozen; limited effect on coverage |
 | BC-59 | The SHW income statement was not recognised, so revenue and net income were unavailable | Found on held-out data; not fixed in that round; V1.2 fallback connected but off by default, not independently validated |
-| BC-60 | A VZ consolidated revenue cause was rejected by scope authorization | Found on held-out data; not fixed; V1.2 proposal for a scope review waits for approval |
+| BC-60 | A VZ consolidated revenue cause was rejected by scope authorization | Found on held-out data; not fixed; V1.2 scope review: in a paid check on 2026-12-28 this passage was accepted 2 of 2 times, but 2 of 6 criteria failed, so nothing is implemented yet |
 | BC-61 | The VZ net income question mixed net income attributable to the parent with consolidated net income including non-controlling interests | Found on held-out data; false authorization; fixed, frozen and verified by E2E |
 | BC-62 | Passages expanded from a causal lead-in were used for a different metric | Found in development; false authorization; fixed (`47d2864`, runtime `da2f8ed9`) |
 
@@ -76,7 +76,7 @@ All cases below are recorded as open and not implemented.
 | BC-72 | A summary table in the notes is confused with the balance sheet (RTX); V1.2 fallback connected but off by default, not independently validated |
 | BC-73 | Receivables are reported under `ReceivablesNetCurrent` (RCL, CF, GIS, RTX) |
 | BC-74 | Long-term debt and lease liabilities are presented together (RCL, GIS, RTX) |
-| BC-75 | A segment statement under a company-level section is authorized as a company-wide cause (SHW); since the BC-69 fix the question can be selected, so this can now occur; part of the V1.2 scope review proposal |
+| BC-75 | A segment statement under a company-level section is authorized as a company-wide cause (SHW); since the BC-69 fix the question can be selected, so this can now occur; the reverse check refused it 4 of 4 times in the paid check of 2026-12-28, not implemented yet |
 
 ## V1.2 experiments (2026-12-14 to 2026-12-26)
 

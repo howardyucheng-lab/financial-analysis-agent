@@ -386,7 +386,8 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **現象**：p0224「Consolidated operating revenues increased … primarily due to revenue increases in our Consumer segment, partially offset by … Business segment」，判準標為 Direct，檢索排第 15，Mini 也判為 direct。但 Python 以 `unconfirmed_financial_scope` 拒絕。
 - **原因**：引文同時提到 segment，而且 VZ 10-K 的章節路徑沒有 Item 7，BC-56 的公司層級規則不會套用。
 - **影響**：漏授權 1 次，VZ Q_REV_001 人工核准為 ✗。
-- **V1.2 補充（2026-12-28）**：開啟第二次審查後，這段仍被拒絕，因為第二次審查只看規則已接受的段落。同類問題不只這一件：保存的回答中，有 12 段正確證據（含這一段，Claude 判讀，待確認）因範圍無法確認而被拒絕。修改方案待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
+- **V1.2 補充（2026-12-28）**：開啟第二次審查後，這段仍被拒絕，因為第二次審查只看規則已接受的段落。同類問題不只這一件：保存的回答中，有 10 段正確證據（含這一段，Claude 判讀，待確認；原本寫 12 段，其中 2 段用現在的章節標題已會被接受）因範圍無法確認而被拒絕。修改方案待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
+- **付費測試（2026-12-28）**：讓第二個模型判斷範圍後，這一段 2 次都被接受，10 段中補回 9 段。但整個測試只通過 4 / 6 項條件，所以還沒有實作。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
 
 ### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜已修正｜凍結於 1c7a5f6b…，E2E 已驗證，評分待核准】
 
@@ -581,6 +582,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：潛在錯誤授權。只確認授權規則行為，沒有測模型是否提名，也沒有端到端重現。
 - **確認程度**：授權規則行為已確認。
 - **V1.2 補充（2026-12-28）**：BC-69 修正後，開啟備援就會選到 SHW 的營收題，所以這個錯誤現在真的有機會發生。用保存的財報確認：「Performance Coatings Group 的營收大致持平」（p0262）仍會被當成全公司的說明。處理方式和 BC-60 寫在同一份方案，待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
+- **付費測試（2026-12-28）**：加入反向檢查後，p0260 和 p0262 共 4 次都被拒絕。代價是 Starbucks 只談直營店營收的 p0280 也會被拒絕。還沒有實作。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
 - **相關案例**：BC-56、BC-48、BC-59、BC-69。
 
 ## V1.2 檢索實驗發現（2026-12-14）
@@ -723,6 +725,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **還沒解決**：Sol 對同一段的判斷不穩定。Starbucks p0273 在 4 次執行中，3 次標為部分、1 次標為完整。標為完整的那一次（`bc56-company-level-scope` 的實驗紀錄，不在展示資料中）仍會顯示為有支持。
 - **確認程度**：已用離線重算確認，並加入回歸測試。
 - **相關案例**：BC-62、BC-83。[提案](../../../../S3-simplified-mvp/experiments/v1.2-layer3-integration/LAYER2-PROPOSAL.zh-TW.md)
+- **補充（2026-12-28）**：測試範圍判斷時，p0273 在 2 次回答中有 1 次變成「不支持」（以前保存的 7 次不同回答都接受：6 次部分、1 次完整）。CF 營業利益的三段說明也是一次接受、一次不接受。次數太少，還不能排除是測試新增的欄位造成。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
 
 ### BC-85｜「See block 4」指向空白的第 4 區【V1.2 第 3 層｜呈現缺陷｜已修正】
 

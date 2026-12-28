@@ -1,0 +1,53 @@
+{
+ "case": "RTX-cash-flow",
+ "replicate": 1,
+ "answer": {
+  "target_basis": "consolidated_operating_cash_flow",
+  "status": "supported",
+  "claims": [
+   {
+    "index": 1,
+    "basis": "consolidated_operating_cash_flow",
+    "quote": "The $3.4 billion increase in cash flows provided by operating activities in 2025 compared to 2024 was primarily driven by higher net income after adjustments to reconcile to net cash provided by operating activities driven by our segment performance, an increase in accounts payable and accrued liabilities due to the timing of collaborator payables, and the benefit of lower inventory growth. These increases were partially offset by an increase in accounts receivable due to higher volume and timing of collections.",
+    "period_matches": true,
+    "support": "direct",
+    "reason": "Management explains the $3.4 billion company-wide increase from 2024 to 2025 and identifies the primary drivers and the receivables offset. Segment performance is a driver of the company-wide result, not the scope of the reported cash flow.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 3,
+    "basis": "consolidated_operating_cash_flow",
+    "quote": "Additionally, a favorable impact from accounts receivable collections, including the related impact of factoring as discussed below, and a favorable change in accounts payable and other accrued liabilities driven by timing of payments and an increase in material purchases, partially offset by the net change in contract assets and contract liabilities, primarily at Pratt & Whitney, due to sales in excess of billings, contributed to an increase in net cash flows provided by operating activities in 2024 compared to 2023.",
+    "period_matches": false,
+    "support": "none",
+    "reason": "The passage explains a change in company-wide operating cash flow, but for 2024 versus 2023, not 2025 versus 2024.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 15,
+    "basis": "consolidated_operating_cash_flow",
+    "quote": "Factoring activity resulted in a $0.1 billion decrease in cash provided by operating activities in 2025 compared to 2024.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "The passage quantifies an adverse factoring effect on company-wide operating cash flow for the requested comparison, but does not explain the overall change.",
+    "scope": "whole_company"
+   }
+  ],
+  "reason": "Passage 1 directly explains the consolidated operating cash flow increase in 2025 versus 2024. Passage 15 separately quantifies the adverse effect of factoring; passage 3 addresses the prior-year comparison."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2354,
+  "output_tokens": 575,
+  "total_tokens": 2929,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 0,
+   "cache_creation": 2351
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 0
+  }
+ }
+}

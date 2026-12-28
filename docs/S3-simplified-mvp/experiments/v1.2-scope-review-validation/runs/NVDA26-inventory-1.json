@@ -1,0 +1,53 @@
+{
+ "case": "NVDA26-inventory",
+ "replicate": 1,
+ "answer": {
+  "target_basis": "ending_inventory",
+  "status": "unresolved",
+  "claims": [
+   {
+    "index": 2,
+    "basis": "inventory_and_purchase_obligation_provisions",
+    "quote": "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The disclosure compares company-wide provisions for the two fiscal years, but combines inventory and purchase obligations and does not link the provisions to the change in ending inventory.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 3,
+    "basis": "ending_inventory",
+    "quote": "As of January 25, 2026, the Company’s consolidated inventories balance was $21.4 billion and the Company’s consolidated outstanding inventory purchase and long-term supply and capacity obligations balance was $95.2 billion, of which a significant portion relates to inventory purchase obligations.",
+    "period_matches": false,
+    "support": "none",
+    "reason": "The auditor reports the consolidated inventory balance at the current year-end only. The statement neither compares it with the prior year-end nor explains the change.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 4,
+    "basis": "inventory_provisions",
+    "quote": "In fiscal years 2026 and 2025, we recorded inventory provisions of $4.0 billion and $1.6 billion, respectively, in cost of revenue.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The note compares inventory provisions recorded in cost of revenue, but does not explain how they contributed to the change in total ending inventory.",
+    "scope": "whole_company"
+   }
+  ],
+  "reason": "None of the supplied management disclosures explains why consolidated ending inventory changed between January 26, 2025 and January 25, 2026."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2263,
+  "output_tokens": 569,
+  "total_tokens": 2832,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 0,
+   "cache_creation": 2260
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 101
+  }
+ }
+}
