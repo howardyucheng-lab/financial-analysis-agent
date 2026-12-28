@@ -750,7 +750,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：已用現行引擎的規則直接測試原文確認。[發現經過](../../../../S3-simplified-mvp/experiments/v1.2-sbux-second-review-live/RESULTS.zh-TW.md)
 - **相關**：營收題漏掉 p0279 的檢索問題是先前已知的。
 
-### BC-88｜把「營收增加」寫成管理階層對淨利率下降的解釋【V1.2 Diagnostic｜來源歸屬與最後回答的缺陷｜Open｜已在本機修正，預設關閉，待完整付費執行】
+### BC-88｜把「營收增加」寫成管理階層對淨利率下降的解釋【V1.2 Diagnostic｜來源歸屬與最後回答的缺陷｜已在本機修正並通過一次付費執行，預設關閉】
 
 - **現象**：Starbucks 付費執行中，淨利率題的回答寫「Management explained that fiscal 2025 net margin declined … because total net revenues increased 3%」。引用的段落（p0272、p0279）只談營收，沒有提到淨利率。
 - **錯在哪裡**：
@@ -764,7 +764,8 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **目前進度（2026-12-27）**：
   1. 四類報告已分開這三類內容，Starbucks 的錯誤說法不再顯示為淨利率的說明（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-report/RESULTS.zh-TW.md)）。原本格式的報告仍會顯示錯誤的句子。
   2. 新的要求文字已通過付費驗證：舊文字 3 次都出錯，新文字 0 次；自編的真正說明 6 次都接受（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-attribution/RESULTS.zh-TW.md)）。
-  3. 引擎已在本機使用新文字，只有 `S3_SECOND_REVIEW=on` 時生效，預設關閉。離線重播 Starbucks 的完整流程，兩種報告都不再出現錯誤的句子，其他 10 題不變（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-requirement/RESULTS.zh-TW.md)）。**還沒有用新文字做過完整的付費執行**；開關關閉時，錯誤仍可能發生。
+  3. 引擎已在本機使用新文字，只有 `S3_SECOND_REVIEW=on` 時生效，預設關閉。離線重播 Starbucks 的完整流程，兩種報告都不再出現錯誤的句子，其他 10 題不變（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-requirement/RESULTS.zh-TW.md)）。開關關閉時，錯誤仍可能發生。
+  4. 用新文字做了一次完整的付費執行：淨利率題回答「證據不足」，沒有錯誤的句子；其他題目沒有變差（[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-net-margin-live/RESULTS.zh-TW.md)）。只有一家公司、一次執行，也還沒有真實的正面例子。
 - **不是偶然**：同樣的輸入再問 Sol 3 次，每次都出現相同的錯誤。
 - **更正（2026-12-27）**：最初的紀錄認為「營收增加不是淨利率下降的原因」，並建議不再接受營收段落。專案開發者指出營收改變在計算上確實是原因之一，所以改為上面的說法。
 - **確認程度**：已用保存的紀錄逐步追查，拆分的數字由 Python 計算。[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-year-and-retrieval-live/RESULTS.zh-TW.md)
