@@ -2758,3 +2758,37 @@ Entries are numbered in chronological order. Each entry uses this format:
 - No reading was changed after the results. As agreed, nothing is implemented because not every criterion passed. Next step proposed, not approved: 12 calls (with and without the new field, 6 each) on the SBUX operating income question, cap USD 0.25.
 - Reviewed by the Project Developer: the result stays 4 of 6, and no frozen reading or criterion is changed afterwards. The implementation and the 12-call comparison are on hold until the evidence standard is defined (AI-420).
 - Files: `v1.2-scope-review-validation/`. Status: approved for a local commit; not pushed.
+
+### AI-420: Evidence standard: eight disputed passages, policy overview and impact, offline (2026-12-28)
+
+- The Project Developer kept the result of AI-419 (4 of 6), put the implementation and the paid p0273 comparison on hold, and asked for eight offline tasks. Agreed adjustments: define A-D first, judge the passages without seeing model answers or suggestions, show related information separately, and check new admission criteria on new passages.
+- Written in `v1.2-evidence-standard/`: `POLICY.zh-TW.md` (draft A-D definitions, the six existing dimensions, seven gaps), `CASES.zh-TW.md` (evidence only, English text copied by a program), `ANALYSIS.zh-TW.md` (model answers, suggestions, impact, admission criteria).
+- Finding 1: the criteria approved on 2026-12-13 already cover metric, scope, period, causality, accounting basis and source. The gaps are in the code and in how questions are worded, not in missing dimensions.
+- Finding 2: BC-84 and BC-88 are inconsistent. The net margin question refuses evidence about related measures; the operating income question does not say so, and p0273 was accepted in 8 of 9 answers.
+- Finding 3: the second model already states what a passage is about (`basis`) and what the question asks (`target_basis`), and Python does not compare them. In 83 older answers all 29 differing claims are segments or related measures, and 4 of them were accepted. On the 46 new answers comparing the two fields gives 13 of 23 questions with an A or B explanation, the same as the new field, and lets 1 instead of 4 related passages through. Limit: those 46 answers were given with the new field present.
+- Own mistakes recorded: criterion S4 of AI-419 used earlier acceptance as the right answer; the suggestion for DVN p0281 (B) differs from the frozen reading, which stays unchanged.
+- BC-89 registered (unstable period and causality answers, DVN p0281), without a company-specific rule.
+- Recommendation: do not run the p0273 comparison. Waiting for the developer's labels on the eight passages. No paid call, download, engine, prompt or rule change. Status: local, not committed.
+
+### AI-421: Reassessment with the developer's labels, five ways to authorize, offline (2026-12-28)
+
+- Labels decided by the Project Developer: 1A 2C 3C 4D 5C 6C 7C 8B, with confirmed definitions of A-D. They differ from Claude's earlier suggestion in one case (DVN p0281: D, not B). The paid result stays 4 of 6; the freeze, the frozen readings and that conclusion are unchanged.
+- Expected: the existing field `basis` can replace the proposed field `scope`. Actual, on the 46 saved answers and 50 labelled passages (8 confirmed, 42 read by Claude only): wrongly authorized in at least one answer: today 4, scope 5, equal strings 2, names 2 of 34; authorized in both answers: 6, 15, 15, 13 of 16. Adding `scope` to the name comparison changes nothing.
+- Found: equal strings are not enough, because the model also writes the asked measure itself. DVN p0287 and p0289 explain net income before noncontrolling interests; if they do not count, scope and equal strings authorize them in every answer and the name comparison does not. Registered as BC-90.
+- p0273 and p0281 are still accepted once in every scheme, so a code change alone does not meet the admission criteria; clearer requirement texts need approval and a paid check.
+- Policy: label B for UNP p0212 conflicts with the approved period criterion. The policy was not relaxed; B and D are both computed (no effect on questions).
+- S2-S4 read again with the new labels: S2 still fails, S3 passes, S4 passes, and related evidence counted as an explanation would fail (4 passages). For reference only.
+- The name comparison was tested on 67 names not in the data: the first batch found 1 error, fixed, then 0 wrong.
+- No paid call, download, engine, prompt or rule change. Status: local, not committed; waiting for the developer.
+
+### AI-422: Final labels, policy update and the validation plan for the name comparison, offline (2026-12-28)
+
+- Decided by the Project Developer: UNP p0212 is C (was B; the period policy is not relaxed), DVN p0287 and p0289 are C, RTX p0311 is C; the definition of C now includes another accounting basis and another object or comparison of the same measure. Direction agreed: validate the existing field `basis` before any new field `scope`. Approved: offline work only.
+- `v1.2-evidence-standard/`: `labels-v2.json` holds the new version with date and reason of every change; version 1, the freeze and the paid result (4 of 6) are unchanged, and the numbers of version 1 are reproduced byte for byte. Recomputed (13 passages to authorize, 37 to refuse), authorized in both answers / wrongly authorized at least once: today 6 / 4, scope 13 / 7, equal strings 13 / 4, names 13 / 2, names and scope 13 / 2.
+- BC-91 registered: the income statement of Devon is not found. Checked by changing copies in memory: a usual title or an operating income row is enough, and the fallback reader reads it correctly. The first version of the row test had changed no tag inside the statement and was discarded. The parser is not changed.
+- `v1.2-basis-validation/`: plan, shared name comparison (MATCH, MISMATCH, UNKNOWN; 9 question types supported, 8 keep today's behaviour), requirement text for step 2, 27 questions with 66 passages from saved prior-year reports, labelling document without model answers or suggestions, and the program for check, replay, freeze, paid run and scoring.
+- Expected: exact text comparison is enough to find unseen passages. Actual: it is not, because reports repeat their wording every year. The check now ignores figures and compares runs of eight words; 8 passages were replaced or left out. 21 of the 66 remain between 30 and 60 percent and are reported separately.
+- Found while testing: the replay did not pass the comparison period (own mistake, fixed); a model that writes "attributable to parent" by itself counted as proof of the accounting basis (closed: only the text or the statement can show it).
+- Offline results: 64 names and 6 accounting basis cases, 0 wrong; 7 kinds of explicit conflicts on all 66 passages, 0 let through; replay of the 46 saved answers: 13 of 13 right passages, nothing lost, wrongly authorized 4 -> 2 (p0273, p0281); scoring agrees with a result worked out by hand.
+- Cost: 108 calls, estimated USD 1.33, cap USD 1.70. This is more than the earlier estimate of USD 0.6-0.7 and needs approval. The program refuses to freeze, and so to call a model, while a label is missing.
+- No paid call, download, engine, prompt, schema or parser change; the nine held-out companies were not used. Status: local, not committed; waiting for the labels and the approval.
