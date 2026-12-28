@@ -111,7 +111,7 @@ def verified_revenue_fallback(company, existing_facts, period_map, entity_name):
     values = row["values"]
     if row["statement"] != "income" or set(values) != set(period_map) or any(
         fact["concept"] != "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
-        or fact["api_values"] != [fact["usd"]]
+        or [Decimal(value) for value in fact["api_values"]] != [Decimal(fact["usd"])]  # BC-69: 3074100000.0 is 3074100000
         or fact["dimensions"]
         or not fact["period_start"]
         or Decimal(fact["usd"]) != Decimal(fact["usd"]).to_integral_value()

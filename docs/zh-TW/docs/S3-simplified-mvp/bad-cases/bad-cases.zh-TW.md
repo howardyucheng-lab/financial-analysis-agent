@@ -379,12 +379,14 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **影響**：判準預期的 Q_REV_001、Q_AR_001 都沒有入選。SHW 原本要測的部門範圍誤授權，在本輪完全沒有測到。系統沒有推算出任何數值，只是留下缺口。[E2E 結果](../../../../S3-simplified-mvp/experiments/final-e2e/RESULTS.zh-TW.md)
 - **V1.1 補充（2026-12-12，狀態不變）**：離線重現出兩個原因：標題語序「Statements of Consolidated Income」不被接受；營收備援以字串比較金額（另立 [BC-69](#v11-diagnostic-set-發現2026-12-12)）。同類案例見 BC-70、BC-71。[審查](../../../../S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)
 - **V1.2 補充（2026-12-26）**：備援讀取器能找到這張損益表。開啟後，營收和淨利兩期共 4 個數字通過引擎驗證；利息費用仍待核可（BC-39）。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
+- **V1.2 補充（2026-12-28）**：只開啟備援時，題目仍然選不到，因為營收又被 BC-69 丟掉。BC-69 在本機修正後，營收題和應收帳款題都會被選到，但還沒有實際回答過。[結果](../../../../S3-simplified-mvp/experiments/v1.2-bc69-revenue-amount/RESULTS.zh-TW.md)
 
 ### BC-60｜VZ 合併營收原因被範圍授權拒絕【Held-out 發現｜本輪不修正】
 
 - **現象**：p0224「Consolidated operating revenues increased … primarily due to revenue increases in our Consumer segment, partially offset by … Business segment」，判準標為 Direct，檢索排第 15，Mini 也判為 direct。但 Python 以 `unconfirmed_financial_scope` 拒絕。
 - **原因**：引文同時提到 segment，而且 VZ 10-K 的章節路徑沒有 Item 7，BC-56 的公司層級規則不會套用。
 - **影響**：漏授權 1 次，VZ Q_REV_001 人工核准為 ✗。
+- **V1.2 補充（2026-12-28）**：開啟第二次審查後，這段仍被拒絕，因為第二次審查只看規則已接受的段落。同類問題不只這一件：保存的回答中，有 12 段正確證據（含這一段，Claude 判讀，待確認）因範圍無法確認而被拒絕。修改方案待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
 
 ### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜已修正｜凍結於 1c7a5f6b…，E2E 已驗證，評分待核准】
 
@@ -527,11 +529,12 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：已確認。
 - **相關案例**：BC-67、BC-69（同屬型別比較）。
 
-### BC-69｜小數列印的百萬金額以字串比較，已驗證營收被丟棄（WST、GIS）【V1.1 Diagnostic｜Open｜未實作】
+### BC-69｜小數列印的百萬金額以字串比較，已驗證營收被丟棄（WST、GIS、SHW）【V1.1 Diagnostic｜已在本機分支修正｜未部署】
 
 - **現象與原因**：`s3_concept_discovery.verified_revenue_fallback` 以字串比較原表值與 API 值，例如 `3074100000.0` 與 `3074100000`。
 - **影響**：兩家兩期營收共 4 個值缺失；依賴營收的訊號無法計算。GIS 本期淨利轉虧，卻只選出流動性兩題。
 - **確認程度**：已確認。
+- **修正（2026-12-28）**：改成比較金額。23 份保存財報中，WST、GIS 和開啟備援的 SHW 補回營收，共 6 個數字，都和 SEC 原始檔相同；其他數字和題目都沒有改變。新選到的題目還沒有實際回答過。[結果](../../../../S3-simplified-mvp/experiments/v1.2-bc69-revenue-amount/RESULTS.zh-TW.md)
 - **相關案例**：[BC-59](#bc-59shw-損益表未被辨識營收與淨利無法取得held-out-發現本輪不修正)。
 
 ### BC-70｜comprehensive earnings 標題且不列營業利益，損益表未定位（DVN）【V1.1 Diagnostic｜Open｜未實作】
@@ -577,7 +580,8 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **現象與原因**：V1.1 審查離線重放：「Net sales in the Paint Stores Group increased 3.2%…」以 `support=direct` 送入 `authorization_role`，回傳 `company_level_section`；`LOCAL_SCOPE_TERM` 不含 Group。
 - **影響**：潛在錯誤授權。只確認授權規則行為，沒有測模型是否提名，也沒有端到端重現。
 - **確認程度**：授權規則行為已確認。
-- **相關案例**：BC-56、BC-48、BC-59（目前因題目未入選而沒有觸發）。
+- **V1.2 補充（2026-12-28）**：BC-69 修正後，開啟備援就會選到 SHW 的營收題，所以這個錯誤現在真的有機會發生。用保存的財報確認：「Performance Coatings Group 的營收大致持平」（p0262）仍會被當成全公司的說明。處理方式和 BC-60 寫在同一份方案，待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
+- **相關案例**：BC-56、BC-48、BC-59、BC-69。
 
 ## V1.2 檢索實驗發現（2026-12-14）
 

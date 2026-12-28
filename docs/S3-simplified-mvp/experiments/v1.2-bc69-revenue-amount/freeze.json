@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "034903597fe9b969e8835a592fb4b6064f96f7cc62e36c231bf68585257845cc",
+  "replaces": "af90c73670fcd2d3eed244c345be4c00bcaa9a450ca6a32304891f3c845256b2",
+  "approval": "Project Developer, 2026-12-28: approved the BC-69 fix on the local branch with offline tests, reviewed on the same day and approved for a local commit. Not approved: push, merge, deployment.",
+  "change": "scripts/s3_concept_discovery.py only, one condition of verified_revenue_fallback: the verified revenue and the SEC value are compared as amounts, not as text, so 3074100000.0 equals 3074100000. All other conditions, prompts, models, schemas, retrieval and authorization are unchanged.",
+  "switch": "None. This is the first V1.2 change that also acts with all four switches off: filings that print revenue in millions with decimals now keep their revenue.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline comparison on 23 saved filings (3 of them are stopped earlier by the engine). No paid run of the newly selected questions yet. Not independently reviewed.",
+  "rollback": "Restore af90c736 by reverting this change (record: v1.2-net-margin-requirement/)."
+}

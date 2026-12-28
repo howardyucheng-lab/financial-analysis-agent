@@ -4,6 +4,8 @@ sensitive-content rules."""
 
 import importlib.util
 import json
+import sys
+import types
 
 import pytest
 from s3_ui import presentation as p
@@ -159,11 +161,14 @@ def test_scan_ignores_ordinary_filing_content(sample):
     assert sensitive.scan("x", sample) == []
 
 
-def test_demo_matches_sources_when_available():
+def test_demo_matches_sources_when_available(monkeypatch):
     sources = [
         ROOT / "docs/S3-simplified-mvp/experiments" / s["folder"] / f"live-{s['ticker']}"
         for s in build.RUNS
     ]
     if not all((s / f"{s.name[5:]}.html").is_file() for s in sources):
         pytest.skip("saved source runs (gitignored) are not present in this checkout")
+    # An earlier page test leaves Streamlit's temporary script as __main__, and the build's worker
+    # processes would run it again. An empty __main__ makes the result independent of the order.
+    monkeypatch.setitem(sys.modules, "__main__", types.ModuleType("__main__"))
     assert build.main(check=True) == 0

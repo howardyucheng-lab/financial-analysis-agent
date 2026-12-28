@@ -2706,3 +2706,43 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Correction before the run: the Layer 3 checks of an earlier experiment do not know the net margin effects and stopped with an error in the free dry run. They were not changed; the new script leaves the effects out for these checks and checks them on its own.
 - Cost: 36 calls, USD 0.169 at the gate's rates; highest reserved need USD 0.275.
 - Files: `v1.2-sbux-net-margin-live/`. Status: results local, not committed. Both switches stay off by default; no push, no deployment.
+
+### AI-415: Plan for the independent validation with new filings (2026-12-28)
+
+- The Project Developer approved a local commit of the results of AI-414 (`a093786`, not pushed) and asked for a validation plan only: no downloads, no paid calls, no push.
+- The plan replaces section 6 of the production plan, which covers only the statement fallback. It judges each of the four switches on its own, freezes the program and the criteria first, and then draws companies in an order nobody can choose. The nine final held-out companies stay untouched.
+- Stages: 40 filings for the numbers (free); 10 companies with nine fixed questions for the explanations (paid, cap USD 2.50); 3 to 5 filings that really explain net margin (paid, cap USD 0.60); an optional comparison with all switches off (cap USD 2.00), to be decided later.
+- Expected: a random sample would also contain filings that explain a change of net margin. Actual: a free text scan of the 38 development filings (35 companies) found two companies that name net margin at all, in a table or a definition, and none that says why it changed. With 95% confidence fewer than about 8% of such companies do. The plan therefore looks for these filings on purpose, by a fixed full-text search, and does not use this group for any rate.
+- Limits stated in the plan: the answer key is written by Claude and only spot-checked by the Project Developer; ten companies without an error still allow an error rate of up to 26%. Whether the SEC full-text search and the statement pages of the SEC can be used as planned has not been checked, because nothing was downloaded.
+- Files: `v1.2-independent-validation/` (plan, `net_margin_scan.py`, `net-margin-scan.json`). Status: draft, not committed; three decisions of the Project Developer are open. No engine or app file changed.
+
+### AI-416: Demo video and four images made from the public demo (2026-12-28)
+
+- The Project Developer asked what can be shown now. Checked on the day: the live demo V1.0.3 and the public repository answer, the last CI runs on `main` passed. V1.2 is not part of the material, because it is not validated independently.
+- Made a 60-second video (1080 x 1350, 30 frames per second, no sound) and four images from real screens of the public Cached Demo (Mondelez). No sign-in, no reviewer name, no Live run, no paid call.
+- Expected: every frame is encoded. Actual: the first frame was lost, because a line of the new script failed while it read the colour information; fixed. The final file has all 1,800 frames, was decoded and compared with the drawn frames (largest mean difference 1.03 of 255) and has the right length and size according to Windows.
+- The material states the limits: 0 of 4 valid explanations on the two held-out companies, small evaluation, AI-assisted scoring, not investment advice.
+- Observed: the address `/overview` of the live demo shows a "Page not found" message, because the overview is the home page. Links should use the home address. Not changed.
+- Files: `var/linkedin-kit/` (not in Git). Status: local; nothing was published. No engine, app or website change.
+
+### AI-417: What the 0 of 4 consists of, and whether V1.2 changes it (2026-12-28)
+
+- Question of the Project Developer: is the 0 of 4 on image 4 an old result, and does the latest development solve it? Checked without paid calls, on the saved filings and saved model outputs.
+- Expected: the statement fallback and the second review help. Actual: none of the four gets a valid answer yet.
+  - Sherwin-Williams, two questions: with the fallback the income statement is found and revenue is verified, but the questions are still not selected. `verified_revenue_fallback` compares amounts as text (`23574300000.0` and `23574300000`, BC-69). With a comparison by value, in memory only, both questions are selected. For the receivables question the filing gives no reason, so the correct result is no answer.
+  - Verizon revenue (p0224): still rejected with `unconfirmed_financial_scope`. The second review only checks passages that the rules accept, so it cannot recover this one.
+  - Verizon net income (p0263): now rejected (BC-61); the fix is also in the online version.
+- The official held-out result stays 0 of 4. Both companies are known now, so a fix cannot be counted as a new held-out result.
+- Image 4 now shows the parts: 2 never asked, 1 refused, 1 wrong and since fixed.
+- Status: image changed locally, nothing published. No engine change; BC-69 is not fixed.
+
+### AI-418: Revenue compared as an amount (BC-69), and a proposal for the scope judgement (2026-12-28)
+
+- The Project Developer decided: fix first, then a new end-to-end run on new companies, then deploy, then decide what to show. Approved now: the BC-69 fix on the local branch with offline tests, and a written proposal for the scope judgement. Not approved: commit, push, deployment, paid calls.
+- BC-69: `verified_revenue_fallback` compares the verified revenue with the SEC value as amounts (`Decimal`), not as text. One condition changed. It has no switch, so it also acts with all four V1.2 switches off.
+- Expected: only filings that print revenue with decimals change. Actual, 23 saved filings with the statement fallback off and on: revenue is recovered for GIS, WST and (fallback on) SHW, six amounts, all equal to the SEC file; 0 earlier amounts changed or lost, 0 questions lost; 35 of 46 comparisons unchanged, 6 stopped earlier by the engine (ED, NOC, TKO).
+- Side effect found: the SHW revenue question can now be selected, so the wrong authorization of BC-75 can really occur. It is part of the proposal.
+- Scope proposal, from 171 saved records: 36 passages are refused only because the scope is not confirmed; by Claude's reading 12 are company-wide with a reason. Sol saw 11 of the 36 and judged all 11 correctly; Python checks alone would let 15 of 20 segment passages through. So the safety rests on Sol, and a paid check with fixed criteria comes before any code (46 calls, cap USD 0.75, not approved yet).
+- Mistakes corrected on the way: the first version of the simulation counted 8 unread passages as segment passages, 4 of them are company-wide; a test failure was first put down to machine load, but it depends on the test order.
+- That test (`test_demo_matches_sources_when_available`) failed whenever a page test ran before it, since 263f3f8; GitHub skips it. Only the test was changed.
+- 783 tests passed (770 before, 13 new). Engine `03490359` (was `af90c736`), app `3549c371d307`. Files: `v1.2-bc69-revenue-amount/`, `v1.2-scope-review/`, `tests/test_s3_revenue_fallback_bc69.py`. Status: reviewed and approved by the Project Developer on the same day for a local commit, together with the three decisions of the proposal and the paid check; not pushed.
