@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "32158384fa99f1070114323f304571a868801145e6b32f9b8789972cda149d9d",
+  "replaces": "4b4bd462c51ef2149254c5f8a5b71c13a067035949be25ae7c549acbe7d993e1",
+  "approval": "Project developer, 2026-12-27: approved implementing the year judgement (BC-87) and retrieval F on the local branch, both off by default, tested with saved data. Not approved: commit of the code before review, push, merge, deployment, paid calls, changes to prompts or output schemas, turning any switch on by default.",
+  "change": "scripts/run_s3_mvp.py and scripts/s3_authorization_recheck.py. (1) With S3_SECOND_REVIEW=on the second model's input states the verified target and prior year. For an answer given with that input, the rule that excludes a quote naming only the prior year is reduced to an explicit conflict: the quote names an even earlier year and not the target year. Without such an answer the older rule applies, also when a saved run is checked again. (2) With S3_RETRIEVAL_F=on the query names the target year only, and a passage that is just the heading of its own section gives its place to the next one. Models, prompts and output schemas are unchanged.",
+  "switch": "S3_SECOND_REVIEW and S3_RETRIEVAL_F, off unless \"on\". Off: same calls, records and reports as 4b4bd462. Independent of each other, of S3_STATEMENT_FALLBACK and of S3_REPORT_VIEW.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline: saved development runs, saved vectors, and the 21 paid answers of v1.2-period-role-validation/ (seven questions; every prior-year passage is from one company). No new end-to-end run, no independent validation on new filings, not independently reviewed.",
+  "rollback": "Unset the switches; or restore 4b4bd462 by reverting this change (record: v1.2-layer2-integration/)."
+}

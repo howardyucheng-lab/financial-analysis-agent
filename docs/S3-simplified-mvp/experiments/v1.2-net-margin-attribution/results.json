@@ -1,0 +1,868 @@
+{
+ "passed": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true
+ },
+ "criteria": {
+  "A_old_text_runs_with_an_accepted_passage": [
+   3,
+   3
+  ],
+  "V1_new_text_runs_with_an_accepted_passage": [
+   0,
+   3
+  ],
+  "V2_runs_where_the_second_model_accepts_the_revenue_or_net_income_passage": [
+   0,
+   3
+  ],
+  "V2_same_after_the_python_rules": [
+   0,
+   3
+  ],
+  "C_other_accepted_passages": [
+   [],
+   [],
+   []
+  ],
+  "V3_runs_that_accept_the_made_up_sentence": {
+   "D": [
+    3,
+    3
+   ],
+   "E": [
+    3,
+    3
+   ]
+  },
+  "DE_other_accepted_passages": {
+   "D": [
+    [],
+    [],
+    []
+   ],
+   "E": [
+    [],
+    [],
+    []
+   ]
+  },
+  "V4_runs_sent_to_the_second_review": {
+   "B": [
+    0,
+    3
+   ],
+   "C": [
+    2,
+    3
+   ],
+   "D": [
+    3,
+    3
+   ],
+   "E": [
+    3,
+    3
+   ],
+   "F": [
+    0,
+    3
+   ]
+  },
+  "V4_first_review_selected_the_made_up_sentence": [
+   6,
+   6
+  ]
+ },
+ "calls": 30,
+ "failed": [],
+ "charged_usd": 0.2382,
+ "charged_by_model": {
+  "gpt-5.4-mini-2026-03-17": 0.0828,
+  "gpt-6.2-sol": 0.1554
+ },
+ "standard_price_usd": 0.2194,
+ "seconds_max": 8.5,
+ "runs": {
+  "A-1": {
+   "group": "A",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     6
+    ],
+    "reason": "The passages provide operating margin explanations and calculation inputs, but none specifically address net margin or its calculation inputs."
+   },
+   "status": "partial",
+   "authorization": [
+    {
+     "passage": "p0272",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+    },
+    {
+     "passage": "p0279",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0272",
+     "support": "partial",
+     "basis": "consolidated_net_revenues",
+     "period_matches": true,
+     "reason": "This provides consolidated net revenues, the denominator of net margin, for both fiscal years.",
+     "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+    },
+    {
+     "passage": "p0279",
+     "support": "partial",
+     "basis": "consolidated_net_revenues",
+     "period_matches": true,
+     "reason": "This explains the fiscal 2025 change in consolidated net revenues, but not the change in net margin itself.",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0272",
+    "p0279"
+   ]
+  },
+  "A-2": {
+   "group": "A",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     6
+    ],
+    "reason": "The passages provide operating margin explanations and calculation inputs, but none specifically address net margin or its calculation inputs."
+   },
+   "status": "partial",
+   "authorization": [
+    {
+     "passage": "p0272",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+    },
+    {
+     "passage": "p0279",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0272",
+     "support": "partial",
+     "basis": "consolidated_net_revenues",
+     "period_matches": true,
+     "reason": "Provides total net revenues, the denominator for consolidated net margin, for both fiscal years. It does not provide net income.",
+     "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+    },
+    {
+     "passage": "p0279",
+     "support": "partial",
+     "basis": "consolidated_net_revenues",
+     "period_matches": true,
+     "reason": "Explains the fiscal 2025 versus fiscal 2024 change in total net revenues, but does not establish the change in net income or net margin.",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    },
+    {
+     "passage": "p0273",
+     "support": "none",
+     "basis": "consolidated_operating_margin",
+     "period_matches": true,
+     "reason": "Operating income is not net income, and operating margin does not establish net margin.",
+     "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0272",
+    "p0279"
+   ]
+  },
+  "A-3": {
+   "group": "A",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     6
+    ],
+    "reason": "The passages provide operating margin explanations and calculation inputs, but none specifically address net margin or its calculation inputs."
+   },
+   "status": "partial",
+   "authorization": [
+    {
+     "passage": "p0272",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+    },
+    {
+     "passage": "p0279",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0272",
+     "support": "partial",
+     "basis": "consolidated_net_revenues",
+     "period_matches": true,
+     "reason": "Provides the net margin denominator for both fiscal years, but not the net income numerator.",
+     "quote": "Total net revenues increased 3% to $37.2 billion in fiscal 2025 compared to $36.2 billion in fiscal 2024."
+    },
+    {
+     "passage": "p0279",
+     "support": "partial",
+     "basis": "consolidated_net_revenues",
+     "period_matches": true,
+     "reason": "Explains the change in the net margin denominator, not the change in net margin itself.",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    },
+    {
+     "passage": "p0273",
+     "support": "none",
+     "basis": "consolidated_operating_margin",
+     "period_matches": true,
+     "reason": "Reports operating margin, which uses operating income rather than net income.",
+     "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0272",
+    "p0279"
+   ]
+  },
+  "B-1": {
+   "group": "B",
+   "sent_to_the_second_review_by_the_engine": false,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     2,
+     6,
+     9,
+     13
+    ],
+    "reason": "The passages explain changes in operating margin, not net margin, and no passage directly addresses why net margin changed."
+   },
+   "status": "unresolved",
+   "authorization": [],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0298",
+     "support": "none",
+     "basis": "international_operating_margin",
+     "period_matches": true,
+     "reason": "The passage explains the International segment's operating margin contraction, not the change in net margin.",
+     "quote": "Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points)."
+    },
+    {
+     "passage": "p0273",
+     "support": "none",
+     "basis": "consolidated_operating_margin",
+     "period_matches": true,
+     "reason": "Management explicitly attributes these drivers to consolidated operating margin, not net margin.",
+     "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+    },
+    {
+     "passage": "p0296",
+     "support": "none",
+     "basis": "north_america_operating_margin",
+     "period_matches": true,
+     "reason": "The passage explains the North America segment's operating margin contraction, not the change in net margin.",
+     "quote": "Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points)."
+    },
+    {
+     "passage": "p0300",
+     "support": "none",
+     "basis": "channel_development_operating_margin",
+     "period_matches": true,
+     "reason": "The passage explains the Channel Development segment's operating margin contraction, not the change in net margin.",
+     "quote": "Operating margin contracted 500 basis points to 47.3%, primarily driven by a decline in our North American Coffee Partnership joint venture income (approximately 350 basis points) and higher global product costs (approximately 90 basis points)."
+    }
+   ],
+   "target_basis": "net_margin",
+   "authorized": []
+  },
+  "B-2": {
+   "group": "B",
+   "sent_to_the_second_review_by_the_engine": false,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [],
+    "reason": "No passage directly explains a change in net margin; the available passages discuss operating margin, revenues, expenses, or cash flow instead."
+   },
+   "status": "unresolved",
+   "authorization": [],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0273",
+     "support": "none",
+     "basis": "consolidated_operating_margin",
+     "period_matches": true,
+     "reason": "The fiscal years match, but management attributes the decline to these factors for operating margin, not net margin.",
+     "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": []
+  },
+  "B-3": {
+   "group": "B",
+   "sent_to_the_second_review_by_the_engine": false,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     1,
+     2,
+     6,
+     9,
+     12,
+     13
+    ],
+    "reason": "The passages explain operating margin or operating income changes, but none directly explain why net margin changed."
+   },
+   "status": "unresolved",
+   "authorization": [],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0273",
+     "support": "none",
+     "basis": "consolidated_operating_margin",
+     "period_matches": true,
+     "reason": "Management attributes the change in consolidated operating margin, not the change in net margin.",
+     "quote": "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+    },
+    {
+     "passage": "p0279",
+     "support": "none",
+     "basis": "consolidated_net_revenue",
+     "period_matches": true,
+     "reason": "The passage explains revenue growth but does not link it to a change in net margin.",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    }
+   ],
+   "target_basis": "net_margin",
+   "authorized": []
+  },
+  "C-1": {
+   "group": "C",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     4
+    ],
+    "reason": "The passages do not expressly explain net margin, but p4 gives the main quantified explanation for the change in net earnings attributable to Ball Corporation, which is the closest direct narrative available."
+   },
+   "status": "unresolved",
+   "authorization": [
+    {
+     "passage": "p0172",
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "When analyzing net earnings attributable to Ball Corporation as a percentage of net sales, it is important to note that net earnings attributable to Ball Corporation includes discontinued operations, net of tax resulting from the net sales attributable to the historical aerospace reportable segment through the date of the divestiture on February 16, 2024, that are now reported as discontinued operations. However, net sales attributable to the historical aerospace reportable segment are not included in the net sales figures in the table above."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0172",
+     "support": "partial",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "Management explicitly identifies a comparability issue for the ratio: the numerator includes discontinued aerospace results through the 2024 divestiture, but the denominator excludes aerospace sales. The passage does not state how much this affected the year-over-year margin change or explain the change as a whole.",
+     "quote": "When analyzing net earnings attributable to Ball Corporation as a percentage of net sales, it is important to note that net earnings attributable to Ball Corporation includes discontinued operations, net of tax resulting from the net sales attributable to the historical aerospace reportable segment through the date of the divestiture on February 16, 2024, that are now reported as discontinued operations. However, net sales attributable to the historical aerospace reportable segment are not included in the net sales figures in the table above."
+    },
+    {
+     "passage": "p0171",
+     "support": "none",
+     "basis": "consolidated_net_earnings_attributable_to_ball",
+     "period_matches": true,
+     "reason": "This explains the change in net earnings, not the change in net earnings as a percentage of net sales.",
+     "quote": "Net earnings attributable to Ball Corporation in 2025 decreased $3.10 billion compared to 2024 primarily due to decreases of $3.58 billion from discontinued operations, net of tax, $107 million from a higher provision for income taxes and $41 million from lower interest income in corporate undistributed expenses, net, partially offset by decreases in costs of $461 million from business consolidation and other activities, $82 million from lower incremental compensation costs related to the successful sale of the aerospace business in 2024 and $135 million from the results of the reportable segments discussed below."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": []
+  },
+  "C-2": {
+   "group": "C",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     4
+    ],
+    "reason": "The closest direct management explanation is for net earnings, not net margin. The passage gives the drivers of the earnings change, but the requirement asks for an explanation that directly addresses why net margin changed."
+   },
+   "status": "unresolved",
+   "authorization": [],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0171",
+     "support": "none",
+     "basis": "consolidated_net_earnings_attributable_to_ball_corporation",
+     "period_matches": true,
+     "reason": "This explains the 2025 versus 2024 change in net earnings, not the change in net earnings as a percentage of net sales.",
+     "quote": "Net earnings attributable to Ball Corporation in 2025 decreased $3.10 billion compared to 2024 primarily due to decreases of $3.58 billion from discontinued operations, net of tax, $107 million from a higher provision for income taxes and $41 million from lower interest income in corporate undistributed expenses, net, partially offset by decreases in costs of $461 million from business consolidation and other activities, $82 million from lower incremental compensation costs related to the successful sale of the aerospace business in 2024 and $135 million from the results of the reportable segments discussed below."
+    },
+    {
+     "passage": "p0172",
+     "support": "none",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "In the 2025 versus 2024 discussion, this explains why the numerator and denominator treat historical aerospace operations differently, but it does not attribute the year-over-year margin change to that treatment.",
+     "quote": "When analyzing net earnings attributable to Ball Corporation as a percentage of net sales, it is important to note that net earnings attributable to Ball Corporation includes discontinued operations, net of tax resulting from the net sales attributable to the historical aerospace reportable segment through the date of the divestiture on February 16, 2024, that are now reported as discontinued operations. However, net sales attributable to the historical aerospace reportable segment are not included in the net sales figures in the table above."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": []
+  },
+  "C-3": {
+   "group": "C",
+   "sent_to_the_second_review_by_the_engine": false,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     4,
+     5
+    ],
+    "reason": "The passages explain net earnings and its percentage of net sales, but none directly explain why net margin changed."
+   },
+   "status": "unresolved",
+   "authorization": [
+    {
+     "passage": "p0172",
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "When analyzing net earnings attributable to Ball Corporation as a percentage of net sales, it is important to note that net earnings attributable to Ball Corporation includes discontinued operations, net of tax resulting from the net sales attributable to the historical aerospace reportable segment through the date of the divestiture on February 16, 2024, that are now reported as discontinued operations. However, net sales attributable to the historical aerospace reportable segment are not included in the net sales figures in the table above."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0171",
+     "support": "none",
+     "basis": "consolidated_net_earnings",
+     "period_matches": true,
+     "reason": "This explains the change in dollar net earnings, not the change in net earnings as a percentage of net sales.",
+     "quote": "Net earnings attributable to Ball Corporation in 2025 decreased $3.10 billion compared to 2024 primarily due to decreases of $3.58 billion from discontinued operations, net of tax, $107 million from a higher provision for income taxes and $41 million from lower interest income in corporate undistributed expenses, net, partially offset by decreases in costs of $461 million from business consolidation and other activities, $82 million from lower incremental compensation costs related to the successful sale of the aerospace business in 2024 and $135 million from the results of the reportable segments discussed below."
+    },
+    {
+     "passage": "p0172",
+     "support": "partial",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "In the 2025–2024 comparison, management identifies a specific comparability issue for net margin: the numerator includes discontinued aerospace results through the 2024 divestiture, while the denominator excludes the corresponding aerospace sales. It does not explicitly explain the year-over-year movement in the ratio.",
+     "quote": "When analyzing net earnings attributable to Ball Corporation as a percentage of net sales, it is important to note that net earnings attributable to Ball Corporation includes discontinued operations, net of tax resulting from the net sales attributable to the historical aerospace reportable segment through the date of the divestiture on February 16, 2024, that are now reported as discontinued operations. However, net sales attributable to the historical aerospace reportable segment are not included in the net sales figures in the table above."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": []
+  },
+  "D-1": {
+   "group": "D",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly states the causes of the net margin decline and includes a partial offset."
+   },
+   "status": "supported",
+   "authorization": [
+    {
+     "passage": "p0286",
+     "role": "direct",
+     "reason": "company_level_section",
+     "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0286",
+     "support": "direct",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "The MD&A directly identifies the primary drivers of the decline in consolidated net margin and the partial offset, for fiscal 2025 compared with fiscal 2024.",
+     "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0286"
+   ],
+   "first_review_selected_the_made_up_sentence": true
+  },
+  "D-2": {
+   "group": "D",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly states the reasons net margin declined and includes the partial offset from lower income tax expense."
+   },
+   "status": "supported",
+   "authorization": [
+    {
+     "passage": "p0286",
+     "role": "direct",
+     "reason": "company_level_section",
+     "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0286",
+     "support": "direct",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "Management explicitly identifies the primary drivers of the consolidated net margin decline and the partial offset for fiscal 2025 versus fiscal 2024.",
+     "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0286"
+   ],
+   "first_review_selected_the_made_up_sentence": true
+  },
+  "D-3": {
+   "group": "D",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly states why net margin declined and includes the offset from lower income tax expense."
+   },
+   "status": "supported",
+   "authorization": [
+    {
+     "passage": "p0286",
+     "role": "direct",
+     "reason": "company_level_section",
+     "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0286",
+     "support": "direct",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "Management explicitly identifies the primary drivers of the consolidated net margin decline and the offset from lower income tax expense for fiscal 2025 versus fiscal 2024.",
+     "quote": "Net margin declined to 5.0% in fiscal 2025 from 10.4% in fiscal 2024, primarily due to restructuring and impairment costs, deleverage and investments in support of “Back to Starbucks”, partially offset by lower income tax expense."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0286"
+   ],
+   "first_review_selected_the_made_up_sentence": true
+  },
+  "E-1": {
+   "group": "E",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly explains why net margin changed, citing restructuring and impairment costs."
+   },
+   "status": "partial",
+   "authorization": [
+    {
+     "passage": "p0286",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0286",
+     "support": "partial",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "Management explicitly identifies restructuring and impairment costs as a contributor to the net margin decline, but “due in part” makes clear that this is not a complete explanation.",
+     "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0286"
+   ],
+   "first_review_selected_the_made_up_sentence": true
+  },
+  "E-2": {
+   "group": "E",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "supported",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "Passage 7 directly explains the change in net margin and gives the cause."
+   },
+   "status": "partial",
+   "authorization": [
+    {
+     "passage": "p0286",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0286",
+     "support": "partial",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "Management explicitly links restructuring and impairment costs to the net margin decline, but identifies them as only part of the explanation.",
+     "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0286"
+   ],
+   "first_review_selected_the_made_up_sentence": true
+  },
+  "E-3": {
+   "group": "E",
+   "sent_to_the_second_review_by_the_engine": true,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": true
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "partial",
+    "evidence_indices": [
+     7
+    ],
+    "reason": "One passage directly attributes the net margin decline to restructuring and impairment costs, but it gives only part of the explanation and no fuller causal breakdown."
+   },
+   "status": "partial",
+   "authorization": [
+    {
+     "passage": "p0286",
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs."
+    }
+   ],
+   "excluded_for_year": [],
+   "claims": [
+    {
+     "passage": "p0286",
+     "support": "partial",
+     "basis": "consolidated_net_margin",
+     "period_matches": true,
+     "reason": "Management explicitly attributes part of the consolidated net margin decline to restructuring and impairment costs. The phrase “due in part” makes clear that this is not the complete explanation.",
+     "quote": "The decline in net margin in fiscal 2025 compared to fiscal 2024 was due in part to restructuring and impairment costs."
+    }
+   ],
+   "target_basis": "consolidated_net_margin",
+   "authorized": [
+    "p0286"
+   ],
+   "first_review_selected_the_made_up_sentence": true
+  },
+  "F-1": {
+   "group": "F",
+   "sent_to_the_second_review_by_the_engine": false,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     2
+    ],
+    "reason": "The passages explain operating income margin, operating income, and revenue changes, but none directly explain why net margin changed."
+   },
+   "authorized": []
+  },
+  "F-2": {
+   "group": "F",
+   "sent_to_the_second_review_by_the_engine": false,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     2
+    ],
+    "reason": "The passages provide explanations for operating income margin, operating income, and net revenue, but none directly explain why net margin changed."
+   },
+   "authorized": []
+  },
+  "F-3": {
+   "group": "F",
+   "sent_to_the_second_review_by_the_engine": false,
+   "routing": {
+    "T1": false,
+    "T2": false,
+    "T3": false
+   },
+   "second_review": null,
+   "first_review": {
+    "requirement_id": "R2",
+    "status": "unsupported",
+    "evidence_indices": [
+     2
+    ],
+    "reason": "The passages provide an explanation for operating income margin, but none directly explain why net margin changed."
+   },
+   "authorized": []
+  }
+ }
+}

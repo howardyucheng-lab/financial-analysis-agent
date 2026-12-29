@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-14",
+ "status": "selected retrieval candidate; retrieval optimization phase concluded (approved by the project developer)",
+ "configuration": "F",
+ "query": "<bank question> + ' FY' + <verified target fiscal year>",
+ "heading_rule": "exclude a passage whose normalised text equals the last element of its own section_path, then refill to Top 15 in rank order",
+ "top_k": 15,
+ "embedding_model": "text-embedding-3-small",
+ "unchanged": ["document embeddings", "paragraph ids", "section_path", "fiscal_metadata and temporal checks", "deduplication", "BC-58 context expansion", "nomination, authorization and answer generation"],
+ "evidence": ["fresh2/FRESH2-RESULTS.zh-TW.md (confirmation, preregistered)", "FRESH6-RESULTS.zh-TW.md (diagnostic)"],
+ "known_costs": "candidate tokens +14.9% vs A on RTX/DVN/CF (27,248 vs 23,723)",
+ "open_issues_outside_retrieval": ["6 of 13 Direct not retrieved in any arm (RTX/CF)", "BC-76", "RTX section-period label mismatch", "section metadata reliability"]
+}

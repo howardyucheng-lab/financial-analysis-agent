@@ -1,0 +1,1582 @@
+{
+ "presentation_version": 2,
+ "rule_files": {
+  "run_s3_mvp.py": "66c6155303ccaf7099066ffc824985cf76253ac58e346903db29af9aade77612",
+  "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+  "s3_authorization_recheck.py": "e537a8e2340cebc1a86ebcfc2c4e0f6a410398b082566c2ddb7b2d6b47ff1f1e",
+  "s3_components/measure_check.py": "543e3471b9d92ba7138a501194d422996025aa36f8ff297ab97bbedc0f3fd793",
+  "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+  "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+  "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+  "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+  "s3_presentation.py": "1ec2dd816b27acc0b12a81251e887b120798777b0dc91b428b9a543d19ad7f19",
+  "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+ },
+ "ticker": "UNP",
+ "filing": {
+  "ticker": "UNP",
+  "accession": "0000100885-26-000037",
+  "filing_date": "2026-02-06",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm"
+ },
+ "current": "2025-12-31",
+ "prior": "2024-12-31",
+ "years": {
+  "2025-12-31": "FY2025",
+  "2024-12-31": "FY2024"
+ },
+ "tables_from_fallback": [],
+ "report_sha256": "5fc2d0a56d20883f791b4f986f47502702e38564acc259bb9b2439df0c4efe67",
+ "questions": [
+  {
+   "question_id": "Q_NET_001",
+   "question": "How did management explain the change in net income during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 7,138 million in FY2025, USD 6,747 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in net income (parent company share): USD +391 million (+5.8%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Other income, net (Note 6) (+279 USD million), Interest expense (−40 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net income",
+     "period": "2024-12-31",
+     "value": "6747000000",
+     "unit": "USD",
+     "display": "6,747",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-100",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000100885-26-000037-f-100"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net income",
+     "period": "2025-12-31",
+     "value": "7138000000",
+     "unit": "USD",
+     "display": "7,138",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-99",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000100885-26-000037-f-99"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "7,138",
+     "prior": "6,747",
+     "change": "+391",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "7,138",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-99"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "6,747",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-100"
+      }
+     ],
+     "exact": {
+      "USD": "391000000",
+      "%": "39100/6747"
+     },
+     "findings": [
+      "Q_NET_001:net_income_attributable_to_parent_change",
+      "Q_NET_001:net_income_attributable_to_parent_change_rate"
+     ],
+     "rounding": null,
+     "growth": "+5.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "29.12%",
+     "prior": "27.82%",
+     "change": "+1.30 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "7,138",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-99"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "6,747",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-100"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "24,510",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "24,250",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-61"
+      }
+     ],
+     "exact": {
+      "percentage points": "35942/27645",
+      "%|2025-12-31": "1660/57",
+      "%|2024-12-31": "13494/485"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Other income, net (Note 6)",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-87",
+       "current": "629",
+       "prior": "350",
+       "effect": "+279",
+       "sign": 1,
+       "printed": [
+        "629",
+        "350"
+       ],
+       "exact": "2.79E+8"
+      },
+      {
+       "label": "Operating income",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-84",
+       "current": "9,846",
+       "prior": "9,713",
+       "effect": "+133",
+       "sign": 1,
+       "printed": [
+        "9846",
+        "9713"
+       ],
+       "exact": "1.33E+8"
+      },
+      {
+       "label": "Interest expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-90",
+       "current": "−1,309",
+       "prior": "−1,269",
+       "effect": "−40",
+       "sign": 1,
+       "printed": [
+        "-1309",
+        "-1269"
+       ],
+       "exact": "-4.0E+7"
+      },
+      {
+       "label": "Income tax expense (Note 7)",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-96",
+       "current": "−2,028",
+       "prior": "−2,047",
+       "effect": "+19",
+       "sign": 1,
+       "printed": [
+        "-2028",
+        "-2047"
+       ],
+       "exact": "1.9E+7"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "+391",
+     "exact_total": "391000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "7,138",
+      "6,747"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in net income. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.1",
+     "about": "net income, FY2025 compared with FY2024",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000100885-26-000037-live-p0211",
+     "quotes": [
+      "Core pricing gains, strong productivity, and 1% volume growth positively impacted our financial results and offset the impact of inflation, negative business mix, and acquisition-related costs. Operating income of $9.8 billion increased 1% from 2024, and our operating ratio improved 10 basis points to 59.8% in 2025. Net income of $7.1 billion translated into earnings of $11.98 per diluted share, improving 8% from the prior year."
+     ],
+     "section": "Item 7. MD&A → EXECUTIVE SUMMARY → 2025 Results",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_financial_results",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000100885-26-000037-live-p0236",
+     "quotes": [
+      "Other income increased $279 million in 2025 compared to 2024 driven by $295 million in higher real estate income, including $250 million in industrial park land sales. The higher real estate income was partially offset by interest received in 2024 from the IRS on refund claims."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS → Non-operating items",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "other_income_net",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.3",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000100885-26-000037-live-p0229",
+     "quotes": [
+      "Operating expenses increased $127 million, or 1%, in 2025 compared to 2024 driven by inflation, volume-related costs, acquisition-related expenses, and higher depreciation, partially offset by productivity and lower fuel prices."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS → Operating expenses",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "operating_expenses",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.4",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "SOL review",
+      "The passages cover the fiscal 2025 versus 2024 comparison, but none explicitly explains why consolidated net income changed."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_OCF_001",
+   "question": "How did management explain the change in operating cash flow during the period?",
+   "numbers": "verified",
+   "cause": "unconfirmed",
+   "summary": [
+    [
+     "fact",
+     "Operating cash flow: USD 9,290 million in FY2025, USD 9,346 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in operating cash flow: USD −56 million (−0.6%)."
+    ],
+    [
+     "gap",
+     "No explanation was confirmed. 1 management statement(s) may give a reason. See item 4.2."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Cash provided by operating activities",
+     "period": "2025-12-31",
+     "value": "9290000000",
+     "unit": "USD",
+     "display": "9,290",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r015:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Cash provided by operating activities",
+     "period": "2024-12-31",
+     "value": "9346000000",
+     "unit": "USD",
+     "display": "9,346",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-225",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r015:2024-12-31"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating cash flow",
+     "formula": "current year − prior year",
+     "current": "9,290",
+     "prior": "9,346",
+     "change": "−56",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2025-12-31",
+       "display": "9,290",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2024-12-31",
+       "display": "9,346",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-225"
+      }
+     ],
+     "exact": {
+      "USD": "-56000000",
+      "%": "-2800/4673"
+     },
+     "findings": [
+      "0000100885-26-000037-t0042-r015:yoy"
+     ],
+     "rounding": null,
+     "growth": "−0.6%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Operating cash flow to net income",
+     "formula": "operating cash flow ÷ net income (parent company share)",
+     "current": "1.30x",
+     "prior": "1.39x",
+     "change": "−0.08x",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2025-12-31",
+       "display": "9,290",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2024-12-31",
+       "display": "9,346",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-225"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "7,138",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-99"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "6,747",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-100"
+      }
+     ],
+     "exact": {
+      "x": "-2016059/24080043"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give −0.09x; the unrounded amounts give −0.08x."
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "statement": "flow",
+     "lines": [
+      {
+       "label": "Net income",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197",
+       "current": "7,138",
+       "prior": "6,747",
+       "effect": "+391",
+       "sign": 1,
+       "printed": [
+        "7138",
+        "6747"
+       ],
+       "exact": "3.91E+8"
+      },
+      {
+       "label": "Accounts payable and other current liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218",
+       "current": "−196",
+       "prior": "189",
+       "effect": "−385",
+       "sign": 1,
+       "printed": [
+        "-196",
+        "189"
+       ],
+       "exact": "-3.85E+8"
+      },
+      {
+       "label": "Deferred and other income taxes",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203",
+       "current": "241",
+       "prior": "28",
+       "effect": "+213",
+       "sign": 1,
+       "printed": [
+        "241",
+        "28"
+       ],
+       "exact": "2.13E+8"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Other operating activities, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206",
+       "current": "−193",
+       "prior": "−13",
+       "effect": "−180",
+       "sign": 1,
+       "printed": [
+        "-193",
+        "-13"
+       ],
+       "exact": "-1.80E+8"
+      },
+      {
+       "label": "Accounts receivable, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209",
+       "current": "34",
+       "prior": "179",
+       "effect": "−145",
+       "sign": 1,
+       "printed": [
+        "34",
+        "179"
+       ],
+       "exact": "-1.45E+8"
+      },
+      {
+       "label": "Income and other taxes",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221",
+       "current": "−206",
+       "prior": "−87",
+       "effect": "−119",
+       "sign": 1,
+       "printed": [
+        "-206",
+        "-87"
+       ],
+       "exact": "-1.19E+8"
+      },
+      {
+       "label": "Other current assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215",
+       "current": "25",
+       "prior": "−69",
+       "effect": "+94",
+       "sign": 1,
+       "printed": [
+        "25",
+        "-69"
+       ],
+       "exact": "9.4E+7"
+      },
+      {
+       "label": "Depreciation",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200",
+       "current": "2,465",
+       "prior": "2,398",
+       "effect": "+67",
+       "sign": 1,
+       "printed": [
+        "2465",
+        "2398"
+       ],
+       "exact": "6.7E+7"
+      },
+      {
+       "label": "Materials and supplies",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212",
+       "current": "−18",
+       "prior": "−26",
+       "effect": "+8",
+       "sign": 1,
+       "printed": [
+        "-18",
+        "-26"
+       ],
+       "exact": "8E+6"
+      }
+     ],
+     "rest_effect": "−275",
+     "total": "−56",
+     "exact_total": "-56000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "9,290",
+      "9,346"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "unconfirmed",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in operating cash flow. This does not mean that none exists.",
+     "next": "Start with the passages listed below.",
+     "low": false,
+     "no": "4.1",
+     "about": "operating cash flow, FY2025 compared with FY2024",
+     "see": "item 4.2"
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "cause_open",
+     "label": "Reason not confirmed",
+     "text": "This passage is about operating cash flow and passed the scope, measure and year checks. It was not confirmed that it gives a reason: it may only state the change. The second model review, which decides this, did not run for this question.",
+     "next": "Read the quote and decide whether it gives a reason for the change.",
+     "id": "0000100885-26-000037-live-p0265",
+     "quotes": [
+      "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits."
+     ],
+     "section": "Item 7. MD&A → LIQUIDITY AND CAPITAL RESOURCES → Operating activities",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": true,
+     "history": "The saved run used this passage as an explanation. The saved record was not changed.",
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000100885-26-000037-live-p0265",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating cash flow values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+      "supported",
+      "Management explicitly explained the decrease in operating cash flow as due to timing of payments to taxing authorities and purchased tax credits."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Cash provided by operating activities decreased from $9.346 billion in fiscal 2024 to $9.290 billion in fiscal 2025."
+     ],
+     [
+      "Model wording of the explanation",
+      "Management explained that the fiscal 2025 decrease in operating cash flow versus fiscal 2024 was due to the timing of payments to taxing authorities and purchased tax credits."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_OCF_003",
+   "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Operating cash flow: USD 9,290 million in FY2025."
+    ],
+    [
+     "calculation",
+     "Net income plus the listed items: USD 9,290 million."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Net income",
+     "printed_label": "Net income",
+     "period": "2025-12-31",
+     "value": "7138000000",
+     "unit": "USD",
+     "display": "7,138",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r004"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Depreciation",
+     "printed_label": "Depreciation",
+     "period": "2025-12-31",
+     "value": "2465000000",
+     "unit": "USD",
+     "display": "2,465",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r006"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Deferred and other income taxes",
+     "printed_label": "Deferred and other income taxes",
+     "period": "2025-12-31",
+     "value": "241000000",
+     "unit": "USD",
+     "display": "241",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r007"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other operating activities, net",
+     "printed_label": "Other operating activities, net",
+     "period": "2025-12-31",
+     "value": "-193000000",
+     "unit": "USD",
+     "display": "−193",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r008"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts receivable, net",
+     "printed_label": "Accounts receivable, net",
+     "period": "2025-12-31",
+     "value": "34000000",
+     "unit": "USD",
+     "display": "34",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r010"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Materials and supplies",
+     "printed_label": "Materials and supplies",
+     "period": "2025-12-31",
+     "value": "-18000000",
+     "unit": "USD",
+     "display": "−18",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r011"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current assets",
+     "printed_label": "Other current assets",
+     "period": "2025-12-31",
+     "value": "25000000",
+     "unit": "USD",
+     "display": "25",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r012"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable and other current liabilities",
+     "printed_label": "Accounts payable and other current liabilities",
+     "period": "2025-12-31",
+     "value": "-196000000",
+     "unit": "USD",
+     "display": "−196",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r013"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Income and other taxes",
+     "printed_label": "Income and other taxes",
+     "period": "2025-12-31",
+     "value": "-206000000",
+     "unit": "USD",
+     "display": "−206",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r014"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Cash provided by operating activities",
+     "period": "2025-12-31",
+     "value": "9290000000",
+     "unit": "USD",
+     "display": "9,290",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000100885-26-000037-t0042-r015"
+    }
+   ],
+   "absent": [
+    [
+     "Net income",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Depreciation",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Deferred and other income taxes",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other operating activities, net",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts receivable, net",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Materials and supplies",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current assets",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts payable and other current liabilities",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Income and other taxes",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "operating_cash_flow",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net income plus the listed items",
+     "formula": "Net income + 8 items",
+     "current": "9,290",
+     "prior": "",
+     "change": "",
+     "unit": "USD million",
+     "exact": {
+      "USD": "9290000000"
+     },
+     "findings": [],
+     "rounding": null,
+     "inputs": [
+      {
+       "name": "Net income",
+       "period": "2025-12-31",
+       "display": "7,138",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-197"
+      },
+      {
+       "name": "Depreciation",
+       "period": "2025-12-31",
+       "display": "2,465",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-200"
+      },
+      {
+       "name": "Deferred and other income taxes",
+       "period": "2025-12-31",
+       "display": "241",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-203"
+      },
+      {
+       "name": "Other operating activities, net",
+       "period": "2025-12-31",
+       "display": "−193",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-206"
+      },
+      {
+       "name": "Accounts receivable, net",
+       "period": "2025-12-31",
+       "display": "34",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-209"
+      },
+      {
+       "name": "Materials and supplies",
+       "period": "2025-12-31",
+       "display": "−18",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-212"
+      },
+      {
+       "name": "Other current assets",
+       "period": "2025-12-31",
+       "display": "25",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-215"
+      },
+      {
+       "name": "Accounts payable and other current liabilities",
+       "period": "2025-12-31",
+       "display": "−196",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-218"
+      },
+      {
+       "name": "Income and other taxes",
+       "period": "2025-12-31",
+       "display": "−206",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-221"
+      },
+      {
+       "name": "Cash provided by operating activities",
+       "period": "2025-12-31",
+       "display": "9,290",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-224"
+      }
+     ],
+     "note": "Equals Cash provided by operating activities as printed."
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 0,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+      "supported",
+      "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+     ],
+     [
+      "R2",
+      "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+      "supported",
+      "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CA_001",
+   "question": "What were the main components of current assets at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current assets: USD 4,555 million in FY2025, USD 4,021 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current assets: USD +534 million (+13.3%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Accounts receivable, net (Note 10) (40.8%), Cash and cash equivalents (27.8%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Cash and cash equivalents",
+     "printed_label": "Cash and cash equivalents",
+     "period": "2025-12-31",
+     "value": "1266000000",
+     "unit": "USD",
+     "display": "1,266",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-135",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r005:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Short-term investments (Note 13)",
+     "printed_label": "Short-term investments (Note 13)",
+     "period": "2025-12-31",
+     "value": "250000000",
+     "unit": "USD",
+     "display": "250",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-137",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r006:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "accounts_receivable",
+     "name": "Accounts receivable",
+     "printed_label": "Accounts receivable, net (Note 10)",
+     "period": "2025-12-31",
+     "value": "1860000000",
+     "unit": "USD",
+     "display": "1,860",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-139",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r007:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Materials and supplies",
+     "printed_label": "Materials and supplies",
+     "period": "2025-12-31",
+     "value": "787000000",
+     "unit": "USD",
+     "display": "787",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-141",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r008:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current assets",
+     "printed_label": "Other current assets",
+     "period": "2025-12-31",
+     "value": "392000000",
+     "unit": "USD",
+     "display": "392",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-143",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r009:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2025-12-31",
+     "value": "4555000000",
+     "unit": "USD",
+     "display": "4,555",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-145",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r010:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2024-12-31",
+     "value": "4021000000",
+     "unit": "USD",
+     "display": "4,021",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-146",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Cash and cash equivalents",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Short-term investments (Note 13)",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "accounts_receivable",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Materials and supplies",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current assets",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current assets",
+     "formula": "current year − prior year",
+     "current": "4,555",
+     "prior": "4,021",
+     "change": "+534",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "4,555",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-145"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "4,021",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-146"
+      }
+     ],
+     "exact": {
+      "USD": "534000000",
+      "%": "53400/4021"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+13.3%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.91x",
+     "prior": "0.77x",
+     "change": "+0.14x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "4,555",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-145"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "4,021",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-146"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "5,014",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-161"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "5,254",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-162"
+      }
+     ],
+     "exact": {
+      "x": "942669/6585889"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Accounts receivable, net (Note 10)",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-139",
+       "current": "1,860",
+       "prior": "1,894",
+       "effect": "40.8%",
+       "sign": 1,
+       "printed": [
+        "1860",
+        "1894"
+       ],
+       "exact": "372/911"
+      },
+      {
+       "label": "Cash and cash equivalents",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-135",
+       "current": "1,266",
+       "prior": "1,016",
+       "effect": "27.8%",
+       "sign": 1,
+       "printed": [
+        "1266",
+        "1016"
+       ],
+       "exact": "1266/4555"
+      },
+      {
+       "label": "Materials and supplies",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-141",
+       "current": "787",
+       "prior": "769",
+       "effect": "17.3%",
+       "sign": 1,
+       "printed": [
+        "787",
+        "769"
+       ],
+       "exact": "787/4555"
+      },
+      {
+       "label": "Other current assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-143",
+       "current": "392",
+       "prior": "322",
+       "effect": "8.6%",
+       "sign": 1,
+       "printed": [
+        "392",
+        "322"
+       ],
+       "exact": "392/4555"
+      },
+      {
+       "label": "Short-term investments (Note 13)",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-137",
+       "current": "250",
+       "prior": "20",
+       "effect": "5.5%",
+       "sign": 1,
+       "printed": [
+        "250",
+        "20"
+       ],
+       "exact": "50/911"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "4,555",
+      "4,021"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current asset line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CL_001",
+   "question": "What were the main components of current liabilities at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current liabilities: USD 5,014 million in FY2025, USD 5,254 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current liabilities: USD −240 million (−4.6%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Accounts payable and other current liabilities (Note 12) (69.7%), Debt due within one year (Note 14) (30.3%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable and other current liabilities (Note 12)",
+     "printed_label": "Accounts payable and other current liabilities (Note 12)",
+     "period": "2025-12-31",
+     "value": "3494000000",
+     "unit": "USD",
+     "display": "3,494",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-157",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r018:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Debt due within one year (Note 14)",
+     "printed_label": "Debt due within one year (Note 14)",
+     "period": "2025-12-31",
+     "value": "1520000000",
+     "unit": "USD",
+     "display": "1,520",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-159",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r019:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2025-12-31",
+     "value": "5014000000",
+     "unit": "USD",
+     "display": "5,014",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-161",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000100885-26-000037-t0041-r020:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2024-12-31",
+     "value": "5254000000",
+     "unit": "USD",
+     "display": "5,254",
+     "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-162",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Accounts payable and other current liabilities (Note 12)",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Debt due within one year (Note 14)",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current liabilities",
+     "formula": "current year − prior year",
+     "current": "5,014",
+     "prior": "5,254",
+     "change": "−240",
+     "inputs": [
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "5,014",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-161"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "5,254",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-162"
+      }
+     ],
+     "exact": {
+      "USD": "-240000000",
+      "%": "-12000/2627"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "−4.6%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.91x",
+     "prior": "0.77x",
+     "change": "+0.14x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "4,555",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-145"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "4,021",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-146"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "5,014",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-161"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "5,254",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-162"
+      }
+     ],
+     "exact": {
+      "x": "942669/6585889"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Accounts payable and other current liabilities (Note 12)",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-157",
+       "current": "3,494",
+       "prior": "3,829",
+       "effect": "69.7%",
+       "sign": 1,
+       "printed": [
+        "3494",
+        "3829"
+       ],
+       "exact": "1747/2507"
+      },
+      {
+       "label": "Debt due within one year (Note 14)",
+       "link": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm#f-159",
+       "current": "1,520",
+       "prior": "1,425",
+       "effect": "30.3%",
+       "sign": 1,
+       "printed": [
+        "1520",
+        "1425"
+       ],
+       "exact": "760/2507"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "5,014",
+      "5,254"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current liability line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  }
+ ]
+}

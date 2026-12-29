@@ -1,0 +1,1084 @@
+{
+ "presentation_version": 2,
+ "rule_files": {
+  "run_s3_mvp.py": "66c6155303ccaf7099066ffc824985cf76253ac58e346903db29af9aade77612",
+  "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+  "s3_authorization_recheck.py": "e537a8e2340cebc1a86ebcfc2c4e0f6a410398b082566c2ddb7b2d6b47ff1f1e",
+  "s3_components/measure_check.py": "543e3471b9d92ba7138a501194d422996025aa36f8ff297ab97bbedc0f3fd793",
+  "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+  "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+  "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+  "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+  "s3_presentation.py": "1ec2dd816b27acc0b12a81251e887b120798777b0dc91b428b9a543d19ad7f19",
+  "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+ },
+ "ticker": "VZ",
+ "filing": {
+  "ticker": "VZ",
+  "accession": "0000732712-26-000007",
+  "filing_date": "2026-02-17",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm"
+ },
+ "current": "2025-12-31",
+ "prior": "2024-12-31",
+ "years": {
+  "2025-12-31": "FY2025",
+  "2024-12-31": "FY2024"
+ },
+ "tables_from_fallback": [],
+ "report_sha256": "d8cff12cd02768adc671bc694bc26fd8c61beef1c8dead1534d6f58bb0311a5c",
+ "questions": [
+  {
+   "question_id": "Q_REV_001",
+   "question": "How did management explain the change in revenue during the period?",
+   "numbers": "verified",
+   "cause": "candidates_waiting",
+   "summary": [
+    [
+     "fact",
+     "Revenue: USD 138,191 million in FY2025, USD 134,788 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in revenue: USD +3,403 million (+2.5%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Wireless equipment revenues (+2,253 USD million), Service revenues and other (+1,150 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. 1 candidate passage(s) are waiting for a scope check. See item 4.2."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total Operating Revenues",
+     "period": "2025-12-31",
+     "value": "138191000000",
+     "unit": "USD",
+     "display": "138,191",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-159",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000732712-26-000007-t0079-r008:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total Operating Revenues",
+     "period": "2024-12-31",
+     "value": "134788000000",
+     "unit": "USD",
+     "display": "134,788",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-160",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000732712-26-000007-t0079-r008:2024-12-31"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "138,191",
+     "prior": "134,788",
+     "change": "+3,403",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "138,191",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-159"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "134,788",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-160"
+      }
+     ],
+     "exact": {
+      "USD": "3403000000",
+      "%": "85075/33697"
+     },
+     "findings": [
+      "0000732712-26-000007-t0079-r008:yoy"
+     ],
+     "rounding": null,
+     "growth": "+2.5%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "revenue",
+     "name": "Revenue",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Wireless equipment revenues",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-156",
+       "current": "25,470",
+       "prior": "23,217",
+       "effect": "+2,253",
+       "sign": 1,
+       "printed": [
+        "25470",
+        "23217"
+       ],
+       "exact": "2.253E+9"
+      },
+      {
+       "label": "Service revenues and other",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-153",
+       "current": "112,721",
+       "prior": "111,571",
+       "effect": "+1,150",
+       "sign": 1,
+       "printed": [
+        "112721",
+        "111571"
+       ],
+       "exact": "1.150E+9"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "+3,403",
+     "exact_total": "3403000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "138,191",
+      "134,788"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "candidates_waiting",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in revenue. This does not mean that none exists.",
+     "next": "Start with the passages listed below.",
+     "low": false,
+     "no": "4.1",
+     "about": "revenue, FY2025 compared with FY2024",
+     "see": "item 4.2"
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "scope",
+     "label": "Scope not confirmed",
+     "text": "This passage may relate to the question, but the system could not confirm whether it is about the whole company or one part of it.",
+     "next": "Read the surrounding text and confirm what the passage covers.",
+     "id": "0000732712-26-000007-live-p0224",
+     "quotes": [
+      "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment."
+     ],
+     "section": "FORM 10-K → Consolidated Operating Revenues",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Pending Financial Scope Verification",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify comparable consolidated revenue values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+      "unsupported",
+      "No retrieved disclosure could be confirmed for the requested financial scope. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_NET_001",
+   "question": "How did management explain the change in net income during the period?",
+   "numbers": "verified",
+   "cause": "related",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 17,174 million in FY2025, USD 17,506 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in net income (parent company share): USD −332 million (−1.9%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Other income (expense), net (−888 USD million), Operating Income (+573 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. 1 passage(s) are about a related measure. See item 4.2."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net income attributable to Verizon",
+     "period": "2024-12-31",
+     "value": "17506000000",
+     "unit": "USD",
+     "display": "17,506",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-205",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000732712-26-000007-f-205"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net income attributable to Verizon",
+     "period": "2025-12-31",
+     "value": "17174000000",
+     "unit": "USD",
+     "display": "17,174",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-204",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000732712-26-000007-f-204"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "17,174",
+     "prior": "17,506",
+     "change": "−332",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "17,174",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-204"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "17,506",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-205"
+      }
+     ],
+     "exact": {
+      "USD": "-332000000",
+      "%": "-16600/8753"
+     },
+     "findings": [
+      "Q_NET_001:net_income_attributable_to_parent_change",
+      "Q_NET_001:net_income_attributable_to_parent_change_rate"
+     ],
+     "rounding": null,
+     "growth": "−1.9%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "12.43%",
+     "prior": "12.99%",
+     "change": "−0.56 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "17,174",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-204"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "17,506",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-205"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "138,191",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-159"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "134,788",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-160"
+      }
+     ],
+     "exact": {
+      "percentage points": "-2608063350/4656622127",
+      "%|2025-12-31": "1717400/138191",
+      "%|2024-12-31": "437650/33697"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Other income (expense), net",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-186",
+       "current": "107",
+       "prior": "995",
+       "effect": "−888",
+       "sign": 1,
+       "printed": [
+        "107",
+        "995"
+       ],
+       "exact": "-8.88E+8"
+      },
+      {
+       "label": "Operating Income",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-180",
+       "current": "29,259",
+       "prior": "28,686",
+       "effect": "+573",
+       "sign": 1,
+       "printed": [
+        "29259",
+        "28686"
+       ],
+       "exact": "5.73E+8"
+      },
+      {
+       "label": "Equity in earnings (losses) of unconsolidated businesses",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-184",
+       "current": "0",
+       "prior": "−53",
+       "effect": "+53",
+       "sign": 1,
+       "printed": [
+        "0",
+        "-53"
+       ],
+       "exact": "5.3E+7"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Interest expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-189",
+       "current": "−6,694",
+       "prior": "−6,649",
+       "effect": "−45",
+       "sign": 1,
+       "printed": [
+        "-6694",
+        "-6649"
+       ],
+       "exact": "-4.5E+7"
+      },
+      {
+       "label": "Provision for income taxes",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-195",
+       "current": "−5,064",
+       "prior": "−5,030",
+       "effect": "−34",
+       "sign": 1,
+       "printed": [
+        "-5064",
+        "-5030"
+       ],
+       "exact": "-3.4E+7"
+      },
+      {
+       "label": "Net income attributable to noncontrolling interests",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-201",
+       "current": "434",
+       "prior": "443",
+       "effect": "+9",
+       "sign": -1,
+       "printed": [
+        "434",
+        "443"
+       ],
+       "exact": "9E+6"
+      }
+     ],
+     "rest_effect": "−70",
+     "total": "−332",
+     "exact_total": "-332000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "17,174",
+      "17,506"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "related",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in net income. This does not mean that none exists.",
+     "next": "Start with the passages listed below.",
+     "low": false,
+     "no": "4.1",
+     "about": "net income, FY2025 compared with FY2024",
+     "see": "item 4.2"
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "basis",
+     "label": "Different accounting basis",
+     "text": "This passage is about net income on another basis than the verified amount, which is the parent company share. It cannot explain that amount.",
+     "next": "Check whether the filing explains the parent company share separately.",
+     "id": "0000732712-26-000007-live-p0263",
+     "quotes": [
+      "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses."
+     ],
+     "section": "FORM 10-K → Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+      "unsupported",
+      "No retrieved disclosure could be confirmed for the requested financial scope. Identify management explanation that directly addresses net income change and preserve accounting scope."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "SOL review",
+      "Passage 1 directly addresses consolidated net income for 2025 versus 2024. It identifies management’s explanation at the consolidated level but refers to an earlier discussion for the specific operating factors."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_CA_001",
+   "question": "What were the main components of current assets at the reporting date?",
+   "numbers": "partly",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current assets: USD 56,922 million in FY2025, USD 40,523 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current assets: USD +16,399 million (+40.5%)."
+    ],
+    [
+     "gap",
+     "Amounts: lines not verified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Cash and cash equivalents",
+     "printed_label": "Cash and cash equivalents",
+     "period": "2025-12-31",
+     "value": "19048000000",
+     "unit": "USD",
+     "display": "19,048",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-270",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r006:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts receivable, net",
+     "printed_label": "Accounts receivable, net",
+     "period": "2025-12-31",
+     "value": "27097000000",
+     "unit": "USD",
+     "display": "27,097",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-276",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r010:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2025-12-31",
+     "value": "2441000000",
+     "unit": "USD",
+     "display": "2,441",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-278",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r011:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Prepaid expenses and other",
+     "printed_label": "Prepaid expenses and other",
+     "period": "2025-12-31",
+     "value": "8336000000",
+     "unit": "USD",
+     "display": "8,336",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-280",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r012:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2025-12-31",
+     "value": "56922000000",
+     "unit": "USD",
+     "display": "56,922",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-282",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r013:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2024-12-31",
+     "value": "40523000000",
+     "unit": "USD",
+     "display": "40,523",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-283",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Cash and cash equivalents",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts receivable, net",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "inventory",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Prepaid expenses and other",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current assets",
+     "formula": "current year − prior year",
+     "current": "56,922",
+     "prior": "40,523",
+     "change": "+16,399",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "56,922",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-282"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "40,523",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-283"
+      }
+     ],
+     "exact": {
+      "USD": "16399000000",
+      "%": "1639900/40523"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+40.5%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.91x",
+     "prior": "0.63x",
+     "change": "+0.29x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "56,922",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-282"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "40,523",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-283"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "62,370",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-312"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "64,771",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-313"
+      }
+     ],
+     "exact": {
+      "x": "27606556/96184935"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give 0.28x; the unrounded amounts give 0.29x."
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "number",
+     "reason": "rows_not_verified",
+     "label": "Lines not verified",
+     "text": "2 line(s) of current assets could not be verified: Accounts receivable; Less Allowance for credit losses. The list of lines may be incomplete.",
+     "next": "Check these lines in the filing.",
+     "shown": [],
+     "periods": [
+      "2025-12-31"
+     ],
+     "low": false,
+     "no": "4.1",
+     "about": "FY2025",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "calculation",
+     "reason": "lines_do_not_add_up",
+     "label": "No breakdown",
+     "text": "No breakdown of total current assets is shown because no set of printed lines adds up exactly to the total.",
+     "next": "The notes to the statements may give details.",
+     "low": true,
+     "no": "4.2",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current asset line items and values at the reporting date.",
+      "partial",
+      "Accounts receivable: API absent or ambiguous and existing parser fallback unavailable or inconsistent; Less Allowance for credit losses: API absent or ambiguous and existing parser fallback unavailable or inconsistent; API absent or ambiguous and existing parser fallback unavailable or inconsistent"
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Confirm the evidence refers to the consolidated balance sheet and correct reporting date."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CL_001",
+   "question": "What were the main components of current liabilities at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current liabilities: USD 62,370 million in FY2025, USD 64,771 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current liabilities: USD −2,401 million (−3.7%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Accounts payable and accrued liabilities (40.1%), Debt maturing within one year (29.9%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "current_long_term_debt",
+     "name": "Long-term debt, current portion",
+     "printed_label": "Debt maturing within one year",
+     "period": "2025-12-31",
+     "value": "18618000000",
+     "unit": "USD",
+     "display": "18,618",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-304",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r030:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable and accrued liabilities",
+     "printed_label": "Accounts payable and accrued liabilities",
+     "period": "2025-12-31",
+     "value": "24981000000",
+     "unit": "USD",
+     "display": "24,981",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-306",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r031:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Current operating lease liabilities",
+     "printed_label": "Current operating lease liabilities",
+     "period": "2025-12-31",
+     "value": "4542000000",
+     "unit": "USD",
+     "display": "4,542",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-308",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r032:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current liabilities",
+     "printed_label": "Other current liabilities",
+     "period": "2025-12-31",
+     "value": "14229000000",
+     "unit": "USD",
+     "display": "14,229",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-310",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r033:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2025-12-31",
+     "value": "62370000000",
+     "unit": "USD",
+     "display": "62,370",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-312",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000732712-26-000007-t0083-r034:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2024-12-31",
+     "value": "64771000000",
+     "unit": "USD",
+     "display": "64,771",
+     "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-313",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "current_long_term_debt",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts payable and accrued liabilities",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Current operating lease liabilities",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current liabilities",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current liabilities",
+     "formula": "current year − prior year",
+     "current": "62,370",
+     "prior": "64,771",
+     "change": "−2,401",
+     "inputs": [
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "62,370",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-312"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "64,771",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-313"
+      }
+     ],
+     "exact": {
+      "USD": "-2401000000",
+      "%": "-34300/9253"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "−3.7%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.91x",
+     "prior": "0.63x",
+     "change": "+0.29x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "56,922",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-282"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "40,523",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-283"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "62,370",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-312"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "64,771",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-313"
+      }
+     ],
+     "exact": {
+      "x": "27606556/96184935"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give 0.28x; the unrounded amounts give 0.29x."
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": "Rounding: the rounded figures shown give 100.1%; the unrounded amounts give 100.0%.",
+     "rest_rounding": null,
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Accounts payable and accrued liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-306",
+       "current": "24,981",
+       "prior": "23,374",
+       "effect": "40.1%",
+       "sign": 1,
+       "printed": [
+        "24981",
+        "23374"
+       ],
+       "exact": "757/1890"
+      },
+      {
+       "label": "Debt maturing within one year",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-304",
+       "current": "18,618",
+       "prior": "22,633",
+       "effect": "29.9%",
+       "sign": 1,
+       "printed": [
+        "18618",
+        "22633"
+       ],
+       "exact": "3103/10395"
+      },
+      {
+       "label": "Other current liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-310",
+       "current": "14,229",
+       "prior": "14,349",
+       "effect": "22.8%",
+       "sign": 1,
+       "printed": [
+        "14229",
+        "14349"
+       ],
+       "exact": "527/2310"
+      },
+      {
+       "label": "Current operating lease liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm#f-308",
+       "current": "4,542",
+       "prior": "4,415",
+       "effect": "7.3%",
+       "sign": 1,
+       "printed": [
+        "4542",
+        "4415"
+       ],
+       "exact": "757/10395"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "62,370",
+      "64,771"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current liability line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  }
+ ]
+}

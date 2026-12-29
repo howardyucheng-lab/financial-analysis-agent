@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "af90c73670fcd2d3eed244c345be4c00bcaa9a450ca6a32304891f3c845256b2",
+  "replaces": "8e00c62262c52e7acd8530845dea518596cd9be942ceafd8f2a0473519fbe54c",
+  "approval": "Project Developer, 2026-12-27: approved step 2 of v1.2-net-margin-attribution/PLAN.zh-TW.md on the local branch, off by default, offline tests only. Not approved: commit of the code before review, push, merge, deployment, paid calls.",
+  "change": "scripts/run_s3_mvp.py only. With S3_SECOND_REVIEW=on the net margin question (Q_NPM_001, R2) asks for a management explanation of net margin itself, with the text of the paid check (v1.2-net-margin-attribution/). The question bank file, the other questions, prompts, models, output schemas, retrieval and authorization are unchanged.",
+  "switch": "S3_SECOND_REVIEW=on, off by default. Off: same calls, records and reports as 8e00c622. No new switch.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Paid check of the text (30 calls; the passages that must be accepted are made up) and an offline replay of one saved Starbucks run. No paid run of the complete workflow with this text yet. Not independently reviewed.",
+  "rollback": "Unset S3_SECOND_REVIEW; or restore 8e00c622 by reverting this change (record: v1.2-net-margin-report/)."
+}

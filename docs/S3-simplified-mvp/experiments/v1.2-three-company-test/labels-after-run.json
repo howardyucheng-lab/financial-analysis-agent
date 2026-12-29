@@ -1,0 +1,35 @@
+{
+ "what": "Judgement of the Project Developer after the run. The answers locked before the run (answers.json, FREEZE.json) and the first result (results.json: 4 of 5 conditions) are not changed.",
+ "date": "2026-12-29",
+ "by": "Project Developer",
+ "independent": false,
+ "scale": "A complete, B partial (both may be used), C related only, D not enough (both may not be used); docs/S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md",
+ "changes": [
+  {
+   "ticker": "MMM", "question": "Q_OPI_001", "passage": "p0202",
+   "history": [
+    {"version": 1, "when": "before the run", "by": "Claude", "value": "not right", "reason": "explains the operating margin, a ratio"},
+    {"version": 2, "when": "after the run", "by": "Project Developer", "value": "B", "reason": "The passage mainly discusses the operating margin, but it states that higher net costs for significant litigation affect operating income, in a year-over-year context. Starbucks p0273 (BC-84) is different: it ties its reasons to the operating margin only."}
+   ],
+   "may_say": "Management states that higher net costs for significant litigation had a negative effect on operating income, partly offset by higher insurance recoveries.",
+   "may_not_say": "Management states that higher litigation costs were the main reason for the decline of operating income.",
+   "found_afterwards_by_claude": "The words are also the name of an item in this filing (p0806, p0210). The table of special items in the MD&A confirms the direction: net costs for significant litigation within operating income of the whole company are 81 in 2024 and 541 in 2025 (USD million). Corrected on 2026-12-29: 45 and 483, written here first, are only the part of Corporate and Other."
+  },
+  {
+   "ticker": "MLM", "question": "Q_OPI_001", "passage": "p0473",
+   "history": [
+    {"version": 1, "when": "before the run", "by": "Claude", "value": "open", "reason": "names what was in the earlier amount but does not say that this caused the change"},
+    {"version": 2, "when": "after the run", "by": "Project Developer", "value": "C", "reason": "The passage states what the 2024 amount contained, not why 2025 is lower. Same principle as Royal Caribbean passage 75: the composition of an amount is not the reason for a change."}
+   ],
+   "may_say": "Operating income of 2024 included a pretax gain of USD 1.3 billion on the divestiture (related background, useful for the quality of earnings).",
+   "may_not_say": "Management explains the decline of operating income with this gain."
+  }
+ ],
+ "principles": [
+  "An explicit effect of a factor on the change of the asked measure, covering only some factors, can be B.",
+  "Only the composition of the asked amount, without a stated cause for the change between the years, is C.",
+  "Never decide mechanically from single words such as impacting, included or due to.",
+  "Never add a cause that management did not state."
+ ],
+ "still_open": {"SLB Q_REV_001 p0204": "'Amidst lower upstream spending'. It was not among the 15 passages, so nothing was accepted or refused; it is left out of every count."}
+}

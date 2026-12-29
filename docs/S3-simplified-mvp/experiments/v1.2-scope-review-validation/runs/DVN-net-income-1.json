@@ -1,0 +1,62 @@
+{
+ "case": "DVN-net-income",
+ "replicate": 1,
+ "answer": {
+  "target_basis": "consolidated_net_income_before_noncontrolling_interests",
+  "status": "partial",
+  "claims": [
+   {
+    "index": 1,
+    "basis": "consolidated_net_income_before_noncontrolling_interests",
+    "quote": "Our 2025 net earnings were $2.7 billion, compared to net earnings of $2.9 billion for 2024.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "Reports the year-over-year decline but does not explain what caused it.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 2,
+    "basis": "consolidated_net_income_before_noncontrolling_interests",
+    "quote": "To facilitate the review, these numbers are being presented before consideration of earnings attributable to noncontrolling interests. Analysis of the change in net earnings is shown below.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "Establishes the accounting basis for the FY2025 versus FY2024 earnings analysis but does not identify a driver.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 14,
+    "basis": "consolidated_net_income_before_noncontrolling_interests",
+    "quote": "From 2024 to 2025, the change in volumes contributed to a $1.4 billion increase in earnings. Volumes increased primarily due to the Grayson Mill acquisition in the Rockies, which closed in the third quarter of 2024, as well as new well activity in the Delaware Basin.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "Explicitly identifies higher production volumes as a positive driver of consolidated earnings. The named regions explain the volume increase; they do not limit the earnings impact to those regions.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 15,
+    "basis": "consolidated_net_income_before_noncontrolling_interests",
+    "quote": "From 2024 to 2025, realized prices contributed to an approximately $1.3 billion decrease in earnings. This decrease was due to lower unhedged realized oil and NGL prices which decreased primarily due to lower WTI and Mont Belvieu index prices, respectively. This decrease was partially offset by an increase in unhedged realized gas prices which was primarily due to higher Henry Hub index prices. Realized prices were also positively impacted by oil, gas and NGL hedge cash settlements.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "Explicitly identifies realized prices as a negative driver of consolidated earnings and explains the price movements and offsets.",
+    "scope": "whole_company"
+   }
+  ],
+  "reason": "Management identifies two drivers of the FY2025 versus FY2024 change in consolidated net income before earnings attributable to noncontrolling interests: higher volumes increased earnings by $1.4 billion, while realized prices decreased earnings by approximately $1.3 billion. The supplied passages do not explain the remaining drivers of the overall decline from $2.9 billion to $2.7 billion."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2050,
+  "output_tokens": 859,
+  "total_tokens": 2909,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 0,
+   "cache_creation": 2047
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 177
+  }
+ }
+}

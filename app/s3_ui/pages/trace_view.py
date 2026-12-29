@@ -89,7 +89,7 @@ def _evidence_trace(run: RunView, trace: dt.QuestionTrace) -> None:
         items = trace.evidence if show_all or not reached else reached
         rows = []
         for e in items:
-            steps = dt.evidence_steps(e)
+            steps = dt.evidence_steps(e, trace.first)
             rows.append(
                 "<tr>"
                 f"<td class='s3-num'>{e.index}</td>"
@@ -100,7 +100,8 @@ def _evidence_trace(run: RunView, trace: dt.QuestionTrace) -> None:
             )
         html_block(
             '<div class="s3-scroll"><table class="s3-table s3-evtable"><thead><tr><th>#</th>'
-            "<th>Passage</th><th>MINI</th><th>SOL</th><th>Authorization</th><th>Final R2</th>"
+            f"<th>Passage</th><th>{trace.first}</th><th>SOL</th><th>Authorization</th>"
+            "<th>Final R2</th>"
             f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
         )
         labels = {e.index: f"#{e.index} · {e.id}" for e in items}
@@ -114,7 +115,7 @@ def _evidence_trace(run: RunView, trace: dt.QuestionTrace) -> None:
         steps = "".join(
             f'<li><div class="s3-step-head"><b>{esc(stage)}</b> {_outcome(k)}</div>'
             f'<div class="s3-step-text">{esc(text)}</div></li>'
-            for stage, k, text in dt.evidence_steps(e)
+            for stage, k, text in dt.evidence_steps(e, trace.first)
         )
         found = run.passage(e.id)
         passage = (

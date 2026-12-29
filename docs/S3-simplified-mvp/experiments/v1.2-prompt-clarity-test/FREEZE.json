@@ -1,0 +1,58 @@
+{
+ "frozen_before_any_call": {
+  "run_test.py": "5bd766725a378826a426ba14a8405c6dfb5591c1362473f342e2574304ceb290",
+  "PLAN.zh-TW.md": "b0d5d4ba7a649f90198bf762e73599db18c0c1c4a04d689a71070c6c25cc181d",
+  "measures.py": "45c4089298f0e4139543e32ef475a97547319478dec675f65f43eab2d5062918",
+  "rule_files": {
+   "run_s3_mvp.py": "68d9bb82d901df192a00e534a8931013e9749b841ff895cde15026b7f3f8c285",
+   "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+   "s3_authorization_recheck.py": "06e0a21078bdde5eb516ff1b71a5bf82cd62dfa3d21e949061377f541cfa6e09",
+   "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+   "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+   "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+   "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+   "s3_presentation.py": "13605395673748f5e3cbbdb0e9aa81403955eb53da258c15597b979b3c2f654b",
+   "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+  },
+  "prompt": "8afd27a743374b9c70cc9f92e17e09e3b1a5f3507516b75cc31c26d2b2eed686"
+ },
+ "calls": 28,
+ "estimated_usd": 0.385,
+ "cap_usd": 0.5,
+ "inputs": {
+  "SBUX25-operating-income": {
+   "today": "9d3e05a5c7b3f925962c486ef4b48ef6379ac928ddf50ccf089ed39ce489c971",
+   "clearer": "efd6f785742c66b6ea01dce095d2e0aebc7b9b98324b4f2370e005c8668a5741"
+  },
+  "SBUX25-operating-margin": {
+   "today": "8709cc1c6988bd644d773fb274b86b10fd3684320fe4df2c25ea4574a179db2c",
+   "clearer": "f3ddc99979a68d9be2037ec50b116d4cb90c979cd128225f66b280bc83a574bb"
+  },
+  "MDLZ-operating-income": {
+   "today": "9cb7b18a53e07ee65e88622875a73e5098e8654309e19f19c5c6dcf845cb949e",
+   "clearer": "ff41d75b9ce91cfd169f3cb8ce66852966b2b9986a29b0ddc5ac4cb1d9935b5e"
+  },
+  "RTX-operating-income": {
+   "today": "d729a72d17cea66aa2fbfa93f8952accd54bb8e726332cc096e26baedb04a6d0",
+   "clearer": "5a0817b8fbdcf916267e1304a8874bc540bdd5b7e5920deeab0f6a844a56772d"
+  }
+ },
+ "requirement": {
+  "SBUX25-operating-income": {
+   "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "clearer": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Partial means that the filing states a reason for part of the change in consolidated operating income (the amount, not the margin) itself. If a passage reports consolidated operating income (the amount, not the margin) but gives its reasons for another measure, for example for a ratio when the question asks about an amount, or the reverse, the support is none, not partial. In basis, name the measure that the stated reason explains, not every figure the passage mentions."
+  },
+  "SBUX25-operating-margin": {
+   "today": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+   "clearer": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope. Partial means that the filing states a reason for part of the change in consolidated operating margin (the ratio, not the amount) itself. If a passage reports consolidated operating margin (the ratio, not the amount) but gives its reasons for another measure, for example for a ratio when the question asks about an amount, or the reverse, the support is none, not partial. In basis, name the measure that the stated reason explains, not every figure the passage mentions."
+  },
+  "MDLZ-operating-income": {
+   "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "clearer": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Partial means that the filing states a reason for part of the change in consolidated operating income (the amount, not the margin) itself. If a passage reports consolidated operating income (the amount, not the margin) but gives its reasons for another measure, for example for a ratio when the question asks about an amount, or the reverse, the support is none, not partial. In basis, name the measure that the stated reason explains, not every figure the passage mentions."
+  },
+  "RTX-operating-income": {
+   "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "clearer": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Partial means that the filing states a reason for part of the change in consolidated operating income (the amount, not the margin) itself. If a passage reports consolidated operating income (the amount, not the margin) but gives its reasons for another measure, for example for a ratio when the question asks about an amount, or the reverse, the support is none, not partial. In basis, name the measure that the stated reason explains, not every figure the passage mentions."
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "case": "NVDA26-revenue",
+ "replicate": 1,
+ "answer": {
+  "target_basis": "consolidated_revenue",
+  "status": "unresolved",
+  "claims": [
+   {
+    "index": 5,
+    "basis": "consolidated_revenue",
+    "quote": "Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "This reports the consolidated year-over-year increase but does not explain what drove or offset it.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 11,
+    "basis": "us_revenue",
+    "quote": "The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The filing attributes the increase in U.S. revenue to higher segment demand but does not explicitly link that demand to the consolidated revenue change.",
+    "scope": "part_of_company"
+   }
+  ],
+  "reason": "The supplied passages quantify the consolidated revenue increase and explain an increase in U.S. revenue, but they do not identify drivers or offsets for the consolidated change."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 1723,
+  "output_tokens": 360,
+  "total_tokens": 2083,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 0,
+   "cache_creation": 1720
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 75
+  }
+ }
+}

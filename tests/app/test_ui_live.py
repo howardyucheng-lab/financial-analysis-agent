@@ -215,6 +215,25 @@ def test_failed_and_budget_stopped_runs(mock_env, scenario, state, code):
     assert runner.active() is None
 
 
+def test_a_failed_sec_download_is_explained(mock_env):
+    """BC-96: the engine's own words are recognized; the reader learns that a later try can help."""
+    sys.path.insert(0, str(lr.ROOT / "scripts"))
+    import sec_download
+
+    def no_answer(*args, **kwargs):
+        raise TimeoutError("timed out")
+
+    mock_env.setattr(sec_download, "PAUSES", ())
+    with pytest.raises(sec_download.DownloadFailed) as failed:
+        sec_download.read("https://data.sec.gov/x", "agent", no_answer)
+    log = ["Traceback (most recent call last):", f"sec_download.DownloadFailed: {failed.value}"]
+    mock_env.setattr(lr.LiveRunner, "log_tail", lambda self, run_id, lines=20: log)
+    mock_env.setenv("S3_MOCK_SCENARIO", "fail")
+    runner = lr.LiveRunner(_cfg(), runtime="382dd147")
+    status = runner.wait(_run(runner))
+    assert status["state"] == "failed" and "start the analysis again later" in status["message"]
+
+
 def test_timeout_stops_the_whole_process_tree(mock_env):
     import time
 
@@ -515,3 +534,12 @@ def test_zero_question_review_in_the_page(tmp_path, mock_env):
     next(b for b in at.button if b.label == "Submit report decision").click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert rv.NO_QUESTION_LABEL in " ".join(m.value for m in at.markdown)
+
+
+def test_the_default_per_run_limit_fits_the_saved_runs_and_can_be_overridden(monkeypatch):
+    monkeypatch.delenv("S3_LIVE_PER_RUN_USD", raising=False)
+    assert lr.LiveConfig().per_run_usd == lr.LiveConfig.from_env().per_run_usd == 0.27
+    monkeypatch.setenv("S3_LIVE_PER_RUN_USD", "0.50")  # the value of the public demo
+    assert lr.LiveConfig.from_env().per_run_usd == 0.50
+    start = (lr.ROOT / "app/tools/start_live.ps1").read_text(encoding="utf-8-sig")
+    assert 'else { "0.27" }' in start  # the start script shows the limit that is in force

@@ -1,6 +1,7 @@
 """Run the Stage 6C S3 MVP on a fresh SEC filing; the existing S3 scripts remain rollback entry points."""
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -8,16 +9,17 @@ from dataclasses import asdict, replace
 from datetime import date
 from s3_debt import DEBT_MAPPING, discover_labels, approved_labels, financing, structured_financing, calculate
 from s3_scope import authorization_role, filing_scope_definitions, investigation_scope, ocf_direction
-from fiscal_metadata import cover, resolve, select_prior
+from fiscal_metadata import cover, numeric_cover_date, resolve, select_prior
 from s3_reconciliation import reconciliation, validate_facts
-from s3_concept_discovery import process as process_concept_candidates, approved_missing_facts, verified_revenue_fallback
+from s3_concept_discovery import process as process_concept_candidates, approved_missing_facts, verified_revenue_fallback, statement_revenue
+import sec_download
 from s3_r1_mapping import INPUTS as SIX_R1_INPUTS, build as build_six_r1
 from s3_delivery_report import generate as generate_report
 from pathlib import Path
 from types import SimpleNamespace
 from textwrap import wrap
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 
 import numpy as np
 from bs4 import BeautifulSoup
@@ -45,12 +47,35 @@ from s3_components import numeric_assembly as adapter
 from s3_components import routing_rules as router
 from s3_components import evaluator_schema as span
 from s3_components import semantic_review as semantic
+from s3_components import statement_fallback
+from s3_components import measure_check
 from s3_components.final_rules import RULES as FINAL_RULES
 
 FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+FINAL_RULES
 MINI="gpt-5.4-mini-2026-03-17"
 SOL="gpt-6.2-sol"
+LUNA="gpt-6-luna"  # OpenAI offers no dated version of it, so its answers can change without a change here
+USE_LUNA="S3_LUNA"
+SECOND_REVIEW="S3_SECOND_REVIEW"
+RETRIEVAL_F="S3_RETRIEVAL_F"
+# BC-88: the question bank also accepts evidence about the inputs of net margin, and a revenue passage then became "management explained
+# that net margin fell because revenue increased". With S3_SECOND_REVIEW=on this text is asked for instead (R2; paid check of 2026-12-27).
+DIRECT_REQUIREMENT={"Q_NPM_001":"Identify management explanation that directly addresses why net margin changed. A passage that only reports or "
+                    "explains net income, revenue or operating margin addresses a related measure and is insufficient."}
 EMBED="text-embedding-3-small"
+
+def switched_on(name):
+    """Every switch is off unless its value is "on"."""
+    return os.getenv(name,"").strip().lower()=="on"
+
+def first_model(rec):
+    """The model that assesses the passages first and writes the answer: Mini, or Luna with S3_LUNA=on (AI-391). Same prompts, schemas and
+    limits. The saved records keep the key "mini" for this step; `first_model` is saved only when it was not Mini."""
+    if not switched_on(USE_LUNA):
+        return MINI
+    rec["first_model"]=LUNA
+    return LUNA
+
 
 def dump(path,data):
     path.write_text(json.dumps(data,indent=2,ensure_ascii=False,default=str)+"\n",encoding="utf8")
@@ -88,14 +113,13 @@ def fetch(args,out):
         start=time.perf_counter()
         item=stats[ext]={"url":url}
         try:
-            with urlopen(Request(url,headers={"User-Agent":contact}),timeout=40) as response:
-                data=response.read()
-                item.update(status=response.status,bytes=len(data))
+            status,data=sec_download.read(url,contact,urlopen,item)
+            item.update(status=status,bytes=len(data))
             (out/f"{args.ticker}.{ext}").write_bytes(data)
         except (HTTPError,OSError) as error:
             item["error"]=str(error)
-            if ext=="html":
-                raise
+            if ext=="html" or (args.questions is None and isinstance(error,sec_download.DownloadFailed)):
+                raise  # BC-96: the automatic selection needs both files, so say why at once
         finally:
             item["seconds"]=time.perf_counter()-start
             dump(out/"download.json",stats)
@@ -261,6 +285,25 @@ def prior_only_disclosure(text, fiscal_metadata):
     return mentions(prior) and not mentions(target)
 
 
+def names_even_earlier_year(text, fiscal_metadata):
+    """BC-87: by plain year numbers, no phrases. A year before the prior year is named and the target year is not."""
+    years={int(y) for y in re.findall(r"\b(20[0-4]\d)\b",text)}
+    return fiscal_metadata["target"]["fiscal_year"] not in years and any(y<fiscal_metadata["prior"]["fiscal_year"] for y in years)
+
+
+def excluded_for_year(link,ctx):
+    """A quote that names the prior year but not the target year is excluded. BC-87: "increased 3% over fiscal 2024" is such a quote
+    and is about fiscal 2025. Which year a sentence is about is for Sol to say, once its input states both years (question_sol);
+    Python then excludes only an explicit conflict. Without that answer the quote stays excluded."""
+    fiscal_metadata=ctx.args.fiscal_metadata
+    if not prior_only_disclosure(link["quote"],fiscal_metadata):
+        return False
+    told="comparison_period" in (ctx.rec.get("sol_input") or {}) and link.get("period_matches") is True
+    if told or getattr(ctx,"before_second_review",False):
+        return names_even_earlier_year(link["quote"],fiscal_metadata)
+    return True
+
+
 def question_context(qid,question,company,docs,vectors,client,args,rec):
     return SimpleNamespace(qid=qid,question=question,company=company,docs=docs,vectors=vectors,
                            client=client,args=args,rec=rec,failed_evaluation=False)
@@ -282,6 +325,8 @@ def question_r1(ctx):
     reqs=question.get("required_evidence") or [
         {"requirement_id":"R1","description":"Verify the financial inputs needed for this question."},
         {"requirement_id":"R2","description":question["question"]}]
+    if switched_on(SECOND_REVIEW) and qid in DIRECT_REQUIREMENT:
+        reqs=[{**r,"description":DIRECT_REQUIREMENT[qid]} if r["requirement_id"]=="R2" else r for r in reqs]
     r2,=[r for r in reqs if r["requirement_id"]=="R2"]
     start=time.perf_counter()
     mapped=None
@@ -352,6 +397,21 @@ def question_objective_reconciliation(ctx):
                information_gaps=registry["unconfirmed"],reconciliation=data)
 
 
+def without_headings(ranked,top_k):
+    """The first top_k passages that are not just the heading of their own section, and the headings ranked before the last of them."""
+    plain=lambda s:" ".join(s.split()).strip(" .:").casefold()
+    kept,headings=[],[]
+    for row in ranked:
+        if len(kept)==top_k:
+            break
+        path=row["passage"].get("section_path") or []
+        if path and plain(row["passage"]["text"])==plain(path[-1]):
+            headings.append(row["passage"]["id"])
+        else:
+            kept.append(row)
+    return kept,headings
+
+
 def question_retrieval(ctx):
     args=ctx.args
     question=ctx.question
@@ -364,15 +424,20 @@ def question_retrieval(ctx):
     query_text=question["question"]
     if fy_info["status"] == "verified":
         query_text += f" FY{fy_info['fiscal_year']}"
+    retrieval_f=switched_on(RETRIEVAL_F)  # the configuration selected in v1.2-retrieval-granularity/
     prior_info=args.fiscal_metadata["prior"]
-    if prior_info["status"] == "verified":
+    if prior_info["status"] == "verified" and not retrieval_f:
         query_text += f" FY{prior_info['fiscal_year']}"
-    query_text += f" periods ending {args.current} and {args.prior}"
+    if not retrieval_f:
+        query_text += f" periods ending {args.current} and {args.prior}"
     rec["retrieval_query"]=query_text
     rec["fiscal_metadata"]=args.fiscal_metadata
     query=embed(client,[query_text],rec.setdefault("query_embedding",{}))[0]
     start=time.perf_counter()
-    ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=15)
+    ranked=deduplicate_ranked(rank_passages(docs,vectors,query,top_k=len(docs)),top_k=len(docs) if retrieval_f else 15)
+    if retrieval_f:
+        ranked,headings=without_headings(ranked,15)
+        rec["retrieval_f"]={"headings_left_out":headings}
     candidates=[r["passage"] for r in ranked]
     candidates,expansion=expand_context(candidates,docs)
     if expansion:
@@ -424,7 +489,7 @@ def question_mini(ctx):
     inputs=ctx.inputs
     rec=ctx.rec
     descriptions=ctx.descriptions
-    mini=invoke(MINI,"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
+    mini=invoke(first_model(rec),"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
     rec["mini"]["parsed"]=mini
     m,=[r for r in mini["requirement_evaluations"] if r["requirement_id"]=="R2"]
     status=m["status"]; reason=m["reason"]
@@ -438,6 +503,22 @@ def question_mini(ctx):
     ctx.status=status
     ctx.reason=reason
     ctx.links=links
+    waiting=awaiting_second_review(ctx)  # BC-83: also routes the question to Sol
+    if waiting:
+        rec["second_review"]={"trigger":"first_review_only","passages":waiting}
+
+
+def awaiting_second_review(ctx):
+    """BC-83: passages the rules below would authorize on Mini's word alone. Mini's role means relevance, not that a reason is
+    stated, so with S3_SECOND_REVIEW=on (default off) Sol reviews them first. What the rules reject anyway is not sent to Sol."""
+    flags=ctx.rec["routing"]
+    if not switched_on(SECOND_REVIEW) or flags["T2"] or flags["T3"] or ctx.rec.get("semantic_risk"):
+        return []  # off, or Sol reviews this question anyway
+    # question_authorization itself, on a copy; nothing is kept. BC-87: a quote whose year only Sol can judge is sent to Sol as well.
+    # With S3_MEASURE_CHECK=on so is a passage refused only because its scope is not confirmed: Sol names the measure (BC-60).
+    trial=SimpleNamespace(**{**vars(ctx),"rec":{},"causes":{},"before_second_review":True})
+    question_authorization(trial)
+    return list(trial.causes)
 
 
 def semantic_risk(ctx,links):
@@ -455,12 +536,32 @@ def semantic_risk(ctx,links):
     return risks
 
 
-def semantic_gate(role,link,ctx,check):
+def named_measure(role,reason,link,source,ctx):
+    """BC-60/75/84/90, S3_MEASURE_CHECK=on (default off): the measure Sol names for the stated reason must be the one the question asks for.
+    Returns (role, reason, record)."""
+    if getattr(ctx,"before_second_review",False):  # trial run: which passages does Sol have to look at?
+        scope=ctx.company["measure_scope"]
+        waiting=role is None and reason=="unconfirmed_financial_scope" and not measure_check.about_one_part(source,scope)
+        return (link["support"] if waiting else role),reason,None
+    parent=no_minority=False
+    if measure_check.ASKED[ctx.qid]=="net income":
+        statement=ctx.company.get("income_statement_basis") or {"status":"unknown"}
+        no_minority=statement.get("status")=="no_nci"
+        check=basis_check("partial",link["quote"],source.get("section_path",[]),statement)[2]
+        # The quote itself must name the parent's net income. If it also says "net income" without a basis (F1), Sol must name the parent's.
+        parent=bool(check) and "parent" in check["evidence_basis"] and (check["result"]=="aligned" or
+            check["result"]==SEMANTIC_REVIEW and measure_check.names_the_parent(link.get("basis")))
+    return measure_check.decide(ctx.qid,link,source,ctx.target_scope,role,reason,ctx.company["measure_scope"],parent,no_minority)
+
+
+def semantic_gate(role,link,ctx,check,same_measure=None):
     """B1: restore the role held before a semantic-risk check only on Sol's own confirming claim; otherwise reject.
-    Deterministic vetoes run separately and can still remove the role afterwards."""
+    Deterministic vetoes run separately and can still remove the role afterwards.
+    BC-90: with S3_MEASURE_CHECK=on `same_measure` replaces the comparison of two free texts of the model."""
     sol=(ctx.rec.get("sol") or {}).get("parsed")
+    same=link.get("basis")==(sol or {}).get("target_basis") if same_measure is None else same_measure
     confirmed=bool(sol) and "basis" in link and link.get("support") in {"direct","partial"} and \
-        link.get("period_matches") is True and link["basis"]==sol.get("target_basis") and link["basis"]!="unknown"
+        link.get("period_matches") is True and same and link["basis"]!="unknown"
     check["semantic_review"]={"reviewer":"sol" if sol else None,"confirmed":confirmed,
         "sol_support":link.get("support") if sol else None,"sol_basis":link.get("basis") if sol else None,
         "sol_target_basis":sol.get("target_basis") if sol else None}
@@ -474,6 +575,12 @@ def question_sol(ctx):
     m=ctx.m
     rec=ctx.rec
     payload={"requirement":descriptions,"passages":inputs["passages"],"mini":m}
+    if measure_check.switched_on():  # BC-84: ask Sol to name the measure that the stated reason explains
+        payload["requirement"]=measure_check.requirement(ctx.qid,descriptions)
+    if switched_on(SECOND_REVIEW):  # BC-87: tell Sol which years are compared, so that period_matches can mean something
+        periods={k:ctx.args.fiscal_metadata[k] for k in ("target","prior")}
+        if all(p.get("status")=="verified" for p in periods.values()):
+            payload["comparison_period"]={k:{"fiscal_year":p["fiscal_year"],"period_end":p["period_end"]} for k,p in periods.items()}
     rec["sol_input"]=payload
     sol=invoke(SOL,"medium",5200,semantic.Review,semantic.prompt,payload,rec.setdefault("sol",{}))
     rec["sol"]["parsed"]=sol
@@ -488,7 +595,6 @@ def question_authorization(ctx):
     status=ctx.status
     links=ctx.links
     candidates=ctx.candidates
-    args=ctx.args
     scope_definitions=ctx.scope_definitions
     target_scope=ctx.target_scope
     qid=ctx.qid
@@ -501,16 +607,20 @@ def question_authorization(ctx):
     governed=metric_governance(ctx.docs)  # BC-62: lead-in governance from document structure, not retrieval route
     for l in allowed:
         source=candidates[l["index"]-1]
-        if prior_only_disclosure(l["quote"],args.fiscal_metadata):
+        if excluded_for_year(l,ctx):
             excluded.append(source["id"])
             continue
         role,scope_reason=authorization_role(source,l,target_scope,scope_definitions,
             regional_revenue=qid=="Q_REV_001")
+        named=same_measure=None
+        if measure_check.applies(qid):
+            role,scope_reason,named=named_measure(role,scope_reason,l,source,ctx)
+            same_measure=bool(named) and named["result"]==measure_check.MATCH
         # BC-62: veto only; a governed passage must explain the question's financial metric.
         before=role
         role,metric_reason,metric=metric_check(role,qid,source["id"],l["quote"],governed)
         if metric_reason==SEMANTIC_REVIEW:  # B1/F3
-            role,metric_reason=semantic_gate(before,l,ctx,metric)
+            role,metric_reason=semantic_gate(before,l,ctx,metric,same_measure)
         scope_reason=metric_reason or scope_reason
         basis=None
         if "net_income" in SIX_R1_INPUTS.get(qid,()):
@@ -519,19 +629,20 @@ def question_authorization(ctx):
             role,basis_reason,basis=basis_check(role,l["quote"],source.get("section_path",[]),
                 ctx.company.get("income_statement_basis") or {"status":"unknown"})
             if basis_reason==SEMANTIC_REVIEW:  # B1/F1
-                role,basis_reason=semantic_gate(before,l,ctx,basis)
+                role,basis_reason=semantic_gate(before,l,ctx,basis,same_measure)
             scope_reason=basis_reason or scope_reason
         scope_review.append({"id":source["id"],"role":role,"reason":scope_reason,
             "quote":l["quote"],"section_path":source.get("section_path",[]),"source_url":source["source_url"],
             **({"financial_metric_check":metric} if metric else {}),
-            **({"accounting_basis_check":basis} if basis else {})})
+            **({"accounting_basis_check":basis} if basis else {}),
+            **({"named_measure_check":named} if named else {})})
         if role:
             approved={**l,"support":role,"financial_scope_check":scope_reason}
             causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(approved)
     rec["scope_authorization"]=scope_review
     if qid=="Q_OCF_001":
         directions={ocf_direction(x["quote"]) for x in scope_review if x["role"]}
-        if {1,-1} <= directions:
+        if {1,-1} <= directions and not (measure_check.applies(qid) and getattr(ctx,"before_second_review",False)):  # Sol decides first
             causes.clear()
             for item in scope_review:
                 if item["role"]:
@@ -664,7 +775,7 @@ def question_final(ctx):
              "evidence_authorization":{"R1":r1_ids,"R2":{"state":status,"spans":causes,
                "scope_rule":"Summarize saved assessment only; never extend a cited span beyond its recorded reason, scope, or limitation."}}}
     rec["final_input"]=payload
-    output=invoke(MINI,"none",2600,EvidenceAnswer,FINAL,payload,rec.setdefault("final",{}))
+    output=invoke(first_model(rec),"none",2600,EvidenceAnswer,FINAL,payload,rec.setdefault("final",{}))
     parsed=EvidenceAnswer.model_validate(output)
     metrics={m["metric_id"]:m["evidence_ids"] for m in numeric["items"]}
     for claim in parsed.claims:
@@ -741,11 +852,13 @@ def company_acquisition(ctx):
     ctx.out=out
 
 
+@statement_fallback.applied(structured)  # Layer 1, off unless S3_STATEMENT_FALLBACK=on
 def company_validation(ctx):
     args=ctx.args
     out=ctx.out
     spec=(args.cik,args.accession,args.stem,args.filed,args.current,args.prior)
-    company=structured.run_company(out,args.ticker,spec)
+    with numeric_cover_date(structured):  # BC-66
+        company=structured.run_company(out,args.ticker,spec)
     company["requirements"]=structured.evaluate(company)
     company["income_statement_basis"]=income_statement_basis(  # BC-61; read first so BC-57 can use it
         BeautifulSoup((out/f"{args.ticker}.html").read_bytes(),"html.parser"),args.cik,[args.prior,args.current],structured)
@@ -762,9 +875,7 @@ def company_validation(ctx):
     prior_issue=None
     try:
         agent=os.getenv("SEC_USER_AGENT") or os.getenv("EDGAR_USER_AGENT")
-        req=Request(f"https://data.sec.gov/submissions/CIK{args.cik:010d}.json",headers={"User-Agent":agent})
-        with urlopen(req,timeout=40) as response:
-            submissions=json.load(response)
+        submissions=json.loads(sec_download.read(f"https://data.sec.gov/submissions/CIK{args.cik:010d}.json",agent,urlopen)[1])
         if int(submissions["cik"]) != args.cik:
             raise ValueError("SEC submissions CIK mismatch")
         candidates=select_prior(submissions,args.prior,args.filed)
@@ -772,8 +883,7 @@ def company_validation(ctx):
             raise ValueError("No previous annual filing in SEC recent submissions")
         candidate=candidates[0]
         prior_url=f"https://www.sec.gov/Archives/edgar/data/{args.cik}/{candidate['accessionNumber'].replace('-','')}/{candidate['primaryDocument']}"
-        with urlopen(Request(prior_url,headers={"User-Agent":agent}),timeout=40) as response:
-            prior_html=response.read()
+        prior_html=sec_download.read(prior_url,agent,urlopen)[1]
         previous=cover(prior_html,prior_url)
         (out/f"{args.ticker}-prior-10k.html").write_bytes(prior_html)
     except (ValueError, OSError, KeyError) as error:
@@ -809,7 +919,7 @@ def company_validation(ctx):
         imported=client_facts.annual_facts_partial(args.ticker,years,filed_on_or_before=args.filed)
         period_map={args.prior:args.fiscal_metadata["prior"],args.current:args.fiscal_metadata["target"]}
         if any(m["status"]!="verified" for m in period_map.values()):
-            raise ValueError("Signal screening requires verified fiscal year labels")
+            raise ValueError("; ".join(["Signal screening requires verified fiscal year labels",*(m["issue"] for m in period_map.values() if m.get("issue"))]))
         selected_facts=[]
         exclusions=[]
         for fact in imported.facts:
@@ -826,12 +936,15 @@ def company_validation(ctx):
         extra_facts, approved_issues=approved_missing_facts(legacy_mappings,selected_facts,facts_data,args.ticker,
             args.cik,args.accession,args.filed,period_map,company["filing"]["source_url"])
         selected_facts.extend(extra_facts)
+        imported_revenue=[fact for fact in selected_facts if fact.name=="revenue"]
         fallback_revenue=verified_revenue_fallback(company,selected_facts,period_map,listings["0"]["title"])
         selected_facts.extend(fallback_revenue)
         selected_facts, original_mismatches, discovered=process_concept_candidates(
             html,args.cik,selected_facts,structured,
             company["filing"]["source_url"],facts_data,legacy_mappings)
         recovered_revenue={(fact.name,fact.period_end) for fact in selected_facts if fallback_revenue and fact.name=="revenue"}
+        selected_facts,original_mismatches=statement_revenue(  # BC-95
+            html,args.cik,company,imported_revenue,selected_facts,original_mismatches,period_map,listings["0"]["title"],structured,mappings)
         label_candidates,label_issues=discover_labels(
             html,company,[key for key in missing_keys if key not in recovered_revenue],structured)
         selected_facts.extend(approved_labels(label_candidates,mappings,company,period_map,label_issues))
@@ -903,6 +1016,8 @@ def company_index(ctx):
     info=ctx.info
     source_html=(out/f"{args.ticker}.html").read_text(encoding="utf-8-sig")
     company["financial_scope_definitions"]=filing_scope_definitions(source_html)
+    if measure_check.switched_on():
+        company["measure_scope"]=measure_check.filing_scope(source_html)
     dump(out/"structured.json",company)
     docs=paragraphs(source_html,company["filing"])
     bank=json.loads(QUESTION_BANK.read_text(encoding="utf8"))["questions"]

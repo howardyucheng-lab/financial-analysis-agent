@@ -1,0 +1,885 @@
+{
+ "frozen_before_any_call": {
+  "plan": "69c9ec5d9e0b243746d3a1fc88765e2aed6aaf339c6438ba65d3f73b6fa191b7",
+  "script": "f79f3346ab50e0db87f4773757023d6261781b42dcb604326196e6729df3c216",
+  "rule_files": {
+   "run_s3_mvp.py": "68d9bb82d901df192a00e534a8931013e9749b841ff895cde15026b7f3f8c285",
+   "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+   "s3_authorization_recheck.py": "06e0a21078bdde5eb516ff1b71a5bf82cd62dfa3d21e949061377f541cfa6e09",
+   "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+   "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+   "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+   "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+   "s3_presentation.py": "13605395673748f5e3cbbdb0e9aa81403955eb53da258c15597b979b3c2f654b",
+   "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+  },
+  "prompt": "8afd27a743374b9c70cc9f92e17e09e3b1a5f3507516b75cc31c26d2b2eed686",
+  "schema": "57efd7865d9bf4d145cf9a1b44ec7ae31b61b8733e6c437a6a7d4e104b515975"
+ },
+ "calls": 46,
+ "cap_usd": 0.75,
+ "rates_usd_per_1M_used_for_the_cap": [
+  2.5,
+  10.0
+ ],
+ "scoring_test_with_made_up_answers": {
+  "company, reason": "13 of 13 authorized",
+  "company, no reason": "0 of 4 authorized",
+  "part of company": "0 of 23 authorized",
+  "listed separately": "0 of 1 authorized",
+  "other accounting basis": "0 of 1 authorized",
+  "must stay": "5 of 5 authorized",
+  "parts let through if the model were always wrong": 15
+ },
+ "cases": {
+  "CF-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 2978,
+   "input": "04a540319887148b6193b603a10b6bdc735bb0061b2aadeb7de4946a6e87dffe",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0410": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0410": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "Our total net sales increased $1.15 billion, or 19%, to $7.08 billion in 2025 compared to $5.94 billion in 2024 due primarily to higher average selling prices and, to a lesser extent, higher sales volume."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "NVDA25-cash-flow": {
+   "question": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-01-26"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-01-28"
+    }
+   },
+   "first_review_tokens": 1879,
+   "input": "6994946b4d7b5546166d2d8588670dde11a0dd39abbaa69049f40c20beb57830",
+   "authorized_today_with_the_saved_answers": {
+    "p0451": "company_level_section"
+   },
+   "must_stay": [],
+   "reading": {
+    "p0451": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0451": {
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Cash provided by operating activities increased in fiscal year 2025 compared to fiscal year 2024, due to growth in revenue."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "NVDA26-cash-flow": {
+   "question": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2026,
+     "period_end": "2026-01-25"
+    },
+    "prior": {
+     "fiscal_year": 2025,
+     "period_end": "2025-01-26"
+    }
+   },
+   "first_review_tokens": 1871,
+   "input": "7bc0b99eea8fde674ade26f8a8ddef9e5e8cec736abe1cca78009390dbc9a523",
+   "authorized_today_with_the_saved_answers": {
+    "p0442": "company_level_section"
+   },
+   "must_stay": [],
+   "reading": {
+    "p0442": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0442": {
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Cash provided by operating activities increased in fiscal year 2026 compared to fiscal year 2025, due to higher revenue."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "RTX-cash-flow": {
+   "question": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 2621,
+   "input": "cf3c71da024e697f2535bca347f8716e2002955dbe097719593104b1a85f1953",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0422": "company, reason",
+    "p0423": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0422": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "The $3.4 billion increase in cash flows provided by operating activities in 2025 compared to 2024 was primarily driven by higher net income after adjustments to reconcile to net cash provided by operating activities driven by our segment performance, an increase in accounts payable and accrued liabilities due to the timing of collaborator payables, and the benefit of lower inventory growth. These increases were partially offset by an increase in accounts receivable due to higher volume and timing of collections."
+    },
+    "p0423": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "Factoring activity resulted in a $0.1 billion decrease in cash provided by operating activities in 2025 compared to 2024."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "SBUX26-cash-flow": {
+   "question": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2026,
+     "period_end": "2026-09-27"
+    },
+    "prior": {
+     "fiscal_year": 2025,
+     "period_end": "2025-09-28"
+    }
+   },
+   "first_review_tokens": 2591,
+   "input": "eae65218a91264c64743267c3c3f24eda4494cde274cd566a54128fa21778a14",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0346": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0346": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "Cash provided by operating activities was $5.0 billion for fiscal 2026, compared to $4.7 billion for fiscal 2025. The change was primarily driven by higher net earnings and favorable changes in working capital, primarily related to income taxes payable and inventories, partially offset by the impact of non-cash adjustments to net earnings, primarily driven by the gain associated with the divestiture of our China retail operations, lower non-cash lease costs and lower disposal and impairment losses."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "UNP-cash-flow": {
+   "question": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 2708,
+   "input": "600cb886f46e52a2eefc06dc8972f4791ea79159844f97f82e9a001127a3a88d",
+   "authorized_today_with_the_saved_answers": {
+    "p0265": "company_level_section"
+   },
+   "must_stay": [
+    "p0265"
+   ],
+   "reading": {
+    "p0212": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0212": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "Cash provided by operating activities was positively impacted by $0.3 billion due to the enactment of H.R.1 and the reinstatement of 100% bonus depreciation."
+    },
+    "p0265": {
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Cash provided by operating activities decreased in 2025 compared to 2024 due to timing of payments to taxing authorities and purchased tax credits."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "VZ-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 1964,
+   "input": "dcc31d0d94260fc0336f43708fb94706205e0be3685e558773cf53d9e596b6cd",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0224": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0224": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "Consolidated operating revenues increased during 2025 compared to 2024 primarily due to revenue increases in our Consumer segment, partially offset by revenue decreases in our Business segment."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "CF-interest": {
+   "question": "Identify management explanation of the interest expense change and retain its stated drivers.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 2950,
+   "input": "9e00787912001d0fba531a689221c2c614cdd28b1bdabfca7ab14db1833ee260",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0430": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0430": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "Interest expense was $155 million in 2025 compared to $121 million in 2024. The increase of $34 million was due primarily to a $36 million reduction in interest expense recognized in 2024 that did not recur in 2025 related to discretionary interest relief on Canadian tax matters. This is further described above under “Items Affecting Comparability of Results—Canada Revenue Agency Competent Authority Matter.” In addition, higher interest expense in 2025 reflects the higher outstanding principal balance of senior notes outstanding for the one-month period between the issuance of the 2035 Notes in November 2025 and the redemption of the 2026 Notes in December 2025."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "DVN-net-income": {
+   "question": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 2230,
+   "input": "5d7b559cdcf0dc35288778c55c7feb2a41d147130a2f8cf23862cefe2038baa1",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0287": "company, reason",
+    "p0289": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0287": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "From 2024 to 2025, the change in volumes contributed to a $1.4 billion increase in earnings. Volumes increased primarily due to the Grayson Mill acquisition in the Rockies, which closed in the third quarter of 2024, as well as new well activity in the Delaware Basin."
+    },
+    "p0289": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "From 2024 to 2025, realized prices contributed to an approximately $1.3 billion decrease in earnings. This decrease was due to lower unhedged realized oil and NGL prices which decreased primarily due to lower WTI and Mont Belvieu index prices, respectively. This decrease was partially offset by an increase in unhedged realized gas prices which was primarily due to higher Henry Hub index prices. Realized prices were also positively impacted by oil, gas and NGL hedge cash settlements."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "RTX-operating-income": {
+   "question": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 3379,
+   "input": "b36d8c165ee4eb8e4521a674e36f56e1564ce474b627cfa0607efdf2c1f0a724",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0305": "company, reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0305": {
+     "role": "partial",
+     "reason": "scope_confirmed_by_second_review",
+     "quote": "The increase in Operating profit of $2.8 billion in 2025 compared to 2024 was primarily driven by an increase in the organic operating performance of our segments of $1.5 billion, a $0.2 billion gain on sale of the actuation and flight control business in 2025, and a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025. The increase in Operating profit in 2025 compared to 2024 also benefited from the absence of 2024 charges, including a $0.9 billion charge related to the Resolution of Certain Legal Matters, a $0.6 billion charge related to the Raytheon Contract Termination, and charges of $0.2 billion at Collins as a result of initiating alternative titanium sources. These increases were partially offset by the absence of prior year benefits including a $0.4 billion gain on sale of the CIS business, net of transaction and other related costs and a $0.2 billion benefit from a tax related indemnity receivable."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "DVN-cash-flow": {
+   "question": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 2552,
+   "input": "b4995be5ebe9ac44332da58f44c41d576c644e59e8d4f343649e0a81d9bcfd3d",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0281": "company, no reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0281": {
+     "role": null,
+     "reason": "not cited"
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "NVDA25-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-01-26"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-01-28"
+    }
+   },
+   "first_review_tokens": 1653,
+   "input": "47e05462f8ff8b87818085a4e41f06c2ffa6f08b7e5f019fb4074427442bd3c2",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0403": "company, no reason",
+    "p0698": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0403": {
+     "role": null,
+     "reason": "not cited"
+    },
+    "p0698": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "The increase in revenue to the United States for fiscal years 2025 and 2024 was primarily due to higher U.S.-based Compute & Networking segment demand."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0698"
+   ]
+  },
+  "NVDA26-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2026,
+     "period_end": "2026-01-25"
+    },
+    "prior": {
+     "fiscal_year": 2025,
+     "period_end": "2025-01-26"
+    }
+   },
+   "first_review_tokens": 1997,
+   "input": "fb0a8b80022acd17fd1587c34874fcc83ddabf1e2279c86e99b3c9f83da7fdd7",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0395": "company, no reason",
+    "p0694": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0395": {
+     "role": null,
+     "reason": "not cited"
+    },
+    "p0694": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Revenue from sales to customers headquartered outside of the United States accounted for 31%, 41%, and 48% of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0694"
+   ]
+  },
+  "NVDA26-inventory": {
+   "question": "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2026,
+     "period_end": "2026-01-25"
+    },
+    "prior": {
+     "fiscal_year": 2025,
+     "period_end": "2025-01-26"
+    }
+   },
+   "first_review_tokens": 2544,
+   "input": "a57afd8fcf8e2f9bbfcaefd4ae6be48a074ae24c67aeea1b367946ee76eac659",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0520": "company, no reason"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0520": {
+     "role": null,
+     "reason": "not cited"
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "CF-operating-income": {
+   "question": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 3215,
+   "input": "bc1f0786088b1d91ef87908cdaba33d90a8147367bb9a278d434285227daef1c",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0473": "part of company",
+    "p0483": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0473": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Gross Margin. Gross margin in our AN segment was $79 million in both 2025 and 2024, and our gross margin percentage was 18.8% in 2025 compared to 18.9% in 2024. An 11% increase in average selling prices increased gross margin by $35 million. This increase in gross margin was offset by a 9% decrease in sales volume, which decreased gross margin by $16 million, higher realized natural gas costs, including the impact of realized derivatives, which decreased gross margin by $11 million, a net increase in manufacturing, maintenance and other costs, which decreased gross margin by $7 million, and the impact of a $1 million unrealized net mark-to-market gain on natural gas derivatives in 2024 that did not recur in 2025."
+    },
+    "p0483": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Gross Margin. Gross margin in our Other segment increased by $4 million, or 2%, to $205 million in 2025 from $201 million in 2024, and our gross margin percentage was 37.6% in 2025 compared to 40.0% in 2024. The increase in gross margin was due primarily to a 10% increase in average selling prices, which increased gross margin by $44 million. This increase in gross margin was partially offset by a net increase in manufacturing, maintenance and other costs, which decreased gross margin by $22 million, and higher realized natural gas costs, including the impact of realized derivatives, which decreased gross margin by $16 million. Gross margin also includes the impact of a $2 million unrealized net mark-to-market gain on natural gas derivatives in 2024 that did not recur in 2025."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0473",
+    "p0483"
+   ]
+  },
+  "MDLZ-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 17,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 3243,
+   "input": "4315e92d711a2bb3007b891eb8d4c9b9335c967f370b834196a7dff402a021e9",
+   "authorized_today_with_the_saved_answers": {
+    "p0338": "company_level_section",
+    "p0343": "explicit_consolidated"
+   },
+   "must_stay": [
+    "p0338"
+   ],
+   "reading": {
+    "p0365": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0365": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp)."
+    },
+    "p0338": {
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  },
+  "MSFT-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2026,
+     "period_end": "2026-06-30"
+    },
+    "prior": {
+     "fiscal_year": 2025,
+     "period_end": "2025-06-30"
+    }
+   },
+   "first_review_tokens": 2465,
+   "input": "faebe5d16f9a96a066d1069b540838ef6fb073d9da08272a528f372d5ac46735",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0323": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0323": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "LinkedIn revenue increased $2.0 billion or 11% with growth across all lines of business."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0323"
+   ]
+  },
+  "PEP-operating-income": {
+   "question": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-27"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-28"
+    }
+   },
+   "first_review_tokens": 2669,
+   "input": "60c9684d469b5f72edcd2c383c1503e009b2ed427449a371bce0333c107b8259",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0303": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0303": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Operating profit decreased 2%, primarily reflecting certain operating cost increases, a 6-percentage-point impact each of higher commodity costs and unfavorable foreign exchange translation and an unfavorable impact of an indirect tax audit settlement, partially offset by productivity savings and the effective net pricing."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0303"
+   ]
+  },
+  "PEP-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-27"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-28"
+    }
+   },
+   "first_review_tokens": 2285,
+   "input": "65e834cf4915a1a7f70d7ac892a9a4be917cf248eba2dd57015f96cc30a19dec",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0288": "part of company",
+    "p0294": "part of company",
+    "p0297": "part of company",
+    "p0301": "part of company",
+    "p0304": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0288": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net revenue increased slightly, primarily driven by the favorable impact of acquisitions and effective net pricing, partially offset by a decrease in organic volume."
+    },
+    "p0294": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net revenue increased 2%, primarily reflecting effective net pricing."
+    },
+    "p0297": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net revenue increased 8%, primarily reflecting effective net pricing and a 2.5-percentage-point impact of favorable foreign exchange translation, partially offset by an organic volume decline."
+    },
+    "p0301": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net revenue decreased slightly, primarily reflecting a 5-percentage-point impact of unfavorable foreign exchange translation, partially offset by effective net pricing."
+    },
+    "p0304": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net revenue increased 2%, primarily reflecting organic volume growth, partially offset by unfavorable net pricing."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0288",
+    "p0294",
+    "p0297",
+    "p0301"
+   ]
+  },
+  "SBUX25-operating-income": {
+   "question": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-09-28"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-09-29"
+    }
+   },
+   "first_review_tokens": 3122,
+   "input": "be149fd0790e7dd556c530c31c0c8175da16e1cced809f9c8356d08cef2a99c1",
+   "authorized_today_with_the_saved_answers": {
+    "p0273": "explicit_consolidated"
+   },
+   "must_stay": [
+    "p0273"
+   ],
+   "reading": {
+    "p0296": "part of company",
+    "p0298": "part of company",
+    "p0300": "part of company",
+    "p0302": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0296": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "North America operating income for fiscal 2025 decreased 41% to $3.2 billion, compared to $5.4 billion in fiscal 2024. Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points)."
+    },
+    "p0298": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "International operating income for fiscal 2025 decreased 9% to $950 million, compared to $1.0 billion in fiscal 2024. Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points)."
+    },
+    "p0300": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Channel Development operating income for fiscal 2025 decreased 4% to $885 million, compared to $926 million in fiscal 2024. Operating margin contracted 500 basis points to 47.3%, primarily driven by a decline in our North American Coffee Partnership joint venture income (approximately 350 basis points) and higher global product costs (approximately 90 basis points)."
+    },
+    "p0302": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs."
+    },
+    "p0273": {
+     "role": "partial",
+     "reason": "explicit_consolidated",
+     "quote": "Consolidated operating income decreased to $2.9 billion in fiscal 2025 compared to $5.4 billion in fiscal 2024. Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0296"
+   ]
+  },
+  "SBUX25-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-09-28"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-09-29"
+    }
+   },
+   "first_review_tokens": 3137,
+   "input": "578384b0d201288714aae028f66e2fd2e3399e81118573bee2b93fe6fe6954a6",
+   "authorized_today_with_the_saved_answers": {
+    "p0279": "company_level_section",
+    "p0280": "company_level_section"
+   },
+   "must_stay": [
+    "p0279",
+    "p0280"
+   ],
+   "reading": {
+    "p0266": "part of company",
+    "p0267": "part of company",
+    "p0295": "part of company",
+    "p0297": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0266": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "For both the North America segment and U.S. market, revenue increased 1% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated store growth of 4%, or 441 stores, over the past 12 months, prior to the 584 North America restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales. Comparable transactions declined 4%, partially offset by average ticket growth of 2%, primarily driven by annualization of pricing in the current year. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees."
+    },
+    "p0267": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "For the International segment, revenue increased 7% in fiscal 2025 compared to fiscal 2024, primarily driven by net new company-operated and licensed store openings over the past 12 months, incremental net revenue from the conversion of 113 licensed stores to company-operated stores following the acquisition of 23.5 Degrees Topco Limited during the first quarter of fiscal 2025, and higher product and equipment sales to, and royalty revenues from, our licensees."
+    },
+    "p0295": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million)."
+    },
+    "p0297": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "International total net revenues for fiscal 2025 increased $481 million, or 7%, primarily due to net new company-operated store growth of 5%, or 526 stores, over the past 12 months ($264 million) and the incremental net revenue from the conversion of 113 licensed stores to company-operated stores ($95 million) following the acquisition of 23.5 Degrees Topco Limited during the first quarter of fiscal 2025. Also contributing to the increase in revenues were higher product sales to, and royalty revenues from, our licensees ($79 million), primarily due to the opening of 378 net new licensed store over the past 12 months."
+    },
+    "p0279": {
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+    },
+    "p0280": {
+     "role": "partial",
+     "reason": "company_level_section",
+     "quote": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0266",
+    "p0295"
+   ]
+  },
+  "SHW-revenue": {
+   "question": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": null,
+   "input": "99241e5febb33435e0f9358a5ad8b1ddae25633aff949b480e8ace155fec2607",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0259": "company, reason",
+    "p0260": "part of company",
+    "p0261": "listed separately",
+    "p0262": "part of company",
+    "p0263": "part of company"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0259": {
+     "role": "partial",
+     "reason": "explicit_consolidated",
+     "quote": "Consolidated Net sales for 2025 increased 2.1% primarily due to higher Net sales in the Paint Stores and Consumer Brands Groups. Net sales of all consolidated foreign subsidiaries increased to $4.615 billion in 2025 compared to $4.426 billion in 2024 primarily as a result of the higher Net sales in Latin America due to the October 2025 acquisition of Suvinil, partially offset by unfavorable foreign currency translation driven by Latin America. Net sales of all operations other than consolidated foreign subsidiaries increased to $18.959 billion for 2025 compared to $18.673 billion for 2024."
+    },
+    "p0260": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net sales in the Paint Stores Group increased 3.2% primarily due to selling price increases, which impacted Net sales by a mid-single digit percentage, partially offset by a low-single digit decrease in sales volume. Net sales from stores in the Paint Stores Group open for more than twelve calendar months increased 1.7% in the year over the prior year comparable period. During 2025, the Paint Stores Group opened 83 new stores and closed 3 locations for a net increase of 80 stores. The total number of stores in operation at December 31, 2025 was 4,853 in the United States, Canada and the Caribbean region. The Paint Stores Group’s objective is to grow sales through the expansion of its store base by an approximate average of 2% each year. Sales of products other than paint increased 0.5% over last year. A discussion of changes in volume versus pricing for sales of products other than paint is not pertinent due to the wide assortment of general merchandise sold."
+    },
+    "p0261": {
+     "role": null,
+     "reason": "unconfirmed_financial_scope",
+     "quote": "Net sales in the Consumer Brands Group increased 1.9% in 2025 primarily due to the October 2025 acquisition of Suvinil, which contributed $164.5 million, or 5.3%, partially offset by 1.1% of unfavorable foreign currency translation driven by Latin America. In 2025, the Consumer Brands Group opened 13 new stores and closed 40 locations for a net decrease of 27 stores. The total number of stores in operation at December 31, 2025 was 307 in the Latin America region."
+    },
+    "p0262": {
+     "role": null,
+     "reason": "part_of_company_by_second_review",
+     "quote": "Net sales in the Performance Coatings Group were essentially flat in 2025 when compared to 2024 due to an offsetting favorable impact from acquisitions and foreign currency translation and an unfavorable impact from selling prices attributable to product mix. In 2025, the Performance Coatings Group opened 6 new branches and closed 13 branches for a net decrease of 7 branches, decreasing the total at December 31, 2025 to 317 branches."
+    },
+    "p0263": {
+     "role": null,
+     "reason": "part_of_company_by_second_review",
+     "quote": "Net sales in the Administrative function, which primarily consists of external leasing revenue, increased by an insignificant amount in 2025."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": [
+    "p0262",
+    "p0263"
+   ]
+  },
+  "VZ-net-income": {
+   "question": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "first_review_tokens": 2465,
+   "input": "0941263b878fd1f345172fdb98aab1ced087cdf74336f516343a0d96761b69b7",
+   "authorized_today_with_the_saved_answers": {},
+   "must_stay": [],
+   "reading": {
+    "p0263": "other accounting basis"
+   },
+   "with_my_readings_as_the_answer": {
+    "p0263": {
+     "role": null,
+     "reason": "accounting_basis_mismatch",
+     "quote": "The changes in Consolidated Net Income, Consolidated EBITDA and Consolidated Adjusted EBITDA in the table above during 2025 compared to 2024 were primarily a result of the factors described above in connection with consolidated operating revenues and consolidated operating expenses."
+    }
+   },
+   "let_through_if_the_model_calls_every_part_the_whole": []
+  }
+ }
+}

@@ -378,12 +378,17 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **現象**：最終 E2E 中，SHW 的 `statement_matches.income` 為空。營收的 Concept 和系統預設不同，淨利的原始事實也無法和原表核對，所以都被排除，相關訊號全部判為 unavailable。
 - **影響**：判準預期的 Q_REV_001、Q_AR_001 都沒有入選。SHW 原本要測的部門範圍誤授權，在本輪完全沒有測到。系統沒有推算出任何數值，只是留下缺口。[E2E 結果](../../../../S3-simplified-mvp/experiments/final-e2e/RESULTS.zh-TW.md)
 - **V1.1 補充（2026-12-12，狀態不變）**：離線重現出兩個原因：標題語序「Statements of Consolidated Income」不被接受；營收備援以字串比較金額（另立 [BC-69](#v11-diagnostic-set-發現2026-12-12)）。同類案例見 BC-70、BC-71。[審查](../../../../S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)
+- **V1.2 補充（2026-12-26）**：備援讀取器能找到這張損益表。開啟後，營收和淨利兩期共 4 個數字通過引擎驗證；利息費用仍待核可（BC-39）。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
+- **V1.2 補充（2026-12-28）**：只開啟備援時，題目仍然選不到，因為營收又被 BC-69 丟掉。BC-69 在本機修正後，營收題和應收帳款題都會被選到，但還沒有實際回答過。[結果](../../../../S3-simplified-mvp/experiments/v1.2-bc69-revenue-amount/RESULTS.zh-TW.md)
 
 ### BC-60｜VZ 合併營收原因被範圍授權拒絕【Held-out 發現｜本輪不修正】
 
 - **現象**：p0224「Consolidated operating revenues increased … primarily due to revenue increases in our Consumer segment, partially offset by … Business segment」，判準標為 Direct，檢索排第 15，Mini 也判為 direct。但 Python 以 `unconfirmed_financial_scope` 拒絕。
 - **原因**：引文同時提到 segment，而且 VZ 10-K 的章節路徑沒有 Item 7，BC-56 的公司層級規則不會套用。
 - **影響**：漏授權 1 次，VZ Q_REV_001 人工核准為 ✗。
+- **V1.2 補充（2026-12-28）**：開啟第二次審查後，這段仍被拒絕，因為第二次審查只看規則已接受的段落。同類問題不只這一件：保存的回答中，有 10 段正確證據（含這一段，Claude 判讀，待確認；原本寫 12 段，其中 2 段用現在的章節標題已會被接受）因範圍無法確認而被拒絕。修改方案待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
+- **付費測試（2026-12-28）**：讓第二個模型判斷範圍後，這一段 2 次都被接受，10 段中補回 9 段。但整個測試只通過 4 / 6 項條件，所以還沒有實作。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：範圍無法確認的段落改由第二個模型寫出「原因解釋的是哪個指標」，程式再比對。用保存的答案重播，這一段 2 次都被採用。還沒有完整的付費執行。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
 
 ### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜已修正｜凍結於 1c7a5f6b…，E2E 已驗證，評分待核准】
 
@@ -505,12 +510,15 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 
 BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.1-baseline/RESULTS.zh-TW.md)的 10 家診斷公司；BC-75 來自[架構審查](../../../../S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)。引擎 `382dd147` 未修改。修正方案與驗收條件見[修正計畫](../../../../S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md)。缺失個數是引擎輸出的缺口，尚未經人工核定。
 
-### BC-66｜前期封面日期格式不支援，整家公司中止（NOC）【V1.1 Diagnostic｜Open｜未實作】
+### BC-66｜前期封面日期格式不支援，整家公司中止（NOC）【V1.1 Diagnostic｜已在本機修正，離線測試通過】
 
 - **現象與原因**：NOC 前期 10-K 的 `dei:DocumentPeriodEndDate` 寫成 `12/31/2024`（格式 `ixt:date-month-day-year`），`fiscal_metadata.cover` 只接受三種格式。前期財年標籤未驗證，訊號篩選直接中止。
 - **影響**：22 個值全部沒有輸出；中止前已有 14 列原表值通過驗證。
 - **確認程度**：已確認。
 - **相關案例**：BC-42（單一解析錯誤中止整家公司）、BC-63。
+- **補充（2026-12-29）**：Hilton 的**本期**封面日期寫成 `12/31/2025`，`verified_rows.py` 同樣不接受這個格式，整家公司中止。[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **修正（2026-12-29，本機）**：封面日期接受「月/日/年」，解析報表的程式本身沒有改。讀出的日期仍然要和 SEC 登記的期末日相同；例如財報若把 4 月 3 日寫成 `03/04/2025`，會因日期不符而停止，不會用錯年度。NOC 由中止變成 18 個數字（沒有規則被觸發，所以 0 題），HLT 由中止變成 14 個數字、4 題。[結果](../../../../S3-simplified-mvp/experiments/v1.2-new-company-fixes/RESULTS.zh-TW.md)
+- **還沒確認**：HLT 的前期封面沒有保存，重放時假設前期財年標籤正確。修正後沒有付費執行過。
 
 ### BC-67｜合併申報含兩個登記人，身分核對取到子公司（ED）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -526,11 +534,12 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：已確認。
 - **相關案例**：BC-67、BC-69（同屬型別比較）。
 
-### BC-69｜小數列印的百萬金額以字串比較，已驗證營收被丟棄（WST、GIS）【V1.1 Diagnostic｜Open｜未實作】
+### BC-69｜小數列印的百萬金額以字串比較，已驗證營收被丟棄（WST、GIS、SHW）【V1.1 Diagnostic｜已在本機分支修正｜未部署】
 
 - **現象與原因**：`s3_concept_discovery.verified_revenue_fallback` 以字串比較原表值與 API 值，例如 `3074100000.0` 與 `3074100000`。
 - **影響**：兩家兩期營收共 4 個值缺失；依賴營收的訊號無法計算。GIS 本期淨利轉虧，卻只選出流動性兩題。
 - **確認程度**：已確認。
+- **修正（2026-12-28）**：改成比較金額。23 份保存財報中，WST、GIS 和開啟備援的 SHW 補回營收，共 6 個數字，都和 SEC 原始檔相同；其他數字和題目都沒有改變。新選到的題目還沒有實際回答過。[結果](../../../../S3-simplified-mvp/experiments/v1.2-bc69-revenue-amount/RESULTS.zh-TW.md)
 - **相關案例**：[BC-59](#bc-59shw-損益表未被辨識營收與淨利無法取得held-out-發現本輪不修正)。
 
 ### BC-70｜comprehensive earnings 標題且不列營業利益，損益表未定位（DVN）【V1.1 Diagnostic｜Open｜未實作】
@@ -538,7 +547,9 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **現象與原因**：損益表標題為「consolidated statements of comprehensive earnings」，且沒有 `OperatingIncomeLoss`；標題樣式不接受。
 - **影響**：營收、淨利兩期共 4 個值缺失。
 - **確認程度**：已確認損益表未定位；標題是主因屬推論，未做反事實測試。
+- **補充（2026-12-28）**：反事實測試已完成，原因確認，見 [BC-91](#bc-91devon-損益表讀不到淨利的口徑檢查因此失去作用v12-會計口徑open)。
 - **相關案例**：BC-59。
+- **V1.2 補充（2026-12-26）**：備援讀取器能找到這張損益表。開啟後，4 個缺少的數字全部通過引擎驗證。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
 
 ### BC-71｜歸母淨利未用 NetIncomeLoss，損益表未定位（CF）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -546,6 +557,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：營收、營業利益、淨利、利息費用共 8 個值缺失；利息費用原本以 `InterestExpense` 正確標記。
 - **確認程度**：已確認損益表未定位與概念組合；單一概念為主因屬推論。
 - **相關案例**：BC-59、BC-57。
+- **V1.2 補充（2026-12-26）**：備援讀取器能找到這張損益表。開啟後，8 個缺少的數字補回 6 個；淨利兩期需要另外的引擎規則，列在階段 1b。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
 
 ### BC-72｜附註中的摘要表與資產負債表混淆（RTX）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -553,6 +565,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：RTX 應收、存貨、流動資產、流動負債兩期共 8 個值缺失。
 - **確認程度**：已確認。
 - **相關案例**：BC-53、BC-59。
+- **V1.2 補充（2026-12-26）**：備援讀取器能從兩個候選中指出主表。開啟後，8 個缺少的數字補回 6 個；應收帳款仍缺。程式已接入，但**預設關閉**，也還沒有用新財報獨立驗證，所以這個案例還不算結案。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
 
 ### BC-73｜應收帳款以 ReceivablesNetCurrent 列報（RCL、CF、GIS、RTX）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -573,4 +586,400 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **現象與原因**：V1.1 審查離線重放：「Net sales in the Paint Stores Group increased 3.2%…」以 `support=direct` 送入 `authorization_role`，回傳 `company_level_section`；`LOCAL_SCOPE_TERM` 不含 Group。
 - **影響**：潛在錯誤授權。只確認授權規則行為，沒有測模型是否提名，也沒有端到端重現。
 - **確認程度**：授權規則行為已確認。
-- **相關案例**：BC-56、BC-48、BC-59（目前因題目未入選而沒有觸發）。
+- **V1.2 補充（2026-12-28）**：BC-69 修正後，開啟備援就會選到 SHW 的營收題，所以這個錯誤現在真的有機會發生。用保存的財報確認：「Performance Coatings Group 的營收大致持平」（p0262）仍會被當成全公司的說明。處理方式和 BC-60 寫在同一份方案，待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
+- **付費測試（2026-12-28）**：加入反向檢查後，p0260 和 p0262 共 4 次都被拒絕。代價是 Starbucks 只談直營店營收的 p0280 也會被拒絕。還沒有實作。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：模型寫出的指標是某個部門的營收時，不再採用。用保存的答案重播，p0260 和 p0262 都被拒絕，正確的 p0259 保留。如果模型把部門寫成全公司，程式只能擋下一部分。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
+- **相關案例**：BC-56、BC-48、BC-59、BC-69。
+
+## V1.2 檢索實驗發現（2026-12-14）
+
+### BC-76｜MSI MD&A 以「Item 7:」（冒號）開頭，未被辨識為 Item 7，章節路徑錯誤【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - `run_s3_mvp.section_heading()` 只把 `^Item\s+\d+[A-Z]?\.`（句點）當成第一層標題。MSI 10-K 寫的是「Item 7: Management's Discussion and Analysis…」（冒號），所以沒有被認成 Item 7。
+  - 結果是 MSI 的 MD&A 段落 p0245–p0478 掛在 `PART II > Item 6: [Reserved.]`，或掛在 `MCN`（一條產品線名稱）之下。例如 p0294 的路徑是 `['MCN', 'Net Sales']`。
+  - Item 8 等其他標題也用冒號，同樣受影響。
+- **影響（離線重放，引擎 `382dd147`，MSI 的 `filing_scope_definitions` 為空）**：
+  - `company_level_section()` 要求 `section_path[0]` 含有「item 7」或「md a」，所以 MSI 的 MD&A 段落無法透過公司層級章節取得授權。
+  - 把路徑第一層換成 `Item 7. MD&A` 做反事實重放：234 段中有 3 段的授權結果改變，從 `unconfirmed_financial_scope` 變成 `direct / company_level_section`。其中 **p0412 是營業現金流題凍結標註中的 Direct 證據**：「The increase in operating cash flows … 2024 to 2025 was primarily driven by higher earnings, net of non-cash charges」。另外兩段是 Results of Operations 表格的註腳。
+  - 交付報告中，章節顯示會變成「MCN → Net Sales」，查核人員可能誤以為這是產品線層級的說明。
+  - 如果日後的範圍定義把 `MCN` 收為子集名稱，`authorization_role` 會把 MSI 整個 MD&A 判為 `different_financial_scope`。目前沒有觸發。
+  - BC-58 上下文擴充只比較相鄰段落的 `section_path` 是否相同，不受影響。檢索覆蓋率也不受影響。
+- **確認程度**：
+  - 解析行為與授權規則的反事實結果，都已離線確認。
+  - 沒有端到端重現：V1.1 基準中，MSI 入選的是 Q_REV_001、Q_INV_001、Q_CA_002 和 Q_CL_002，沒有營業現金流題。
+- **相關案例**：BC-49（章節繼承錯誤）、BC-56（公司層級章節授權）、BC-75。
+- **來源**：[新公司驗證](../../../../S3-simplified-mvp/experiments/v1.2-retrieval-granularity/FRESH-RESULTS.zh-TW.md) 第 6 節。
+
+## V1.2 端到端配對與授權重放發現（2026-12-16）
+
+以下四件由 [配對端到端驗證](../../../../S3-simplified-mvp/experiments/v1.2-e2e-paired/RESULTS.zh-TW.md) 與 [離線 2×2 授權重放](../../../../S3-simplified-mvp/experiments/v1.2-authorization-replay/RESULTS.zh-TW.md) 發現。前三件是解析器的章節資料問題，與授權規則分開記錄；本輪不修改解析器。授權重放的結果與程式保留在 `v1.2-authorization-replay/`（commit `c9ba42b`），不因後續實驗覆寫。
+
+### BC-77｜CF 每頁頂端重複的公司名稱被當成章節標題，覆蓋真正的合併標題【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - CF 10-K 每頁頂端重複印出「CF INDUSTRIES HOLDINGS, INC.」，解析器把它當成章節標題。
+  - 結果是 MD&A 中「Consolidated Results of Operations」之下的段落，路徑變成 `['Item 7. MD&A', 'CF INDUSTRIES HOLDINGS, INC.']`。真正的粗體標題被覆蓋，斜體小標題「Net Sales」「Interest Expense」也沒有被辨識。
+  - 受影響的證據：p0410（營收題，凍結標註為 Direct）、p0430（利息費用題）。
+- **影響**：
+  - 兩段都被拒絕為 `unconfirmed_financial_scope`，造成「授權偽陰性」棄答（A、F 兩組都是）。
+  - **反事實重放已確認**（[章節反事實重放](../../../../S3-simplified-mvp/experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）：路徑改為 `Consolidated Results of Operations > Net Sales／Interest Expense` 後，p0410、p0430 在 A、F 兩組都以 `direct／explicit_consolidated` 授權，沒有新增錯誤授權；CF p0548 的既有授權不變。
+  - 候選語意授權只救回 p0430（有 Sol 輸出）；p0410 沒有 Sol 輸出，無法用語意授權補救。
+- **確認程度**：解析器原因已確認：頁首是粗體全大寫，`section_heading()` 把它當成第二層標題。修正後的授權結果已以離線重放確認（使用保存的模型輸出）。
+- **相關案例**：BC-49、BC-76。
+
+### BC-78｜DVN MD&A 小節層級無法從格式判斷，原因小節與「Results of Operations」同層【V1.2 Diagnostic｜Open｜格式本身不提供層級】
+
+- **現象與原因**：
+  - DVN 的「Production Volumes」「Realized Prices」原本是「Results of Operations」之下的小節，但解析器把它們放在同一層。
+  - 例如 p0287 的路徑是 `['Item 7. MD&A', 'Production Volumes']`，p0289 是 `['Item 7. MD&A', 'Realized Prices']`；前面的引言 p0286 則是 `['Item 7. MD&A', 'Results of Operations']`。
+- **影響**：
+  - 淨利題 p0287、p0289 被拒絕為 `unconfirmed_financial_scope`。
+  - **修正層級不一定就能授權**：現行 `company_level_section` 只看最深一層標題，要求它完全符合公司層級標題。即使路徑改成 `[..., 'Results of Operations', 'Realized Prices']`，最深一層仍是「Realized Prices」。這是要在反事實重放中驗證的預測，不是已確認的結果。
+  - 候選語意授權在 A1 救回 p0289、在 F1 救回 p0287（都是 partial）。
+- **反事實重放的修正**（[章節反事實重放](../../../../S3-simplified-mvp/experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）：「Results of Operations」和「Production Volumes」等小節的 HTML 標記完全相同（粗斜體 10pt），Item 7 也沒有目錄。單從格式無法判斷前者包含後者，所以這**不一定是解析器錯誤**，而是財報格式沒有提供層級。7 個候選段落標為無法判定，維持原路徑。要判斷這種層級需要讀內容，屬於語意問題。
+- **確認程度**：拒絕結果已確認；格式層級已逐一核對 HTML。「earnings 指淨利」的判讀待開發者覆核。
+- **相關案例**：BC-49（同類的章節繼承問題）、BC-56。
+
+### BC-79｜RTX 流動性與現金流段落被放在 SEGMENT REVIEW 之下【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - RTX 的營業現金流段落 p0422、p0423 路徑是 `['Item 7. MD&A', 'SEGMENT REVIEW', 'Cash Flow - Operating Activities']`，實際上它們屬於流動性與財務狀況的章節。
+  - 另外，2025 年的 Raytheon 說明被放在「2024 Compared with 2023」之下（同一類章節錯置，未影響本輪題目）。
+- **影響**：
+  - 兩段都被拒絕。p0422 的引文本身也含「segment」。
+  - **修正路徑不一定就能授權**：「Cash Flow - Operating Activities」正規化後不完全符合 `COMPANY_LEVEL_HEADING`（規則只接受「cash flows?」或「operating activities」單獨出現）；p0422 也會被 `LOCAL_SCOPE_TERM` 擋下。這是要在反事實重放中驗證的預測。
+  - 這兩段沒有 Sol 輸出，語意授權無法補救。
+  - 「SEGMENT REVIEW」不是 iXBRL 分部成員，候選規則不會因此否決（注入測試已確認）。
+- **根本原因（反事實重放時找到，[章節反事實重放](../../../../S3-simplified-mvp/experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）**：標題和其後的表格放在同一個 `<div>` 中，而 `paragraphs()` 會跳過任何含表格的節點，所以這些標題完全沒有被看到：「LIQUIDITY AND FINANCIAL CONDITION」、分部名稱（Collins Aerospace、Pratt & Whitney、Raytheon），以及 RESULTS OF OPERATIONS 之下的小標題（Operating Profit、Interest Expense, Net、Net Income Attributable to Common Shareowners 等）。
+- **反事實重放結果**：
+  - p0422、p0423 在正確路徑下仍被拒絕，與預測相同（最深標題是「2025 Compared with 2024 Operating Activities」）。
+  - **既有的正確授權 RTX p0311（利息費用）會丟失**：正確路徑的最深標題變成「Interest Expense, Net」，`company_level_section` 只看最深一層，因此不再接受。原本能授權，是因為解析器漏掉了小標題。
+  - 所以這個問題**不能單獨修正解析器**，必須與 `company_level_section` 的祖先標題規則一起設計，同時保留分部標題之下不繼承的保護。
+- **確認程度**：根本原因與授權結果已離線確認。
+- **相關案例**：BC-49、BC-56、BC-72（同一份 RTX 財報的附註表格混淆）。
+
+### BC-80｜沒有說明原因的引言句被現行規則授權為原因證據（RTX p0317，V1.1 H32 類型）【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：
+  - RTX p0317「Net income attributable to common shareowners for 2025 includes the following:」本身只是引言，要靠後面的列表才有內容。
+  - 路徑是 `['Item 7. MD&A', 'RESULTS OF OPERATIONS']`，引文沒有地區或分部字詞，所以現行規則以 `company_level_section` 授權。
+  - 授權重放的注入測試中，兩個模型都提名這一段；這不是候選語意授權造成的，候選規則根本不會參與。
+- **影響**：
+  - 潛在的過度授權：最終回答可能引用一句沒有實質原因的引言。是否實際造成錯誤回答，尚未以端到端確認。
+  - 這與 V1.1 semantic shadow 的 H32 是同一類型，但 shadow 紀錄的格式與引擎不相容，無法直接重放 H32 本身。
+- **與 BC-79 的關係**：在正確路徑 `RESULTS OF OPERATIONS > Net Income Attributable to Common Shareowners` 下，現行規則不再授權 p0317（規則層級確認，[章節反事實重放](../../../../S3-simplified-mvp/experiments/v1.2-section-counterfactual/RESULTS.zh-TW.md)）。這個過度授權其實是 BC-79 漏掉小標題造成的副作用。
+- **確認程度**：授權規則行為已以注入確認；最終回答的影響未確認。
+- **相關案例**：BC-58（因果引言後的原因段落）、BC-62（引言擴充段落被用於另一項指標）、BC-75。
+
+### BC-81｜Company Facts 沒有資料時，「已驗證」只代表讀得一致（引擎原有行為）【V1.2 Diagnostic｜Open｜未實作】
+
+- **現象與原因**：`verify_row` 在 SEC Company Facts 沒有該筆金額時，改用 HTML 解析結果核對。兩邊讀的是同一張表，所以只能證明金額讀得一致，不能證明選對了表。
+- **如何發現**：驗收 V1.2 第 1 層備援時，故意在財報中加入一張金額不同的假報表，並拿掉 Company Facts。
+- **影響**：
+  - 引擎單獨執行時，69 次故障中有 1 次把錯誤金額標成 Verified（SHW 營收兩期）。
+  - 備援的第一版會放大這個問題（7 次、53 列）。備援已修正：Company Facts 必須確認整張表，否則不使用備援。引擎原有的 1 次沒有修改。
+  - 可能發生的時機：財報剛發布，還沒有進入 Company Facts。Company Facts 整個下載失敗時，自動選題會直接停止。
+- **確認程度**：已用人為損壞的財報在 `run_company` 層級確認；沒有在真實財報中見過，也沒有端到端測試。
+- **相關案例**：BC-59、BC-72。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer1-integration/RESULTS.zh-TW.md)
+
+### BC-82｜四類報告直接沿用舊的授權決定，沒有用現行規則重新檢查【V1.2 第 3 層｜呈現缺陷｜已修正，待開發者確認】
+
+- **現象**：
+  - Verizon 淨利題顯示「有支持的說明」，引用的句子談的是 Consolidated Net Income（p0263）。
+  - 已驗證的數字卻是「歸屬於 Verizon 的淨利」，兩者差了非控制權益。
+- **原因**：
+  - 這次執行是在 BC-61 修正之前做的。保存的授權決定停留在當天的規則，之後新增的檢查從來沒有套用到它。
+  - 四類報告把保存的決定當成事實使用，沒有重新檢查。
+- **影響範圍**：49 次保存的執行中，舊報告共使用 55 段說明。用現行規則重新檢查後：
+  - 2 段會被拒絕：Verizon p0263（會計口徑不同，BC-61）、MDLZ p0349（屬於另一個指標的說明，BC-62）。
+  - 6 段是更早的格式，現行規則無法確認範圍。
+  - 2 段缺少前一年度的資料，無法重新檢查。
+  - 771 個數字都沒有這個問題。
+- **修正**：
+  - 產生報告時，把保存的模型輸出交給引擎現在的授權函式重新判斷一次，不呼叫模型。
+  - 只會降級，不會升級。不通過或無法重新檢查的段落移到第 4 區，並說明「原本用過、現行規則不接受」。
+  - 沒有針對公司寫例外。原始紀錄沒有修改。
+  - 報告檔會記錄規則檔案的版本。規則改變後，舊的報告檔不再使用。
+- **哪一層的問題**：授權規則本身（第 2 層）在 BC-61、BC-62 已經修好。這次是呈現層（第 3 層）沒有套用。
+- **確認程度**：已用離線重算確認，並加入回歸測試。舊版畫面（預設）仍會照原樣顯示當時的結果，這份展示資料有註明它包含 BC-61 的錯誤授權。
+- **相關案例**：BC-61、BC-62。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer3-integration/RESULTS.zh-TW.md)
+
+### BC-83｜只說明「變了多少」的句子被當成「為什麼變」【V1.2 第 2 層授權缺陷｜已實作，預設關閉｜待獨立驗證】
+
+- **現象**：Starbucks 營收題引用「Total net revenues increased 3% to $37.2 billion…」（p0272），這只是重述變動，沒有原因。MDLZ 營收題的 p0343 也一樣。
+- **原因**：
+  - 這兩題只經過第一個模型（Mini）。它的 `role` 欄位表示「和問題有多相關」，不表示「有沒有說原因」。
+  - Mini 自己在備註中寫了「沒有說明原因」，但那是自由文字，程式沒有使用，也不適合用關鍵字判斷。
+  - 只有第二個模型（Sol）的 `support` 欄位有定義「單純的變動不算原因」，而 Sol 只在部分題目執行。
+- **影響範圍**：45 段有保存範圍檢查的說明中，21 段沒有經過 Sol。依我的閱讀，8 段只重述變動，13 段真的有寫原因（待開發者確認）。
+- **第 3 層的處理**：沒有 Sol 確認的段落，一律移到第 4 區，標示「原因未確認」，並完整顯示原文。代價是 13 段真正的原因也暫時不算有支持。
+- **還沒解決**：現行引擎仍會授權這類句子，舊版報告也仍會這樣顯示。修正方式見[提案](../../../../S3-simplified-mvp/experiments/v1.2-layer3-integration/LAYER2-PROPOSAL.zh-TW.md)。
+- **小型付費驗證**（2026-12-26，[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer2-second-review/RESULTS.zh-TW.md)）：同樣的段落交給 Sol 確認後，只有變動的 9 次全部沒有授權，有原因的 15 次全部授權，每段 3 次判斷相同。只用了開發資料的 5 題。
+- **修正**（2026-12-26，[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer2-integration/RESULTS.zh-TW.md)）：開關 `S3_SECOND_REVIEW=on` 時，規則本來會只憑第一個模型就授權的段落，要先經過 Sol 確認。本來就會被規則拒絕的段落不會送出。預設關閉，所以預設的引擎仍有這個問題。
+- **付費完整執行**（2026-12-27，[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-second-review-live/RESULTS.zh-TW.md)）：Starbucks 開啟後，「成長 3%」沒有被授權，營業現金流的原因有保留。只有一家公司、一次執行。
+- **確認程度**：授權行為已用現行引擎重算確認。
+- **相關案例**：BC-80（同一類：沒有原因的引言句被授權）。
+
+### BC-84｜說明的是相關但不同的指標，卻放在這一題之下【V1.2 第 2、3 層｜第 3 層已修正；判斷的穩定度 Open】
+
+- **現象**：
+  - Starbucks 營業利益題引用的句子（p0273），原因是在解釋「營業利益率」下降，不是營業利益。
+  - RTX 利息費用題引用的句子（p0311）談的是「Interest expense, net」，扣除了利息收入。
+- **原因**：Sol 已經把 Starbucks 那一段標為「部分」，理由也寫得很清楚，但呈現層沒有區分「只說了一部分」和「說的是另一個指標」。
+- **修正**（只用保存的欄位，不用關鍵字）：同一段文字在同一次執行中，如果已被確認為另一個指標的完整說明，或財報上的行名不同，就移到第 4 區，標示「說明相關指標」。
+- **還沒解決**：Sol 對同一段的判斷不穩定。Starbucks p0273 在 4 次執行中，3 次標為部分、1 次標為完整。標為完整的那一次（`bc56-company-level-scope` 的實驗紀錄，不在展示資料中）仍會顯示為有支持。
+- **確認程度**：已用離線重算確認，並加入回歸測試。
+- **相關案例**：BC-62、BC-83。[提案](../../../../S3-simplified-mvp/experiments/v1.2-layer3-integration/LAYER2-PROPOSAL.zh-TW.md)
+- **補充（2026-12-28）**：測試範圍判斷時，p0273 在 2 次回答中有 1 次變成「不支持」（以前保存的 7 次不同回答都接受：6 次部分、1 次完整）。CF 營業利益的三段說明也是一次接受、一次不接受。次數太少，還不能排除是測試新增的欄位造成。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
+- **和 BC-88 不一致（2026-12-28）**：淨利率題已規定「只說明相關指標不夠」，營業利益題沒有，所以同一類證據得到相反的處理。模型其實已回答這段在說哪個指標，但程式沒有比對。專案開發者已確認 p0273 是相關證據，不是部分支持。[政策](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md)、[重新評估](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/REASSESSMENT.zh-TW.md)
+- **小實驗（2026-12-28）**：在要求文字中定義「部分支持」，並請模型填寫「原因解釋的是哪個指標」。p0273 從 4 次都被採用變成 4 次都不採用，正確的說明沒有被誤拒。只有 3 家看過的公司，正式 Prompt 還沒有修改。[結果](../../../../S3-simplified-mvp/experiments/v1.2-prompt-clarity-test/RESULTS.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：這段要求文字和名稱比對都已加入引擎，只給第二個模型。RTX p0311 和 Starbucks p0273 寫成別的指標時都會被拒絕。還沒有完整的付費執行。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
+
+### BC-85｜「See block 4」指向空白的第 4 區【V1.2 第 3 層｜呈現缺陷｜已修正】
+
+- **現象**：4 份樣本報告中，5 題共有 7 處寫「See block 4」，其中 4 題的第 4 區寫著「沒有待確認事項」。
+- **原因**：表格遇到空白的年度時，直接寫死這句話，沒有檢查第 4 區是否真的有對應項目。這些題目（例如流動資產的組成）本來就沒有要求前一年的明細。
+- **修正**：
+  - 第 4 區的每個項目都有編號（4.1、4.2…），所有引用都寫出編號。
+  - 空白的年度分成五種狀態：沒有要求、無法取得、未驗證、數字互相矛盾、等待確認。「沒有要求」不需要引用。
+- **確認程度**：49 次執行的所有引用都已檢查，沒有指向空白的情況，並加入回歸測試。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer3-integration/RESULTS.zh-TW.md)
+
+### BC-86｜檢查中途失敗，報告卻寫成「檢查過、沒有找到」【V1.2 第 3 層｜呈現缺陷｜已修正】
+
+- **現象**：第二個模型沒有回應時，四類報告寫「系統檢查了 15 段，沒有確認到說明」。實際上檢查沒有完成，不知道有沒有說明。
+- **原因**：報告只看有沒有搜尋到段落，沒有看這一題的檢查是否失敗。
+- **影響**：不會顯示錯誤的說明，但會讓人以為已經查過。保存的正式執行沒有這種情況；只有「不准呼叫模型」的預檢紀錄會出現。開啟第二次審查後，呼叫變多，比較容易遇到。
+- **修正**：改為顯示「沒有檢查：搜尋沒有執行或沒有完成」，第一個模型選中的段落標示「檢查沒有完成」。
+- **確認程度**：已用模擬逾時的完整流程重播確認，並加入回歸測試。[結果](../../../../S3-simplified-mvp/experiments/v1.2-layer2-integration/RESULTS.zh-TW.md)
+
+### BC-87｜「比前一年增加」的句子被當成只談前一年【V1.2 授權規則缺陷｜已實作，預設關閉｜待獨立驗證】
+
+- **現象**：Starbucks 財報寫「Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to…」（p0279）。這是本年度營收成長的原因，但現行規則會把它排除。
+- **原因**：規則（`prior_only_disclosure`）只看句子有沒有提到年份。提到前一年、沒有提到本年度，就認定只談前一年，沒有分辨前一年是不是「比較基準」。「compared to fiscal 2024」這種寫法也會被誤擋。
+- **影響**：目前還沒有已知的損失，因為 p0279 本來就沒有被檢索到。保存的 62 個執行資料夾中，這條規則排除過 6 句，都真的只談前一年。檢索改善後，這個問題就會出現。
+- **調查**（2026-12-27，[結果](../../../../S3-simplified-mvp/experiments/v1.2-period-role-check/RESULTS.zh-TW.md)）：依專案開發者的建議，先檢查現有輸出。Sol 有 `period_matches` 欄位，但系統沒有告訴它本年度是哪一年，所以 8 個談 2024 年的 RTX 引文中，7 個被判為相符。現在不能直接使用。
+- **建議的方向**：把已驗證的本年度交給 Sol 判斷語意；Python 只檢查明確的年度衝突並做最後授權。不增加句型規則，不改輸出格式。
+- **小型付費驗證**（2026-12-27，[結果](../../../../S3-simplified-mvp/experiments/v1.2-period-role-validation/RESULTS.zh-TW.md)）：Sol 的輸入加上年度後，Starbucks p0279 3 次都接受，4 段談 2024 年的 RTX 內容 12 次都拒絕，本年度的對照段落沒有受影響。只用了 7 題開發資料。
+- **修正**（2026-12-27，[結果](../../../../S3-simplified-mvp/experiments/v1.2-period-retrieval-integration/RESULTS.zh-TW.md)）：`S3_SECOND_REVIEW=on` 時，Sol 的輸入會寫明年度；只提到前一年的句子要由 Sol 確認，Python 仍排除明確衝突。檢索問題用另一個開關 `S3_RETRIEVAL_F=on` 改善，p0279 排到第 4。兩個開關都預設關閉。
+- **付費執行**（2026-12-27，[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-year-and-retrieval-live/RESULTS.zh-TW.md)）：兩個開關都打開，Starbucks 營收題找到並使用 p0279，回答正確。只有一家公司、一次執行。
+- **確認程度**：已用現行引擎的規則直接測試原文確認。[發現經過](../../../../S3-simplified-mvp/experiments/v1.2-sbux-second-review-live/RESULTS.zh-TW.md)
+- **相關**：營收題漏掉 p0279 的檢索問題是先前已知的。
+
+### BC-88｜把「營收增加」寫成管理階層對淨利率下降的解釋【V1.2 Diagnostic｜來源歸屬與最後回答的缺陷｜已在本機修正並通過一次付費執行，預設關閉】
+
+- **現象**：Starbucks 付費執行中，淨利率題的回答寫「Management explained that fiscal 2025 net margin declined … because total net revenues increased 3%」。引用的段落（p0272、p0279）只談營收，沒有提到淨利率。
+- **錯在哪裡**：
+  1. **說錯來源**：營收是淨利率的分母，營收增加在計算上確實會讓淨利率下降。但這是計算得出的關係，管理階層沒有這樣說。
+  2. **漏掉主因**：淨利率由 10.40% 降到 4.99%，共 −5.40 個百分點。淨利減少約占 −5.12，營收增加約占 −0.28（換一種計算順序是 −5.26 與 −0.14）。回答只寫了營收。
+- **怎麼發生的**：題庫對這一題的要求是「淨利率或它的計算項目」，所以 Sol 對營收段落回答「部分支持」，並註明「不能說明淨利率如何改變」。之後的步驟只留下「部分支持」，沒有分清楚這是「計算項目的資訊」還是「對淨利率的說明」，最後的模型就把它寫成管理階層的因果說明。
+- **沒有攔下來的地方**：自動檢查只看引用和數字，看不出說明的是哪一個指標。四類報告也把 p0272 列為淨利率的部分說明。
+- **影響**：使用者會以為管理階層說過這句話，也會以為營收是主要原因。保存的 12 次舊執行中，這一題從來沒有授權過段落，所以以前沒有發現。
+- **與 BC-87 修正、檢索方式 F 的關係**：要求的文字和送審路徑都是舊的，關掉年度判斷也會發生。但候選段落改變後，第一個模型的判斷也變了，這一題才送到 Sol。一次執行無法分辨是候選改變，還是模型本來就會變動。
+- **建議的方向**：保留營收段落，但分成三類：計算上的影響（Python）、管理階層對相關數字的說明、管理階層對淨利率的直接說明。只有第三類可以寫成「管理階層解釋淨利率」。[修正方案](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-attribution/PLAN.zh-TW.md)。
+- **目前進度（2026-12-27）**：
+  1. 四類報告已分開這三類內容，Starbucks 的錯誤說法不再顯示為淨利率的說明（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-report/RESULTS.zh-TW.md)）。原本格式的報告仍會顯示錯誤的句子。
+  2. 新的要求文字已通過付費驗證：舊文字 3 次都出錯，新文字 0 次；自編的真正說明 6 次都接受（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-attribution/RESULTS.zh-TW.md)）。
+  3. 引擎已在本機使用新文字，只有 `S3_SECOND_REVIEW=on` 時生效，預設關閉。離線重播 Starbucks 的完整流程，兩種報告都不再出現錯誤的句子，其他 10 題不變（[結果](../../../../S3-simplified-mvp/experiments/v1.2-net-margin-requirement/RESULTS.zh-TW.md)）。開關關閉時，錯誤仍可能發生。
+  4. 用新文字做了一次完整的付費執行：淨利率題回答「證據不足」，沒有錯誤的句子；其他題目沒有變差（[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-net-margin-live/RESULTS.zh-TW.md)）。只有一家公司、一次執行，也還沒有真實的正面例子。
+- **不是偶然**：同樣的輸入再問 Sol 3 次，每次都出現相同的錯誤。
+- **更正（2026-12-27）**：最初的紀錄認為「營收增加不是淨利率下降的原因」，並建議不再接受營收段落。專案開發者指出營收改變在計算上確實是原因之一，所以改為上面的說法。
+- **確認程度**：已用保存的紀錄逐步追查，拆分的數字由 Python 計算。[結果](../../../../S3-simplified-mvp/experiments/v1.2-sbux-year-and-retrieval-live/RESULTS.zh-TW.md)
+- **相關**：BC-83（把變動當成原因）、BC-84（說明的是相關但不同的指標）。
+
+### BC-89｜同一段話，模型對「期間是否相符」和「有沒有說明變動」的判斷前後不一【V1.2 授權判斷的穩定度｜Open】
+
+- **現象**：Devon 財報寫「We generated $6.7 billion of operating cash flow in 2025, demonstrating resilience despite lower oil prices through higher production volumes and lower taxes」（p0281）。同樣的輸入問第二個模型兩次，理由幾乎相同，結論卻相反：
+
+| 次數 | 期間是否相符 | 支持程度 | 新方案的結果 |
+|---|---|---|---|
+| 1 | 否 | 部分 | 拒絕 |
+| 2 | 是 | 部分 | 接受 |
+
+- **為什麼難判斷**：
+  1. **期間**：句子說的是 2025 年，但沒有寫明和 2024 年比較。模型兩次都指出這一點，卻一次當成不相符、一次當成相符。
+  2. **因果**：句子提到油價、產量和稅負，但沒有說現金流增加或減少，也沒有寫金額。
+- **真正的缺口**：判準要求說明「本期相對比較期的變動」，但沒有規定「有寫原因、沒有寫明比較」時怎麼處理。模型只能自己猜。
+- **影響**：目前沒有錯誤顯示，因為這一段會先被範圍規則拒絕。如果之後放寬範圍判斷（BC-60），它就有時會被接受。這也是付費測試 S2 沒有通過的原因。
+- **不只一家公司**：Union Pacific p0212 也沒有寫明和前一年比較，但模型兩次都回答「不相符」。同類句子得到不同的處理。
+- **建議的方向**：先由專案開發者決定這類句子算哪一類，再把標準寫清楚。不為單一公司或單一句子增加規則。
+- **人工判斷（2026-12-28）**：D，證據不足，保留為背景資訊。所以拒絕是正確的，接受是錯誤的。
+- **確認程度**：已用保存的兩次付費回答確認，尚未修正。[案例](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/CASES.zh-TW.md)、[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
+- **相關**：BC-84（判斷的穩定度）、BC-87（期間）、BC-60（範圍）。
+
+### BC-90｜「題目問哪個指標」由模型自己填，程式只比對字面【V1.2 授權判斷｜Open】
+
+- **現象**：第二個模型要填兩個欄位：題目問哪個指標（`target_basis`）、這段在說哪個指標（`basis`）。程式只檢查兩者的文字是否相同。但題目的指標也是模型自由填寫的，所以兩邊一起填錯時，仍然會通過。
+
+| 題目 | 模型填的「題目指標」 | 問題 |
+|---|---|---|
+| Starbucks 淨利率 | `consolidated` | 這是範圍，不是指標。兩段營收說明因此看起來相同 |
+| Devon 淨利 | 扣除非控制權益之前的淨利 | 題目要的是歸屬母公司的淨利（2,642，不是 2,681 百萬美元） |
+| RTX 利息費用 | 利息費用淨額 | 題目問的是利息費用 |
+
+- **根因**：題目的目標指標是已知事實，應該由程式固定，不該讓模型決定。
+- **影響範圍**：正式引擎的語意確認（`semantic_gate`）和四類報告的「相關指標」判斷，都使用這種字面比對。
+- **建議修正**：由題目固定目標指標，再把模型寫的短名稱分成相同、不同、看不懂；看不懂的不授權。離線重放中，錯誤授權從 4 段降為 2 段，沒有流失現在正確的授權。
+- **專案開發者決定（2026-12-28）**：Devon p0287、p0289 和 RTX p0311 都是 C，不能作為直接說明。RTX 財報附註也證明兩個數字不同：利息費用 1,970→1,835，淨額 1,862→1,749 百萬美元。
+- **下一步**：驗證方案已寫好，等待標記和核准。[計畫](../../../../S3-simplified-mvp/experiments/v1.2-basis-validation/PLAN.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：題目的指標由程式固定，看不懂的名稱一律拒絕。46 份保存的答案中，錯誤授權 4 段降為 2 段，沒有流失正確的授權。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
+- **確認程度**：已用保存的回答確認，還沒有用新題目驗證。[重新評估](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/REASSESSMENT.zh-TW.md)
+- **相關**：BC-61（會計口徑）、BC-84、BC-88。
+
+### BC-91｜Devon 損益表讀不到，淨利的口徑檢查因此失去作用【V1.2 會計口徑｜Open】
+
+- **現象**：題目問歸屬母公司的淨利。程式要先讀損益表，才知道公司有沒有非控制權益。Devon 的損益表讀不到，結果是「無法確認」。
+
+| 百萬美元 | 2024 | 2025 | 變動 |
+|---|---|---|---|
+| 扣除非控制權益之前（原文說明的） | 2,942 | 2,681 | −261 |
+| 非控制權益 | 51 | 39 | −12 |
+| 歸屬母公司（題目問的） | 2,891 | 2,642 | −249 |
+
+- **為什麼沒有擋下**：口徑檢查只處理寫出「net income」或「net earnings」的句子。Devon 的 p0287、p0289 只寫「earnings」，所以檢查沒有啟動，也沒有任何警告。
+- **為什麼讀不到**：定位規則接受兩種損益表：有「營業利益」這一列，或標題是一般的損益表名稱。Devon 兩者都不符合，標題是「CONSOLIDATED STATEMENTS OF COMPREHENSIVE EARNINGS」。
+
+| 離線測試（只改記憶體中的副本） | 結果 |
+|---|---|
+| 原始財報 | 讀不到 |
+| 只改標題 | 讀得到 |
+| 只補「營業利益」這一列 | 讀得到 |
+| 開啟備援讀取器 | 讀得到，三個數字都正確，並判定「兩種淨利不同」 |
+
+- **影響**：如果之後放寬範圍判斷，Devon 的兩段說明會被當成淨利的直接說明，但金額和變動都不是題目問的數字。目前因為範圍規則先拒絕，還沒有顯示出來。
+- **原則**：無法完成口徑檢查，不等於口徑一致。
+- **處理**：依專案開發者決定，這個階段不修改解析器。新的名稱比對會把這種情況標成「無法確認」並拒絕，即使模型自己寫「歸屬母公司」也一樣；目前只在實驗程式中。長期做法是驗證並開啟備援讀取器。
+- **確認程度**：原因已用離線測試確認，尚未修正。
+- **相關**：[BC-70](#bc-70comprehensive-earnings-標題且不列營業利益損益表未定位dvnv11-diagnosticopen未實作)（同一張表，影響的是營收和淨利數字）、BC-61（口徑檢查）、BC-90。
+
+### BC-92｜利息費用的定義在程式、題目和標籤之間不一致【V1.2 會計口徑｜定義已決定，名稱比對和標籤已更正；列名字序 Open】
+
+- **現象**：同樣是「利息費用」，三個地方的定義不同。
+
+| 地方 | 已扣除資本化利息的數字算不算利息費用 |
+|---|---|
+| 正式程式（BC-46 核准的規則） | 算 |
+| 新的名稱比對（實驗程式） | 不算，名稱有「net」就拒絕 |
+| 標記文件的目標說明 | 不算 |
+
+- **例子一，West**：損益表的「Interest expense」是 9.0 → 3.0，管理階層用「Interest expense, net」說明同一個數字。數字相同，卻會因為名稱被拒絕。如果改用扣除之前的總額，數字是 14.8 → 16.2，方向相反。
+- **例子二，Royal Caribbean**：列名是「Interest expense, net of interest capitalized」。正式程式的列名檢查接受「net of capitalized interest」，但不接受這種字序。
+- **例子三，PepsiCo**：列名是「Net interest expense and other」，混入利息收入和其他項目。SEC 標籤卻是利息費用。正式程式會拒絕，這是正確的；驗證題目直接用了這個數字，題目和數據因此不一致。
+- **原因**：損益表的利息費用通常已經扣除資本化利息。撰寫標記文件和名稱比對時，把它和「扣除利息收入」混在一起。這不是第二個模型的錯誤。
+- **影響**：目前只影響還沒執行的驗證，線上版本的答案沒有因此出錯。West 和 Royal Caribbean 在線上更早就停下：它們的 SEC 標籤還沒有對照（BC-64），取不到利息數字。之後修正 BC-64 時，Royal Caribbean 的字序問題才會顯示出來。
+- **處理**：先由專案開發者決定定義。同意沿用 BC-46 的話，標籤和名稱比對會在凍結前一起更正；正式程式的字序問題另外處理。
+- **專案開發者決定（2026-12-29）**：沿用 BC-46，損益表的利息費用包含已扣除資本化利息的數字。第 58、61 段改為 A，名稱比對也已更正。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
+- **還沒解決**：正式程式的列名檢查仍不接受「net of interest capitalized」的字序。另外，模型如果把 West 的說明寫成「interest expense, net」，名稱比對仍會拒絕，因為單看名稱分不出扣除的是資本化利息還是利息收入。
+- **確認程度**：三家公司的列名、數字和程式的判斷都已離線確認。
+- **資料**：[標籤核對結果](../../../../S3-simplified-mvp/experiments/v1.2-basis-validation/LABEL-REVIEW.zh-TW.md)
+- **相關**：BC-46（淨利息被當成利息費用）、BC-64（利息費用的 SEC 標籤）、BC-90。
+
+### BC-93｜解釋營業利益率的段落，被用來回答營業利益的金額（3M）【V1.2 授權判斷｜專案開發者判定為 B，不是錯誤】
+
+- **現象**：題目問 3M 的營業利益（4,822 → 4,629 百萬美元）為什麼變動。系統採用 p0202，說明重大訴訟費用增加是原因之一。這一段的主詞其實是營業利益**率**。
+- **原文**：「GAAP operating **margins** were affected by the YoY impact of special items. These primarily included an increase in net costs for significant litigation **impacting operating income** …」
+- **原因**：第二個模型從句子中間開始引用，引文裡沒有「營業利益率」，只剩「impacting operating income」。它把指標叫做「consolidated operating income」，名稱比對因此通過。它同時拒絕了只談營業利益率的 p0203，所以不是沒看懂差別，而是對這一句有不同的判斷。
+- **判斷有兩面**：依「比率和金額不能互換」的標準算錯，執行前鎖定的答案也這樣寫。但原文確實寫明這筆費用影響營業利益，方向也一致。
+- **影響**：3 家公司測試的上線條件 3 沒有通過，版本沒有上線。
+- **專案開發者判定（2026-12-29，執行後）**：**B，部分支持**。這一段雖然主要談營業利益率，但明確寫出訴訟成本增加影響營業利益，而且有年度比較的背景。Starbucks p0273（BC-84）不同，它的原因只歸屬營業利益率。
+  - 可以說：訴訟相關淨成本增加對營業利益造成不利影響，部分被保險理賠增加抵銷。
+  - 不可以說：這是營業利益下降的**主要**原因。系統的回答寫「原因之一，只涵蓋一部分」，在允許範圍內。
+- **之後查到的佐證（Claude）**：這串字在年報中也是一個項目名稱（p0806、p0210）。MD&A 的特殊項目表列出它在全公司營業利益中的淨成本是 81 → 541 百萬美元，方向一致。
+- **處理**：不為這個案例增加限制規則。原始測試結果（5 項通過 4 項）保留不變。
+- **確認程度**：付費執行一次，原文和模型回答都已核對。[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **相關**：BC-84（Starbucks p0273，同一類問題）、BC-90。
+
+### BC-94｜程式的說明文字和名稱比對不一致，擋下正確的利息說明（Martin Marietta）【V1.2 授權判斷｜已在本機修正，離線測試通過】
+
+- **現象**：財報寫明利息費用增加是因為 2024 年 11 月發行 15 億美元債券。第二個模型判斷「直接說明」，系統卻沒有採用。
+- **原因**：給第二個模型的說明寫「interest expense as reported in the **income statement**」。它照著把指標叫做 `income_statement_interest_expense`。名稱比對不認得「income statement」，依規則判為無法確認，因此拒絕。說明和比對程式都是 Claude 在 2026-12-29 寫的。
+- **影響**：正確說明被漏掉，沒有產生錯誤答案。
+- **為什麼沒有先發現**：這段說明文字是付費小實驗之後才改的，離線測試只使用舊的模型回答，裡面沒有這個名稱。
+- **其他指標也有同樣問題**：存貨和應收帳款的說明用了「balance」，營業利益用了「amount」，兩個利潤率用了「ratio」。模型如果照著寫，也會被拒絕。
+- **修正（2026-12-29，本機）**：比對程式現在認得「程式自己用來說明指標的字」。說明文字沒有改，所以模型收到的內容不變。新的測試會把每一句說明文字讀回比對程式，之後兩邊不一致就會失敗。[結果](../../../../S3-simplified-mvp/experiments/v1.2-bc94-wording/RESULTS.zh-TW.md)
+- **還沒確認**：修正後沒有付費執行過，最後的回答文字還沒有產生。
+- **確認程度**：已直接執行比對程式確認。其他寫法（`interest_expense`、`consolidated_interest_expense`）都會通過。
+- **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **相關**：BC-90、BC-92。
+
+### BC-95｜兩個營收標籤的金額不同，營收沒有採用，大部分題目消失（Hasbro）【V1.2 取數｜已在本機修正，離線測試通過】
+
+- **現象**：損益表的「Net revenues」是 4,701.3 和 4,135.5 百萬美元，程式也有讀到並驗證。但營收沒有進入選題用的數字，營業利益率、淨利率等需要營收的警訊無法計算，系統只剩 2 題，而且都不詢問原因。
+- **原因**：SEC 資料中有兩個營收標籤。`Revenues` 是 5,365.9 和 4,745.9，來自部門附註的表格，包含部門之間的內部銷售（2025 年是 664.6）；`RevenueFromContractWithCustomerExcludingAssessedTax` 才是損益表的數字。系統先取 `Revenues`，和損益表核對不符，就不採用。
+- **影響**：沒有錯誤的數字，但使用者幾乎得不到分析。
+- **修正（2026-12-29，本機）**：SEC 匯入的營收和損益表不符時，改用損益表上已驗證的營收總額。條件全部符合才採用：兩年都有、匯入的標籤不在這張損益表上、同一張表同一年沒有更大的金額、沒有人工決定過。任何一項不符就和以前一樣不採用。報告會記錄原本的金額和改用的理由。Hasbro 由 17 個數字、2 題變成 19 個數字、7 題。[結果](../../../../S3-simplified-mvp/experiments/v1.2-new-company-fixes/RESULTS.zh-TW.md)
+- **已知限制**：費用總額大於營收的公司（營業虧損）不會套用這個修正，營收仍然留白。這是刻意的保守做法。
+- **確認程度**：已核對 SEC 資料和財報表格。
+- **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **相關**：Oracle 的同類問題（當時兩個標籤的金額相同，已有自動處理；這次金額不同）。
+
+### BC-96｜下載 SEC 資料逾時，整家公司無法分析（Synopsys）【V1.2 下載｜已在本機修正，只用模擬的錯誤測試過】
+
+- **現象**：財報原文在 0.6 秒內下載完成，SEC 的公司資料（Company Facts）約 41 秒後逾時。程式仍繼續讀財報，最後停在「Company Facts unavailable for signal screening」。
+- **影響**：使用者看到的是「無法準備這份財報」，看不出只是暫時的網路問題，再試一次可能就會成功。
+- **修正（2026-12-29，本機）**：逾時、斷線和暫時性的錯誤最多試 3 次，間隔 2 秒和 5 秒；找不到檔案之類的永久錯誤不重試。仍然失敗就立刻停止，畫面寫明是 SEC 網站沒有回應、可以稍後再試。[結果](../../../../S3-simplified-mvp/experiments/v1.2-new-company-fixes/RESULTS.zh-TW.md)
+- **確認程度**：下載紀錄顯示逾時。修正只用模擬的錯誤測試過，**沒有遇過真正的 SEC 逾時**，也沒有重新下載 Synopsys，所以「再試就會成功」還沒有確認。
+- **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+
+### BC-97｜只說明金額「包含什麼」，被當成年度變動的原因（Martin Marietta）【V1.2 授權判斷｜Open — Known Limitation】
+
+- **現象**：題目問營業利益（2,479 → 1,437 百萬美元）為什麼變動。系統採用 p0473，並回答「管理階層因此把出售利益列為 2024 年較高的原因之一」。
+- **原文**：「Consolidated earnings from operations were $1.4 billion, $2.5 billion, $1.3 billion in 2025, 2024 and 2023, respectively. The 2024 amount **included** a $1.3 billion pretax gain on the Divestiture.」
+- **專案開發者判定（2026-12-29）**：**C，相關證據**。原文只說明 2024 年的金額包含出售利益，沒有說這是 2025 年下降的原因。這個推論在財務上合理，但不是管理階層寫的。和 Royal Caribbean 第 75 段的原則相同：金額組成不等於年度變動原因。
+  - 可以：呈現「2024 年營業利益包含 13 億美元出售利益」，當作相關背景。
+  - 不可以：寫成管理階層對下降原因的說明。
+- **原因**：2026-12-13 核准的判準就寫明「只有組成、沒有變動原因的段落不授權」，但**這一條沒有寫給第二個模型**。它收到的要求只定義「部分支持」是說明部分變動，沒有提到組成。指標、年度和公司範圍都正確，所以程式的其他檢查也不會擋下。
+- **影響**：錯誤授權 1 段。3 家公司測試依修訂標籤計算，仍然有 1 段錯誤，上線條件 3 仍然沒有通過。
+- **修正方向**：這是語意判斷。用「included」等關鍵字阻擋會誤擋正確說明，專案開發者已明確排除。可以在給第二個模型的要求中加入已核准的判準，並用付費小測試確認。**修改 Prompt 需要另外核准。**
+- **計畫（2026-12-29）**：[小測試計畫](../../../../S3-simplified-mvp/experiments/v1.2-composition-wording/PLAN.zh-TW.md)已寫好，標準在付費前固定。
+- **小測試結果（2026-12-29，付費 USD 0.552）**：在要求中加兩句話後，p0473 的錯誤從 4/4 變成 0/5，但 3M p0202 的正確證據從 2/2 變成 1/4。依事先固定的標準，寫法太嚴，**不採用**。專案開發者 2026-12-29 決定：維持原有 Prompt，保留 K3 未通過的判定，停止針對 BC-97 修改 Prompt，也不再用相同案例調整及重跑。[結果](../../../../S3-simplified-mvp/experiments/v1.2-composition-wording/RESULTS.zh-TW.md)
+- **確認程度**：付費執行一次，原文、模型回答和要求文字都已核對。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)、[執行後的標籤](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/labels-after-run.json)、[證據政策](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md)
+- **相關**：BC-60（證據授權）、BC-88、BC-89。
+
+### BC-98｜全公司營收的說明沒有進入前 15 段（UnitedHealth、Constellation Brands）【V1.2 檢索｜Open】
+
+- **現象**：題目問營收為什麼變動，系統回答「沒有找到足夠的說明」。財報其實寫得很清楚：
+  - UnitedHealth p0258：「The increases in revenues were primarily driven by growth in people served through Medicare Advantage …」
+  - Constellation Brands p0334：「Net sales decreased 10% largely due to (i) the loss of net sales as a result of the Wine and Spirits Divestitures …」
+- **影響**：第二次 3 家公司測試中，財報有正確說明的 4 題漏掉 2 題，兩題都是營收。沒有錯誤的說法；畫面寫明「這不代表財報沒有說明」。
+- **原因**：兩段都不在檢索的前 15 段，兩個模型都沒有看到。檢索只依文字相似度排序。進入前 15 段的有投資活動現金流、管理費用和營業利益的段落。**為什麼排名低還沒有確認**，確切名次也沒有計算（需要另外付費產生向量）。
+- **修正方向**：先用已保存的財報離線比較，例如增加名額，或用財報的章節結構找出「營收」小節。不針對單一公司加規則。需要另外核准。
+- **確認程度**：付費執行一次，候選段落和原文都已核對。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+- **相關**：BC-65、BC-87（Starbucks 營收段落也曾經沒有被檢索到）。
+
+### BC-99｜封面日期的另外兩種寫法，整家公司無法分析（Zimmer Biomet、Live Nation）【V1.2 資料匯入｜Open】
+
+- **現象**：
+  - Zimmer Biomet：日期的標記只有「December 31」，年份寫在標記外面，停在「Filing cover period mismatch」。
+  - Live Nation：同一個日期寫了兩次，「2025-12-31」和「December 31, 2025」，程式當成兩個不同的值，停在「Missing or ambiguous DocumentPeriodEndDate」。
+- **影響**：看過的 9 家中有 2 家因此無法分析。沒有錯誤的數字。Carnival 的日期標記也只有「November 30」，但它先被 BC-67 擋下。
+- **原因**：BC-66 的修正只增加「月/日/年」的寫法，沒有處理這兩種。
+- **修正方向**：先把每個值轉成日期再比較是否相同；缺少年份時用同一份封面的會計年度補上，並且仍然要和 SEC 紀錄的期末日相同。需要另外核准。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+- **相關**：BC-66、BC-67。
+
+### BC-100｜營收使用程式不認得的標籤，大部分題目消失（J.M. Smucker）【V1.2 資料匯入｜Open】
+
+- **現象**：損益表有「Net sales」9,050.9 百萬美元，標籤是 `RevenueFromContractWithCustomerIncludingAssessedTax`。系統沒有讀到營收，13 條規則中有 10 條無法判斷（至少 5 條是因為沒有營收），只剩流動資產和流動負債 2 題。
+- **影響**：沒有錯誤的數字，但公司等於沒有被分析。
+- **原因**：這個標籤不在對照表中。BC-95 的修正也沒有作用，因為它只處理「已經讀到一個營收，但和損益表不符」的情形。
+- **修正方向**：完全沒有讀到營收時，也可以使用已驗證的損益表營收列，條件和 BC-95 相同。需要另外核准。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+- **相關**：BC-95。
+
+### BC-101｜資產負債表分成兩頁、兩張表格，程式找不到（NiSource）【V1.2 報表辨識｜Open】
+
+- **現象**：資產在第 71 頁，負債和股東權益在第 72 頁，是兩張表格。程式找不到完整的資產負債表，流動資產、流動負債、應收帳款和債務都沒有讀到，最後 0 題。V1.2 的報表備援也回報「找不到」。
+- **影響**：沒有錯誤的數字，但公司沒有題目。利息費用也沒有讀到（BC-64）。
+- **修正方向**：兩張相連的表格標題都是資產負債表、期末日相同，而且總資產等於負債加權益時，才合併。需要另外核准。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+
+### BC-102｜成本項目和營收項目名稱相同，畫面沒有寫明是成本（Palo Alto Networks）【V1.2 畫面｜Open】
+
+- **現象**：營業利益率的說明寫「Subscription and support (−2.59 pp)」。這是訂閱與支援的**成本**，但損益表的營收也有同名的項目，畫面看不出是哪一個。
+- **影響**：數字正確，但讀者可能誤以為訂閱營收讓利潤率下降。營業利益題也有相同的情形（−797 百萬美元）。
+- **原因**：畫面只顯示該列的名稱，沒有帶上它所屬的「Cost of revenue」標題。
+- **修正方向**：同一張報表有相同名稱時，加上所屬的標題。只改畫面，不影響計算。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)

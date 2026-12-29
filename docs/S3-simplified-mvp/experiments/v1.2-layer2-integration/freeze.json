@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "4b4bd462c51ef2149254c5f8a5b71c13a067035949be25ae7c549acbe7d993e1",
+  "replaces": "75c5a225ce02c156fef7243f7aec345d98b97bbc8d278db50751526601e63311",
+  "approval": "Project developer, 2026-12-26: approved implementing the second-review condition on the local branch, off by default, tested with saved data. Not approved: commit, push, merge, deployment, paid calls, changes to prompts, output schemas or authorization rules, turning any switch on by default.",
+  "change": "scripts/run_s3_mvp.py, scripts/s3_workflow/routing.py and scripts/s3_presentation.py. With the switch on, a passage that the current rules would authorize on the first model's word alone sends the question to the existing second review (BC-83). Models, prompts, schemas and authorization rules are unchanged. In the four-category report, a review that failed is shown as not finished instead of as a search without a result (BC-86).",
+  "switch": "S3_SECOND_REVIEW, off unless exactly \"on\". Off: same calls, records and reports as 75c5a225. Independent of S3_STATEMENT_FALLBACK and S3_REPORT_VIEW, which stay off by default.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline replay of saved development runs, with the 18 paid answers of v1.2-layer2-second-review/ (five questions). No new end-to-end run, no independent validation on new filings, not independently reviewed.",
+  "rollback": "Unset S3_SECOND_REVIEW; or restore 75c5a225 by reverting this change (record: v1.2-layer3-integration/)."
+}

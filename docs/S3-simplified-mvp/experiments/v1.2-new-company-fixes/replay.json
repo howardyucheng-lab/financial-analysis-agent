@@ -1,0 +1,1006 @@
+{
+ "HAS-2025 | fallback on": {
+  "labels": "same",
+  "stopped": [
+   null,
+   null
+  ],
+  "new_figures": {
+   "revenue|2025-12-28": [
+    "4701300000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-131"
+   ],
+   "revenue|2024-12-29": [
+    "4135500000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-132"
+   ]
+  },
+  "changed_or_lost_figures": [],
+  "questions": [
+   [
+    "Q_CA_002",
+    "Q_CL_002"
+   ],
+   [
+    "Q_OPM_001",
+    "Q_NPM_001",
+    "Q_REV_001",
+    "Q_OPI_001",
+    "Q_NET_001",
+    "Q_CA_002",
+    "Q_CL_002"
+   ]
+  ],
+  "signals_not_computable": [
+   10,
+   5
+  ],
+  "other_company_data_same": true,
+  "new_notes": [
+   {
+    "name": "revenue",
+    "period_end": "2025-12-28",
+    "category": "income_statement_revenue_used",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/46080/000004608026000011/has-20251228.htm#f-131",
+    "original_concept": "us-gaap:Revenues",
+    "original_value": "5365900000",
+    "reason": "The imported revenue amount is not on the income statement; the verified total revenue row of that statement is used."
+   },
+   {
+    "name": "revenue",
+    "period_end": "2024-12-29",
+    "category": "income_statement_revenue_used",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/46080/000004608026000011/has-20251228.htm#f-132",
+    "original_concept": "us-gaap:Revenues",
+    "original_value": "4745900000",
+    "reason": "The imported revenue amount is not on the income statement; the verified total revenue row of that statement is used."
+   }
+  ]
+ },
+ "HLT-2025 | fallback on": {
+  "labels": [
+   {
+    "target": "not read: Unrecognized DocumentPeriodEndDate",
+    "prior": "not saved"
+   },
+   {
+    "target": "read",
+    "prior": "ASSUMED, not saved"
+   }
+  ],
+  "stopped": [
+   "ValueError: Filing cover period mismatch",
+   null
+  ],
+  "new_figures": {
+   "revenue|2024-12-31": [
+    "11174000000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-182"
+   ],
+   "operating_income|2024-12-31": [
+    "2370000000",
+    "OperatingIncomeLoss",
+    "f-212"
+   ],
+   "net_income|2024-12-31": [
+    "1535000000",
+    "NetIncomeLoss",
+    "f-239"
+   ],
+   "operating_cash_flow|2024-12-31": [
+    "2013000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-341"
+   ],
+   "accounts_receivable|2024-12-31": [
+    "1583000000",
+    "AccountsReceivableNetCurrent",
+    "f-70"
+   ],
+   "current_assets|2024-12-31": [
+    "3272000000",
+    "AssetsCurrent",
+    "f-78"
+   ],
+   "current_liabilities|2024-12-31": [
+    "4700000000",
+    "LiabilitiesCurrent",
+    "f-112"
+   ],
+   "revenue|2025-12-31": [
+    "12039000000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-181"
+   ],
+   "operating_income|2025-12-31": [
+    "2693000000",
+    "OperatingIncomeLoss",
+    "f-211"
+   ],
+   "net_income|2025-12-31": [
+    "1457000000",
+    "NetIncomeLoss",
+    "f-238"
+   ],
+   "operating_cash_flow|2025-12-31": [
+    "2129000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-340"
+   ],
+   "accounts_receivable|2025-12-31": [
+    "1690000000",
+    "AccountsReceivableNetCurrent",
+    "f-69"
+   ],
+   "current_assets|2025-12-31": [
+    "2996000000",
+    "AssetsCurrent",
+    "f-77"
+   ],
+   "current_liabilities|2025-12-31": [
+    "4508000000",
+    "LiabilitiesCurrent",
+    "f-111"
+   ]
+  },
+  "changed_or_lost_figures": [],
+  "questions": [
+   null,
+   [
+    "Q_REV_001",
+    "Q_NET_001",
+    "Q_CA_001",
+    "Q_CL_001"
+   ]
+  ],
+  "signals_not_computable": [
+   0,
+   4
+  ],
+  "other_company_data_same": false,
+  "new_notes": [
+   {
+    "name": "revenue",
+    "period_end": "2024-12-31",
+    "category": "equivalent_concept_substitution",
+    "original_concept": "us-gaap:Revenues",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000007/hlt-20251231.htm#f-182",
+    "reason": "Original Concept is not tagged on the statement; a whitelisted synonym with the identical Company Facts value passed original-statement checks."
+   },
+   {
+    "name": "revenue",
+    "period_end": "2025-12-31",
+    "category": "equivalent_concept_substitution",
+    "original_concept": "us-gaap:Revenues",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000007/hlt-20251231.htm#f-181",
+    "reason": "Original Concept is not tagged on the statement; a whitelisted synonym with the identical Company Facts value passed original-statement checks."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   },
+   {
+    "name": "current_long_term_debt",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Current maturities of long-term debt",
+     "Current portion of long-term debt"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "noncurrent_long_term_debt",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Long-term debt",
+     "Long-term debt, noncurrent"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   },
+   {
+    "name": "current_long_term_debt",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Current maturities of long-term debt",
+     "Current portion of long-term debt"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "noncurrent_long_term_debt",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Long-term debt",
+     "Long-term debt, noncurrent"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   }
+  ]
+ },
+ "NOC-2025 | fallback on": {
+  "labels": [
+   {
+    "target": "read",
+    "prior": "not read: Unrecognized DocumentPeriodEndDate"
+   },
+   {
+    "target": "read",
+    "prior": "read"
+   }
+  ],
+  "stopped": [
+   "ValueError: Signal screening requires verified fiscal year labels",
+   null
+  ],
+  "new_figures": {
+   "revenue|2024-12-31": [
+    "41033000000",
+    "Revenues",
+    "f-64"
+   ],
+   "operating_income|2024-12-31": [
+    "4370000000",
+    "OperatingIncomeLoss",
+    "f-82"
+   ],
+   "net_income|2024-12-31": [
+    "4174000000",
+    "NetIncomeLoss",
+    "f-103"
+   ],
+   "operating_cash_flow|2024-12-31": [
+    "4388000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-269"
+   ],
+   "accounts_receivable|2024-12-31": [
+    "1272000000",
+    "AccountsReceivableNetCurrent",
+    "f-135"
+   ],
+   "current_assets|2024-12-31": [
+    "14274000000",
+    "AssetsCurrent",
+    "f-143"
+   ],
+   "current_liabilities|2024-12-31": [
+    "14128000000",
+    "LiabilitiesCurrent",
+    "f-169"
+   ],
+   "current_long_term_debt|2024-12-31": [
+    "1582000000",
+    "LongTermDebtCurrent",
+    "f-171"
+   ],
+   "noncurrent_long_term_debt|2024-12-31": [
+    "14692000000",
+    "LongTermDebtNoncurrent",
+    "f-173"
+   ],
+   "revenue|2025-12-31": [
+    "41954000000",
+    "Revenues",
+    "f-63"
+   ],
+   "operating_income|2025-12-31": [
+    "4511000000",
+    "OperatingIncomeLoss",
+    "f-81"
+   ],
+   "net_income|2025-12-31": [
+    "4182000000",
+    "NetIncomeLoss",
+    "f-102"
+   ],
+   "operating_cash_flow|2025-12-31": [
+    "4757000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-268"
+   ],
+   "accounts_receivable|2025-12-31": [
+    "1375000000",
+    "AccountsReceivableNetCurrent",
+    "f-134"
+   ],
+   "current_assets|2025-12-31": [
+    "15287000000",
+    "AssetsCurrent",
+    "f-142"
+   ],
+   "current_liabilities|2025-12-31": [
+    "13882000000",
+    "LiabilitiesCurrent",
+    "f-168"
+   ],
+   "current_long_term_debt|2025-12-31": [
+    "534000000",
+    "LongTermDebtCurrent",
+    "f-170"
+   ],
+   "noncurrent_long_term_debt|2025-12-31": [
+    "15162000000",
+    "LongTermDebtNoncurrent",
+    "f-172"
+   ]
+  },
+  "changed_or_lost_figures": [],
+  "questions": [
+   null,
+   []
+  ],
+  "signals_not_computable": [
+   0,
+   3
+  ],
+  "other_company_data_same": false,
+  "new_notes": [
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "category": "concept_mismatch",
+    "reason": "Original mapped fact failed statement verification.",
+    "candidate_ids": [
+     "64d2185056788908e55fa1e11f5f0604b3fdeaa9f27874f2561e00657f93f741"
+    ]
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "category": "concept_mismatch",
+    "reason": "Original mapped fact failed statement verification.",
+    "candidate_ids": [
+     "385048b881f7d5b1632aa76b2e22e69c7659346abac195c9c5c8688ca7072a62"
+    ]
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   }
+  ]
+ },
+ "summary | fallback on": {
+  "filings": 29,
+  "both_versions_run_in_full": 9,
+  "same_result": 26,
+  "stopped_before": {
+   "ED-2025": "ValueError: Original filing identity mismatch",
+   "HLT-2025": "ValueError: Filing cover period mismatch",
+   "NOC-2025": "ValueError: Signal screening requires verified fiscal year labels",
+   "TKO-2025": "ValueError: Company Facts CIK mismatch"
+  },
+  "stopped_after": {
+   "ED-2025": "ValueError: Original filing identity mismatch",
+   "TKO-2025": "ValueError: Company Facts CIK mismatch"
+  }
+ },
+ "HAS-2025 | fallback off": {
+  "labels": "same",
+  "stopped": [
+   null,
+   null
+  ],
+  "new_figures": {
+   "revenue|2025-12-28": [
+    "4701300000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-131"
+   ],
+   "revenue|2024-12-29": [
+    "4135500000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-132"
+   ]
+  },
+  "changed_or_lost_figures": [],
+  "questions": [
+   [
+    "Q_CA_002",
+    "Q_CL_002"
+   ],
+   [
+    "Q_OPM_001",
+    "Q_NPM_001",
+    "Q_REV_001",
+    "Q_OPI_001",
+    "Q_NET_001",
+    "Q_CA_002",
+    "Q_CL_002"
+   ]
+  ],
+  "signals_not_computable": [
+   10,
+   5
+  ],
+  "other_company_data_same": true,
+  "new_notes": [
+   {
+    "name": "revenue",
+    "period_end": "2025-12-28",
+    "category": "income_statement_revenue_used",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/46080/000004608026000011/has-20251228.htm#f-131",
+    "original_concept": "us-gaap:Revenues",
+    "original_value": "5365900000",
+    "reason": "The imported revenue amount is not on the income statement; the verified total revenue row of that statement is used."
+   },
+   {
+    "name": "revenue",
+    "period_end": "2024-12-29",
+    "category": "income_statement_revenue_used",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/46080/000004608026000011/has-20251228.htm#f-132",
+    "original_concept": "us-gaap:Revenues",
+    "original_value": "4745900000",
+    "reason": "The imported revenue amount is not on the income statement; the verified total revenue row of that statement is used."
+   }
+  ]
+ },
+ "HLT-2025 | fallback off": {
+  "labels": [
+   {
+    "target": "not read: Unrecognized DocumentPeriodEndDate",
+    "prior": "not saved"
+   },
+   {
+    "target": "read",
+    "prior": "ASSUMED, not saved"
+   }
+  ],
+  "stopped": [
+   "ValueError: Filing cover period mismatch",
+   null
+  ],
+  "new_figures": {
+   "revenue|2024-12-31": [
+    "11174000000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-182"
+   ],
+   "operating_income|2024-12-31": [
+    "2370000000",
+    "OperatingIncomeLoss",
+    "f-212"
+   ],
+   "net_income|2024-12-31": [
+    "1535000000",
+    "NetIncomeLoss",
+    "f-239"
+   ],
+   "operating_cash_flow|2024-12-31": [
+    "2013000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-341"
+   ],
+   "accounts_receivable|2024-12-31": [
+    "1583000000",
+    "AccountsReceivableNetCurrent",
+    "f-70"
+   ],
+   "current_assets|2024-12-31": [
+    "3272000000",
+    "AssetsCurrent",
+    "f-78"
+   ],
+   "current_liabilities|2024-12-31": [
+    "4700000000",
+    "LiabilitiesCurrent",
+    "f-112"
+   ],
+   "revenue|2025-12-31": [
+    "12039000000",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "f-181"
+   ],
+   "operating_income|2025-12-31": [
+    "2693000000",
+    "OperatingIncomeLoss",
+    "f-211"
+   ],
+   "net_income|2025-12-31": [
+    "1457000000",
+    "NetIncomeLoss",
+    "f-238"
+   ],
+   "operating_cash_flow|2025-12-31": [
+    "2129000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-340"
+   ],
+   "accounts_receivable|2025-12-31": [
+    "1690000000",
+    "AccountsReceivableNetCurrent",
+    "f-69"
+   ],
+   "current_assets|2025-12-31": [
+    "2996000000",
+    "AssetsCurrent",
+    "f-77"
+   ],
+   "current_liabilities|2025-12-31": [
+    "4508000000",
+    "LiabilitiesCurrent",
+    "f-111"
+   ]
+  },
+  "changed_or_lost_figures": [],
+  "questions": [
+   null,
+   [
+    "Q_REV_001",
+    "Q_NET_001",
+    "Q_CA_001",
+    "Q_CL_001"
+   ]
+  ],
+  "signals_not_computable": [
+   0,
+   4
+  ],
+  "other_company_data_same": false,
+  "new_notes": [
+   {
+    "name": "revenue",
+    "period_end": "2024-12-31",
+    "category": "equivalent_concept_substitution",
+    "original_concept": "us-gaap:Revenues",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000007/hlt-20251231.htm#f-182",
+    "reason": "Original Concept is not tagged on the statement; a whitelisted synonym with the identical Company Facts value passed original-statement checks."
+   },
+   {
+    "name": "revenue",
+    "period_end": "2025-12-31",
+    "category": "equivalent_concept_substitution",
+    "original_concept": "us-gaap:Revenues",
+    "adopted_concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000007/hlt-20251231.htm#f-181",
+    "reason": "Original Concept is not tagged on the statement; a whitelisted synonym with the identical Company Facts value passed original-statement checks."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   },
+   {
+    "name": "current_long_term_debt",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Current maturities of long-term debt",
+     "Current portion of long-term debt"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "noncurrent_long_term_debt",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Long-term debt",
+     "Long-term debt, noncurrent"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   },
+   {
+    "name": "current_long_term_debt",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Current maturities of long-term debt",
+     "Current portion of long-term debt"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "noncurrent_long_term_debt",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [
+     "Long-term debt",
+     "Long-term debt, noncurrent"
+    ],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   }
+  ]
+ },
+ "NOC-2025 | fallback off": {
+  "labels": [
+   {
+    "target": "read",
+    "prior": "not read: Unrecognized DocumentPeriodEndDate"
+   },
+   {
+    "target": "read",
+    "prior": "read"
+   }
+  ],
+  "stopped": [
+   "ValueError: Signal screening requires verified fiscal year labels",
+   null
+  ],
+  "new_figures": {
+   "revenue|2024-12-31": [
+    "41033000000",
+    "Revenues",
+    "f-64"
+   ],
+   "operating_income|2024-12-31": [
+    "4370000000",
+    "OperatingIncomeLoss",
+    "f-82"
+   ],
+   "net_income|2024-12-31": [
+    "4174000000",
+    "NetIncomeLoss",
+    "f-103"
+   ],
+   "operating_cash_flow|2024-12-31": [
+    "4388000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-269"
+   ],
+   "accounts_receivable|2024-12-31": [
+    "1272000000",
+    "AccountsReceivableNetCurrent",
+    "f-135"
+   ],
+   "current_assets|2024-12-31": [
+    "14274000000",
+    "AssetsCurrent",
+    "f-143"
+   ],
+   "current_liabilities|2024-12-31": [
+    "14128000000",
+    "LiabilitiesCurrent",
+    "f-169"
+   ],
+   "current_long_term_debt|2024-12-31": [
+    "1582000000",
+    "LongTermDebtCurrent",
+    "f-171"
+   ],
+   "noncurrent_long_term_debt|2024-12-31": [
+    "14692000000",
+    "LongTermDebtNoncurrent",
+    "f-173"
+   ],
+   "revenue|2025-12-31": [
+    "41954000000",
+    "Revenues",
+    "f-63"
+   ],
+   "operating_income|2025-12-31": [
+    "4511000000",
+    "OperatingIncomeLoss",
+    "f-81"
+   ],
+   "net_income|2025-12-31": [
+    "4182000000",
+    "NetIncomeLoss",
+    "f-102"
+   ],
+   "operating_cash_flow|2025-12-31": [
+    "4757000000",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "f-268"
+   ],
+   "accounts_receivable|2025-12-31": [
+    "1375000000",
+    "AccountsReceivableNetCurrent",
+    "f-134"
+   ],
+   "current_assets|2025-12-31": [
+    "15287000000",
+    "AssetsCurrent",
+    "f-142"
+   ],
+   "current_liabilities|2025-12-31": [
+    "13882000000",
+    "LiabilitiesCurrent",
+    "f-168"
+   ],
+   "current_long_term_debt|2025-12-31": [
+    "534000000",
+    "LongTermDebtCurrent",
+    "f-170"
+   ],
+   "noncurrent_long_term_debt|2025-12-31": [
+    "15162000000",
+    "LongTermDebtNoncurrent",
+    "f-172"
+   ]
+  },
+  "changed_or_lost_figures": [],
+  "questions": [
+   null,
+   []
+  ],
+  "signals_not_computable": [
+   0,
+   3
+  ],
+  "other_company_data_same": false,
+  "new_notes": [
+   {
+    "name": "inventory",
+    "period_end": "2024-12-31",
+    "category": "concept_mismatch",
+    "reason": "Original mapped fact failed statement verification.",
+    "candidate_ids": [
+     "64d2185056788908e55fa1e11f5f0604b3fdeaa9f27874f2561e00657f93f741"
+    ]
+   },
+   {
+    "name": "inventory",
+    "period_end": "2025-12-31",
+    "category": "concept_mismatch",
+    "reason": "Original mapped fact failed statement verification.",
+    "candidate_ids": [
+     "385048b881f7d5b1632aa76b2e22e69c7659346abac195c9c5c8688ca7072a62"
+    ]
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2024-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "concept_not_found",
+    "reason": "No eligible fact for the mapped Company Facts concept."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "label_aliases_not_configured",
+    "reason": "No label aliases configured."
+   },
+   {
+    "name": "interest_expense",
+    "period_end": "2025-12-31",
+    "statement": "consolidated balance sheet",
+    "label_aliases": [],
+    "category": "candidate_not_found",
+    "reason": "No verified matching row; aliases or unique statement/context/unit/scale/anchor checks failed."
+   }
+  ]
+ },
+ "summary | fallback off": {
+  "filings": 29,
+  "both_versions_run_in_full": 9,
+  "same_result": 26,
+  "stopped_before": {
+   "ED-2025": "ValueError: Original filing identity mismatch",
+   "HLT-2025": "ValueError: Filing cover period mismatch",
+   "NOC-2025": "ValueError: Signal screening requires verified fiscal year labels",
+   "TKO-2025": "ValueError: Company Facts CIK mismatch"
+  },
+  "stopped_after": {
+   "ED-2025": "ValueError: Original filing identity mismatch",
+   "TKO-2025": "ValueError: Company Facts CIK mismatch"
+  }
+ }
+}

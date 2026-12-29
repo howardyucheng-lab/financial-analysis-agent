@@ -1,0 +1,45 @@
+{
+ "case": "MLM-operating-income",
+ "text": "today",
+ "replicate": 1,
+ "answer": {
+  "target_basis": "consolidated_operating_income_amount",
+  "status": "partial",
+  "claims": [
+   {
+    "index": 6,
+    "basis": "consolidated_operating_income_amount",
+    "quote": "Consolidated earnings from operations were $1.4 billion, $2.5 billion, $1.3 billion in 2025, 2024 and 2023, respectively. The 2024 amount included a $1.3 billion pretax gain on the Divestiture.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "Management explicitly identifies the divestiture gain in the 2024 consolidated operating income amount, explaining part of the year-over-year decline without accounting for the remaining changes."
+   },
+   {
+    "index": 1,
+    "basis": "other_operating_income_net",
+    "quote": "Other operating income, net, represented income of $6 million in 2025, $1.3 billion in 2024 and $25 million in 2023. The 2025 amount included $18 million of gains on land sales, which were offset by a $21 million pretax asset and portfolio rationalization charge (2025 Rationalization Charge; see Note R to the consolidated financial statements). The 2024 amount included a $1.3 billion pretax gain on the Divestiture and $28 million of gains on land sales, which were partially offset by a $50 million pretax asset and portfolio rationalization charge (2024 Rationalization Charge; see Note R to the consolidated financial statements).",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The passage explains the composition of other operating income, net, without explicitly linking those items to the change in total consolidated operating income."
+   },
+   {
+    "index": 12,
+    "basis": "other_operating_income_net",
+    "quote": "In 2024, other operating income, net, included a $1.3 billion pretax gain on the divestiture of the South Texas cement business and certain of its related ready mixed concrete operations and $28 million of gains on land sales, which were partially offset by a $50 million pretax asset and portfolio rationalization charge.",
+    "period_matches": false,
+    "support": "none",
+    "reason": "The passage describes the prior-year other operating income line item, not the 2025-versus-2024 change in consolidated operating income."
+   },
+   {
+    "index": 15,
+    "basis": "west_group_operating_income_amount",
+    "quote": "Earnings from operations for the West Group included an asset and portfolio rationalization charge of $21 million (see note R) in 2025; a $1.3 billion gain and $16 million of transaction expenses in 2024 and $6 million of transaction expenses in 2023 on the divestiture of the South Texas cement business and certain of its related ready mixed concrete operations (see Note B); and an asset and portfolio rationalization charge of $50 million (see Note R) in 2024.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The passage attributes these items to West Group operating income, not to the consolidated operating income change."
+   }
+  ],
+  "reason": "Management identifies the $1.3 billion pretax divestiture gain included in 2024 consolidated operating income, which fell from $2.5 billion in 2024 to $1.4 billion in 2025. The passages do not explain the remaining changes on a consolidated basis; the other operating income and West Group disclosures address different measures."
+ },
+ "error": null
+}

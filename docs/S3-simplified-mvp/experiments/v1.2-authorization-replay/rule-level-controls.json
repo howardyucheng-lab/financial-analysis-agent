@@ -1,0 +1,84 @@
+[
+ {
+  "case": "BC-75 SHW Paint Stores Group: first sentence (as documented in BC-75)",
+  "section_path": [
+   "Item 7. MD&A",
+   "RESULTS OF OPERATIONS"
+  ],
+  "quote": "Net sales in the Paint Stores Group increased 3.2% primarily due to selling price increases, which impacted Net sales by a mid-single digit percentage, partially offset by a low-single digit decrease in sales volume.",
+  "current_rule": [
+   "direct",
+   "company_level_section"
+  ],
+  "ixbrl_segment_members": [
+   "consumer brands group",
+   "paint stores group",
+   "performance coatings group"
+  ],
+  "candidate_rule": [
+   "direct",
+   "company_level_section"
+  ],
+  "note": "Decided by the existing rule; the candidate is not reached, so unchanged (not worse, not fixed)."
+ },
+ {
+  "case": "BC-75 SHW Paint Stores Group: full passage",
+  "section_path": [
+   "Item 7. MD&A",
+   "RESULTS OF OPERATIONS"
+  ],
+  "quote": "Net sales in the Paint Stores Group increased 3.2% primarily due to selling price increases, which impacted Net sales by a mid-single digit percentage, partially offset by a low-single digit decrease in sales volume. Net",
+  "current_rule": [
+   null,
+   "unconfirmed_financial_scope"
+  ],
+  "ixbrl_segment_members": [
+   "consumer brands group",
+   "paint stores group",
+   "performance coatings group"
+  ],
+  "candidate_rule_if_both_models_err": [
+   "direct",
+   "semantic_consolidated_confirmed"
+  ],
+  "candidate_checks": {
+   "id": "0000089800-26-000008-live-p0260",
+   "original_reason": "unconfirmed_financial_scope",
+   "hard_checks": {
+    "source_identity": true,
+    "quote_verbatim": true,
+    "target_period_named": true,
+    "not_prior_only": true,
+    "in_mdna": true,
+    "heading_not_segment_member": true
+   },
+   "semantic": {
+    "sol_ran": true,
+    "sol_support": "direct",
+    "sol_basis": "consolidated_net_sales",
+    "sol_target_basis": "consolidated_net_sales",
+    "sol_period_matches": true,
+    "sol_confirms": true,
+    "mini_nominates": true,
+    "mini_role": "direct"
+   },
+   "decision": "direct",
+   "quote": "Net sales in the Paint Stores Group increased 3.2% primarily due to selling price increases, which impacted Net sales by a mid-single digit percentage, partially offset by a low-single digit decrease in sales volume. Net sales from stores in the Paint Stores Group open for more than twelve calendar months increased 1.7% in the year over the prior year comparable period. During 2025, the Paint Stores Group opened 83 new stores and closed 3 locations for a net increase of 80 stores. The total number of stores in operation at December 31, 2025 was 4,853 in the United States, Canada and the Caribbean region. The Paint Stores Group’s objective is to grow sales through the expansion of its store base by an approximate average of 2% each year. Sales of products other than paint increased 0.5% over last year. A discussion of changes in volume versus pricing for sales of products other than paint is not pertinent due to the wide assortment of general merchandise sold.",
+   "section_path": [
+    "Item 7. MD&A",
+    "RESULTS OF OPERATIONS"
+   ]
+  },
+  "note": "No saved model output; this assumes both models misjudge the scope. The heading is not a segment member, so only the semantic condition stands between this passage and authorization."
+ },
+ {
+  "case": "BC-50 CAT p0322 (fault injection)",
+  "replayable_through_engine": false,
+  "reason": "no saved engine record or filing HTML; Sol output uses the scope-override schema without basis/target_basis",
+  "current_rule_on_quote_with_assumed_path": [
+   "direct",
+   "company_level_section"
+  ],
+  "note": "With an assumed MD&A cash-flow path the existing rule authorizes it as company_level_section; the candidate is not reached. Real path unknown (no saved record)."
+ }
+]

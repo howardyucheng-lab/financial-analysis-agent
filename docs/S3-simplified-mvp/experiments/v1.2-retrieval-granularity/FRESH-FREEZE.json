@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-14",
+ "approved_by": "Project developer: three companies, 7 questions each, A/B/D, embedding cap USD 0.02",
+ "selection": {
+  "pool": "v1.1 Diagnostic Set (Confirmation Set is reserved and not read)",
+  "order": "SHA-256('62ed4fa39983f8e253298a374609b8f1bf66bdf8|<CIK>') ascending, the sampling rule's key",
+  "eligibility": "verified target and prior fiscal year in the saved fiscal-metadata.json",
+  "order_seen": [
+   "MSI",
+   "WST",
+   "RCL",
+   "RTX",
+   "NOC(prior unavailable)",
+   "DVN",
+   "CF",
+   "GIS",
+   "ED(no data)",
+   "TKO(no data)"
+  ],
+  "selected": [
+   "MSI",
+   "WST",
+   "RCL"
+  ]
+ },
+ "questions": [
+  "Q_REV_001",
+  "Q_OPI_001",
+  "Q_OPM_001",
+  "Q_NET_001",
+  "Q_OCF_001",
+  "Q_INV_001",
+  "Q_INT_001"
+ ],
+ "configurations": {
+  "A": "existing query (question + FY FY periods ending ...), headings retained",
+  "B": "question text only, headings retained",
+  "D": "question text only, standalone headings excluded"
+ },
+ "heading_rule": "normalised paragraph text (whitespace collapsed, leading/trailing '.', ':' and spaces stripped, case-folded) equals the last element of its own section_path",
+ "top_k": 15,
+ "embedding_model": "text-embedding-3-small",
+ "embedding_cap_usd": 0.02,
+ "criteria_source": "VALIDATION-PLAN.zh-TW.md section 6",
+ "plan_sha256": "8d368066c2710321438bfd6892fef991f52836a84c46ea5a634298abc2bdbd46",
+ "annotation_protocol": "VALIDATION-PLAN.zh-TW.md section 5; labeller Claude, pending developer review; rankings not computed before labels are frozen"
+}

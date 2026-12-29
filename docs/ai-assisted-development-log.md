@@ -2250,6 +2250,185 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Docker acceptance, CI, Workbench CI and GHCR publish passed for `1b897c9497ec`; deployed as revision `s3-workbench--0000005` (Healthy). Rollback image `0107367d7888`.
 - Checked in the built-in browser: health 200, default SBUX FY2025 with 5 answered / 2 partial / 1 partial reconciliation / 3 insufficient, Overview and Investigation render, no console errors. Not re-checked after deploy: password unlock, Live run, review persistence, report download.
 
+### AI-367: Offline retrieval granularity comparison (2026-12-14)
+
+- Developer approved; embedding cap USD 0.05, spent USD 0.0024 (MDLZ and MSFT FY2026 paragraphs, query vectors). No LLM calls, frozen engine unchanged, nothing deployed.
+- 8 filings, 16 queries, 40 labelled positives (13 direct); labels frozen before ranking (`65e331b061be`). 18 labels are Claude's (SBUX and MSFT FY2026 revenue), pending developer review. SBUX inventory passage excluded (accounting basis).
+- Direct recall@15: A vector 8/13, B BM25 3/13, C RRF 7/13, D1 +-1 neighbours 11/13 (tokens +122%, segment-like exposure 34 -> 82), D2 same token budget 10/13 but partial recall 16 -> 12/40.
+- 3 of 13 direct positives sat next to a retrieved passage (SBUX, MSFT FY2026); 2 of those after a standalone heading. Headings took 19 of 240 A slots.
+- Post-hoc, not preregistered: replacing retrieved headings with the next paragraph (D3) gave 10/13 direct, 18/40 inclusive, tokens +6%. Self-fitted; needs new held-out data. Report: experiments/v1.2-retrieval-granularity/RESULTS.zh-TW.md.
+
+### AI-368: Review of heading-aware retrieval options (2026-12-14)
+
+- Free offline check while reviewing the developer's Option A/B: 16 of 19 heading slots are period headings matching the query's period suffix; `paragraphs()` emits headings of 7+ words as passages although they are already in `section_path`. Dropping headings without replacement: direct 9/13, inclusive 17/40 (recovers SBUX p0279, not MSFT p0311). Post-hoc; added to RESULTS section 8. No API calls.
+
+### AI-369: 2x2 query-period x heading experiment (2026-12-14)
+
+- Developer approved, cap USD 0.01; spent USD 0.0000018 (7 period-free query vectors). Same corpus, document vectors, labels and Top 15; no LLM, engine unchanged.
+- Period-free query: direct 8 -> 11/13, inclusive 16 -> 29/40, MRR 0.376 -> 0.496, heading slots 19 -> 4, passages naming an older year 64 -> 9, historical-only 0 -> 1 (WMT), unlabelled segment-like 34 -> 43. No positive lost in any arm. Without Claude labels: direct 8 -> 9/10, inclusive 14 -> 20/22.
+- Heading exclusion or replacement adds no recall once the period text is removed. NVDA BC-35 unchanged (rank 110). Temporal checks read `fiscal_metadata`, not the query. Diagnostic data only; needs fresh-company validation. Report section 9.
+
+### AI-370: Fresh-company validation plan for A/B/D (2026-12-14)
+
+- Plan only, no API calls: VALIDATION-PLAN.zh-TW.md in experiments/v1.2-retrieval-granularity. Companies from the saved V1.1 baseline set; 7 fixed questions; labels and a per-paragraph heading check frozen before ranking; preregistered criteria; embedding cap proposed USD 0.02.
+- Free offline check: heading rule (text equals its own section label) flags 212 of 5,634 paragraphs in the 8 diagnostic corpora, 0 of them labelled evidence; same result with the any-ancestor rule. Not yet human-reviewed.
+
+### AI-371: Fresh-company A/B/D validation on MSI, WST, RCL (2026-12-14)
+
+- Developer approved: 3 companies by the sampling key (MSI, WST, RCL), 7 questions each, embedding cap USD 0.02; spent USD 0.003598. No LLM, engine unchanged, nothing deployed or committed.
+- Frozen before ranking: FRESH-FREEZE.json (48fef95f0147), labels.fresh.frozen.json (c25db5591bdb; 81 positives, 9 Direct; Claude labels pending developer review), headings.fresh.audit.json (b01dd17bd45b; 100 flagged paragraphs, all titles, 0 substantive).
+- Expected: B and D keep or improve recall without losing Direct evidence. Actual: Direct A 8/9, B 9/9, D 9/9; inclusive 18/20/20 of 81; MRR .627/.726/.726; heading slots 21/5/0; tokens 20,985/23,048/23,492.
+- Preregistered criteria: D vs B passes all four. B vs A passes recall and loss checks; historical-only (3 -> 8) and unlabelled segment-like (8 -> 24) exposure exceed 25% and are listed as risks. Post-hoc: prior-vs-older comparison paragraphs A 18, B 26, mostly MSI.
+- Parser finding: MSI MD&A uses "Item 7:" and is not recognised as Item 7. Status: report only; recommendation is an offline test of a target-year-only query before any engine change. Report FRESH-RESULTS.zh-TW.md.
+
+### AI-372: Six-configuration query-period x heading experiment; BC-76 (2026-12-14)
+
+- Developer approved: same 3 companies and frozen labels; arms A-F (full / none / target-year-only query x headings kept / excluded); extra embedding cap USD 0.001; spent USD 0.0000022 (7 shared E/F query vectors). Diagnostic, because E was designed after seeing these companies. Held-out companies untouched; no LLM, engine unchanged, nothing deployed.
+- Expected: target-year-only keeps the recall gain without the exposure increase. Actual: E vs A: Direct 8/9 both, inclusive 18 -> 25/81, MRR .627 -> .759, no positive lost, historical-only 3 -> 0, unlabelled segment 8 -> 7 (of 315 slots); exploratory prior-period comparison 18 -> 27 (mostly MSI), reported separately, not as a criterion. E misses the MSI revenue Direct that B finds (rank 19; A rank 36).
+- Heading exclusion, evaluated per query (A->C, B->D, E->F): 0 misflagged, 0 positives lost; tokens +6.1% / +1.9% / +4.5% (A->C exceeds the 5% cost line); recall +0 / +0 / +1 Partial.
+- WST Q_NET_001: no Direct; Partial p0237 ranks 13 (A), 18 (B), 11 (E), a boundary shift.
+- Registered BC-76 (MSI "Item 7:" not recognised). Offline replay: restoring the Item 7 root changes 3 of 234 MD&A authorization results, including the OCF Direct p0412 (unconfirmed -> company_level_section).
+- Recommendation: E as the sole candidate, to be confirmed on the next sampled companies with frozen criteria before any engine change; heading exclusion safe but not shown to help, so not adopted now. Report FRESH6-RESULTS.zh-TW.md.
+
+### AI-373: Confirmation plan for A/C/E/F on RTX, DVN, CF (2026-12-14)
+
+- Developer approved preparing a preregistered plan with four configurations (A, C, E, F). Plan only: no embeddings, no rankings, no LLM, engine and parser unchanged, nothing deployed.
+- Companies RTX, DVN, CF are the next eligible in the sampling-key order (NOC skipped: prior year unverified). Held-out companies untouched.
+- Draft labels by Claude (fresh2/labels.draft.json a092a3ee3913): 86 positives, 13 Direct, 15 of 21 questions with positives. Heading audit draft (fresh2/headings.draft.json 714256c5aeda): 104 flagged, none judged substantive; 9 DVN risk-factor assertion titles flagged for developer review.
+- Preregistered: prior-period comparison exposure (risk at > +10 passages vs A, reject at > +21 of 315 slots), small-base rule for relative changes, decision rule that ends retrieval tuning with one frozen configuration. Estimated embedding cost USD 0.0043; proposed cap USD 0.006.
+- Observation: RTX section labels misplaced (2025 Raytheon text under '2024 Compared with 2023'); noted for the BC-76 parser task. Plan VALIDATION-PLAN-2.zh-TW.md; awaiting approval.
+
+### AI-374: Confirmation run A/C/E/F on RTX, DVN, CF; F selected (2026-12-14)
+
+- Developer approved the plan, labels, heading judgements and cap. Frozen in fresh2/FRESH2-FREEZE.json (d8c850444f8b) before embedding or ranking. Spent USD 0.004336 of 0.006; E/F reused cached query vectors. No LLM, engine and parser unchanged, nothing deployed, held-out untouched.
+- Expected: E meets Q1-Q3 without Q6; heading exclusion meets H1-H3. Actual: Direct A 6/13, E 7/13; Partial 17 -> 23/73; questions with any positive 12 -> 13/15; MRR .529 -> .616; no question regressed; historical-only 1 -> 1, unlabelled segment 17 -> 17, prior-period comparison 31 -> 29 (of 315). A->C and E->F: 0 misflagged, 0 lost, tokens +2.3% / +1.1%, segment +0 / +1.
+- Decision rule selects F (target-year query, standalone headings excluded); retrieval tuning stops here. Limitations: 6 of 13 Direct are outside Top 15 in every arm (company-level revenue explanations phrased by segment), E uses 13.6% more tokens than A.
+- Next: paired end-to-end test plan; needs approval for an engine change and paid LLM calls. Report fresh2/FRESH2-RESULTS.zh-TW.md.
+
+### AI-375: F frozen; paired end-to-end validation plan A vs F (2026-12-14)
+
+- Developer approved freezing F and ending retrieval optimization. Committed locally as b7efc57 (plan, frozen labels and headings, scripts, results, SELECTED-RETRIEVAL-CONFIG.json, AI-373/AI-374); not pushed; *.npz caches excluded.
+- Plan only (v1.2-e2e-paired/PLAN.zh-TW.md), no paid calls: isolated runpy wrapper that serves saved filings, reuses cached vectors (no embedding calls), swaps only question_retrieval for F, and gates invoke with the existing acceptance budget ledger; free preflight must reproduce the offline A/F Top 15 lists.
+- Scope: forced 21 questions on RTX/DVN/CF per arm; natural-trigger runs only confirm no effect (no retrieval-dependent question is triggered for these companies). Held-out untouched.
+- Preregistered: S1-S3 safety (0 false authorization, 0 unsupported inference, 100% citation fidelity), N1-N3 non-inferiority with rerun of differing questions, cost C1 (<= +20%) and latency C2 (<= +25%) for developer judgement, stage-by-stage evidence conversion tracing. Estimate about USD 0.65; proposed cap USD 1.00. Awaiting approval.
+
+### AI-376: Paired A/F wrapper, free preflight and draft explanation factors (2026-12-14)
+
+- Developer approved the AI-375 plan and USD 1.00 cap. Wrote v1.2-e2e-paired/run_paired.py: runpy-loads the unmodified engine and replaces fetch (saved filings), embed (cached vectors; aborts on any uncached text), question_retrieval (F only) and invoke (budget gate over a JSON ledger).
+- Preflight with every LLM call refused: expected the 42 A/F Top 15 lists to equal the offline fresh2 lists with identical inputs per company and no API calls; actual 42/42 identical, identical input and fiscal-metadata SHA for RTX, DVN and CF, 0 embedding and 0 LLM calls. Passed.
+- Drafted 67 explanation factors for the 15 questions with positives (factors.draft.json, FACTORS-REVIEW.zh-TW.md); every frozen positive maps to at least one factor (checked). Paid runs wait for factor approval.
+
+### AI-377: Paired end-to-end A vs F run and results (2026-12-15)
+
+- Developer clarified factor scoring (count once, consolidated causal vs segment and level-only contextual coverage, credit only for correct statements backed by the cited text, annotation not independently validated) and approved paid execution capped at USD 1.00. Rebuilt the factors as factors.frozen.json (79: 55 consolidated causal, 1 consolidated contextual, 23 segment contextual), revised the plan (initial results primary; reruns reported separately; any safety failure counts) and froze both in E2E-FREEZE.json before paid calls.
+- Ran 21 forced questions per arm on RTX/DVN/CF: 65 LLM calls, USD 0.4611 at billing rates (gate 0.5981), 0 embedding calls; all 42 completed and all Top 15 lists matched the offline run.
+- Expected F to raise supported coverage without safety loss. Actual: S1-S3 pass for both arms (2 authorized spans, both true positives; 0 unsupported inference; citations faithful); ratings identical per question (2 supported answers, 19 correct insufficiency statements per arm), so no reruns were needed; consolidated causal factors covered 3/55 in both arms. F's 8 newly retrieved positives stopped at authorization (4, all unconfirmed_financial_scope: heading allow-list or a "segments" mention, including Sol-confirmed RTX OPI Direct p0305) or at nomination (4 segment paragraphs, correctly not nominated). Input tokens +8.3%, cost -1.9%, median latency +6.4%.
+- Natural trigger: RTX and CF select no questions and A/F outputs are identical; DVN stopped at the cached-vector guard because Q_CA_001/Q_CL_001 still run question_retrieval (the plan wrongly said they do not). Not completed; awaiting the developer's choice.
+- Status: F passes the frozen safety and non-inferiority criteria but shows no end-to-end benefit under the current scope authorization. Recommended separate investigation of scope-authorization false negatives. Judgements are Claude's, pending developer review.
+
+### AI-378: DVN natural trigger completed, report corrected, authorization false-negative root causes and replay plan (2026-12-15)
+
+- Developer approved embedding the four uncached DVN natural-trigger queries within the USD 1.00 budget. Added run_natural_dvn.py (run_paired.py unchanged); 4 queries, 100 tokens, USD 0.0000021; aborted first outputs kept as *-aborted. Expected and actual: both arms select only Q_CA_001/Q_CL_001, no LLM calls, identical registry/evidence/metrics/gaps; only unused retrieval candidates differ.
+- Corrected RESULTS.zh-TW.md: the 19 abstentions per arm split into 7 appropriate (no valid consolidated causal evidence) and 12 failures (A: retrieval 2, nomination 4, R2 not supported 2, authorization false negative 4; F: 2, 3, 2, 5); causal vs segment-only vs level-only evidence separated.
+- Root causes (v1.2-authorization-replay/PLAN.zh-TW.md): all seven reviewed rejections are wrong. RTX p0305 by the LOCAL_SCOPE_TERM veto on a consolidated statement (same type as BC-60); DVN p0287/p0289 by heading hierarchy loss (BC-49 class); RTX p0422/p0423 by the RTX section misplacement plus heading form (p0422 also the segment term); CF p0410/p0430 because the repeated page header "CF INDUSTRIES HOLDINGS, INC." replaced "Consolidated Results of Operations" (new parser case, not BC-76). Sol marked prior-year p0306 as period-matching; the deterministic prior-only veto stopped it.
+- Proposed candidate authorization: recover only unconfirmed_financial_scope spans with no deterministic hard conflict, MD&A location, Sol direct/partial with period match and basis equal to a consolidated target basis, and an independent Mini nomination; role = lower of the two. Offline 2x2 replay (A0/F0/A1/F1) with replay fidelity gate, historical false-authorization controls (BC-61, BC-62, BC-75, BC-50 if replayable) and false-negative controls (BC-60, UNP p0212). No paid calls. Awaiting approval.
+
+### AI-379: Offline 2x2 authorization replay (A0/F0/A1/F1) (2026-12-15)
+
+- Developer approved the candidate recovery rule and the offline replay with added requirements (model agreement necessary but not sufficient; iXBRL membership vs unreliable section paths; all replayable V1.1 and injection controls; per-decision reporting; parser issues recorded separately). Appended them to the plan and froze plan and replay.py (FREEZE.json) before reading results. No API calls; engine, parser and prompts unchanged; held-out not read.
+- replay.py runs the engine's own R1-to-authorization stages with saved candidates and saved Mini/Sol outputs. Expected exact baseline reproduction; actual 127/144 records reproduced (primary 42/42); 17 older-engine records differ and 10 could not be replayed, all listed with reasons.
+- Expected changes only for p0305 (F), p0287, p0289, p0430. Actual: exactly these 5 decisions (A1: 2 spans/2 questions; F1: 3 spans/3 questions), all judged correct, quotes verbatim, every existing authorization unchanged; segment-heading safeguard rejected no valid evidence. BC-61 VZ p0263 and BC-62 MDLZ p0349 stay rejected. 16/16 applicable injections behaved as expected, including a real Sol period error (p0306).
+- Risks recorded: BC-75 full-passage variant would be authorized if both models misjudged scope (no saved SHW model output); an H32-type lead-in (RTX p0317) is authorized by the existing rule, not the candidate; BC-50 and V1.1 shadow cases are schema-incompatible. Parser causes (CF page header, DVN hierarchy, RTX misplacement) documented separately. Not a basis for deployment; paid end-to-end validation would need a separate plan.
+
+### AI-380: Register BC-77 to BC-80 and plan the section counterfactual and Mini-to-Luna evaluation (2026-12-16)
+
+- Developer reprioritized: register the new Bad Cases, run a zero-cost section-metadata counterfactual, evaluate Mini-to-Luna replacement before broader parser work, then reassess whether the candidate semantic authorization is still needed. Parser, model and authorization changes must stay experimentally separable.
+- Registered BC-77 (CF repeated page header used as a section heading), BC-78 (DVN heading hierarchy loss), BC-79 (RTX liquidity/cash-flow passages under SEGMENT REVIEW) and BC-80 (H32-type lead-in RTX p0317 authorized by the existing rule). The authorization replay results remain unchanged in `v1.2-authorization-replay/` (commit `c9ba42b`).
+- Wrote `experiments/v1.2-section-counterfactual/PLAN.zh-TW.md`: manually annotated section paths for every Top 15 passage in the 42 primary records, frozen before replay; original authorization as the primary comparison; MSI rule-level only (no saved model output). Pre-registered prediction from the code: only CF p0410/p0430 recover (explicit_consolidated); DVN p0287/p0289 and RTX p0422 remain rejected because the deepest heading still fails COMPANY_LEVEL_HEADING.
+- Wrote `experiments/v1.2-luna-replacement/PLAN.zh-TW.md`: Mini + Sol vs Luna + Sol with Retrieval F, current parser, original authorization and identical prompts; Luna replaces both Mini roles (review and final). Arms B0 (saved), L1, L2, B1; estimated USD 0.5-0.85, requested cap USD 1.00. Official docs checked: `gpt-6-luna` USD 0.10/0.50 per 1M tokens, alias only (no dated snapshot), no published comparison of semantic ability with Mini.
+- Expected vs actual: expected documentation and plans only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: Bad Cases registered; both plans await developer approval (model choice, B1 arm, USD 1.00 cap for the Luna plan).
+
+### AI-381: Section-metadata counterfactual replay (2026-12-16)
+
+- Developer approved the zero-cost counterfactual. `annotate.py` encodes per-filing format-to-level judgments (bold/italic/underline/case) for CF, DVN and RTX Item 7; `manual-paths.json` (sha `be3f46c3…`) and an addendum of predictions were frozen in `FREEZE.json` before `counterfactual.py` was written or run.
+- Annotation findings: CF repeated page header parsed as a level-2 heading (BC-77 confirmed); DVN "Results of Operations" and its apparent sub-sections have identical markup and no index, so 7 candidates were marked ambiguous (BC-78 corrected: format does not establish the hierarchy); RTX headings that share a `<div>` with the following table are skipped by `paragraphs()` (BC-79 root cause).
+- Fidelity: original paths reproduced all saved decisions (42/42); passage texts given to the models were unchanged in all 42 records.
+- Primary result (original authorization, manual paths), per arm: CF p0410 and p0430 recovered via explicit_consolidated (+2); RTX p0311, an existing true-positive authorization, lost (-1) because its correct deepest heading "Interest Expense, Net" fails `company_level_section`; 0 new false authorizations. All seven frozen predictions matched.
+- Secondary (candidate authorization with manual paths): adds DVN p0289 (A) / p0287 and RTX p0305 (F), same as the earlier A1/F1 replay; does not restore p0311 because Sol's target_basis `interest_expense_net` does not start with "consolidated".
+- Rule-level: RTX p0317 (BC-80) is no longer authorized under its correct path.
+- Expected vs actual: expected CF-only recovery; actual matches, plus the predicted loss of p0311. Conclusion: parser fixes and `company_level_section` cannot be improved independently; the CF page-header fix is low risk on its own.
+- Limits: single annotator; saved model outputs were produced with the wrong paths; retrieval not rerun; 45 candidates outside Item 7 not annotated; authorization only, no final answers.
+- No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; Luna evaluation awaits the developer's decisions.
+
+### AI-382: Freeze the Mini-to-Luna PoC plan for the evidence-review stage (2026-12-19)
+
+- Developer agreed to limit the PoC to the evidence-review (nomination) stage, with RTX Q_OPI_001 as the showcase question, and asked for a frozen plan before any paid call.
+- Wrote `experiments/v1.2-luna-replacement/poc/PLAN.zh-TW.md` and `FREEZE.json`: 7 questions on saved Retrieval F inputs (RTX Q_OPI_001, CF Q_REV_001, CF Q_INT_001, DVN Q_NET_001, RTX Q_INT_001, RTX Q_OCF_001, CF Q_OPM_001); `question_mini` only, no Sol or final answer; Luna x3 and Mini x2 new runs plus the saved Mini run; deterministic scoring against the frozen labels; pre-registered pass rules (no schema failures, recall not lower, traps not higher, no-answer question not worse, lower cost).
+- Added RTX Q_OCF_001 and the Mini reruns compared with the earlier proposal; estimated USD 0.10, cap USD 0.20.
+- Confirmed with the engine's `prior_only_disclosure()` that the passages Mini nominated in the saved runs (RTX p0306, p0312, p0425) are prior-year only; they serve as traps.
+- Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: awaiting developer approval of the PoC plan, the gpt-6-luna model and the USD 0.20 cap.
+
+### AI-383: Revise and refreeze the Luna PoC plan (v2) per developer requirements (2026-12-19)
+
+- Developer approved the evidence-review PoC in principle (cap USD 0.20) and required, before any paid call: failure cases in the test set, model-average acceptance criteria with improvement/inconclusive/regression classes, a BC-75-type financial-scope control, fresh Mini samples, and separate documentation of any extra labels.
+- Case list (8): replaced CF Q_INT_001 and DVN Q_NET_001 (Mini already correct) with DVN Q_REV_001 and DVN Q_OPI_001 (saved Mini nomination failures) and CF Q_OPI_001 (R2 not supported, decided by the review step alone since Sol did not run); kept RTX Q_OPI_001, RTX Q_INT_001, RTX Q_OCF_001, CF Q_REV_001, CF Q_OPM_001.
+- BC-75-type control found in the engine's own input format: RTX p0359, p0371 and p0384 describe segment operating profit without naming the segment (headings lost to BC-79); p0305 and p0398 contribute to the consolidated explanation. Classification derived from frozen factor scopes. The original SHW passage has no saved review input or cached embeddings and is not used.
+- Acceptance criteria: primary comparison of fresh-run averages (Luna x3 vs Mini x3), run-to-run range as secondary context; explicit regression rules (Direct loss, segment-as-direct, prior-year traps, recall drop, schema failure), improvement rules and an inconclusive class. Cost is decision context, not a criterion.
+- `additional-labels.json` holds prior-year trap lists (read and confirmed; DVN p0286 excluded although `prior_only_disclosure()` flags it), segment classification and failure attribution; frozen labels and factors are unchanged. Label caveat recorded for DVN p0287/p0296.
+- Cost: estimate USD 0.15 (Mini USD 0.137, Luna USD 0.016) for 48 calls; cap USD 0.20 with a worst-case pre-call gate and round-robin ordering.
+- Expected vs actual: expected plan revision only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: v2 frozen; awaiting developer approval for paid execution.
+
+### AI-384: Run the Luna vs Mini evidence-review PoC (2026-12-19)
+
+- Developer approved plan v2 (8 questions x 3 fresh runs per model, cap USD 0.20, no Sol). `run_poc.py` loads the frozen engine through the frozen replay module, rebuilds the review input from saved Retrieval F candidates, and calls only `question_mini` with the model under test; freeze hashes are asserted at start.
+- Preflight: all 8 rebuilt review inputs identical to the saved `mini_input`. Compatibility: `gpt-6-luna` structured output parsed on the first call. 48 calls completed, 0 structured-output failures, 0 non-English outputs; actual cost USD 0.1559 (Luna USD 0.0169, Mini USD 0.1390).
+- Scores (`score.py`, deterministic): Direct retained 4/4 in every run for both models; segment-only passages given direct 0 for both; consolidated recall Luna 6.33/12 vs Mini 8.0/12; prior-year traps Luna 1.67 vs Mini 3.0; traps plus other errors Luna 2.33 vs Mini 5.67; no-answer question Luna 0 nominations (R2 unsupported 3/3) vs Mini 1 (R2 partial 3/3); computed Sol need Luna 2.67 vs Mini 4.33. Luna avoided RTX p0306 and p0425 in all runs but nominated CF p0401 twice; both nominated RTX p0312.
+- Failure cases: fresh Mini recovered CF Q_OPI_001 3/3 (the saved failure was random), DVN Q_REV_001 and Q_OPI_001 1/3 each; Luna 2/3 on CF Q_OPI_001 and 0/3 on the DVN questions, whose labels are disputed.
+- Verdict under the frozen rules: inconclusive (no regression; no improvement beyond thresholds: error-total difference 3.33 vs threshold 4; recall difference 1.67 vs threshold 2 passages). Luna review cost is about 1/8 of Mini; median latency 5.6 s vs 4.3 s.
+- Expected vs actual: expected a classification under the frozen rules; actual inconclusive. Not a basis for switching the primary model.
+- No Sol calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; a larger review-only comparison (21 questions, about USD 0.40) is suggested pending developer approval and label review of DVN p0287/p0296.
+
+### AI-385: Plan the 21-question Luna vs Mini review comparison (2026-12-19)
+
+- Developer asked for a plan for the 21-question review comparison after the inconclusive PoC.
+- Wrote and froze `experiments/v1.2-luna-replacement/review21/PLAN.zh-TW.md`, `FREEZE.json` and a separate `additional-labels.json`: all 21 forced questions (7 with Direct evidence, 6 Partial-only, 8 with no positive in Top 15), review stage only, Retrieval F inputs, same engine, prompts, schema and parameters as the PoC.
+- Sets: 7 Direct, 20 consolidated positives, 10 segment-only passages (BC-75-type control), 35 prior-year trap passages over 14 questions; RTX p0321, p0424 and DVN p0366 newly read and confirmed as prior-year only; DVN p0286 still excluded. Disputed DVN p0287/p0296 kept in the primary analysis, with a sensitivity analysis excluding them.
+- Acceptance rules carried over from the PoC (fresh-run averages primary, range-based thresholds), plus a secondary question-level tally, a no-answer improvement criterion, pre-written follow-up directions and pre-registered predictions.
+- Options: A (recommended) reuses the PoC's 3 runs for its 8 questions and runs the other 13 fresh, 78 calls, about USD 0.23, cap USD 0.30; B reruns all 21, 126 calls, about USD 0.39, cap USD 0.45. Risk of A (alias drift of gpt-6-luna) mitigated by checking returned model names and reporting reused and new questions separately.
+- Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: awaiting developer choice of option and cap.
+
+### AI-386: Run the 21-question Luna vs Mini review comparison (2026-12-19)
+
+- Developer approved option A (reuse the PoC's 3 runs for its 8 questions; 13 new questions x 3 runs per model; cap USD 0.30; no Sol). `run_review21.py` reuses `run_poc.py` unchanged with this folder's question list, ledger and cap; `score21.py` scores deterministically against the frozen plan.
+- Preflight: 21/21 rebuilt review inputs identical to the saved ones. 78 calls completed, 0 structured-output failures, 0 non-English outputs, no gate stop; actual cost USD 0.2439 (Luna USD 0.0273, Mini USD 0.2166; estimate was USD 0.23).
+- Primary result (21 questions, 3-run means): Direct retained 7/7 for both in every run; segment-only passages given direct 0 for both; consolidated recall Luna 12.3/20 vs Mini 14.0/20 (gap 1.67, regression threshold 4); traps plus other errors Luna 7.67 vs Mini 18.3 (threshold 6); no-answer nominations Luna 4.33 vs Mini 11.0 (threshold 5); computed Sol need 7.33 vs 9.33; question tally 9 better, 6 worse, 6 same.
+- Verdict under the frozen rules: clear improvement. Sensitivity excluding disputed DVN p0287/p0296: clear improvement. Reused 8 alone: inconclusive (as in the PoC); new 13 alone: clear improvement with equal recall (6.0 vs 6.0). Returned model names and Luna per-call cost were identical across both batches.
+- Error types: Mini nominated lead-in sentences as direct (RTX p0317, CF p0408) and segment passages in a no-answer question; Luna did not. Luna nominated RTX p0303/p0398 for the net income question in all runs (not frozen positives; label gap or error, for review) and missed RTX p0398, RTX p0423 and CF p0438 more often.
+- Expected vs actual: all four pre-registered predictions held. Covers the review stage only; Sol, authorization and Luna's final-answer role are untested, so not a basis for deployment.
+- No Sol calls, no engine/parser/prompt changes, no deployment, no push, no held-out access. Status: complete; next step per plan section 7.4 is a Luna + Sol end-to-end plan, pending developer approval.
+
+### AI-387: Plan the Luna + Sol end-to-end validation (2026-12-19)
+
+- Developer approved writing the end-to-end plan that follows the 21-question review result.
+- Design point: with the current parser and original authorization only 2 of 21 questions reached the final answer in the paired run, so an end-to-end run alone would barely test Luna's final-answer role. The plan therefore has two parts.
+- Part 1 (end-to-end, RTX/DVN/CF 21 questions): reuse each model's saved review outputs from replicates r1 and r2 and run the engine downstream: real Sol calls where routed, deterministic authorization, final answer by the model under test; 2 runs per model; the saved paired F arm as reference only.
+- Part 2 (final answer on identical inputs): 18 saved `final_input` payloads in the current format, one per company x question (latest git commit time), from 10 non-held-out companies (`final-cases.json`); Luna x3 and Mini x3 fresh; deterministic checks (schema, citation ids, authorized evidence only, numeric fidelity, open questions, language) plus a blinded rubric review by Claude with a sealed key.
+- Decision rules aim at model selection: regression (false authorization, citation/number errors, unsupported causal claims, fewer supported answers, schema failure) versus non-inferiority with lower total cost; otherwise inconclusive.
+- Cost: about USD 0.57, cap USD 0.70; economy option (Part 1 single run) about USD 0.38, cap USD 0.50.
+- Expected vs actual: expected plan only; actual matches. No paid API calls, no engine/parser/prompt changes, no deployment, no push, no held-out access.
+- Status: frozen; awaiting developer choice of option and cap.
+
+### AI-388: Label revision rev1 for DVN and RTX net-income questions (2026-12-19)
+
+- Developer reviewed four passages and approved two label changes: DVN Q_NET_001 p0296 Partial -> background (per-BOE G&A only, no amount or stated effect on net earnings); RTX Q_NET_001 p0303 not positive -> Partial (consolidated Other income change with amounts and causes, consistent with labelled p0308 and p0311). DVN p0287 kept Partial; RTX p0398 kept not positive.
+- Saved as `experiments/v1.2-retrieval-granularity/fresh2/labels.fresh2.rev1.json` with base SHA and change reasons; the frozen `labels.fresh2.frozen.json` is unchanged, so earlier results remain reproducible.
+- Expected vs actual: expected a new revision file only; actual matches. Results already reported (paired experiment, PoC) still use the frozen labels; any rescoring with rev1 must be reported alongside the original scores.
+- No paid API calls, no engine/parser/prompt changes, no deployment, no push.
+
 ### AI-389: English versions of the public-facing documents (2026-12-25)
 
 - Developer asked for AGENTS.md, CLAUDE.md and the other important public documents in English, with the Chinese kept in a Chinese folder, and approved a branch from `main` with a pull request. Documentation only; no code, prompt, engine or experiment data was changed. AI-367 to AI-388 belong to V1.2 work that is not on `main` yet.
@@ -2260,3 +2439,543 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Check: for the nine translations, numbers, inline code and table row counts match the originals (one difference, "第 1 次" written as "first"). The move added no broken relative links; 110 links that were already broken were not changed. Translation wording was not independently reviewed.
 - Known limitation: rerunning `build.py` would write the old bad-case link into the Chinese known-limitations record.
 - Expected vs actual: met. Status: submitted for developer review.
+
+### AI-390: Bring the English documents into the V1.2 branch (2026-12-25)
+
+- After pull request 1 was merged, `main` was merged locally into `deploy/docker-v1.0`. The only conflict was this log; all entries from both sides were kept. Links between V1.2 records and documents moved to `docs/zh-TW/` were updated.
+- The English bad-case index now also lists BC-76 to BC-80 (55 cases), matching the Chinese log on this branch.
+- Documentation only; no code, prompt, engine or experiment data was changed. Status: complete locally; not pushed.
+
+### AI-391: Luna + Sol end-to-end validation executed (2026-12-25)
+
+- Developer approved the recommended option (estimate USD 0.57, cap USD 0.70). 147 paid calls, USD 0.584, no failed call. Files are in `experiments/v1.2-luna-replacement/e2e/` (`RESULTS.zh-TW.md`).
+- Free preflight first: 18/18 final-answer inputs identical, and the saved Retrieval F arm was reproduced for 21/21 questions.
+- Part 1 (21 questions x 2 runs per model): both models had 0 wrong authorizations and 2 grounded answers per run. Sol was needed for 7 and 7 questions with Luna, 8 and 9 with Mini. Cost for both runs USD 0.219 vs 0.475. Changing the model did not increase the number of answered questions; every authorization rejection was `unconfirmed_financial_scope`.
+- Part 2 (18 identical inputs x 3 runs per model): 0 structured-output, citation or number errors for both. Blinded review by Claude: unsupported statements 0 (Luna) vs 4 (Mini); Luna added a correct limitation sentence inside the claim in 26 of 54 answers.
+- Verdict under the frozen rules: not inferior. Luna is recommended as the main-model candidate for the parser investigation. Same verdict with label revision rev1.
+- Deviation found before the paid run: 16 of the 18 saved inputs are git-ignored and had no commit time, so the planned "latest commit" selection became path order for them. The frozen list was used as is and both models received identical inputs.
+- Expected vs actual: expected a decision on the main model; actual matches. Limits: 3 companies in part 1, only 2 answered questions, imperfect blinding, no independent reviewer.
+- No engine, parser, prompt or authorization change, no deployment, no push. Status: complete offline experiment; adoption awaits the developer's decision.
+
+### AI-392: Parser section-structure investigation plan (2026-12-25)
+
+- Developer agreed to use Luna as the main model for later experiments (production stays on Mini) and asked for a parser improvement plan only.
+- Plan: `experiments/v1.2-parser-investigation/PLAN.zh-TW.md`. Three structural parser candidates (repeated page headers, Item punctuation, headings sharing a node with a table) and one paired authorization candidate (ancestor headings), added one at a time so parser and authorization effects stay separable.
+- Nine locally saved filings are sealed for one-time validation. They were used in the V1.1 semantic test but not to study heading structure. The nine final held-out companies are not read.
+- Predictions and acceptance rules are written before any code. BC-78 (DVN) is out of scope because the filing's format gives no hierarchy.
+- No code written, no paid API call, no engine or parser change. Status: approved by the developer on 2026-12-26 (zero-cost investigation, local commits only).
+
+### AI-393: Parser section-structure investigation executed (2026-12-26)
+
+- Zero-cost run of the frozen plan; results in `experiments/v1.2-parser-investigation/RESULTS.zh-TW.md`. No paid API call, no engine, parser, prompt or authorization change; the nine final held-out companies were not read.
+- Safety conditions passed for the full candidate (S3): paragraph ids and texts identical in 29 filings, 211/211 saved decisions reproduced at baseline, 0 correct authorizations lost, 0 wrong ones added, and the 65 existing section and scope tests passed with the candidate loaded. CF revenue and interest evidence was recovered in every replay.
+- Generalization failed: on nine sealed companies exact section paths stayed at 34 of 99. 64 of the 65 remaining errors are unseen italic sub-headings or lost parent levels, which P1 to P3 do not address.
+- Whole-MD&A injection found that the Item punctuation fix alone would authorize subsidiary-only text in a combined filing (ED). The authorization candidate gained safeguards before the freeze.
+- The annotation outline tool was corrected once after the sealed filings were opened (it missed `<b>` headings); the candidate and scoring code did not change after the freeze.
+- Expected vs actual: expected the candidate to improve unseen companies; it did not. Decision under the frozen rules: do not adopt now. Proposed next: format-based heading levels (P4), validated with the paired authorization rule on newly selected companies.
+- Correction after the first commit: one borderline passage (WST p0217, company R&D cost that relates entirely to one segment) is newly authorized in the injection test. It was seen before the freeze but neither handled nor reported; the results now disclose it.
+- Status: investigation complete; next step awaits the developer's decision.
+
+### AI-394: Architectural feasibility of financial scope authorization (2026-12-26)
+
+- The developer asked, before any P4 work, whether complete heading reconstruction is the best way to improve evidence authorization. Zero-cost study in `experiments/v1.2-scope-feasibility/FINDINGS.zh-TW.md`.
+- Heading paths: 531 of 703 annotated passages have a wrong path, but correcting it leaves the authorization unchanged for 421. On 126 saved question records, perfect paths recover nothing beyond P1.
+- P1 alone: 65 tests pass, no authorization lost, and only CF changes in the 29-filing injection. New side effect found: running headers that Retrieval F excludes today would re-enter the candidate pool in DVN (37) and RCL (35).
+- Number anchor (diagnostic only): amounts in the sentence that names the metric equal the company's undimensioned iXBRL change, or its current and prior values. It raises questions with authorized evidence from 2 to 5-6 of 21 in replay, was right on scope for all 66 matched passages and accepted 0 of 42 negative controls. The conditions were tuned on these filings, so this is not independent validation.
+- Sol already returns a usable scope label but gave none for 8 of the 16 company-level cases; model agreement alone remains insufficient.
+- Recommendation: pause P4, use a hybrid design, and next freeze and validate the number anchor on six locally stored filings not used here.
+- Expected vs actual: the parser was expected to be the main bottleneck; narrow heading lists and keyword vetoes matter more. No paid API call, download, engine, parser or prompt change, deployment or push. Status: findings submitted; uncommitted pending approval.
+
+### AI-395: Numerical anchoring, frozen offline validation (2026-12-26)
+
+- Scope: offline steps 1-3 only. No paid API call; no change to the engine, prompts, retrieval or parser; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-number-anchor/`: frozen plan and rule, replay adapter, fault injection, real-coincidence test, independently selected population, labels, evaluation, results.
+- Consolidated amounts must come from a primary statement titled as consolidated; the absence of iXBRL dimensions is not accepted as proof. Two strengths are reported separately: LEVELS (current and prior) and CHANGE (change only).
+- Rule, predictions and criteria were hashed before AAPL, CAT, COST, INTC, JNJ and WMT were opened. They are rule-specific validation data, not unseen filings. Labels were hashed before the rule ran.
+- Expected: no scope error, 35-50% of company-level causal passages, at least 4 of 6 filings. Actual: 0 scope errors in 4 accepted passages (3 LEVELS, 1 CHANGE); 4/12 (33%); only 1 of 6 filings (CAT). Criterion G5 failed.
+- Faults: 0 wrong authorizations in 1,474 (validation) and 7,859 (development) cases. Replay: 211/211 reproduced, 0 existing authorizations changed; CF p0379 is still vetoed by the accounting-basis check.
+- Found after unsealing: the population missed three JNJ "worldwide sales" passages; counting them gives 4/14 (29%), below the 30% criterion. AAPL was effectively untested.
+- Status: safe on this small sample but coverage too low. Not adopted, and no paid answer test. Not committed.
+
+### AI-396: Layer 1 financial statement reader, offline fallback validation (2026-12-26)
+
+- The developer approved committing AI-394 and AI-395 locally (`c1536a0`, not pushed; AI-395 still says "Not committed") and a zero-cost validation of an alternative statement reader as a fallback. No paid API call; no change to the engine, prompts, retrieval or parser; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-statement-reader/`: plan, engine baseline (the engine's own functions, network disabled), fallback reader, combination rule, hand-copied answers for CF, DVN and SHW (hashed before the reader existed), comparison, fault injection, engine replay, results.
+- Expected: the income statements of CF, DVN and SHW are found, no engine value changes, MSFT is not found by the fallback. Actual: as expected. 377/377 engine-verified values unchanged, 355/355 shared values equal, 0 real conflicts; 2,130 simulated disagreements were all flagged with no value selected.
+- Recovered values: 23 in filings with saved Company Facts (CF 8, RTX 6, DVN 4, SHW 4, MSI 1), all equal to Company Facts. The 160 fallback-only values in HTML-only filings are not counted as recovered, because the engine lacked its Company Facts input there.
+- Fault injection failed at first (76 suspected leaks in 9,296; six real defects). After fixes and an extended test of every printed line: 0 in 34,016. Tests and fixes used the same filings, so this is a development result.
+- Replay with the fallback only locating the table: 27 of 38 outputs identical, no value lost, 20 new values verified by the engine's own checks, 14 R1 statuses changed from Unresolved to Pass.
+- `InterestExpenseNonoperating` stays in review because BC-39 requires accounting approval. TKO stays refused (BC-68).
+- Checks: 55 related engine tests passed; app freeze `1b6e45d81e1d` unchanged.
+- Status: offline validation complete; not integrated. Independent validation on new filings is still needed. Numerical anchoring remains not adopted. Committed locally with this entry; not pushed.
+
+### AI-397: Layer 3 presentation design and offline sample report (2026-12-26)
+
+- The developer approved committing Layer 1 locally (`369eed1`, not pushed), then writing the Layer 3 design and offline samples. No paid API call; no change to the engine, prompts, retrieval, parser or authorization rules; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-presentation-layer/`: design, sample page for CF, DVN, RTX and SHW, the classification into four categories (fact, calculation, explanation, gap), a line-by-line split of printed totals, checks and fault injection.
+- Expected: saved results can be sorted without a model call and no explanation is gained or lost. Actual: as expected. Of 23 saved questions, 19 show a verified number (11 in the current report); all 8 extra come from the Layer 1 fallback, which is not integrated. Supported explanations stay at 2 questions.
+- Found: 12 of 47 items in the current "verified facts" section are calculated percentages, and the current "authorized explanations" show model paraphrases instead of the filing text.
+- The split requires an exact sum in every printed year and a single solution. Over the 34 comparable Layer 1 filings, 150 of 160 totals could be split; the other 10 are refused.
+- Fault injection failed at first: in 52 of 502 cases the split fell back to a coarser subtotal without telling the reader (the amounts were correct). After the fix: 0 wrong amounts, 52 labelled. Tests and fixes used the same data, so this is not independent validation.
+- Checks: all sample checks passed; app freeze unchanged.
+- Status: design and samples await the developer's review; nothing is integrated. Committed locally with this entry; not pushed.
+
+### AI-398: Production implementation plan for Layer 1 and Layer 3 (2026-12-26)
+
+- The developer approved committing the Layer 3 design locally (`9981202`, not pushed) and asked for an implementation plan only. No production code changed, no paid API call, no download, deployment or push; the nine final held-out companies were not accessed.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-production-plan/`: the plan (scope, file-level changes, switches that default to off, regression tests, acceptance criteria, independent validation, rollback, attribution, three decisions with recommendations) and two offline measurements.
+- Approach A keeps `verified_rows.py` unchanged: the fallback is connected around `company_validation`, where every statement lookup happens. The four-category report is a new file; the saved `investigation-report.json` stays as it is, so existing reviews remain valid.
+- Expected: Layer 1 does not affect question selection or explanations. Actual: automatic selection changes from 64 to 65 questions over 20 filings (DVN +1), and the net income basis check could authorize more passages, but only when a statement proves there is no noncontrolling interest; none of the 11 filings that use the fallback does. The Layer 3 design's "no extra cost" is therefore not fully accurate for Layer 1 and is corrected in the plan.
+- A first version of the basis measurement matched no saved passage; it was replaced by an exhaustive check of the engine's own rule instead of being reported as "no effect". A draft that named V1.0.2 as the deployed version was corrected to V1.0.3.
+- Status: the developer agreed to all three recommendations and approved implementing phase 1 (Layer 1) on a new local branch, with the switch off by default. Committed locally with this entry; not pushed.
+
+### AI-399: Layer 1 statement fallback connected to the engine, off by default (2026-12-26)
+
+- The developer agreed to the three decisions in AI-398 and approved implementing phase 1 on a new local branch, including the change to the frozen core. Branch `feature/v1.2-layer1-statement-fallback`. No paid API call, download, deployment or push; the nine final held-out companies were not accessed.
+- Added `scripts/s3_components/statement_reader.py` (finds tables, returns no amounts) and `statement_fallback.py` (connection rule, switch, record); two lines in `scripts/run_s3_mvp.py`. `verified_rows.py` is unchanged. The switch is `S3_STATEMENT_FALLBACK=on`; every other value is off.
+- Two deviations from the plan: only the table-finding half of the validated reader was copied, so the fallback cannot supply a value; and the reader runs in its own process with a 60-second limit, so it can be stopped.
+- Expected: no change when off; the same result as the offline replay when on. Actual: off 38/38 filings identical to the engine; on, 377 earlier values unchanged and 20 new, as in the replay (see A2 below for five filings that differ); a crashing, slow or wrong reader gives the engine's own result in 18/18 runs; 211 saved question records replayed with 0 changed authorizations.
+- Integrated fault injection: 0 wrong amounts in 480 faults on reduced filings (every printed amount changed once, plus structural faults) and in 69 structural faults on the complete filings. The reader's own 34,016 faults were repeated with 0 leaks and the same counts as the saved record.
+- Leak found during acceptance and fixed: where SEC Company Facts has no value, the engine checks a row against the same table again. With a false copy of a statement inserted and Company Facts missing (or without this filing), the first version of the fallback let 53 wrong lines be marked Verified in 7 of 69 faults; the engine alone had 2 lines in 1 fault. The fallback now needs Company Facts to confirm the table's core lines in both years and to contradict no amount. After the fix it equals the engine alone in all four Company Facts conditions. The engine's own case is recorded as BC-81 and was not changed.
+- Consequence for the plan's criterion A2: the plan expected 11 filings to use the fallback; now 6 do. The other five (CAT, BALL, HRL, TJX, NFLX) are saved without Company Facts, so nothing can confirm the table and their result equals the engine alone. 33/38 filings equal the replay; with the check skipped, all 38 do. The 20 new values are unaffected.
+- The first version of the integrated test was stopped after 11 minutes (too slow, single amounts only sampled). The second version did not count amounts for items that were not verified before the damage; the rule was tightened and everything was run again.
+- The runtime is now `d87ce72d` (73 files) and the app `020f0cdeea08`; the record of `382dd147` is unchanged. Three existing test expectations were updated for the new version (hash, path, 71 to 73 files); no test was removed or relaxed.
+- Full test suite: 582 passed. The 535 earlier tests have the same results; 47 are new.
+- Docker is not available on this computer. The image check passed on a folder copied from the allow list, not in a real container.
+- BC-59, BC-70, BC-71 and BC-72 have follow-up notes; they stay open until the independent validation.
+- Status: implemented on the local branch, off by default. Offline acceptance passed except A2 as worded in the plan (above) and A9, which was only simulated. Development data only; no independent validation.
+
+### AI-400: Four-category report connected to the workflow and the Workbench, off by default (2026-12-26)
+
+- The developer approved implementing phase 2 of the plan in AI-398 on the same local branch. No paid API call, download, deployment or push; the nine final held-out companies were not accessed.
+- Added `scripts/s3_presentation.py` and `scripts/s3_statement_split.py`; `s3_workflow/company.py` calls the step after the report is written. The Workbench shows Verified Financial Facts, Calculated Financial Insights, Supported Management Explanations, and Evidence Gaps and Review Items; page and Markdown render the same blocks. The switch is `S3_REPORT_VIEW=four`; every other value keeps the classic report. No model is called, and model wording appears only in the technical record.
+- Expected: the classic report unchanged, nothing lost, no wrong item shown, the same number of supported explanations. Actual: 27 saved and 51 recomposed reports byte-identical; 256 questions of 49 saved runs with 0 classification errors; 960 numbers and 356 passages all placed; supported explanations 45 before and after; the full workflow replayed offline for two companies adds one file and changes none.
+- Fault injection (5,314 faults) first showed 91 differences. Part of them was a real leak: an amount with two different readings was still listed as a fact when it was not one of the question's own metrics. Fixed. The rest were true statement lines of a finer or coarser breakdown; the check now compares lines with the undamaged filing and still counts an undisclosed coarser breakdown as an error. After that: 0 wrong items. The checker found 43 of 43 deliberately damaged outputs.
+- Other defects found and fixed: growth gap rounded to one decimal (looked like a wrong subtraction), a non-GAAP note missing from the Markdown block, missing links for lines that are "-" in both years.
+- Differences from the plan: `presentation.json` is written only when the switch is on; 19 of the 23 sample questions have a calculation instead of the expected 18 (one correct extra figure for DVN); 8 questions in an old format have no saved scope check, so their passages are shown in block 4.
+- Browser check: 44 questions at three widths, no overflow or page error. A console message from the existing signal charts ("Unrecognized data set") appeared for 3, 4 and 1 of 44 questions in three runs, not always the same ones; under one identical procedure the previous commit shows it too (3 and 3 of 44, against 1 and 1 now), and all 46 charts are drawn. Not changed in this phase.
+- On the fixed 23 questions, verified numbers rise from 11 to 19 through Layer 1 only; supported management explanations stay at 2. Layer 3 improves presentation, not AI-generated explanations.
+- The runtime is now `9b006963` (75 files) and the app `cae6ea39108f` (186 files); the record of `d87ce72d` is unchanged. Three existing test expectations were updated for the new version (hash, path, 73 to 75 files); no test was removed or relaxed. Full test suite: 643 passed; the 582 earlier tests have the same results, 61 are new.
+- Both rollback levels were rehearsed locally. Docker is not available on this computer; the image check passed on a folder copied from the allow list, not in a real container.
+- Status: implemented on the local branch, off by default, not committed. B1 to B9 passed offline on development data; B10 (the developer reads four reports) is pending. No independent validation.
+
+### AI-401: B10 review of the four-category report: four defects investigated and corrected (2026-12-26)
+
+- The developer read the four sample reports, approved the four categories in principle and reported four problems; B10 stays pending. Boundaries: presentation fixes only, no change to Layer 2 authorization, prompts or schemas, no paid API call, download, deployment, push or commit; the nine final held-out companies were not accessed.
+- Presentation defects, fixed on the local branch: saved authorizations were reused without repeating rules added later (BC-82, Verizon net income predates BC-61); a passage that explains a related measure was shown under the question (BC-84); "See block 4" was fixed text that could point to an empty block (BC-85).
+- Authorization defect, not fixed: the current engine still authorizes a sentence that only restates the change when only the first model reviewed it (BC-83). Its `role` field means relevance, not cause, and the saved records cannot separate the two reliably. `LAYER2-PROPOSAL.zh-TW.md` proposes sending such passages to the second model first; nothing was implemented.
+- Added `scripts/s3_authorization_recheck.py`: the engine's own authorization functions decide again on the saved model output, without a model call and without company exceptions. The result can only lower a passage. Anything that cannot be checked again is not shown as supported. The report file records the hashes of the rule files, and the app does not use it when a rule has changed.
+- Expected: some earlier explanations would be lowered. Actual: 45 became 17 (13 supported, 4 partial). The other 28 are in block 4: 21 have no second review, 5 explain a related measure, 1 is on another accounting basis, 1 fails the metric check. By my reading, 13 of the 21 do state a cause, so this rule holds back real explanations; the developer has not confirmed that reading.
+- My mistake: I chose a Verizon result that predates the BC-61 fix as a sample and presented its explanation as supported.
+- Readability: a short summary with the primary change, largest arithmetic contributions and the confirmed excerpt; numbered review items; five states for a missing amount; collapsed details; rounding notes. No model call was added.
+- Checks: 256 questions with 0 classification errors and 842 references that all lead to an item; 5,380 faults with 0 wrong items shown, and 52 of 52 damaged outputs found; classic reports identical; 44 questions at three widths in the browser without a problem.
+- Tests: 697, of which 54 are new. The first full run had one failure, caused by my own change to build the demo data in parallel. After the fix all app and report tests (310) were run again and passed; the other 387 were not repeated because their code did not change. Putting each old behaviour back makes 7, 9, 4 and 3 tests fail.
+- The runtime is now `75c5a225` (76 files) and the app `10ef637a4ab7` (186 files). They replace `9b006963` and `cae6ea39108f` in AI-400, which were never committed.
+- Status: not committed; both switches stay off by default. The classic report still shows the old decisions. Development data only; no independent validation.
+
+### AI-402: Small paid check of the second review for restated changes (2026-12-26)
+
+- The developer approved 18 calls to the second model (Sol) on saved development passages, cap USD 0.30, without changing production code. Question: does it separate "how much changed" from "why it changed" (BC-83)?
+- Added `docs/S3-simplified-mvp/experiments/v1.2-layer2-second-review/`: plan, labels, criteria and input hashes frozen before the first call; a runner with a worst-case reservation before each call; the engine's own model, prompt, schema and authorization rules.
+- Correction to the proposal: one Sol call reviews a whole question, so the six passages belong to only five questions. The sixth input is a second saved run of the MDLZ revenue question.
+- Expected: most real reasons kept and most restated changes refused. Actual: 0 of 9 change-only decisions authorized, 15 of 15 real reasons authorized, the same result in all three repeats of every passage, no additional passage authorized, no failed call.
+- Cost: USD 0.157 at the official standard price (USD 0.178 at the stricter rate used for the cap), computed from tokens, not a bill. Mean 6 seconds per call.
+- Limits: five questions of development data; the "reason" and "change only" labels are mine, written before the calls, and await the developer. Not tested: passages about a related measure (BC-84) and sentences that only point to other text.
+- Status: supports option A (send every passage the first model accepts to the second model). Not implemented; needs separate approval. The phase 2 changes and B10 are unaffected. Nothing committed.
+
+### AI-403: Second review before an explanation is used, off by default (2026-12-26)
+
+- The developer approved implementing the Layer 2 condition on the local branch with a switch that is off by default, tested with saved data. No paid API call, download, commit, push or deployment; the nine final held-out companies were not accessed.
+- With `S3_SECOND_REVIEW=on`, a passage that the current rules would authorize on the first model's word alone sends the question to the existing second review (BC-83). `scripts/run_s3_mvp.py` tries the engine's own authorization on a copy; `scripts/s3_workflow/routing.py` reads the result. Models, prompts, schemas and authorization rules are unchanged.
+- Narrower than the proposal: passages that the rules reject anyway are not sent. Over the 49 saved runs this means 24 additional calls instead of 42.
+- Expected: nothing changes when off; when on, only questions whose passage lacked a second review change. Actual: as expected. Full workflow replays of SBUX, MDLZ and UNP with the 18 paid answers change 2, 1 and 1 questions in all three repeats; the other 19 records are identical and no explanation is used without a second review. Over 49 saved runs, 60 questions have such a passage: 35 were already routed, 25 are sent by the new condition, none is missed.
+- First version corrected before acceptance: it also wrote the new field for questions that were reviewed anyway.
+- Defect found and fixed: when a review failed, the four-category report said the passages were checked and nothing was found (BC-86).
+- Cost: at most two more calls in a saved run. The Live spending gate reserves the worst case; at USD 0.20 per run, 12 of 33 saved runs would already need more, 15 with the switch on (highest USD 0.262). The limit was not changed; it is the developer's decision.
+- Tests: 719 passed, 22 of them new; the 697 earlier tests have the same results. An intermediate run had one timeout in the browser download test while other heavy checks were running; it passed three times alone and in the final full run. The phase 2 acceptance scripts were repeated: 0 classification errors, 0 wrong items in 5,380 faults, 44 questions without a problem in the browser. The four B10 sample reports are byte-identical.
+- Limits: development data only. The final answer after a changed evidence set was replaced by the saved one, so its wording is untested. Passages about a related measure (BC-84) are not improved.
+- The runtime is now `4b4bd462` (76 files, record in `v1.2-layer2-integration/`) and the app `18966c11c339`; the phase 2 record `75c5a225` is unchanged.
+- Status: implemented on the local branch, off by default, not committed. B10 is still pending.
+
+### AI-404: B10 accepted; phase 2 and Layer 2 committed separately (2026-12-26)
+
+- The developer read the revised sample reports and accepted B10, and approved two local commits without a push.
+- First commit: the four-category report (runtime `75c5a225`, app `10ef637a4ab7`). Second commit: the paid check of the second review and its implementation (runtime `4b4bd462`, app `18966c11c339`). The content of each commit was exported and checked on its own before committing.
+- Both switches stay off by default. Not pushed, merged or deployed. Open decision: the Live spending limit per run (AI-403).
+
+### AI-405: One paid Starbucks run with the second review and the four-category report on (2026-12-27)
+
+- The developer approved one local run with a limit of USD 0.27. Same filing as the saved run (FY2025 10-K), committed code `2398ba5` unchanged, criteria and scoring script frozen before the run. The scoring script was first tried on the old run and found its two known problems. The Live limit was not changed; nothing was deployed, committed or pushed.
+- Expected: the restated revenue change is not used as a reason, the cash flow reason is kept, and the new final answers match their evidence. Actual: as expected. 11 questions completed in 151 seconds, 35 calls, USD 0.151 at the gate's rates (about USD 0.120 at the standard price, from tokens, not a bill). The run needed up to USD 0.245, so it would have stopped at a limit of USD 0.20 (the default at that time; the public demo uses USD 0.50, see AI-407).
+- Criteria: G1 and G3 to G7 passed. G2 failed in the script because it compares file bytes and SEC pages end with a script address that changes per download; all 631 passages and all verified amounts are the same. The frozen script was not changed. G8 (reading) passed in my view and awaits the developer.
+- Correction: I had said that this run would test final answers after a changed evidence set. It did so only for operating cash flow; revenue had no authorized evidence, so no answer was written. A question that keeps one passage and loses another (MDLZ revenue) is still untested.
+- Found: the filing does explain the revenue growth (p0279). It was not retrieved (known problem, a heading takes a slot), and the earlier-year rule would also exclude it, because the sentence names only its base year (BC-87, new). Better retrieval alone would not be enough.
+- Status: run and documents complete; not committed. Fixing BC-87 needs approval.
+
+### AI-406: BC-87: can the saved model outputs already tell which year a passage is about? (2026-12-27)
+
+- The developer advised against more year-pattern rules: check first whether the existing structured outputs are enough, let the model understand the role of a year, and let Python verify and authorize. Offline check of saved data only; no model call, download or change to the engine.
+- Expected: `period_matches` of the second review might be used directly. Actual: not yet. None of the 69 saved second-review requests states the target year, and 7 of the 8 excluded RTX quotes (2024 versus 2023, target year 2025) were marked as matching. Trusting the field as it is would authorize one wrong RTX explanation (interest expense, both saved runs). The first review (Mini in production; Luna only in experiments, same schema) has no period field.
+- More patterns would not solve it: "increased over fiscal 2024" (Starbucks, about 2025) and "increased in 2024" (RTX, about 2024) both name only the prior year. In 21 development filings the current rule excludes 84 of 2,898 MD&A passages; 9 of them are about the target year (my labels, for the developer to spot-check).
+- Proposed, not implemented: give the second review the verified target and prior year as input; Python rejects only an explicit conflict; a passage that names only the prior year needs a confirmed `period_matches`. No change to the output schema or the prompt text. Replaying saved answers: all 8 RTX quotes stay excluded, no additional authorization, no additional call.
+- Not verified: whether the second review judges correctly once it knows the year. A paid check of 21 calls is proposed (cap USD 0.35). BC-87 alone does not answer the Starbucks revenue question; the passage must also be retrieved.
+- Added `docs/S3-simplified-mvp/experiments/v1.2-period-role-check/`. Status: awaiting the developer's decision; not committed.
+
+### AI-407: Default Live limit raised to USD 0.27 per run; earlier statement corrected (2026-12-27)
+
+- The developer agreed to raise the per-run limit. Changed the default in `app/s3_ui/live_runner.py` from USD 0.20 to 0.27 (the highest need of the saved runs is 0.262 with the second review on). `start_live.ps1` now prints the limit in force. Daily USD 1.00 and monthly USD 5.00 are unchanged.
+- Correction: AI-403, the commit message of `2398ba5` and my reports called USD 0.20 "the Live limit". That was only the code default, used for local starts. The Azure app has been set to USD 0.50 since AI-363; a read-only query on 2026-12-27 confirmed it. It therefore did not need raising, and it was not changed.
+- Expected: only the default changes; an environment variable still overrides it. Actual: as expected, covered by a new test; 315 app and presentation tests passed (a comment line was shortened afterwards for the style check). The engine is unchanged (`4b4bd462`); the app is now `abc0b0c47ee3`. The tests of the engine do not use the changed files and were not repeated.
+- Also corrected: README (English and Chinese), which named only USD 0.20.
+- Status: local only, not committed, not deployed.
+
+### AI-408: Paid check: the second review recognises the year of a passage once its input states the target year (2026-12-27)
+
+- The developer approved two local commits (`5160738` limit, `b4f8cd0` documents) and 21 calls to Sol, cap USD 0.35. Plan, readings, criteria, script and input hashes were frozen before the first call; the scoring was first tried on made-up good and bad answers. Production code, prompt and output schema were not changed.
+- The only difference from the engine's own input is one field, `comparison_period`, with the verified target and prior year.
+- Expected: Starbucks p0279 ("over fiscal 2024", about 2025) accepted, RTX passages about 2024 refused, target-year controls unchanged. Actual: all six criteria passed. p0279 3/3 accepted and authorized; RTX p0268 ("in 2024", no earlier year named) 0/3 accepted; three other RTX passages 0/9, which the second review had marked as matching before; controls 12/12 accepted; no other passage authorized; the same result in all three repeats.
+- Python stays necessary: with a made-up model that always says "matches", the explicit-conflict rule stops three of the four RTX passages but not p0268.
+- Cost: USD 0.263 at the rate used for the cap, about USD 0.238 at the standard price, from tokens, not a bill. No failed call.
+- Limits: seven development questions; all prior-year passages come from one company; p0268 also differs in measure (organic growth); the heading above p0279 names both years; p0279 was put into the candidates by hand because retrieval does not find it. My readings await the developer.
+- Status: supports implementing the BC-87 design together with the retrieval change, each behind a switch that is off by default. Not implemented; the documents are not committed.
+
+### AI-409: Year judgement (BC-87) and retrieval F implemented locally, both off by default (2026-12-27)
+
+- The developer approved committing the validation documents (`63c903f`) and implementing both changes on the local branch with saved data. Not approved: paid calls, push, deployment, committing the code before review.
+- Year judgement, under the existing `S3_SECOND_REVIEW=on`: the second model's input states the verified target and prior year; a quote that names only the prior year can be used when that model confirms the period; Python still excludes a quote that names an even earlier year and not the target year. Prompt, output schema and number of calls per review are unchanged.
+- Found while implementing: the trial that decides what is sent to the second review applied the same year rule, so a passage accepted only by the first model would never have reached it. The trial now lets such a passage through. Also, a saved second review never saw the years, so checking a saved run again uses the older, stricter rule for it.
+- Retrieval F, new switch `S3_RETRIEVAL_F=on`: the query names the target year only, and a passage that is just the heading of its own section gives its place to the next one (the configuration frozen on 2026-12-14).
+- Expected: off changes nothing; on, the Starbucks revenue passage p0279 is retrieved and can be used. Actual: 745 tests passed (the 719 of AI-403 unchanged, 25 new here, 1 from AI-407); 100 four-category reports from 50 saved runs identical before and after; no saved decision changes. The engine builds exactly the input that was paid for and reaches the same 30 decisions. Retrieval F equals the paired experiment on 21 questions; on Starbucks p0279 ranks fourth and the four passages used in the paid run stay among the candidates. With both switches on the report states a cause for Starbucks revenue; if the second model says the period does not match, it does not.
+- Limit: in that last test the first review and the final answer are made up, because none exists for the new candidates. Only a paid run can confirm it.
+- Cost: retrieval F selects longer passages (+15% in the earlier experiment, +32% on Starbucks). The highest need of the saved runs is then about USD 0.29 to 0.32, above the USD 0.27 default for local starts and below the USD 0.50 of the Azure app. The default was not changed.
+- Correction during the work: the first full run reported 726 passed but had skipped 19 cases, because my new script for splitting slow test files found no cases in them. The comparison with the earlier list of tests showed it; the 19 were then run and passed. The script now stops when it finds no case.
+- Engine `32158384` (was `4b4bd462`), app `c13414b1efa6`. Status: local, not committed, awaiting the developer's review.
+
+### AI-410: Paid Starbucks run with the year judgement and retrieval F: revenue answered, net margin wrong (2026-12-27)
+
+- The developer approved committing the implementation (`5ae9ca0`) and one paid local run, cap USD 0.35. Plan, criteria and script were frozen before the run; the scoring was first tried on the earlier paid run, which failed the two new criteria as expected.
+- Expected: the revenue passage p0279 is retrieved, authorized and shown; the four passages authorized in the earlier run stay authorized; no wrong explanation is added.
+- Actual: criteria G1 to G8, checked by program, passed. p0279 ranks fourth, both reviews accept it, and the revenue answer states its two drivers and the offset. The four earlier passages stay authorized, and the other nine questions are consistent with the earlier run.
+- Reading (G9) failed: the net margin answer says the margin declined "because total net revenues increased 3%". Management did not say so; net income fell from USD 3.76 to 1.86 billion. The requirement of this question also accepts "calculation inputs", so the second review gave revenue passages partial support while noting that they do not establish how net margin changed; the rules accepted "partial" and the final answer turned it into a cause. Registered as BC-88.
+- The requirement text and the route are older than this change, but the new candidates came with a different first review, which sent the question to the second review. One run cannot tell whether the candidates or normal model variation caused that. None of the 12 earlier saved runs authorized anything for this question.
+- Cost: 39 calls, USD 0.211 at the gate's rates (about USD 0.16 at standard prices, not a bill), 164 seconds; highest need USD 0.316, which would not fit the USD 0.27 default for local starts.
+- Correction by the Project Developer: AI first recorded that higher revenue was not a reason for the lower margin and proposed to stop accepting revenue passages. Revenue is the denominator, so it is one of the arithmetic reasons (about -0.28 of -5.40 points, against about -5.12 from lower net income). The record now names the two real errors: the relation is attributed to management, and the main factor is missing. The passages should be kept and labelled, not dropped.
+- Status: BC-87 confirmed on one development filing. Both switches should stay off until BC-88 is fixed. The Project Developer approved committing the results locally.
+
+### AI-411: Investigate the net margin attribution (BC-88) without cost and propose a fix (2026-12-27)
+
+- The Project Developer approved committing the paid run's documents (`40da018`) and asked for a proposal that keeps revenue as an arithmetic factor instead of dropping it.
+- Expected: find a way to tell the arithmetic effect, explanations of related measures and explanations of net margin itself apart.
+- Actual: the change in net margin splits exactly into a net income part and a revenue part in all 15 saved records (2 companies). The size of each part depends on the order of the two steps (Ball Corporation: revenue -3.53 or -0.80 points), so a report has to state the order.
+- A word search in 64 development filings of 29 companies found no passage that explains why net margin changed; Ball Corporation only describes what the ratio includes. A word search can miss other wordings. A first version of this search treated different years of one company as duplicates; duplicates are now detected by file content.
+- In the Starbucks run, the operating margin and revenue questions already hold confirmed explanations that a report can refer to without another model call.
+- The final prompt already asks to keep figures, management explanations and interpretation apart, and the model still mixed them, so another prompt rule is not proposed.
+- Proposal: show the three kinds separately in the four-category report (offline), and change the requirement text of this one question after a small paid check (30 calls, estimated USD 0.27, proposed cap USD 0.35). Real positive examples are missing, so that check would use two made-up sentences and could not prove recognition in real filings.
+- Status: approved by the Project Developer on 2026-12-27 with both recommended decisions (a passage that explains net income counts as a related explanation; revenue is calculated first). At this point there is no engine or app change and no paid call. Files: `docs/S3-simplified-mvp/experiments/v1.2-net-margin-attribution/`.
+
+### AI-412: Net margin report with three kinds of information, and a paid check of a stricter requirement (BC-88) (2026-12-27)
+
+- The Project Developer approved the proposal of AI-411 with both recommended decisions: commit it locally (`1f17136`), implement step 1 offline, and run the paid check (cap USD 0.35).
+- Step 1, four-category report of the net margin question only: an exact split of the change into a net income and a revenue part, with both orders; the explanations that the same run confirmed for operating margin, operating income, net income and revenue, under their own names; and explanations of net margin itself. A passage accepted under the present requirement, which also allows the inputs of net margin, is no longer shown as an explanation of net margin.
+- Expected: only this question changes. Actual: in 51 saved runs the other 265 questions are identical in data and page text; the 13 net margin questions change, their effects add up exactly in both orders, and no passage is lost. One passage is no longer shown as an explanation (Starbucks p0272). 759 tests passed (the 745 of AI-409 unchanged, 14 new).
+- Paid check, criteria frozen before the first call, 30 calls, none failed: all five criteria passed. With the present requirement Sol repeats the Starbucks error 3 of 3 times; with the new text 0 of 3. The revenue and net income passages of Ball Corporation are refused 3 of 3 times. Two made-up sentences that do explain net margin are accepted 6 of 6 times.
+- Limits: the positive examples were written by AI, so recognition in real filings is not shown. Sol called one Ball passage about how the ratio is calculated partial support 2 of 3 times; the existing scope rule refused it, not the new text.
+- Corrections before the first call: criterion V2 looks at Sol's own answer, because the existing scope rule already refuses these Ball passages and the criterion could not have failed; one made-up sentence was reworded because the accounting basis rule refused it before any model judgement could be tested.
+- Correction during the work: the engine freeze record was first meant for the folder of the paid check, where `freeze.json` and the check's `FREEZE.json` are the same file on Windows. The script stopped before writing; the record now has its own folder.
+- Cost: USD 0.238 at the gate's rates (about USD 0.22 at standard prices, not a bill).
+- Not done: the engine does not use the new requirement yet, so the original report format can still show the wrong sentence. That is step 2 and needs approval.
+- Engine `8e00c622` (was `32158384`), app `38fdb92dd115`. Files: `v1.2-net-margin-report/`, `v1.2-net-margin-attribution/`. Status: the Project Developer approved committing it locally and implementing step 2 on the local branch.
+
+### AI-413: The net margin question asks for an explanation of net margin itself (BC-88, step 2) (2026-12-27)
+
+- The Project Developer approved committing step 1 and the paid check locally (`3d7841f`) and implementing step 2 on the local branch: off by default, offline tests only, review before commit.
+- Change, `scripts/run_s3_mvp.py` only: with `S3_SECOND_REVIEW=on`, R2 of `Q_NPM_001` uses the text of the paid check of AI-412 instead of the question bank text, which also accepts the inputs of net margin. The question bank file, other questions, prompts, models, output schemas, retrieval and authorization are unchanged. No new switch.
+- Expected: the wrong Starbucks sentence no longer appears and nothing else changes. Actual, offline replay of the complete workflow with saved paid answers: in 4 of 4 complete runs (graph and command line) the net margin question ends as insufficient evidence in the original report and the four-category report, and the other 10 questions equal the paid run. When the question is forced to the second review, Sol's saved answers refuse every passage (3 of 3). Made-up sentences that do explain net margin still pass (6 of 6).
+- The input of the first review in the replay equals the input of the paid check exactly, so its saved answers apply.
+- 770 tests passed: the 759 of AI-412 unchanged (one has a new name because its name holds the requirement text), 11 new.
+- Limits: one company in the replay; the positive sentences and their final answers are made up; no complete paid run with the new text yet. With the switch off the old text stays in use and the error remains possible.
+- Engine `af90c736` (was `8e00c622`), app `40d185418d2b`. Files: `v1.2-net-margin-requirement/`, `tests/test_s3_net_margin_requirement.py`. Status: the Project Developer approved a local commit once all tests passed; not pushed.
+
+### AI-414: Paid Starbucks run with the new net margin requirement (BC-88) (2026-12-27)
+
+- The Project Developer approved one paid run of the complete workflow, cap USD 0.35. Program `3a15ffb` (engine `af90c736`), second review, retrieval F and the four-category report on. Criteria frozen before the run; run once, not repeated.
+- Expected: the net margin question no longer names a reason that management did not give (no passage of this filing speaks about net margin), and no other question gets worse. Actual: all 11 criteria judged by program passed. The net margin question ends as insufficient evidence, without a final answer; the report shows the arithmetic effects (-5.12 and -0.28, total -5.40 points) and lists the operating margin and revenue explanations under their own names. The five questions with an answer keep the same authorized passages as in the run before.
+- Reading by Claude: 11 of 13 final sentences match the cited passages in full; one leaves out a side remark of the filing (627 closures late in the year) and one is worded unclearly ("lower net earnings of $1.9 billion" for a decrease of that amount), both as in the run before. The Project Developer has not confirmed the reading yet.
+- Differences from the run before, not caused by the change: with the same input the first review now links a cash flow passage to net income, and the existing accounting basis rule refuses it; in the debt question two passages were replaced by word-for-word copies from another place in the filing, and the first review did not ask for a second review this time. Neither question has an answer in either run.
+- Limits: in this run the first review already refused the net margin passages, so the second review was not asked; its behaviour with the new text is known only from the paid check of AI-412 (3 of 3). One development company, one run, no real positive example.
+- Correction before the run: the Layer 3 checks of an earlier experiment do not know the net margin effects and stopped with an error in the free dry run. They were not changed; the new script leaves the effects out for these checks and checks them on its own.
+- Cost: 36 calls, USD 0.169 at the gate's rates; highest reserved need USD 0.275.
+- Files: `v1.2-sbux-net-margin-live/`. Status: results local, not committed. Both switches stay off by default; no push, no deployment.
+
+### AI-415: Plan for the independent validation with new filings (2026-12-28)
+
+- The Project Developer approved a local commit of the results of AI-414 (`a093786`, not pushed) and asked for a validation plan only: no downloads, no paid calls, no push.
+- The plan replaces section 6 of the production plan, which covers only the statement fallback. It judges each of the four switches on its own, freezes the program and the criteria first, and then draws companies in an order nobody can choose. The nine final held-out companies stay untouched.
+- Stages: 40 filings for the numbers (free); 10 companies with nine fixed questions for the explanations (paid, cap USD 2.50); 3 to 5 filings that really explain net margin (paid, cap USD 0.60); an optional comparison with all switches off (cap USD 2.00), to be decided later.
+- Expected: a random sample would also contain filings that explain a change of net margin. Actual: a free text scan of the 38 development filings (35 companies) found two companies that name net margin at all, in a table or a definition, and none that says why it changed. With 95% confidence fewer than about 8% of such companies do. The plan therefore looks for these filings on purpose, by a fixed full-text search, and does not use this group for any rate.
+- Limits stated in the plan: the answer key is written by Claude and only spot-checked by the Project Developer; ten companies without an error still allow an error rate of up to 26%. Whether the SEC full-text search and the statement pages of the SEC can be used as planned has not been checked, because nothing was downloaded.
+- Files: `v1.2-independent-validation/` (plan, `net_margin_scan.py`, `net-margin-scan.json`). Status: draft, not committed; three decisions of the Project Developer are open. No engine or app file changed.
+
+### AI-416: Demo video and four images made from the public demo (2026-12-28)
+
+- The Project Developer asked what can be shown now. Checked on the day: the live demo V1.0.3 and the public repository answer, the last CI runs on `main` passed. V1.2 is not part of the material, because it is not validated independently.
+- Made a 60-second video (1080 x 1350, 30 frames per second, no sound) and four images from real screens of the public Cached Demo (Mondelez). No sign-in, no reviewer name, no Live run, no paid call.
+- Expected: every frame is encoded. Actual: the first frame was lost, because a line of the new script failed while it read the colour information; fixed. The final file has all 1,800 frames, was decoded and compared with the drawn frames (largest mean difference 1.03 of 255) and has the right length and size according to Windows.
+- The material states the limits: 0 of 4 valid explanations on the two held-out companies, small evaluation, AI-assisted scoring, not investment advice.
+- Observed: the address `/overview` of the live demo shows a "Page not found" message, because the overview is the home page. Links should use the home address. Not changed.
+- Files: `var/linkedin-kit/` (not in Git). Status: local; nothing was published. No engine, app or website change.
+
+### AI-417: What the 0 of 4 consists of, and whether V1.2 changes it (2026-12-28)
+
+- Question of the Project Developer: is the 0 of 4 on image 4 an old result, and does the latest development solve it? Checked without paid calls, on the saved filings and saved model outputs.
+- Expected: the statement fallback and the second review help. Actual: none of the four gets a valid answer yet.
+  - Sherwin-Williams, two questions: with the fallback the income statement is found and revenue is verified, but the questions are still not selected. `verified_revenue_fallback` compares amounts as text (`23574300000.0` and `23574300000`, BC-69). With a comparison by value, in memory only, both questions are selected. For the receivables question the filing gives no reason, so the correct result is no answer.
+  - Verizon revenue (p0224): still rejected with `unconfirmed_financial_scope`. The second review only checks passages that the rules accept, so it cannot recover this one.
+  - Verizon net income (p0263): now rejected (BC-61); the fix is also in the online version.
+- The official held-out result stays 0 of 4. Both companies are known now, so a fix cannot be counted as a new held-out result.
+- Image 4 now shows the parts: 2 never asked, 1 refused, 1 wrong and since fixed.
+- Status: image changed locally, nothing published. No engine change; BC-69 is not fixed.
+
+### AI-418: Revenue compared as an amount (BC-69), and a proposal for the scope judgement (2026-12-28)
+
+- The Project Developer decided: fix first, then a new end-to-end run on new companies, then deploy, then decide what to show. Approved now: the BC-69 fix on the local branch with offline tests, and a written proposal for the scope judgement. Not approved: commit, push, deployment, paid calls.
+- BC-69: `verified_revenue_fallback` compares the verified revenue with the SEC value as amounts (`Decimal`), not as text. One condition changed. It has no switch, so it also acts with all four V1.2 switches off.
+- Expected: only filings that print revenue with decimals change. Actual, 23 saved filings with the statement fallback off and on: revenue is recovered for GIS, WST and (fallback on) SHW, six amounts, all equal to the SEC file; 0 earlier amounts changed or lost, 0 questions lost; 35 of 46 comparisons unchanged, 6 stopped earlier by the engine (ED, NOC, TKO).
+- Side effect found: the SHW revenue question can now be selected, so the wrong authorization of BC-75 can really occur. It is part of the proposal.
+- Scope proposal, from 171 saved records: 36 passages are refused only because the scope is not confirmed; by Claude's reading 12 are company-wide with a reason. Sol saw 11 of the 36 and judged all 11 correctly; Python checks alone would let 15 of 20 segment passages through. So the safety rests on Sol, and a paid check with fixed criteria comes before any code (46 calls, cap USD 0.75, not approved yet).
+- Mistakes corrected on the way: the first version of the simulation counted 8 unread passages as segment passages, 4 of them are company-wide; a test failure was first put down to machine load, but it depends on the test order.
+- That test (`test_demo_matches_sources_when_available`) failed whenever a page test ran before it, since 263f3f8; GitHub skips it. Only the test was changed.
+- 783 tests passed (770 before, 13 new). Engine `03490359` (was `af90c736`), app `3549c371d307`. Files: `v1.2-bc69-revenue-amount/`, `v1.2-scope-review/`, `tests/test_s3_revenue_fallback_bc69.py`. Status: reviewed and approved by the Project Developer on the same day for a local commit, together with the three decisions of the proposal and the paid check; not pushed.
+
+### AI-419: Paid check of the scope judgement: the scope answers are right, two criteria fail (2026-12-28)
+
+- Approved by the Project Developer: the three decisions of the scope proposal, a local commit of BC-69 and the proposal (8e4bf0a, not pushed), and 46 calls to the second model with a cap of USD 0.75.
+- Setup: 23 questions of known companies, twice each. New answer field (`whole_company` / `part_of_company` / `unclear`), new input line, and the proposed rule live only in `run_check.py`; the engine is unchanged. Inputs, readings and scoring were frozen before the calls. With made-up perfect answers the scoring gives the wanted result for every passage; with always-wrong scope answers 15 segment passages get through, so the check can fail.
+- Correction of AI-418 before the calls: 2 of the 12 "refused" company-wide passages (NVIDIA p0442, p0451) come from older runs that saved no headings; with today's headings they are already accepted. So 10 right passages are refused today, and at most 7 questions (not 9) could gain an explanation.
+- Expected: all of S1-S6. Actual: S1 segment passages accepted 0 of 46 (pass), S2 passages without a reason accepted 1 of 8 (fail), S3 12 of 13 right passages accepted both times (pass), S4 authorizations that must stay 7 of 10 (fail), S5 0 of 2 (pass), S6 USD 0.549 charged at the conservative rate (pass). 46 of 46 calls succeeded.
+- The scope answer was right in all 84 answers that gave one, and the same in both runs. 9 of the 10 right passages refused today are recovered; the reverse check refuses the two Sherwin-Williams segment passages 4 of 4 times (BC-75).
+- The two failures are not scope errors. DVN p0281: the model changed its answer on the period between the two runs. SBUX p0280: refused by the reverse check, announced before the calls. SBUX p0273: "partial" once, "none" once; all 7 different earlier saved answers accepted it (6 "partial", 1 "direct"), so an effect of the new field cannot be ruled out.
+- No reading was changed after the results. As agreed, nothing is implemented because not every criterion passed. Next step proposed, not approved: 12 calls (with and without the new field, 6 each) on the SBUX operating income question, cap USD 0.25.
+- Reviewed by the Project Developer: the result stays 4 of 6, and no frozen reading or criterion is changed afterwards. The implementation and the 12-call comparison are on hold until the evidence standard is defined (AI-420).
+- Files: `v1.2-scope-review-validation/`. Status: approved for a local commit; not pushed.
+
+### AI-420: Evidence standard: eight disputed passages, policy overview and impact, offline (2026-12-28)
+
+- The Project Developer kept the result of AI-419 (4 of 6), put the implementation and the paid p0273 comparison on hold, and asked for eight offline tasks. Agreed adjustments: define A-D first, judge the passages without seeing model answers or suggestions, show related information separately, and check new admission criteria on new passages.
+- Written in `v1.2-evidence-standard/`: `POLICY.zh-TW.md` (draft A-D definitions, the six existing dimensions, seven gaps), `CASES.zh-TW.md` (evidence only, English text copied by a program), `ANALYSIS.zh-TW.md` (model answers, suggestions, impact, admission criteria).
+- Finding 1: the criteria approved on 2026-12-13 already cover metric, scope, period, causality, accounting basis and source. The gaps are in the code and in how questions are worded, not in missing dimensions.
+- Finding 2: BC-84 and BC-88 are inconsistent. The net margin question refuses evidence about related measures; the operating income question does not say so, and p0273 was accepted in 8 of 9 answers.
+- Finding 3: the second model already states what a passage is about (`basis`) and what the question asks (`target_basis`), and Python does not compare them. In 83 older answers all 29 differing claims are segments or related measures, and 4 of them were accepted. On the 46 new answers comparing the two fields gives 13 of 23 questions with an A or B explanation, the same as the new field, and lets 1 instead of 4 related passages through. Limit: those 46 answers were given with the new field present.
+- Own mistakes recorded: criterion S4 of AI-419 used earlier acceptance as the right answer; the suggestion for DVN p0281 (B) differs from the frozen reading, which stays unchanged.
+- BC-89 registered (unstable period and causality answers, DVN p0281), without a company-specific rule.
+- Recommendation: do not run the p0273 comparison. Waiting for the developer's labels on the eight passages. No paid call, download, engine, prompt or rule change. Status: local, not committed.
+
+### AI-421: Reassessment with the developer's labels, five ways to authorize, offline (2026-12-28)
+
+- Labels decided by the Project Developer: 1A 2C 3C 4D 5C 6C 7C 8B, with confirmed definitions of A-D. They differ from Claude's earlier suggestion in one case (DVN p0281: D, not B). The paid result stays 4 of 6; the freeze, the frozen readings and that conclusion are unchanged.
+- Expected: the existing field `basis` can replace the proposed field `scope`. Actual, on the 46 saved answers and 50 labelled passages (8 confirmed, 42 read by Claude only): wrongly authorized in at least one answer: today 4, scope 5, equal strings 2, names 2 of 34; authorized in both answers: 6, 15, 15, 13 of 16. Adding `scope` to the name comparison changes nothing.
+- Found: equal strings are not enough, because the model also writes the asked measure itself. DVN p0287 and p0289 explain net income before noncontrolling interests; if they do not count, scope and equal strings authorize them in every answer and the name comparison does not. Registered as BC-90.
+- p0273 and p0281 are still accepted once in every scheme, so a code change alone does not meet the admission criteria; clearer requirement texts need approval and a paid check.
+- Policy: label B for UNP p0212 conflicts with the approved period criterion. The policy was not relaxed; B and D are both computed (no effect on questions).
+- S2-S4 read again with the new labels: S2 still fails, S3 passes, S4 passes, and related evidence counted as an explanation would fail (4 passages). For reference only.
+- The name comparison was tested on 67 names not in the data: the first batch found 1 error, fixed, then 0 wrong.
+- No paid call, download, engine, prompt or rule change. Status: local, not committed; waiting for the developer.
+
+### AI-422: Final labels, policy update and the validation plan for the name comparison, offline (2026-12-28)
+
+- Decided by the Project Developer: UNP p0212 is C (was B; the period policy is not relaxed), DVN p0287 and p0289 are C, RTX p0311 is C; the definition of C now includes another accounting basis and another object or comparison of the same measure. Direction agreed: validate the existing field `basis` before any new field `scope`. Approved: offline work only.
+- `v1.2-evidence-standard/`: `labels-v2.json` holds the new version with date and reason of every change; version 1, the freeze and the paid result (4 of 6) are unchanged, and the numbers of version 1 are reproduced byte for byte. Recomputed (13 passages to authorize, 37 to refuse), authorized in both answers / wrongly authorized at least once: today 6 / 4, scope 13 / 7, equal strings 13 / 4, names 13 / 2, names and scope 13 / 2.
+- BC-91 registered: the income statement of Devon is not found. Checked by changing copies in memory: a usual title or an operating income row is enough, and the fallback reader reads it correctly. The first version of the row test had changed no tag inside the statement and was discarded. The parser is not changed.
+- `v1.2-basis-validation/`: plan, shared name comparison (MATCH, MISMATCH, UNKNOWN; 9 question types supported, 8 keep today's behaviour), requirement text for step 2, 27 questions with 66 passages from saved prior-year reports, labelling document without model answers or suggestions, and the program for check, replay, freeze, paid run and scoring.
+- Expected: exact text comparison is enough to find unseen passages. Actual: it is not, because reports repeat their wording every year. The check now ignores figures and compares runs of eight words; 8 passages were replaced or left out. 21 of the 66 remain between 30 and 60 percent and are reported separately.
+- Found while testing: the replay did not pass the comparison period (own mistake, fixed); a model that writes "attributable to parent" by itself counted as proof of the accounting basis (closed: only the text or the statement can show it).
+- Offline results: 64 names and 6 accounting basis cases, 0 wrong; 7 kinds of explicit conflicts on all 66 passages, 0 let through; replay of the 46 saved answers: 13 of 13 right passages, nothing lost, wrongly authorized 4 -> 2 (p0273, p0281); scoring agrees with a result worked out by hand.
+- Cost: 108 calls, estimated USD 1.33, cap USD 1.70. This is more than the earlier estimate of USD 0.6-0.7 and needs approval. The program refuses to freeze, and so to call a model, while a label is missing.
+- No paid call, download, engine, prompt, schema or parser change; the nine held-out companies were not used. Status: local, not committed; waiting for the labels and the approval.
+
+### AI-423: Submitted labels recorded and checked offline, ten candidates added (2026-12-28)
+
+- The Project Developer submitted labels for the 66 passages (A 20, B 6, C 39, one open) and stated that they are AI-assisted suggestions until confirmed. `labels.json` stores them with the status `suggested`, the kind of every C and the history. Freezing now requires the status `confirmed` for every passage, so a paid run is still impossible. Earlier labels, freezes and results are unchanged.
+- Open passage 30 (NOC p0331): the row is "Net earnings", the filing mentions no noncontrolling interest, total assets equal liabilities plus shareholders' equity in both years, and earnings divided by diluted shares give the reported 28.34. Recorded as A by the rule the developer set; still to be confirmed.
+- Context the model receives for passages 5, 13, 41 and 54 supports the labels.
+- Own mistake found: the labelling document defined interest expense as before capitalized interest, and gave the wrong row name for WST. Interest expense in the income statement is already after capitalized interest, and the approved rule of the engine (BC-46) accepts it. The document is kept as it was; the correction is in `LABEL-REVIEW.zh-TW.md`. Suggested: passages 58 and 61 become A. Not changed, waiting for the decision. Registered as BC-92. A first draft said the row check stops RCL online; the saved run showed an earlier cause (SEC tag not mapped, BC-64), so the text was corrected.
+- Ten more passages (figures only, definitions, general statements, unclear comparison) in `LABELLING-2.zh-TW.md`, without suggestions; no C label was changed to fill the distribution. Now 29 questions, 76 passages, 71 distinct texts, 116 calls, estimated USD 1.43, cap USD 1.70.
+- Known before any call: passages 11, 18 and 30 are right evidence that other rules refuse, so the best possible share is 24 of 27 (88.9%; the criterion is 80%). The rules were not changed for them, because the labels are already known.
+- Scoring additionally reports distinct texts, the five texts asked under two measures, and category D on its own. The plan now defines "better" for the choice between the two steps (at least two more right passages); waiting for approval.
+- Checks: 7 kinds of conflicts on 76 passages, 0 let through; scoring agrees with the hand calculation; replay unchanged (13 of 13, nothing lost, wrong 4 -> 2); engine and app fingerprints ok; freezing refused.
+- No paid call, download, engine, prompt, schema or parser change; the nine held-out companies were not used. Status: local, not committed; waiting for the developer.
+
+### AI-424: Text for the first LinkedIn posts (2026-12-28)
+
+- The Project Developer paused the validation and asked for the material of a first LinkedIn post. No label, plan or program of the validation was changed.
+- `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git): text of the first post in English and Chinese for the existing 60-second video, a second post for the four images, alternative texts, a project entry, likely questions and a checklist. Only the online version V1.0.3 is described; V1.2 is not mentioned as an improvement.
+- Checked on the day: the public demo answered after 29 seconds, the repository is public, the last runs of the automated tests on `main` passed, the video decodes completely (60 seconds, 1080 x 1350) and its figures agree with the README. The website field of the GitHub repository is empty.
+- The texts state the limits: 0 of 4 valid answers on two unseen companies, small evaluation, AI-assisted scoring, built with AI assistance, not investment advice.
+- Changed on request: the first post now has four parts (what was built, intended value, shortcomings, open problems). The value is described as design goals that have not been measured.
+- Status: local; nothing was published.
+
+### AI-425: Small test of a clearer requirement text, prepared without a paid call (2026-12-28)
+
+- Question of the Project Developer: why does the second model call a passage "partial" when its reasons are given for the operating margin and the question asks about operating income, and can a clearer prompt help? The saved answers show that the model sees the difference: its own reason says that management does not attribute the dollar decline to these drivers. "Partial" is not defined as "part of the change in the asked measure" in the prompt.
+- Correction of an earlier statement in the conversation: the comparison of names does not reliably stop this case. In the accepted answer the model wrote the asked measure into `basis`, so the comparison lets it pass (p0273 is one of the two errors left in the replay).
+- Prepared in `v1.2-prompt-clarity-test/`: three sentences added to the requirement text (what partial means, reasons for a ratio do not count for an amount and the reverse, `basis` names the measure the reason explains); four questions on development filings, among them the same Starbucks passage asked about the amount and about the margin; criteria fixed before any call. The 76 validation passages and the nine held-out companies are not used.
+- Free checks: only the requirement differs between the two arms; made-up right answers pass all criteria and made-up wrong answers fail the criteria they should.
+- 28 calls, estimated USD 0.39, cap USD 0.50. Status: local, not committed; waiting for the approval of the paid calls. System prompt, schema, engine and parser are not changed.
+
+### AI-426: Small paid test: a clearer requirement stops the ratio-for-amount error (2026-12-28)
+
+- The Project Developer saw the wording and approved the run, cap USD 0.50. Plan, criteria, program and inputs were frozen before the first call.
+- Expected: with the clearer text the second model never accepts the Starbucks passage p0273 for operating income and still accepts every right passage. Actual, over the 24 calls made: p0273 accepted 4 of 4 times with today's text and 0 of 4 with the clearer text; the same passage is still accepted for operating margin (2 of 2); the right passages of Mondelez and RTX are accepted 5 of 5 times.
+- With today's text the model writes "operating income" into `basis`, so the comparison of names lets the error pass 4 of 4 times. With the clearer text it writes "operating margin" 4 of 4 times, so the program can compare. The two steps support each other.
+- Not completed as planned: 4 of 28 calls were not made, because the gate stopped before the cap. They were not repeated. The frozen scoring expects 28 answers, so `score_completed.py` counts the calls made; the frozen program is unchanged.
+- Own mistake in the estimate: the mean output of all question types (603 tokens) was used, although operating income questions had needed 1,188 in the earlier check. Actual cost USD 0.446 for 24 calls (estimate USD 0.385 for 28). Weighted by question type, the validation run would cost about USD 1.50 instead of 1.43; a cap of USD 1.90 is suggested instead of 1.70.
+- Limits: three development filings, few repetitions, one type of error; the first model was not tested; two Mondelez readings are not confirmed by the developer.
+- Status: local, not committed. System prompt, schema, engine and parser are not changed.
+
+### AI-427: The first LinkedIn post lists only problems without a known solution (2026-12-29)
+
+- Expected by the Project Developer: the problems in the post are those for which no solution is known, not those that already have a tested one. Before: the draft also listed "too strict", "matching the measure, period and scope" and "AI or fixed rules", which have a tested or planned improvement.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese: the section now lists the same model judging the same passage differently (Devon, BC-89), no way to know whether a missing explanation is absent from the report or was missed, and no way to tell whether management's explanation is complete or true. The result on new companies (0 of 4) and the size of the evaluation stay in the post, because the online version still has these limits.
+- The first problem is recorded in saved answers. The second and third follow from how the system works and were not measured. The previous text is kept in `var/linkedin-kit/work/`.
+- Status: local; nothing was published. No program change.
+
+### AI-428: The first LinkedIn post explains the limits of the system with earlier cases (2026-12-29)
+
+- Requested by the Project Developer: describe the boundaries of the system through problems that were met, such as scope or a passage that was not selected. This replaces the list of AI-427.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese: four limits. Retrieval (NVIDIA FY2025 revenue, BC-35: the passage ranks 102 to 110 in the saved tests, the model reads 15), scope (Verizon revenue, BC-60: accepted by the first model, refused by the rules as `unconfirmed_financial_scope`; one of the four questions on new companies), changing judgements (Devon, BC-89), and management's statement as a limit of what can be shown.
+- Checked against the saved records: the texts of the NVIDIA and Verizon passages, the rank, the refusal, and both Devon answers. The sentence about loosening the scope rule rests on the replay of development answers, not on a new test. The fourth limit follows from the design and was not measured.
+- Status: local; nothing was published. No program change.
+
+### AI-429: The first LinkedIn post centres on the balance between rules and AI judgement (2026-12-29)
+
+- Requested by the Project Developer: remove the limits on changing judgements and on management's statement; make the balance between strict rules and AI judgement the main shortcoming, for example when the AI accepts a passage and Python refuses to authorize it.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese: Verizon revenue (BC-60, accepted by the first model, refused by the rules), the effect of a looser scope rule, NVIDIA revenue (BC-35, not among the 15 passages), and a closing question about missed and wrong explanations.
+- The effect of a looser rule comes from `v1.2-evidence-standard/REASSESSMENT.zh-TW.md`: right passages accepted 6 to 13 of 13, wrong passages accepted at least once 4 to 7 of 37. 40 of these 50 labels are provisional readings, so the post gives the direction and no figures.
+- Status: local; nothing was published. No program change.
+
+### AI-430: The first LinkedIn post says why the four questions on new companies failed (2026-12-29)
+
+- The Project Developer: "none of the 4 questions got a valid answer" does not tell a reader why. Expected: the result is easy to understand.
+- Changed in `var/linkedin-kit/POST-KIT.zh-TW.md` (not in Git), English and Chinese. Causes taken from the approved scores and `final-e2e/RESULTS.zh-TW.md`: Sherwin-Williams revenue and receivables were not raised, because the income statement was not recognized (BC-59, also the cause of the 4 missing figures); Verizon revenue was refused by the scope rule (BC-60); Verizon net income was explained with net income including noncontrolling interests (BC-61).
+- "None got a valid answer" became "all 4 failed", because two of the questions were never raised.
+- The new text exceeded LinkedIn's limit of 3,000 characters (3,109). Repeated wording was shortened to 2,925; no fact or limitation was removed.
+- Status: local; nothing was published. No program change.
+
+### AI-431: Every statement of the first LinkedIn post checked against the latest local version (2026-12-29)
+
+- The Project Developer: a problem that the latest development version already changes should not be listed; check the whole text. Expected: only problems that are still open in the latest version.
+- New offline check `docs/S3-simplified-mvp/experiments/v1.2-first-post-check/` (`check.py`, `results.json`), saved filings and saved answers, no model call. With `S3_STATEMENT_FALLBACK=on` the five companies give 58 of 58 expected figures, 0 wrong (online version: 54 of 58). These filings were known when the fallback was written, so this is no independent test.
+- Changed already, removed from the post: the 4 missing Sherwin-Williams figures and its two questions, which are now selected (not answered in a live run yet); Verizon net income, which is now refused as `accounting_basis_mismatch`.
+- Still open, kept: Verizon revenue p0224 (`unconfirmed_financial_scope`); NVIDIA FY2025 p0387, rank 110 with the new search as well.
+- Found by the check: for Sherwin-Williams revenue the rules accept the right passage p0259, but also p0260 and p0262, which describe single divisions, although the model marked them as part of the company in both saved answers (BC-75). Used in the post as the example of a rule that is too loose. The model's mark is an extra field of a paid test; the engine does not have it.
+- The bullet that looser rules let more wrong explanations in was removed: with the comparison of names, the replay lets fewer wrong passages through than today.
+- Kept on purpose: one sentence that the first test on two new companies failed on all 4 questions, because no new test exists, and that the video and the demo show the earlier online version.
+- Own mistake: running several companies at once stopped with a broken process pool at about 2 GB of free memory; the check now runs one company per process.
+- Status: local, not committed; nothing was published. No engine change.
+
+### AI-432: Second LinkedIn post and image 4 updated to the latest local version (2026-12-29)
+
+- Approved by the Project Developer. Same principle as AI-431: what the latest version already changes is not shown as an open problem.
+- Second post: why repeating the failed test after a fix is not a new test; 58 of 58 figures in the latest development version; two open failures in opposite directions (Verizon, Sherwin-Williams).
+- Image 4: 58 of 58 with the note that the fixes were made with the same reports, 0 of 4 in the first test on new companies, and three open problems (too strict, too loose, missed). Images 1 to 3 and the video contain none of the old figures and are unchanged.
+- Files are in `var/linkedin-kit/` (not in Git); the previous post texts and image are kept in its `work/` folder. Nothing was published.
+
+### AI-433: The 76 labels of the name comparison validation are confirmed (2026-12-29)
+
+- The Project Developer confirmed the 66 suggested labels and the proposals for passages 67 to 76, and decided that interest expense includes the figure after capitalized interest (BC-46, BC-92): passages 58 and 61 change from C to A. Result: A 23, B 7, C 40, D 6; 30 to authorize, 46 to refuse.
+- `v1.2-basis-validation/labels.json` keeps every earlier label with its date. The labels began as an AI-assisted reading, so this is a confirmation, not an independent manual labelling. The labelling documents and all frozen labels of earlier experiments are unchanged.
+- The 116-call validation was not run. The Project Developer chose a test on three new companies instead.
+
+### AI-434: Comparison of measure names in the engine, off by default (2026-12-29)
+
+- Approved by the Project Developer: change the authorization rules and the requirement text of the second model locally, behind a switch, offline tests first.
+- New `scripts/s3_components/measure_check.py`, used by `run_s3_mvp.py`, `s3_authorization_recheck.py` and `s3_presentation.py`. Switch `S3_MEASURE_CHECK=on`, only together with `S3_SECOND_REVIEW=on`. The measure of the question is fixed by the program. The measure that the second model names in the existing field `basis` must match it; a name that cannot be read is refused. A passage refused only as `unconfirmed_financial_scope` now goes to the second model and can be accepted (`confirmed_by_measure`). Three sentences are added to the requirement of the second model only. Unchanged: the input of the first model, system prompts, answer schemas, parser, retrieval.
+- Expected: Verizon p0224 accepted, Sherwin-Williams p0260 and p0262 refused, no right passage lost. Actual, 46 saved answers: right passages accepted in both answers 6 to 13 of 13, wrong passages accepted at least once 4 to 2 of 37, none lost; the same as the experiment outside the engine. 76 confirmed labels with invented answers: 27 of 30 right passages accepted, 0 accepted in six kinds of conflict. If the model gave all 46 wrong passages the asked name, the rules would stop only 16, so the result depends mainly on the second model.
+- 30 saved complete runs (82 questions, one cannot be decided): the changes are the expected ones, but Starbucks p0273 is still accepted for operating income in 5 of 7 old runs, because the second model itself had named it operating income. Those answers were given to the old requirement text; the clearer text gave 0 of 4 in the paid test.
+- Different from the experiment: interest expense net of capitalized interest is accepted; the last heading must not contain a local scope word (0 of 43 right passages affected, 19 of 83 wrong ones); the approved case of mixed net income wording (B1) stays possible; the wording for interest expense no longer says "gross". This wording was not part of the paid test.
+- Switch off: 889 of 889 tests pass (106 of them in the new file `tests/test_s3_measure_check.py`), the 10 demo reports have the same content and only new rule file hashes. Switches on: one complete offline run with saved Starbucks answers finished.
+- Own mistakes: the first replay program had the same file name as an older one and stood still because of that and of a process pool that hung; the test program for old answers lacked a default value for the new filing data (4 failing tests, fixed); running a whole group of slow tests in one process exceeded the time limit, so the slow files now run separately.
+- Frozen: runtime 78469ae0 (was 03490359), app 766a78c257a3. Status: local, not committed; no paid call, no download, no deployment.
+
+### AI-435: Plan and program for a test on three new companies before going online (2026-12-29)
+
+- Decided by the Project Developer: test three companies, then put this version online; budget USD 0.50 in total.
+- `docs/S3-simplified-mvp/experiments/v1.2-three-company-test/` holds the plan and the program. The commit that first contains the plan fixes the order of the companies; answers are written before the run; one ledger and one cap cover all three runs. Conditions fixed before the run: all three finish, 0 wrong figures, 0 wrong explanations, 0 numbers or quotes without a source, cost within the cap. Missed right explanations are listed but do not stop the release.
+- Checked offline: the scoring finds the two known wrong Starbucks passages (p0273, p0280) and an invented wrong figure in a saved run; the preparation step runs with a saved filing in place of the network; the cap counts all calls in the shared ledger. Not checked: the download of the company list and of new filings.
+- About ten questions can only show that no obvious problem was found.
+- Status: planned; nothing drawn, downloaded or paid.
+
+### AI-436: Luna can replace Mini as the first model, off by default (2026-12-29)
+
+- The Project Developer pointed out that Luna had been chosen already. Checked: on 2026-12-25 the developer agreed to use Luna for later experiments (AI-392), but no switch was built. The three paid Starbucks runs since then and the first draft of the three-company test used Mini, and Claude did not say so. Approved now: Luna for the three-company test and for the version that goes online after it; local change only.
+- `S3_LUNA=on` changes the model of the first assessment and of the answer text in `run_s3_mvp.py`. Prompts, schemas, limits and Sol are unchanged. The saved record keeps the key `mini` for this step and adds `first_model` only when it was Luna.
+- The spending gate refused Luna, because it had no price. Added: USD 0.10 input, 0.50 output, 0.01 cached input, 0.125 cache write per million tokens, checked on the official model page on 2026-12-29; input is charged at the cache-write price, so the gate counts slightly too much rather than too little.
+- Found on the way: the technical report calculated the cost with the price of Mini whatever the model was, and reports and screens always printed "MINI". Both follow the model that was used.
+- Saved Luna answers decided again without a call (`v1.2-measure-check/luna.json`, 3 filings seen before, 14 records with an answer of Sol): per run 2 right passages more (CF p0430, RTX p0305) and 1 wrong passage less (RTX p0311), the same as with Mini.
+- The three-company test now uses all six switches and reports every question that did not use Luna.
+- Checks: 907 of 907 tests pass (18 new in `tests/test_s3_luna_switch.py`), run in 81 parts, four at a time, 238 s. The demo reports have the same content and only new rule file hashes. One complete offline run with saved Starbucks answers and all six switches: 10 of 11 questions finished, every call of the first model went to Luna. The revenue question stopped, because the saved old answer cites p0280, which the new rules refuse; this comes from replaying old answers.
+- Frozen: runtime 0a14500e (replaces 78469ae0, which was never committed), app 157b38333544. Status: local, not committed; no paid call, no filing downloaded, no deployment.
+- Approved by the Project Developer afterwards: commit locally, download, and run the three-company test with at most USD 1.50 in total (before: USD 0.50). The spending gate allows at most USD 1.00 per ledger, so each company gets its own ledger with a cap of USD 0.50. One failed run does not stop the other two.
+- Known limits: OpenAI offers no dated version of Luna; Luna found slightly fewer related passages than Mini before (12.3 against 14.0 of 20); Luna was never run together with the other five switches.
+
+### AI-437: Three-company test run: one condition failed, the version stays offline (2026-12-29)
+
+- Approved by the Project Developer: local commit, download of the list and filings, one paid run per company with Luna and Sol, at most USD 1.50 in total. Not approved: push, merge, deployment.
+- Drawn by the fixed order: 3M, Martin Marietta, SLB. Five of the eight companies looked at were skipped before any model call: Hasbro and Biogen (fewer than two questions that ask for a reason), Synopsys (download of the SEC company data timed out), Vylor (two annual filings not found), Hilton (date format on the cover, BC-66).
+- Before the run Claude read the discussion sections, typed 54 figures from the statement tables (all equal to the engine) and locked the answers for 13 questions (commit 2e0a50a). Two passages were named in advance as open.
+- Expected: 0 wrong figures, 0 wrong explanations accepted, 0 numbers or quotes without a source. Actual: 3 of 3 runs finished, 0 of 54 figures wrong, 0 numbers or quotes without a source, USD 0.146, but **one accepted passage is wrong according to the locked answers** (3M p0202, a reason for the operating margin used for the amount of operating income, BC-93). A second accepted passage (Martin Marietta p0473) is one of the two open ones. Condition 3 failed; as planned, the work stops here and the standard is not changed. The developer decides on both passages.
+- By question: 3 have a right explanation in the filing, 2 answered, 1 missed; 10 have none, 8 answered so, 2 with the passages above.
+- Own mistake: the missed one (interest expense of Martin Marietta) was judged right by the second model and refused by the new name comparison, because the requirement text written by Claude says "income statement" and the comparison does not know these words (BC-94). The offline tests used old model answers and could not show it. Not fixed, because the engine is not changed after a test without approval.
+- New Bad Cases: BC-93 to BC-96; BC-66 seen again.
+- Different from the plan: the program that reads the company list was corrected after the plan commit (the order rule is the same); Synopsys was skipped because of a temporary network problem; the first two runs were scored read-only while the third was running.
+- Claude wrote the program, the answers and the judgement; this is not an independent check. Three companies say nothing about reliability on new companies.
+- Status: results in `docs/S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md`; local commit only.
+
+### AI-438: Labels revised after the three-company test, and the BC-94 correction (2026-12-29)
+
+- Decided by the Project Developer after seeing the results: 3M p0202 is B (partial support), Martin Marietta p0473 is C (related information; what an amount contained is not the reason for its change). No new rule against the 3M case and no keyword rule. The locked answers and the first result (4 of 5 conditions) stay unchanged; the decisions are in `labels-after-run.json` with both versions.
+- Counted again: precision 2 of 4 with the locked labels, 3 of 4 with the revised ones; recall 2 of 4 and 3 of 5; questions correctly left open 8 of 10 and 8 of 9. Condition 3 fails with both versions, now because of Martin Marietta only. The revised labels were made after the run, so these are not independent test scores.
+- Both precedents named by the developer were checked and are as described. Found in addition: the 3M wording is also the name of an item, and the table of special items shows its net cost within operating income of the whole company, 81 to 541 (USD million), which supports B. Claude first reported 45 to 483, which is only the part of Corporate and Other; found while checking a LinkedIn draft that had taken over the figure, and corrected.
+- BC-97 registered: the criterion of 2026-12-13 (composition alone is no reason) was never given to the second model. Not corrected, because the prompt may only be changed with approval.
+- BC-94 corrected in `scripts/s3_components/measure_check.py`: the comparison reads the words that the requirement text itself uses. Six of nine measures were exposed, not only interest expense. The text sent to the model is unchanged. New tests read the whole wording back through the comparison.
+- Expected: Martin Marietta p0474 accepted, nothing else changes. Actual: 943 of 943 tests pass (36 new); of 105 saved labels of the second model only one changes; 46 saved answers, 76 labels with six conflict tests, the Luna records and 30 saved runs give the same decisions as before; in the three saved runs only p0474 changes. Offline and with saved answers: precision 4 of 5, recall 4 of 5. No answer text was generated.
+- Own mistake: Claude thought the test run stood still, because the slowest parts come first; it had only started a minute before.
+- Frozen: runtime 70a8b3a5 (record in `v1.2-bc94-wording/`; 0a14500e, the version of the test, keeps its record in `v1.2-measure-check/`), app 0edd947b (two overlong lines wrapped for the CI style check, one of them from b3d478b; app tests run again). Status: local, not committed; no paid call, no download, no push, no deployment.
+
+### AI-439: Three reasons why a new company could not be analysed: BC-66, BC-95, BC-96 (2026-12-29)
+
+- Decided by the Project Developer: the new version goes online before the LinkedIn post, with exactly one more round of corrections. If the next test fails, the post is published with the online version. Approved: local commit of AI-438 (844f2d0), these three corrections and a plan for BC-97. Not approved: paid calls, prompt changes, push, merge, deployment.
+- BC-66: a cover date written as month/day/year is read. `s3_components/verified_rows.py` must stay verbatim, so `fiscal_metadata.py` replaces only its date reader while the statements are read, the same way as the statement fallback. The day still has to equal the period end of the SEC record, so a date that is read the wrong way stops the run.
+- BC-95: new `statement_revenue` in `s3_concept_discovery.py`. If the imported revenue does not match the filing, the verified total revenue row of the income statement is used, but only if both years exist, the imported tag is not on that statement, no larger amount of the same year stands in the same table, and no person decided before. The replaced amount and the reason are recorded.
+- BC-96: new `sec_download.py`. Time-outs, dropped connections and temporary HTTP errors are tried up to three times (2 and 5 seconds apart); lasting errors such as 404 are not repeated. If the company data cannot be read in the automatic mode, the run stops at once, and the web page says that the SEC did not answer and that a later try can help.
+- Expected: Hasbro, Hilton and Northrop Grumman can be analysed, every other saved filing gives the same result. Actual: as expected. 29 saved filings of 26 companies: 26 the same, Hasbro 19 figures and 7 questions (before 17 and 2), Hilton 14 and 4, Northrop Grumman 18 and 0 (both stopped before). No existing figure changed or lost, with the statement fallback on and off. Two filings still stop for the same reasons as before (BC-67, BC-68).
+- Values checked: the two new figures of Hasbro (4,701.3 and 4,135.5 USD million) are those of the income statement; its other 17 figures are unchanged. Northrop Grumman gets 0 questions because no rule is triggered.
+- Checks: 981 of 981 tests pass (38 new), run in 82 parts, four at a time, 305 s. The demo reports have the same content and only new rule file hashes. 14 safeguards were removed or broken on purpose in a copy; all are noticed by the tests (one was not at first, the test was made stricter).
+- Own mistakes: the first complete test run failed in six parts and was stopped. Claude had edited `verified_rows.py`, which must stay verbatim (restored), and had removed a name that five existing replays use to block the network (put back; those tests were not changed). Both runs, tests and replay, were repeated on the final version. The first replay ran every filing with both versions (104 runs, about 25 minutes). It was stopped and changed: the new version runs on every filing and records whether a correction had any effect; the old version runs only where it had one or where the run stopped, plus five companies in full as a check of this shortcut. The first check of the safeguards ran out of time without a result and was repeated.
+- BC-97: plan and program of a small paid test are ready (`v1.2-composition-wording/`, 32 calls of the second model, cap USD 0.60). Two sentences are added to the requirement, no keyword rule. Criteria fixed before any call. The free check passes and tells apart a wording that works, one without effect and one that refuses everything; estimated USD 0.51. No call was made.
+- Known limits: BC-96 was tested with simulated errors only; the prior-year label of Hilton was assumed in the replay, because its cover was not saved; the replay ends with the selection of the questions.
+- Frozen: runtime 2d77e3b4 (78 files, replaces 70a8b3a5), app 6c5e13f0. Status: local, not committed; no paid call, no download, no push, no deployment.
+
+### AI-440: BC-97 wording test: stops the error, but refuses right evidence, not adopted (2026-12-29)
+
+- Approved by the Project Developer: local commit of AI-439 and the plan (bae8c55), and one paid run of the small test with the second model only, at most USD 0.60.
+- Tested: two more sentences in the requirement (what an amount contains is no reason for its change; an item that the filing itself links to the change is one). Same inputs, system prompt, answer fields and rules. Criteria fixed and committed before the calls.
+- Expected: Martin Marietta p0473 refused, all right passages kept, 3M p0202 accepted in at least 3 of 4 answers. Actual: p0473 went from 4 of 4 accepted to 0 of 5, the five other right passages were kept (10 of 10), **3M p0202 went from 2 of 2 to 1 of 4**. Criterion K3 failed.
+- Decided by the fixed rule: too strict, not adopted, no second wording. The engine and the prompts are unchanged. Confirmed by the Project Developer: the result and the failed K3 stay as they are, BC-97 is "Open - Known Limitation", no further prompt work on BC-97 and no rerun with the same cases.
+- Why: the 3M passage speaks of the margin and of operating income together. With the new sentences the model asked for a direct link to the change and read the passage as an explanation of the margin only. The wording made it stricter in general, not only for "what an amount contains".
+- Cost: 32 calls, USD 0.552 (estimated 0.51; the answers were longer than assumed). No failed call.
+- Known limits: filings seen before, few answers per passage; the Royal Caribbean passage was refused with today's wording too (0 of 2), so it shows no improvement. Not an independent check.
+- Status: local commit approved; no push, no deployment.
+
+### AI-441: Second three-company test before V1.2: all five conditions passed, two revenue explanations missed (2026-12-29)
+
+- Approved by the Project Developer: download the next companies in the fixed order, lock the answers, one paid run per company with Luna and Sol, at most USD 0.50 each and USD 1.50 in total, no rerun, the same conditions as before although BC-97 is open. Not approved: push, merge, deployment.
+- Order of work: plan committed before the first download (59bcfee); 9 companies looked at, 3 usable (PANW, UNH, STZ); 48 figures typed from the statements and 12 questions answered by reading the filings, committed (7b0cc96); frozen (engine 2d77e3b4, app 6c5e13f0, prompts, models, switches; 87cc2d0); then the runs.
+- Expected: no wrong figure and no wrong passage. Actual: 3 of 3 runs finished, 48 of 48 figures right, 0 wrong passages, 0 numbers without a source, 0 changed quotes, USD 0.128. All five conditions passed.
+- Measures: companies prepared 6 of 9, usable for the test 3 of 9; evidence precision 2 of 2, recall 2 of 4; question precision 2 of 2, recall 2 of 4; correctly left open 8 of 8; both answers read against the filing, neither says more than its source. Time 71 to 118 s per company.
+- Missed: the revenue explanations of UNH (p0258) and STZ (p0334) were not among the 15 retrieved passages, so no model saw them (BC-98). The four passages listed as open before the run were not used, so there is nothing for the developer to decide.
+- Skipped: ZBH and LYV (two more cover date formats, BC-99), CCL (two registrants, BC-67), SJM (unmapped revenue tag, BC-100), NI (balance sheet in two tables, BC-101), SYK (no rule triggered).
+- The corrections of AI-439 were not used by the three companies. Checked apart with real downloads and no model: HLT 14 figures and 4 questions, NOC 18 and 0, HAS 19 and 7, SNPS 20 and 7. Every download worked at the first attempt, so the retry of BC-96 has still not met a real time-out.
+- Also found: a cost line is shown under the same name as a revenue line (BC-102).
+- Known limits: 12 questions, 4 with a right explanation; Claude wrote the program and the answers, so this is not an independent check; BC-97 did not occur, which does not show that it is solved.
+- Recommendation: publish V1.2 as a controlled demonstration with these limits stated, and do not change the engine before that. Status: approved by the Project Developer on 2026-12-29: local commit, push of the V1.2 branch and a pull request. Not approved: merge, deployment.

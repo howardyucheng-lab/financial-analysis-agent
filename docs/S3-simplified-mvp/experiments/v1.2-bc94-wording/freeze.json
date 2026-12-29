@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "70a8b3a5bc0bfe93f4e24f17cc28a293a2fe78e1dd563750f113217eb69d1fc6",
+  "replaces": "0a14500e4c2a98966c6c9c6d6a81c86c9984578d7e640b8299a99e23b1cff0f0",
+  "approval": "Project Developer, 2026-12-29, after the three-company test: correct BC-94 and run free offline regression tests. Not approved: paid calls, new filings, push, merge, deployment.",
+  "change": "scripts/s3_components/measure_check.py only. The comparison of measure names now reads the words that the requirement text itself uses to explain a measure (for example 'as reported in the income statement', 'balance', 'amount', 'ratio'). The requirement text, the prompts, the answer schemas, the parser and the retrieval are unchanged.",
+  "switch": "Same as before: S3_MEASURE_CHECK=on together with S3_SECOND_REVIEW=on. Off by default.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline only: unit tests and saved answers decided again. No paid run with this version. Not independently reviewed.",
+  "rollback": "Restore 0a14500e by reverting this change (record: v1.2-measure-check/)."
+}

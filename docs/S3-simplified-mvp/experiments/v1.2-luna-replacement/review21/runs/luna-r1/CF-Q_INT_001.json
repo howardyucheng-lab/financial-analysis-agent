@@ -1,0 +1,185 @@
+{
+ "question": "CF/Q_INT_001",
+ "arm": "luna",
+ "rep": 1,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0001324404-26-000007-live-p0430",
+  "0001324404-26-000007-live-p0780",
+  "0001324404-26-000007-live-p0858",
+  "0001324404-26-000007-live-p0718",
+  "0001324404-26-000007-live-p0401",
+  "0001324404-26-000007-live-p0550",
+  "0001324404-26-000007-live-p0418",
+  "0001324404-26-000007-live-p0432",
+  "0001324404-26-000007-live-p0389",
+  "0001324404-26-000007-live-p0727",
+  "0001324404-26-000007-live-p0849",
+  "0001324404-26-000007-live-p0433",
+  "0001324404-26-000007-live-p0428",
+  "0001324404-26-000007-live-p0408",
+  "0001324404-26-000007-live-p0403"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains the year-over-year interest expense increase and states its principal drivers.\",\n      \"limitation\": \"\"\n    },\n    \"p2\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Introduces interest expense details but gives no explanation of the change.\",\n      \"limitation\": \"No drivers or period comparison.\"\n    },\n    \"p3\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies 2024 CRA interest relief affecting interest expense.\",\n      \"limitation\": \"Does not explain the full change or all stated drivers.\"\n    },\n    \"p4\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Reports interest and penalties related to unrecognized tax benefits and related balances.\",\n      \"limitation\": \"Does not explain the change in total interest expense.\"\n    },\n    \"p5\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Concerns employee benefit plan income, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p6\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains financing cash flows, not the interest expense change.\",\n      \"limitation\": \"\"\n    },\n    \"p7\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains the change in SG&A expenses.\",\n      \"limitation\": \"\"\n    },\n    \"p8\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Explains the change in interest income, a separate measure.\",\n      \"limitation\": \"Not an explanation of interest expense.\"\n    },\n    \"p9\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Notes where interest expense and interest income are presented.\",\n      \"limitation\": \"Provides no explanation of the change.\"\n    },\n    \"p10\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses pension plan assumptions and obligations.\",\n      \"limitation\": \"\"\n    },\n    \"p11\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses depreciation, amortization, and net sales.\",\n      \"limitation\": \"\"\n    },\n    \"p12\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Concerns loss on debt extinguishment, not the interest expense change.\",\n      \"limitation\": \"\"\n    },\n    \"p13\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Defines components of interest expense.\",\n      \"limitation\": \"Does not explain the period-over-period change; the text is truncated.\"\n    },\n    \"p14\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Specifies the periods covered by the MD&A comparison.\",\n      \"limitation\": \"Does not explain interest expense.\"\n    },\n    \"p15\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Details the prior-year tax interest relief that drove the principal year-over-year comparison.\",\n      \"limitation\": \"Does not state the separate effect of the higher outstanding senior-note principal.\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"supported\",\n      \"evidence_indices\": [\n        1,\n        15\n      ],\n      \"reason\": \"Management attributes the $34 million increase primarily to the nonrecurrence of the $36 million 2024 reduction in interest expense from discretionary Canadian tax interest relief, and also to a higher outstanding senior-note principal balance during the one-month overlap between issuance and redemption.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 1,\n      \"source_basis\": \"unknown\",\n      \"role\": \"direct\",\n      \"source_quote\": \"Interest expense was $155 million in 2025 compared to $121 million in 2024. The increase of $34 million was due primarily to a $36 million reduction in interest expense recognized in 2024 that did not recur in 2025 related to discretionary interest relief on Canadian tax matters. This is further described above under “Items Affecting Comparability of Results—Canada Revenue Agency Competent Authority Matter.” In addition, higher interest expense in 2025 reflects the higher outstanding principal balance of senior notes outstanding for the one-month period between the issuance of the 2035 Notes in November 2025 and the redemption of the 2026 Notes in December 2025.\",\n      \"limitation\": \"\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 15,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"In the third quarter of 2024, we were informed that the Canada Revenue Agency (CRA) granted one of our Canadian subsidiaries discretionary interest relief for certain tax years from 2006 through 2011, which were previously settled through arbitration proceedings between the United States and Canadian competent authorities. In the fourth quarter of 2024, we received the interest relief from the CRA consisting of interest refunds of $21 million and related interest of $2 million, and we were informed that the Alberta Tax and Revenue Administration (Alberta TRA) granted us discretionary interest relief in parallel with the CRA relief. The interest relief from the Alberta TRA was estimated to be approximately $16 million, consisting of interest refunds of $15 million and related interest of $1 million, based on estimates and foreign currency exchange rates as of December 31, 2024. As a result, in our consolidated statement of operations for the year ended December 31, 2024, we recognized $39 million of income consisting of a $36 million reduction in interest expense and $3 million of interest income.\",\n      \"limitation\": \"Provides detail on the tax-relief driver but not the separate senior-note principal driver.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 1267,
+    "prompt_tokens": 2950,
+    "total_tokens": 4217,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 2947,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqTGGBFtOI9CUv3jf8wLlnWwIQ20",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2950,
+   "output_tokens": 1267,
+   "total_tokens": 4217,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 0,
+    "cache_creation": 2947
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 7.627962299971841,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "highly_relevant",
+     "reason": "Explains the year-over-year interest expense increase and states its principal drivers.",
+     "limitation": ""
+    },
+    "p2": {
+     "relevance": "context",
+     "reason": "Introduces interest expense details but gives no explanation of the change.",
+     "limitation": "No drivers or period comparison."
+    },
+    "p3": {
+     "relevance": "context",
+     "reason": "Identifies 2024 CRA interest relief affecting interest expense.",
+     "limitation": "Does not explain the full change or all stated drivers."
+    },
+    "p4": {
+     "relevance": "context",
+     "reason": "Reports interest and penalties related to unrecognized tax benefits and related balances.",
+     "limitation": "Does not explain the change in total interest expense."
+    },
+    "p5": {
+     "relevance": "irrelevant",
+     "reason": "Concerns employee benefit plan income, not interest expense.",
+     "limitation": ""
+    },
+    "p6": {
+     "relevance": "irrelevant",
+     "reason": "Explains financing cash flows, not the interest expense change.",
+     "limitation": ""
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "Explains the change in SG&A expenses.",
+     "limitation": ""
+    },
+    "p8": {
+     "relevance": "context",
+     "reason": "Explains the change in interest income, a separate measure.",
+     "limitation": "Not an explanation of interest expense."
+    },
+    "p9": {
+     "relevance": "context",
+     "reason": "Notes where interest expense and interest income are presented.",
+     "limitation": "Provides no explanation of the change."
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Discusses pension plan assumptions and obligations.",
+     "limitation": ""
+    },
+    "p11": {
+     "relevance": "irrelevant",
+     "reason": "Discusses depreciation, amortization, and net sales.",
+     "limitation": ""
+    },
+    "p12": {
+     "relevance": "irrelevant",
+     "reason": "Concerns loss on debt extinguishment, not the interest expense change.",
+     "limitation": ""
+    },
+    "p13": {
+     "relevance": "context",
+     "reason": "Defines components of interest expense.",
+     "limitation": "Does not explain the period-over-period change; the text is truncated."
+    },
+    "p14": {
+     "relevance": "context",
+     "reason": "Specifies the periods covered by the MD&A comparison.",
+     "limitation": "Does not explain interest expense."
+    },
+    "p15": {
+     "relevance": "highly_relevant",
+     "reason": "Details the prior-year tax interest relief that drove the principal year-over-year comparison.",
+     "limitation": "Does not state the separate effect of the higher outstanding senior-note principal."
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "supported",
+     "evidence_indices": [
+      1,
+      15
+     ],
+     "reason": "Management attributes the $34 million increase primarily to the nonrecurrence of the $36 million 2024 reduction in interest expense from discretionary Canadian tax interest relief, and also to a higher outstanding senior-note principal balance during the one-month overlap between issuance and redemption."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 1,
+     "source_basis": "unknown",
+     "role": "direct",
+     "source_quote": "Interest expense was $155 million in 2025 compared to $121 million in 2024. The increase of $34 million was due primarily to a $36 million reduction in interest expense recognized in 2024 that did not recur in 2025 related to discretionary interest relief on Canadian tax matters. This is further described above under “Items Affecting Comparability of Results—Canada Revenue Agency Competent Authority Matter.” In addition, higher interest expense in 2025 reflects the higher outstanding principal balance of senior notes outstanding for the one-month period between the issuance of the 2035 Notes in November 2025 and the redemption of the 2026 Notes in December 2025.",
+     "limitation": ""
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 15,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "In the third quarter of 2024, we were informed that the Canada Revenue Agency (CRA) granted one of our Canadian subsidiaries discretionary interest relief for certain tax years from 2006 through 2011, which were previously settled through arbitration proceedings between the United States and Canadian competent authorities. In the fourth quarter of 2024, we received the interest relief from the CRA consisting of interest refunds of $21 million and related interest of $2 million, and we were informed that the Alberta Tax and Revenue Administration (Alberta TRA) granted us discretionary interest relief in parallel with the CRA relief. The interest relief from the Alberta TRA was estimated to be approximately $16 million, consisting of interest refunds of $15 million and related interest of $1 million, based on estimates and foreign currency exchange rates as of December 31, 2024. As a result, in our consolidated statement of operations for the year ended December 31, 2024, we recognized $39 million of income consisting of a $36 million reduction in interest expense and $3 million of interest income.",
+     "limitation": "Provides detail on the tax-relief driver but not the separate senior-note principal driver."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": true
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": true
+}

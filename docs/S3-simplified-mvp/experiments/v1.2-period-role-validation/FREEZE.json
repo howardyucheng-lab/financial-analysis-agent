@@ -1,0 +1,163 @@
+{
+ "frozen_before_any_call": {
+  "plan": "0e9cdb422708f509dda7fc1e5ddb6c9040e88964330b0cd08317be7820cdf1f6",
+  "script": "3114c7c69188cd40a1e8792861730d9685b20ccca57a9c352540ba0a54a82f9a",
+  "reused_scripts": [
+   "9158345c1c9bb1bd5e4b879220d632fd73d4913f94720e939bb36f94c1095b94",
+   "dd3a3a56352b7486d78942ee359e9ad12acd33e869b0fd49e16a17ad92253c6d"
+  ],
+  "rule_files": {
+   "run_s3_mvp.py": "0615e980a45da0f0f8fb98aa54aa7e6743a2c880408bcb8c10a29d6d3cc256d0",
+   "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+   "s3_authorization_recheck.py": "fa7cb989f574258cc57eed1bc9bff2512b98b919a546075e98f7ad147f74016b",
+   "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+   "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+   "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+   "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+   "s3_presentation.py": "db14b26917de7cd79556309e501598beac5048297667c572c441a5186084d6dc",
+   "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+  },
+  "prompt": "8afd27a743374b9c70cc9f92e17e09e3b1a5f3507516b75cc31c26d2b2eed686",
+  "schema": "ac33e7b4b99477102fb0e101e008e88351e0b8a38ae3b76ccb4de975bd3c9eaa",
+  "inputs": {
+   "SBUX-revenue": "02dd7ab73c46f60117788f0165e36aa32f7ed7ad362d081e77416355ab59656d",
+   "RTX-revenue": "285b23da71eeaf9eae299c57bf98b20eb5ee996c1867ec9f8ed17b23872d96aa",
+   "RTX-operating-income": "e3aa5fe7b53d44f9c1438b54e03d5cbf51785a5f296c811d27104390b2b3cbb0",
+   "RTX-interest": "b64597046f3c62913ba08c6e00f0eb96913615703fef7760ad78aa13a0d7657e",
+   "RTX-net-income": "3803ee2f9236843ddb3b8013edf3682b9669b70b2d0402760c77315bb47c07fc",
+   "SBUX-cash-flow": "d09fe4686accaf8a4f08971552369a368dd527f8098a855c870ac36d4316688b",
+   "MDLZ-revenue": "b6c9a31cea470b84b5d6950b31743b107b0eee168322a09a383bab4b1165f277"
+  }
+ },
+ "inputs_equal_to_the_saved_ones_without_the_new_field": 4,
+ "cases": {
+  "SBUX-revenue": {
+   "requirement": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-09-28"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-09-29"
+    }
+   },
+   "reading": {
+    "p0279": "target year"
+   }
+  },
+  "RTX-revenue": {
+   "requirement": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "reading": {
+    "p0268": "prior year"
+   }
+  },
+  "RTX-operating-income": {
+   "requirement": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "reading": {
+    "p0306": "prior year",
+    "p0305": "target year"
+   }
+  },
+  "RTX-interest": {
+   "requirement": "Identify management explanation of the interest expense change and retain its stated drivers.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "reading": {
+    "p0312": "prior year",
+    "p0311": "target year"
+   }
+  },
+  "RTX-net-income": {
+   "requirement": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "reading": {
+    "p0424": "prior year"
+   }
+  },
+  "SBUX-cash-flow": {
+   "requirement": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+   "passages_sent": 15,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-09-28"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-09-29"
+    }
+   },
+   "reading": {
+    "p0327": "target year"
+   }
+  },
+  "MDLZ-revenue": {
+   "requirement": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+   "passages_sent": 17,
+   "comparison_period": {
+    "target": {
+     "fiscal_year": 2025,
+     "period_end": "2025-12-31"
+    },
+    "prior": {
+     "fiscal_year": 2024,
+     "period_end": "2024-12-31"
+    }
+   },
+   "reading": {
+    "p0338": "target year",
+    "p0343": "change only"
+   }
+  }
+ },
+ "calls": 21,
+ "cap_usd": 0.35,
+ "rates_usd_per_1M_used_for_the_cap": [
+  2.5,
+  10.0
+ ]
+}

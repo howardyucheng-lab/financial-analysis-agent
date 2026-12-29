@@ -10,6 +10,7 @@ generated. The original engine report follows unchanged as an appendix.
 from __future__ import annotations
 
 from . import answer as ans
+from . import categories as cat
 from . import presentation as p
 from .decision_trace import load_record
 from .review import DECISIONS, IDENTITY_NOTE, NOTE_CATEGORIES, ReviewService
@@ -161,6 +162,7 @@ def audit_section(service: ReviewService, fingerprint: dict) -> list[str]:
 
 def review_edition(service: ReviewService, fingerprint: dict) -> str:
     run = service.run
+    four = any(cat.shown(run, q["question_id"]) for q in run.questions)
     filing = run.filing or {}
     target = (run.fiscal or {}).get("target") or {}
     prior = (run.fiscal or {}).get("prior") or {}
@@ -170,15 +172,20 @@ def review_edition(service: ReviewService, fingerprint: dict) -> str:
         f"- Filing: 10-K `{filing.get('accession', '')}` · FY{target.get('fiscal_year', '?')} "
         f"(period end {target.get('period_end', '?')}) compared with "
         f"FY{prior.get('fiscal_year', '?')} (period end {prior.get('period_end', '?')})",
-        f"- {ORIGIN}",
+        f"- {cat.ORIGIN if four else ORIGIN}",
         "",
     ]
     if not run.questions:
         out += ["No investigation question was selected by the engine for this run.", ""]
     for i, q in enumerate(run.questions, 1):
         out += [f"## {i}. {q['question_id']} — {cell(q.get('question'))}", ""]
-        out += direct_answer(run, q)
-        out += evidence_assessment(run, q)
+        four = cat.shown(run, q["question_id"])
+        if four:
+            out += cat.to_markdown(run, four)
+        else:
+            out += [cat.UNAVAILABLE, ""] if cat.enabled() else []
+            out += direct_answer(run, q)
+            out += evidence_assessment(run, q)
         out += human_review(service, q)
     out += [
         "# Limitations",

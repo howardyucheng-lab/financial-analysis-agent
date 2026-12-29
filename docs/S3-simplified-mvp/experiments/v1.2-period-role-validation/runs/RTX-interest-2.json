@@ -1,0 +1,42 @@
+{
+ "case": "RTX-interest",
+ "replicate": 2,
+ "answer": {
+  "target_basis": "interest_expense_net",
+  "status": "supported",
+  "claims": [
+   {
+    "index": 1,
+    "basis": "interest_expense_net",
+    "quote": "Interest expense, net decreased $0.1 billion in 2025 compared to 2024, primarily driven by debt repayments in 2025.",
+    "period_matches": true,
+    "support": "direct",
+    "reason": "Management identifies debt repayments in 2025 as the primary driver of the $0.1 billion decrease in net interest expense."
+   },
+   {
+    "index": 3,
+    "basis": "interest_expense",
+    "quote": "The increase in Interest expense of $0.3 billion was primarily due to long-term debt issuances and term loan borrowings in 2023, partially offset by the reversal of interest accruals as a result of the conclusion of the examination phases of certain RTX and Rockwell Collins tax audits in the first quarter of 2024.",
+    "period_matches": false,
+    "support": "none",
+    "reason": "The stated drivers explain the interest expense component for 2024 versus 2023, not the net interest expense change for 2025 versus 2024."
+   }
+  ],
+  "reason": "Passage 1 directly explains the requested 2025 versus 2024 change in net interest expense. Passage 3 addresses an earlier comparison and supplies no drivers for the target period."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2285,
+  "output_tokens": 384,
+  "total_tokens": 2669,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 2282,
+   "cache_creation": 0
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 59
+  }
+ }
+}

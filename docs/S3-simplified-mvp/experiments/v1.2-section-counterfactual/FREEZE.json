@@ -1,0 +1,23 @@
+{
+ "frozen_at": "2026-12-16, before counterfactual.py was written or run",
+ "files": {
+  "PLAN.zh-TW.md": "665b9c9ee320ab53ce327c81acae382bd1cc73742c59d4ddf606eec9d3806a48",
+  "annotate.py": "d506bdfb64af4c6bae7a76a0e805e8fe2e6a9f86d86c81568d759f64ed2829a2",
+  "manual-paths.json": "be3f46c3b5051feddc2bf2036c533875431e2b4dbc47df05848c8ef31e683ce4",
+  "replay.py (v1.2-authorization-replay, frozen)": "ffd3bf6e998f90ae43cfa07dde68bd41e02660c86a50932afbfe9edb62363e92"
+ },
+ "annotation_findings_before_replay": [
+  "CF: repeated page header 'CF INDUSTRIES HOLDINGS, INC.' removed; bold = section, bold italic = subsection, italic = sub-subsection.",
+  "DVN: 'Results of Operations' and 'Production Volumes'...'Income Taxes' have identical markup (bold italic 10pt) and Item 7 has no index; 7 candidates marked ambiguous and keep original paths (rule 4).",
+  "RTX: headings that share a <div> with the following table are skipped by the engine (segment names, LIQUIDITY AND FINANCIAL CONDITION, and the bold italic underlined sub-headings under RESULTS OF OPERATIONS)."
+ ],
+ "prediction_addendum": [
+  "CF p0410, p0430: recovered via explicit_consolidated (unchanged from PLAN section 5).",
+  "CF p0548 (existing authorization): kept; deepest heading 'Cash Flows' still company-level.",
+  "DVN p0287, p0289: ambiguous, path unchanged, remain rejected.",
+  "DVN p0303 and other liquidity passages: remain rejected; deepest heading 'Operating Cash Flow' is not COMPANY_LEVEL_HEADING.",
+  "RTX p0422, p0423: remain rejected; deepest heading '2025 Compared with 2024 Operating Activities'.",
+  "NEW RISK: RTX p0311 (existing true-positive authorization) is predicted to be LOST, because the correct deepest heading becomes 'Interest Expense, Net', which company_level_section does not accept.",
+  "RTX p0305: remains rejected (deepest heading 'Operating Profit'; quote contains 'segments')."
+ ]
+}

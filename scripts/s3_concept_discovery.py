@@ -111,7 +111,7 @@ def verified_revenue_fallback(company, existing_facts, period_map, entity_name):
     values = row["values"]
     if row["statement"] != "income" or set(values) != set(period_map) or any(
         fact["concept"] != "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
-        or fact["api_values"] != [fact["usd"]]
+        or [Decimal(value) for value in fact["api_values"]] != [Decimal(fact["usd"])]  # BC-69: 3074100000.0 is 3074100000
         or fact["dimensions"]
         or not fact["period_start"]
         or Decimal(fact["usd"]) != Decimal(fact["usd"]).to_integral_value()
@@ -125,6 +125,48 @@ def verified_revenue_fallback(company, existing_facts, period_map, entity_name):
                       filing["accession"], filing["filing_date"], filing["source_url"])
         for end, fact in values.items()
     ]
+
+
+def statement_revenue(html,cik,company,imported,facts,diagnostics,period_map,entity_name,structured,mappings=()):
+    """BC-95: the SEC data hold two revenue amounts and the imported one is not on the income statement (Hasbro: `Revenues` of the
+    segment note, with sales between segments). Use the verified income statement row instead, if it is the largest amount of that
+    statement in both periods. A partial revenue line has a larger total below it and stays refused."""
+    from s3_reconciliation import validate_facts
+    if not imported or any(f.name=="revenue" for f in facts):
+        return facts,diagnostics
+    if any(r.get("metric")=="revenue" and r.get("accession")==company["filing"]["accession"] for r in mappings):
+        return facts,diagnostics  # A recorded human decision is never overridden.
+    candidates=verified_revenue_fallback(company,[],period_map,entity_name)
+    url=company["filing"]["source_url"]
+    adopted,_=validate_facts(html,cik,candidates,structured,url) if candidates else ([],[])
+    if not adopted or len(adopted)!=len(period_map):
+        return facts,diagnostics
+    soup=BeautifulSoup(html,"html.parser")
+    contexts=structured.read_contexts(soup,cik)
+    usd={u.get("id") for u in soup.find_all("xbrli:unit")
+         if [structured.normalized(m).lower() for m in u.find_all("xbrli:measure")]==["iso4217:usd"]}
+    refused={full_concept(f.concept).lower() for f in imported}
+    for fact in adopted:
+        tag=soup.find("ix:nonfraction",id=fact.source_url.rsplit("#",1)[1])
+        table=tag.find_parent("table") if tag else None
+        if table is None:
+            return facts,diagnostics
+        for other in table.find_all("ix:nonfraction"):
+            if other.get("unitref") not in usd or contexts.get(other.get("contextref"))!=(fact.period_start,fact.period_end):
+                continue
+            try:
+                amount=Decimal(structured.normalized(other).replace(",",""))*(Decimal(10)**int(other.get("scale","0")))
+            except (ValueError,InvalidOperation):
+                continue  # a printed dash
+            if other.get("name","").lower() in refused or abs(amount)>fact.value:
+                return facts,diagnostics
+    old={f.period_end:f for f in imported}
+    notes=[{"name":"revenue","period_end":f.period_end,"category":"income_statement_revenue_used","adopted_concept":f.concept,
+            "source_url":f.source_url,**({"original_concept":full_concept(old[f.period_end].concept),
+            "original_value":str(old[f.period_end].value)} if f.period_end in old else {}),
+            "reason":"The imported revenue amount is not on the income statement; the verified total revenue row of that statement is used."}
+           for f in adopted]
+    return [*facts,*adopted],[*(d for d in diagnostics if d.get("name")!="revenue"),*notes]
 
 
 def process(html,cik,facts,structured,filing_url,company_facts,existing=None):

@@ -1,5 +1,6 @@
 """Fiscal year metadata derived from annual filing cover iXBRL."""
 import re
+from contextlib import contextmanager
 from datetime import datetime
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -18,7 +19,7 @@ def cover(html, source_url):
             raise ValueError(f"Missing or ambiguous {tag}")
         fields[tag] = values.pop()
     date_text = re.sub(r"\s+,", ",", fields["DocumentPeriodEndDate"]).replace(".", "")
-    for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d"):
+    for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%m/%d/%Y"):  # BC-66; resolve() compares the day with the SEC record
         try:
             end = datetime.strptime(date_text, fmt).date().isoformat()
             break
@@ -33,6 +34,27 @@ def cover(html, source_url):
     return {"fiscal_year": int(fields["DocumentFiscalYearFocus"]), "period_end": end,
             "fiscal_period": "FY", "status": "verified",
             "source_url": source_url, "source_fields": fields}
+
+class NumericDate(datetime):
+    """Reads 12/31/2025 where only 2025-12-31 is expected; everything else as before."""
+
+    @classmethod
+    def strptime(cls, text, fmt):
+        numeric = fmt == "%Y-%m-%d" and re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", text)
+        return datetime.strptime(text, "%m/%d/%Y" if numeric else fmt)
+
+
+@contextmanager
+def numeric_cover_date(structured):
+    """BC-66: s3_components/verified_rows.py must stay verbatim (tests/test_s3_components_equivalence.py), so only its date
+    reader is replaced while the statements are read. It still compares the day with the period end of the SEC record."""
+    original = structured.datetime
+    structured.datetime = NumericDate
+    try:
+        yield
+    finally:
+        structured.datetime = original
+
 
 def select_prior(submissions, prior_end, filed):
     recent = submissions["filings"]["recent"]

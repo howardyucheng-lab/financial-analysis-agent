@@ -1,0 +1,50 @@
+{
+ "case": "RTX-revenue",
+ "replicate": 1,
+ "answer": {
+  "target_basis": "consolidated_net_sales",
+  "status": "unresolved",
+  "claims": [
+   {
+    "index": 5,
+    "basis": "eliminations_and_other_net_sales",
+    "quote": "The increase in eliminations and other net sales of $0.2 billion in 2025 compared to 2024 was primarily due to an increase in intersegment eliminations, principally driven by Collins.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "This explains the change in the eliminations and other line, but does not state how that change affected consolidated net sales."
+   },
+   {
+    "index": 10,
+    "basis": "segment_other_net_sales",
+    "quote": "The increase in Other net sales of $0.1 billion in 2025 compared to 2024 was primarily driven by the absence of $0.1 billion charge related to Raytheon Contract Termination initiated in the second quarter of 2024.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "The sentence explicitly compares 2025 with 2024 despite the section heading. It explains a segment net sales component without linking it to the consolidated change."
+   },
+   {
+    "index": 15,
+    "basis": "consolidated_organic_net_sales",
+    "quote": "Net sales increased $7.8 billion organically in 2024, primarily due to higher organic sales of $4.4 billion at Pratt & Whitney, $2.1 billion at Collins, and $1.7 billion at Raytheon.",
+    "period_matches": false,
+    "support": "none",
+    "reason": "This explains organic net sales growth in 2024, not the change in reported consolidated net sales from 2024 to 2025."
+   }
+  ],
+  "reason": "The supplied passages do not explain the 2025 versus 2024 change in reported consolidated net sales. The same-period disclosures explain narrower line items without identifying their effects on the consolidated change, and the broader organic sales disclosure concerns 2024."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2470,
+  "output_tokens": 620,
+  "total_tokens": 3090,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 0,
+   "cache_creation": 2467
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 158
+  }
+ }
+}

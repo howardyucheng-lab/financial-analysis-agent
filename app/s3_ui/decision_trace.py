@@ -37,7 +37,8 @@ NOT_RECORDED = "Not recorded"
 REGISTRY_ONLY = {"Q_CA_001", "Q_CL_001"}  # scripts/s3_workflow/routing.py review_route
 
 # Engine rule text (scripts/s3_components/routing_rules.py flags, scripts/run_s3_mvp.py
-# semantic_risk and needs_sol). T1 is recorded but is not a routing condition.
+# semantic_risk, awaiting_second_review and needs_sol). T1 is recorded but is not a routing
+# condition.
 ROUTING_FLAGS = {
     "T1": ("Inventory question whose proposed sources use only conflicting inventory bases", False),
     "T2": ("A proposed source uses a basis known to conflict with the question's metric", True),
@@ -47,6 +48,7 @@ SEMANTIC_RISK = {
     "F3_metric": "Python could not resolve which financial metric the passage explains",
     "F1_basis": "Python could not resolve the passage's net income basis",
 }
+SECOND_REVIEW = "Only the first review supports the passage; it must be confirmed before it is used"
 # scripts/s3_scope.py authorization_role: reasons a passage keeps its role.
 PASS_REASONS = {
     "explicit_consolidated": (
@@ -60,6 +62,10 @@ PASS_REASONS = {
     ),
     "regional_revenue_only": "Regional revenue passage accepted as partial for a revenue question.",
     "sol_confirmed": "SOL confirmed the passage explains the question's metric and basis.",
+    "confirmed_by_measure": (
+        "SOL named the measure that the reason explains, and it is the question's measure for the "
+        "whole company."
+    ),
 }
 MINI_RELEVANCE = {
     "highly_relevant": "Highly relevant",
@@ -114,6 +120,7 @@ class QuestionTrace:
     stages: list[Stage]
     evidence: list[EvidenceTrace]
     record_found: bool
+    first: str = "MINI"  # LUNA if the run used it as the first model (S3_LUNA=on)
 
 
 def norm_status(status: str | None) -> str:
@@ -181,7 +188,9 @@ def _model(block: dict) -> str:
 
 def _escalated(rec: dict) -> bool:
     flags = rec.get("routing") or {}
-    return bool(flags.get("T2") or flags.get("T3") or rec.get("semantic_risk"))
+    return bool(
+        flags.get("T2") or flags.get("T3") or rec.get("semantic_risk") or rec.get("second_review")
+    )
 
 
 ROUTE_NOTE = {
@@ -212,9 +221,13 @@ def build(folder: Path, trace: dict, question: dict) -> QuestionTrace:
         _authorization(rec, route, nodes, evidence),
         _final(rec, route, nodes),
     ]
-    return QuestionTrace(qid, route, nodes, stages, evidence, True)
+    first = "LUNA" if rec.get("first_model") == LUNA else "MINI"
+    if first == "LUNA":
+        stages[1].title, stages[1].actor = f"{first} Initial Assessment", f"AI · {LUNA}"
+    return QuestionTrace(qid, route, nodes, stages, evidence, True, first)
 
 
+LUNA = "gpt-6-luna"
 STAGE_HEADS = [
     ("retrieval", "RAG Retrieval", "Python · embeddings"),
     ("mini", "MINI Initial Assessment", "AI · gpt-5.4-mini"),
@@ -383,11 +396,16 @@ def _routing(rec: dict, route: str) -> Stage:
         f"{r.get('trigger')}: {SEMANTIC_RISK.get(r.get('trigger'), NOT_RECORDED)} ({r.get('id')})"
         for r in risks
     ]
+    waiting = (rec.get("second_review") or {}).get("passages") or []  # S3_SECOND_REVIEW=on only
+    if waiting:
+        reasons.append(f"Second review: {SECOND_REVIEW} ({', '.join(waiting)})")
     details = [
         (k, ("raised" if flags.get(k) else "not raised") + f" — {ROUTING_FLAGS[k][0]}")
         for k in ("T1", "T2", "T3")
     ]
     details.append(("Semantic risk (F1/F3)", f"{len(risks)} passages" if risks else "None"))
+    if waiting:
+        details.append(("Second review required", f"{len(waiting)} passages"))
     return _stage(
         "routing",
         execution="executed",
@@ -643,7 +661,7 @@ def _evidence(rec: dict) -> list[EvidenceTrace]:
     return out
 
 
-def evidence_steps(e: EvidenceTrace) -> list[tuple[str, str, str]]:
+def evidence_steps(e: EvidenceTrace, first: str = "MINI") -> list[tuple[str, str, str]]:
     """Per-passage path: (stage, outcome key, recorded text)."""
     steps = [
         (
@@ -667,9 +685,9 @@ def evidence_steps(e: EvidenceTrace) -> list[tuple[str, str, str]]:
         key = {"direct": "supported", "partial": "partial"}.get(
             (e.mini_link or {}).get("role"), "not_applicable"
         )
-        steps.append(("MINI Initial Assessment", key, text))
+        steps.append((f"{first} Initial Assessment", key, text))
     else:
-        steps.append(("MINI Initial Assessment", "not_applicable", "Not assessed"))
+        steps.append((f"{first} Initial Assessment", "not_applicable", "Not assessed"))
     if e.sol:
         key = {"direct": "supported", "partial": "partial", "none": "unsupported"}.get(
             e.sol.get("support"), "unavailable"
@@ -688,7 +706,7 @@ def evidence_steps(e: EvidenceTrace) -> list[tuple[str, str, str]]:
         role = e.authorization.get("role")
         key = {"direct": "supported", "partial": "partial"}.get(role, "rejected")
         checks = []
-        for name in ("financial_metric_check", "accounting_basis_check"):
+        for name in ("named_measure_check", "financial_metric_check", "accounting_basis_check"):
             c = e.authorization.get(name)
             if c:
                 checks.append(f"{name.replace('_', ' ')}: {c.get('result') or NOT_RECORDED}")

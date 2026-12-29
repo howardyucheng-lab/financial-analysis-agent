@@ -1,0 +1,194 @@
+{
+ "question": "DVN/Q_NET_001",
+ "arm": "luna",
+ "rep": 2,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0001193125-26-056485-live-p0286",
+  "0001193125-26-056485-live-p0285",
+  "0001193125-26-056485-live-p0589",
+  "0001193125-26-056485-live-p0001",
+  "0001193125-26-056485-live-p0365",
+  "0001193125-26-056485-live-p0309",
+  "0001193125-26-056485-live-p0265",
+  "0001193125-26-056485-live-p0384",
+  "0001193125-26-056485-live-p0672",
+  "0001193125-26-056485-live-p0318",
+  "0001193125-26-056485-live-p0263",
+  "0001193125-26-056485-live-p0264",
+  "0001193125-26-056485-live-p0275",
+  "0001193125-26-056485-live-p0287",
+  "0001193125-26-056485-live-p0277"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Reports the change in net earnings from 2024 to 2025.\",\n      \"limitation\": \"States the amounts and points to further category discussion, but does not explain the causes.\"\n    },\n    \"p2\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Identifies the accounting scope for the analysis and says an analysis of the net earnings change follows.\",\n      \"limitation\": \"Does not itself provide the explanation.\"\n    },\n    \"p3\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses reclassification of benefit costs, not the change in net income.\"\n    ,\n      \"limitation\": \"\"\n    },\n    \"p4\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Provides a fiscal-year date without explaining net income.\",\n      \"limitation\": \"\"\n    },\n    \"p5\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Describes exclusions from a non-GAAP performance measure.\",\n      \"limitation\": \"Does not address the change in net income.\"\n    },\n    \"p6\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses contingent earnout payments, not net income change.\",\n      \"limitation\": \"\"\n    },\n    \"p7\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies the reporting periods and comparison framework.\",\n      \"limitation\": \"Does not explain the net income change.\"\n    },\n    \"p8\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Auditor opinion on financial statements and controls.\",\n      \"limitation\": \"\"\n    },\n    \"p9\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses internal control changes, not net income.\",\n      \"limitation\": \"\"\n    },\n    \"p10\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses cash repayments of finance leases.\",\n      \"limitation\": \"\"\n    },\n    \"p11\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies the MD&A section.\",\n      \"limitation\": \"Contains no explanation of net income change.\"\n    },\n    \"p12\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Describes the purpose and perspective of management's discussion.\",\n      \"limitation\": \"Contains no explanation of net income change.\"\n    },\n    \"p13\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Reports progress on a business optimization plan, without linking it to net income change.\",\n      \"limitation\": \"\"\n    },\n    \"p14\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Provides a cause and direction of a change in earnings from 2024 to 2025.\",\n      \"limitation\": \"Addresses the volume contribution, not the full net earnings change or its full accounting scope.\"\n    },\n    \"p15\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Reports core earnings, a non-GAAP measure.\",\n      \"limitation\": \"Does not explain the change in net income.\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"partial\",\n      \"evidence_indices\": [\n        1,\n        2,\n        14\n      ],\n      \"reason\": \"Management reports net earnings declined from $2.9 billion to $2.7 billion and provides a $1.4 billion earnings increase attributed to higher volumes, driven primarily by the Grayson Mill acquisition and new well activity. The evidence does not provide a complete explanation of the net earnings change.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 1,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"Our 2025 net earnings were $2.7 billion, compared to net earnings of $2.9 billion for 2024. The graph below shows the change in net earnings from 2024 to 2025. The material changes are further discussed by category on the following pages.\",\n      \"limitation\": \"States the decline and directs the reader to category discussion, but does not state its causes.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 2,\n      \"source_basis\": \"unknown\",\n      \"role\": \"context\",\n      \"source_quote\": \"The following graph, discussion and analysis are intended to provide an understanding of our results of operations and current financial condition. To facilitate the review, these numbers are being presented before consideration of earnings attributable to noncontrolling interests. Analysis of the change in net earnings is shown below.\",\n      \"limitation\": \"Establishes that the analysis is before earnings attributable to noncontrolling interests, but does not explain the change.\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 14,\n      \"source_basis\": \"unknown\",\n      \"role\": \"partial\",\n      \"source_quote\": \"From 2024 to 2025, the change in volumes contributed to a $1.4 billion increase in earnings. Volumes increased primarily due to the Grayson Mill acquisition in the Rockies, which closed in the third quarter of 2024, as well as new well activity in the Delaware Basin.\",\n      \"limitation\": \"Explains one earnings contribution, not the full net earnings change; the quote does not specify whether this earnings measure is before noncontrolling interests.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 1224,
+    "prompt_tokens": 2230,
+    "total_tokens": 3454,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 2227,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqWJR4W8zDqrcMDto8vW2NtACoXz",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2230,
+   "output_tokens": 1224,
+   "total_tokens": 3454,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 2227,
+    "cache_creation": 0
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 7.428604100015946,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "highly_relevant",
+     "reason": "Reports the change in net earnings from 2024 to 2025.",
+     "limitation": "States the amounts and points to further category discussion, but does not explain the causes."
+    },
+    "p2": {
+     "relevance": "highly_relevant",
+     "reason": "Identifies the accounting scope for the analysis and says an analysis of the net earnings change follows.",
+     "limitation": "Does not itself provide the explanation."
+    },
+    "p3": {
+     "relevance": "irrelevant",
+     "reason": "Discusses reclassification of benefit costs, not the change in net income.",
+     "limitation": ""
+    },
+    "p4": {
+     "relevance": "irrelevant",
+     "reason": "Provides a fiscal-year date without explaining net income.",
+     "limitation": ""
+    },
+    "p5": {
+     "relevance": "context",
+     "reason": "Describes exclusions from a non-GAAP performance measure.",
+     "limitation": "Does not address the change in net income."
+    },
+    "p6": {
+     "relevance": "irrelevant",
+     "reason": "Discusses contingent earnout payments, not net income change.",
+     "limitation": ""
+    },
+    "p7": {
+     "relevance": "context",
+     "reason": "Identifies the reporting periods and comparison framework.",
+     "limitation": "Does not explain the net income change."
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "Auditor opinion on financial statements and controls.",
+     "limitation": ""
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Discusses internal control changes, not net income.",
+     "limitation": ""
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Discusses cash repayments of finance leases.",
+     "limitation": ""
+    },
+    "p11": {
+     "relevance": "context",
+     "reason": "Identifies the MD&A section.",
+     "limitation": "Contains no explanation of net income change."
+    },
+    "p12": {
+     "relevance": "context",
+     "reason": "Describes the purpose and perspective of management's discussion.",
+     "limitation": "Contains no explanation of net income change."
+    },
+    "p13": {
+     "relevance": "irrelevant",
+     "reason": "Reports progress on a business optimization plan, without linking it to net income change.",
+     "limitation": ""
+    },
+    "p14": {
+     "relevance": "highly_relevant",
+     "reason": "Provides a cause and direction of a change in earnings from 2024 to 2025.",
+     "limitation": "Addresses the volume contribution, not the full net earnings change or its full accounting scope."
+    },
+    "p15": {
+     "relevance": "context",
+     "reason": "Reports core earnings, a non-GAAP measure.",
+     "limitation": "Does not explain the change in net income."
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "partial",
+     "evidence_indices": [
+      1,
+      2,
+      14
+     ],
+     "reason": "Management reports net earnings declined from $2.9 billion to $2.7 billion and provides a $1.4 billion earnings increase attributed to higher volumes, driven primarily by the Grayson Mill acquisition and new well activity. The evidence does not provide a complete explanation of the net earnings change."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 1,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "Our 2025 net earnings were $2.7 billion, compared to net earnings of $2.9 billion for 2024. The graph below shows the change in net earnings from 2024 to 2025. The material changes are further discussed by category on the following pages.",
+     "limitation": "States the decline and directs the reader to category discussion, but does not state its causes."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 2,
+     "source_basis": "unknown",
+     "role": "context",
+     "source_quote": "The following graph, discussion and analysis are intended to provide an understanding of our results of operations and current financial condition. To facilitate the review, these numbers are being presented before consideration of earnings attributable to noncontrolling interests. Analysis of the change in net earnings is shown below.",
+     "limitation": "Establishes that the analysis is before earnings attributable to noncontrolling interests, but does not explain the change."
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 14,
+     "source_basis": "unknown",
+     "role": "partial",
+     "source_quote": "From 2024 to 2025, the change in volumes contributed to a $1.4 billion increase in earnings. Volumes increased primarily due to the Grayson Mill acquisition in the Rockies, which closed in the third quarter of 2024, as well as new well activity in the Delaware Basin.",
+     "limitation": "Explains one earnings contribution, not the full net earnings change; the quote does not specify whether this earnings measure is before noncontrolling interests."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": true
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": true
+}

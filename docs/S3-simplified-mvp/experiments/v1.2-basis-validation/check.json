@@ -1,0 +1,1077 @@
+{
+ "questions": 29,
+ "passages": 76,
+ "calls": 116,
+ "wording_already_seen_by_a_model_over_60_percent": {},
+ "wording_seen_30_to_60_percent": {
+  "KO-operating-income p0463": 0.41,
+  "KO-operating-income p0465": 0.5,
+  "KO-operating-income p0466": 0.6,
+  "KO-operating-margin p0463": 0.41,
+  "KO-operating-margin p0465": 0.5,
+  "CF-revenue p0408": 0.35,
+  "CF-interest p0390": 0.38,
+  "CF-interest p0392": 0.43,
+  "NOC-cash-flow p0382": 0.31,
+  "ORCL-cash-flow p0425": 0.43,
+  "SBUX-revenue p0343": 0.41,
+  "SBUX-revenue p0356": 0.31,
+  "SBUX-revenue p0357": 0.57,
+  "SBUX-operating-income p0350": 0.38,
+  "SBUX-operating-income p0351": 0.42,
+  "SBUX-operating-income p0370": 0.31,
+  "SBUX-operating-margin p0350": 0.38,
+  "SBUX-operating-margin p0370": 0.31,
+  "UNP-cash-flow p0173": 0.48,
+  "UNP-operating-income p0172": 0.43,
+  "WST-operating-income p0230": 0.44,
+  "RCL-interest p0429": 0.4,
+  "RCL-cash-flow p0473": 0.42,
+  "DVN-net-income p0266": 0.33
+ },
+ "conflicts_let_through": {
+  "another measure": 0,
+  "neighbouring measure or accounting basis": 0,
+  "segment": 0,
+  "unreadable measure": 0,
+  "another period": 0,
+  "quote not in the text": 0,
+  "no support": 0
+ },
+ "refused_by_other_rules_even_if_the_measure_is_named_right": {
+  "KO-operating-income p0466": "part_of_company",
+  "CF-net-income p0343": "measure_unknown",
+  "CF-net-income p0344": "measure_unknown",
+  "CF-net-income p0345": "measure_unknown",
+  "CF-net-income p0397": "measure_unknown",
+  "CF-net-income p0399": "measure_unknown",
+  "CF-revenue p0374": "part_of_company",
+  "CF-revenue p0408": "part_of_company",
+  "NOC-net-income p0331": "measure_unknown",
+  "NOC-net-income p0336": "measure_unknown",
+  "PEP-operating-income p0316": "part_of_company",
+  "SBUX-revenue p0371": "part_of_company",
+  "SHW-revenue p0262": "part_of_company",
+  "WST-operating-income p0230": "part_of_company",
+  "WST-operating-income p0231": "part_of_company",
+  "DVN-net-income p0266": "measure_unknown",
+  "DVN-net-income p0268": "measure_unknown"
+ },
+ "scoring_agrees_with_a_result_worked_out_by_hand": true,
+ "whole_scoring_right_on_made_up_answers": true,
+ "cost_estimate_usd": {
+  "today": 0.703,
+  "standard": 0.731,
+  "total": 1.43,
+  "cap": 1.7,
+  "input_tokens_per_call": {
+   "today": 2436,
+   "standard": 2628
+  },
+  "output_tokens_per_call_measured_in_the_last_paid_check": 603
+ },
+ "filings": {
+  "DVN": {
+   "company": "DEVON ENERGY CORP/DE",
+   "accession": "0000950170-25-022844",
+   "period_on_the_cover": "December 31, 2024 or ☐ T",
+   "cover_agrees": true,
+   "segments": [],
+   "income_statement": "unknown"
+  },
+  "ORCL": {
+   "company": "Oracle Corporation",
+   "accession": "0000950170-24-075605",
+   "period_on_the_cover": "May 31 , 2024 OR ☐ TRANS",
+   "cover_agrees": true,
+   "segments": [
+    "cloud and license business",
+    "hardware business",
+    "services business"
+   ],
+   "income_statement": "not needed"
+  },
+  "CF": {
+   "company": "CF INDUSTRIES HOLDINGS, INC.",
+   "accession": "0001324404-25-000006",
+   "period_on_the_cover": "December 31 , 2024 OR ☐ ",
+   "cover_agrees": true,
+   "segments": [
+    "ammonia",
+    "ammonium nitrate",
+    "other products",
+    "uan",
+    "urea"
+   ],
+   "income_statement": "unknown"
+  },
+  "KO": {
+   "company": "COCA COLA CO",
+   "accession": "0000021344-25-000011",
+   "period_on_the_cover": "December 31 , 2024 OR ☐ ",
+   "cover_agrees": true,
+   "segments": [
+    "bottling investments",
+    "europe middle east africa",
+    "global ventures",
+    "latin america",
+    "north america"
+   ],
+   "income_statement": "not needed"
+  },
+  "PEP": {
+   "company": "PepsiCo, Inc.",
+   "accession": "0000077476-25-000007",
+   "period_on_the_cover": "December 28 , 2024 OR ☐ ",
+   "cover_agrees": true,
+   "segments": [
+    "africa middle eastand south asia",
+    "asia pacific australiaand new zealandand china region",
+    "europe",
+    "frito lay north america",
+    "latin america",
+    "pepsi co beverages north america",
+    "quaker foods north america"
+   ],
+   "income_statement": "not needed"
+  },
+  "MDLZ": {
+   "company": "Mondelēz International, Inc.",
+   "accession": "0001103982-25-000030",
+   "period_on_the_cover": "December 31 , 2024 OR ☐ ",
+   "cover_agrees": true,
+   "segments": [
+    "asia middle east and africa",
+    "europe",
+    "latin america",
+    "north america"
+   ],
+   "income_statement": "not needed"
+  },
+  "SBUX": {
+   "company": "Starbucks Corporation",
+   "accession": "0000829224-24-000057",
+   "period_on_the_cover": "September 29, 2024 or ☐ ",
+   "cover_agrees": true,
+   "segments": [
+    "channel development",
+    "international",
+    "north america",
+    "north america and international"
+   ],
+   "income_statement": "not needed"
+  },
+  "NOC": {
+   "company": "NORTHROP GRUMMAN CORP /DE/",
+   "accession": "0001133421-25-000006",
+   "period_on_the_cover": "12/31/2024 FALSE 2024 12",
+   "cover_agrees": true,
+   "segments": [
+    "aeronautics systems",
+    "defense systems",
+    "mission systems",
+    "space systems"
+   ],
+   "income_statement": "unknown"
+  },
+  "SHW": {
+   "company": "THE SHERWIN-WILLIAMS COMPANY",
+   "accession": "0000089800-25-000030",
+   "period_on_the_cover": "December 31 , 2024 Commi",
+   "cover_agrees": true,
+   "segments": [
+    "consumer brands group",
+    "paint stores group",
+    "performance coatings group"
+   ],
+   "income_statement": "not needed"
+  },
+  "RCL": {
+   "company": "ROYAL CARIBBEAN CRUISES LTD",
+   "accession": "0000884887-25-000050",
+   "period_on_the_cover": "December 31 , 2024 or ☐ ",
+   "cover_agrees": true,
+   "segments": [],
+   "income_statement": "not needed"
+  },
+  "WST": {
+   "company": "WEST PHARMACEUTICAL SERVICES, INC.",
+   "accession": "0000105770-25-000013",
+   "period_on_the_cover": "December 31 , 2024 or ☐ ",
+   "cover_agrees": true,
+   "segments": [
+    "contract manufactured products",
+    "proprietary products"
+   ],
+   "income_statement": "not needed"
+  },
+  "UNP": {
+   "company": "UNION PACIFIC CORP",
+   "accession": "0000100885-25-000042",
+   "period_on_the_cover": "December 31 , 2024 OR ☐ ",
+   "cover_agrees": true,
+   "segments": [],
+   "income_statement": "not needed"
+  }
+ },
+ "wording_seen": {
+  "KO-operating-income p0451": 0.15,
+  "KO-operating-income p0453": 0.1,
+  "KO-operating-income p0463": 0.41,
+  "KO-operating-income p0464": 0.25,
+  "KO-operating-income p0465": 0.5,
+  "KO-operating-income p0466": 0.6,
+  "KO-operating-margin p0461": 0.02,
+  "KO-operating-margin p0463": 0.41,
+  "KO-operating-margin p0464": 0.25,
+  "KO-operating-margin p0465": 0.5,
+  "KO-cash-flow p0498": 0.14,
+  "CF-net-income p0343": 0.17,
+  "CF-net-income p0344": 0.2,
+  "CF-net-income p0345": 0.0,
+  "CF-net-income p0397": 0.09,
+  "CF-net-income p0399": 0.27,
+  "CF-revenue p0372": 0.03,
+  "CF-revenue p0373": 0.13,
+  "CF-revenue p0374": 0.04,
+  "CF-revenue p0408": 0.35,
+  "CF-interest p0390": 0.38,
+  "CF-interest p0392": 0.43,
+  "MDLZ-operating-income p0341": 0.08,
+  "MDLZ-operating-income p0342": 0.25,
+  "MDLZ-operating-income p0343": 0.04,
+  "MDLZ-operating-income p0389": 0.03,
+  "MDLZ-cash-flow p0411": 0.15,
+  "NOC-operating-income p0322": 0.07,
+  "NOC-operating-income p0343": 0.0,
+  "NOC-operating-income p0347": 0.04,
+  "NOC-net-income p0331": 0.02,
+  "NOC-net-income p0336": 0.21,
+  "NOC-cash-flow p0381": 0.09,
+  "NOC-cash-flow p0382": 0.31,
+  "NOC-cash-flow p0385": 0.18,
+  "ORCL-cash-flow p0422": 0.28,
+  "ORCL-cash-flow p0424": 0.0,
+  "ORCL-cash-flow p0425": 0.43,
+  "PEP-operating-income p0285": 0.1,
+  "PEP-operating-income p0305": 0.0,
+  "PEP-operating-income p0316": 0.23,
+  "PEP-operating-income p0406": 0.01,
+  "PEP-revenue p0274": 0.0,
+  "PEP-interest p0287": 0.04,
+  "SBUX-revenue p0343": 0.41,
+  "SBUX-revenue p0356": 0.31,
+  "SBUX-revenue p0357": 0.57,
+  "SBUX-revenue p0358": 0.03,
+  "SBUX-revenue p0371": 0.21,
+  "SBUX-operating-income p0350": 0.38,
+  "SBUX-operating-income p0351": 0.42,
+  "SBUX-operating-income p0370": 0.31,
+  "SBUX-operating-margin p0350": 0.38,
+  "SBUX-operating-margin p0370": 0.31,
+  "SHW-revenue p0249": 0.25,
+  "SHW-revenue p0255": 0.0,
+  "SHW-revenue p0260": 0.15,
+  "SHW-revenue p0262": 0.21,
+  "SHW-revenue p0263": 0.0,
+  "SHW-interest p0273": 0.07,
+  "UNP-cash-flow p0173": 0.48,
+  "UNP-cash-flow p0225": 0.0,
+  "UNP-operating-income p0172": 0.43,
+  "WST-operating-income p0230": 0.44,
+  "WST-operating-income p0231": 0.17,
+  "WST-interest p0235": 0.11,
+  "RCL-revenue p0407": 0.19,
+  "RCL-revenue p0409": 0.0,
+  "RCL-revenue p0412": 0.12,
+  "RCL-interest p0429": 0.4,
+  "RCL-interest p0468": 0.15,
+  "WST-cash-flow p0244": 0.0,
+  "WST-cash-flow p0245": 0.0,
+  "RCL-cash-flow p0473": 0.42,
+  "DVN-net-income p0266": 0.33,
+  "DVN-net-income p0268": 0.17
+ },
+ "cases": {
+  "KO-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10254,
+    "standard": 11025
+   },
+   "input": {
+    "today": "0aa06443f3513c41f528020135ddf2128b815396ed5b3de045bac38abec9153e",
+    "standard": "f13bae18fcefc6f6c8cd83d6f801f235b62d5a3aa7a59bf54470ed1497703956"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
+   },
+   "refused_although_named_right": {
+    "p0466": "part_of_company"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "KO-operating-margin": {
+   "question": "Q_OPM_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10889,
+    "standard": 11658
+   },
+   "input": {
+    "today": "0659c024c7e7e9678d5ed354e1c834e0ed19d43deab5e23f78bc3f69224a79aa",
+    "standard": "600ac29b243d8dc28123053b4ae1f2461dd503aa03226fc85be3a824fd5eddf8"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+    "standard": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope. Count a passage only if the filing itself gives a reason for the change in consolidated operating margin (the ratio, not the amount) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating margin (the ratio, not the amount) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "KO-cash-flow": {
+   "question": "Q_OCF_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 12379,
+    "standard": 13116
+   },
+   "input": {
+    "today": "4fc56e1eb180a9b4044f21ec8513d7b74b9bb0dc76b6cd4795058498bc3a4564",
+    "standard": "7b653e08a3665d04a6c04f93d734c5e2469b77234f382f846cc218e5143930dd"
+   },
+   "requirement": {
+    "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+    "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "CF-net-income": {
+   "question": "Q_NET_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9519,
+    "standard": 10294
+   },
+   "input": {
+    "today": "ede54c94dbbb3567dea096a9f21fc53752d3f6aaaffa6654858b0799c47af819",
+    "standard": "bfac768ef685b7d3b260b3684e5428c020cf722156c793855655db8e25c9c0ab"
+   },
+   "requirement": {
+    "today": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+    "standard": "Identify management explanation that directly addresses net income change and preserve accounting scope. Count a passage only if the filing itself gives a reason for the change in net income attributable to the parent company's shareholders from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net income attributable to the parent company's shareholders itself."
+   },
+   "refused_although_named_right": {
+    "p0343": "measure_unknown",
+    "p0344": "measure_unknown",
+    "p0345": "measure_unknown",
+    "p0397": "measure_unknown",
+    "p0399": "measure_unknown"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "CF-revenue": {
+   "question": "Q_REV_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9751,
+    "standard": 10440
+   },
+   "input": {
+    "today": "f7b65ba96c465246f4834efc188bb638c2cf461af47c733b2bc2a7d6f7e69dbe",
+    "standard": "8f73c925c505fe5f9eadd09239db24e396b06f4177863cf3dd25d102d8eac75f"
+   },
+   "requirement": {
+    "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "standard": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets. Count a passage only if the filing itself gives a reason for the change in total net revenue from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in total net revenue itself."
+   },
+   "refused_although_named_right": {
+    "p0374": "part_of_company",
+    "p0408": "part_of_company"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "CF-interest": {
+   "question": "Q_INT_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 8089,
+    "standard": 8848
+   },
+   "input": {
+    "today": "0eeab7dc08719860c7fda9c584ea2816683c915a91c5ffd6b4b747cb36586969",
+    "standard": "2659987763c5a124f66c834a20cf8c3798e3aaaac736e124f7d7f96e365972d6"
+   },
+   "requirement": {
+    "today": "Identify management explanation of the interest expense change and retain its stated drivers.",
+    "standard": "Identify management explanation of the interest expense change and retain its stated drivers. Count a passage only if the filing itself gives a reason for the change in interest expense (gross, not net of interest income) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in interest expense (gross, not net of interest income) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "MDLZ-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 11783,
+    "standard": 12554
+   },
+   "input": {
+    "today": "5cc205e13984682c8c8ecea699d0e06caade46b2a9ddee904263926950c05125",
+    "standard": "b39f19784074a162d0726d55d10b05955669ae832a71eb5ce7faa5415712de76"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "MDLZ-cash-flow": {
+   "question": "Q_OCF_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10281,
+    "standard": 11018
+   },
+   "input": {
+    "today": "b1aec64a7610f69639f4b6618961bec9357e12743cbe3e777aa3273dd0a6900b",
+    "standard": "a004c1cf1d6c77c086402739485c2ed96264aaec347247b3cb730e56d9ab07fc"
+   },
+   "requirement": {
+    "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+    "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "NOC-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9050,
+    "standard": 9821
+   },
+   "input": {
+    "today": "630700729fd9b37d4cb218c645586b1d8085863ad71006deb2dcdad559b67620",
+    "standard": "3061da5dc0401c72cc09e8e746a8835dcd993bd110c175fd134db2f78523828e"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "NOC-net-income": {
+   "question": "Q_NET_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 6838,
+    "standard": 7613
+   },
+   "input": {
+    "today": "4c9f75794e366d83d44fa4db4bbe4233b35dbe04619ba25ddaea0ea3273f9024",
+    "standard": "e61c9338b2c4e8b1ac5614381cb09b33314535fcbddce67d5284ee85718e0a9d"
+   },
+   "requirement": {
+    "today": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+    "standard": "Identify management explanation that directly addresses net income change and preserve accounting scope. Count a passage only if the filing itself gives a reason for the change in net income attributable to the parent company's shareholders from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net income attributable to the parent company's shareholders itself."
+   },
+   "refused_although_named_right": {
+    "p0331": "measure_unknown",
+    "p0336": "measure_unknown"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "NOC-cash-flow": {
+   "question": "Q_OCF_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9472,
+    "standard": 10209
+   },
+   "input": {
+    "today": "613660c28190827fb85fd5cb17b4020e8980ba332f772d7fedbb7755dcbf532e",
+    "standard": "246258ebeb4bc0bc12863c81d07c49775a755ba0f44b1c1b8f51867e10ea2fed"
+   },
+   "requirement": {
+    "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+    "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "ORCL-cash-flow": {
+   "question": "Q_OCF_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10861,
+    "standard": 11598
+   },
+   "input": {
+    "today": "06b4a7f893ee02bca4bb0f6e9948f3eae518935318b9e65cfb2f3043d42bedef",
+    "standard": "7a7c8b1cc04027ffaac8c3077ab17014730c3d93d7e048a9f1ef1dd84c59f636"
+   },
+   "requirement": {
+    "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+    "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "PEP-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10084,
+    "standard": 10855
+   },
+   "input": {
+    "today": "8b7d22dce728d6960a4422cd8d30d9cf441f32e00047fa13eb037c752efa54c0",
+    "standard": "398536f2c216d51a37e14820000c1a64dc4c36bad408c007eff1e39433e35fde"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
+   },
+   "refused_although_named_right": {
+    "p0316": "part_of_company"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "PEP-revenue": {
+   "question": "Q_REV_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10237,
+    "standard": 10926
+   },
+   "input": {
+    "today": "80f3cf40937543ed9b2904001360b00ece8c4dd248839606a613209348712c8b",
+    "standard": "2e9f3ba87a09c41ded3b01458c6c6e745c223d7423d5023da6dffdefd0d2ea87"
+   },
+   "requirement": {
+    "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "standard": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets. Count a passage only if the filing itself gives a reason for the change in total net revenue from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in total net revenue itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "PEP-interest": {
+   "question": "Q_INT_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10220,
+    "standard": 10979
+   },
+   "input": {
+    "today": "1660d04a3541b10ee8318fd03019803825a6c0b7dcf35fbf08e1426e71bf9625",
+    "standard": "018f889cb81e87383918ec5797e48f44018418590f71c61db021cf5c1dac456f"
+   },
+   "requirement": {
+    "today": "Identify management explanation of the interest expense change and retain its stated drivers.",
+    "standard": "Identify management explanation of the interest expense change and retain its stated drivers. Count a passage only if the filing itself gives a reason for the change in interest expense (gross, not net of interest income) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in interest expense (gross, not net of interest income) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "SBUX-revenue": {
+   "question": "Q_REV_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9784,
+    "standard": 10473
+   },
+   "input": {
+    "today": "c2f976108af1a475f8dfaa7c96ae5959af140e513acf7253a909f8ff954e9c74",
+    "standard": "dbc09057a7a5e4b7932f71f1fce4857a884740324bfee9874c879a4d35ea24b3"
+   },
+   "requirement": {
+    "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "standard": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets. Count a passage only if the filing itself gives a reason for the change in total net revenue from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in total net revenue itself."
+   },
+   "refused_although_named_right": {
+    "p0371": "part_of_company"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "SBUX-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9216,
+    "standard": 9987
+   },
+   "input": {
+    "today": "cff53c591772e6bcd2e76e5bb2bfbb8bf26605db4ea67a7e12088413f619eaed",
+    "standard": "17549ccf7dae6a77e095e09d7c74c71b5faf4dccd37a765a8934b41141d0a081"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "SBUX-operating-margin": {
+   "question": "Q_OPM_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9291,
+    "standard": 10060
+   },
+   "input": {
+    "today": "9299c03632614ccafab197a0e671c102ee6a460e9856d1b743a2bec3b4af7038",
+    "standard": "419a8cb5e3a2362b977bef1a82532995c70d79843f759019ce3050c91eefc78a"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+    "standard": "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope. Count a passage only if the filing itself gives a reason for the change in consolidated operating margin (the ratio, not the amount) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating margin (the ratio, not the amount) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "SHW-revenue": {
+   "question": "Q_REV_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9446,
+    "standard": 10135
+   },
+   "input": {
+    "today": "8ba56e0d62a73b8b3135d8a8ea396ece58406c2afc95dc3ab92cc8bdeda6ed64",
+    "standard": "76c2ff143e282dc6e0a83445798d62c034c675755b8e87840b15edceb5201636"
+   },
+   "requirement": {
+    "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "standard": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets. Count a passage only if the filing itself gives a reason for the change in total net revenue from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in total net revenue itself."
+   },
+   "refused_although_named_right": {
+    "p0262": "part_of_company"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "SHW-interest": {
+   "question": "Q_INT_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 10837,
+    "standard": 11596
+   },
+   "input": {
+    "today": "9e4c6a45586a4a0ef6cf2767ae24a65f21239556261dc275cda77324975aae6c",
+    "standard": "8544e1b625f22d1ad8214931152ff1b04355c6bd9efd47767f4090c6f8248e7e"
+   },
+   "requirement": {
+    "today": "Identify management explanation of the interest expense change and retain its stated drivers.",
+    "standard": "Identify management explanation of the interest expense change and retain its stated drivers. Count a passage only if the filing itself gives a reason for the change in interest expense (gross, not net of interest income) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in interest expense (gross, not net of interest income) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "UNP-cash-flow": {
+   "question": "Q_OCF_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9148,
+    "standard": 9885
+   },
+   "input": {
+    "today": "123213040e5c323d3046172cbddde4a8355af7db64d6baaab1596178d0faeaf6",
+    "standard": "6cef195f71f831e423df9d964d93d13036fd992581fec3ce93aa697ef92f05c3"
+   },
+   "requirement": {
+    "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+    "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "UNP-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 12021,
+    "standard": 12792
+   },
+   "input": {
+    "today": "87648a6ba3f2aa7286a7225f522128acc5a79d8372b6f7c4c365eafc6e0d9e76",
+    "standard": "dc3742b16f788df778c83ed5b9f4c524c0c713fa13dfe8dc272aecc1537292d1"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "WST-operating-income": {
+   "question": "Q_OPI_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 6564,
+    "standard": 7335
+   },
+   "input": {
+    "today": "aa782dc4184d00437d86f45b0a9e9eb5ddfb3f69c3abb81df73a0e91ef2e3d3a",
+    "standard": "8b997f4230a27de4912629d52b8c437ffb5b431b661a0a4058d5a0b9635927fa"
+   },
+   "requirement": {
+    "today": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+    "standard": "Identify management explanation of consolidated operating income change and distinguish segment-only drivers. Count a passage only if the filing itself gives a reason for the change in consolidated operating income (the amount, not the margin) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in consolidated operating income (the amount, not the margin) itself."
+   },
+   "refused_although_named_right": {
+    "p0230": "part_of_company",
+    "p0231": "part_of_company"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "WST-interest": {
+   "question": "Q_INT_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 6264,
+    "standard": 7023
+   },
+   "input": {
+    "today": "1a08b7a836167ca1f9a7f838755695eed9b246a8ce242822cae5afaa4c5252b9",
+    "standard": "7ab24aed48d58e8ef495ce95fbeeb3f49cbcb50fe8f245d74320252cb115754f"
+   },
+   "requirement": {
+    "today": "Identify management explanation of the interest expense change and retain its stated drivers.",
+    "standard": "Identify management explanation of the interest expense change and retain its stated drivers. Count a passage only if the filing itself gives a reason for the change in interest expense (gross, not net of interest income) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in interest expense (gross, not net of interest income) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "RCL-revenue": {
+   "question": "Q_REV_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9139,
+    "standard": 9828
+   },
+   "input": {
+    "today": "4076be7ce59817e3c8857eaa65d0f7d026100f9550c4e529a77ef0786da3327c",
+    "standard": "c63a47b07fbdabe4e985a65b4758a55e49d63f26631c03ab9cfeb1c091f5b8dc"
+   },
+   "requirement": {
+    "today": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+    "standard": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets. Count a passage only if the filing itself gives a reason for the change in total net revenue from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in total net revenue itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "RCL-interest": {
+   "question": "Q_INT_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 8301,
+    "standard": 9060
+   },
+   "input": {
+    "today": "4572c38cf5daf76a85a10c8514e17004eb42127d7d2b46def2d7ffd9a951980f",
+    "standard": "967af490ffad9d55de4c82837e3fb400b99657993bae2db32ad340d89565d634"
+   },
+   "requirement": {
+    "today": "Identify management explanation of the interest expense change and retain its stated drivers.",
+    "standard": "Identify management explanation of the interest expense change and retain its stated drivers. Count a passage only if the filing itself gives a reason for the change in interest expense (gross, not net of interest income) from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in interest expense (gross, not net of interest income) itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "WST-cash-flow": {
+   "question": "Q_OCF_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 7804,
+    "standard": 8541
+   },
+   "input": {
+    "today": "b6692f41b776d0887b0ad701b67e4ac7d595613d18fe5a1ec80cb50d07001d5a",
+    "standard": "e7aa60817eb1f0daa4f7e9d198f943d028a0d3ad66c5858c343dfc3c2962c307"
+   },
+   "requirement": {
+    "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+    "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "RCL-cash-flow": {
+   "question": "Q_OCF_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 8964,
+    "standard": 9701
+   },
+   "input": {
+    "today": "17948e8f043a106214267c1151d324715c0513df273a0f112620f15597cda58f",
+    "standard": "b0d96c4e8fd9769bce4ecc072d54537fa5e0b482711f2374fd65a9f1e34e27bd"
+   },
+   "requirement": {
+    "today": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+    "standard": "Identify management explanation of operating cash flow change, including stated drivers and offsets. Count a passage only if the filing itself gives a reason for the change in net cash provided by operating activities from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net cash provided by operating activities itself."
+   },
+   "refused_although_named_right": {},
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  },
+  "DVN-net-income": {
+   "question": "Q_NET_001",
+   "passages_sent": 15,
+   "characters": {
+    "today": 9031,
+    "standard": 9806
+   },
+   "input": {
+    "today": "8953264d80cb31cb905eb5d876200e1a72ba7e42486b4e3295d79bb372dc3263",
+    "standard": "d99ff7319deb7480d0c455888742d51dd3d244ae201b9564e493d277d1d6b292"
+   },
+   "requirement": {
+    "today": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+    "standard": "Identify management explanation that directly addresses net income change and preserve accounting scope. Count a passage only if the filing itself gives a reason for the change in net income attributable to the parent company's shareholders from the comparison period to the current period. A reason given for something else is related information, support none: another measure, a component, a segment, a ratio instead of an amount or an amount instead of a ratio, a net instead of a gross figure, or net income before noncontrolling interests. An effect on the current period alone, without a comparison, is related information too. Headings and surrounding text may establish the comparison period, but never supply a reason the filing does not state. Partial means a stated reason for part of the change in net income attributable to the parent company's shareholders itself."
+   },
+   "refused_although_named_right": {
+    "p0266": "measure_unknown",
+    "p0268": "measure_unknown"
+   },
+   "conflicts_let_through": {
+    "another measure": [],
+    "neighbouring measure or accounting basis": [],
+    "segment": [],
+    "unreadable measure": [],
+    "another period": [],
+    "quote not in the text": [],
+    "no support": []
+   }
+  }
+ }
+}

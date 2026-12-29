@@ -140,7 +140,7 @@ def generate(folder):
             i,o=usage.get("input_tokens",0),usage.get("output_tokens",0)
             detail=usage.get("input_token_details",{})
             cached=detail.get("cache_read",0);write=detail.get("cache_creation",0)
-            ip,op,cp,wp=(2,10,.1,2.5) if stage=="sol" else (.75,4.5,.075,.75)
+            ip,op,cp,wp=(2,10,.1,2.5) if stage=="sol" else (.1,.5,.01,.125) if d.get("first_model")=="gpt-6-luna" else (.75,4.5,.075,.75)
             total_input+=i;total_output+=o
             total_cost+=((i-cached-write)*ip+cached*cp+write*wp+o*op)/1e6
         lines.append("")

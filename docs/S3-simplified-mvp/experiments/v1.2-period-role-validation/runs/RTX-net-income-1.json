@@ -1,0 +1,42 @@
+{
+ "case": "RTX-net-income",
+ "replicate": 1,
+ "answer": {
+  "target_basis": "net_income_attributable_to_common_shareowners",
+  "status": "unresolved",
+  "claims": [
+   {
+    "index": 5,
+    "basis": "net_income_after_operating_cash_flow_reconciliation_adjustments",
+    "quote": "The $3.4 billion increase in cash flows provided by operating activities in 2025 compared to 2024 was primarily driven by higher net income after adjustments to reconcile to net cash provided by operating activities driven by our segment performance, an increase in accounts payable and accrued liabilities due to the timing of collaborator payables, and the benefit of lower inventory growth.",
+    "period_matches": true,
+    "support": "none",
+    "reason": "Management explains the increase in operating cash flow. The reference to segment performance concerns net income after cash-flow reconciliation adjustments, not the change in reported net income attributable to common shareowners."
+   },
+   {
+    "index": 12,
+    "basis": "net_income",
+    "quote": "Net income in 2024 included charges of $0.9 billion related to the Resolution of Certain Legal Matters and $0.4 billion related to the Raytheon Contract Termination, net of tax. Net income in 2023 included a $2.2 billion charge related to the Powder Metal Matter, net of tax.",
+    "period_matches": false,
+    "support": "none",
+    "reason": "The passage identifies charges included in 2024 and 2023 net income, without specifying attribution to common shareowners or explaining the 2025 versus 2024 change."
+   }
+  ],
+  "reason": "The Results of Operations passages identify net income attributable to common shareowners for 2025 and 2024, but the supplied excerpts do not explain the change on that accounting basis."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2267,
+  "output_tokens": 612,
+  "total_tokens": 2879,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 0,
+   "cache_creation": 2264
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 221
+  }
+ }
+}

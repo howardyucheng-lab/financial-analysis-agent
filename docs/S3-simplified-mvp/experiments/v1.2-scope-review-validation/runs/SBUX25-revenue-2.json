@@ -1,0 +1,44 @@
+{
+ "case": "SBUX25-revenue",
+ "replicate": 2,
+ "answer": {
+  "target_basis": "consolidated_net_revenue",
+  "status": "supported",
+  "claims": [
+   {
+    "index": 4,
+    "basis": "consolidated_net_revenue",
+    "quote": "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million).",
+    "period_matches": true,
+    "support": "direct",
+    "reason": "The fiscal 2025 versus fiscal 2024 MD&A quantifies the consolidated increase, its primary drivers, and the material offset.",
+    "scope": "whole_company"
+   },
+   {
+    "index": 8,
+    "basis": "company_operated_store_revenue",
+    "quote": "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing.",
+    "period_matches": true,
+    "support": "partial",
+    "reason": "This explains the $979 million company-operated store revenue increase identified as a consolidated driver in passage 4, but it addresses only that revenue stream.",
+    "scope": "part_of_company"
+   }
+  ],
+  "reason": "Passage 4 independently answers the question at the consolidated level. Passage 8 adds detail on the largest driver without expanding the scope of its own disclosure."
+ },
+ "error": null,
+ "usage": {
+  "input_tokens": 2880,
+  "output_tokens": 601,
+  "total_tokens": 3481,
+  "input_token_details": {
+   "audio": 0,
+   "cache_read": 2877,
+   "cache_creation": 0
+  },
+  "output_token_details": {
+   "audio": 0,
+   "reasoning": 160
+  }
+ }
+}

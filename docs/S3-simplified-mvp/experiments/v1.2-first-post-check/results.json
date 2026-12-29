@@ -1,0 +1,132 @@
+{
+ "switches": {
+  "S3_STATEMENT_FALLBACK": "on",
+  "S3_SECOND_REVIEW": "on (answers only)"
+ },
+ "figures": {
+  "expected": 58,
+  "right": 58,
+  "missing": 0,
+  "wrong": 0
+ },
+ "companies": {
+  "MDLZ": {
+   "expected": 12,
+   "right": 12,
+   "missing": 0,
+   "questions": [
+    "Q_OPM_001",
+    "Q_NPM_001",
+    "Q_REV_001",
+    "Q_OPI_001",
+    "Q_NET_001",
+    "Q_CA_001",
+    "Q_CL_001"
+   ],
+   "wrong": 0
+  },
+  "ORCL": {
+   "expected": 12,
+   "right": 12,
+   "missing": 0,
+   "questions": [
+    "Q_CA_001",
+    "Q_CL_001"
+   ],
+   "wrong": 0
+  },
+  "UNP": {
+   "expected": 12,
+   "right": 12,
+   "missing": 0,
+   "questions": [
+    "Q_NET_001",
+    "Q_OCF_001",
+    "Q_OCF_003",
+    "Q_CA_001",
+    "Q_CL_001"
+   ],
+   "wrong": 0
+  },
+  "SHW": {
+   "expected": 10,
+   "right": 10,
+   "missing": 0,
+   "questions": [
+    "Q_AR_001",
+    "Q_REV_001",
+    "Q_CA_001",
+    "Q_CL_001"
+   ],
+   "wrong": 0
+  },
+  "VZ": {
+   "expected": 12,
+   "right": 12,
+   "missing": 0,
+   "questions": [
+    "Q_REV_001",
+    "Q_NET_001",
+    "Q_CA_001",
+    "Q_CL_001"
+   ],
+   "wrong": 0
+  }
+ },
+ "answers": {
+  "VZ-revenue": {
+   "p0224": [
+    "None: unconfirmed_financial_scope"
+   ]
+  },
+  "VZ-net-income": {
+   "p0263": [
+    "None: accounting_basis_mismatch"
+   ]
+  },
+  "SHW-revenue answer 1": {
+   "model": {
+    "p0259": "partial, whole_company",
+    "p0260": "partial, part_of_company",
+    "p0261": "partial, part_of_company",
+    "p0262": "partial, part_of_company"
+   },
+   "rules": {
+    "p0259": [
+     "partial: explicit_consolidated"
+    ],
+    "p0260": [
+     "partial: company_level_section"
+    ],
+    "p0261": [
+     "None: unconfirmed_financial_scope"
+    ],
+    "p0262": [
+     "partial: company_level_section"
+    ]
+   }
+  },
+  "SHW-revenue answer 2": {
+   "model": {
+    "p0259": "partial, whole_company",
+    "p0260": "partial, part_of_company",
+    "p0261": "partial, part_of_company",
+    "p0262": "partial, part_of_company"
+   },
+   "rules": {
+    "p0259": [
+     "partial: explicit_consolidated"
+    ],
+    "p0260": [
+     "partial: company_level_section"
+    ],
+    "p0261": [
+     "None: unconfirmed_financial_scope"
+    ],
+    "p0262": [
+     "partial: company_level_section"
+    ]
+   }
+  }
+ }
+}

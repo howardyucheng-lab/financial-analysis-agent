@@ -2,7 +2,7 @@
 
 Cost controls (USD)
 - Estimate: shown before a run, from the saved E2E runs (catalog summaries). Only a guide.
-- Per-run hard limit (default 0.20): enforced inside the run by the engine's spending gate
+- Per-run hard limit (default 0.27): enforced inside the run by the engine's spending gate
   (see live_entry.py). A model request is sent only if the money already committed plus a
   conservative worst-case reservation for that request stays within the limit. Unknown usage is
   charged at the reserved amount. The hard limit therefore relies on the engine's price table and
@@ -71,7 +71,7 @@ def iso(t: datetime) -> str:
 class LiveConfig:
     enabled: bool = False
     access_code_sha256: str = ""
-    per_run_usd: float = 0.20
+    per_run_usd: float = 0.27  # the highest need of the saved runs is 0.262 (second review on)
     daily_usd: float = 1.00
     monthly_usd: float = 5.00
     timeout_s: int = 1200
@@ -84,7 +84,7 @@ class LiveConfig:
         return cls(
             enabled=env.get("S3_LIVE_ENABLED") == "1",
             access_code_sha256=env.get("S3_LIVE_ACCESS_CODE_SHA256", "").strip().lower(),
-            per_run_usd=float(env.get("S3_LIVE_PER_RUN_USD", "0.20")),
+            per_run_usd=float(env.get("S3_LIVE_PER_RUN_USD", cls.per_run_usd)),
             daily_usd=float(env.get("S3_LIVE_DAILY_USD", "1.00")),
             monthly_usd=float(env.get("S3_LIVE_MONTHLY_USD", "5.00")),
             timeout_s=int(env.get("S3_LIVE_TIMEOUT_S", "1200")),
@@ -538,6 +538,11 @@ class LiveRunner:
                 state, message = "failed", "The engine finished without writing a report."
             else:
                 state, message = "failed", f"The engine stopped with exit code {code}."
+                if any("SEC download failed after" in x for x in self.log_tail(run_id, 80)):
+                    message = (
+                        "The SEC website did not answer after several attempts. This is usually "
+                        "temporary: please start the analysis again later."
+                    )
         data = json.loads((self.folder(run_id) / "status.json").read_text(encoding="utf-8"))
         self._finish(run_id, data, state, code, message)
         self._threads.pop(run_id, None)

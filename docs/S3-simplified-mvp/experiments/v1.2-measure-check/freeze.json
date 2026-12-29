@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "0a14500e4c2a98966c6c9c6d6a81c86c9984578d7e640b8299a99e23b1cff0f0",
+  "replaces": "034903597fe9b969e8835a592fb4b6064f96f7cc62e36c231bf68585257845cc",
+  "approval": "Project Developer, 2026-12-29: confirmed the 76 labels and approved changing the authorization rules and the requirement text of the second model on the local branch, behind a switch that is off by default, with offline tests. Also approved on 2026-12-29: Luna instead of Mini as the first model, behind its own switch, for the test on three companies and the version that goes online afterwards. Approved afterwards on the same day: local commit, download of the company list and of the filings of three companies, and one paid run per company with Luna and Sol, at most USD 1.50 in total. Not approved: push, merge, deployment.",
+  "change": "New component scripts/s3_components/measure_check.py. The measure that the second model names in the existing field `basis` is compared with the measure of the question; the comparison can refuse a passage, and it can accept one that was refused only because its scope was not confirmed. Such passages are now also sent to the second model. Three sentences are added to the requirement the second model gets. The system prompts, the answer schemas, the parser and the retrieval are unchanged. Second change: Luna (gpt-6-luna) can replace Mini as the first model (assessment and answer text) with the same requests; the spending gate has its price, and the reports name the model that was used.",
+  "switch": "S3_MEASURE_CHECK=on, together with S3_SECOND_REVIEW=on. S3_LUNA=on on its own. All off by default; every other value changes nothing.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline only: unit tests, 70 saved answers, 76 confirmed labels with invented answers, 30 saved complete runs. The requirement text was tested in 24 paid calls outside the engine. Luna was compared with Mini in v1.2-luna-replacement/ (not inferior), without the switches added since. No complete paid run with this engine yet. Not independently reviewed.",
+  "rollback": "Leave the switch off, or restore 03490359 by reverting this change (record: v1.2-bc69-revenue-amount/)."
+}

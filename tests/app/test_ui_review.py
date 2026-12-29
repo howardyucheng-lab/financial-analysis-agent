@@ -321,13 +321,14 @@ def test_review_package_is_complete_and_matches_the_freeze():
     assert ai == (svc.run.folder / "composer/investigation-report.json").read_bytes()
     freeze = json.loads(
         (
-            run_store.APP.parent / "docs/S3-simplified-mvp/experiments/s3-components-refactor/"
-            "freeze.json"
+            run_store.APP.parent
+            / "docs/S3-simplified-mvp/experiments/v1.2-new-company-fixes"
+            / "freeze.json"
         ).read_text(encoding="utf-8")
     )
     fp = manifest["runtime_fingerprint"]
     assert fp["frozen_runtime"] == freeze["runtime_tree_sha256"] == fp["computed_runtime"]
-    assert fp["matches_freeze"] is True and fp["files_checked"] == 71
+    assert fp["matches_freeze"] is True and fp["files_checked"] == 78
     assert manifest["report_sha256"] == svc.run.report_sha256
     assert manifest["produced_by_runtime"].startswith("1c7a5f6b")
     assert review["report_state"] == "approved" and review["audit_verification"]["ok"]

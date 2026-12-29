@@ -12,6 +12,15 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
+def named_model(record):
+    """What reports call the first model if it was not Mini (S3_LUNA=on): {} or {"model_label": "LUNA"}."""
+    return {"model_label": "LUNA"} if record.get("first_model") == "gpt-6-luna" else {}
+
+
+def stage_label(stage, entry):
+    return entry.get("model_label") or stage.upper() if stage == "mini" else stage.upper()
+
+
 def observations(record):
     candidates = record.get("candidates") or []
     by_id = {entry.get("id"): entry for entry in candidates}
@@ -25,7 +34,7 @@ def observations(record):
             candidate = candidates[index - 1] if type(index) is int and 0 < index <= len(candidates) else {}
             excerpt = item.get(quote_key)
             results.append({
-                "stage": phase, "id": candidate.get("id"), "source_url": candidate.get("source_url"),
+                "stage": phase, **(named_model(record) if phase == "mini" else {}), "id": candidate.get("id"), "source_url": candidate.get("source_url"),
                 "section_path": candidate.get("section_path") or [], "quote": excerpt,
                 "model_item": item, "assessment": (parsed.get("passages") or {}).get(f"p{index}", {}),
                 "verbatim_in_candidate": bool(excerpt and excerpt in candidate.get("text", "")),
@@ -114,7 +123,7 @@ def evidence_cards(record, reviews):
             cards[identity] = {
                 "id": identity, "source_url": candidate.get("source_url"),
                 "section_path": candidate.get("section_path") or [], "spans": [candidate["text"]],
-                "records": [{"stage": "mini", "quote": candidate["text"], "assessment": assessment,
+                "records": [{"stage": "mini", **named_model(record), "quote": candidate["text"], "assessment": assessment,
                              "model_item": {"role": "context"}, "verbatim_in_candidate": True}],
                 "state": "Context Only",
             }
@@ -172,7 +181,7 @@ def compose_question(qid, record, selection):
         "authorized_explanations": authorized,
         "structured_reconciliation": {key: record[key] for key in ("debt_reconciliation", "reconciliation")
                                       if record.get(key) is not None},
-        "review_observations": reviews, "evidence_cards": cards,
+        "review_observations": reviews, "evidence_cards": cards, **named_model(record),
         "model_review": {phase: {k: parsed[k] for k in ("requirement_evaluations", "status", "reason") if k in parsed}
                          for phase in ("mini", "sol")
                          if (parsed := (record.get(phase) or {}).get("parsed"))},
@@ -296,7 +305,7 @@ def candidate_lines(q, fiscal, record_url):
             ordinal = f"（摘錄 {card['spans'].index(excerpt) + 1}）" if excerpt in card["spans"] else ""
             if stage in {"mini", "sol"}:
                 role = SUPPORT.get(support_role(item), support_role(item) or "未記錄")
-                statements.setdefault(f"{stage.upper()}：{role}{ordinal}", None)
+                statements.setdefault(f"{stage_label(stage, item)}：{role}{ordinal}", None)
             if code := item.get("reason"):
                 restrictions.setdefault(code, []).append(ordinal)
             if stage == "scope_authorization":
@@ -334,16 +343,16 @@ def technical_lines(q):
         lines.append(f"- {req.get('requirement_id', '?')} · {ev.get('status', '未記錄')} · {ev.get('reason') or ''}")
     for phase, review in q["model_review"].items():
         for ev in review.get("requirement_evaluations") or []:
-            lines.append(f"- {phase.upper()} {ev.get('requirement_id', '?')} · {ev.get('status', '?')} · {ev.get('reason', '')}")
+            lines.append(f"- {stage_label(phase, q)} {ev.get('requirement_id', '?')} · {ev.get('status', '?')} · {ev.get('reason', '')}")
         if review.get("reason"):
-            lines.append(f"- {phase.upper()} 覆核 · {review.get('status', '?')} · {review['reason']}")
+            lines.append(f"- {stage_label(phase, q)} 覆核 · {review.get('status', '?')} · {review['reason']}")
     details = []
     for number, card in enumerate(q["evidence_cards"], 1):
         for item in card["records"]:
             if model := item.get("model_item"):
                 assessor = item.get("assessment") or {}
                 details.append("| " + " | ".join(cell(x) for x in (
-                    f"候選 {number}", item["stage"].upper(), assessor.get("relevance") or "—",
+                    f"候選 {number}", stage_label(item["stage"], item), assessor.get("relevance") or "—",
                     support_role(item) or "—",
                     "；".join(dict.fromkeys(r for r in (model.get("reason"), assessor.get("reason"),
                                                         model.get("limitation"), assessor.get("limitation")) if r))

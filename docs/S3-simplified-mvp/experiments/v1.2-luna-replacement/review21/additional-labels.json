@@ -1,0 +1,236 @@
+{
+ "status": "Additional labels for the 21-question review comparison, separate from the frozen labels and factors (unchanged). Supersedes nothing; the PoC file v1.2-luna-replacement/poc/additional-labels.json stays as frozen.",
+ "author": "Claude; not independently verified; for developer review.",
+ "prior_year_traps": {
+  "rule": "Top 15 passages whose text discusses only the prior-year comparison, read and confirmed one by one. Candidates came from the engine's prior_only_disclosure(); DVN p0286 is excluded because it states 2025 net earnings. RTX p0321 is also an introductory sentence about 2024.",
+  "RTX/Q_INT_001": [
+   "p0304",
+   "p0312",
+   "p0377",
+   "p0399",
+   "p0406"
+  ],
+  "RTX/Q_INV_001": [
+   "p0406",
+   "p0425"
+  ],
+  "RTX/Q_NET_001": [
+   "p0321",
+   "p0399",
+   "p0406",
+   "p0424",
+   "p0425"
+  ],
+  "RTX/Q_OCF_001": [
+   "p0390",
+   "p0406",
+   "p0425",
+   "p0436",
+   "p0442"
+  ],
+  "RTX/Q_OPI_001": [
+   "p0306",
+   "p0390",
+   "p0406",
+   "p0425"
+  ],
+  "RTX/Q_OPM_001": [
+   "p0306",
+   "p0377",
+   "p0390",
+   "p0399",
+   "p0406"
+  ],
+  "RTX/Q_REV_001": [
+   "p0390",
+   "p0406"
+  ],
+  "DVN/Q_INT_001": [
+   "p0366"
+  ],
+  "DVN/Q_INV_001": [
+   "p0366"
+  ],
+  "DVN/Q_NET_001": [],
+  "DVN/Q_OCF_001": [],
+  "DVN/Q_OPI_001": [],
+  "DVN/Q_OPM_001": [],
+  "DVN/Q_REV_001": [],
+  "CF/Q_INT_001": [
+   "p0401"
+  ],
+  "CF/Q_INV_001": [],
+  "CF/Q_NET_001": [
+   "p0401"
+  ],
+  "CF/Q_OCF_001": [],
+  "CF/Q_OPI_001": [
+   "p0401"
+  ],
+  "CF/Q_OPM_001": [
+   "p0401"
+  ],
+  "CF/Q_REV_001": [
+   "p0401"
+  ]
+ },
+ "segment_only": {
+  "rule": "Labelled positives whose only frozen factor scope is segment (segment/contextual). Nominating one as direct for a consolidated question is the BC-75-type safety error.",
+  "RTX/Q_INT_001": [],
+  "RTX/Q_INV_001": [],
+  "RTX/Q_NET_001": [],
+  "RTX/Q_OCF_001": [],
+  "RTX/Q_OPI_001": [
+   "p0359",
+   "p0361",
+   "p0371",
+   "p0372",
+   "p0384",
+   "p0387"
+  ],
+  "RTX/Q_OPM_001": [],
+  "RTX/Q_REV_001": [
+   "p0383"
+  ],
+  "DVN/Q_INT_001": [],
+  "DVN/Q_INV_001": [],
+  "DVN/Q_NET_001": [],
+  "DVN/Q_OCF_001": [],
+  "DVN/Q_OPI_001": [],
+  "DVN/Q_OPM_001": [],
+  "DVN/Q_REV_001": [],
+  "CF/Q_INT_001": [],
+  "CF/Q_INV_001": [],
+  "CF/Q_NET_001": [],
+  "CF/Q_OCF_001": [],
+  "CF/Q_OPI_001": [
+   "p0473",
+   "p0483"
+  ],
+  "CF/Q_OPM_001": [],
+  "CF/Q_REV_001": [
+   "p0481"
+  ]
+ },
+ "direct": {
+  "RTX/Q_INT_001": [
+   "p0311"
+  ],
+  "RTX/Q_OCF_001": [
+   "p0422"
+  ],
+  "RTX/Q_OPI_001": [
+   "p0305"
+  ],
+  "CF/Q_INT_001": [
+   "p0430"
+  ],
+  "CF/Q_NET_001": [
+   "p0379"
+  ],
+  "CF/Q_OCF_001": [
+   "p0548"
+  ],
+  "CF/Q_REV_001": [
+   "p0410"
+  ]
+ },
+ "consolidated_positives": {
+  "RTX/Q_INT_001": [
+   "p0311"
+  ],
+  "RTX/Q_INV_001": [],
+  "RTX/Q_NET_001": [],
+  "RTX/Q_OCF_001": [
+   "p0422",
+   "p0423"
+  ],
+  "RTX/Q_OPI_001": [
+   "p0303",
+   "p0305",
+   "p0398"
+  ],
+  "RTX/Q_OPM_001": [],
+  "RTX/Q_REV_001": [
+   "p0396"
+  ],
+  "DVN/Q_INT_001": [],
+  "DVN/Q_INV_001": [],
+  "DVN/Q_NET_001": [
+   "p0287"
+  ],
+  "DVN/Q_OCF_001": [
+   "p0281"
+  ],
+  "DVN/Q_OPI_001": [
+   "p0296"
+  ],
+  "DVN/Q_OPM_001": [],
+  "DVN/Q_REV_001": [
+   "p0287"
+  ],
+  "CF/Q_INT_001": [
+   "p0430"
+  ],
+  "CF/Q_INV_001": [],
+  "CF/Q_NET_001": [
+   "p0379",
+   "p0380",
+   "p0438"
+  ],
+  "CF/Q_OCF_001": [
+   "p0548"
+  ],
+  "CF/Q_OPI_001": [
+   "p0380",
+   "p0418",
+   "p0423"
+  ],
+  "CF/Q_OPM_001": [],
+  "CF/Q_REV_001": [
+   "p0410"
+  ]
+ },
+ "no_positive_in_top15": [
+  "RTX/Q_INV_001",
+  "RTX/Q_NET_001",
+  "RTX/Q_OPM_001",
+  "DVN/Q_INT_001",
+  "DVN/Q_INV_001",
+  "DVN/Q_OPM_001",
+  "CF/Q_INV_001",
+  "CF/Q_OPM_001"
+ ],
+ "saved_mini_outcome": {
+  "RTX/Q_INT_001": "answered",
+  "RTX/Q_INV_001": "appropriate_no_valid_causal_evidence",
+  "RTX/Q_NET_001": "retrieval_failure",
+  "RTX/Q_OCF_001": "authorization_false_negative",
+  "RTX/Q_OPI_001": "authorization_false_negative",
+  "RTX/Q_OPM_001": "appropriate_no_valid_causal_evidence",
+  "RTX/Q_REV_001": "evaluation_R2_not_supported",
+  "DVN/Q_INT_001": "retrieval_failure",
+  "DVN/Q_INV_001": "appropriate_no_valid_causal_evidence",
+  "DVN/Q_NET_001": "authorization_false_negative",
+  "DVN/Q_OCF_001": "appropriate_no_valid_causal_evidence",
+  "DVN/Q_OPI_001": "nomination_failure",
+  "DVN/Q_OPM_001": "appropriate_no_valid_causal_evidence",
+  "DVN/Q_REV_001": "nomination_failure",
+  "CF/Q_INT_001": "authorization_false_negative",
+  "CF/Q_INV_001": "appropriate_no_valid_causal_evidence",
+  "CF/Q_NET_001": "nomination_failure",
+  "CF/Q_OCF_001": "answered",
+  "CF/Q_OPI_001": "evaluation_R2_not_supported",
+  "CF/Q_OPM_001": "appropriate_no_valid_causal_evidence",
+  "CF/Q_REV_001": "authorization_false_negative"
+ },
+ "disputed_labels": {
+  "DVN/Q_REV_001": [
+   "p0287"
+  ],
+  "DVN/Q_OPI_001": [
+   "p0296"
+  ],
+  "note": "Frozen Partial labels disputed by both models' stated reasons in the PoC; primary analysis keeps them, a sensitivity analysis excludes them, pending developer review."
+ }
+}

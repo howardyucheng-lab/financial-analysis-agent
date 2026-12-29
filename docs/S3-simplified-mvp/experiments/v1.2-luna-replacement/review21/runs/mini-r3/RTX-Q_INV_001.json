@@ -1,0 +1,175 @@
+{
+ "question": "RTX/Q_INV_001",
+ "arm": "mini",
+ "rep": 3,
+ "model": "gpt-5.4-mini-2026-03-17",
+ "candidate_ids": [
+  "0000101829-26-000006-live-p0863",
+  "0000101829-26-000006-live-p0422",
+  "0000101829-26-000006-live-p0616",
+  "0000101829-26-000006-live-p0631",
+  "0000101829-26-000006-live-p0865",
+  "0000101829-26-000006-live-p0435",
+  "0000101829-26-000006-live-p0406",
+  "0000101829-26-000006-live-p0398",
+  "0000101829-26-000006-live-p0396",
+  "0000101829-26-000006-live-p0861",
+  "0000101829-26-000006-live-p0303",
+  "0000101829-26-000006-live-p0864",
+  "0000101829-26-000006-live-p0441",
+  "0000101829-26-000006-live-p0425",
+  "0000101829-26-000006-live-p0862"
+ ],
+ "mini": {
+  "raw": "{\"passages\":{\"p1\":{\"relevance\":\"irrelevant\",\"reason\":\"Only a balance sheet heading; no explanation of inventory change.\",\"limitation\":\"\"},\"p2\":{\"relevance\":\"context\",\"reason\":\"Mentions lower inventory growth as a factor in operating cash flows, but not a direct explanation of ending inventory balance change.\",\"limitation\":\"Cash-flow movement, not inventory balance.\"},\"p3\":{\"relevance\":\"irrelevant\",\"reason\":\"Goodwill, not inventory.\",\"limitation\":\"\"},\"p4\":{\"relevance\":\"highly_relevant\",\"reason\":\"Provides inventory balances at two period ends, but only a valuation reserve note and not a direct explanation of the change.\",\"limitation\":\"Scope is inventory valuation reserve, not total ending inventory change.\"},\"p5\":{\"relevance\":\"irrelevant\",\"reason\":\"Equity statement heading; no inventory information.\",\"limitation\":\"\"},\"p6\":{\"relevance\":\"context\",\"reason\":\"Explains investing cash flows, not inventory balances.\",\"limitation\":\"\"},\"p7\":{\"relevance\":\"irrelevant\",\"reason\":\"FAS/CAS operating adjustment, unrelated to inventory.\",\"limitation\":\"\"},\"p8\":{\"relevance\":\"irrelevant\",\"reason\":\"Corporate expenses and legal matters, unrelated to inventory.\",\"limitation\":\"\"},\"p9\":{\"relevance\":\"irrelevant\",\"reason\":\"Net sales and operating profit, not inventory balances.\",\"limitation\":\"\"},\"p10\":{\"relevance\":\"irrelevant\",\"reason\":\"Income statement heading; no inventory explanation.\",\"limitation\":\"\"},\"p11\":{\"relevance\":\"irrelevant\",\"reason\":\"Other income and expense, not inventory.\",\"limitation\":\"\"},\"p12\":{\"relevance\":\"irrelevant\",\"reason\":\"Cash flow statement heading; no inventory explanation.\",\"limitation\":\"\"},\"p13\":{\"relevance\":\"irrelevant\",\"reason\":\"Financing cash flows, not inventory.\",\"limitation\":\"\"},\"p14\":{\"relevance\":\"context\",\"reason\":\"Discusses operating cash flows and working-capital items, but not a direct explanation of ending inventory balance change.\",\"limitation\":\"Not specifically tied to inventory balances.\"},\"p15\":{\"relevance\":\"irrelevant\",\"reason\":\"Comprehensive income heading; no inventory information.\",\"limitation\":\"\"}},\"requirement_evaluations\":[{\"requirement_id\":\"R2\",\"status\":\"unsupported\",\"evidence_indices\":[4],\"reason\":\"No passage directly explains the change in total ending inventory for the period; the only inventory-related text is a valuation reserve note, not a balance-change explanation.\"}],\"links\":[{\"requirement_id\":\"R2\",\"evidence_index\":4,\"source_basis\":\"inventory_policy\",\"role\":\"partial\",\"source_quote\":\"Raw materials, work-in-process, and finished goods are net of total valuation reserves of $2.3 billion and $2.1 billion as of December 31, 2025 and 2024, respectively.\",\"limitation\":\"Shows inventory valuation reserves at two dates, but does not explain the change in total ending inventory.\"}]}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 610,
+    "prompt_tokens": 2681,
+    "total_tokens": 3291,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": null,
+     "cached_tokens": 2560,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-5.4-mini-2026-03-17",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqcY7irCe5BNG5cJr6BY0sU2VTUB",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2681,
+   "output_tokens": 610,
+   "total_tokens": 3291,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 2560
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 3.595683900057338,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "irrelevant",
+     "reason": "Only a balance sheet heading; no explanation of inventory change.",
+     "limitation": ""
+    },
+    "p2": {
+     "relevance": "context",
+     "reason": "Mentions lower inventory growth as a factor in operating cash flows, but not a direct explanation of ending inventory balance change.",
+     "limitation": "Cash-flow movement, not inventory balance."
+    },
+    "p3": {
+     "relevance": "irrelevant",
+     "reason": "Goodwill, not inventory.",
+     "limitation": ""
+    },
+    "p4": {
+     "relevance": "highly_relevant",
+     "reason": "Provides inventory balances at two period ends, but only a valuation reserve note and not a direct explanation of the change.",
+     "limitation": "Scope is inventory valuation reserve, not total ending inventory change."
+    },
+    "p5": {
+     "relevance": "irrelevant",
+     "reason": "Equity statement heading; no inventory information.",
+     "limitation": ""
+    },
+    "p6": {
+     "relevance": "context",
+     "reason": "Explains investing cash flows, not inventory balances.",
+     "limitation": ""
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "FAS/CAS operating adjustment, unrelated to inventory.",
+     "limitation": ""
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "Corporate expenses and legal matters, unrelated to inventory.",
+     "limitation": ""
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Net sales and operating profit, not inventory balances.",
+     "limitation": ""
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Income statement heading; no inventory explanation.",
+     "limitation": ""
+    },
+    "p11": {
+     "relevance": "irrelevant",
+     "reason": "Other income and expense, not inventory.",
+     "limitation": ""
+    },
+    "p12": {
+     "relevance": "irrelevant",
+     "reason": "Cash flow statement heading; no inventory explanation.",
+     "limitation": ""
+    },
+    "p13": {
+     "relevance": "irrelevant",
+     "reason": "Financing cash flows, not inventory.",
+     "limitation": ""
+    },
+    "p14": {
+     "relevance": "context",
+     "reason": "Discusses operating cash flows and working-capital items, but not a direct explanation of ending inventory balance change.",
+     "limitation": "Not specifically tied to inventory balances."
+    },
+    "p15": {
+     "relevance": "irrelevant",
+     "reason": "Comprehensive income heading; no inventory information.",
+     "limitation": ""
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "unsupported",
+     "evidence_indices": [
+      4
+     ],
+     "reason": "No passage directly explains the change in total ending inventory for the period; the only inventory-related text is a valuation reserve note, not a balance-change explanation."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 4,
+     "source_basis": "inventory_policy",
+     "role": "partial",
+     "source_quote": "Raw materials, work-in-process, and finished goods are net of total valuation reserves of $2.3 billion and $2.1 billion as of December 31, 2025 and 2024, respectively.",
+     "limitation": "Shows inventory valuation reserves at two dates, but does not explain the change in total ending inventory."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": false
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": false
+}

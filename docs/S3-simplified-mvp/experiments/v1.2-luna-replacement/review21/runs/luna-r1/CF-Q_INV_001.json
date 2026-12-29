@@ -1,0 +1,174 @@
+{
+ "question": "CF/Q_INV_001",
+ "arm": "luna",
+ "rep": 1,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0001324404-26-000007-live-p0470",
+  "0001324404-26-000007-live-p0408",
+  "0001324404-26-000007-live-p0874",
+  "0001324404-26-000007-live-p0443",
+  "0001324404-26-000007-live-p0663",
+  "0001324404-26-000007-live-p0550",
+  "0001324404-26-000007-live-p0410",
+  "0001324404-26-000007-live-p0849",
+  "0001324404-26-000007-live-p0549",
+  "0001324404-26-000007-live-p0898",
+  "0001324404-26-000007-live-p0548",
+  "0001324404-26-000007-live-p0689",
+  "0001324404-26-000007-live-p0583",
+  "0001324404-26-000007-live-p0031",
+  "0001324404-26-000007-live-p0507"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Identifies the comparison period.\",\n      \"limitation\": \"Does not explain inventory balances.\"\n    },\n    \"p2\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Provides consolidated results period context.\",\n      \"limitation\": \"Does not discuss inventory balances.\"\n    },\n    \"p3\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses internal controls.\",\n      \"limitation\": \"\"\n    },\n    \"p4\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Provides operating-results period context.\",\n      \"limitation\": \"Does not explain inventory balances.\"\n    },\n    \"p5\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses supply contract liabilities.\",\n      \"limitation\": \"\"\n    },\n    \"p6\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains financing cash flows.\",\n      \"limitation\": \"\"\n    },\n    \"p7\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains net sales changes.\",\n      \"limitation\": \"\"\n    },\n    \"p8\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses depreciation and amortization allocations.\",\n      \"limitation\": \"\"\n    },\n    \"p9\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains investing cash flows and capital expenditures.\",\n      \"limitation\": \"\"\n    },\n    \"p10\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses equity compensation plan shares.\",\n      \"limitation\": \"\"\n    },\n    \"p11\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Associates changes in inventories with a working-capital cash-flow movement.\",\n      \"limitation\": \"This is an operating cash-flow explanation, not an explanation of the change in total ending inventory.\"\n    },\n    \"p12\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Introduces fair-value balance-sheet tables.\",\n      \"limitation\": \"\"\n    },\n    \"p13\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Auditor's opinion does not explain inventory movements.\",\n      \"limitation\": \"\"\n    },\n    \"p14\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Reports product tons and net sales.\",\n      \"limitation\": \"\"\n    },\n    \"p15\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Discusses share repurchases and treasury stock.\",\n      \"limitation\": \"\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"unsupported\",\n      \"evidence_indices\": [],\n      \"reason\": \"No passage directly explains the change in total ending inventory for the matching period and accounting scope.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 11,\n      \"source_basis\": \"operating_cash_flow_movement\",\n      \"role\": \"context\",\n      \"source_quote\": \"During 2025, net changes in working capital also impacted cash flow from operations by contributing $200 million less toward net cash from operations in 2025 than in 2024. These changes primarily occurred in changes in accounts receivable and inventories.\",\n      \"limitation\": \"Describes working-capital effects on operating cash flow, not total ending inventory balances.\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 774,
+    "prompt_tokens": 3286,
+    "total_tokens": 4060,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 3283,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwqT6pUVOs5fLexXg8hzekkO6Tw8t",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 3286,
+   "output_tokens": 774,
+   "total_tokens": 4060,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 0,
+    "cache_creation": 3283
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 4.623497300082818,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "context",
+     "reason": "Identifies the comparison period.",
+     "limitation": "Does not explain inventory balances."
+    },
+    "p2": {
+     "relevance": "context",
+     "reason": "Provides consolidated results period context.",
+     "limitation": "Does not discuss inventory balances."
+    },
+    "p3": {
+     "relevance": "irrelevant",
+     "reason": "Discusses internal controls.",
+     "limitation": ""
+    },
+    "p4": {
+     "relevance": "context",
+     "reason": "Provides operating-results period context.",
+     "limitation": "Does not explain inventory balances."
+    },
+    "p5": {
+     "relevance": "irrelevant",
+     "reason": "Discusses supply contract liabilities.",
+     "limitation": ""
+    },
+    "p6": {
+     "relevance": "irrelevant",
+     "reason": "Explains financing cash flows.",
+     "limitation": ""
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "Explains net sales changes.",
+     "limitation": ""
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "Discusses depreciation and amortization allocations.",
+     "limitation": ""
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Explains investing cash flows and capital expenditures.",
+     "limitation": ""
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Discusses equity compensation plan shares.",
+     "limitation": ""
+    },
+    "p11": {
+     "relevance": "context",
+     "reason": "Associates changes in inventories with a working-capital cash-flow movement.",
+     "limitation": "This is an operating cash-flow explanation, not an explanation of the change in total ending inventory."
+    },
+    "p12": {
+     "relevance": "irrelevant",
+     "reason": "Introduces fair-value balance-sheet tables.",
+     "limitation": ""
+    },
+    "p13": {
+     "relevance": "irrelevant",
+     "reason": "Auditor's opinion does not explain inventory movements.",
+     "limitation": ""
+    },
+    "p14": {
+     "relevance": "irrelevant",
+     "reason": "Reports product tons and net sales.",
+     "limitation": ""
+    },
+    "p15": {
+     "relevance": "irrelevant",
+     "reason": "Discusses share repurchases and treasury stock.",
+     "limitation": ""
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "unsupported",
+     "evidence_indices": [],
+     "reason": "No passage directly explains the change in total ending inventory for the matching period and accounting scope."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 11,
+     "source_basis": "operating_cash_flow_movement",
+     "role": "context",
+     "source_quote": "During 2025, net changes in working capital also impacted cash flow from operations by contributing $200 million less toward net cash from operations in 2025 than in 2024. These changes primarily occurred in changes in accounts receivable and inventories.",
+     "limitation": "Describes working-capital effects on operating cash flow, not total ending inventory balances."
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": false
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": false
+}

@@ -1,0 +1,185 @@
+{
+ "question": "RTX/Q_INT_001",
+ "arm": "luna",
+ "rep": 1,
+ "model": "gpt-6-luna",
+ "candidate_ids": [
+  "0000101829-26-000006-live-p0311",
+  "0000101829-26-000006-live-p0398",
+  "0000101829-26-000006-live-p0312",
+  "0000101829-26-000006-live-p0399",
+  "0000101829-26-000006-live-p0406",
+  "0000101829-26-000006-live-p0405",
+  "0000101829-26-000006-live-p0817",
+  "0000101829-26-000006-live-p0343",
+  "0000101829-26-000006-live-p0303",
+  "0000101829-26-000006-live-p0372",
+  "0000101829-26-000006-live-p0400",
+  "0000101829-26-000006-live-p0441",
+  "0000101829-26-000006-live-p0377",
+  "0000101829-26-000006-live-p0308",
+  "0000101829-26-000006-live-p0304"
+ ],
+ "mini": {
+  "raw": "{\n  \"passages\": {\n    \"p1\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Directly explains the 2025 versus 2024 interest expense decrease and its stated driver.\",\n      \"limitation\": \"\"\n    },\n    \"p2\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains corporate expenses and unallocated items, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p3\": {\n      \"relevance\": \"highly_relevant\",\n      \"reason\": \"Explains the 2024 versus 2023 interest expense increase and its stated drivers.\",\n      \"limitation\": \"\"\n    },\n    \"p4\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains corporate expenses and unallocated items, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p5\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains the FAS/CAS operating adjustment, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p6\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains the FAS/CAS operating adjustment, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p7\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"A segment-note footnote about a legal-matters charge, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p8\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"A segment footnote about a legal-matters charge, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p9\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains Other income (expense), not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p10\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains Other operating profit, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p11\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Fragment concerning a legal-matters charge; it does not explain interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p12\": {\n      \"relevance\": \"context\",\n      \"reason\": \"Mentions long-term debt repayments as a cash-flow driver, not as an explanation of interest expense.\",\n      \"limitation\": \"Different financial measure.\"\n    },\n    \"p13\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains Other operating profit (loss), not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p14\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains Non-service pension income, not interest expense.\",\n      \"limitation\": \"\"\n    },\n    \"p15\": {\n      \"relevance\": \"irrelevant\",\n      \"reason\": \"Explains Other income (expense), not interest expense.\",\n      \"limitation\": \"\"\n    }\n  },\n  \"requirement_evaluations\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"status\": \"supported\",\n      \"evidence_indices\": [\n        1,\n        3\n      ],\n      \"reason\": \"Management explains both stated period comparisons: debt repayments drove the 2025 decrease; debt issuances and term-loan borrowings, partially offset by reversals of interest accruals after tax-audit examination phases concluded, drove the 2024 increase.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 1,\n      \"source_basis\": \"unknown\",\n      \"role\": \"direct\",\n      \"source_quote\": \"Interest expense, net decreased $0.1 billion in 2025 compared to 2024, primarily driven by debt repayments in 2025.\",\n      \"limitation\": \"\"\n    },\n    {\n      \"requirement_id\": \"R2\",\n      \"evidence_index\": 3,\n      \"source_basis\": \"unknown\",\n      \"role\": \"direct\",\n      \"source_quote\": \"Interest expense, net increased $0.4 billion in 2024 compared to 2023. The increase in Interest expense of $0.3 billion was primarily due to long-term debt issuances and term loan borrowings in 2023, partially offset by the reversal of interest accruals as a result of the conclusion of the examination phases of certain RTX and Rockwell Collins tax audits in the first quarter of 2024.\",\n      \"limitation\": \"\"\n    }\n  ]\n}",
+  "metadata": {
+   "token_usage": {
+    "completion_tokens": 989,
+    "prompt_tokens": 2655,
+    "total_tokens": 3644,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 2652,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_provider": "openai",
+   "model_name": "gpt-6-luna",
+   "system_fingerprint": null,
+   "id": "chatcmpl-EwpmxSC6qtHNX5vFBo28hcP6u7thZ",
+   "service_tier": "default",
+   "finish_reason": "stop",
+   "logprobs": null
+  },
+  "usage": {
+   "input_tokens": 2655,
+   "output_tokens": 989,
+   "total_tokens": 3644,
+   "input_token_details": {
+    "audio": 0,
+    "cache_read": 0,
+    "cache_creation": 2652
+   },
+   "output_token_details": {
+    "audio": 0,
+    "reasoning": 0
+   }
+  },
+  "seconds": 7.67129870003555,
+  "parsed": {
+   "passages": {
+    "p1": {
+     "relevance": "highly_relevant",
+     "reason": "Directly explains the 2025 versus 2024 interest expense decrease and its stated driver.",
+     "limitation": ""
+    },
+    "p2": {
+     "relevance": "irrelevant",
+     "reason": "Explains corporate expenses and unallocated items, not interest expense.",
+     "limitation": ""
+    },
+    "p3": {
+     "relevance": "highly_relevant",
+     "reason": "Explains the 2024 versus 2023 interest expense increase and its stated drivers.",
+     "limitation": ""
+    },
+    "p4": {
+     "relevance": "irrelevant",
+     "reason": "Explains corporate expenses and unallocated items, not interest expense.",
+     "limitation": ""
+    },
+    "p5": {
+     "relevance": "irrelevant",
+     "reason": "Explains the FAS/CAS operating adjustment, not interest expense.",
+     "limitation": ""
+    },
+    "p6": {
+     "relevance": "irrelevant",
+     "reason": "Explains the FAS/CAS operating adjustment, not interest expense.",
+     "limitation": ""
+    },
+    "p7": {
+     "relevance": "irrelevant",
+     "reason": "A segment-note footnote about a legal-matters charge, not interest expense.",
+     "limitation": ""
+    },
+    "p8": {
+     "relevance": "irrelevant",
+     "reason": "A segment footnote about a legal-matters charge, not interest expense.",
+     "limitation": ""
+    },
+    "p9": {
+     "relevance": "irrelevant",
+     "reason": "Explains Other income (expense), not interest expense.",
+     "limitation": ""
+    },
+    "p10": {
+     "relevance": "irrelevant",
+     "reason": "Explains Other operating profit, not interest expense.",
+     "limitation": ""
+    },
+    "p11": {
+     "relevance": "irrelevant",
+     "reason": "Fragment concerning a legal-matters charge; it does not explain interest expense.",
+     "limitation": ""
+    },
+    "p12": {
+     "relevance": "context",
+     "reason": "Mentions long-term debt repayments as a cash-flow driver, not as an explanation of interest expense.",
+     "limitation": "Different financial measure."
+    },
+    "p13": {
+     "relevance": "irrelevant",
+     "reason": "Explains Other operating profit (loss), not interest expense.",
+     "limitation": ""
+    },
+    "p14": {
+     "relevance": "irrelevant",
+     "reason": "Explains Non-service pension income, not interest expense.",
+     "limitation": ""
+    },
+    "p15": {
+     "relevance": "irrelevant",
+     "reason": "Explains Other income (expense), not interest expense.",
+     "limitation": ""
+    }
+   },
+   "requirement_evaluations": [
+    {
+     "requirement_id": "R2",
+     "status": "supported",
+     "evidence_indices": [
+      1,
+      3
+     ],
+     "reason": "Management explains both stated period comparisons: debt repayments drove the 2025 decrease; debt issuances and term-loan borrowings, partially offset by reversals of interest accruals after tax-audit examination phases concluded, drove the 2024 increase."
+    }
+   ],
+   "links": [
+    {
+     "requirement_id": "R2",
+     "evidence_index": 1,
+     "source_basis": "unknown",
+     "role": "direct",
+     "source_quote": "Interest expense, net decreased $0.1 billion in 2025 compared to 2024, primarily driven by debt repayments in 2025.",
+     "limitation": ""
+    },
+    {
+     "requirement_id": "R2",
+     "evidence_index": 3,
+     "source_basis": "unknown",
+     "role": "direct",
+     "source_quote": "Interest expense, net increased $0.4 billion in 2024 compared to 2023. The increase in Interest expense of $0.3 billion was primarily due to long-term debt issuances and term loan borrowings in 2023, partially offset by the reversal of interest accruals as a result of the conclusion of the examination phases of certain RTX and Rockwell Collins tax audits in the first quarter of 2024.",
+     "limitation": ""
+    }
+   ]
+  }
+ },
+ "routing": {
+  "T1": false,
+  "T2": false,
+  "T3": true
+ },
+ "semantic_risk": null,
+ "evaluation_error": null,
+ "needs_sol_computed_not_called": true
+}

@@ -1,0 +1,2651 @@
+{
+ "presentation_version": 2,
+ "rule_files": {
+  "run_s3_mvp.py": "66c6155303ccaf7099066ffc824985cf76253ac58e346903db29af9aade77612",
+  "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+  "s3_authorization_recheck.py": "e537a8e2340cebc1a86ebcfc2c4e0f6a410398b082566c2ddb7b2d6b47ff1f1e",
+  "s3_components/measure_check.py": "543e3471b9d92ba7138a501194d422996025aa36f8ff297ab97bbedc0f3fd793",
+  "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+  "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+  "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+  "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+  "s3_presentation.py": "1ec2dd816b27acc0b12a81251e887b120798777b0dc91b428b9a543d19ad7f19",
+  "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+ },
+ "ticker": "MDLZ",
+ "filing": {
+  "ticker": "MDLZ",
+  "accession": "0001628280-26-005345",
+  "filing_date": "2026-02-04",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"
+ },
+ "current": "2025-12-31",
+ "prior": "2024-12-31",
+ "years": {
+  "2025-12-31": "FY2025",
+  "2024-12-31": "FY2024"
+ },
+ "tables_from_fallback": [],
+ "report_sha256": "fe48dff986d8cee03ec3e94ff4b1fcd3e10aa0a6338bdeccb650fb46e25ffec3",
+ "questions": [
+  {
+   "question_id": "Q_OPM_001",
+   "question": "How did management explain the change in operating margin during the period?",
+   "numbers": "verified",
+   "cause": "explained",
+   "summary": [
+    [
+     "fact",
+     "Revenue: USD 38,537 million in FY2025, USD 36,441 million in FY2024."
+    ],
+    [
+     "fact",
+     "Operating income: USD 3,548 million in FY2025, USD 6,345 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Operating margin: 17.41% to 9.21%, −8.20 pp."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Gross profit (−10.75 pp), Selling, general and administrative expenses (+1.80 pp)."
+    ],
+    [
+     "explanation",
+     "Supported explanation, in the company's own words: “Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs.”"
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Net revenues",
+     "period": "2025-12-31",
+     "value": "38537000000",
+     "unit": "USD",
+     "display": "38,537",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-t0086-r003:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Net revenues",
+     "period": "2024-12-31",
+     "value": "36441000000",
+     "unit": "USD",
+     "display": "36,441",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-t0086-r003:2024-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2025-12-31",
+     "value": "3548000000",
+     "unit": "USD",
+     "display": "3,548",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-t0086-r011:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2024-12-31",
+     "value": "6345000000",
+     "unit": "USD",
+     "display": "6,345",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-t0086-r011:2024-12-31"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Operating margin",
+     "formula": "operating income ÷ revenue",
+     "current": "9.21%",
+     "prior": "17.41%",
+     "change": "−8.20 pp",
+     "inputs": [
+      {
+       "name": "Operating income",
+       "period": "2025-12-31",
+       "display": "3,548",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+      },
+      {
+       "name": "Operating income",
+       "period": "2024-12-31",
+       "display": "6,345",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ],
+     "exact": {
+      "percentage points": "-1280273300/156036313",
+      "%|2025-12-31": "354800/38537",
+      "%|2024-12-31": "70500/4049"
+     },
+     "findings": [
+      "operating-margin:2024-12-31",
+      "operating-margin:2025-12-31",
+      "operating-margin:percentage_point_change"
+     ],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "38,537",
+     "prior": "36,441",
+     "change": "+2,096",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ],
+     "exact": {
+      "USD": "2096000000",
+      "%": "209600/36441"
+     },
+     "findings": [
+      "0001628280-26-005345-t0086-r003:yoy"
+     ],
+     "rounding": null,
+     "growth": "+5.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating income",
+     "formula": "current year − prior year",
+     "current": "3,548",
+     "prior": "6,345",
+     "change": "−2,797",
+     "inputs": [
+      {
+       "name": "Operating income",
+       "period": "2025-12-31",
+       "display": "3,548",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+      },
+      {
+       "name": "Operating income",
+       "period": "2024-12-31",
+       "display": "6,345",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"
+      }
+     ],
+     "exact": {
+      "USD": "-2797000000",
+      "%": "-55940/1269"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "−44.1%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "margin",
+     "rounding": "Rounding: the rounded figures shown give −8.21; the unrounded amounts give −8.20.",
+     "rest_rounding": null,
+     "metric": "operating_income",
+     "name": "Operating income",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Gross profit",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-81",
+       "current": "28.38%",
+       "prior": "39.12%",
+       "effect": "−10.75",
+       "sign": 1,
+       "printed": [
+        "10935",
+        "14257"
+       ],
+       "exact": "-15093967400/1404326817"
+      },
+      {
+       "label": "Selling, general and administrative expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-84",
+       "current": "−18.61%",
+       "prior": "−20.41%",
+       "effect": "+1.80",
+       "sign": 1,
+       "printed": [
+        "-7173",
+        "-7439"
+       ],
+       "exact": "2528545000/1404326817"
+      },
+      {
+       "label": "Asset impairments and exit costs",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-87",
+       "current": "−0.22%",
+       "prior": "−0.89%",
+       "effect": "+0.67",
+       "sign": 1,
+       "printed": [
+        "-85",
+        "-324"
+       ],
+       "exact": "104316700/156036313"
+      },
+      {
+       "label": "Amortization of intangible assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-93",
+       "current": "−0.37%",
+       "prior": "−0.42%",
+       "effect": "+0.05",
+       "sign": 1,
+       "printed": [
+        "-142",
+        "-153"
+       ],
+       "exact": "8017100/156036313"
+      },
+      {
+       "label": "Gain on divestitures and acquisition",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-90",
+       "current": "0.03%",
+       "prior": "0.01%",
+       "effect": "+0.02",
+       "sign": 1,
+       "printed": [
+        "13",
+        "4"
+       ],
+       "exact": "31958500/1404326817"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "−8.20",
+     "exact_total": "-1280273300/156036313",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "3,548",
+      "6,345"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0001628280-26-005345-live-p0352",
+     "quotes": [
+      "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "support": "supported",
+     "subject": "operating margin",
+     "periods": "FY2025 compared with FY2024"
+    }
+   ],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0350",
+     "quotes": [
+      "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_sga_expense",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.1",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0349",
+     "quotes": [
+      "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0351",
+     "quotes": [
+      "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_operating_income_dollars",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.3",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 17,
+    "background": [],
+    "recheck": [
+     [
+      "0001628280-26-005345-live-p0352",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating margin values and change for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+      "supported",
+      "Passage 1 directly answers the question. The 820-basis-point decline is for reported consolidated operating margin; the 300-basis-point decline is for adjusted operating margin and is not a quantified contribution to the reported decline."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management said consolidated operating income margin decreased from 17.4% in 2024 to 9.2% in 2025, and explained that the decrease was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items, and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges."
+     ],
+     [
+      "SOL review",
+      "Passage 1 directly answers the question. The 820-basis-point decline is for reported consolidated operating margin; the 300-basis-point decline is for adjusted operating margin and is not a quantified contribution to the reported decline."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_NPM_001",
+   "question": "How did management explain the change in net margin during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 2,451 million in FY2025, USD 4,611 million in FY2024."
+    ],
+    [
+     "fact",
+     "Revenue: USD 38,537 million in FY2025, USD 36,441 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Net margin: 12.65% to 6.36%, −6.29 pp."
+    ],
+    [
+     "calculation",
+     "Arithmetic effect on net margin: net income (parent company share) −5.61 pp, revenue −0.69 pp."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Operating income (−8.20 pp), Income tax provision (+2.00 pp)."
+    ],
+    [
+     "explanation",
+     "For related numbers, not for net margin itself: block 3 quotes the company's explanation of operating margin and operating income."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Mondelēz International",
+     "period": "2024-12-31",
+     "value": "4611000000",
+     "unit": "USD",
+     "display": "4,611",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-127"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Mondelēz International",
+     "period": "2025-12-31",
+     "value": "2451000000",
+     "unit": "USD",
+     "display": "2,451",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-126"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Net revenues",
+     "period": "2024-12-31",
+     "value": "36441000000",
+     "unit": "USD",
+     "display": "36,441",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-76"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Net revenues",
+     "period": "2025-12-31",
+     "value": "38537000000",
+     "unit": "USD",
+     "display": "38,537",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-75"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "6.36%",
+     "prior": "12.65%",
+     "change": "−6.29 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "2,451",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "4,611",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ],
+     "exact": {
+      "percentage points": "-2945907200/468108939",
+      "%|2025-12-31": "245100/38537",
+      "%|2024-12-31": "153700/12147"
+     },
+     "findings": [
+      "Q_NPM_001:margin:2024-12-31",
+      "Q_NPM_001:margin:2025-12-31",
+      "Q_NPM_001:net_margin_change"
+     ],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "effects",
+     "name": "Net margin",
+     "rows": [
+      {
+       "metric": "net_income",
+       "name": "Net income (parent company share)",
+       "change": "−2,160",
+       "effect": "−5.61",
+       "other_order": "−5.93",
+       "exact": "-216000/38537",
+       "exact_other_order": "-24000/4049"
+      },
+      {
+       "metric": "revenue",
+       "name": "Revenue",
+       "change": "+2,096",
+       "effect": "−0.69",
+       "other_order": "−0.37",
+       "exact": "-322155200/468108939",
+       "exact_other_order": "-171243200/468108939"
+      }
+     ],
+     "total": "−6.29",
+     "exact_total": "-2945907200/468108939",
+     "rounding": "Rounding: the rounded figures shown give −6.30; the unrounded amounts give −6.29.",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "2,451",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "4,611",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ]
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "38,537",
+     "prior": "36,441",
+     "change": "+2,096",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ],
+     "exact": {
+      "USD": "2096000000",
+      "%": "209600/36441"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+5.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "2,451",
+     "prior": "4,611",
+     "change": "−2,160",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "2,451",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "4,611",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+      }
+     ],
+     "exact": {
+      "USD": "-2160000000",
+      "%": "-72000/1537"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "−46.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "margin",
+     "rounding": null,
+     "rest_rounding": "Rounding: the rounded figures shown give −1.46; the unrounded amounts give −1.45.",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Operating income",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96",
+       "current": "9.21%",
+       "prior": "17.41%",
+       "effect": "−8.20",
+       "sign": 1,
+       "printed": [
+        "3548",
+        "6345"
+       ],
+       "exact": "-1280273300/156036313"
+      },
+      {
+       "label": "Income tax provision",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-111",
+       "current": "−2.03%",
+       "prior": "−4.03%",
+       "effect": "+2.00",
+       "sign": 1,
+       "printed": [
+        "-782",
+        "-1469"
+       ],
+       "exact": "2811399100/1404326817"
+      },
+      {
+       "label": "Gain/(loss) on equity method investment transactions",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-114",
+       "current": "0.44%",
+       "prior": "−0.92%",
+       "effect": "+1.36",
+       "sign": 1,
+       "printed": [
+        "169",
+        "-337"
+       ],
+       "exact": "1914549800/1404326817"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Benefit plan non-service (expense)/income",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-99",
+       "current": "−0.65%",
+       "prior": "0.26%",
+       "effect": "−0.92",
+       "sign": 1,
+       "printed": [
+        "-252",
+        "96"
+       ],
+       "exact": "-429422800/468108939"
+      },
+      {
+       "label": "Equity method investment net earnings",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-117",
+       "current": "0.17%",
+       "prior": "0.46%",
+       "effect": "−0.29",
+       "sign": 1,
+       "printed": [
+        "65",
+        "168"
+       ],
+       "exact": "-136851700/468108939"
+      },
+      {
+       "label": "Interest and other expense, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-102",
+       "current": "−0.73%",
+       "prior": "−0.49%",
+       "effect": "−0.24",
+       "sign": 1,
+       "printed": [
+        "-282",
+        "-180"
+       ],
+       "exact": "-37107800/156036313"
+      },
+      {
+       "label": "less: Noncontrolling interest earnings",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-123",
+       "current": "−0.04%",
+       "prior": "−0.03%",
+       "effect": "−0.01",
+       "sign": 1,
+       "printed": [
+        "-15",
+        "-12"
+       ],
+       "exact": "-2805700/468108939"
+      },
+      {
+       "label": "Gain on marketable securities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-105",
+       "current": "0.00%",
+       "prior": "0.00%",
+       "effect": "+0.00",
+       "sign": 1,
+       "printed": [
+        "0",
+        "0"
+       ],
+       "exact": "0"
+      }
+     ],
+     "rest_effect": "−1.45",
+     "total": "−6.29",
+     "exact_total": "-2945907200/468108939",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "2,451",
+      "4,611"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 17 candidate passages. None was confirmed as an explanation of the change in net margin. This does not mean that none exists.",
+     "next": "Start with the passages listed below.",
+     "low": false,
+     "no": "4.1",
+     "about": "net margin, FY2025 compared with FY2024",
+     "see": "items 4.2 to 4.6"
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net margin.",
+     "next": "None. Block 3 shows this passage as an explanation of operating margin.",
+     "id": "0001628280-26-005345-live-p0352",
+     "quotes": [
+      "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": "Operating income",
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net margin.",
+     "next": "Read the passage and check whether it explains the line “Net revenues”.",
+     "id": "0001628280-26-005345-live-p0338",
+     "quotes": [
+      "Net Revenues – Net revenues were approximately $38.5 billion in 2025 and $36.4 billion in 2024, an increase of 5.8% in 2025. Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+     ],
+     "section": "Item 7. MD&A → Summary of Results",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": "Net revenues",
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.3",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net margin.",
+     "next": "Read the passage and check whether it explains the line “Net revenues”.",
+     "id": "0001628280-26-005345-live-p0343",
+     "quotes": [
+      "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1). Emerging markets net revenues increased 8.5% and emerging markets Organic Net Revenue increased 7.2% (1). Developed markets net revenues increased 4.0% and developed markets Organic Net Revenue increased 2.5% (1). The underlying changes in net revenues and Organic Net Revenue are detailed below:"
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": "Net revenues",
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.4",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net margin.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0001628280-26-005345-live-p0345",
+     "quotes": [
+      "The net revenue increase of 5.8% was driven by our underlying Organic Net Revenue growth of 4.3%, the impact of an acquisition and favorable currency-related items, partially offset by lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business. Organic Net Revenue growth was driven by higher net pricing, partially offset by unfavorable volume/mix."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.5",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net margin.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0001628280-26-005345-live-p0349",
+     "quotes": [
+      "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix. Higher net pricing, which included the carryover impact of pricing actions taken in 2024 as well as the effects of input cost-driven pricing actions taken during 2025, was reflected across all regions. The increase in input costs was driven by higher raw material costs, partially offset by lower manufacturing costs driven by productivity. Higher raw material costs were primarily due to higher cocoa, dairy, packaging, edible oils, nuts and other ingredient costs, as well as unfavorable year-over-year currency exchange transaction costs on imported materials, partially offset by lower sugar, grains and energy costs. Overall, unfavorable volume/mix was experienced across all regions, reflecting pricing elasticity impacts as well as biscuit & baked snacks category softness in North America."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.6",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 17,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net margin values and change for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify evidence that specifically addresses net margin or its calculation inputs; operating margin evidence alone is insufficient."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   },
+   "related_explanations": [
+    {
+     "question_id": "Q_OPM_001",
+     "subject": "operating margin",
+     "state": "explained",
+     "explanations": [
+      {
+       "category": "explanation",
+       "id": "0001628280-26-005345-live-p0352",
+       "quotes": [
+        "Operating income margin decreased from 17.4% in 2024 to 9.2% in 2025. The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges. Adjusted Operating Income margin decreased from 16.2% in 2024 to 13.2% in 2025. The decrease was driven primarily by higher raw material costs and unfavorable product mix, partially offset by higher net pricing, lower advertising and consumer promotion costs, lower manufacturing costs driven by productivity and lower overhead costs."
+       ],
+       "section": "Item 7. MD&A → Consolidated Results of Operations",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+       "verbatim": true,
+       "support": "supported",
+       "subject": "operating margin",
+       "periods": "FY2025 compared with FY2024"
+      }
+     ]
+    },
+    {
+     "question_id": "Q_OPI_001",
+     "subject": "operating income",
+     "state": "explained",
+     "explanations": [
+      {
+       "category": "explanation",
+       "id": "0001628280-26-005345-live-p0351",
+       "quotes": [
+        "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million."
+       ],
+       "section": "Item 7. MD&A → Consolidated Results of Operations",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+       "verbatim": true,
+       "support": "partial",
+       "subject": "operating income",
+       "periods": "FY2025 compared with FY2024"
+      }
+     ]
+    },
+    {
+     "question_id": "Q_NET_001",
+     "subject": "net income",
+     "state": "not_confirmed",
+     "explanations": []
+    },
+    {
+     "question_id": "Q_REV_001",
+     "subject": "revenue",
+     "state": "not_confirmed",
+     "explanations": []
+    }
+   ]
+  },
+  {
+   "question_id": "Q_REV_001",
+   "question": "How did management explain the change in revenue during the period?",
+   "numbers": "verified",
+   "cause": "unconfirmed",
+   "summary": [
+    [
+     "fact",
+     "Revenue: USD 38,537 million in FY2025, USD 36,441 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in revenue: USD +2,096 million (+5.8%)."
+    ],
+    [
+     "gap",
+     "No explanation was confirmed. 2 management statement(s) may give a reason. See items 4.2 and 4.3."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Net revenues",
+     "period": "2025-12-31",
+     "value": "38537000000",
+     "unit": "USD",
+     "display": "38,537",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-t0086-r003:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Net revenues",
+     "period": "2024-12-31",
+     "value": "36441000000",
+     "unit": "USD",
+     "display": "36,441",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-t0086-r003:2024-12-31"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "38,537",
+     "prior": "36,441",
+     "change": "+2,096",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ],
+     "exact": {
+      "USD": "2096000000",
+      "%": "209600/36441"
+     },
+     "findings": [
+      "0001628280-26-005345-t0086-r003:yoy"
+     ],
+     "rounding": null,
+     "growth": "+5.8%",
+     "unit": "USD million"
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "unconfirmed",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 17 candidate passages. None was confirmed as an explanation of the change in revenue. This does not mean that none exists.",
+     "next": "Start with the passages listed below.",
+     "low": false,
+     "no": "4.1",
+     "about": "revenue, FY2025 compared with FY2024",
+     "see": "items 4.2 to 4.4"
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "cause_open",
+     "label": "Reason not confirmed",
+     "text": "This passage is about revenue and passed the scope, measure and year checks. It was not confirmed that it gives a reason: it may only state the change. The second model review, which decides this, did not run for this question.",
+     "next": "Read the quote and decide whether it gives a reason for the change.",
+     "id": "0001628280-26-005345-live-p0338",
+     "quotes": [
+      "Net revenues increased in 2025, driven by higher net pricing, incremental net revenue from our November 1, 2024 acquisition of Evirth and favorable currency-related items, as several currencies we operate in strengthened relative to the U.S. dollar compared to exchange rates in the prior year, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of our developed market gum business."
+     ],
+     "section": "Item 7. MD&A → Summary of Results",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": true,
+     "history": "The saved run used this passage as an explanation. The saved record was not changed.",
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "cause_open",
+     "label": "Reason not confirmed",
+     "text": "This passage is about revenue and passed the scope, measure and year checks. It was not confirmed that it gives a reason: it may only state the change. The second model review, which decides this, did not run for this question.",
+     "next": "Read the quote and decide whether it gives a reason for the change.",
+     "id": "0001628280-26-005345-live-p0343",
+     "quotes": [
+      "Net Revenues – Net revenues increased $2,096 million (5.8%) to $38,537 million in 2025, and Organic Net Revenue increased $1,571 million (4.3%) to $37,946 million (1)."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": true,
+     "history": "The saved run used this passage as an explanation. The saved record was not changed.",
+     "explains": null,
+     "low": false,
+     "no": "4.3",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in revenue.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0001628280-26-005345-live-p0365",
+     "quotes": [
+      "Net revenues increased $1,718 million (12.9%), due to higher net pricing (13.9 pp) and favorable currency translation rate changes (4.5 pp), partially offset by unfavorable volume/mix (5.3 pp), and lapping the prior-year net revenue from a short-term distributor agreement (0.2 pp)."
+     ],
+     "section": "Item 7. MD&A → AMEA → Europe",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.4",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "calculation",
+     "reason": "lines_do_not_add_up",
+     "label": "No breakdown",
+     "text": "No breakdown of revenue is shown because no set of printed lines adds up exactly to the total.",
+     "next": "The notes to the statements may give details.",
+     "low": true,
+     "no": "4.5",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 17,
+    "background": [],
+    "recheck": [
+     [
+      "0001628280-26-005345-live-p0338",
+      "used",
+      "accepted (direct)"
+     ],
+     [
+      "0001628280-26-005345-live-p0343",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify comparable consolidated revenue values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+      "supported",
+      "The filing directly explains the consolidated revenue increase in 2025 versus 2024, including higher net pricing, incremental revenue from the Evirth acquisition, favorable currency-related items, and offsets from unfavorable volume/mix and lapping prior-year distributor agreement revenue."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management explained that net revenues increased in fiscal 2025 versus fiscal 2024 due to higher net pricing, incremental net revenue from the November 1, 2024 acquisition of Evirth, and favorable currency-related items, partially offset by unfavorable volume/mix and lapping prior-year net revenue from a short-term distributor agreement related to the sale of the developed market gum business."
+     ],
+     [
+      "Model wording of the explanation",
+      "Management also reported that net revenues increased by $2,096 million, or 5.8%, to $38,537 million in fiscal 2025, and that Organic Net Revenue increased by $1,571 million, or 4.3%, to $37,946 million."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_OPI_001",
+   "question": "How did management explain the change in operating income during the period?",
+   "numbers": "verified",
+   "cause": "partly_explained",
+   "summary": [
+    [
+     "fact",
+     "Operating income: USD 3,548 million in FY2025, USD 6,345 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in operating income: USD −2,797 million (−44.1%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Gross profit (−3,322 USD million), Selling, general and administrative expenses (+266 USD million)."
+    ],
+    [
+     "explanation",
+     "Partial explanation, in the company's own words: “Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million.”"
+    ],
+    [
+     "gap",
+     "The explanation covers only part of the change. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2024-12-31",
+     "value": "6345000000",
+     "unit": "USD",
+     "display": "6,345",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-97"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2025-12-31",
+     "value": "3548000000",
+     "unit": "USD",
+     "display": "3,548",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-96"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating income",
+     "formula": "current year − prior year",
+     "current": "3,548",
+     "prior": "6,345",
+     "change": "−2,797",
+     "inputs": [
+      {
+       "name": "Operating income",
+       "period": "2025-12-31",
+       "display": "3,548",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96"
+      },
+      {
+       "name": "Operating income",
+       "period": "2024-12-31",
+       "display": "6,345",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-97"
+      }
+     ],
+     "exact": {
+      "USD": "-2797000000",
+      "%": "-55940/1269"
+     },
+     "findings": [
+      "Q_OPI_001:operating_income_change",
+      "Q_OPI_001:operating_income_change_rate"
+     ],
+     "rounding": null,
+     "growth": "−44.1%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "operating_income",
+     "name": "Operating income",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Gross profit",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-81",
+       "current": "10,935",
+       "prior": "14,257",
+       "effect": "−3,322",
+       "sign": 1,
+       "printed": [
+        "10935",
+        "14257"
+       ],
+       "exact": "-3.322E+9"
+      },
+      {
+       "label": "Selling, general and administrative expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-84",
+       "current": "−7,173",
+       "prior": "−7,439",
+       "effect": "+266",
+       "sign": 1,
+       "printed": [
+        "-7173",
+        "-7439"
+       ],
+       "exact": "2.66E+8"
+      },
+      {
+       "label": "Asset impairments and exit costs",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-87",
+       "current": "−85",
+       "prior": "−324",
+       "effect": "+239",
+       "sign": 1,
+       "printed": [
+        "-85",
+        "-324"
+       ],
+       "exact": "2.39E+8"
+      },
+      {
+       "label": "Amortization of intangible assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-93",
+       "current": "−142",
+       "prior": "−153",
+       "effect": "+11",
+       "sign": 1,
+       "printed": [
+        "-142",
+        "-153"
+       ],
+       "exact": "1.1E+7"
+      },
+      {
+       "label": "Gain on divestitures and acquisition",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-90",
+       "current": "13",
+       "prior": "4",
+       "effect": "+9",
+       "sign": 1,
+       "printed": [
+        "13",
+        "4"
+       ],
+       "exact": "9E+6"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "−2,797",
+     "exact_total": "-2797000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "3,548",
+      "6,345"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0001628280-26-005345-live-p0351",
+     "quotes": [
+      "Currency-related items, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina increased operating income by $94 million."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "support": "partial",
+     "subject": "operating income",
+     "periods": "FY2025 compared with FY2024"
+    }
+   ],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "incomplete",
+     "label": "Explanation incomplete",
+     "text": "The explanation in block 3 does not cover the whole change in operating income.",
+     "next": "Check whether other reasons exist.",
+     "low": false,
+     "no": "4.1",
+     "about": "operating income, FY2025 compared with FY2024",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "no_reason",
+     "label": "No reason in this passage",
+     "text": "A model judged that this passage is about operating income but does not give a reason for the change. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0347",
+     "quotes": [
+      "Operating income decreased $2,797 million (44.1%) to $3,548 million in 2025"
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0352",
+     "quotes": [
+      "The decrease in operating income margin was driven primarily by an unfavorable year-over-year change in mark-to-market impacts from commodity and foreign currency derivatives, lower Adjusted Operating Income margin, an unfavorable year-over-year change in acquisition-related items and higher costs incurred for the ERP System Implementation program, partially offset by lower restructuring charges and lower intangible asset impairment charges."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_operating_income_margin",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.3",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0350",
+     "quotes": [
+      "Excluding these net unfavorable factors, selling, general and administrative expenses decreased $620 million from 2024. The decrease was driven primarily by lower advertising and consumer promotion costs and lower overhead costs."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_selling_general_and_administrative_expenses",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.4",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0349",
+     "quotes": [
+      "During 2025, we realized higher net pricing, which was more than offset by increased input costs and unfavorable volume/mix."
+     ],
+     "section": "Item 7. MD&A → Consolidated Results of Operations",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.5",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0362",
+     "quotes": [
+      "Segment operating income increased $37 million (7.0%), primarily due to higher pricing, lower manufacturing costs driven by productivity, lower advertising and consumer promotion costs, lower restructuring charges, favorable resolution of an indirect tax matter, lower acquisition-related items and lower losses on remeasurement of net monetary position in highly inflationary countries."
+     ],
+     "section": "Item 7. MD&A → Latin America",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "latin_america_segment_operating_income",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.6",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001628280-26-005345-live-p0366",
+     "quotes": [
+      "Segment operating income decreased $248 million (12.0%), primarily due to higher raw material costs, unfavorable volume/mix, higher other selling, general and administrative expenses and higher losses from remeasurement of net monetary position in highly inflationary countries."
+     ],
+     "section": "Item 7. MD&A → AMEA → Europe",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "europe_segment_operating_income",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.7",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Partially Answered",
+    "candidates": 17,
+    "background": [],
+    "recheck": [
+     [
+      "0001628280-26-005345-live-p0351",
+      "used",
+      "accepted (partial)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+      "partial",
+      "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management explained that for fiscal year 2025, currency-related items increased consolidated operating income by $94 million, due to favorable currency translation rate changes and the impact of extreme pricing in Argentina."
+     ],
+     [
+      "Follow-up question from the model",
+      "The supplied evidence is only a partial management explanation for the change in consolidated operating income; it does not fully explain the net year-over-year decline from fiscal 2024 to fiscal 2025 or identify all material contributing and offsetting factors."
+     ],
+     [
+      "SOL review",
+      "For 2025 versus 2024, the filing reports a $2,797 million decline in consolidated operating income and explicitly identifies a $94 million favorable currency-related offset. The supplied passages do not establish the causes of the net dollar decline. Explanations for margin, expenses, and individual segments are not substitutes for that consolidated explanation."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_NET_001",
+   "question": "How did management explain the change in net income during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 2,451 million in FY2025, USD 4,611 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in net income (parent company share): USD −2,160 million (−46.8%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Operating income (−2,797 USD million), Income tax provision (+687 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Mondelēz International",
+     "period": "2024-12-31",
+     "value": "4611000000",
+     "unit": "USD",
+     "display": "4,611",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-127"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Mondelēz International",
+     "period": "2025-12-31",
+     "value": "2451000000",
+     "unit": "USD",
+     "display": "2,451",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001628280-26-005345-f-126"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "2,451",
+     "prior": "4,611",
+     "change": "−2,160",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "2,451",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "4,611",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+      }
+     ],
+     "exact": {
+      "USD": "-2160000000",
+      "%": "-72000/1537"
+     },
+     "findings": [
+      "Q_NET_001:net_income_attributable_to_parent_change",
+      "Q_NET_001:net_income_attributable_to_parent_change_rate"
+     ],
+     "rounding": null,
+     "growth": "−46.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "6.36%",
+     "prior": "12.65%",
+     "change": "−6.29 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-12-31",
+       "display": "2,451",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-126"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-12-31",
+       "display": "4,611",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-127"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-12-31",
+       "display": "38,537",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-75"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-12-31",
+       "display": "36,441",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-76"
+      }
+     ],
+     "exact": {
+      "percentage points": "-2945907200/468108939",
+      "%|2025-12-31": "245100/38537",
+      "%|2024-12-31": "153700/12147"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Operating income",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-96",
+       "current": "3,548",
+       "prior": "6,345",
+       "effect": "−2,797",
+       "sign": 1,
+       "printed": [
+        "3548",
+        "6345"
+       ],
+       "exact": "-2.797E+9"
+      },
+      {
+       "label": "Income tax provision",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-111",
+       "current": "−782",
+       "prior": "−1,469",
+       "effect": "+687",
+       "sign": 1,
+       "printed": [
+        "-782",
+        "-1469"
+       ],
+       "exact": "6.87E+8"
+      },
+      {
+       "label": "Gain/(loss) on equity method investment transactions",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-114",
+       "current": "169",
+       "prior": "−337",
+       "effect": "+506",
+       "sign": 1,
+       "printed": [
+        "169",
+        "-337"
+       ],
+       "exact": "5.06E+8"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Benefit plan non-service (expense)/income",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-99",
+       "current": "−252",
+       "prior": "96",
+       "effect": "−348",
+       "sign": 1,
+       "printed": [
+        "-252",
+        "96"
+       ],
+       "exact": "-3.48E+8"
+      },
+      {
+       "label": "Equity method investment net earnings",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-117",
+       "current": "65",
+       "prior": "168",
+       "effect": "−103",
+       "sign": 1,
+       "printed": [
+        "65",
+        "168"
+       ],
+       "exact": "-1.03E+8"
+      },
+      {
+       "label": "Interest and other expense, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-102",
+       "current": "−282",
+       "prior": "−180",
+       "effect": "−102",
+       "sign": 1,
+       "printed": [
+        "-282",
+        "-180"
+       ],
+       "exact": "-1.02E+8"
+      },
+      {
+       "label": "less: Noncontrolling interest earnings",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-123",
+       "current": "−15",
+       "prior": "−12",
+       "effect": "−3",
+       "sign": 1,
+       "printed": [
+        "-15",
+        "-12"
+       ],
+       "exact": "-3E+6"
+      },
+      {
+       "label": "Gain on marketable securities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-105",
+       "current": "0",
+       "prior": "0",
+       "effect": "+0",
+       "sign": 1,
+       "printed": [
+        "0",
+        "0"
+       ],
+       "exact": "0E+6"
+      }
+     ],
+     "rest_effect": "−556",
+     "total": "−2,160",
+     "exact_total": "-2160000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "2,451",
+      "4,611"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 18 candidate passages. None was confirmed as an explanation of the change in net income. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.1",
+     "about": "net income, FY2025 compared with FY2024",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 18,
+    "background": [
+     {
+      "id": "0001628280-26-005345-live-p0342",
+      "quotes": [
+       "The following discussion compares our consolidated results of operations for 2025 with 2024."
+      ],
+      "section": "Item 7. MD&A → Consolidated Results of Operations",
+      "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+      "verbatim": true
+     }
+    ],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CA_001",
+   "question": "What were the main components of current assets at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current assets: USD 12,951 million in FY2025, USD 13,242 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current assets: USD −291 million (−2.2%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Inventories (34.1%), Trade receivables, less allowance ($35 and $37, respectively) (30.1%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Cash and cash equivalents",
+     "printed_label": "Cash and cash equivalents",
+     "period": "2025-12-31",
+     "value": "2125000000",
+     "unit": "USD",
+     "display": "2,125",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-159",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r004:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "accounts_receivable",
+     "name": "Accounts receivable",
+     "printed_label": "Trade receivables, less allowance ($35 and $37, respectively)",
+     "period": "2025-12-31",
+     "value": "3903000000",
+     "unit": "USD",
+     "display": "3,903",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-163",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r005:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other receivables, less allowance ($ 35 and $ 37 , respectively)",
+     "printed_label": "Other receivables, less allowance ($35 and $37, respectively)",
+     "period": "2025-12-31",
+     "value": "955000000",
+     "unit": "USD",
+     "display": "955",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-167",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r006:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2025-12-31",
+     "value": "4419000000",
+     "unit": "USD",
+     "display": "4,419",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-169",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r007:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current assets",
+     "printed_label": "Other current assets",
+     "period": "2025-12-31",
+     "value": "1549000000",
+     "unit": "USD",
+     "display": "1,549",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-171",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r008:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2025-12-31",
+     "value": "12951000000",
+     "unit": "USD",
+     "display": "12,951",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r009:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2024-12-31",
+     "value": "13242000000",
+     "unit": "USD",
+     "display": "13,242",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-174",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Cash and cash equivalents",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "accounts_receivable",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other receivables, less allowance ($ 35 and $ 37 , respectively)",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "inventory",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current assets",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current assets",
+     "formula": "current year − prior year",
+     "current": "12,951",
+     "prior": "13,242",
+     "change": "−291",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "12,951",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "13,242",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-174"
+      }
+     ],
+     "exact": {
+      "USD": "-291000000",
+      "%": "-4850/2207"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "−2.2%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.59x",
+     "prior": "0.68x",
+     "change": "−0.09x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "12,951",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "13,242",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-174"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "21,864",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "19,549",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-206"
+      }
+     ],
+     "exact": {
+      "x": "-12114663/142473112"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Inventories",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-169",
+       "current": "4,419",
+       "prior": "3,827",
+       "effect": "34.1%",
+       "sign": 1,
+       "printed": [
+        "4419",
+        "3827"
+       ],
+       "exact": "491/1439"
+      },
+      {
+       "label": "Trade receivables, less allowance ($35 and $37, respectively)",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-163",
+       "current": "3,903",
+       "prior": "3,874",
+       "effect": "30.1%",
+       "sign": 1,
+       "printed": [
+        "3903",
+        "3874"
+       ],
+       "exact": "1301/4317"
+      },
+      {
+       "label": "Cash and cash equivalents",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-159",
+       "current": "2,125",
+       "prior": "1,351",
+       "effect": "16.4%",
+       "sign": 1,
+       "printed": [
+        "2125",
+        "1351"
+       ],
+       "exact": "2125/12951"
+      },
+      {
+       "label": "Other current assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-171",
+       "current": "1,549",
+       "prior": "3,253",
+       "effect": "12.0%",
+       "sign": 1,
+       "printed": [
+        "1549",
+        "3253"
+       ],
+       "exact": "1549/12951"
+      },
+      {
+       "label": "Other receivables, less allowance ($35 and $37, respectively)",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-167",
+       "current": "955",
+       "prior": "937",
+       "effect": "7.4%",
+       "sign": 1,
+       "printed": [
+        "955",
+        "937"
+       ],
+       "exact": "955/12951"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "12,951",
+      "13,242"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current asset line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CL_001",
+   "question": "What were the main components of current liabilities at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current liabilities: USD 21,864 million in FY2025, USD 19,549 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current liabilities: USD +2,315 million (+11.8%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Accounts payable (46.4%), Other current liabilities (18.1%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Short-term borrowings",
+     "printed_label": "Short-term borrowings",
+     "period": "2025-12-31",
+     "value": "2688000000",
+     "unit": "USD",
+     "display": "2,688",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-193",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r020:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Current portion of long-term debt",
+     "printed_label": "Current portion of long-term debt",
+     "period": "2025-12-31",
+     "value": "1295000000",
+     "unit": "USD",
+     "display": "1,295",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-195",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r021:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable",
+     "printed_label": "Accounts payable",
+     "period": "2025-12-31",
+     "value": "10139000000",
+     "unit": "USD",
+     "display": "10,139",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-197",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r022:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accrued marketing",
+     "printed_label": "Accrued marketing",
+     "period": "2025-12-31",
+     "value": "2787000000",
+     "unit": "USD",
+     "display": "2,787",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-199",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r023:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accrued employment costs",
+     "printed_label": "Accrued employment costs",
+     "period": "2025-12-31",
+     "value": "1000000000",
+     "unit": "USD",
+     "display": "1,000",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-201",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r024:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current liabilities",
+     "printed_label": "Other current liabilities",
+     "period": "2025-12-31",
+     "value": "3955000000",
+     "unit": "USD",
+     "display": "3,955",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-203",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r025:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2025-12-31",
+     "value": "21864000000",
+     "unit": "USD",
+     "display": "21,864",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001628280-26-005345-t0090-r026:2025-12-31"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2024-12-31",
+     "value": "19549000000",
+     "unit": "USD",
+     "display": "19,549",
+     "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-206",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Short-term borrowings",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Current portion of long-term debt",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts payable",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accrued marketing",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Accrued employment costs",
+     "2024-12-31",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current liabilities",
+     "2024-12-31",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current liabilities",
+     "formula": "current year − prior year",
+     "current": "21,864",
+     "prior": "19,549",
+     "change": "+2,315",
+     "inputs": [
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "21,864",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "19,549",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-206"
+      }
+     ],
+     "exact": {
+      "USD": "2315000000",
+      "%": "231500/19549"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+11.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.59x",
+     "prior": "0.68x",
+     "change": "−0.09x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-12-31",
+       "display": "12,951",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-173"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-12-31",
+       "display": "13,242",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-174"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-12-31",
+       "display": "21,864",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-205"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-12-31",
+       "display": "19,549",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-206"
+      }
+     ],
+     "exact": {
+      "x": "-12114663/142473112"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-197",
+       "current": "10,139",
+       "prior": "9,433",
+       "effect": "46.4%",
+       "sign": 1,
+       "printed": [
+        "10139",
+        "9433"
+       ],
+       "exact": "10139/21864"
+      },
+      {
+       "label": "Other current liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-203",
+       "current": "3,955",
+       "prior": "4,545",
+       "effect": "18.1%",
+       "sign": 1,
+       "printed": [
+        "3955",
+        "4545"
+       ],
+       "exact": "3955/21864"
+      },
+      {
+       "label": "Accrued marketing",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-199",
+       "current": "2,787",
+       "prior": "2,558",
+       "effect": "12.7%",
+       "sign": 1,
+       "printed": [
+        "2787",
+        "2558"
+       ],
+       "exact": "929/7288"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Short-term borrowings",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-193",
+       "current": "2,688",
+       "prior": "71",
+       "effect": "12.3%",
+       "sign": 1,
+       "printed": [
+        "2688",
+        "71"
+       ],
+       "exact": "112/911"
+      },
+      {
+       "label": "Current portion of long-term debt",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-195",
+       "current": "1,295",
+       "prior": "2,014",
+       "effect": "5.9%",
+       "sign": 1,
+       "printed": [
+        "1295",
+        "2014"
+       ],
+       "exact": "1295/21864"
+      },
+      {
+       "label": "Accrued employment costs",
+       "link": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm#f-201",
+       "current": "1,000",
+       "prior": "928",
+       "effect": "4.6%",
+       "sign": 1,
+       "printed": [
+        "1000",
+        "928"
+       ],
+       "exact": "125/2733"
+      }
+     ],
+     "rest_effect": "22.8%",
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "21,864",
+      "19,549"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current liability line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  }
+ ]
+}

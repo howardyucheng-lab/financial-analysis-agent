@@ -1,0 +1,12 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "75c5a225ce02c156fef7243f7aec345d98b97bbc8d278db50751526601e63311",
+  "replaces": "d87ce72d00b783c3f9ca43affce5eff5b82a246b63ca066a4e312d9708626bc8",
+  "approval": "Project developer, 2026-12-26: approved implementing phase 2 (the four-category report) on the local branch, including the change to the frozen core, with the switch off by default; then, after the B10 review, approved confirmed presentation fixes on the same branch. Not approved: changes to the Layer 2 authorization rules, prompts or schemas, commit before the revised samples are reviewed, push, merge, deployment, paid calls, turning any switch on by default.",
+  "change": "scripts/s3_workflow/company.py calls the new presentation step after the report is written; three new modules, scripts/s3_presentation.py, scripts/s3_statement_split.py and scripts/s3_authorization_recheck.py. The step reads the saved results of the run, repeats the engine's own authorization rules on the saved model output, writes composer/presentation.json in its own process, and cannot change the report or stop the run.",
+  "switch": "S3_REPORT_VIEW, classic unless exactly \"four\". Classic: no extra file, same reports as d87ce72d (unchanged.json). The Layer 1 switch S3_STATEMENT_FALLBACK is separate and still off by default.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline, development filings only (49 saved runs). No new end-to-end run, no independent validation on new filings, not independently reviewed. Benchmark, held-out and demo results still come from the earlier runtimes named in s3-components-refactor/freeze.json.",
+  "rollback": "Set S3_REPORT_VIEW to classic; or restore d87ce72d by reverting the phase 2 commit (record: v1.2-layer1-integration/).",
+  "earlier_uncommitted_version": "9b006963 (75 files) was the version of the first B10 review. It was never committed; it reused saved authorization decisions without repeating the rules (BC-82)."
+}

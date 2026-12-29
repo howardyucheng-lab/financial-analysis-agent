@@ -1,0 +1,5284 @@
+{
+ "CF": {
+  "ticker": "CF",
+  "filing": {
+   "ticker": "CF",
+   "accession": "0001324404-26-000007",
+   "filing_date": "2026-02-25",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm"
+  },
+  "current": "2025-12-31",
+  "prior": "2024-12-31",
+  "tables_from_fallback": [
+   "income"
+  ],
+  "questions": [
+   {
+    "id": "Q_REV_001",
+    "title": "營收的變動",
+    "numbers": "verified",
+    "cause": "candidates_waiting",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2025-12-31",
+      "value_usd": "7084000000",
+      "display": "7,084",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-51",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2024-12-31",
+      "value_usd": "5936000000",
+      "display": "5,936",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-52",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營收變動",
+      "formula": "本期 − 前期",
+      "current": "7,084",
+      "prior": "5,936",
+      "change": "+1,148",
+      "inputs": [
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "1148000000",
+      "growth": "+19.3%",
+      "unit": "百萬美元"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "candidates_waiting",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營收變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "scope",
+      "label": "範圍尚未確認",
+      "text": "模型認為這段原文和本題有關，但系統無法確認它說明的是整家公司，還是某個部門或項目。",
+      "next": "查看原文前後文，確認說明範圍。",
+      "id": "0001324404-26-000007-live-p0410",
+      "quote": "Our total net sales increased $1.15 billion, or 19%, to $7.08 billion in 2025 compared to $5.94 billion in 2024 due primarily to higher average selling prices and, to a lesser extent, higher sales volume.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC.",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "lines_do_not_add_up",
+      "label": "沒有組成分解",
+      "text": "報表上沒有辨識到能完全加總的組成列，所以不顯示營收的組成分解。",
+      "next": "可人工查看附註中的明細。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 7,084 百萬美元，前期 5,936 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營收變動：+1,148 百萬美元（+19.3%）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明；有 1 段候選原文等待確認範圍。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Pending Financial Scope Verification",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OPI_001",
+    "title": "營業利益的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating earnings",
+      "period": "2025-12-31",
+      "value_usd": "2300000000",
+      "display": "2,300",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-81",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating earnings",
+      "period": "2024-12-31",
+      "value_usd": "1746000000",
+      "display": "1,746",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-82",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業利益變動",
+      "formula": "本期 − 前期",
+      "current": "2,300",
+      "prior": "1,746",
+      "change": "+554",
+      "inputs": [
+       "operating_income|2025-12-31",
+       "operating_income|2024-12-31"
+      ],
+      "raw_change": "554000000",
+      "growth": "+31.7%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "operating_income",
+      "lines": [
+       {
+        "label": "Gross margin",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-57",
+        "current": "2,724",
+        "prior": "2,056",
+        "effect": "+668",
+        "raw_effect": "668",
+        "raw_current": "2724",
+        "raw_prior": "2056",
+        "sign": 1
+       },
+       {
+        "label": "Asset impairment",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-63",
+        "current": "76",
+        "prior": "0",
+        "effect": "−76",
+        "raw_effect": "-76",
+        "raw_current": "76",
+        "raw_prior": "0",
+        "sign": -1
+       },
+       {
+        "label": "Selling, general and administrative expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-60",
+        "current": "364",
+        "prior": "320",
+        "effect": "−44",
+        "raw_effect": "-44",
+        "raw_current": "364",
+        "raw_prior": "320",
+        "sign": -1
+       },
+       {
+        "label": "U.K. operations restructuring",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-66",
+        "current": "23",
+        "prior": "0",
+        "effect": "−23",
+        "raw_effect": "-23",
+        "raw_current": "23",
+        "raw_prior": "0",
+        "sign": -1
+       },
+       {
+        "label": "Other operating—net",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-72",
+        "current": "−25",
+        "prior": "−10",
+        "effect": "+15",
+        "raw_effect": "15",
+        "raw_current": "-25",
+        "raw_prior": "-10",
+        "sign": -1
+       },
+       {
+        "label": "Equity in earnings (loss) of operating affiliate",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-78",
+        "current": "14",
+        "prior": "4",
+        "effect": "+10",
+        "raw_effect": "10",
+        "raw_current": "14",
+        "raw_prior": "4",
+        "sign": 1
+       },
+       {
+        "label": "Acquisition and integration costs",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-69",
+        "current": "0",
+        "prior": "4",
+        "effect": "+4",
+        "raw_effect": "4",
+        "raw_current": "0",
+        "raw_prior": "4",
+        "sign": -1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "+554",
+      "raw_total": "554",
+      "total_row": 17,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業利益變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "not_passed",
+      "label": "相關但未通過檢查",
+      "text": "這段原文可能有關，但沒有通過後續檢查，不能當成營業利益變動的說明。",
+      "next": "查看原文，確認它是否說明「Gross margin」這一列的變動。",
+      "id": "0001324404-26-000007-live-p0380",
+      "quote": "Gross margin increased by $668 million, or 32%, to $2.72 billion for the year ended December 31, 2025 compared to $2.06 billion for the year ended December 31, 2024. The increase in gross margin was due primarily to a 19% increase in average selling prices to $372 per ton in 2025 from $313 per ton in 2024, which increased gross margin by $1.06 billion, partially offset by higher natural gas costs, including the impact of realized derivatives, which decreased gross margin by $316 million.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC. → Financial Executive Summary",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": "Gross margin"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營業利益 2,300 百萬美元，前期 1,746 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業利益變動：+554 百萬美元（+31.7%）。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Gross margin（+668 百萬美元）；最大負貢獻：Asset impairment（−76 百萬美元）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 2,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OPM_001",
+    "title": "營業利益率的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2025-12-31",
+      "value_usd": "7084000000",
+      "display": "7,084",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-51",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2024-12-31",
+      "value_usd": "5936000000",
+      "display": "5,936",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-52",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating earnings",
+      "period": "2025-12-31",
+      "value_usd": "2300000000",
+      "display": "2,300",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-81",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating earnings",
+      "period": "2024-12-31",
+      "value_usd": "1746000000",
+      "display": "1,746",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-82",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業利益率",
+      "formula": "營業利益 ÷ 營收",
+      "current": "32.47%",
+      "prior": "29.41%",
+      "change": "+3.05 個百分點",
+      "inputs": [
+       "operating_income|2025-12-31",
+       "operating_income|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "997/32648"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "margin",
+      "metric": "operating_income",
+      "lines": [
+       {
+        "label": "Gross margin",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-57",
+        "current": "38.45%",
+        "prior": "34.64%",
+        "effect": "+3.82",
+        "raw_effect": "358250/93863",
+        "raw_current": "2724",
+        "raw_prior": "2056",
+        "sign": 1
+       },
+       {
+        "label": "Asset impairment",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-63",
+        "current": "1.07%",
+        "prior": "0.00%",
+        "effect": "−1.07",
+        "raw_effect": "-1900/1771",
+        "raw_current": "76",
+        "raw_prior": "0",
+        "sign": -1
+       },
+       {
+        "label": "U.K. operations restructuring",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-66",
+        "current": "0.32%",
+        "prior": "0.00%",
+        "effect": "−0.32",
+        "raw_effect": "-25/77",
+        "raw_current": "23",
+        "raw_prior": "0",
+        "sign": -1
+       },
+       {
+        "label": "Selling, general and administrative expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-60",
+        "current": "5.14%",
+        "prior": "5.39%",
+        "effect": "+0.25",
+        "raw_effect": "23700/93863",
+        "raw_current": "364",
+        "raw_prior": "320",
+        "sign": -1
+       },
+       {
+        "label": "Other operating—net",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-72",
+        "current": "−0.35%",
+        "prior": "−0.17%",
+        "effect": "+0.18",
+        "raw_effect": "34625/187726",
+        "raw_current": "-25",
+        "raw_prior": "-10",
+        "sign": -1
+       },
+       {
+        "label": "Equity in earnings (loss) of operating affiliate",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-78",
+        "current": "0.20%",
+        "prior": "0.07%",
+        "effect": "+0.13",
+        "raw_effect": "12225/93863",
+        "raw_current": "14",
+        "raw_prior": "4",
+        "sign": 1
+       },
+       {
+        "label": "Acquisition and integration costs",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-69",
+        "current": "0.00%",
+        "prior": "0.07%",
+        "effect": "+0.07",
+        "raw_effect": "25/371",
+        "raw_current": "0",
+        "raw_prior": "4",
+        "sign": -1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "+3.05",
+      "raw_total": "24925/8162",
+      "total_row": 17,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業利益率變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "查看原文，確認它是否說明「Gross margin」這一列的變動。",
+      "id": "0001324404-26-000007-live-p0380",
+      "quote": "Gross margin increased by $668 million, or 32%, to $2.72 billion for the year ended December 31, 2025 compared to $2.06 billion for the year ended December 31, 2024. The increase in gross margin was due primarily to a 19% increase in average selling prices to $372 per ton in 2025 from $313 per ton in 2024, which increased gross margin by $1.06 billion, partially offset by higher natural gas costs, including the impact of realized derivatives, which decreased gross margin by $316 million.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC. → Financial Executive Summary",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "model_subject": "consolidated_gross_margin",
+      "names_line": "Gross margin"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 7,084 百萬美元，前期 5,936 百萬美元。"
+     ],
+     [
+      "fact",
+      "營業利益 2,300 百萬美元，前期 1,746 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業利益率：29.41% → 32.47%，+3.05 個百分點。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Gross margin（+3.82 個百分點）；最大負貢獻：Asset impairment（−1.07 個百分點）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The supplied passages cover fiscal 2025 versus fiscal 2024, but none explicitly explains the change in consolidated operating margin or attributes any basis-point change to its drivers."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_NET_001",
+    "title": "淨利的變動",
+    "numbers": "review",
+    "cause": "not_identified",
+    "facts": [],
+    "calculations": [],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "pending_definition",
+      "label": "定義待核可",
+      "metric": "net_income",
+      "period": "2025-12-31",
+      "text": "報表有這個數字，但科目名稱還沒有核可為本指標，所以不列為事實，也不用來計算。",
+      "next": "由專案開發者決定這個科目是否等同於歸屬母公司的淨利。",
+      "shown": [
+       [
+        "Net earnings attributable to common stockholders",
+        "1,455",
+        "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-108"
+       ],
+       [
+        "Net earnings attributable to common stockholders",
+        "1,218",
+        "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-109"
+       ]
+      ],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成淨利變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "查看原文，確認它是否說明「Net earnings attributable to common stockholders」這一列的變動。",
+      "id": "0001324404-26-000007-live-p0379",
+      "quote": "We reported net earnings attributable to common stockholders of $1.46 billion in 2025 compared to $1.22 billion in 2024, an increase in net earnings of $237 million, or 19%. The increase in net earnings attributable to common stockholders primarily reflects an increase in gross margin of $668 million partially offset by the following factors: (i) a higher income tax provision due to higher net earnings in 2025, (ii) higher net earnings attributable to noncontrolling interests, (iii) higher net interest expense, and (iv) asset impairment, as described under “Yazoo City Incident” and “Abandonment of Electrolyzer Project,” above.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC. → Financial Executive Summary",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "model_subject": "net_earnings_attributable_to_common_stockholders",
+      "names_line": "Net earnings attributable to common stockholders"
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "missing_input",
+      "label": "無法計算",
+      "text": "沒有計算淨利率，因為缺少已驗證的歸屬母公司的淨利。",
+      "next": "先處理缺少的數字。"
+     }
+    ],
+    "summary": [
+     [
+      "gap",
+      "歸屬母公司的淨利：定義待核可。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "None of the supplied passages explicitly explains the change in consolidated net income for 2025 versus 2024."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_OCF_001",
+    "title": "營業現金流的變動",
+    "numbers": "verified",
+    "cause": "explained",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net cash provided by operating activities",
+      "period": "2025-12-31",
+      "value_usd": "2752000000",
+      "display": "2,752",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-417",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net cash provided by operating activities",
+      "period": "2024-12-31",
+      "value_usd": "2271000000",
+      "display": "2,271",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-418",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業現金流變動",
+      "formula": "本期 − 前期",
+      "current": "2,752",
+      "prior": "2,271",
+      "change": "+481",
+      "inputs": [
+       "operating_cash_flow|2025-12-31",
+       "operating_cash_flow|2024-12-31"
+      ],
+      "raw_change": "481000000",
+      "growth": "+21.2%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "operating_cash_flow",
+      "lines": [
+       {
+        "label": "Net earnings",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-360",
+        "current": "1,798",
+        "prior": "1,477",
+        "effect": "+321",
+        "raw_effect": "321",
+        "raw_current": "1798",
+        "raw_prior": "1477",
+        "sign": 1
+       },
+       {
+        "label": "Accounts receivable—net",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-399",
+        "current": "−98",
+        "prior": "77",
+        "effect": "−175",
+        "raw_effect": "-175",
+        "raw_current": "-98",
+        "raw_prior": "77",
+        "sign": 1
+       },
+       {
+        "label": "Deferred income taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-366",
+        "current": "6",
+        "prior": "−115",
+        "effect": "+121",
+        "raw_effect": "121",
+        "raw_current": "6",
+        "raw_prior": "-115",
+        "sign": 1
+       },
+       {
+        "label": "Other—net",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-414",
+        "current": "20",
+        "prior": "−63",
+        "effect": "+83",
+        "raw_effect": "83",
+        "raw_current": "20",
+        "raw_prior": "-63",
+        "sign": 1
+       },
+       {
+        "label": "Asset impairment",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-381",
+        "current": "76",
+        "prior": "0",
+        "effect": "+76",
+        "raw_effect": "76",
+        "raw_current": "76",
+        "raw_prior": "0",
+        "sign": 1
+       },
+       {
+        "label": "Inventories",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-402",
+        "current": "−88",
+        "prior": "−28",
+        "effect": "−60",
+        "raw_effect": "-60",
+        "raw_current": "-88",
+        "raw_prior": "-28",
+        "sign": 1
+       }
+      ],
+      "rest": [
+       {
+        "label": "Unrealized net loss (gain) on natural gas derivatives",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-372",
+        "current": "5",
+        "prior": "−35",
+        "effect": "+40",
+        "raw_effect": "40",
+        "raw_current": "5",
+        "raw_prior": "-35",
+        "sign": 1
+       },
+       {
+        "label": "Gain on sale of emission credits",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-387",
+        "current": "−8",
+        "prior": "−47",
+        "effect": "+39",
+        "raw_effect": "39",
+        "raw_current": "-8",
+        "raw_prior": "-47",
+        "sign": 1
+       },
+       {
+        "label": "Accrued and prepaid income taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-405",
+        "current": "38",
+        "prior": "1",
+        "effect": "+37",
+        "raw_effect": "37",
+        "raw_current": "38",
+        "raw_prior": "1",
+        "sign": 1
+       },
+       {
+        "label": "Customer advances",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-411",
+        "current": "−41",
+        "prior": "−11",
+        "effect": "−30",
+        "raw_effect": "-30",
+        "raw_current": "-41",
+        "raw_prior": "-11",
+        "sign": 1
+       },
+       {
+        "label": "Accounts payable and accrued expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-408",
+        "current": "72",
+        "prior": "44",
+        "effect": "+28",
+        "raw_effect": "28",
+        "raw_current": "72",
+        "raw_prior": "44",
+        "sign": 1
+       },
+       {
+        "label": "Depreciation and amortization",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-363",
+        "current": "898",
+        "prior": "925",
+        "effect": "−27",
+        "raw_effect": "-27",
+        "raw_current": "898",
+        "raw_prior": "925",
+        "sign": 1
+       },
+       {
+        "label": "Loss on sale of Ince facility",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-393",
+        "current": "23",
+        "prior": "0",
+        "effect": "+23",
+        "raw_effect": "23",
+        "raw_current": "23",
+        "raw_prior": "0",
+        "sign": 1
+       },
+       {
+        "label": "Stock-based compensation expense",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-369",
+        "current": "45",
+        "prior": "36",
+        "effect": "+9",
+        "raw_effect": "9",
+        "raw_current": "45",
+        "raw_prior": "36",
+        "sign": 1
+       },
+       {
+        "label": "Loss on disposal of property, plant and equipment",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-390",
+        "current": "3",
+        "prior": "12",
+        "effect": "−9",
+        "raw_effect": "-9",
+        "raw_current": "3",
+        "raw_prior": "12",
+        "sign": 1
+       },
+       {
+        "label": "Loss on debt extinguishment",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-378",
+        "current": "6",
+        "prior": "0",
+        "effect": "+6",
+        "raw_effect": "6",
+        "raw_current": "6",
+        "raw_prior": "0",
+        "sign": 1
+       },
+       {
+        "label": "Undistributed (earnings) loss of affiliate—net of taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-396",
+        "current": "−4",
+        "prior": "−2",
+        "effect": "−2",
+        "raw_effect": "-2",
+        "raw_current": "-4",
+        "raw_prior": "-2",
+        "sign": 1
+       },
+       {
+        "label": "Pension settlement loss",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-384",
+        "current": "1",
+        "prior": "0",
+        "effect": "+1",
+        "raw_effect": "1",
+        "raw_current": "1",
+        "raw_prior": "0",
+        "sign": 1
+       },
+       {
+        "label": "Impairment of equity method investment in PLNL",
+        "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-375",
+        "current": "0",
+        "prior": "0",
+        "effect": "+0",
+        "raw_effect": "0",
+        "raw_current": "0",
+        "raw_prior": "0",
+        "sign": 1
+       }
+      ],
+      "rest_effect": "+115",
+      "total": "+481",
+      "raw_total": "481",
+      "total_row": 32,
+      "stops_at_a_subtotal": false,
+      "statement": "flow"
+     }
+    ],
+    "explanations": [
+     {
+      "category": "explanation",
+      "id": "0001324404-26-000007-live-p0548",
+      "quote": "The increase in cash flow from operations was due primarily to an increase in gross margin, driven by increased average selling prices and higher sales volume, partially offset by higher natural gas costs. During 2025, net changes in working capital also impacted cash flow from operations by contributing $200 million less toward net cash from operations in 2025 than in 2024. These changes primarily occurred in changes in accounts receivable and inventories.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC. → Cash Flows",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "subject": "營業現金流",
+      "subject_differs": false,
+      "periods": "2025 年對 2024 年"
+     }
+    ],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "missing_input",
+      "label": "無法計算",
+      "text": "沒有計算營業現金流對淨利的倍數，因為缺少已驗證的歸屬母公司的淨利。",
+      "next": "先處理缺少的數字。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營業現金流 2,752 百萬美元，前期 2,271 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業現金流變動：+481 百萬美元（+21.2%）。"
+     ],
+     [
+      "explanation",
+      "有 1 段管理階層說明，說明對象是 營業現金流。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Answered",
+     "current_report_facts": 3,
+     "current_report_explanations": 2,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "supported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型改寫的說明",
+       "Management said the increase in operating cash flow in fiscal 2025 was due primarily to higher gross margin, driven by increased average selling prices and higher sales volume, partially offset by higher natural gas costs."
+      ],
+      [
+       "模型改寫的說明",
+       "Management also said that, in fiscal 2025, net changes in working capital reduced net cash from operations by $200 million more than in fiscal 2024, mainly from changes in accounts receivable and inventories."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_INV_001",
+    "title": "期末存貨的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventories",
+      "period": "2025-12-31",
+      "value_usd": "383000000",
+      "display": "383",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-149",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventories",
+      "period": "2024-12-31",
+      "value_usd": "314000000",
+      "display": "314",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-150",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "期末存貨變動",
+      "formula": "本期 − 前期",
+      "current": "383",
+      "prior": "314",
+      "change": "+69",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31"
+      ],
+      "raw_change": "69000000",
+      "growth": "+22.0%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "存貨與營收的成長率差距",
+      "formula": "存貨成長率 − 營收成長率",
+      "current": "+22.0%（存貨）",
+      "prior": "+19.3%（營收）",
+      "change": "+2.63 個百分點",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "877/33284",
+      "columns": [
+       "存貨成長率",
+       "營收成長率",
+       "差距"
+      ]
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成期末存貨變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0001324404-26-000007-live-p0548",
+      "quote": "During 2025, net changes in working capital also impacted cash flow from operations by contributing $200 million less toward net cash from operations in 2025 than in 2024. These changes primarily occurred in changes in accounts receivable and inventories.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC. → Cash Flows",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "model_subject": "operating_cash_flow_working_capital",
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "期末存貨 383 百萬美元，前期 314 百萬美元。"
+     ],
+     [
+      "calculation",
+      "期末存貨變動：+69 百萬美元（+22.0%）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 3,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "None of the supplied passages explains the change in consolidated total ending inventory between December 31, 2024 and December 31, 2025."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_INT_001",
+    "title": "利息費用的變動",
+    "numbers": "verified",
+    "cause": "candidates_waiting",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "interest_expense",
+      "name": "利息費用",
+      "printed_label": "Interest expense",
+      "period": "2025-12-31",
+      "value_usd": "155000000",
+      "display": "155",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-84",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "interest_expense",
+      "name": "利息費用",
+      "printed_label": "Interest expense",
+      "period": "2024-12-31",
+      "value_usd": "121000000",
+      "display": "121",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm#f-85",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "利息費用變動",
+      "formula": "本期 − 前期",
+      "current": "155",
+      "prior": "121",
+      "change": "+34",
+      "inputs": [
+       "interest_expense|2025-12-31",
+       "interest_expense|2024-12-31"
+      ],
+      "raw_change": "34000000",
+      "growth": "+28.1%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "利息保障倍數",
+      "formula": "營業利益 ÷ 利息費用",
+      "current": "14.84 倍",
+      "prior": "14.43 倍",
+      "change": "+0.41 倍",
+      "inputs": [
+       "operating_income|2025-12-31",
+       "operating_income|2024-12-31",
+       "interest_expense|2025-12-31",
+       "interest_expense|2024-12-31"
+      ],
+      "raw_change": "1534/3751"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "candidates_waiting",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成利息費用變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "scope",
+      "label": "範圍尚未確認",
+      "text": "模型認為這段原文和本題有關，但系統無法確認它說明的是整家公司，還是某個部門或項目。",
+      "next": "查看原文前後文，確認說明範圍。",
+      "id": "0001324404-26-000007-live-p0430",
+      "quote": "Interest expense was $155 million in 2025 compared to $121 million in 2024. The increase of $34 million was due primarily to a $36 million reduction in interest expense recognized in 2024 that did not recur in 2025 related to discretionary interest relief on Canadian tax matters. This is further described above under “Items Affecting Comparability of Results—Canada Revenue Agency Competent Authority Matter.” In addition, higher interest expense in 2025 reflects the higher outstanding principal balance of senior notes outstanding for the one-month period between the issuance of the 2035 Notes in November 2025 and the redemption of the 2026 Notes in December 2025.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC.",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "not_passed",
+      "label": "相關但未通過檢查",
+      "text": "這段原文可能有關，但沒有通過後續檢查，不能當成利息費用變動的說明。",
+      "next": "查看原文，確認說明對象、期間和完整程度。",
+      "id": "0001324404-26-000007-live-p0403",
+      "quote": "As a result, in our consolidated statement of operations for the year ended December 31, 2024, we recognized $39 million of income consisting of a $36 million reduction in interest expense and $3 million of interest income.",
+      "section": "Item 7. MD&A → CF INDUSTRIES HOLDINGS, INC.",
+      "link": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "利息費用 155 百萬美元，前期 121 百萬美元。"
+     ],
+     [
+      "calculation",
+      "利息費用變動：+34 百萬美元（+28.1%）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明；有 1 段候選原文等待確認範圍。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Pending Financial Scope Verification",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The MD&A directly attributes the $34 million increase in consolidated interest expense in 2025 primarily to the nonrecurrence of a $36 million reduction from Canadian tax interest relief in 2024, and additionally to one month of higher senior-note principal between the November 2025 issuance and December 2025 redemption."
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "DVN": {
+  "ticker": "DVN",
+  "filing": {
+   "ticker": "DVN",
+   "accession": "0001193125-26-056485",
+   "filing_date": "2026-02-18",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm"
+  },
+  "current": "2025-12-31",
+  "prior": "2024-12-31",
+  "tables_from_fallback": [
+   "income"
+  ],
+  "questions": [
+   {
+    "id": "Q_REV_001",
+    "title": "營收的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total revenues",
+      "period": "2025-12-31",
+      "value_usd": "17188000000",
+      "display": "17,188",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_27837872-4269-4e5f-bad0-174994af0cde",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total revenues",
+      "period": "2024-12-31",
+      "value_usd": "15940000000",
+      "display": "15,940",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_4b99d478-102b-496f-8823-c834b44edbf9",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營收變動",
+      "formula": "本期 − 前期",
+      "current": "17,188",
+      "prior": "15,940",
+      "change": "+1,248",
+      "inputs": [
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "1248000000",
+      "growth": "+7.8%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "revenue",
+      "lines": [
+       {
+        "label": "Marketing and midstream revenues",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_27837872-4269-4e5f-bad0-174994af0cde",
+        "current": "5,563",
+        "prior": "4,743",
+        "effect": "+820",
+        "raw_effect": "820",
+        "raw_current": "5563",
+        "raw_prior": "4743",
+        "sign": 1
+       },
+       {
+        "label": "Oil, gas and NGL derivatives",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_4016e249-6845-44f9-8c11-e9ab901dcee5",
+        "current": "402",
+        "prior": "21",
+        "effect": "+381",
+        "raw_effect": "381",
+        "raw_current": "402",
+        "raw_prior": "21",
+        "sign": 1
+       },
+       {
+        "label": "Oil, gas and NGL sales",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_27837872-4269-4e5f-bad0-174994af0cde",
+        "current": "11,223",
+        "prior": "11,176",
+        "effect": "+47",
+        "raw_effect": "47",
+        "raw_current": "11223",
+        "raw_prior": "11176",
+        "sign": 1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "+1,248",
+      "raw_total": "1248",
+      "total_row": 8,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營收變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 17,188 百萬美元，前期 15,940 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營收變動：+1,248 百萬美元（+7.8%）。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Marketing and midstream revenues（+820 百萬美元）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OPI_001",
+    "title": "營業利益的變動",
+    "numbers": "unavailable",
+    "cause": "not_identified",
+    "facts": [],
+    "calculations": [],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "line_not_identified",
+      "label": "未辨識到符合定義的列",
+      "metric": "operating_income",
+      "period": "2025-12-31",
+      "text": "在已辨識的合併報表上，沒有辨識到符合營業利益定義的列。系統不用其他列自行推算。",
+      "next": "人工查看原表，確認公司是否用其他名稱列示。",
+      "shown": [],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業利益變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     }
+    ],
+    "summary": [
+     [
+      "gap",
+      "營業利益：未辨識到符合定義的列。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 3,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OPM_001",
+    "title": "營業利益率的變動",
+    "numbers": "partly",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total revenues",
+      "period": "2025-12-31",
+      "value_usd": "17188000000",
+      "display": "17,188",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_27837872-4269-4e5f-bad0-174994af0cde",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total revenues",
+      "period": "2024-12-31",
+      "value_usd": "15940000000",
+      "display": "15,940",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_4b99d478-102b-496f-8823-c834b44edbf9",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "line_not_identified",
+      "label": "未辨識到符合定義的列",
+      "metric": "operating_income",
+      "period": "2025-12-31",
+      "text": "在已辨識的合併報表上，沒有辨識到符合營業利益定義的列。系統不用其他列自行推算。",
+      "next": "人工查看原表，確認公司是否用其他名稱列示。",
+      "shown": [],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業利益率變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0001193125-26-056485-live-p0278",
+      "quote": "The plan includes actions to achieve more efficient field-level operations and improvements in drilling and completion costs while improving operating margins and corporate costs. These savings are on track to be achieved by the end of 2026 with approximately $850 million achieved through 2025.",
+      "section": "Item 7. MD&A → Executive Overview",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm",
+      "verbatim": true,
+      "model_subject": "business_optimization_plan",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "missing_input",
+      "label": "無法計算",
+      "text": "沒有計算營業利益率，因為缺少已驗證的營業利益。",
+      "next": "先處理缺少的數字。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 17,188 百萬美元，前期 15,940 百萬美元。"
+     ],
+     [
+      "gap",
+      "營業利益：未辨識到符合定義的列。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The supplied passages do not explain an actual change in consolidated operating margin or quantify that change in basis points. The asset-level cash margin discussion is on a different accounting basis."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_NET_001",
+    "title": "淨利的變動",
+    "numbers": "verified",
+    "cause": "candidates_waiting",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "net_income",
+      "name": "歸屬母公司的淨利",
+      "printed_label": "Net earnings attributable to Devon",
+      "period": "2025-12-31",
+      "value_usd": "2642000000",
+      "display": "2,642",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_fd03a7e3-b443-4182-a1bc-c0683213a1b8",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "net_income",
+      "name": "歸屬母公司的淨利",
+      "printed_label": "Net earnings attributable to Devon",
+      "period": "2024-12-31",
+      "value_usd": "2891000000",
+      "display": "2,891",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_82223113-3f76-471f-80b2-357eb219a172",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "歸屬母公司的淨利變動",
+      "formula": "本期 − 前期",
+      "current": "2,642",
+      "prior": "2,891",
+      "change": "−249",
+      "inputs": [
+       "net_income|2025-12-31",
+       "net_income|2024-12-31"
+      ],
+      "raw_change": "-249000000",
+      "growth": "−8.6%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "淨利率",
+      "formula": "歸屬母公司的淨利 ÷ 營收",
+      "current": "15.37%",
+      "prior": "18.14%",
+      "change": "−2.77 個百分點",
+      "inputs": [
+       "net_income|2025-12-31",
+       "net_income|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "-1894257/68494180"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "net_income",
+      "lines": [
+       {
+        "label": "Total revenues",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_27837872-4269-4e5f-bad0-174994af0cde",
+        "current": "17,188",
+        "prior": "15,940",
+        "effect": "+1,248",
+        "raw_effect": "1248",
+        "raw_current": "17188",
+        "raw_prior": "15940",
+        "sign": 1
+       },
+       {
+        "label": "Marketing and midstream expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_fd03a7e3-b443-4182-a1bc-c0683213a1b8",
+        "current": "5,635",
+        "prior": "4,792",
+        "effect": "−843",
+        "raw_effect": "-843",
+        "raw_current": "5635",
+        "raw_prior": "4792",
+        "sign": -1
+       },
+       {
+        "label": "Production expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_46756d10-d5d6-4c90-a2b9-20b4b56c2e5f",
+        "current": "3,567",
+        "prior": "3,183",
+        "effect": "−384",
+        "raw_effect": "-384",
+        "raw_current": "3567",
+        "raw_prior": "3183",
+        "sign": -1
+       },
+       {
+        "label": "Asset dispositions",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_043f03c3-b845-4ab7-9635-7bc18741391b",
+        "current": "−343",
+        "prior": "11",
+        "effect": "+354",
+        "raw_effect": "354",
+        "raw_current": "-343",
+        "raw_prior": "11",
+        "sign": -1
+       },
+       {
+        "label": "Depreciation, depletion and amortization",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_b997d125-152d-48b6-a884-a03fbb442523",
+        "current": "3,595",
+        "prior": "3,255",
+        "effect": "−340",
+        "raw_effect": "-340",
+        "raw_current": "3595",
+        "raw_prior": "3255",
+        "sign": -1
+       },
+       {
+        "label": "Asset impairments",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_7267bb6d-2274-45d1-ac45-560af97f82d9",
+        "current": "254",
+        "prior": "0",
+        "effect": "−254",
+        "raw_effect": "-254",
+        "raw_current": "254",
+        "raw_prior": "0",
+        "sign": -1
+       }
+      ],
+      "rest": [
+       {
+        "label": "Financing costs, net",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_70034b1a-61eb-4255-931e-1ea8d9d7db83",
+        "current": "455",
+        "prior": "363",
+        "effect": "−92",
+        "raw_effect": "-92",
+        "raw_current": "455",
+        "raw_prior": "363",
+        "sign": -1
+       },
+       {
+        "label": "Other, net",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_e219a670-b1ee-4dc0-8f01-743524ce951d",
+        "current": "24",
+        "prior": "96",
+        "effect": "+72",
+        "raw_effect": "72",
+        "raw_current": "24",
+        "raw_prior": "96",
+        "sign": -1
+       },
+       {
+        "label": "Exploration expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_3ad4ffc2-1577-40de-b87c-53199b7c2698",
+        "current": "43",
+        "prior": "28",
+        "effect": "−15",
+        "raw_effect": "-15",
+        "raw_current": "43",
+        "raw_prior": "28",
+        "sign": -1
+       },
+       {
+        "label": "Income tax expense",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_a12bf751-8568-4fa0-9a5f-625bd112003a",
+        "current": "785",
+        "prior": "770",
+        "effect": "−15",
+        "raw_effect": "-15",
+        "raw_current": "785",
+        "raw_prior": "770",
+        "sign": -1
+       },
+       {
+        "label": "Net earnings attributable to noncontrolling interests",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_e6be44c5-afec-483a-ad84-fede80ac3345",
+        "current": "39",
+        "prior": "51",
+        "effect": "+12",
+        "raw_effect": "12",
+        "raw_current": "39",
+        "raw_prior": "51",
+        "sign": -1
+       },
+       {
+        "label": "General and administrative expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_8df1f6a2-9f17-4e13-a401-5c8a38299bea",
+        "current": "492",
+        "prior": "500",
+        "effect": "+8",
+        "raw_effect": "8",
+        "raw_current": "492",
+        "raw_prior": "500",
+        "sign": -1
+       }
+      ],
+      "rest_effect": "−30",
+      "total": "−249",
+      "raw_total": "-249",
+      "total_row": 23,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "candidates_waiting",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成淨利變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "scope",
+      "label": "範圍尚未確認",
+      "text": "模型認為這段原文和本題有關，但系統無法確認它說明的是整家公司，還是某個部門或項目。",
+      "next": "查看原文前後文，確認說明範圍。",
+      "id": "0001193125-26-056485-live-p0287",
+      "quote": "From 2024 to 2025, the change in volumes contributed to a $1.4 billion increase in earnings. Volumes increased primarily due to the Grayson Mill acquisition in the Rockies, which closed in the third quarter of 2024, as well as new well activity in the Delaware Basin.",
+      "section": "Item 7. MD&A → Production Volumes",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "歸屬母公司的淨利 2,642 百萬美元，前期 2,891 百萬美元。"
+     ],
+     [
+      "calculation",
+      "歸屬母公司的淨利變動：−249 百萬美元（−8.6%）。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Total revenues（+1,248 百萬美元）；最大負貢獻：Marketing and midstream expenses（−843 百萬美元）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明；有 1 段候選原文等待確認範圍。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Pending Financial Scope Verification",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 2,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The MD&A compares fiscal 2025 with fiscal 2024 before attribution of earnings to noncontrolling interests. Net earnings fell from $2.9 billion to $2.7 billion, but the supplied passages do not identify the drivers that outweighed the positive volume contribution."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_OCF_001",
+    "title": "營業現金流的變動",
+    "numbers": "verified",
+    "cause": "candidates_waiting",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net cash from operating activities",
+      "period": "2025-12-31",
+      "value_usd": "6711000000",
+      "display": "6,711",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_8ea8ea0c-11c9-477f-9460-1116e365c4b7",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net cash from operating activities",
+      "period": "2024-12-31",
+      "value_usd": "6600000000",
+      "display": "6,600",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_864ab40a-4f86-480f-9e45-b5b2dfaf5c08",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業現金流變動",
+      "formula": "本期 − 前期",
+      "current": "6,711",
+      "prior": "6,600",
+      "change": "+111",
+      "inputs": [
+       "operating_cash_flow|2025-12-31",
+       "operating_cash_flow|2024-12-31"
+      ],
+      "raw_change": "111000000",
+      "growth": "+1.7%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業現金流對淨利的倍數",
+      "formula": "營業現金流 ÷ 歸屬母公司的淨利",
+      "current": "2.54 倍",
+      "prior": "2.28 倍",
+      "change": "+0.26 倍",
+      "inputs": [
+       "operating_cash_flow|2025-12-31",
+       "operating_cash_flow|2024-12-31",
+       "net_income|2025-12-31",
+       "net_income|2024-12-31"
+      ],
+      "raw_change": "1964301/7638022"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "operating_cash_flow",
+      "lines": [
+       {
+        "label": "Total gains on commodity derivatives",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_9bb70381-a9bc-4554-a076-921bbbdcd1fa",
+        "current": "−402",
+        "prior": "−21",
+        "effect": "−381",
+        "raw_effect": "-381",
+        "raw_current": "-402",
+        "raw_prior": "-21",
+        "sign": 1
+       },
+       {
+        "label": "Changes in assets and liabilities, net",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_ccc315ed-d573-4ad1-a81f-eca73a08d697",
+        "current": "151",
+        "prior": "−217",
+        "effect": "+368",
+        "raw_effect": "368",
+        "raw_current": "151",
+        "raw_prior": "-217",
+        "sign": 1
+       },
+       {
+        "label": "(Gains) losses on asset dispositions",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_f1fdfeaa-a322-4339-9a0f-e7efbaea8db6",
+        "current": "−343",
+        "prior": "11",
+        "effect": "−354",
+        "raw_effect": "-354",
+        "raw_current": "-343",
+        "raw_prior": "11",
+        "sign": 1
+       },
+       {
+        "label": "Depreciation, depletion and amortization",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_cb2c35c5-0f9e-4ecb-94c6-3974c2dd8fc8",
+        "current": "3,595",
+        "prior": "3,255",
+        "effect": "+340",
+        "raw_effect": "340",
+        "raw_current": "3595",
+        "raw_prior": "3255",
+        "sign": 1
+       },
+       {
+        "label": "Net earnings",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_c728b98f-8769-47c6-9fa3-e41b2f4e8a3f",
+        "current": "2,681",
+        "prior": "2,942",
+        "effect": "−261",
+        "raw_effect": "-261",
+        "raw_current": "2681",
+        "raw_prior": "2942",
+        "sign": 1
+       },
+       {
+        "label": "Asset impairments",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_01788371-5f75-42d6-bf21-eb70093665ea",
+        "current": "254",
+        "prior": "0",
+        "effect": "+254",
+        "raw_effect": "254",
+        "raw_current": "254",
+        "raw_prior": "0",
+        "sign": 1
+       }
+      ],
+      "rest": [
+       {
+        "label": "Deferred income tax expense",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_d8cf1cbf-9b05-40ba-92ff-7167aa66bf2e",
+        "current": "484",
+        "prior": "311",
+        "effect": "+173",
+        "raw_effect": "173",
+        "raw_current": "484",
+        "raw_prior": "311",
+        "sign": 1
+       },
+       {
+        "label": "Other",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_9fdc9dfe-31b9-43fd-87fd-1947d4ee1217",
+        "current": "−67",
+        "prior": "10",
+        "effect": "−77",
+        "raw_effect": "-77",
+        "raw_current": "-67",
+        "raw_prior": "10",
+        "sign": 1
+       },
+       {
+        "label": "Cash settlements on commodity derivatives",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_7d2ebe87-150c-47f4-8326-685402cb898c",
+        "current": "232",
+        "prior": "197",
+        "effect": "+35",
+        "raw_effect": "35",
+        "raw_current": "232",
+        "raw_prior": "197",
+        "sign": 1
+       },
+       {
+        "label": "Accretion (amortization) of liabilities",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_a3dd6c31-7bef-4363-a16f-ef941bb10f4c",
+        "current": "16",
+        "prior": "8",
+        "effect": "+8",
+        "raw_effect": "8",
+        "raw_current": "16",
+        "raw_prior": "8",
+        "sign": 1
+       },
+       {
+        "label": "Leasehold impairments",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_5088a078-fa46-4af0-aa54-3df0b646e9dc",
+        "current": "11",
+        "prior": "5",
+        "effect": "+6",
+        "raw_effect": "6",
+        "raw_current": "11",
+        "raw_prior": "5",
+        "sign": 1
+       },
+       {
+        "label": "Share-based compensation",
+        "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_cd4f96fb-1658-4c41-af07-697aa29a44d8",
+        "current": "99",
+        "prior": "99",
+        "effect": "+0",
+        "raw_effect": "0",
+        "raw_current": "99",
+        "raw_prior": "99",
+        "sign": 1
+       }
+      ],
+      "rest_effect": "+145",
+      "total": "+111",
+      "raw_total": "111",
+      "total_row": 19,
+      "stops_at_a_subtotal": false,
+      "statement": "flow"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "candidates_waiting",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業現金流變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "scope",
+      "label": "範圍尚未確認",
+      "text": "模型認為這段原文和本題有關，但系統無法確認它說明的是整家公司，還是某個部門或項目。",
+      "next": "查看原文前後文，確認說明範圍。",
+      "id": "0001193125-26-056485-live-p0281",
+      "quote": "We generated $6.7 billion of operating cash flow in 2025, demonstrating resilience despite lower oil prices through higher production volumes and lower taxes.",
+      "section": "Item 7. MD&A → Business and Industry Outlook",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營業現金流 6,711 百萬美元，前期 6,600 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業現金流變動：+111 百萬美元（+1.7%）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明；有 1 段候選原文等待確認範圍。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Pending Financial Scope Verification",
+     "current_report_facts": 3,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_INV_001",
+    "title": "期末存貨的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventory",
+      "period": "2025-12-31",
+      "value_usd": "336000000",
+      "display": "336",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_10d8a68c-4167-406e-9c6e-cd664ae551f6",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventory",
+      "period": "2024-12-31",
+      "value_usd": "294000000",
+      "display": "294",
+      "link": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_dea56de5-aeae-4792-bbb0-f410314a9b01",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "期末存貨變動",
+      "formula": "本期 − 前期",
+      "current": "336",
+      "prior": "294",
+      "change": "+42",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31"
+      ],
+      "raw_change": "42000000",
+      "growth": "+14.3%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "存貨與營收的成長率差距",
+      "formula": "存貨成長率 − 營收成長率",
+      "current": "+14.3%（存貨）",
+      "prior": "+7.8%（營收）",
+      "change": "+6.46 個百分點",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "1801/27895",
+      "columns": [
+       "存貨成長率",
+       "營收成長率",
+       "差距"
+      ]
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成期末存貨變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "期末存貨 336 百萬美元，前期 294 百萬美元。"
+     ],
+     [
+      "calculation",
+      "期末存貨變動：+42 百萬美元（+14.3%）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 3,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_INT_001",
+    "title": "利息費用的變動",
+    "numbers": "review",
+    "cause": "not_identified",
+    "facts": [],
+    "calculations": [],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "different_definition",
+      "label": "定義不同",
+      "metric": "interest_expense",
+      "period": "2025-12-31",
+      "text": "報表列示的是相近但定義不同的項目，不能直接當成利息費用。",
+      "next": "決定是否接受這個項目；若接受，須以原列名稱呈現。",
+      "shown": [
+       [
+        "Financing costs, net",
+        "455",
+        "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_70034b1a-61eb-4255-931e-1ea8d9d7db83"
+       ],
+       [
+        "Financing costs, net",
+        "363",
+        "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm#F_4235a101-f831-4aab-9362-898bba04c2fe"
+       ]
+      ],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成利息費用變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "missing_input",
+      "label": "無法計算",
+      "text": "沒有計算利息保障倍數，因為缺少已驗證的營業利益、利息費用。",
+      "next": "先處理缺少的數字。"
+     }
+    ],
+    "summary": [
+     [
+      "gap",
+      "利息費用：定義不同。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   }
+  ]
+ },
+ "RTX": {
+  "ticker": "RTX",
+  "filing": {
+   "ticker": "RTX",
+   "accession": "0000101829-26-000006",
+   "filing_date": "2026-02-06",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm"
+  },
+  "current": "2025-12-31",
+  "prior": "2024-12-31",
+  "tables_from_fallback": [
+   "balance"
+  ],
+  "questions": [
+   {
+    "id": "Q_REV_001",
+    "title": "營收的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total net sales",
+      "period": "2025-12-31",
+      "value_usd": "88603000000",
+      "display": "88,603",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-62",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total net sales",
+      "period": "2024-12-31",
+      "value_usd": "80738000000",
+      "display": "80,738",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-63",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營收變動",
+      "formula": "本期 − 前期",
+      "current": "88,603",
+      "prior": "80,738",
+      "change": "+7,865",
+      "inputs": [
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "7865000000",
+      "growth": "+9.7%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "revenue",
+      "lines": [
+       {
+        "label": "Products sales",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-62",
+        "current": "64,171",
+        "prior": "59,612",
+        "effect": "+4,559",
+        "raw_effect": "4559",
+        "raw_current": "64171",
+        "raw_prior": "59612",
+        "sign": 1
+       },
+       {
+        "label": "Services sales",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-62",
+        "current": "24,432",
+        "prior": "21,126",
+        "effect": "+3,306",
+        "raw_effect": "3306",
+        "raw_current": "24432",
+        "raw_prior": "21126",
+        "sign": 1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "+7,865",
+      "raw_total": "7865",
+      "total_row": 6,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營收變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "not_passed",
+      "label": "相關但未通過檢查",
+      "text": "這段原文可能有關，但沒有通過後續檢查，不能當成營收變動的說明。",
+      "next": "查看原文，確認說明對象、期間和完整程度。",
+      "id": "0000101829-26-000006-live-p0396",
+      "quote": "The increase in eliminations and other net sales of $0.2 billion in 2025 compared to 2024 was primarily due to an increase in intersegment eliminations, principally driven by Collins.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → Corporate and Eliminations and other",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 88,603 百萬美元，前期 80,738 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營收變動：+7,865 百萬美元（+9.7%）。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Products sales（+4,559 百萬美元）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 3,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OPI_001",
+    "title": "營業利益的變動",
+    "numbers": "verified",
+    "cause": "candidates_waiting",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating profit",
+      "period": "2025-12-31",
+      "value_usd": "9300000000",
+      "display": "9,300",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-83",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating profit",
+      "period": "2024-12-31",
+      "value_usd": "6538000000",
+      "display": "6,538",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-84",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業利益變動",
+      "formula": "本期 − 前期",
+      "current": "9,300",
+      "prior": "6,538",
+      "change": "+2,762",
+      "inputs": [
+       "operating_income|2025-12-31",
+       "operating_income|2024-12-31"
+      ],
+      "raw_change": "2762000000",
+      "growth": "+42.2%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "operating_income",
+      "lines": [
+       {
+        "label": "Total net sales",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-62",
+        "current": "88,603",
+        "prior": "80,738",
+        "effect": "+7,865",
+        "raw_effect": "7865",
+        "raw_current": "88603",
+        "raw_prior": "80738",
+        "sign": 1
+       },
+       {
+        "label": "Cost of sales - products",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-83",
+        "current": "53,780",
+        "prior": "50,768",
+        "effect": "−3,012",
+        "raw_effect": "-3012",
+        "raw_current": "53780",
+        "raw_prior": "50768",
+        "sign": -1
+       },
+       {
+        "label": "Cost of sales - services",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-83",
+        "current": "17,034",
+        "prior": "14,560",
+        "effect": "−2,474",
+        "raw_effect": "-2474",
+        "raw_current": "17034",
+        "raw_prior": "14560",
+        "sign": -1
+       },
+       {
+        "label": "Other income (expense), net",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-80",
+        "current": "413",
+        "prior": "−132",
+        "effect": "+545",
+        "raw_effect": "545",
+        "raw_current": "413",
+        "raw_prior": "-132",
+        "sign": 1
+       },
+       {
+        "label": "Selling, general, and administrative",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-74",
+        "current": "6,095",
+        "prior": "5,806",
+        "effect": "−289",
+        "raw_effect": "-289",
+        "raw_current": "6095",
+        "raw_prior": "5806",
+        "sign": -1
+       },
+       {
+        "label": "Research and development",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-71",
+        "current": "2,807",
+        "prior": "2,934",
+        "effect": "+127",
+        "raw_effect": "127",
+        "raw_current": "2807",
+        "raw_prior": "2934",
+        "sign": -1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "+2,762",
+      "raw_total": "2762",
+      "total_row": 15,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "candidates_waiting",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業利益變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "scope",
+      "label": "範圍尚未確認",
+      "text": "模型認為這段原文和本題有關，但系統無法確認它說明的是整家公司，還是某個部門或項目。",
+      "next": "查看原文前後文，確認說明範圍。",
+      "id": "0000101829-26-000006-live-p0305",
+      "quote": "The increase in Operating profit of $2.8 billion in 2025 compared to 2024 was primarily driven by an increase in the organic operating performance of our segments of $1.5 billion, a $0.2 billion gain on sale of the actuation and flight control business in 2025, and a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025. The increase in Operating profit in 2025 compared to 2024 also benefited from the absence of 2024 charges, including a $0.9 billion charge related to the Resolution of Certain Legal Matters, a $0.6 billion charge related to the Raytheon Contract Termination, and charges of $0.2 billion at Collins as a result of initiating alternative titanium sources. These increases were partially offset by the absence of prior year benefits including a $0.4 billion gain on sale of the CIS business, net of transaction and other related costs and a $0.2 billion benefit from a tax related indemnity receivable.",
+      "section": "Item 7. MD&A → RESULTS OF OPERATIONS",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0384",
+      "quote": "The organic operating profit increase of $0.6 billion in 2025 compared to 2024 was primarily due to a favorable change in mix and other performance of $0.3 billion, a favorable change in net EAC adjustments of $0.2 billion and higher volume of approximately $0.1 billion.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → 2024 Compared with 2023",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "segment_organic_operating_profit",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0359",
+      "quote": "The organic operating profit increase of $0.5 billion in 2025 compared to 2024 was primarily due to higher commercial aerospace operating profit of $0.3 billion, principally driven by the higher sales volume discussed above, partially offset by the impact of tariffs and unfavorable commercial OEM mix. Defense operating profit increased $0.1 billion in 2025 compared to 2024 due to higher sales volume.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "segment_organic_operating_profit",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0371",
+      "quote": "Higher commercial aftermarket volume and favorable commercial OEM mix more than offset the impacts of unfavorable aftermarket mix and higher tariffs and production costs. The increase in military operating profit was driven by the higher sales volume discussed above, as well as favorable mix and the absence of an unfavorable EAC adjustment of approximately $50 million in the fourth quarter of 2024, partially offset by higher production costs.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "segment_organic_operating_profit",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0390",
+      "quote": "The organic operating profit increase of $0.4 billion in 2024 compared to 2023 was primarily due to higher volume of $0.2 billion primarily driven by the net sales increases noted above and an improvement in net EAC adjustments of $0.2 billion.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → 2024 Compared with 2023",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "segment_organic_operating_profit",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0372",
+      "quote": "The increase in Other operating profit in 2025 compared to 2024 primarily relates to a customer bankruptcy charge of $0.1 billion in 2025 compared to a $0.2 billion charge in 2024.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "segment_other_operating_profit",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0361",
+      "quote": "The increase in Other operating profit of $0.5 billion in 2025 compared to 2024 primarily relates to higher net gains on the sale of businesses, as referenced above, of $0.3 billion in 2025 as compared to $0.1 billion in 2024.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "segment_other_operating_profit",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0387",
+      "quote": "The increase in Other operating profit of $0.1 billion in 2025 compared to 2024 was primarily due to the absence of a $0.6 billion charge related to the Raytheon Contract Termination initiated in the second quarter of 2024, partially offset by the absence of a $0.4 billion gain on sale of the CIS business in the first quarter of 2024, and a $0.1 billion net benefit primarily related to reserve and contract loss provision adjustments recognized in the fourth quarter of 2024 as a result of restarting work under certain contracts with a Middle East customer.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → 2024 Compared with 2023",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "segment_other_operating_profit",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "period",
+      "label": "只說明較早年度",
+      "text": "系統判定這段原文只涉及較早年度。",
+      "next": "不適用於本題期間。",
+      "id": "0000101829-26-000006-live-p0306",
+      "quote": "The increase in Operating profit of $3.0 billion in 2024 compared to 2023 was primarily driven by the absence of the $2.9 billion of charges associated with the Powder Metal Matter recorded in the third quarter of 2023. In addition, the increase in Operating profit was driven by the increased operating performance of our segments of approximately $1.5 billion, a $0.4 billion gain on sale of the CIS business recorded in the first quarter of 2024, and a $0.2 billion benefit from a tax related indemnity receivable recorded in the third quarter of 2024. The above items were partially offset by a $0.9 billion charge in the second quarter of 2024 related to the Resolution of Certain Legal Matters, a $0.6 billion charge in the second quarter of 2024",
+      "section": "Item 7. MD&A → RESULTS OF OPERATIONS",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營業利益 9,300 百萬美元，前期 6,538 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業利益變動：+2,762 百萬美元（+42.2%）。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Total net sales（+7,865 百萬美元）；最大負貢獻：Cost of sales - products（−3,012 百萬美元）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明；有 1 段候選原文等待確認範圍。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Pending Financial Scope Verification",
+     "current_report_facts": 4,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The filing uses “Operating profit” for the consolidated operating income measure. Passage 11 directly explains the 2025 versus 2024 consolidated change. Passage 5 addresses the separate 2024 versus 2023 comparison; the requirement does not specify a period. Segment-review passages explain changes at the segment level and should not be used to attribute individual drivers to consolidated operating income unless the consolidated discussion makes that link."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_OPM_001",
+    "title": "營業利益率的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total net sales",
+      "period": "2025-12-31",
+      "value_usd": "88603000000",
+      "display": "88,603",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-62",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Total net sales",
+      "period": "2024-12-31",
+      "value_usd": "80738000000",
+      "display": "80,738",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-63",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating profit",
+      "period": "2025-12-31",
+      "value_usd": "9300000000",
+      "display": "9,300",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-83",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "operating_income",
+      "name": "營業利益",
+      "printed_label": "Operating profit",
+      "period": "2024-12-31",
+      "value_usd": "6538000000",
+      "display": "6,538",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-84",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業利益率",
+      "formula": "營業利益 ÷ 營收",
+      "current": "10.50%",
+      "prior": "8.10%",
+      "change": "+2.40 個百分點",
+      "inputs": [
+       "operating_income|2025-12-31",
+       "operating_income|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "12255499/510973501"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "margin",
+      "metric": "operating_income",
+      "lines": [
+       {
+        "label": "Cost of sales - products",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-83",
+        "current": "60.70%",
+        "prior": "62.88%",
+        "effect": "+2.18",
+        "raw_effect": "7805373200/3576814507",
+        "raw_current": "53780",
+        "raw_prior": "50768",
+        "sign": -1
+       },
+       {
+        "label": "Cost of sales - services",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-83",
+        "current": "19.23%",
+        "prior": "18.03%",
+        "effect": "−1.19",
+        "raw_effect": "-608795800/510973501",
+        "raw_current": "17034",
+        "raw_prior": "14560",
+        "sign": -1
+       },
+       {
+        "label": "Other income (expense), net",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-80",
+        "current": "0.47%",
+        "prior": "−0.16%",
+        "effect": "+0.63",
+        "raw_effect": "2252019500/3576814507",
+        "raw_current": "413",
+        "raw_prior": "-132",
+        "sign": 1
+       },
+       {
+        "label": "Research and development",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-71",
+        "current": "3.17%",
+        "prior": "3.63%",
+        "effect": "+0.47",
+        "raw_effect": "1666481800/3576814507",
+        "raw_current": "2807",
+        "raw_prior": "2934",
+        "sign": -1
+       },
+       {
+        "label": "Selling, general, and administrative",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-74",
+        "current": "6.88%",
+        "prior": "7.19%",
+        "effect": "+0.31",
+        "raw_effect": "1116545400/3576814507",
+        "raw_current": "6095",
+        "raw_prior": "5806",
+        "sign": -1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "+2.40",
+      "raw_total": "1225549900/510973501",
+      "total_row": 15,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業利益率變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "查看原文，確認它是否說明「Operating profit」這一列的變動。",
+      "id": "0000101829-26-000006-live-p0305",
+      "quote": "The increase in Operating profit of $2.8 billion in 2025 compared to 2024 was primarily driven by an increase in the organic operating performance of our segments of $1.5 billion, a $0.2 billion gain on sale of the actuation and flight control business in 2025, and a $0.1 billion gain on sale of the Simmonds Precision Products business in the fourth quarter of 2025.",
+      "section": "Item 7. MD&A → RESULTS OF OPERATIONS",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "consolidated_operating_profit",
+      "names_line": "Operating profit"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "period",
+      "label": "只說明較早年度",
+      "text": "系統判定這段原文只涉及較早年度。",
+      "next": "不適用於本題期間。",
+      "id": "0000101829-26-000006-live-p0306",
+      "quote": "The increase in Operating profit of $3.0 billion in 2024 compared to 2023 was primarily driven by the absence of the $2.9 billion of charges associated with the Powder Metal Matter recorded in the third quarter of 2023.",
+      "section": "Item 7. MD&A → RESULTS OF OPERATIONS",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 88,603 百萬美元，前期 80,738 百萬美元。"
+     ],
+     [
+      "fact",
+      "營業利益 9,300 百萬美元，前期 6,538 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業利益率：8.10% → 10.50%，+2.40 個百分點。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Cost of sales - products（+2.18 個百分點）；最大負貢獻：Cost of sales - services（−1.19 個百分點）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 8,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The requirement does not specify a reporting period. The passages explain changes in consolidated operating profit, but none explicitly links those drivers to consolidated operating margin or gives the margin change in basis points."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_NET_001",
+    "title": "淨利的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "net_income",
+      "name": "歸屬母公司的淨利",
+      "printed_label": "Net income attributable to common shareowners",
+      "period": "2025-12-31",
+      "value_usd": "6732000000",
+      "display": "6,732",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-107",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "net_income",
+      "name": "歸屬母公司的淨利",
+      "printed_label": "Net income attributable to common shareowners",
+      "period": "2024-12-31",
+      "value_usd": "4774000000",
+      "display": "4,774",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-108",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "歸屬母公司的淨利變動",
+      "formula": "本期 − 前期",
+      "current": "6,732",
+      "prior": "4,774",
+      "change": "+1,958",
+      "inputs": [
+       "net_income|2025-12-31",
+       "net_income|2024-12-31"
+      ],
+      "raw_change": "1958000000",
+      "growth": "+41.0%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "淨利率",
+      "formula": "歸屬母公司的淨利 ÷ 營收",
+      "current": "7.60%",
+      "prior": "5.91%",
+      "change": "+1.68 個百分點",
+      "inputs": [
+       "net_income|2025-12-31",
+       "net_income|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "8609821/510973501"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "net_income",
+      "lines": [
+       {
+        "label": "Operating profit",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-83",
+        "current": "9,300",
+        "prior": "6,538",
+        "effect": "+2,762",
+        "raw_effect": "2762",
+        "raw_current": "9300",
+        "raw_prior": "6538",
+        "sign": 1
+       },
+       {
+        "label": "Income tax expense",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-98",
+        "current": "1,664",
+        "prior": "1,181",
+        "effect": "−483",
+        "raw_effect": "-483",
+        "raw_current": "1664",
+        "raw_prior": "1181",
+        "sign": -1
+       },
+       {
+        "label": "Non-service pension income",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-86",
+        "current": "−1,182",
+        "prior": "−1,518",
+        "effect": "−336",
+        "raw_effect": "-336",
+        "raw_current": "-1182",
+        "raw_prior": "-1518",
+        "sign": -1
+       },
+       {
+        "label": "Interest expense, net",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-89",
+        "current": "1,749",
+        "prior": "1,862",
+        "effect": "+113",
+        "raw_effect": "113",
+        "raw_current": "1749",
+        "raw_prior": "1862",
+        "sign": -1
+       },
+       {
+        "label": "Less: Noncontrolling interest in subsidiaries’ earnings",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-104",
+        "current": "337",
+        "prior": "239",
+        "effect": "−98",
+        "raw_effect": "-98",
+        "raw_current": "337",
+        "raw_prior": "239",
+        "sign": -1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "+1,958",
+      "raw_total": "1958",
+      "total_row": 33,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成淨利變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "period",
+      "label": "只說明較早年度",
+      "text": "系統判定這段原文只涉及較早年度。",
+      "next": "不適用於本題期間。",
+      "id": "0000101829-26-000006-live-p0424",
+      "quote": "Net income in 2024 included charges of $0.9 billion related to the Resolution of Certain Legal Matters and $0.4 billion related to the Raytheon Contract Termination, net of tax. Net income in 2023 included a $2.2 billion charge related to the Powder Metal Matter, net of tax. The Powder Metal Matter also had the effect of increasing Other accrued liabilities by $2.8 billion in 2023. Utilization of Other accrued liabilities in 2024 related to this matter were $1.0 billion and represent cash paid and credits issued to customers. During 2024, we also paid a combined $1.5 billion related to the Resolution of Certain Legal Matters and the Raytheon Contract Termination.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → Cash Flow - Operating Activities",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "歸屬母公司的淨利 6,732 百萬美元，前期 4,774 百萬美元。"
+     ],
+     [
+      "calculation",
+      "歸屬母公司的淨利變動：+1,958 百萬美元（+41.0%）。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Operating profit（+2,762 百萬美元）；最大負貢獻：Income tax expense（−483 百萬美元）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 4,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 3,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The filing identifies factors affecting reported net income in 2024 and 2023. The 2025-versus-2024 cash-flow discussion explains a change in net income after reconciliation adjustments, not the change in reported net income."
+      ]
+     ]
+    }
+   },
+   {
+    "id": "Q_OCF_001",
+    "title": "營業現金流的變動",
+    "numbers": "verified",
+    "cause": "candidates_waiting",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net cash flows provided by operating activities",
+      "period": "2025-12-31",
+      "value_usd": "10567000000",
+      "display": "10,567",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-294",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net cash flows provided by operating activities",
+      "period": "2024-12-31",
+      "value_usd": "7159000000",
+      "display": "7,159",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-295",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業現金流變動",
+      "formula": "本期 − 前期",
+      "current": "10,567",
+      "prior": "7,159",
+      "change": "+3,408",
+      "inputs": [
+       "operating_cash_flow|2025-12-31",
+       "operating_cash_flow|2024-12-31"
+      ],
+      "raw_change": "3408000000",
+      "growth": "+47.6%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業現金流對淨利的倍數",
+      "formula": "營業現金流 ÷ 歸屬母公司的淨利",
+      "current": "1.57 倍",
+      "prior": "1.50 倍",
+      "change": "+0.07 倍",
+      "inputs": [
+       "operating_cash_flow|2025-12-31",
+       "operating_cash_flow|2024-12-31",
+       "net_income|2025-12-31",
+       "net_income|2024-12-31"
+      ],
+      "raw_change": "102385/1460844"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "operating_cash_flow",
+      "lines": [
+       {
+        "label": "Accounts receivable",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-273",
+        "current": "−3,235",
+        "prior": "−175",
+        "effect": "−3,060",
+        "raw_effect": "-3060",
+        "raw_current": "-3235",
+        "raw_prior": "-175",
+        "sign": 1
+       },
+       {
+        "label": "Net income",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-252",
+        "current": "7,069",
+        "prior": "5,013",
+        "effect": "+2,056",
+        "raw_effect": "2056",
+        "raw_current": "7069",
+        "raw_prior": "5013",
+        "sign": 1
+       },
+       {
+        "label": "Accounts payable and accrued liabilities",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-285",
+        "current": "3,418",
+        "prior": "1,508",
+        "effect": "+1,910",
+        "raw_effect": "1910",
+        "raw_current": "3418",
+        "raw_prior": "1508",
+        "sign": 1
+       },
+       {
+        "label": "Inventory",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-279",
+        "current": "−532",
+        "prior": "−1,474",
+        "effect": "+942",
+        "raw_effect": "942",
+        "raw_current": "-532",
+        "raw_prior": "-1474",
+        "sign": 1
+       },
+       {
+        "label": "Contract liabilities",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-288",
+        "current": "2,773",
+        "prior": "1,872",
+        "effect": "+901",
+        "raw_effect": "901",
+        "raw_current": "2773",
+        "raw_prior": "1872",
+        "sign": 1
+       },
+       {
+        "label": "Deferred income tax provision (benefit)",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-258",
+        "current": "789",
+        "prior": "−47",
+        "effect": "+836",
+        "raw_effect": "836",
+        "raw_current": "789",
+        "raw_prior": "-47",
+        "sign": 1
+       }
+      ],
+      "rest": [
+       {
+        "label": "Other current assets",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-282",
+        "current": "−1,055",
+        "prior": "−402",
+        "effect": "−653",
+        "raw_effect": "-653",
+        "raw_current": "-1055",
+        "raw_prior": "-402",
+        "sign": 1
+       },
+       {
+        "label": "Gain on sale of Cybersecurity, Intelligence and Services (CIS) business, net of transaction costs (Note 2)",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-270",
+        "current": "0",
+        "prior": "−415",
+        "effect": "+415",
+        "raw_effect": "415",
+        "raw_current": "0",
+        "raw_prior": "-415",
+        "sign": 1
+       },
+       {
+        "label": "Other operating activities, net",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-291",
+        "current": "−476",
+        "prior": "−135",
+        "effect": "−341",
+        "raw_effect": "-341",
+        "raw_current": "-476",
+        "raw_prior": "-135",
+        "sign": 1
+       },
+       {
+        "label": "Net periodic pension and other postretirement income",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-264",
+        "current": "−1,011",
+        "prior": "−1,326",
+        "effect": "+315",
+        "raw_effect": "315",
+        "raw_current": "-1011",
+        "raw_prior": "-1326",
+        "sign": 1
+       },
+       {
+        "label": "Contract assets",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-276",
+        "current": "−2,643",
+        "prior": "−2,414",
+        "effect": "−229",
+        "raw_effect": "-229",
+        "raw_current": "-2643",
+        "raw_prior": "-2414",
+        "sign": 1
+       },
+       {
+        "label": "Share-based 401(k) matching contributions",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-267",
+        "current": "573",
+        "prior": "353",
+        "effect": "+220",
+        "raw_effect": "220",
+        "raw_current": "573",
+        "raw_prior": "353",
+        "sign": 1
+       },
+       {
+        "label": "Stock compensation cost",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-261",
+        "current": "519",
+        "prior": "437",
+        "effect": "+82",
+        "raw_effect": "82",
+        "raw_current": "519",
+        "raw_prior": "437",
+        "sign": 1
+       },
+       {
+        "label": "Depreciation and amortization",
+        "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-255",
+        "current": "4,378",
+        "prior": "4,364",
+        "effect": "+14",
+        "raw_effect": "14",
+        "raw_current": "4378",
+        "raw_prior": "4364",
+        "sign": 1
+       }
+      ],
+      "rest_effect": "−177",
+      "total": "+3,408",
+      "raw_total": "3408",
+      "total_row": 25,
+      "stops_at_a_subtotal": false,
+      "statement": "flow"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "candidates_waiting",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成營業現金流變動的依據。這不代表財報沒有說明。",
+      "next": "先看下方列出的段落。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "scope",
+      "label": "範圍尚未確認",
+      "text": "模型認為這段原文和本題有關，但系統無法確認它說明的是整家公司，還是某個部門或項目。",
+      "next": "查看原文前後文，確認說明範圍。",
+      "id": "0000101829-26-000006-live-p0422",
+      "quote": "The $3.4 billion increase in cash flows provided by operating activities in 2025 compared to 2024 was primarily driven by higher net income after adjustments to reconcile to net cash provided by operating activities driven by our segment performance, an increase in accounts payable and accrued liabilities due to the timing of collaborator payables, and the benefit of lower inventory growth. These increases were partially offset by an increase in accounts receivable due to higher volume and timing of collections.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → Cash Flow - Operating Activities",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "scope",
+      "label": "範圍尚未確認",
+      "text": "模型認為這段原文和本題有關，但系統無法確認它說明的是整家公司，還是某個部門或項目。",
+      "next": "查看原文前後文，確認說明範圍。",
+      "id": "0000101829-26-000006-live-p0423",
+      "quote": "Factoring activity resulted in a $0.1 billion decrease in cash provided by operating activities in 2025 compared to 2024.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → Cash Flow - Operating Activities",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "period",
+      "label": "只說明較早年度",
+      "text": "系統判定這段原文只涉及較早年度。",
+      "next": "不適用於本題期間。",
+      "id": "0000101829-26-000006-live-p0425",
+      "quote": "Additionally, a favorable impact from accounts receivable collections, including the related impact of factoring as discussed below, and a favorable change in accounts payable and other accrued liabilities driven by timing of payments and an increase in material purchases, partially offset by the net change in contract assets and contract liabilities, primarily at Pratt & Whitney, due to sales in excess of billings, contributed to an increase in net cash flows provided by operating activities in 2024 compared to 2023. Excluding the charges discussed above, higher net income after adjustments for depreciation and amortization, deferred income tax benefit, stock compensation cost, net periodic pension and other postretirement income, and gain on sale of CIS business, net of transaction costs also contributed to an increase in net cash flows provided by operating activities in 2024 compared to 2023, primarily driven by the operating performance of our segments.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → Cash Flow - Operating Activities",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營業現金流 10,567 百萬美元，前期 7,159 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業現金流變動：+3,408 百萬美元（+47.6%）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明；有 2 段候選原文等待確認範圍。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Pending Financial Scope Verification",
+     "current_report_facts": 3,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_INV_001",
+    "title": "期末存貨的變動",
+    "numbers": "verified",
+    "cause": "not_identified",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventory, net",
+      "period": "2025-12-31",
+      "value_usd": "13364000000",
+      "display": "13,364",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-170",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventory, net",
+      "period": "2024-12-31",
+      "value_usd": "12768000000",
+      "display": "12,768",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-171",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "期末存貨變動",
+      "formula": "本期 − 前期",
+      "current": "13,364",
+      "prior": "12,768",
+      "change": "+596",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31"
+      ],
+      "raw_change": "596000000",
+      "growth": "+4.7%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "存貨與營收的成長率差距",
+      "formula": "存貨成長率 − 營收成長率",
+      "current": "+4.7%（存貨）",
+      "prior": "+9.7%（營收）",
+      "change": "−5.07 個百分點",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "-933937/18408264",
+      "columns": [
+       "存貨成長率",
+       "營收成長率",
+       "差距"
+      ]
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_identified",
+      "label": "未辨識到足夠的說明",
+      "text": "系統檢查了 15 段候選段落，沒有一段可以當成期末存貨變動的依據。這不代表財報沒有說明。",
+      "next": "人工查看管理階層討論與分析（MD&A）的相關章節。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0422",
+      "quote": "The $3.4 billion increase in cash flows provided by operating activities in 2025 compared to 2024 was primarily driven by higher net income after adjustments to reconcile to net cash provided by operating activities driven by our segment performance, an increase in accounts payable and accrued liabilities due to the timing of collaborator payables, and the benefit of lower inventory growth.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → Cash Flow - Operating Activities",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "operating_cash_flow_movement",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "other_subject",
+      "label": "說明對象不同",
+      "text": "模型判斷這段原文說明的不是本題指標。這個判斷未經驗證。",
+      "next": "只作為背景，不需優先處理。",
+      "id": "0000101829-26-000006-live-p0631",
+      "quote": "Raw materials, work-in-process, and finished goods are net of total valuation reserves of $2.3 billion and $2.1 billion as of December 31, 2025 and 2024, respectively.",
+      "section": "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA → NOTE 7: INVENTORY, NET",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": "inventory_policy",
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "period",
+      "label": "只說明較早年度",
+      "text": "系統判定這段原文只涉及較早年度。",
+      "next": "不適用於本題期間。",
+      "id": "0000101829-26-000006-live-p0425",
+      "quote": "Additionally, a favorable impact from accounts receivable collections, including the related impact of factoring as discussed below, and a favorable change in accounts payable and other accrued liabilities driven by timing of payments and an increase in material purchases, partially offset by the net change in contract assets and contract liabilities, primarily at Pratt & Whitney, due to sales in excess of billings, contributed to an increase in net cash flows provided by operating activities in 2024 compared to 2023.",
+      "section": "Item 7. MD&A → SEGMENT REVIEW → Cash Flow - Operating Activities",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "期末存貨 13,364 百萬美元，前期 12,768 百萬美元。"
+     ],
+     [
+      "calculation",
+      "期末存貨變動：+596 百萬美元（+4.7%）。"
+     ],
+     [
+      "gap",
+      "原因：未辨識到足夠的說明。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Insufficient Evidence",
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "unsupported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_INT_001",
+    "title": "利息費用的變動",
+    "numbers": "review",
+    "cause": "partly_explained",
+    "facts": [],
+    "calculations": [],
+    "explanations": [
+     {
+      "category": "explanation",
+      "id": "0000101829-26-000006-live-p0311",
+      "quote": "Interest expense, net decreased $0.1 billion in 2025 compared to 2024, primarily driven by debt repayments in 2025.",
+      "section": "Item 7. MD&A → RESULTS OF OPERATIONS",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "subject": "Interest expense, net",
+      "subject_differs": true,
+      "periods": "2025 年對 2024 年"
+     }
+    ],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "different_definition",
+      "label": "定義不同",
+      "metric": "interest_expense",
+      "period": "2025-12-31",
+      "text": "報表列示的是相近但定義不同的項目，不能直接當成利息費用。",
+      "next": "決定是否接受這個項目；若接受，須以原列名稱呈現。",
+      "shown": [
+       [
+        "Interest expense, net",
+        "1,749",
+        "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-89"
+       ],
+       [
+        "Interest expense, net",
+        "1,862",
+        "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm#f-90"
+       ]
+      ],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "incomplete",
+      "label": "說明不完整",
+      "text": "保存的查核結果把這題的說明標為不完整，所以不能當成利息費用變動的全部原因。",
+      "next": "人工確認是否還有其他原因。"
+     },
+     {
+      "category": "gap",
+      "kind": "passage",
+      "reason": "period",
+      "label": "只說明較早年度",
+      "text": "系統判定這段原文只涉及較早年度。",
+      "next": "不適用於本題期間。",
+      "id": "0000101829-26-000006-live-p0312",
+      "quote": "Interest expense, net increased $0.4 billion in 2024 compared to 2023. The increase in Interest expense of $0.3 billion was primarily due to long-term debt issuances and term loan borrowings in 2023, partially offset by the reversal of interest accruals as a result of the conclusion of the examination phases of certain RTX and Rockwell Collins tax audits in the first quarter of 2024.",
+      "section": "Item 7. MD&A → RESULTS OF OPERATIONS",
+      "link": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+      "verbatim": true,
+      "model_subject": null,
+      "names_line": null
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "missing_input",
+      "label": "無法計算",
+      "text": "沒有計算利息保障倍數，因為缺少已驗證的利息費用。",
+      "next": "先處理缺少的數字。"
+     }
+    ],
+    "summary": [
+     [
+      "explanation",
+      "有 1 段管理階層說明，說明對象是 Interest expense, net。"
+     ],
+     [
+      "gap",
+      "利息費用：定義不同。"
+     ],
+     [
+      "gap",
+      "原因的說明不完整。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Partially Answered",
+     "current_report_facts": 0,
+     "current_report_explanations": 1,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "unsupported"
+      ],
+      [
+       "R2",
+       "partial"
+      ]
+     ],
+     "model_text": [
+      [
+       "模型",
+       "The requirement does not specify a comparison period. The 2025 versus 2024 passage directly explains the net interest expense change; the 2024 versus 2023 passage explains only the interest expense component of the net change."
+      ],
+      [
+       "模型改寫的說明",
+       "Management said interest expense, net decreased by $0.1 billion in fiscal year 2025 compared with fiscal year 2024, primarily due to debt repayments in 2025."
+      ],
+      [
+       "模型提出的後續問題",
+       "The evidence supports management’s explanation of the interest expense change, but verified reported interest expense values for both fiscal 2025 and fiscal 2024 were not उपलब्ध, so the dollar and percentage change cannot be independently confirmed from the supplied financial data."
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "SHW": {
+  "ticker": "SHW",
+  "filing": {
+   "ticker": "SHW",
+   "accession": "0000089800-26-000008",
+   "filing_date": "2026-02-19",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm"
+  },
+  "current": "2025-12-31",
+  "prior": "2024-12-31",
+  "tables_from_fallback": [
+   "income"
+  ],
+  "questions": [
+   {
+    "id": "Q_CA_001",
+    "title": "流動資產的主要組成",
+    "numbers": "verified",
+    "cause": "not_applicable",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "current_assets",
+      "name": "流動資產合計",
+      "printed_label": "Total current assets",
+      "period": "2025-12-31",
+      "value_usd": "6007400000",
+      "display": "6,007.4",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-163",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "current_assets",
+      "name": "流動資產合計",
+      "printed_label": "Total current assets",
+      "period": "2024-12-31",
+      "value_usd": "5400800000",
+      "display": "5,400.8",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-164",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "流動資產合計變動",
+      "formula": "本期 − 前期",
+      "current": "6,007.4",
+      "prior": "5,400.8",
+      "change": "+606.6",
+      "inputs": [
+       "current_assets|2025-12-31",
+       "current_assets|2024-12-31"
+      ],
+      "raw_change": "606600000",
+      "growth": "+11.2%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "流動比率",
+      "formula": "流動資產 ÷ 流動負債",
+      "current": "0.87 倍",
+      "prior": "0.79 倍",
+      "change": "+0.07 倍",
+      "inputs": [
+       "current_assets|2025-12-31",
+       "current_assets|2024-12-31",
+       "current_liabilities|2025-12-31",
+       "current_liabilities|2024-12-31"
+      ],
+      "raw_change": "352742814/4711824661"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "level",
+      "metric": "current_assets",
+      "lines": [
+       {
+        "label": "Accounts receivable, net",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-154",
+        "current": "2,791.2",
+        "prior": "2,388.8",
+        "effect": "46.5%",
+        "raw_effect": "402.4",
+        "raw_current": "2791.2",
+        "raw_prior": "2388.8",
+        "sign": 1
+       },
+       {
+        "label": "Inventories",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-157",
+        "current": "2,318.2",
+        "prior": "2,288.1",
+        "effect": "38.6%",
+        "raw_effect": "30.1",
+        "raw_current": "2318.2",
+        "raw_prior": "2288.1",
+        "sign": 1
+       },
+       {
+        "label": "Other current assets",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-160",
+        "current": "690.8",
+        "prior": "513.5",
+        "effect": "11.5%",
+        "raw_effect": "177.3",
+        "raw_current": "690.8",
+        "raw_prior": "513.5",
+        "sign": 1
+       },
+       {
+        "label": "Cash and cash equivalents",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-151",
+        "current": "207.2",
+        "prior": "210.4",
+        "effect": "3.4%",
+        "raw_effect": "-3.2",
+        "raw_current": "207.2",
+        "raw_prior": "210.4",
+        "sign": 1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "6,007.4",
+      "raw_total": "6007.4",
+      "total_row": 10,
+      "stops_at_a_subtotal": false,
+      "statement": "balance"
+     }
+    ],
+    "explanations": [],
+    "gaps": [],
+    "summary": [
+     [
+      "fact",
+      "流動資產合計 6,007.4 百萬美元，前期 5,400.8 百萬美元。"
+     ],
+     [
+      "calculation",
+      "流動資產合計變動：+606.6 百萬美元（+11.2%）。"
+     ],
+     [
+      "calculation",
+      "占比最高的是 Accounts receivable, net（46.5%）、Inventories（38.6%）。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Answered",
+     "current_report_facts": 5,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "supported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_CL_001",
+    "title": "流動負債的主要組成",
+    "numbers": "verified",
+    "cause": "not_applicable",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "current_liabilities",
+      "name": "流動負債合計",
+      "printed_label": "Total current liabilities",
+      "period": "2025-12-31",
+      "value_usd": "6920300000",
+      "display": "6,920.3",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-205",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "current_liabilities",
+      "name": "流動負債合計",
+      "printed_label": "Total current liabilities",
+      "period": "2024-12-31",
+      "value_usd": "6808700000",
+      "display": "6,808.7",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-206",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "流動負債合計變動",
+      "formula": "本期 − 前期",
+      "current": "6,920.3",
+      "prior": "6,808.7",
+      "change": "+111.6",
+      "inputs": [
+       "current_liabilities|2025-12-31",
+       "current_liabilities|2024-12-31"
+      ],
+      "raw_change": "111600000",
+      "growth": "+1.6%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "流動比率",
+      "formula": "流動資產 ÷ 流動負債",
+      "current": "0.87 倍",
+      "prior": "0.79 倍",
+      "change": "+0.07 倍",
+      "inputs": [
+       "current_assets|2025-12-31",
+       "current_assets|2024-12-31",
+       "current_liabilities|2025-12-31",
+       "current_liabilities|2024-12-31"
+      ],
+      "raw_change": "352742814/4711824661"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "level",
+      "metric": "current_liabilities",
+      "lines": [
+       {
+        "label": "Accounts payable",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-187",
+        "current": "2,354.2",
+        "prior": "2,253.2",
+        "effect": "34.0%",
+        "raw_effect": "101.0",
+        "raw_current": "2354.2",
+        "raw_prior": "2253.2",
+        "sign": 1
+       },
+       {
+        "label": "Other accruals",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-202",
+        "current": "1,508.9",
+        "prior": "1,360.2",
+        "effect": "21.8%",
+        "raw_effect": "148.7",
+        "raw_current": "1508.9",
+        "raw_prior": "1360.2",
+        "sign": 1
+       },
+       {
+        "label": "Short-term borrowings",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-184",
+        "current": "1,200.5",
+        "prior": "662.4",
+        "effect": "17.3%",
+        "raw_effect": "538.1",
+        "raw_current": "1200.5",
+        "raw_prior": "662.4",
+        "sign": 1
+       },
+       {
+        "label": "Compensation and taxes withheld",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-190",
+        "current": "839.4",
+        "prior": "842.8",
+        "effect": "12.1%",
+        "raw_effect": "-3.4",
+        "raw_current": "839.4",
+        "raw_prior": "842.8",
+        "sign": 1
+       },
+       {
+        "label": "Current portion of operating lease liabilities",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-199",
+        "current": "479.8",
+        "prior": "466.6",
+        "effect": "6.9%",
+        "raw_effect": "13.2",
+        "raw_current": "479.8",
+        "raw_prior": "466.6",
+        "sign": 1
+       },
+       {
+        "label": "Current portion of long-term debt",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-196",
+        "current": "350.1",
+        "prior": "1,049.2",
+        "effect": "5.1%",
+        "raw_effect": "-699.1",
+        "raw_current": "350.1",
+        "raw_prior": "1049.2",
+        "sign": 1
+       },
+       {
+        "label": "Accrued taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-193",
+        "current": "187.4",
+        "prior": "174.3",
+        "effect": "2.7%",
+        "raw_effect": "13.1",
+        "raw_current": "187.4",
+        "raw_prior": "174.3",
+        "sign": 1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "6,920.3",
+      "raw_total": "6920.3",
+      "total_row": 27,
+      "stops_at_a_subtotal": false,
+      "statement": "balance"
+     }
+    ],
+    "explanations": [],
+    "gaps": [],
+    "summary": [
+     [
+      "fact",
+      "流動負債合計 6,920.3 百萬美元，前期 6,808.7 百萬美元。"
+     ],
+     [
+      "calculation",
+      "流動負債合計變動：+111.6 百萬美元（+1.6%）。"
+     ],
+     [
+      "calculation",
+      "占比最高的是 Accounts payable（34.0%）、Other accruals（21.8%）。"
+     ]
+    ],
+    "record": {
+     "current_report_status": "Answered",
+     "current_report_facts": 8,
+     "current_report_explanations": 0,
+     "candidates": 15,
+     "background_passages": 0,
+     "requirements": [
+      [
+       "R1",
+       "supported"
+      ],
+      [
+       "R2",
+       "supported"
+      ]
+     ],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_REV_001",
+    "title": "營收的變動",
+    "numbers": "verified",
+    "cause": "not_examined",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2025-12-31",
+      "value_usd": "23574300000.0",
+      "display": "23,574.3",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-54",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2024-12-31",
+      "value_usd": "23098500000.0",
+      "display": "23,098.5",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-55",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營收變動",
+      "formula": "本期 − 前期",
+      "current": "23,574.3",
+      "prior": "23,098.5",
+      "change": "+475.8",
+      "inputs": [
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "475800000.0",
+      "growth": "+2.1%",
+      "unit": "百萬美元"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_examined",
+      "label": "尚未查核",
+      "text": "這一題沒有執行過原因查核，因此不知道財報是否有說明。",
+      "next": "需要時另行執行。"
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "lines_do_not_add_up",
+      "label": "沒有組成分解",
+      "text": "報表上沒有辨識到能完全加總的組成列，所以不顯示營收的組成分解。",
+      "next": "可人工查看附註中的明細。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 23,574.3 百萬美元，前期 23,098.5 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營收變動：+475.8 百萬美元（+2.1%）。"
+     ],
+     [
+      "gap",
+      "原因尚未查核。"
+     ]
+    ],
+    "record": {
+     "current_report_status": null,
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 0,
+     "background_passages": 0,
+     "requirements": [],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OPI_001",
+    "title": "營業利益的變動",
+    "numbers": "unavailable",
+    "cause": "not_examined",
+    "facts": [],
+    "calculations": [],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "line_not_identified",
+      "label": "未辨識到符合定義的列",
+      "metric": "operating_income",
+      "period": "2025-12-31",
+      "text": "在已辨識的合併報表上，沒有辨識到符合營業利益定義的列。系統不用其他列自行推算。",
+      "next": "人工查看原表，確認公司是否用其他名稱列示。",
+      "shown": [],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_examined",
+      "label": "尚未查核",
+      "text": "這一題沒有執行過原因查核，因此不知道財報是否有說明。",
+      "next": "需要時另行執行。"
+     }
+    ],
+    "summary": [
+     [
+      "gap",
+      "營業利益：未辨識到符合定義的列。"
+     ],
+     [
+      "gap",
+      "原因尚未查核。"
+     ]
+    ],
+    "record": {
+     "current_report_status": null,
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 0,
+     "background_passages": 0,
+     "requirements": [],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OPM_001",
+    "title": "營業利益率的變動",
+    "numbers": "partly",
+    "cause": "not_examined",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2025-12-31",
+      "value_usd": "23574300000.0",
+      "display": "23,574.3",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-54",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "revenue",
+      "name": "營收",
+      "printed_label": "Net sales",
+      "period": "2024-12-31",
+      "value_usd": "23098500000.0",
+      "display": "23,098.5",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-55",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "line_not_identified",
+      "label": "未辨識到符合定義的列",
+      "metric": "operating_income",
+      "period": "2025-12-31",
+      "text": "在已辨識的合併報表上，沒有辨識到符合營業利益定義的列。系統不用其他列自行推算。",
+      "next": "人工查看原表，確認公司是否用其他名稱列示。",
+      "shown": [],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_examined",
+      "label": "尚未查核",
+      "text": "這一題沒有執行過原因查核，因此不知道財報是否有說明。",
+      "next": "需要時另行執行。"
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "missing_input",
+      "label": "無法計算",
+      "text": "沒有計算營業利益率，因為缺少已驗證的營業利益。",
+      "next": "先處理缺少的數字。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營收 23,574.3 百萬美元，前期 23,098.5 百萬美元。"
+     ],
+     [
+      "gap",
+      "營業利益：未辨識到符合定義的列。"
+     ],
+     [
+      "gap",
+      "原因尚未查核。"
+     ]
+    ],
+    "record": {
+     "current_report_status": null,
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 0,
+     "background_passages": 0,
+     "requirements": [],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_NET_001",
+    "title": "淨利的變動",
+    "numbers": "verified",
+    "cause": "not_examined",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "net_income",
+      "name": "歸屬母公司的淨利",
+      "printed_label": "Net income",
+      "period": "2025-12-31",
+      "value_usd": "2568500000",
+      "display": "2,568.5",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-93",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     },
+     {
+      "category": "fact",
+      "metric": "net_income",
+      "name": "歸屬母公司的淨利",
+      "printed_label": "Net income",
+      "period": "2024-12-31",
+      "value_usd": "2681400000",
+      "display": "2,681.4",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-94",
+      "how": "備援讀取器找到表格，再由引擎驗證數字",
+      "newly_available": true
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "歸屬母公司的淨利變動",
+      "formula": "本期 − 前期",
+      "current": "2,568.5",
+      "prior": "2,681.4",
+      "change": "−112.9",
+      "inputs": [
+       "net_income|2025-12-31",
+       "net_income|2024-12-31"
+      ],
+      "raw_change": "-112900000",
+      "growth": "−4.2%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "淨利率",
+      "formula": "歸屬母公司的淨利 ÷ 營收",
+      "current": "10.90%",
+      "prior": "11.61%",
+      "change": "−0.71 個百分點",
+      "inputs": [
+       "net_income|2025-12-31",
+       "net_income|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "-43151453/6050344095"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "net_income",
+      "lines": [
+       {
+        "label": "Gross profit",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-60",
+        "current": "11,515.5",
+        "prior": "11,195.1",
+        "effect": "+320.4",
+        "raw_effect": "320.4",
+        "raw_current": "11515.5",
+        "raw_prior": "11195.1",
+        "sign": 1
+       },
+       {
+        "label": "Selling, general and administrative expenses",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-66",
+        "current": "7,695.0",
+        "prior": "7,422.1",
+        "effect": "−272.9",
+        "raw_effect": "-272.9",
+        "raw_current": "7695.0",
+        "raw_prior": "7422.1",
+        "sign": -1
+       },
+       {
+        "label": "Other expense (income) - net",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-84",
+        "current": "20.9",
+        "prior": "−44.7",
+        "effect": "−65.6",
+        "raw_effect": "-65.6",
+        "raw_current": "20.9",
+        "raw_prior": "-44.7",
+        "sign": -1
+       },
+       {
+        "label": "Interest expense",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-78",
+        "current": "465.0",
+        "prior": "415.7",
+        "effect": "−49.3",
+        "raw_effect": "-49.3",
+        "raw_current": "465.0",
+        "raw_prior": "415.7",
+        "sign": -1
+       },
+       {
+        "label": "Other general (income) expense - net",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-72",
+        "current": "−10.2",
+        "prior": "−38.8",
+        "effect": "−28.6",
+        "raw_effect": "-28.6",
+        "raw_current": "-10.2",
+        "raw_prior": "-38.8",
+        "sign": -1
+       },
+       {
+        "label": "Impairment",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-75",
+        "current": "17.8",
+        "prior": "0.0",
+        "effect": "−17.8",
+        "raw_effect": "-17.8",
+        "raw_current": "17.8",
+        "raw_prior": "0",
+        "sign": -1
+       },
+       {
+        "label": "Income taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-90",
+        "current": "769.7",
+        "prior": "770.4",
+        "effect": "+0.7",
+        "raw_effect": "0.7",
+        "raw_current": "769.7",
+        "raw_prior": "770.4",
+        "sign": -1
+       },
+       {
+        "label": "Interest income",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-81",
+        "current": "−11.2",
+        "prior": "−11.0",
+        "effect": "+0.2",
+        "raw_effect": "0.2",
+        "raw_current": "-11.2",
+        "raw_prior": "-11.0",
+        "sign": -1
+       }
+      ],
+      "rest": [],
+      "rest_effect": null,
+      "total": "−112.9",
+      "raw_total": "-112.9",
+      "total_row": 17,
+      "stops_at_a_subtotal": false,
+      "statement": "income"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_examined",
+      "label": "尚未查核",
+      "text": "這一題沒有執行過原因查核，因此不知道財報是否有說明。",
+      "next": "需要時另行執行。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "歸屬母公司的淨利 2,568.5 百萬美元，前期 2,681.4 百萬美元。"
+     ],
+     [
+      "calculation",
+      "歸屬母公司的淨利變動：−112.9 百萬美元（−4.2%）。"
+     ],
+     [
+      "calculation",
+      "算術上的最大正貢獻：Gross profit（+320.4 百萬美元）；最大負貢獻：Selling, general and administrative expenses（−272.9 百萬美元）。"
+     ],
+     [
+      "gap",
+      "原因尚未查核。"
+     ]
+    ],
+    "record": {
+     "current_report_status": null,
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 0,
+     "background_passages": 0,
+     "requirements": [],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_OCF_001",
+    "title": "營業現金流的變動",
+    "numbers": "verified",
+    "cause": "not_examined",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net operating cash",
+      "period": "2025-12-31",
+      "value_usd": "3451600000",
+      "display": "3,451.6",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-326",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "operating_cash_flow",
+      "name": "營業現金流",
+      "printed_label": "Net operating cash",
+      "period": "2024-12-31",
+      "value_usd": "3153200000",
+      "display": "3,153.2",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-327",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業現金流變動",
+      "formula": "本期 − 前期",
+      "current": "3,451.6",
+      "prior": "3,153.2",
+      "change": "+298.4",
+      "inputs": [
+       "operating_cash_flow|2025-12-31",
+       "operating_cash_flow|2024-12-31"
+      ],
+      "raw_change": "298400000",
+      "growth": "+9.5%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "營業現金流對淨利的倍數",
+      "formula": "營業現金流 ÷ 歸屬母公司的淨利",
+      "current": "1.34 倍",
+      "prior": "1.18 倍",
+      "change": "+0.17 倍",
+      "inputs": [
+       "operating_cash_flow|2025-12-31",
+       "operating_cash_flow|2024-12-31",
+       "net_income|2025-12-31",
+       "net_income|2024-12-31"
+      ],
+      "raw_change": "57806302/344358795"
+     },
+     {
+      "category": "calculation",
+      "kind": "decomposition",
+      "mode": "amount",
+      "metric": "operating_cash_flow",
+      "lines": [
+       {
+        "label": "Deferred income taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-278",
+        "current": "153.2",
+        "prior": "−74.9",
+        "effect": "+228.1",
+        "raw_effect": "228.1",
+        "raw_current": "153.2",
+        "raw_prior": "-74.9",
+        "sign": 1
+       },
+       {
+        "label": "Decrease (increase) in inventories",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-296",
+        "current": "132.5",
+        "prior": "−32.9",
+        "effect": "+165.4",
+        "raw_effect": "165.4",
+        "raw_current": "132.5",
+        "raw_prior": "-32.9",
+        "sign": 1
+       },
+       {
+        "label": "(Increase) decrease in accounts receivable",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-293",
+        "current": "−162.8",
+        "prior": "−10.7",
+        "effect": "−152.1",
+        "raw_effect": "-152.1",
+        "raw_current": "-162.8",
+        "raw_prior": "-10.7",
+        "sign": 1
+       },
+       {
+        "label": "Other",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-323",
+        "current": "8.5",
+        "prior": "−140.1",
+        "effect": "+148.6",
+        "raw_effect": "148.6",
+        "raw_current": "8.5",
+        "raw_prior": "-140.1",
+        "sign": 1
+       },
+       {
+        "label": "Net income",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-251",
+        "current": "2,568.5",
+        "prior": "2,681.4",
+        "effect": "−112.9",
+        "raw_effect": "-112.9",
+        "raw_current": "2568.5",
+        "raw_prior": "2681.4",
+        "sign": 1
+       },
+       {
+        "label": "Provisions for restructuring",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-275",
+        "current": "111.0",
+        "prior": "0.0",
+        "effect": "+111.0",
+        "raw_effect": "111.0",
+        "raw_current": "111.0",
+        "raw_prior": "0",
+        "sign": 1
+       }
+      ],
+      "rest": [
+       {
+        "label": "Costs incurred for restructuring",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-320",
+        "current": "−71.3",
+        "prior": "0.0",
+        "effect": "−71.3",
+        "raw_effect": "-71.3",
+        "raw_current": "-71.3",
+        "raw_prior": "0",
+        "sign": 1
+       },
+       {
+        "label": "(Decrease) increase in accounts payable",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-299",
+        "current": "−37.8",
+        "prior": "21.8",
+        "effect": "−59.6",
+        "raw_effect": "-59.6",
+        "raw_current": "-37.8",
+        "raw_prior": "21.8",
+        "sign": 1
+       },
+       {
+        "label": "Other",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-311",
+        "current": "−74.8",
+        "prior": "−20.7",
+        "effect": "−54.1",
+        "raw_effect": "-54.1",
+        "raw_current": "-74.8",
+        "raw_prior": "-20.7",
+        "sign": 1
+       },
+       {
+        "label": "Non-cash lease expense",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-257",
+        "current": "508.6",
+        "prior": "460.5",
+        "effect": "+48.1",
+        "raw_effect": "48.1",
+        "raw_current": "508.6",
+        "raw_prior": "460.5",
+        "sign": 1
+       },
+       {
+        "label": "Change in operating lease liabilities",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-314",
+        "current": "−503.7",
+        "prior": "−460.7",
+        "effect": "−43.0",
+        "raw_effect": "-43.0",
+        "raw_current": "-503.7",
+        "raw_prior": "-460.7",
+        "sign": 1
+       },
+       {
+        "label": "Depreciation",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-254",
+        "current": "340.3",
+        "prior": "297.4",
+        "effect": "+42.9",
+        "raw_effect": "42.9",
+        "raw_current": "340.3",
+        "raw_prior": "297.4",
+        "sign": 1
+       },
+       {
+        "label": "(Gain) loss on sale or disposition of assets",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-287",
+        "current": "−20.8",
+        "prior": "−49.9",
+        "effect": "+29.1",
+        "raw_effect": "29.1",
+        "raw_current": "-20.8",
+        "raw_prior": "-49.9",
+        "sign": 1
+       },
+       {
+        "label": "Amortization of non-traded investments",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-284",
+        "current": "104.0",
+        "prior": "75.0",
+        "effect": "+29.0",
+        "raw_effect": "29.0",
+        "raw_current": "104.0",
+        "raw_prior": "75.0",
+        "sign": 1
+       },
+       {
+        "label": "(Decrease) increase in accrued compensation and taxes withheld",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-305",
+        "current": "−25.9",
+        "prior": "−7.9",
+        "effect": "−18.0",
+        "raw_effect": "-18.0",
+        "raw_current": "-25.9",
+        "raw_prior": "-7.9",
+        "sign": 1
+       },
+       {
+        "label": "Impairment",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-269",
+        "current": "17.8",
+        "prior": "0.0",
+        "effect": "+17.8",
+        "raw_effect": "17.8",
+        "raw_current": "17.8",
+        "raw_prior": "0",
+        "sign": 1
+       },
+       {
+        "label": "(Increase) decrease in refundable income taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-308",
+        "current": "−16.1",
+        "prior": "0.8",
+        "effect": "−16.9",
+        "raw_effect": "-16.9",
+        "raw_current": "-16.1",
+        "raw_prior": "0.8",
+        "sign": 1
+       },
+       {
+        "label": "Provisions for environmental-related matters - net",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-272",
+        "current": "15.3",
+        "prior": "−1.3",
+        "effect": "+16.6",
+        "raw_effect": "16.6",
+        "raw_current": "15.3",
+        "raw_prior": "-1.3",
+        "sign": 1
+       },
+       {
+        "label": "Stock-based compensation expense",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-281",
+        "current": "123.5",
+        "prior": "138.1",
+        "effect": "−14.6",
+        "raw_effect": "-14.6",
+        "raw_current": "123.5",
+        "raw_prior": "138.1",
+        "sign": 1
+       },
+       {
+        "label": "Other",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-290",
+        "current": "2.6",
+        "prior": "−10.9",
+        "effect": "+13.5",
+        "raw_effect": "13.5",
+        "raw_current": "2.6",
+        "raw_prior": "-10.9",
+        "sign": 1
+       },
+       {
+        "label": "Costs incurred for environmental-related matters",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-317",
+        "current": "−35.1",
+        "prior": "−24.1",
+        "effect": "−11.0",
+        "raw_effect": "-11.0",
+        "raw_current": "-35.1",
+        "raw_prior": "-24.1",
+        "sign": 1
+       },
+       {
+        "label": "Amortization of intangible assets",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-260",
+        "current": "336.6",
+        "prior": "326.6",
+        "effect": "+10.0",
+        "raw_effect": "10.0",
+        "raw_current": "336.6",
+        "raw_prior": "326.6",
+        "sign": 1
+       },
+       {
+        "label": "Decrease in accrued taxes",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-302",
+        "current": "−22.5",
+        "prior": "−14.3",
+        "effect": "−8.2",
+        "raw_effect": "-8.2",
+        "raw_current": "-22.5",
+        "raw_prior": "-14.3",
+        "sign": 1
+       },
+       {
+        "label": "Gain on divestiture of business",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-263",
+        "current": "0.0",
+        "prior": "0.0",
+        "effect": "+0.0",
+        "raw_effect": "0",
+        "raw_current": "0",
+        "raw_prior": "0",
+        "sign": 1
+       },
+       {
+        "label": "Loss on extinguishment of debt",
+        "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-266",
+        "current": "0.0",
+        "prior": "0.0",
+        "effect": "+0.0",
+        "raw_effect": "0",
+        "raw_current": "0",
+        "raw_prior": "0",
+        "sign": 1
+       }
+      ],
+      "rest_effect": "−89.7",
+      "total": "+298.4",
+      "raw_total": "298.4",
+      "total_row": 33,
+      "stops_at_a_subtotal": false,
+      "statement": "flow"
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_examined",
+      "label": "尚未查核",
+      "text": "這一題沒有執行過原因查核，因此不知道財報是否有說明。",
+      "next": "需要時另行執行。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "營業現金流 3,451.6 百萬美元，前期 3,153.2 百萬美元。"
+     ],
+     [
+      "calculation",
+      "營業現金流變動：+298.4 百萬美元（+9.5%）。"
+     ],
+     [
+      "gap",
+      "原因尚未查核。"
+     ]
+    ],
+    "record": {
+     "current_report_status": null,
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 0,
+     "background_passages": 0,
+     "requirements": [],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_INV_001",
+    "title": "期末存貨的變動",
+    "numbers": "verified",
+    "cause": "not_examined",
+    "facts": [
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventories",
+      "period": "2025-12-31",
+      "value_usd": "2318200000",
+      "display": "2,318.2",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-157",
+      "how": "引擎驗證",
+      "newly_available": false
+     },
+     {
+      "category": "fact",
+      "metric": "inventory",
+      "name": "期末存貨",
+      "printed_label": "Inventories",
+      "period": "2024-12-31",
+      "value_usd": "2288100000",
+      "display": "2,288.1",
+      "link": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-158",
+      "how": "引擎驗證",
+      "newly_available": false
+     }
+    ],
+    "calculations": [
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "期末存貨變動",
+      "formula": "本期 − 前期",
+      "current": "2,318.2",
+      "prior": "2,288.1",
+      "change": "+30.1",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31"
+      ],
+      "raw_change": "30100000",
+      "growth": "+1.3%",
+      "unit": "百萬美元"
+     },
+     {
+      "category": "calculation",
+      "kind": "figure",
+      "name": "存貨與營收的成長率差距",
+      "formula": "存貨成長率 − 營收成長率",
+      "current": "+1.3%（存貨）",
+      "prior": "+2.1%（營收）",
+      "change": "−0.74 個百分點",
+      "inputs": [
+       "inventory|2025-12-31",
+       "inventory|2024-12-31",
+       "revenue|2025-12-31",
+       "revenue|2024-12-31"
+      ],
+      "raw_change": "-150733/20249685",
+      "columns": [
+       "存貨成長率",
+       "營收成長率",
+       "差距"
+      ]
+     }
+    ],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_examined",
+      "label": "尚未查核",
+      "text": "這一題沒有執行過原因查核，因此不知道財報是否有說明。",
+      "next": "需要時另行執行。"
+     }
+    ],
+    "summary": [
+     [
+      "fact",
+      "期末存貨 2,318.2 百萬美元，前期 2,288.1 百萬美元。"
+     ],
+     [
+      "calculation",
+      "期末存貨變動：+30.1 百萬美元（+1.3%）。"
+     ],
+     [
+      "gap",
+      "原因尚未查核。"
+     ]
+    ],
+    "record": {
+     "current_report_status": null,
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 0,
+     "background_passages": 0,
+     "requirements": [],
+     "model_text": []
+    }
+   },
+   {
+    "id": "Q_INT_001",
+    "title": "利息費用的變動",
+    "numbers": "review",
+    "cause": "not_examined",
+    "facts": [],
+    "calculations": [],
+    "explanations": [],
+    "gaps": [
+     {
+      "category": "gap",
+      "kind": "number",
+      "reason": "pending_definition",
+      "label": "定義待核可",
+      "metric": "interest_expense",
+      "period": "2025-12-31",
+      "text": "報表有這個數字，但科目名稱還沒有核可為本指標，所以不列為事實，也不用來計算。",
+      "next": "由專案開發者決定這個科目是否等同於利息費用。",
+      "shown": [
+       [
+        "Interest expense",
+        "465.0",
+        "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-78"
+       ],
+       [
+        "Interest expense",
+        "415.7",
+        "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm#f-79"
+       ]
+      ],
+      "periods": [
+       "2025-12-31",
+       "2024-12-31"
+      ]
+     },
+     {
+      "category": "gap",
+      "kind": "cause",
+      "reason": "not_examined",
+      "label": "尚未查核",
+      "text": "這一題沒有執行過原因查核，因此不知道財報是否有說明。",
+      "next": "需要時另行執行。"
+     },
+     {
+      "category": "gap",
+      "kind": "calculation",
+      "reason": "missing_input",
+      "label": "無法計算",
+      "text": "沒有計算利息保障倍數，因為缺少已驗證的營業利益、利息費用。",
+      "next": "先處理缺少的數字。"
+     }
+    ],
+    "summary": [
+     [
+      "gap",
+      "利息費用：定義待核可。"
+     ],
+     [
+      "gap",
+      "原因尚未查核。"
+     ]
+    ],
+    "record": {
+     "current_report_status": null,
+     "current_report_facts": 0,
+     "current_report_explanations": 0,
+     "candidates": 0,
+     "background_passages": 0,
+     "requirements": [],
+     "model_text": []
+    }
+   }
+  ]
+ }
+}

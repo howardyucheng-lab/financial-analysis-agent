@@ -365,7 +365,7 @@ def candidate_view(card: dict) -> dict:
     records = card.get("records") or []
     judgements = sorted(
         {
-            f"{r['stage'].upper()}: {support_role(r) or '-'}"
+            f"{r.get('model_label') or r['stage'].upper()}: {support_role(r) or '-'}"
             for r in records
             if r.get("stage") in {"mini", "sol"}
         }

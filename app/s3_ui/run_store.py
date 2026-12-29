@@ -16,6 +16,7 @@ from .runtime_check import file_sha256 as runtime_check_sha
 
 APP = Path(__file__).resolve().parents[1]
 DEMO_DIR = APP / "demo-data"
+SCRIPTS = APP.parent / "scripts"
 
 
 class RunDataError(Exception):
@@ -39,6 +40,7 @@ class RunView:
     passages: dict[str, dict] = field(default_factory=dict)
     run_id: str = ""
     report_sha256: str = ""
+    presentation: dict = field(default_factory=dict)  # four-category data; {} when not available
 
     def question(self, question_id: str) -> dict | None:
         return next((q for q in self.questions if q["question_id"] == question_id), None)
@@ -102,6 +104,30 @@ def report_hash(folder: Path) -> str:
     return runtime_check_sha(path)
 
 
+def _presentation(folder: Path, report_sha: str) -> dict:
+    """composer/presentation.json, only if it was built from this exact report with the rules that
+    are installed now. Never an error: without it the pages show the classic view."""
+    try:
+        path = folder / "composer/presentation.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    known = isinstance(data, dict) and data.get("presentation_version") == 2
+    if not known or data.get("report_sha256") != report_sha:
+        return {}
+    return data if _rules_are_current(data.get("rule_files")) else {}
+
+
+def _rules_are_current(files) -> bool:
+    """A decision made with other rule files is not shown: the rules may have become stricter."""
+    try:
+        return bool(files) and all(
+            runtime_check_sha(SCRIPTS / n) == sha for n, sha in files.items()
+        )
+    except (AttributeError, OSError, TypeError):
+        return False
+
+
 def load_run(folder: Path, run_id: str = "") -> RunView:
     folder = Path(folder)
     report = _read(folder, "composer/investigation-report.json")
@@ -136,6 +162,7 @@ def load_run(folder: Path, run_id: str = "") -> RunView:
         passages=_passages(folder),
         run_id=run_id or folder.name,
         report_sha256=report_hash(folder),
+        presentation=_presentation(folder, report_hash(folder)),
     )
 
 
