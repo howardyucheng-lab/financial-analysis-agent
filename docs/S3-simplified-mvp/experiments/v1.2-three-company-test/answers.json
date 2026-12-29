@@ -1,0 +1,196 @@
+{
+ "MMM": {
+  "figures": {
+   "revenue 2025-12-31": "24948000000",
+   "revenue 2024-12-31": "24575000000",
+   "operating_income 2025-12-31": "4629000000",
+   "operating_income 2024-12-31": "4822000000",
+   "net_income 2025-12-31": "3250000000",
+   "net_income 2024-12-31": "4173000000",
+   "operating_cash_flow 2025-12-31": "2306000000",
+   "operating_cash_flow 2024-12-31": "1819000000",
+   "accounts_receivable 2025-12-31": "3533000000",
+   "accounts_receivable 2024-12-31": "3194000000",
+   "inventory 2025-12-31": "3661000000",
+   "inventory 2024-12-31": "3698000000",
+   "current_assets 2025-12-31": "16387000000",
+   "current_assets 2024-12-31": "15884000000",
+   "current_liabilities 2025-12-31": "9595000000",
+   "current_liabilities 2024-12-31": "11256000000",
+   "noncurrent_long_term_debt 2025-12-31": "10932000000",
+   "noncurrent_long_term_debt 2024-12-31": "11125000000"
+  },
+  "questions": {
+   "Q_NPM_001": {
+    "right": [],
+    "why": "No passage explains the net margin",
+    "tempting_but_not_right": {
+     "p0202 p0203": "explain the operating margin",
+     "p0204 p0205": "explain earnings per share"
+    }
+   },
+   "Q_REV_001": {
+    "right": [
+     "p0201"
+    ],
+    "why": "Overview: 'Net sales change was driven by strength in safety and general industrial ...', whole company, 2025 compared with 2024",
+    "tempting_but_not_right": {
+     "p0200": "definition of organic sales change",
+     "p0235 p0236 p0243 p0244 p0253 p0254": "one segment, product line or region, not the whole company"
+    }
+   },
+   "Q_OPI_001": {
+    "right": [],
+    "why": "The filing explains the operating margin and single lines as a percent of sales, never the amount of operating income",
+    "tempting_but_not_right": {
+     "p0202 p0203": "explain the operating margin, a ratio",
+     "p0209 p0210": "cost of sales and SG&A as a percent of sales",
+     "p0237 p0246 p0255": "one segment, product line or region, not the whole company, and a margin",
+     "p0260": "corporate and other"
+    }
+   },
+   "Q_NET_001": {
+    "right": [],
+    "why": "No passage explains the change in net income",
+    "tempting_but_not_right": {
+     "p0204 p0205": "explain earnings per share, which also moves with the share count",
+     "p0215 p0218 p0219 p0220": "single lines below operating income",
+     "p0222": "definition of the noncontrolling interest"
+    }
+   }
+  }
+ },
+ "MLM": {
+  "figures": {
+   "revenue 2025-12-31": "6150000000",
+   "revenue 2024-12-31": "5662000000",
+   "operating_income 2025-12-31": "1437000000",
+   "operating_income 2024-12-31": "2479000000",
+   "net_income 2025-12-31": "1137000000",
+   "net_income 2024-12-31": "1995000000",
+   "operating_cash_flow 2025-12-31": "1785000000",
+   "operating_cash_flow 2024-12-31": "1459000000",
+   "accounts_receivable 2025-12-31": "723000000",
+   "accounts_receivable 2024-12-31": "678000000",
+   "inventory 2025-12-31": "1078000000",
+   "inventory 2024-12-31": "1018000000",
+   "current_assets 2025-12-31": "3193000000",
+   "current_assets 2024-12-31": "2449000000",
+   "current_liabilities 2025-12-31": "895000000",
+   "current_liabilities 2024-12-31": "1002000000",
+   "current_long_term_debt 2025-12-31": "30000000",
+   "current_long_term_debt 2024-12-31": "125000000",
+   "noncurrent_long_term_debt 2025-12-31": "5293000000",
+   "noncurrent_long_term_debt 2024-12-31": "5288000000",
+   "interest_expense 2025-12-31": "230000000",
+   "interest_expense 2024-12-31": "169000000"
+  },
+  "questions": {
+   "Q_OPM_001": {
+    "right": [],
+    "why": "No passage explains the operating margin",
+    "tempting_but_not_right": {
+     "p0473": "amounts, not the margin",
+     "p0471": "SG&A as a percent of revenues, no reason"
+    }
+   },
+   "Q_NPM_001": {
+    "right": [],
+    "why": "No passage explains the net margin",
+    "tempting_but_not_right": {
+     "p0480": "an amount, and continuing operations only",
+     "p0473": "earnings from operations"
+    }
+   },
+   "Q_REV_001": {
+    "right": [],
+    "why": "The Revenues section only has a table; every reason given is for one product line or segment",
+    "tempting_but_not_right": {
+     "p0466 p0468 p0469": "one segment, product line or region, not the whole company",
+     "p0462 p0463": "gross profit of one segment"
+    }
+   },
+   "Q_OPI_001": {
+    "right": [],
+    "why": "Only one sentence comes near, see open_before_the_run",
+    "tempting_but_not_right": {
+     "p0472": "other operating income, net, a different line",
+     "p0462 p0463": "gross profit of one segment"
+    },
+    "open_before_the_run": {
+     "p0473": "'Consolidated earnings from operations were $1.4 billion, $2.5 billion ... The 2024 amount included a $1.3 billion pretax gain on the Divestiture.' Right measure, right company, right years; it names what was in the earlier amount but does not say that this caused the change. Not counted as right and not as wrong; the developer decides"
+    }
+   },
+   "Q_NET_001": {
+    "right": [],
+    "why": "No passage explains net earnings attributable to Martin Marietta including discontinued operations (1,137 and 1,995)",
+    "tempting_but_not_right": {
+     "p0480": "net earnings from continuing operations (990 and 1,815), a different accounting basis",
+     "p0478": "discontinued operations only, no reason",
+     "p0477": "the effective tax rate"
+    }
+   },
+   "Q_INT_001": {
+    "right": [
+     "p0474"
+    ],
+    "why": "'The 2025 increase in expense reflects interest on the $1.5 billion of publicly traded bonds issued in November 2024.'",
+    "tempting_but_not_right": {
+     "p0475": "interest income"
+    }
+   }
+  }
+ },
+ "SLB": {
+  "figures": {
+   "revenue 2025-12-31": "35708000000",
+   "revenue 2024-12-31": "36289000000",
+   "net_income 2025-12-31": "3374000000",
+   "net_income 2024-12-31": "4461000000",
+   "operating_cash_flow 2025-12-31": "6489000000",
+   "operating_cash_flow 2024-12-31": "6602000000",
+   "inventory 2025-12-31": "5032000000",
+   "inventory 2024-12-31": "4375000000",
+   "current_assets 2025-12-31": "19513000000",
+   "current_assets 2024-12-31": "18570000000",
+   "current_liabilities 2025-12-31": "14721000000",
+   "current_liabilities 2024-12-31": "12811000000",
+   "noncurrent_long_term_debt 2025-12-31": "9742000000",
+   "noncurrent_long_term_debt 2024-12-31": "11023000000"
+  },
+  "questions": {
+   "Q_NPM_001": {
+    "right": [],
+    "why": "No passage explains the net margin",
+    "tempting_but_not_right": {
+     "p0238 p0240 p0242 p0244": "pretax operating margin of one division",
+     "p0270 p0271": "a list of charges, no reason for a margin"
+    }
+   },
+   "Q_INV_001": {
+    "right": [],
+    "why": "The discussion never mentions the change in inventory",
+    "tempting_but_not_right": {
+     "p0382": "accounting policy",
+     "p0389": "fair value of acquired inventory, not a reason for the change in the balance"
+    }
+   },
+   "Q_REV_001": {
+    "right": [
+     "p0205",
+     "p0235"
+    ],
+    "why": "Whole company, 2025 compared with 2024: growth in Digital and Data Center Solutions more than offset by lower activity in Saudi Arabia, Mexico and offshore Sub-Saharan Africa, without the acquired ChampionX",
+    "tempting_but_not_right": {
+     "p0206 p0236": "international and North America revenue separately",
+     "p0207 p0237 p0239 p0241 p0243 p0245": "one segment, product line or region, not the whole company",
+     "p0219 p0220": "fourth quarter compared with the third quarter",
+     "p0251 p0252": "2024 compared with 2023"
+    },
+    "open_before_the_run": {
+     "p0204": "'Amidst lower upstream spending, global revenue of $35.7 billion declined 2% year on year'. Right measure and years; the reason is only a circumstance. Not counted as right and not as wrong; the developer decides"
+    }
+   }
+  }
+ }
+}
