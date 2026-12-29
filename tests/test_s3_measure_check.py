@@ -56,6 +56,33 @@ def test_names(wanted, qid, label):
     assert code is None or code in app.__dict__["generate_report"].__globals__["SCOPE_REVIEW_REASONS"]      # every refusal has a text in the report
 
 
+# BC-94: the second model repeated a word of the requirement ("as reported in the income statement") and was refused for it.
+def own_wording():
+    for qid, measure in M.ASKED.items():
+        text = M.IN_WORDS[measure]
+        short, _, extra = text.partition(" (")
+        yield from ((qid, x) for x in dict.fromkeys([short, text, f"{short} {extra.split(',')[0]}"]))
+
+
+@pytest.mark.parametrize("qid, label", own_wording())
+def test_the_comparison_reads_the_words_of_the_requirement(qid, label):
+    assert M.compare(qid, label, "Example", parent_confirmed=True) == M.compare(qid, label.replace(" ", "_"), "Example", parent_confirmed=True) == (M.MATCH, None, None)
+
+
+@pytest.mark.parametrize("wanted, qid, labels", [
+    (True, "Q_INT_001", "income_statement_interest_expense|interest_expense_income_statement|consolidated_income_statement_interest_expense"),
+    (True, "Q_INV_001", "total_inventory_balance|ending_inventory_balance"), (True, "Q_AR_001", "accounts_receivable_balance"),
+    (True, "Q_OPI_001", "consolidated_operating_income_amount"), (True, "Q_OPM_001", "operating_margin_ratio"), (True, "Q_NPM_001", "net_margin_ratio"),
+    (False, "Q_INT_001", "income_statement_interest_expense_net|income_statement_net_interest_expense|income_statement_interest_income|north_america_segment_income_statement_interest_expense|income_statement"),
+    (False, "Q_INV_001", "inventory_allowance_balance|balance|consumer_inventory_balance|receivables_balance"), (False, "Q_AR_001", "allowance_for_receivables_balance|inventory_balance"),
+    (False, "Q_OPI_001", "adjusted_operating_income_amount|operating_income_ratio|operating_margin_ratio|segment_operating_income_amount"),
+    (False, "Q_OPM_001", "operating_margin_amount|operating_income_ratio|gross_margin_ratio|segment_operating_margin_ratio"), (False, "Q_NPM_001", "net_income_ratio|operating_margin_ratio"),
+    (False, "Q_REV_001", "revenue_balance|deferred_revenue_balance|revenue_ratio")])
+def test_these_words_change_nothing_else(wanted, qid, labels):
+    for label in labels.split("|"):
+        assert (M.compare(qid, label, "Example Corporation", SCOPE["parts"])[0] == M.MATCH) is wanted, label
+
+
 def test_net_income_needs_the_filing_to_show_the_basis():
     name = "net_income_attributable_to_example"
     assert M.compare("Q_NET_001", name, "Example")[2] == "unconfirmed_accounting_basis"          # the model's word alone is not enough
@@ -106,6 +133,15 @@ def test_a_passage_with_unconfirmed_scope_is_decided_by_the_named_measure(on):
     assert calls == [app.MINI, app.SOL] and rec["second_review"]["passages"] == ["p0"]
     assert (row["role"], row["reason"]) == ("partial", "confirmed_by_measure") and row["named_measure_check"]["rule_before"] == "unconfirmed_financial_scope"
     assert ctx.causes["p0"]["spans"][0]["financial_scope_check"] == "confirmed_by_measure"
+
+
+def test_a_reason_for_interest_expense_named_after_the_income_statement_is_used(on):
+    build, _, _ = on
+    text = "Interest expense was $230 million in 2025 and $169 million in 2024. The 2025 increase in expense reflects interest on the bonds issued in November 2024."
+    said = lambda name: build("Q_INT_001", "Identify management explanation of the interest expense change.", [doc("p0", text, ["PART II", "FINANCIAL OVERVIEW", "Interest Expense"])],  # noqa: E731
+                              mini((1, text, "direct")), sol_output(1, text, basis=name))[0]["scope_authorization"][0]
+    good, net = said("income_statement_interest_expense"), said("income_statement_interest_expense_net")
+    assert good["role"] and good["reason"] == "confirmed_by_measure" and not net["role"] and net["reason"] == "financial_metric_mismatch"
 
 
 @pytest.mark.parametrize("change", [{"support": "none"}, {"support": None}, {"basis": "unknown"}, {"basis": ""}, {"basis": "consumer_net_sales"}, {"basis": "consolidated_operating_income"}, {"quote": "Net revenues increased for a made up reason."}])

@@ -100,7 +100,8 @@ def _evidence_trace(run: RunView, trace: dt.QuestionTrace) -> None:
             )
         html_block(
             '<div class="s3-scroll"><table class="s3-table s3-evtable"><thead><tr><th>#</th>'
-            f"<th>Passage</th><th>{trace.first}</th><th>SOL</th><th>Authorization</th><th>Final R2</th>"
+            f"<th>Passage</th><th>{trace.first}</th><th>SOL</th><th>Authorization</th>"
+            "<th>Final R2</th>"
             f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
         )
         labels = {e.index: f"#{e.index} · {e.id}" for e in items}

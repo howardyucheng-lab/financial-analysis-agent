@@ -56,6 +56,16 @@ IN_WORDS = {
     "inventory": "the total inventory balance",
     "receivables": "the accounts receivable balance",
 }
+# BC-94: words of IN_WORDS that only say where the figure is printed or what kind of figure it is. The second model may repeat them in its label.
+# Whoever changes IN_WORDS must keep this in step (tests/test_s3_measure_check.py reads the whole wording back through compare()).
+EXPLAINS = {m: re.compile(p) for m, p in {
+    "operating income": r"\b(the )?amount( not the margin)?\b",
+    "operating margin": r"\b(the )?ratio( not the amount)?\b",
+    "net margin": r"\b(the )?ratio( not the amount)?\b",
+    "interest expense": r"\b(as reported )?(in the )?income statement\b( not net of interest income\b)?",
+    "inventory": r"\bbalance\b",
+    "receivables": r"\bbalance\b",
+}.items()}
 # Added to the requirement the second model gets; the first model and the reports keep today's text (paid check of 2026-12-28).
 REQUIREMENT = ("Partial means that the filing states a reason for part of the change in {0} itself. If a passage reports {0} but gives its reasons for another "
                "measure, for example for a ratio when the question asks about an amount, or the reverse, the support is none, not partial. In basis, name the "
@@ -103,6 +113,8 @@ def compare(qid, label, company="", parts=(), parent_confirmed=False, no_minorit
     For net income only: `parent_confirmed`: the quoted text itself names the parent's net income; `no_minority`: the income statement shows
     that both measures are equal. The model saying "attributable to parent" is not enough: only the text or the statement can show it."""
     asked, text, basis = ASKED[qid], words(label), None
+    if asked in EXPLAINS:
+        text = EXPLAINS[asked].sub(" ", text)
     if asked == "interest expense":
         text = CAPITALIZED.sub(" ", text)
     for kind, pattern in (("minority", MINORITY), ("including minority", INCLUSIVE), ("parent", PARENT)):
