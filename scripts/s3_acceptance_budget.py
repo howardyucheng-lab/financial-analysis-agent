@@ -10,9 +10,10 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-# Integer nanodollars. Conservative Sol input includes possible cache writes.
+# Integer nanodollars per token: input, output, cached input, cache write. Conservative Sol and Luna input includes possible cache writes.
 RATES={"gpt-5.4-mini-2026-03-17":(750,4500,75,750),
        "gpt-6.2-sol":(5000,10000,100,5000),
+       "gpt-6-luna":(125,500,10,125),
        "text-embedding-3-small":(20,0,20,20)}
 LIMIT=1_000_000_000
 

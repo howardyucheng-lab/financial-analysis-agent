@@ -388,6 +388,7 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 - **影響**：漏授權 1 次，VZ Q_REV_001 人工核准為 ✗。
 - **V1.2 補充（2026-12-28）**：開啟第二次審查後，這段仍被拒絕，因為第二次審查只看規則已接受的段落。同類問題不只這一件：保存的回答中，有 10 段正確證據（含這一段，Claude 判讀，待確認；原本寫 12 段，其中 2 段用現在的章節標題已會被接受）因範圍無法確認而被拒絕。修改方案待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
 - **付費測試（2026-12-28）**：讓第二個模型判斷範圍後，這一段 2 次都被接受，10 段中補回 9 段。但整個測試只通過 4 / 6 項條件，所以還沒有實作。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：範圍無法確認的段落改由第二個模型寫出「原因解釋的是哪個指標」，程式再比對。用保存的答案重播，這一段 2 次都被採用。還沒有完整的付費執行。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
 
 ### BC-61｜VZ 淨利題混用歸母淨利與含非控制權益的合併淨利【Held-out 發現｜錯誤授權｜已修正｜凍結於 1c7a5f6b…，E2E 已驗證，評分待核准】
 
@@ -584,6 +585,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：授權規則行為已確認。
 - **V1.2 補充（2026-12-28）**：BC-69 修正後，開啟備援就會選到 SHW 的營收題，所以這個錯誤現在真的有機會發生。用保存的財報確認：「Performance Coatings Group 的營收大致持平」（p0262）仍會被當成全公司的說明。處理方式和 BC-60 寫在同一份方案，待審查。[方案](../../../../S3-simplified-mvp/experiments/v1.2-scope-review/PLAN.zh-TW.md)
 - **付費測試（2026-12-28）**：加入反向檢查後，p0260 和 p0262 共 4 次都被拒絕。代價是 Starbucks 只談直營店營收的 p0280 也會被拒絕。還沒有實作。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：模型寫出的指標是某個部門的營收時，不再採用。用保存的答案重播，p0260 和 p0262 都被拒絕，正確的 p0259 保留。如果模型把部門寫成全公司，程式只能擋下一部分。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
 - **相關案例**：BC-56、BC-48、BC-59、BC-69。
 
 ## V1.2 檢索實驗發現（2026-12-14）
@@ -729,6 +731,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **補充（2026-12-28）**：測試範圍判斷時，p0273 在 2 次回答中有 1 次變成「不支持」（以前保存的 7 次不同回答都接受：6 次部分、1 次完整）。CF 營業利益的三段說明也是一次接受、一次不接受。次數太少，還不能排除是測試新增的欄位造成。[結果](../../../../S3-simplified-mvp/experiments/v1.2-scope-review-validation/RESULTS.zh-TW.md)
 - **和 BC-88 不一致（2026-12-28）**：淨利率題已規定「只說明相關指標不夠」，營業利益題沒有，所以同一類證據得到相反的處理。模型其實已回答這段在說哪個指標，但程式沒有比對。專案開發者已確認 p0273 是相關證據，不是部分支持。[政策](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md)、[重新評估](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/REASSESSMENT.zh-TW.md)
 - **小實驗（2026-12-28）**：在要求文字中定義「部分支持」，並請模型填寫「原因解釋的是哪個指標」。p0273 從 4 次都被採用變成 4 次都不採用，正確的說明沒有被誤拒。只有 3 家看過的公司，正式 Prompt 還沒有修改。[結果](../../../../S3-simplified-mvp/experiments/v1.2-prompt-clarity-test/RESULTS.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：這段要求文字和名稱比對都已加入引擎，只給第二個模型。RTX p0311 和 Starbucks p0273 寫成別的指標時都會被拒絕。還沒有完整的付費執行。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
 
 ### BC-85｜「See block 4」指向空白的第 4 區【V1.2 第 3 層｜呈現缺陷｜已修正】
 
@@ -816,7 +819,8 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **建議修正**：由題目固定目標指標，再把模型寫的短名稱分成相同、不同、看不懂；看不懂的不授權。離線重放中，錯誤授權從 4 段降為 2 段，沒有流失現在正確的授權。
 - **專案開發者決定（2026-12-28）**：Devon p0287、p0289 和 RTX p0311 都是 C，不能作為直接說明。RTX 財報附註也證明兩個數字不同：利息費用 1,970→1,835，淨額 1,862→1,749 百萬美元。
 - **下一步**：驗證方案已寫好，等待標記和核准。[計畫](../../../../S3-simplified-mvp/experiments/v1.2-basis-validation/PLAN.zh-TW.md)
-- **確認程度**：已用保存的回答確認。尚未修改引擎，也還沒有用新題目驗證。[重新評估](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/REASSESSMENT.zh-TW.md)
+- **已在本機實作（2026-12-29，預設關閉）**：題目的指標由程式固定，看不懂的名稱一律拒絕。46 份保存的答案中，錯誤授權 4 段降為 2 段，沒有流失正確的授權。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
+- **確認程度**：已用保存的回答確認，還沒有用新題目驗證。[重新評估](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/REASSESSMENT.zh-TW.md)
 - **相關**：BC-61（會計口徑）、BC-84、BC-88。
 
 ### BC-91｜Devon 損益表讀不到，淨利的口徑檢查因此失去作用【V1.2 會計口徑｜Open】
@@ -845,7 +849,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：原因已用離線測試確認，尚未修正。
 - **相關**：[BC-70](#bc-70comprehensive-earnings-標題且不列營業利益損益表未定位dvnv11-diagnosticopen未實作)（同一張表，影響的是營收和淨利數字）、BC-61（口徑檢查）、BC-90。
 
-### BC-92｜利息費用的定義在程式、題目和標籤之間不一致【V1.2 會計口徑｜Open】
+### BC-92｜利息費用的定義在程式、題目和標籤之間不一致【V1.2 會計口徑｜定義已決定，名稱比對和標籤已更正；列名字序 Open】
 
 - **現象**：同樣是「利息費用」，三個地方的定義不同。
 
@@ -861,6 +865,8 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **原因**：損益表的利息費用通常已經扣除資本化利息。撰寫標記文件和名稱比對時，把它和「扣除利息收入」混在一起。這不是第二個模型的錯誤。
 - **影響**：目前只影響還沒執行的驗證，線上版本的答案沒有因此出錯。West 和 Royal Caribbean 在線上更早就停下：它們的 SEC 標籤還沒有對照（BC-64），取不到利息數字。之後修正 BC-64 時，Royal Caribbean 的字序問題才會顯示出來。
 - **處理**：先由專案開發者決定定義。同意沿用 BC-46 的話，標籤和名稱比對會在凍結前一起更正；正式程式的字序問題另外處理。
-- **確認程度**：三家公司的列名、數字和程式的判斷都已離線確認，尚未修正。
+- **專案開發者決定（2026-12-29）**：沿用 BC-46，損益表的利息費用包含已扣除資本化利息的數字。第 58、61 段改為 A，名稱比對也已更正。[結果](../../../../S3-simplified-mvp/experiments/v1.2-measure-check/RESULTS.zh-TW.md)
+- **還沒解決**：正式程式的列名檢查仍不接受「net of interest capitalized」的字序。另外，模型如果把 West 的說明寫成「interest expense, net」，名稱比對仍會拒絕，因為單看名稱分不出扣除的是資本化利息還是利息收入。
+- **確認程度**：三家公司的列名、數字和程式的判斷都已離線確認。
 - **資料**：[標籤核對結果](../../../../S3-simplified-mvp/experiments/v1.2-basis-validation/LABEL-REVIEW.zh-TW.md)
 - **相關**：BC-46（淨利息被當成利息費用）、BC-64（利息費用的 SEC 標籤）、BC-90。

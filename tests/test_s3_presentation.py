@@ -337,7 +337,7 @@ def test_the_decision_is_made_by_the_engine_without_a_model_call(tmp_path, monke
 def test_every_rule_file_is_part_of_the_version_check():
     """The app does not show a four-category file made with other rules; the list must hold every module that decides."""
     used = [engine.question_authorization, engine.question_mini, engine.question_sol, engine.authorization_role, engine.investigation_scope, engine.metric_check, engine.metric_governance,
-            engine.basis_check, engine.income_statement_basis, engine.router.objective, engine.structured.find_statements, engine.expand_context, R.recheck, P.strength]
+            engine.basis_check, engine.income_statement_basis, engine.measure_check.decide, engine.router.objective, engine.structured.find_statements, engine.expand_context, R.recheck, P.strength]
     files = {Path(sys.modules[f.__module__].__file__).resolve().relative_to(ROOT / "scripts").as_posix() for f in used}
     assert files == set(R.RULE_FILES) == set(R.rule_files())
 

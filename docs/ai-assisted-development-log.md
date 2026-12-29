@@ -2879,3 +2879,41 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Second post: why repeating the failed test after a fix is not a new test; 58 of 58 figures in the latest development version; two open failures in opposite directions (Verizon, Sherwin-Williams).
 - Image 4: 58 of 58 with the note that the fixes were made with the same reports, 0 of 4 in the first test on new companies, and three open problems (too strict, too loose, missed). Images 1 to 3 and the video contain none of the old figures and are unchanged.
 - Files are in `var/linkedin-kit/` (not in Git); the previous post texts and image are kept in its `work/` folder. Nothing was published.
+
+### AI-433: The 76 labels of the name comparison validation are confirmed (2026-12-29)
+
+- The Project Developer confirmed the 66 suggested labels and the proposals for passages 67 to 76, and decided that interest expense includes the figure after capitalized interest (BC-46, BC-92): passages 58 and 61 change from C to A. Result: A 23, B 7, C 40, D 6; 30 to authorize, 46 to refuse.
+- `v1.2-basis-validation/labels.json` keeps every earlier label with its date. The labels began as an AI-assisted reading, so this is a confirmation, not an independent manual labelling. The labelling documents and all frozen labels of earlier experiments are unchanged.
+- The 116-call validation was not run. The Project Developer chose a test on three new companies instead.
+
+### AI-434: Comparison of measure names in the engine, off by default (2026-12-29)
+
+- Approved by the Project Developer: change the authorization rules and the requirement text of the second model locally, behind a switch, offline tests first.
+- New `scripts/s3_components/measure_check.py`, used by `run_s3_mvp.py`, `s3_authorization_recheck.py` and `s3_presentation.py`. Switch `S3_MEASURE_CHECK=on`, only together with `S3_SECOND_REVIEW=on`. The measure of the question is fixed by the program. The measure that the second model names in the existing field `basis` must match it; a name that cannot be read is refused. A passage refused only as `unconfirmed_financial_scope` now goes to the second model and can be accepted (`confirmed_by_measure`). Three sentences are added to the requirement of the second model only. Unchanged: the input of the first model, system prompts, answer schemas, parser, retrieval.
+- Expected: Verizon p0224 accepted, Sherwin-Williams p0260 and p0262 refused, no right passage lost. Actual, 46 saved answers: right passages accepted in both answers 6 to 13 of 13, wrong passages accepted at least once 4 to 2 of 37, none lost; the same as the experiment outside the engine. 76 confirmed labels with invented answers: 27 of 30 right passages accepted, 0 accepted in six kinds of conflict. If the model gave all 46 wrong passages the asked name, the rules would stop only 16, so the result depends mainly on the second model.
+- 30 saved complete runs (82 questions, one cannot be decided): the changes are the expected ones, but Starbucks p0273 is still accepted for operating income in 5 of 7 old runs, because the second model itself had named it operating income. Those answers were given to the old requirement text; the clearer text gave 0 of 4 in the paid test.
+- Different from the experiment: interest expense net of capitalized interest is accepted; the last heading must not contain a local scope word (0 of 43 right passages affected, 19 of 83 wrong ones); the approved case of mixed net income wording (B1) stays possible; the wording for interest expense no longer says "gross". This wording was not part of the paid test.
+- Switch off: 889 of 889 tests pass (106 of them in the new file `tests/test_s3_measure_check.py`), the 10 demo reports have the same content and only new rule file hashes. Switches on: one complete offline run with saved Starbucks answers finished.
+- Own mistakes: the first replay program had the same file name as an older one and stood still because of that and of a process pool that hung; the test program for old answers lacked a default value for the new filing data (4 failing tests, fixed); running a whole group of slow tests in one process exceeded the time limit, so the slow files now run separately.
+- Frozen: runtime 78469ae0 (was 03490359), app 766a78c257a3. Status: local, not committed; no paid call, no download, no deployment.
+
+### AI-435: Plan and program for a test on three new companies before going online (2026-12-29)
+
+- Decided by the Project Developer: test three companies, then put this version online; budget USD 0.50 in total.
+- `docs/S3-simplified-mvp/experiments/v1.2-three-company-test/` holds the plan and the program. The commit that first contains the plan fixes the order of the companies; answers are written before the run; one ledger and one cap cover all three runs. Conditions fixed before the run: all three finish, 0 wrong figures, 0 wrong explanations, 0 numbers or quotes without a source, cost within the cap. Missed right explanations are listed but do not stop the release.
+- Checked offline: the scoring finds the two known wrong Starbucks passages (p0273, p0280) and an invented wrong figure in a saved run; the preparation step runs with a saved filing in place of the network; the cap counts all calls in the shared ledger. Not checked: the download of the company list and of new filings.
+- About ten questions can only show that no obvious problem was found.
+- Status: planned; nothing drawn, downloaded or paid.
+
+### AI-436: Luna can replace Mini as the first model, off by default (2026-12-29)
+
+- The Project Developer pointed out that Luna had been chosen already. Checked: on 2026-12-25 the developer agreed to use Luna for later experiments (AI-392), but no switch was built. The three paid Starbucks runs since then and the first draft of the three-company test used Mini, and Claude did not say so. Approved now: Luna for the three-company test and for the version that goes online after it; local change only.
+- `S3_LUNA=on` changes the model of the first assessment and of the answer text in `run_s3_mvp.py`. Prompts, schemas, limits and Sol are unchanged. The saved record keeps the key `mini` for this step and adds `first_model` only when it was Luna.
+- The spending gate refused Luna, because it had no price. Added: USD 0.10 input, 0.50 output, 0.01 cached input, 0.125 cache write per million tokens, checked on the official model page on 2026-12-29; input is charged at the cache-write price, so the gate counts slightly too much rather than too little.
+- Found on the way: the technical report calculated the cost with the price of Mini whatever the model was, and reports and screens always printed "MINI". Both follow the model that was used.
+- Saved Luna answers decided again without a call (`v1.2-measure-check/luna.json`, 3 filings seen before, 14 records with an answer of Sol): per run 2 right passages more (CF p0430, RTX p0305) and 1 wrong passage less (RTX p0311), the same as with Mini.
+- The three-company test now uses all six switches and reports every question that did not use Luna.
+- Checks: 907 of 907 tests pass (18 new in `tests/test_s3_luna_switch.py`), run in 81 parts, four at a time, 238 s. The demo reports have the same content and only new rule file hashes. One complete offline run with saved Starbucks answers and all six switches: 10 of 11 questions finished, every call of the first model went to Luna. The revenue question stopped, because the saved old answer cites p0280, which the new rules refuse; this comes from replaying old answers.
+- Frozen: runtime 0a14500e (replaces 78469ae0, which was never committed), app 157b38333544. Status: local, not committed; no paid call, no filing downloaded, no deployment.
+- Approved by the Project Developer afterwards: commit locally, download, and run the three-company test with at most USD 1.50 in total (before: USD 0.50). The spending gate allows at most USD 1.00 per ledger, so each company gets its own ledger with a cap of USD 0.50. One failed run does not stop the other two.
+- Known limits: OpenAI offers no dated version of Luna; Luna found slightly fewer related passages than Mini before (12.3 against 14.0 of 20); Luna was never run together with the other five switches.

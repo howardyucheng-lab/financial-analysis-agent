@@ -47,11 +47,14 @@ from s3_components import routing_rules as router
 from s3_components import evaluator_schema as span
 from s3_components import semantic_review as semantic
 from s3_components import statement_fallback
+from s3_components import measure_check
 from s3_components.final_rules import RULES as FINAL_RULES
 
 FINAL=EVIDENCE_PROMPT+"\nA financial context entry with a metric ID is a verified Python calculation. Respect Python accounting compatibility restrictions. Preserve all unresolved requirements."+FINAL_RULES
 MINI="gpt-5.4-mini-2026-03-17"
 SOL="gpt-6.2-sol"
+LUNA="gpt-6-luna"  # OpenAI offers no dated version of it, so its answers can change without a change here
+USE_LUNA="S3_LUNA"
 SECOND_REVIEW="S3_SECOND_REVIEW"
 RETRIEVAL_F="S3_RETRIEVAL_F"
 # BC-88: the question bank also accepts evidence about the inputs of net margin, and a revenue passage then became "management explained
@@ -63,6 +66,14 @@ EMBED="text-embedding-3-small"
 def switched_on(name):
     """Every switch is off unless its value is "on"."""
     return os.getenv(name,"").strip().lower()=="on"
+
+def first_model(rec):
+    """The model that assesses the passages first and writes the answer: Mini, or Luna with S3_LUNA=on (AI-391). Same prompts, schemas and
+    limits. The saved records keep the key "mini" for this step; `first_model` is saved only when it was not Mini."""
+    if not switched_on(USE_LUNA):
+        return MINI
+    rec["first_model"]=LUNA
+    return LUNA
 
 
 def dump(path,data):
@@ -478,7 +489,7 @@ def question_mini(ctx):
     inputs=ctx.inputs
     rec=ctx.rec
     descriptions=ctx.descriptions
-    mini=invoke(MINI,"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
+    mini=invoke(first_model(rec),"none",2600,schema(len(candidates)),span.PROMPT,inputs,rec.setdefault("mini",{}))
     rec["mini"]["parsed"]=mini
     m,=[r for r in mini["requirement_evaluations"] if r["requirement_id"]=="R2"]
     status=m["status"]; reason=m["reason"]
@@ -504,6 +515,7 @@ def awaiting_second_review(ctx):
     if not switched_on(SECOND_REVIEW) or flags["T2"] or flags["T3"] or ctx.rec.get("semantic_risk"):
         return []  # off, or Sol reviews this question anyway
     # question_authorization itself, on a copy; nothing is kept. BC-87: a quote whose year only Sol can judge is sent to Sol as well.
+    # With S3_MEASURE_CHECK=on so is a passage refused only because its scope is not confirmed: Sol names the measure (BC-60).
     trial=SimpleNamespace(**{**vars(ctx),"rec":{},"causes":{},"before_second_review":True})
     question_authorization(trial)
     return list(trial.causes)
@@ -524,12 +536,32 @@ def semantic_risk(ctx,links):
     return risks
 
 
-def semantic_gate(role,link,ctx,check):
+def named_measure(role,reason,link,source,ctx):
+    """BC-60/75/84/90, S3_MEASURE_CHECK=on (default off): the measure Sol names for the stated reason must be the one the question asks for.
+    Returns (role, reason, record)."""
+    if getattr(ctx,"before_second_review",False):  # trial run: which passages does Sol have to look at?
+        scope=ctx.company["measure_scope"]
+        waiting=role is None and reason=="unconfirmed_financial_scope" and not measure_check.about_one_part(source,scope)
+        return (link["support"] if waiting else role),reason,None
+    parent=no_minority=False
+    if measure_check.ASKED[ctx.qid]=="net income":
+        statement=ctx.company.get("income_statement_basis") or {"status":"unknown"}
+        no_minority=statement.get("status")=="no_nci"
+        check=basis_check("partial",link["quote"],source.get("section_path",[]),statement)[2]
+        # The quote itself must name the parent's net income. If it also says "net income" without a basis (F1), Sol must name the parent's.
+        parent=bool(check) and "parent" in check["evidence_basis"] and (check["result"]=="aligned" or
+            check["result"]==SEMANTIC_REVIEW and measure_check.names_the_parent(link.get("basis")))
+    return measure_check.decide(ctx.qid,link,source,ctx.target_scope,role,reason,ctx.company["measure_scope"],parent,no_minority)
+
+
+def semantic_gate(role,link,ctx,check,same_measure=None):
     """B1: restore the role held before a semantic-risk check only on Sol's own confirming claim; otherwise reject.
-    Deterministic vetoes run separately and can still remove the role afterwards."""
+    Deterministic vetoes run separately and can still remove the role afterwards.
+    BC-90: with S3_MEASURE_CHECK=on `same_measure` replaces the comparison of two free texts of the model."""
     sol=(ctx.rec.get("sol") or {}).get("parsed")
+    same=link.get("basis")==(sol or {}).get("target_basis") if same_measure is None else same_measure
     confirmed=bool(sol) and "basis" in link and link.get("support") in {"direct","partial"} and \
-        link.get("period_matches") is True and link["basis"]==sol.get("target_basis") and link["basis"]!="unknown"
+        link.get("period_matches") is True and same and link["basis"]!="unknown"
     check["semantic_review"]={"reviewer":"sol" if sol else None,"confirmed":confirmed,
         "sol_support":link.get("support") if sol else None,"sol_basis":link.get("basis") if sol else None,
         "sol_target_basis":sol.get("target_basis") if sol else None}
@@ -543,6 +575,8 @@ def question_sol(ctx):
     m=ctx.m
     rec=ctx.rec
     payload={"requirement":descriptions,"passages":inputs["passages"],"mini":m}
+    if measure_check.switched_on():  # BC-84: ask Sol to name the measure that the stated reason explains
+        payload["requirement"]=measure_check.requirement(ctx.qid,descriptions)
     if switched_on(SECOND_REVIEW):  # BC-87: tell Sol which years are compared, so that period_matches can mean something
         periods={k:ctx.args.fiscal_metadata[k] for k in ("target","prior")}
         if all(p.get("status")=="verified" for p in periods.values()):
@@ -578,11 +612,15 @@ def question_authorization(ctx):
             continue
         role,scope_reason=authorization_role(source,l,target_scope,scope_definitions,
             regional_revenue=qid=="Q_REV_001")
+        named=same_measure=None
+        if measure_check.applies(qid):
+            role,scope_reason,named=named_measure(role,scope_reason,l,source,ctx)
+            same_measure=bool(named) and named["result"]==measure_check.MATCH
         # BC-62: veto only; a governed passage must explain the question's financial metric.
         before=role
         role,metric_reason,metric=metric_check(role,qid,source["id"],l["quote"],governed)
         if metric_reason==SEMANTIC_REVIEW:  # B1/F3
-            role,metric_reason=semantic_gate(before,l,ctx,metric)
+            role,metric_reason=semantic_gate(before,l,ctx,metric,same_measure)
         scope_reason=metric_reason or scope_reason
         basis=None
         if "net_income" in SIX_R1_INPUTS.get(qid,()):
@@ -591,19 +629,20 @@ def question_authorization(ctx):
             role,basis_reason,basis=basis_check(role,l["quote"],source.get("section_path",[]),
                 ctx.company.get("income_statement_basis") or {"status":"unknown"})
             if basis_reason==SEMANTIC_REVIEW:  # B1/F1
-                role,basis_reason=semantic_gate(before,l,ctx,basis)
+                role,basis_reason=semantic_gate(before,l,ctx,basis,same_measure)
             scope_reason=basis_reason or scope_reason
         scope_review.append({"id":source["id"],"role":role,"reason":scope_reason,
             "quote":l["quote"],"section_path":source.get("section_path",[]),"source_url":source["source_url"],
             **({"financial_metric_check":metric} if metric else {}),
-            **({"accounting_basis_check":basis} if basis else {})})
+            **({"accounting_basis_check":basis} if basis else {}),
+            **({"named_measure_check":named} if named else {})})
         if role:
             approved={**l,"support":role,"financial_scope_check":scope_reason}
             causes.setdefault(source["id"],{"source_url":source["source_url"],"spans":[]})["spans"].append(approved)
     rec["scope_authorization"]=scope_review
     if qid=="Q_OCF_001":
         directions={ocf_direction(x["quote"]) for x in scope_review if x["role"]}
-        if {1,-1} <= directions:
+        if {1,-1} <= directions and not (measure_check.applies(qid) and getattr(ctx,"before_second_review",False)):  # Sol decides first
             causes.clear()
             for item in scope_review:
                 if item["role"]:
@@ -736,7 +775,7 @@ def question_final(ctx):
              "evidence_authorization":{"R1":r1_ids,"R2":{"state":status,"spans":causes,
                "scope_rule":"Summarize saved assessment only; never extend a cited span beyond its recorded reason, scope, or limitation."}}}
     rec["final_input"]=payload
-    output=invoke(MINI,"none",2600,EvidenceAnswer,FINAL,payload,rec.setdefault("final",{}))
+    output=invoke(first_model(rec),"none",2600,EvidenceAnswer,FINAL,payload,rec.setdefault("final",{}))
     parsed=EvidenceAnswer.model_validate(output)
     metrics={m["metric_id"]:m["evidence_ids"] for m in numeric["items"]}
     for claim in parsed.claims:
@@ -976,6 +1015,8 @@ def company_index(ctx):
     info=ctx.info
     source_html=(out/f"{args.ticker}.html").read_text(encoding="utf-8-sig")
     company["financial_scope_definitions"]=filing_scope_definitions(source_html)
+    if measure_check.switched_on():
+        company["measure_scope"]=measure_check.filing_scope(source_html)
     dump(out/"structured.json",company)
     docs=paragraphs(source_html,company["filing"])
     bank=json.loads(QUESTION_BANK.read_text(encoding="utf8"))["questions"]

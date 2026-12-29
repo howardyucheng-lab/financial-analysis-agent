@@ -21,8 +21,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FREEZE_DIR = ROOT / "docs/S3-simplified-mvp/experiments/v1.2-bc69-revenue-amount"
-EXPECTED_RUNTIME = "034903597fe9b969e8835a592fb4b6064f96f7cc62e36c231bf68585257845cc"
+FREEZE_DIR = ROOT / "docs/S3-simplified-mvp/experiments/v1.2-measure-check"
+EXPECTED_RUNTIME = "0a14500e4c2a98966c6c9c6d6a81c86c9984578d7e640b8299a99e23b1cff0f0"
 
 
 @dataclass

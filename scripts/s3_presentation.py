@@ -25,6 +25,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from s3_authorization_recheck import accepted as used_as_explanation, recheck, rule_files
+from s3_components import measure_check
 from s3_components.statement_reader import NIC, plain
 from s3_report_composer import compose_run
 from s3_statement_split import REFUSALS, Statements, split
@@ -588,11 +589,21 @@ def accepted_for_inputs(qid, record):
     return qid in ACCEPTS_INPUTS and asked in ([], [None], [ACCEPTS_INPUTS[qid]])
 
 
+def own_claims(run, qid, identity):
+    """The claims that explain the measure the question asks for. BC-90: with S3_MEASURE_CHECK=on the rules have compared the names, so an
+    accepted quote is about that measure; otherwise the two texts of the model must be equal."""
+    found, target = claims(run, qid, identity)
+    if measure_check.applies(qid):
+        accepted_quotes = decided_now(run, qid, identity)[2]
+        return [c for c in found if c["quote"] in accepted_quotes]
+    return [c for c in found if c["basis"] == target]
+
+
 def strength(run, qid, identity):
     """(supported | partial | related | cause_open, the measure explained if it is another one)."""
     role, _, _ = decided_now(run, qid, identity)
-    found, target = claims(run, qid, identity)
-    own = [c for c in found if c["basis"] == target]
+    found, _ = claims(run, qid, identity)
+    own = own_claims(run, qid, identity)
     if not found or not role:
         return "cause_open", None
     if not own:
@@ -604,8 +615,7 @@ def strength(run, qid, identity):
         subject = QUESTIONS.get(other, (0, None))[1]
         if other == qid or not subject or subject == QUESTIONS[qid][1]:
             continue
-        theirs, asked = claims(run, other, identity)
-        full = [letters(c["quote"]) for c in theirs if c["basis"] == asked and c["support"] == "direct"]
+        full = [letters(c["quote"]) for c in own_claims(run, other, identity) if c["support"] == "direct"]
         if decided_now(run, other, identity)[0] == "direct" and any(x in text or text in x for x in full):
             return "related", subject
     return "partial", None
@@ -658,6 +668,8 @@ def passages(run, question, record, subject, similar, on_page):
     review = (record.get("sol") or {}).get("parsed") or {}
     for item in review.get("claims") or []:
         same = item.get("basis") == review.get("target_basis") and item.get("basis") not in (None, "unknown")
+        if measure_check.applies(qid):
+            same = measure_check.compare(qid, item.get("basis") or "", parent_confirmed=True)[0] == measure_check.MATCH
         put(at(item.get("index")), "not_passed" if item.get("support") != "none" else "no_reason" if same else "other_subject", [item.get("quote")], item.get("basis"))
     if record and "scope_authorization" not in record:      # an old run, made before the scope check existed
         for source in (s for e in question["authorized_explanations"] for s in e["sources"]):
@@ -854,7 +866,7 @@ def model_text(question):
     limits = question["limitations_follow_up"]
     out += [["Model statement without an authorized source", str(c.get("claim"))] for c in limits["untraceable_saved_claims"]]
     out += [["Follow-up question from the model", str(x)] for x in limits["open_questions"]]
-    out += [[f"{phase.upper()} review", review["reason"]] for phase, review in question["model_review"].items() if review.get("reason")]
+    out += [[f"{(phase == 'mini' and question.get('model_label')) or phase.upper()} review", review["reason"]] for phase, review in question["model_review"].items() if review.get("reason")]
     return [x for x in out if x[1]]
 
 

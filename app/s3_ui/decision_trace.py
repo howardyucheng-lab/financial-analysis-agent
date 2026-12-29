@@ -62,6 +62,10 @@ PASS_REASONS = {
     ),
     "regional_revenue_only": "Regional revenue passage accepted as partial for a revenue question.",
     "sol_confirmed": "SOL confirmed the passage explains the question's metric and basis.",
+    "confirmed_by_measure": (
+        "SOL named the measure that the reason explains, and it is the question's measure for the "
+        "whole company."
+    ),
 }
 MINI_RELEVANCE = {
     "highly_relevant": "Highly relevant",
@@ -116,6 +120,7 @@ class QuestionTrace:
     stages: list[Stage]
     evidence: list[EvidenceTrace]
     record_found: bool
+    first: str = "MINI"  # LUNA if the run used it as the first model (S3_LUNA=on)
 
 
 def norm_status(status: str | None) -> str:
@@ -216,9 +221,13 @@ def build(folder: Path, trace: dict, question: dict) -> QuestionTrace:
         _authorization(rec, route, nodes, evidence),
         _final(rec, route, nodes),
     ]
-    return QuestionTrace(qid, route, nodes, stages, evidence, True)
+    first = "LUNA" if rec.get("first_model") == LUNA else "MINI"
+    if first == "LUNA":
+        stages[1].title, stages[1].actor = f"{first} Initial Assessment", f"AI · {LUNA}"
+    return QuestionTrace(qid, route, nodes, stages, evidence, True, first)
 
 
+LUNA = "gpt-6-luna"
 STAGE_HEADS = [
     ("retrieval", "RAG Retrieval", "Python · embeddings"),
     ("mini", "MINI Initial Assessment", "AI · gpt-5.4-mini"),
@@ -652,7 +661,7 @@ def _evidence(rec: dict) -> list[EvidenceTrace]:
     return out
 
 
-def evidence_steps(e: EvidenceTrace) -> list[tuple[str, str, str]]:
+def evidence_steps(e: EvidenceTrace, first: str = "MINI") -> list[tuple[str, str, str]]:
     """Per-passage path: (stage, outcome key, recorded text)."""
     steps = [
         (
@@ -676,9 +685,9 @@ def evidence_steps(e: EvidenceTrace) -> list[tuple[str, str, str]]:
         key = {"direct": "supported", "partial": "partial"}.get(
             (e.mini_link or {}).get("role"), "not_applicable"
         )
-        steps.append(("MINI Initial Assessment", key, text))
+        steps.append((f"{first} Initial Assessment", key, text))
     else:
-        steps.append(("MINI Initial Assessment", "not_applicable", "Not assessed"))
+        steps.append((f"{first} Initial Assessment", "not_applicable", "Not assessed"))
     if e.sol:
         key = {"direct": "supported", "partial": "partial", "none": "unsupported"}.get(
             e.sol.get("support"), "unavailable"
@@ -697,7 +706,7 @@ def evidence_steps(e: EvidenceTrace) -> list[tuple[str, str, str]]:
         role = e.authorization.get("role")
         key = {"direct": "supported", "partial": "partial"}.get(role, "rejected")
         checks = []
-        for name in ("financial_metric_check", "accounting_basis_check"):
+        for name in ("named_measure_check", "financial_metric_check", "accounting_basis_check"):
             c = e.authorization.get(name)
             if c:
                 checks.append(f"{name.replace('_', ' ')}: {c.get('result') or NOT_RECORDED}")

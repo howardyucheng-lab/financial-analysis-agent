@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 # The files that decide what may be shown as an explanation. A four-category file made with other versions of them is not used.
-RULE_FILES = ("run_s3_mvp.py", "s3_accounting_basis.py", "s3_authorization_recheck.py", "s3_components/routing_rules.py", "s3_components/verified_rows.py",
+RULE_FILES = ("run_s3_mvp.py", "s3_accounting_basis.py", "s3_authorization_recheck.py", "s3_components/measure_check.py", "s3_components/routing_rules.py", "s3_components/verified_rows.py",
               "s3_context_expansion.py", "s3_metric_alignment.py", "s3_presentation.py", "s3_scope.py")
 NET_INCOME = {"Q_NET_001", "Q_NPM_001"}
 
@@ -48,6 +48,8 @@ def recheck(folder, report, records):
 
 
 class _Filing:
+    measure_scope = None  # read only with S3_MEASURE_CHECK=on
+
     def __init__(self, folder, report):
         import run_s3_mvp as engine
         from s3_scope import filing_scope_definitions
@@ -58,6 +60,8 @@ class _Filing:
         self.docs = engine.paragraphs(html, self._read("structured.json").get("filing") or report["filing"])
         self.by_id = {d["id"]: d for d in self.docs}
         self.definitions = filing_scope_definitions(html)
+        if engine.measure_check.switched_on():
+            self.measure_scope = engine.measure_check.filing_scope(html)
         self._basis = None
 
     def _read(self, name):
@@ -91,7 +95,7 @@ class _Filing:
         saved = {name: (record.get(name) or {}).get("parsed") for name in ("mini", "sol")}
         ctx = SimpleNamespace(
             qid=qid, candidates=candidates, docs=self.docs, rec={}, causes={}, links=[], status="unresolved", reason="", descriptions="", inputs={"passages": []},
-            company={"income_statement_basis": self.basis() if qid in NET_INCOME else None}, scope_definitions=self.definitions,
+            company={"income_statement_basis": self.basis() if qid in NET_INCOME else None, "measure_scope": self.measure_scope}, scope_definitions=self.definitions,
             target_scope=investigation_scope({"question": question["question"]}, self.definitions),
             args=SimpleNamespace(fiscal_metadata=record.get("fiscal_metadata") or self._read("fiscal-metadata.json")))
         original = engine.invoke
