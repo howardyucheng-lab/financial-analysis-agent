@@ -311,11 +311,11 @@ def header(ctx: Context) -> None:
     )
     run_ids = [e["run_id"] for e in catalog if show_archived or e["run_id"] not in archived]
     bar = st.container(key="s3_topbar")
-    c1, c2, c3 = bar.columns([1.45, 4.3, 2.25], vertical_alignment="center", gap="small")
+    c1, c2, c3 = bar.columns([1.7, 4.05, 2.25], vertical_alignment="center", gap="small")
     with c1:
         html_block(
             '<div class="s3-brand"><span class="s3-brand-name">FINAI</span>'
-            '<span class="s3-brand-sub">Due Diligence Workbench</span></div>'
+            '<span class="s3-brand-sub">AI-Assisted Financial Screening</span></div>'
         )
     with c2:
         if ctx.mode == DEMO and run_ids:
