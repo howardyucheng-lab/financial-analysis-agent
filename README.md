@@ -15,9 +15,9 @@ By combining rule-based financial analysis, retrieval-augmented generation (RAG)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.45-FF4B4B)
 ![Azure Container Apps](https://img.shields.io/badge/Azure-Container%20Apps-0078D4)
 
-**[Live Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [Architecture](docs/architecture.md) · [Evaluation](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) · [Documentation](docs/README.md) · [繁體中文](docs/zh-TW/README.zh-TW.md)
+**[Live Demo: Starbucks, V1.2](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=live&live=live-SBUX-20261229T123005Z-3efa65&q=Q_OPM_001)** · [Start page](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/) · [Architecture](docs/architecture.md) · [Evaluation](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) · [Documentation](docs/README.md) · [繁體中文](docs/zh-TW/README.zh-TW.md)
 
-> **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs release V1.0.3 (FINAI branding).
+> **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs V1.2 since 2026-12-29. The saved analyses on its start page were made with earlier versions.
 
 <p align="center">
   <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation view: verified figures, authorised evidence and recorded gaps for Mondelez operating income" width="760">
@@ -42,7 +42,7 @@ By combining rule-based financial analysis, retrieval-augmented generation (RAG)
 | Financial values (historical, 5 companies) | 54/54 retrieved values correct; 54/58 expected values retrieved |
 | Narrative answers, development companies | 5/5 questions answered (3 fully), 0 wrong authorisations |
 | Narrative answers, **held-out** companies | **0/4 answered validly, 1 wrong authorisation** |
-| Current deployed engine | Not re-scored on this benchmark |
+| Current deployed engine (V1.2) | Not re-scored on this benchmark. [Two small tests on new companies](#v12-what-was-tested-and-on-which-data): one failed, one passed with 2 of 4 explanations missed |
 | Software tests (not a measure of AI accuracy) | 533 offline tests passed |
 | Business impact | Not yet measured |
 
@@ -137,7 +137,7 @@ The app scales to zero when idle, so the first visit can take up to about a minu
 <details>
 <summary>Which saved analyses are listed, and other demo details</summary>
 
-- The live demo (V1.0.3) lists SBUX (shown first), MSFT, NVDA, MDLZ and the original held-out results (SHW, VZ) by default. The SBUX result was run on `382dd147` on 2026-12-14 and put first after seeing its output; SBUX is a development company, so it is not evidence of generalisation. The other four saved results (UNP, ORCL and the SHW and VZ re-runs) appear when **Archived** is ticked.
+- The live demo lists SBUX (shown first), MSFT, NVDA, MDLZ and the original held-out results (SHW, VZ) by default. The SBUX result was run on `382dd147` on 2026-12-14 and put first after seeing its output; SBUX is a development company, so it is not evidence of generalisation. The other four saved results (UNP, ORCL and the SHW and VZ re-runs) appear when **Archived** is ticked.
 - Past Live runs are viewable by everyone, without operator names.
 
 </details>
@@ -217,7 +217,7 @@ The thresholds are fixed MVP screening rules, not industry benchmarks. Formulas,
 | **LangGraph orchestration** | Company and question work run as separate graphs with explicit state, so conditional paths are recorded | Auditability of the process |
 | **Retrieval-augmented generation** | The model judges passages from this filing, not general knowledge | Grounding in the primary source |
 | **Requirement-level assessment** | "The number is right" (R1) is judged separately from "management gave the reason" (R2) | A verified figure must not imply a known cause |
-| **Conditional second-model review** | A stronger model is used only when rules flag an uncertain or conflicting basis | Cost against reliability on risky cases |
+| **Conditional second-model review** | A stronger model is used only when rules flag an uncertain or conflicting basis. V1.2 online also requires it before any explanation is used | Cost against reliability on risky cases |
 | **Accounting-scope validation** | Rules can withdraw evidence that refers to another scope, basis or metric | Segment or adjusted figures presented as consolidated |
 | **Evidence authorisation** | Python checks run before any passage can support a claim | Unsupported or mis-cited findings |
 | **Constrained generation** | The model writes only from authorised evidence and its citation IDs are checked | Unsupported narrative |
@@ -254,8 +254,8 @@ Blue is deterministic Python, orange calls a model, green is human. Questions th
 
 | Term | Meaning |
 | --- | --- |
-| **MINI** | `gpt-5.4-mini`: the first assessment of each passage against each requirement |
-| **SOL** | `gpt-6.2-sol`: the second review, run only when routing flags a risk |
+| **MINI** | The first assessment of each passage against each requirement: `gpt-6-luna` online since V1.2, `gpt-5.4-mini` in earlier versions and as the default when the V1.2 switch is off |
+| **SOL** | `gpt-6.2-sol`: the second review. In V1.2 online, no passage is used as an explanation before this model has reviewed it; in earlier versions it ran only when routing flagged a risk |
 | **R1 / R2 / R3** | Requirements of a question: R1 verify the figures; R2 find management's explanation; R3 (debt) reconcile the change |
 | **Evidence authorisation** | Python checks that decide which passages may support a written claim. They can restrict evidence, not add it |
 
@@ -309,7 +309,7 @@ flowchart TB
     class RET,MINI,SOL,FIN ai
 ```
 
-- `sol` runs when a proposed source's accounting basis conflicts with, or is unknown for, the question's metric, or a semantic risk is detected.
+- `sol` runs when a proposed source's accounting basis conflicts with, or is unknown for, the question's metric, or a semantic risk is detected. In V1.2 online it also runs whenever the rules would otherwise accept a passage on the first model's judgement alone, and it names the measure that the passage explains; Python compares that with the measure in the question.
 - Retrieval takes the top 15 passages. If one ends with a causal lead-in such as "due to the following:", up to three passages after it are added.
 - `registry` stands for `r2_registry`, `r3` and `registry_finalize`. The cash-flow reconciliation path and the evaluation-error path are not drawn.
 
@@ -332,7 +332,7 @@ flowchart TB
         OUT[Question results<br/>+ report]
     end
 
-    OAI{{OpenAI API<br/>embeddings · gpt-5.4-mini · gpt-6.2-sol}}
+    OAI{{OpenAI API<br/>embeddings · gpt-6-luna · gpt-6.2-sol}}
 
     subgraph DATA["Runtime data · /data on Azure Files"]
         RUNS[(runs/<br/>results · run cost ledger)]
@@ -386,6 +386,25 @@ Component paths, versions and design history: [docs/architecture.md](docs/archit
 - **What it revealed:** the risk lies in matching evidence to the right scope, basis and metric, and in how strictly the model judges evidence, rather than in the numbers.
 - **Changed afterwards:** an accounting-basis veto and a financial-metric veto were added. A re-run on VZ recorded 0 wrong authorisations.
 - **Not validated:** that re-run is a regression case, not a new held-out result, and does not show that the fixes generalise. The deployed engine has not been re-scored, and business impact has not been measured.
+
+### V1.2: what was tested, and on which data
+
+V1.2 is the version online since 2026-12-29 (engine `2d77e3b4`). The three kinds of checks below answer different questions and should not be added together.
+
+| Check | Companies | Result | What it can show |
+| --- | --- | --- | --- |
+| **Development data** | Starbucks and other filings used to build and correct the rules | Used to find and correct errors | Nothing about new companies |
+| **Companies not seen before, first test** (earlier V1.2 build) | 3M, Martin Marietta, SLB | **Failed: 4 of 5 release conditions met.** 54 figures checked, none wrong. A wrong explanation was used ([record](docs/S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md), [later review of the labels](docs/S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS-REVISED.zh-TW.md)) | The errors that were still there |
+| **Companies not seen before, second test** (the engine now online) | Palo Alto Networks, UnitedHealth, Constellation Brands | 5 of 5 release conditions met. 48 figures checked, none wrong. 2 explanations used, both right; **2 of 4 available explanations missed**; 8 of 8 questions without an explanation in the filing correctly left open ([record](docs/S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)) | A first sign on new companies; too small for a rate |
+| **Online acceptance** | Starbucks FY2025, a development company | The run finished and processed all 11 questions: 4 with an explanation of the company, 2 that ask for amounts only, 5 with something not confirmed ([open the result](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=live&live=live-SBUX-20261229T123005Z-3efa65&q=Q_OPM_001)) | The deployed system works. **Finishing all questions is not a measure of accuracy** |
+
+Claude, the AI coding assistant, wrote the test programs and the answer keys; the developer decided two disputed passages of the first test. None of this is an independent check. Nine further companies are reserved for a final test and have not been used. The records are in Chinese.
+
+**Known limits of V1.2** ([list of cases](docs/S3-simplified-mvp/bad-cases/bad-cases.md))
+
+- **Wrong attribution (BC-97, open):** a sentence that only says what an amount contained can be used as the reason for its change. A stricter prompt stopped the known case but also refused right evidence, so it was not adopted.
+- **Missed explanations (BC-98):** the models only see the 15 passages that retrieval selects. In the second test both missed explanations, each about revenue, were not among them.
+- **Not every company can be analysed (BC-67, BC-99 to BC-101):** of the 9 companies looked at for the second test, 6 could be prepared and 3 could be used. Reasons include unusual cover dates, filings with two registrants and unmapped revenue tags.
 
 ### Engineering decision: choosing an LLM architecture from evidence
 
@@ -458,7 +477,8 @@ Five companies, one run each, scored by one reviewer (AI-assisted, human-approve
 | Original held-out evaluation | `bb9bd377` | Official result, kept as scored |
 | Development evaluation | `da2f8ed9` for MDLZ; UNP and ORCL outputs reused from `1c7a5f6b` | The two versions differ only in the metric veto |
 | Post-fix regression | `1c7a5f6b` (VZ) | Regression only |
-| Deployed engine | `382dd147` | Not re-scored. Changes were checked offline by replaying 138 saved records with 0 changed results (developer-run) |
+| Engine deployed until 2026-12-29 | `382dd147` | Not re-scored. Changes were checked offline by replaying 138 saved records with 0 changed results (developer-run) |
+| Deployed engine (V1.2) | `2d77e3b4` | Not re-scored on this benchmark. Developer-run test on three companies not used before ([record, in Chinese](docs/S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)): 48 of 48 figures right; 2 explanations used, both right; 2 of 4 available explanations missed. A small sample, not an independent check |
 | Business impact | — | Not evaluated |
 
 ### Software and deployment checks
@@ -514,7 +534,7 @@ More: [docs/governance.md](docs/governance.md).
 | --- | --- |
 | Language | Python 3.13 (application and container); the engine also runs on 3.11 |
 | Orchestration | LangGraph 1.2, LangChain Core |
-| Models (OpenAI API) | `gpt-5.4-mini`, conditional review by `gpt-6.2-sol`, `text-embedding-3-small` for retrieval |
+| Models (OpenAI API) | `gpt-6-luna` (V1.2 online), conditional review by `gpt-6.2-sol`, `text-embedding-3-small` for retrieval |
 | Data | SEC EDGAR filings and XBRL company facts |
 | Application | Streamlit 1.45, Altair |
 | Storage | SQLite, JSON run artifacts, JSONL audit trail |

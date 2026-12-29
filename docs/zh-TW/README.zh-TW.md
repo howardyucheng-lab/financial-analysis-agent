@@ -15,9 +15,9 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.45-FF4B4B)
 ![Azure Container Apps](https://img.shields.io/badge/Azure-Container%20Apps-0078D4)
 
-**[線上 Demo](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/)** · [架構](../architecture.md) · [評估](../S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [文件索引](../README.md) · [English](../../README.md)
+**[線上 Demo：Starbucks，V1.2](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=live&live=live-SBUX-20261229T123005Z-3efa65&q=Q_OPM_001)** · [首頁](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/) · [架構](../architecture.md) · [評估](../S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [文件索引](../README.md) · [English](../../README.md)
 
-> **狀態：** 這是作品集性質的 MVP，不是正式的銀行或法遵系統，也不提供投資建議。線上 Demo 執行的是 V1.0.3（FINAI 品牌）。
+> **狀態：** 這是作品集性質的 MVP，不是正式的銀行或法遵系統，也不提供投資建議。線上 Demo 自 2026-12-29 起執行 V1.2。首頁內建的展示分析是較早版本產生的。
 
 <p align="center">
   <img src="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation 畫面：Mondelez 營業利益的已驗證數字、已授權證據與資訊缺口" width="760">
@@ -42,7 +42,7 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 | 財務數值（歷史評估，5 家公司） | 取得的數值 54/54 正確；預期 58 個數值取得 54 個 |
 | 文字回答，開發公司 | 5/5 題有回答（3 題完整），錯誤授權 0 |
 | 文字回答，**held-out** 公司 | **0/4 題合格回答，錯誤授權 1 次** |
-| 目前部署的引擎 | 尚未在這套基準上重新評分 |
+| 目前部署的引擎（V1.2） | 尚未在這套基準上重新評分。[兩次新公司的小型測試](#v12測試了什麼用的是哪一種資料)：一次未通過，一次通過但 4 項說明漏掉 2 項 |
 | 軟體測試（不代表 AI 準確度） | 533 個離線測試通過 |
 | 商業影響 | 尚未量測 |
 
@@ -137,7 +137,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 <details>
 <summary>選單列出哪些已存分析，以及其他 Demo 細節</summary>
 
-- 線上 Demo（V1.0.3）預設列出 SBUX（排第一）、MSFT、NVDA、MDLZ 和原始 held-out 結果（SHW、VZ）。SBUX 結果於 2026-12-14 以 `382dd147` 執行，是看過輸出後才排到第一；SBUX 屬開發公司，不能當作泛化能力的證明。其餘 4 筆（UNP、ORCL、SHW 與 VZ 重跑版）勾選 **Archived** 後出現。
+- 線上 Demo 預設列出 SBUX（排第一）、MSFT、NVDA、MDLZ 和原始 held-out 結果（SHW、VZ）。SBUX 結果於 2026-12-14 以 `382dd147` 執行，是看過輸出後才排到第一；SBUX 屬開發公司，不能當作泛化能力的證明。其餘 4 筆（UNP、ORCL、SHW 與 VZ 重跑版）勾選 **Archived** 後出現。
 - 過去的 Live 執行紀錄所有人都看得到，但不顯示操作者名稱。
 
 </details>
@@ -217,7 +217,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 | **LangGraph 編排** | 公司層級與問題層級分成不同的 graph，狀態明確，條件路徑都有紀錄 | 流程可稽核 |
 | **檢索增強生成（RAG）** | 模型只判斷這份申報文件的段落，不靠一般知識 | 以原始文件為依據 |
 | **逐項要求的判斷** | 「數字正確」（R1）和「管理層說明了原因」（R2）分開判斷 | 數字已驗證不代表原因已知 |
-| **有條件的第二層模型覆核** | 只有規則標記口徑不明或衝突時，才使用較強的模型 | 在高風險情況下平衡成本與可靠度 |
+| **有條件的第二層模型覆核** | 規則標記口徑不明或衝突時，使用較強的模型。線上 V1.2 另外要求：任何說明採用前都要經過它審查 | 在高風險情況下平衡成本與可靠度 |
 | **會計口徑驗證** | 規則可以撤回指向其他口徑、基礎或指標的證據 | 部門或調整後數字被當成合併數字 |
 | **證據授權** | 段落支持任何主張之前，先通過 Python 檢查 | 沒有依據或引錯來源的發現 |
 | **受限生成** | 模型只能根據已授權證據撰寫，並檢查引用 ID | 沒有依據的敘述 |
@@ -254,8 +254,8 @@ flowchart TB
 
 | 名詞 | 意義 |
 | --- | --- |
-| **MINI** | `gpt-5.4-mini`：逐段、逐項要求的初步評估 |
-| **SOL** | `gpt-6.2-sol`：第二層覆核，只在路由標記風險時執行 |
+| **MINI** | 逐段、逐項要求的初步評估：線上 V1.2 使用 `gpt-6-luna`；較早的版本，以及 V1.2 開關關閉時，使用 `gpt-5.4-mini` |
+| **SOL** | `gpt-6.2-sol`：第二層覆核。線上 V1.2 中，任何段落都要先經過這個模型審查，才能當作說明；較早的版本只在路由標記風險時執行 |
 | **R1 / R2 / R3** | 一個問題的要求：R1 驗證數字；R2 找出管理層說明；R3（債務問題）勾稽變動 |
 | **證據授權** | 由 Python 決定哪些段落可以支持書面主張。只能限制證據，不能增加 |
 
@@ -309,7 +309,7 @@ flowchart TB
     class RET,MINI,SOL,FIN ai
 ```
 
-- 當提名來源的會計口徑與題目指標衝突或未知，或偵測到語意風險時，才執行 `sol`。
+- 當提名來源的會計口徑與題目指標衝突或未知，或偵測到語意風險時，會執行 `sol`。線上 V1.2 中，如果規則只憑第一個模型的判斷就會接受某一段，也會先交給 `sol` 審查，並由它指出這一段在解釋哪個指標，再由 Python 比對是否和題目相同。
 - 檢索取前 15 段。若其中一段以「due to the following:」這類因果引言結尾，再加入其後最多 3 段。
 - `registry` 代表 `r2_registry`、`r3`、`registry_finalize`。現金流勾稽路徑和評估錯誤路徑沒有畫出。
 
@@ -332,7 +332,7 @@ flowchart TB
         OUT[各題結果<br/>+ 報告]
     end
 
-    OAI{{OpenAI API<br/>embedding · gpt-5.4-mini · gpt-6.2-sol}}
+    OAI{{OpenAI API<br/>embedding · gpt-6-luna · gpt-6.2-sol}}
 
     subgraph DATA["執行時資料 · Azure Files 上的 /data"]
         RUNS[(runs/<br/>結果 · 單次成本記帳)]
@@ -386,6 +386,25 @@ flowchart TB
 - **看出的風險：** 問題出在把證據對到正確的口徑、基礎和指標，以及模型判斷證據的寬嚴，而不在數字本身。
 - **事後修正：** 加入會計基礎否決和財務指標否決。VZ 重跑的錯誤授權為 0。
 - **尚未驗證：** 那次重跑是回歸案例，不是新的 held-out 結果，不能證明修正可以泛化。部署中的引擎沒有重新評分，商業影響也沒有量測。
+
+### V1.2：測試了什麼，用的是哪一種資料
+
+V1.2 是 2026-12-29 起的線上版本（引擎 `2d77e3b4`）。下面三類檢查回答不同的問題，結果不能合併計算。
+
+| 檢查 | 公司 | 結果 | 能說明什麼 |
+| --- | --- | --- | --- |
+| **開發資料** | Starbucks，以及其他用來建立和修正規則的財報 | 用來找出並修正錯誤 | 不能說明新公司的表現 |
+| **未見過的公司，第一次測試**（較早的 V1.2） | 3M、Martin Marietta、SLB | **未通過：5 項上線條件達成 4 項。**檢查 54 個數字，沒有錯誤；採用了錯誤的說明（[紀錄](../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)、[事後的標籤檢討](../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS-REVISED.zh-TW.md)） | 當時還存在的錯誤 |
+| **未見過的公司，第二次測試**（目前線上的引擎） | Palo Alto Networks、UnitedHealth、Constellation Brands | 5 項上線條件全部達成。檢查 48 個數字，沒有錯誤；採用 2 項說明，都正確；**4 項可用的說明漏掉 2 項**；財報沒有說明的 8 題都正確地留為未回答（[紀錄](../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)） | 新公司的初步跡象，樣本太小，不能當作比率 |
+| **線上驗收** | Starbucks FY2025，屬開發公司 | 執行完成，11 題都處理完畢：4 題有公司說明，2 題只問金額，5 題有未確認的部分（[打開結果](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=live&live=live-SBUX-20261229T123005Z-3efa65&q=Q_OPM_001)） | 部署後的系統能運作。**流程完成不代表答案準確** |
+
+測試程式和標準答案由 AI 開發助理 Claude 撰寫；第一次測試有兩段有爭議的證據由專案開發者判定。以上都不是獨立驗證。另有 9 家公司保留給最終測試，尚未使用。
+
+**V1.2 的已知限制**（[案例清單](docs/S3-simplified-mvp/bad-cases/bad-cases.zh-TW.md)）
+
+- **錯誤歸因（BC-97，未解決）：**只說明金額包含什麼的句子，可能被當成金額變動的原因。更嚴格的 Prompt 能擋下已知案例，但也會拒絕正確的證據，所以沒有採用。
+- **漏掉說明（BC-98）：**模型只看得到檢索選出的 15 段。第二次測試漏掉的兩項說明都是營收，都不在這 15 段中。
+- **不是每家公司都能分析（BC-67、BC-99 至 BC-101）：**第二次測試看了 9 家，6 家能完成準備，3 家符合測試條件。原因包括特殊的封面日期格式、一份財報有兩個申報公司，以及無法對應的營收標籤。
 
 ### 工程決策：用實驗證據選擇 LLM 架構
 
@@ -458,7 +477,8 @@ flowchart TB
 | 原始 held-out 評估 | `bb9bd377` | 正式結果，保留原評分 |
 | 開發評估 | MDLZ 用 `da2f8ed9`；UNP、ORCL 沿用 `1c7a5f6b` 的輸出 | 兩版只差指標否決 |
 | 修正後回歸 | `1c7a5f6b`（VZ） | 僅為回歸測試 |
-| 部署中的引擎 | `382dd147` | 未重新評分。以離線重播 138 筆已存紀錄檢查變更，結果 0 筆改變（開發者自行執行） |
+| 2026-12-29 以前部署的引擎 | `382dd147` | 未重新評分。以離線重播 138 筆已存紀錄檢查變更，結果 0 筆改變（開發者自行執行） |
+| 部署中的引擎（V1.2） | `2d77e3b4` | 未在此基準上重新評分。用 3 家沒用過的公司測試（[紀錄](../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)，開發者自行執行）：48 個數字全部正確；採用 2 項說明，都正確；4 項可用的說明漏掉 2 項。樣本很小，不是獨立驗證 |
 | 商業影響 | — | 未評估 |
 
 ### 軟體與部署檢查
@@ -514,7 +534,7 @@ flowchart TB
 | --- | --- |
 | 語言 | Python 3.13（應用與容器）；引擎也能在 3.11 上執行 |
 | 編排 | LangGraph 1.2、LangChain Core |
-| 模型（OpenAI API） | `gpt-5.4-mini`，有條件以 `gpt-6.2-sol` 覆核；檢索用 `text-embedding-3-small` |
+| 模型（OpenAI API） | `gpt-6-luna`（線上 V1.2），有條件以 `gpt-6.2-sol` 覆核；檢索用 `text-embedding-3-small` |
 | 資料 | SEC EDGAR 申報文件與 XBRL company facts |
 | 應用 | Streamlit 1.45、Altair |
 | 儲存 | SQLite、JSON 執行結果、JSONL 稽核紀錄 |
