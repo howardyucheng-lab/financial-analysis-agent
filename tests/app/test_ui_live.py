@@ -310,7 +310,37 @@ def test_daily_budget_insufficient(mock_env):
 def test_estimate_is_separate_from_the_hard_limit():
     est = lr.estimate()
     assert est["min_usd"] < est["max_usd"] < _cfg().per_run_usd
-    assert "saved E2E runs" in est["basis"]
+    assert est["basis"].startswith("3 saved runs of the version now online")
+
+
+def test_the_lists_leave_out_runs_made_before_v12():
+    """Developer, 2026-12-30: no result of gpt-5.4-mini in a menu. Nothing is deleted, and a link
+    still opens one."""
+
+    def saved(runner, n, runtime, state="succeeded", engine="real", first_model=None):
+        run_id = f"live-T{n}-20260101T000000Z-00000{n}"
+        folder = runner.folder(run_id) / "output"
+        folder.mkdir(parents=True)
+        lr.write_json(
+            folder.parent / "status.json",
+            {"run_id": run_id, "state": state, "engine": engine, "runtime": runtime},
+        )
+        record = {"first_model": first_model} if first_model else {}
+        (folder / "Q_REV_001.json").write_text(json.dumps(record), encoding="utf-8")
+        return run_id
+
+    runner = lr.LiveRunner(_cfg(engine="real"), runtime="b" * 64)
+    now = saved(runner, 1, "b" * 64)
+    earlier_luna = saved(runner, 2, "a" * 64, first_model="gpt-6-luna")
+    mini = saved(runner, 3, "a" * 64)
+    failed = saved(runner, 4, "a" * 64, state="failed")
+    mock = saved(runner, 5, "b" * 64, engine="mock")
+    listed = [r["run_id"] for r in runner.listed_runs()]
+    assert sorted(listed) == [now, earlier_luna]
+    assert mini in [r["run_id"] for r in runner.listed_runs(mini)]
+    assert {mini, failed, mock} < {r["run_id"] for r in runner.public_runs()}
+    tester = lr.LiveRunner(_cfg(), runtime="b" * 64)  # where the mock engine is used, it is listed
+    assert mock in [r["run_id"] for r in tester.listed_runs()]
 
 
 def test_interrupted_run_is_closed_after_a_server_restart(mock_env):

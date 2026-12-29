@@ -81,7 +81,8 @@ def test_figures_are_the_engine_values_unchanged():
             shown = [(f.label, f.value) for f in a.rows + ([a.total] if a.total else [])]
             assert sorted(shown) == sorted(engine)
         if a.kind == "reconciliation":
-            rows = q["structured_reconciliation"]["reconciliation"]["rows"]
+            # no rows were saved when the statement could not be read (NVDA V1.2): none are shown
+            rows = q["structured_reconciliation"]["reconciliation"].get("rows") or []
             assert [(f.label, f.value) for f in a.rows] == [(r["label"], r["value"]) for r in rows]
 
 

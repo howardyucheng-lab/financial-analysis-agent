@@ -38,6 +38,7 @@ import time
 from contextlib import closing
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 
 from . import access, run_store
@@ -140,10 +141,10 @@ def estimate() -> dict:
     usd = sorted(
         e["summary"]["usd"]
         for e in run_store.load_catalog()
-        if (e.get("summary") or {}).get("usd") is not None
+        if (e.get("summary") or {}).get("usd") is not None and not e.get("archived")
     )
     return {
-        "basis": f"{len(usd)} saved E2E runs (Cached Demo catalog)",
+        "basis": f"{len(usd)} saved runs of the version now online (Cached Demo)",
         "min_usd": usd[0] if usd else None,
         "max_usd": usd[-1] if usd else None,
     }
@@ -345,6 +346,18 @@ class LiveRunner:
     # what the UI may show: every visitor sees Live history, but never who started a run
     def public_runs(self) -> list[dict]:
         return [public(r) for r in self.runs()]
+
+    def listed_runs(self, opened: str | None = None) -> list[dict]:
+        """The runs for the selector and the history: not the ones made before V1.2, whose first
+        model was gpt-5.4-mini. Those stay on disk and open by link (`opened` is then listed)."""
+        return [r for r in self.public_runs() if r["run_id"] == opened or self._current(r)]
+
+    def _current(self, status: dict) -> bool:
+        if status.get("engine") == "mock":  # a copied result; only where the mock engine is used
+            return self.cfg.engine == "mock"
+        if status["state"] == "running" or status.get("runtime") == self.runtime:
+            return True
+        return _first_model_recorded(str(self.folder(status["run_id"]) / "output"))
 
     def public_status(self, run_id: str) -> dict:
         return public(self.status(run_id))
@@ -651,6 +664,13 @@ def public(status: dict | None) -> dict | None:
     if status is None:
         return None
     return {k: v for k, v in status.items() if k not in PRIVATE_FIELDS}
+
+
+@lru_cache(maxsize=512)  # a finished run does not change
+def _first_model_recorded(output: str) -> bool:
+    """True if a question names its first model. The engine saves it only when it was not Mini."""
+    files = Path(output).glob("Q_*.json")
+    return any('"first_model"' in f.read_text(encoding="utf-8", errors="ignore") for f in files)
 
 
 def live_entry(status: dict) -> dict:

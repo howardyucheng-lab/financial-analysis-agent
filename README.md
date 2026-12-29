@@ -17,7 +17,7 @@ By combining rule-based financial analysis, retrieval-augmented generation (RAG)
 
 **[Live Demo: Starbucks, V1.2](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=live&live=live-SBUX-20261229T123005Z-3efa65&q=Q_OPM_001)** · [Start page](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/) · [Architecture](docs/architecture.md) · [Evaluation](docs/S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.md) · [Documentation](docs/README.md) · [繁體中文](docs/zh-TW/README.zh-TW.md)
 
-> **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs V1.2 since 2026-12-29. The saved analyses on its start page were made with earlier versions.
+> **Status:** a portfolio MVP, not a production banking or compliance system, and not investment advice. The live demo runs V1.2 since 2026-12-29. The three saved analyses in its selector are results of V1.2.
 
 <p align="center">
   <img src="docs/S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation view: verified figures, authorised evidence and recorded gaps for Mondelez operating income" width="760">
@@ -108,16 +108,16 @@ From cached development run `MDLZ-da2f8ed9`, question `Q_OPI_001`, shown as reco
 | **Status** | Answered, with a link to the source passage |
 | **Review** | Scored as correct by the project developer (AI-assisted scoring, not independently reviewed) |
 
-The same margin passage was *not* accepted for the operating income question, because it explains a different measure. Both results can be opened in the Cached Demo.
+The same margin passage was *not* accepted for the operating income question, because it explains a different measure. This is a result of an earlier version; it is no longer in the demo's selector, but both answers still [open by link](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=demo&run=MDLZ-da2f8ed9&q=Q_OPI_001).
 
 ## 3. Product Walkthrough
 
 **Live demo:** https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
 
 **First visit? (about five minutes, no sign-in, no model calls)**
-1. The demo opens on **SBUX** (FY2025). For the walkthrough below, choose **MDLZ** in the selector at the top.
-2. **Overview:** see which of the 13 signals were flagged.
-3. **Investigation:** compare the operating margin question (answered) with the operating income question (partially answered).
+1. The demo opens on **SBUX** (Starbucks, FY2025), a saved result of V1.2.
+2. **Overview:** see which of the 13 signals were flagged, and how many questions have an explanation, have figures only, or are left to an analyst.
+3. **Investigation:** compare the operating margin question (*Explanation found*) with the operating income question (*Analyst review needed*).
 4. Open the **Evidence Decision Trace** tab to see why.
 
 | Step | Page | What the user accomplishes |
@@ -137,7 +137,9 @@ The app scales to zero when idle, so the first visit can take up to about a minu
 <details>
 <summary>Which saved analyses are listed, and other demo details</summary>
 
-- The live demo lists SBUX (shown first), MSFT, NVDA, MDLZ and the original held-out results (SHW, VZ) by default. The SBUX result was run on `382dd147` on 2026-12-14 and put first after seeing its output; SBUX is a development company, so it is not evidence of generalisation. The other four saved results (UNP, ORCL and the SHW and VZ re-runs) appear when **Archived** is ticked.
+- The selector lists three results of V1.2, run online on 2026-12-29 (engine `2d77e3b4`, first review `gpt-6-luna`): **SBUX** (FY2025, shown first), **CSCO** (FY2026) and **NVDA** (FY2024). They were chosen after seeing their results, and SBUX is a development company, so they show how the product works; they are not evidence of accuracy on unseen companies.
+- The ten results of earlier versions (first review `gpt-5.4-mini`) are no longer listed. They are kept unchanged and open by link, including the original held-out results that failed: [SHW](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=SHW-bb9bd377), [VZ](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=VZ-bb9bd377).
+- Colours: green means that the system's own checks passed, not that the answer is proven right; yellow, only a part is explained or verified; grey, no sufficient explanation was confirmed; red, a check of the figures failed.
 - Past Live runs are viewable by everyone, without operator names.
 
 </details>

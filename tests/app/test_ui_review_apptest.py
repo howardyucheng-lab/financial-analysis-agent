@@ -172,16 +172,20 @@ def test_reports_page_downloads_and_history():
     at = _app("reports", run_id)
     text = _text(at)
     assert "UNREVIEWED" in text and "Analysis history" in text
-    for other in run_store.load_catalog():
-        assert other["run_id"] in text
+    earlier = "MDLZ-da2f8ed9"
+    for other in run_store.load_catalog():  # this one is open; other earlier results are left out
+        shown = not other.get("archived") or other["run_id"] == run_id
+        assert (other["run_id"] in text) == shown
     labels = [b.label for b in at.button]
     assert "Review package (zip)" in labels  # disabled button until a report decision
     svc = _svc(run_id)
     for q in svc.run.questions:
         svc.save_decision(q["question_id"], "approve", "", "Analyst A")
     svc.decide_report("approve", "Analyst A", "", True)
+    _svc(earlier).save_decision("Q_NET_001", "reject", "Checked.", "Analyst A")
     at = _app("reports", run_id)
     assert "Approved" in _text(at) and "UNREVIEWED — no human" not in _text(at)
+    assert earlier in _text(at)  # a result this reviewer has reviewed stays in the history
 
 
 def test_reviewers_have_separate_workspaces_in_the_page():

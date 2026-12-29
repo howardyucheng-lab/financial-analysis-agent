@@ -85,11 +85,13 @@ def _review_label(decisions: dict, qid: str) -> str:
     return rv.DECISIONS[d["decision"]] if d else rv.NOT_REVIEWED
 
 
-def _status_caption(run: RunView, q: dict) -> str:
-    four = cat.shown(run, q["question_id"])
-    if four:
-        return f"Numbers: {cat.numbers_badge(four)[0]} · Reason: {cat.cause_badge(four)[0]}"
-    return f"AI {p.status_label(q.get('display_status'))[0]}"
+def _caption(run: RunView, q: dict, review: str) -> str:
+    qid = q["question_id"]
+    four = cat.shown(run, qid)
+    if four:  # Markdown, because a radio caption takes no HTML; theme.css colours it by its icon
+        label, _tone, icon = cat.OUTCOMES[cat.outcome(four)]
+        return f":gray-badge[:material/{icon}: {label}] {qid} · {review}"
+    return f"{qid} · AI {p.status_label(q.get('display_status'))[0]} · {review}"
 
 
 def _question_list(run: RunView, decisions: dict) -> None:
@@ -97,11 +99,7 @@ def _question_list(run: RunView, decisions: dict) -> None:
         q["question_id"]: p.question_title(q["question_id"], q.get("question"))
         for q in run.questions
     }
-    captions = [
-        f"{q['question_id']} · {_status_caption(run, q)} · "
-        f"{_review_label(decisions, q['question_id'])}"
-        for q in run.questions
-    ]
+    captions = [_caption(run, q, _review_label(decisions, q["question_id"])) for q in run.questions]
     html_block(layer(f"Questions ({len(run.questions)})", "neutral"))
     with st.container(key="s3_qnav"):
         st.radio(
@@ -113,6 +111,8 @@ def _question_list(run: RunView, decisions: dict) -> None:
             label_visibility="collapsed",
             on_change=_on_pick,
         )
+    if any(cat.shown(run, qid) for qid in labels):
+        st.caption(cat.OUTCOME_NOTE)
 
 
 def _rationale(run: RunView, question: dict) -> None:

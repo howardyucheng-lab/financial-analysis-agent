@@ -1,0 +1,3654 @@
+{
+ "presentation_version": 2,
+ "rule_files": {
+  "run_s3_mvp.py": "66c6155303ccaf7099066ffc824985cf76253ac58e346903db29af9aade77612",
+  "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+  "s3_authorization_recheck.py": "e537a8e2340cebc1a86ebcfc2c4e0f6a410398b082566c2ddb7b2d6b47ff1f1e",
+  "s3_components/measure_check.py": "543e3471b9d92ba7138a501194d422996025aa36f8ff297ab97bbedc0f3fd793",
+  "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+  "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+  "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+  "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+  "s3_presentation.py": "1ec2dd816b27acc0b12a81251e887b120798777b0dc91b428b9a543d19ad7f19",
+  "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+ },
+ "ticker": "SBUX",
+ "filing": {
+  "ticker": "SBUX",
+  "accession": "0000829224-25-000114",
+  "filing_date": "2025-11-14",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+ },
+ "current": "2025-09-28",
+ "prior": "2024-09-29",
+ "years": {
+  "2025-09-28": "FY2025",
+  "2024-09-29": "FY2024"
+ },
+ "tables_from_fallback": [],
+ "report_sha256": "ac67fab83c2cb2593c0f03cc042f287e97063d056e04807445091568e965cdd1",
+ "questions": [
+  {
+   "question_id": "Q_OPM_001",
+   "question": "How did management explain the change in operating margin during the period?",
+   "numbers": "verified",
+   "cause": "explained",
+   "summary": [
+    [
+     "fact",
+     "Revenue: USD 37,184.4 million in FY2025, USD 36,176.2 million in FY2024."
+    ],
+    [
+     "fact",
+     "Operating income: USD 2,936.6 million in FY2025, USD 5,408.8 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Operating margin: 14.95% to 7.90%, −7.05 pp."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Store operating expenses (−3.62 pp), Restructuring and impairments (−2.40 pp)."
+    ],
+    [
+     "explanation",
+     "Supported explanation, in the company's own words: “Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points).”"
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total net revenues",
+     "period": "2025-09-28",
+     "value": "37184400000.0",
+     "unit": "USD",
+     "display": "37,184.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-t0023-r007:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total net revenues",
+     "period": "2024-09-29",
+     "value": "36176200000.0",
+     "unit": "USD",
+     "display": "36,176.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-t0023-r007:2024-09-29"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2025-09-28",
+     "value": "2936600000.0",
+     "unit": "USD",
+     "display": "2,936.6",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-t0023-r017:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2024-09-29",
+     "value": "5408800000.0",
+     "unit": "USD",
+     "display": "5,408.8",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-t0023-r017:2024-09-29"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Operating margin",
+     "formula": "operating income ÷ revenue",
+     "current": "7.90%",
+     "prior": "14.95%",
+     "change": "−7.05 pp",
+     "inputs": [
+      {
+       "name": "Operating income",
+       "period": "2025-09-28",
+       "display": "2,936.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+      },
+      {
+       "name": "Operating income",
+       "period": "2024-09-29",
+       "display": "5,408.8",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ],
+     "exact": {
+      "percentage points": "-118609942250/16814878641",
+      "%|2025-09-28": "734150/92961",
+      "%|2024-09-29": "2704400/180881"
+     },
+     "findings": [
+      "operating-margin:2024-09-29",
+      "operating-margin:2025-09-28",
+      "operating-margin:percentage_point_change"
+     ],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "37,184.4",
+     "prior": "36,176.2",
+     "change": "+1,008.2",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ],
+     "exact": {
+      "USD": "1008200000.0",
+      "%": "504100/180881"
+     },
+     "findings": [
+      "0000829224-25-000114-t0023-r007:yoy"
+     ],
+     "rounding": null,
+     "growth": "+2.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating income",
+     "formula": "current year − prior year",
+     "current": "2,936.6",
+     "prior": "5,408.8",
+     "change": "−2,472.2",
+     "inputs": [
+      {
+       "name": "Operating income",
+       "period": "2025-09-28",
+       "display": "2,936.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+      },
+      {
+       "name": "Operating income",
+       "period": "2024-09-29",
+       "display": "5,408.8",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+      }
+     ],
+     "exact": {
+      "USD": "-2472200000.0",
+      "%": "-309025/6761"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "−45.7%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "margin",
+     "rounding": "Rounding: the rounded figures shown give −7.06; the unrounded amounts give −7.05.",
+     "rest_rounding": null,
+     "metric": "operating_income",
+     "name": "Operating income",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Store operating expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-66",
+       "current": "45.88%",
+       "prior": "42.26%",
+       "effect": "−3.62",
+       "sign": -1,
+       "printed": [
+        "17058.9",
+        "15286.5"
+       ],
+       "exact": "-20294519825/5604959547"
+      },
+      {
+       "label": "Restructuring and impairments",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-78",
+       "current": "2.40%",
+       "prior": "0.00%",
+       "effect": "−2.40",
+       "sign": -1,
+       "printed": [
+        "892.0",
+        "0"
+       ],
+       "exact": "-223000/92961"
+      },
+      {
+       "label": "Product and distribution costs",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-63",
+       "current": "31.35%",
+       "prior": "30.91%",
+       "effect": "−0.45",
+       "sign": -1,
+       "printed": [
+        "11658.2",
+        "11180.6"
+       ],
+       "exact": "-7506840250/16814878641"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Depreciation and amortization expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-72",
+       "current": "4.53%",
+       "prior": "4.18%",
+       "effect": "−0.35",
+       "sign": -1,
+       "printed": [
+        "1684.7",
+        "1512.6"
+       ],
+       "exact": "-5876150875/16814878641"
+      },
+      {
+       "label": "Income from equity investees",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-84",
+       "current": "0.67%",
+       "prior": "0.83%",
+       "effect": "−0.17",
+       "sign": 1,
+       "printed": [
+        "247.8",
+        "301.2"
+       ],
+       "exact": "-931449550/5604959547"
+      },
+      {
+       "label": "General and administrative expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-75",
+       "current": "7.04%",
+       "prior": "6.98%",
+       "effect": "−0.06",
+       "sign": -1,
+       "printed": [
+        "2617.2",
+        "2523.3"
+       ],
+       "exact": "-118465850/1868319849"
+      },
+      {
+       "label": "Other operating expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-69",
+       "current": "1.57%",
+       "prior": "1.56%",
+       "effect": "−0.01",
+       "sign": -1,
+       "printed": [
+        "584.6",
+        "565.6"
+       ],
+       "exact": "-146387350/16814878641"
+      },
+      {
+       "label": "Gain from sale of assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-87",
+       "current": "0.00%",
+       "prior": "0.00%",
+       "effect": "+0.00",
+       "sign": 1,
+       "printed": [
+        "0",
+        "0"
+       ],
+       "exact": "0"
+      }
+     ],
+     "rest_effect": "−0.59",
+     "total": "−7.05",
+     "exact_total": "-118609942250/16814878641",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "2,936.6",
+      "5,408.8"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0000829224-25-000114-live-p0273",
+     "quotes": [
+      "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+     ],
+     "section": "Item 7. MD&A → Financial Highlights",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "support": "supported",
+     "subject": "operating margin",
+     "periods": "FY2025 compared with FY2024"
+    }
+   ],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000829224-25-000114-live-p0273",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating margin values and change for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of consolidated operating margin drivers and preserve basis-point scope.",
+      "supported",
+      "The Financial Highlights explain the 710-basis-point decline in the consolidated operating margin ratio, not the decline in operating income dollars. The listed impacts are approximate contributions from the primary drivers, not a full reconciliation."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management said Starbucks’ consolidated operating margin contracted by 710 basis points in fiscal 2025 versus fiscal 2024, primarily due to restructuring costs associated with coffeehouse closures and support-organization simplification (approximately 240 basis points), deleverage (approximately 210 basis points), investments in “Back to Starbucks,” largely labor hours (approximately 130 basis points), and inflation (approximately 80 basis points). These are approximate contributions from the primary drivers, not a full reconciliation."
+     ],
+     [
+      "SOL review",
+      "The Financial Highlights explain the 710-basis-point decline in the consolidated operating margin ratio, not the decline in operating income dollars. The listed impacts are approximate contributions from the primary drivers, not a full reconciliation."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_NPM_001",
+   "question": "How did management explain the change in net margin during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 1,856.4 million in FY2025, USD 3,760.9 million in FY2024."
+    ],
+    [
+     "fact",
+     "Revenue: USD 37,184.4 million in FY2025, USD 36,176.2 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Net margin: 10.40% to 4.99%, −5.40 pp."
+    ],
+    [
+     "calculation",
+     "Arithmetic effect on net margin: net income (parent company share) −5.12 pp, revenue −0.28 pp."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Operating income (−7.05 pp), Income tax expense (+1.59 pp)."
+    ],
+    [
+     "explanation",
+     "For related numbers, not for net margin itself: block 3 quotes the company's explanation of operating margin and revenue."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Starbucks",
+     "period": "2024-09-29",
+     "value": "3760900000",
+     "unit": "USD",
+     "display": "3,760.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-112"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Starbucks",
+     "period": "2025-09-28",
+     "value": "1856400000",
+     "unit": "USD",
+     "display": "1,856.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-111"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total net revenues",
+     "period": "2024-09-29",
+     "value": "36176200000",
+     "unit": "USD",
+     "display": "36,176.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-61"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total net revenues",
+     "period": "2025-09-28",
+     "value": "37184400000",
+     "unit": "USD",
+     "display": "37,184.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-60"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "4.99%",
+     "prior": "10.40%",
+     "change": "−5.40 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-09-28",
+       "display": "1,856.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-09-29",
+       "display": "3,760.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ],
+     "exact": {
+      "percentage points": "-30287213450/5604959547",
+      "%|2025-09-28": "154700/30987",
+      "%|2024-09-29": "1880450/180881"
+     },
+     "findings": [
+      "Q_NPM_001:margin:2024-09-29",
+      "Q_NPM_001:margin:2025-09-28",
+      "Q_NPM_001:net_margin_change"
+     ],
+     "rounding": "Rounding: the rounded figures shown give −5.41 pp; the unrounded amounts give −5.40 pp."
+    },
+    {
+     "category": "calculation",
+     "kind": "effects",
+     "name": "Net margin",
+     "rows": [
+      {
+       "metric": "net_income",
+       "name": "Net income (parent company share)",
+       "change": "−1,904.5",
+       "effect": "−5.12",
+       "other_order": "−5.26",
+       "exact": "-476125/92961",
+       "exact_other_order": "-952250/180881"
+      },
+      {
+       "metric": "revenue",
+       "name": "Revenue",
+       "change": "+1,008.2",
+       "effect": "−0.28",
+       "other_order": "−0.14",
+       "exact": "-430879475/1528625331",
+       "exact_other_order": "-779842700/5604959547"
+      }
+     ],
+     "total": "−5.40",
+     "exact_total": "-30287213450/5604959547",
+     "rounding": null,
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-09-28",
+       "display": "1,856.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-09-29",
+       "display": "3,760.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ]
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "37,184.4",
+     "prior": "36,176.2",
+     "change": "+1,008.2",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ],
+     "exact": {
+      "USD": "1008200000",
+      "%": "504100/180881"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+2.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "1,856.4",
+     "prior": "3,760.9",
+     "change": "−1,904.5",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-09-28",
+       "display": "1,856.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-09-29",
+       "display": "3,760.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+      }
+     ],
+     "exact": {
+      "USD": "-1904500000",
+      "%": "-146500/2893"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "−50.6%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "margin",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Operating income",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90",
+       "current": "7.90%",
+       "prior": "14.95%",
+       "effect": "−7.05",
+       "sign": 1,
+       "printed": [
+        "2936.6",
+        "5408.8"
+       ],
+       "exact": "-118609942250/16814878641"
+      },
+      {
+       "label": "Income tax expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-102",
+       "current": "1.75%",
+       "prior": "3.34%",
+       "effect": "+1.59",
+       "sign": -1,
+       "printed": [
+        "650.6",
+        "1207.3"
+       ],
+       "exact": "26695613000/16814878641"
+      },
+      {
+       "label": "Interest expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96",
+       "current": "−1.46%",
+       "prior": "−1.55%",
+       "effect": "+0.09",
+       "sign": 1,
+       "printed": [
+        "-542.6",
+        "-562.0"
+       ],
+       "exact": "1585533350/16814878641"
+      },
+      {
+       "label": "Interest income and other, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-93",
+       "current": "0.30%",
+       "prior": "0.34%",
+       "effect": "−0.03",
+       "sign": 1,
+       "printed": [
+        "113.3",
+        "122.8"
+       ],
+       "exact": "-53122825/1528625331"
+      },
+      {
+       "label": "Net earnings attributable to noncontrolling interests",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-108",
+       "current": "0.00%",
+       "prior": "0.00%",
+       "effect": "+0.00",
+       "sign": -1,
+       "printed": [
+        "0.3",
+        "1.4"
+       ],
+       "exact": "17168875/5604959547"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "−5.40",
+     "exact_total": "-30287213450/5604959547",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "1,856.4",
+      "3,760.9"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in net margin. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.1",
+     "about": "net margin, FY2025 compared with FY2024",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [
+     {
+      "id": "0000829224-25-000114-live-p0290",
+      "quotes": [
+       "The combination of these changes resulted in an overall decrease in operating margin of 710 basis points in fiscal 2025 when compared to fiscal 2024."
+      ],
+      "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+      "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "verbatim": true
+     }
+    ],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net margin values and change for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation that directly addresses why net margin changed. A passage that only reports or explains net income, revenue or operating margin addresses a related measure and is insufficient.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses why net margin changed. A passage that only reports or explains net income, revenue or operating margin addresses a related measure and is insufficient."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   },
+   "related_explanations": [
+    {
+     "question_id": "Q_OPM_001",
+     "subject": "operating margin",
+     "state": "explained",
+     "explanations": [
+      {
+       "category": "explanation",
+       "id": "0000829224-25-000114-live-p0273",
+       "quotes": [
+        "Fiscal 2025 operating margin was 7.9% compared to 15.0% in fiscal 2024. Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+       ],
+       "section": "Item 7. MD&A → Financial Highlights",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+       "verbatim": true,
+       "support": "supported",
+       "subject": "operating margin",
+       "periods": "FY2025 compared with FY2024"
+      }
+     ]
+    },
+    {
+     "question_id": "Q_OPI_001",
+     "subject": "operating income",
+     "state": "not_confirmed",
+     "explanations": []
+    },
+    {
+     "question_id": "Q_NET_001",
+     "subject": "net income",
+     "state": "not_confirmed",
+     "explanations": []
+    },
+    {
+     "question_id": "Q_REV_001",
+     "subject": "revenue",
+     "state": "explained",
+     "explanations": [
+      {
+       "category": "explanation",
+       "id": "0000829224-25-000114-live-p0279",
+       "quotes": [
+        "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+       ],
+       "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+       "verbatim": true,
+       "support": "supported",
+       "subject": "revenue",
+       "periods": "FY2025 compared with FY2024"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "Q_REV_001",
+   "question": "How did management explain the change in revenue during the period?",
+   "numbers": "verified",
+   "cause": "explained",
+   "summary": [
+    [
+     "fact",
+     "Revenue: USD 37,184.4 million in FY2025, USD 36,176.2 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in revenue: USD +1,008.2 million (+2.8%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Company-operated stores (+978.9 USD million), Licensed stores (−154.7 USD million)."
+    ],
+    [
+     "explanation",
+     "Supported explanation, in the company's own words: “Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million).”"
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total net revenues",
+     "period": "2025-09-28",
+     "value": "37184400000.0",
+     "unit": "USD",
+     "display": "37,184.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-t0023-r007:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total net revenues",
+     "period": "2024-09-29",
+     "value": "36176200000.0",
+     "unit": "USD",
+     "display": "36,176.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-t0023-r007:2024-09-29"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "37,184.4",
+     "prior": "36,176.2",
+     "change": "+1,008.2",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ],
+     "exact": {
+      "USD": "1008200000.0",
+      "%": "504100/180881"
+     },
+     "findings": [
+      "0000829224-25-000114-t0023-r007:yoy"
+     ],
+     "rounding": null,
+     "growth": "+2.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "revenue",
+     "name": "Revenue",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Company-operated stores",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-51",
+       "current": "30,744.8",
+       "prior": "29,765.9",
+       "effect": "+978.9",
+       "sign": 1,
+       "printed": [
+        "30744.8",
+        "29765.9"
+       ],
+       "exact": "9.789E+8"
+      },
+      {
+       "label": "Other",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-57",
+       "current": "2,089.2",
+       "prior": "1,905.2",
+       "effect": "+184.0",
+       "sign": 1,
+       "printed": [
+        "2089.2",
+        "1905.2"
+       ],
+       "exact": "1.840E+8"
+      },
+      {
+       "label": "Licensed stores",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-54",
+       "current": "4,350.4",
+       "prior": "4,505.1",
+       "effect": "−154.7",
+       "sign": 1,
+       "printed": [
+        "4350.4",
+        "4505.1"
+       ],
+       "exact": "-1.547E+8"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "+1,008.2",
+     "exact_total": "1008200000.0",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "37,184.4",
+      "36,176.2"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0000829224-25-000114-live-p0279",
+     "quotes": [
+      "Total net revenues increased $1 billion, or 3%, over fiscal 2024, primarily due to higher revenues from company-operated stores ($979 million) and other revenues ($184 million), partially offset by a decline in revenues from licensed stores ($155 million)."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "support": "supported",
+     "subject": "revenue",
+     "periods": "FY2025 compared with FY2024"
+    }
+   ],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in revenue.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0000829224-25-000114-live-p0295",
+     "quotes": [
+      "North America total net revenues for fiscal 2025 increased $364 million, or 1%, primarily driven by net new company-operated store growth of 4%, or 441 stores over the past 12 months ($980 million), prior to the 584 restructuring closures late in the fourth quarter of fiscal 2025. This growth was partially offset by a 2% decline in comparable store sales ($419 million) driven by a 4% decline in comparable transactions, partially offset by a 2% increase in average ticket, primarily due to annualization of prior year pricing. Also contributing were lower product and equipment sales to, and royalty revenues from, our licensees ($143 million) and the impact of unfavorable foreign currency translation ($42 million)."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024 → Segment Information",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.1",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in revenue.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0000829224-25-000114-live-p0280",
+     "quotes": [
+      "Company-operated store revenue increased $979 million, primarily driven by net new company-operated store growth of 5%, or 1,010 stores, over the past 12 months ($1.2 billion), prior to the 627 restructuring closures late in the fourth quarter of fiscal 2025, and incremental revenue from the conversion of 113 licensed stores to company-operated stores ($131 million) following the acquisition of 23.5 Degrees Topco Limited. Partially offsetting this increase was a 1% decline in comparable store sales ($408 million), attributable to a 2% decline in comparable transactions, partially offset by a 1% increase in average ticket, primarily due to annualization of prior year pricing."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in revenue.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0000829224-25-000114-live-p0297",
+     "quotes": [
+      "International total net revenues for fiscal 2025 increased $481 million, or 7%, primarily due to net new company-operated store growth of 5%, or 526 stores, over the past 12 months ($264 million) and the incremental net revenue from the conversion of 113 licensed stores to company-operated stores ($95 million) following the acquisition of 23.5 Degrees Topco Limited during the first quarter of fiscal 2025. Also contributing to the increase in revenues were higher product sales to, and royalty revenues from, our licensees ($79 million), primarily due to the opening of 378 net new licensed store over the past 12 months."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024 → Segment Information",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.3",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000829224-25-000114-live-p0279",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify comparable consolidated revenue values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+      "supported",
+      "Management explains the consolidated revenue change directly, identifying higher company-operated store and other revenues as the drivers and lower licensed-store revenue as the offset."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "For fiscal 2025 compared with fiscal 2024, management said total net revenue increased $1 billion, or 3%, primarily due to higher revenue from company-operated stores ($979 million) and other revenue ($184 million), partially offset by a $155 million decline in licensed-store revenue."
+     ],
+     [
+      "SOL review",
+      "Management explains the consolidated revenue change directly, identifying higher company-operated store and other revenues as the drivers and lower licensed-store revenue as the offset."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_OPI_001",
+   "question": "How did management explain the change in operating income during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Operating income: USD 2,936.6 million in FY2025, USD 5,408.8 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in operating income: USD −2,472.2 million (−45.7%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Store operating expenses (−1,772.4 USD million), Total net revenues (+1,008.2 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2024-09-29",
+     "value": "5408800000",
+     "unit": "USD",
+     "display": "5,408.8",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-91"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_income",
+     "name": "Operating income",
+     "printed_label": "Operating income",
+     "period": "2025-09-28",
+     "value": "2936600000",
+     "unit": "USD",
+     "display": "2,936.6",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-90"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating income",
+     "formula": "current year − prior year",
+     "current": "2,936.6",
+     "prior": "5,408.8",
+     "change": "−2,472.2",
+     "inputs": [
+      {
+       "name": "Operating income",
+       "period": "2025-09-28",
+       "display": "2,936.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+      },
+      {
+       "name": "Operating income",
+       "period": "2024-09-29",
+       "display": "5,408.8",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+      }
+     ],
+     "exact": {
+      "USD": "-2472200000",
+      "%": "-309025/6761"
+     },
+     "findings": [
+      "Q_OPI_001:operating_income_change",
+      "Q_OPI_001:operating_income_change_rate"
+     ],
+     "rounding": null,
+     "growth": "−45.7%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "operating_income",
+     "name": "Operating income",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Store operating expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-66",
+       "current": "17,058.9",
+       "prior": "15,286.5",
+       "effect": "−1,772.4",
+       "sign": -1,
+       "printed": [
+        "17058.9",
+        "15286.5"
+       ],
+       "exact": "-1.7724E+9"
+      },
+      {
+       "label": "Total net revenues",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60",
+       "current": "37,184.4",
+       "prior": "36,176.2",
+       "effect": "+1,008.2",
+       "sign": 1,
+       "printed": [
+        "37184.4",
+        "36176.2"
+       ],
+       "exact": "1.0082E+9"
+      },
+      {
+       "label": "Restructuring and impairments",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-78",
+       "current": "892.0",
+       "prior": "0.0",
+       "effect": "−892.0",
+       "sign": -1,
+       "printed": [
+        "892.0",
+        "0"
+       ],
+       "exact": "-8.920E+8"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Product and distribution costs",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-63",
+       "current": "11,658.2",
+       "prior": "11,180.6",
+       "effect": "−477.6",
+       "sign": -1,
+       "printed": [
+        "11658.2",
+        "11180.6"
+       ],
+       "exact": "-4.776E+8"
+      },
+      {
+       "label": "Depreciation and amortization expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-72",
+       "current": "1,684.7",
+       "prior": "1,512.6",
+       "effect": "−172.1",
+       "sign": -1,
+       "printed": [
+        "1684.7",
+        "1512.6"
+       ],
+       "exact": "-1.721E+8"
+      },
+      {
+       "label": "General and administrative expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-75",
+       "current": "2,617.2",
+       "prior": "2,523.3",
+       "effect": "−93.9",
+       "sign": -1,
+       "printed": [
+        "2617.2",
+        "2523.3"
+       ],
+       "exact": "-9.39E+7"
+      },
+      {
+       "label": "Income from equity investees",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-84",
+       "current": "247.8",
+       "prior": "301.2",
+       "effect": "−53.4",
+       "sign": 1,
+       "printed": [
+        "247.8",
+        "301.2"
+       ],
+       "exact": "-5.34E+7"
+      },
+      {
+       "label": "Other operating expenses",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-69",
+       "current": "584.6",
+       "prior": "565.6",
+       "effect": "−19.0",
+       "sign": -1,
+       "printed": [
+        "584.6",
+        "565.6"
+       ],
+       "exact": "-1.90E+7"
+      },
+      {
+       "label": "Gain from sale of assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-87",
+       "current": "0.0",
+       "prior": "0.0",
+       "effect": "+0.0",
+       "sign": 1,
+       "printed": [
+        "0",
+        "0"
+       ],
+       "exact": "0E+6"
+      }
+     ],
+     "rest_effect": "−816.0",
+     "total": "−2,472.2",
+     "exact_total": "-2472200000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "2,936.6",
+      "5,408.8"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in operating income. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.1",
+     "about": "operating income, FY2025 compared with FY2024",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000829224-25-000114-live-p0273",
+     "quotes": [
+      "Operating margin contraction of 710 basis points was primarily due to restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points), deleverage (approximately 210 basis points), investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 130 basis points), and inflation (approximately 80 basis points)."
+     ],
+     "section": "Item 7. MD&A → Financial Highlights",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_operating_margin",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000829224-25-000114-live-p0298",
+     "quotes": [
+      "Operating margin contracted 210 basis points, to 12.1% , primarily due to increased promotional activity (approximately 170 basis points) and restructuring and impairment costs associated with the closure of coffeehouses and simplification of our support organization (approximately 110 basis points)."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024 → Segment Information",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "international_operating_margin",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.3",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000829224-25-000114-live-p0302",
+     "quotes": [
+      "Corporate and Other operating loss increased 7% to $2.1 billion for fiscal 2025 compared to $1.9 billion for fiscal 2024, largely due to costs associated with the restructuring of our support organization, primarily severance costs."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024 → Segment Information",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "corporate_and_other_operating_loss",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.4",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000829224-25-000114-live-p0296",
+     "quotes": [
+      "Operating margin contracted 830 basis points to 11.5%, primarily driven by deleverage (approximately 310 basis points) restructuring costs associated with the closure of coffeehouses and simplification of our support organization (approximately 240 basis points) and investments in support of “Back to Starbucks,” which were largely in labor hours (approximately 180 basis points)."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024 → Segment Information",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "north_america_operating_margin",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.5",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000829224-25-000114-live-p0300",
+     "quotes": [
+      "Operating margin contracted 500 basis points to 47.3%, primarily driven by a decline in our North American Coffee Partnership joint venture income (approximately 350 basis points) and higher global product costs (approximately 90 basis points)."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024 → Segment Information",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "channel_development_operating_margin",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.6",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of consolidated operating income change and distinguish segment-only drivers.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation of consolidated operating income change and distinguish segment-only drivers."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "SOL review",
+      "The filing reports that consolidated operating income fell from $5.4 billion in fiscal 2024 to $2.9 billion in fiscal 2025, but the supplied passages do not explicitly explain any part of that dollar decline. The stated causes apply to consolidated operating margin or to segment-level measures."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_NET_001",
+   "question": "How did management explain the change in net income during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 1,856.4 million in FY2025, USD 3,760.9 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in net income (parent company share): USD −1,904.5 million (−50.6%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Operating income (−2,472.2 USD million), Income tax expense (+556.7 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Starbucks",
+     "period": "2024-09-29",
+     "value": "3760900000",
+     "unit": "USD",
+     "display": "3,760.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-112"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net earnings attributable to Starbucks",
+     "period": "2025-09-28",
+     "value": "1856400000",
+     "unit": "USD",
+     "display": "1,856.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-111"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "1,856.4",
+     "prior": "3,760.9",
+     "change": "−1,904.5",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-09-28",
+       "display": "1,856.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-09-29",
+       "display": "3,760.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+      }
+     ],
+     "exact": {
+      "USD": "-1904500000",
+      "%": "-146500/2893"
+     },
+     "findings": [
+      "Q_NET_001:net_income_attributable_to_parent_change",
+      "Q_NET_001:net_income_attributable_to_parent_change_rate"
+     ],
+     "rounding": null,
+     "growth": "−50.6%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "4.99%",
+     "prior": "10.40%",
+     "change": "−5.40 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-09-28",
+       "display": "1,856.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-09-29",
+       "display": "3,760.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ],
+     "exact": {
+      "percentage points": "-30287213450/5604959547",
+      "%|2025-09-28": "154700/30987",
+      "%|2024-09-29": "1880450/180881"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give −5.41 pp; the unrounded amounts give −5.40 pp."
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Operating income",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90",
+       "current": "2,936.6",
+       "prior": "5,408.8",
+       "effect": "−2,472.2",
+       "sign": 1,
+       "printed": [
+        "2936.6",
+        "5408.8"
+       ],
+       "exact": "-2.4722E+9"
+      },
+      {
+       "label": "Income tax expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-102",
+       "current": "650.6",
+       "prior": "1,207.3",
+       "effect": "+556.7",
+       "sign": -1,
+       "printed": [
+        "650.6",
+        "1207.3"
+       ],
+       "exact": "5.567E+8"
+      },
+      {
+       "label": "Interest expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96",
+       "current": "−542.6",
+       "prior": "−562.0",
+       "effect": "+19.4",
+       "sign": 1,
+       "printed": [
+        "-542.6",
+        "-562.0"
+       ],
+       "exact": "1.94E+7"
+      },
+      {
+       "label": "Interest income and other, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-93",
+       "current": "113.3",
+       "prior": "122.8",
+       "effect": "−9.5",
+       "sign": 1,
+       "printed": [
+        "113.3",
+        "122.8"
+       ],
+       "exact": "-9.5E+6"
+      },
+      {
+       "label": "Net earnings attributable to noncontrolling interests",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-108",
+       "current": "0.3",
+       "prior": "1.4",
+       "effect": "+1.1",
+       "sign": -1,
+       "printed": [
+        "0.3",
+        "1.4"
+       ],
+       "exact": "1.1E+6"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "−1,904.5",
+     "exact_total": "-1904500000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "1,856.4",
+      "3,760.9"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in net income. This does not mean that none exists.",
+     "next": "Start with the passages listed below.",
+     "low": false,
+     "no": "4.1",
+     "about": "net income, FY2025 compared with FY2024",
+     "see": "item 4.2"
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net income.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0000829224-25-000114-live-p0327",
+     "quotes": [
+      "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+     ],
+     "section": "Item 7. MD&A → FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES → Cash Flows",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_INV_001",
+   "question": "How did management explain the change in inventory balances during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Inventories: USD 2,185.6 million in FY2025, USD 1,777.3 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in inventories: USD +408.3 million (+23.0%)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2025-09-28",
+     "value": "2185600000.0",
+     "unit": "USD",
+     "display": "2,185.6",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r008:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2024-09-29",
+     "value": "1777300000.0",
+     "unit": "USD",
+     "display": "1,777.3",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r008:2024-09-29"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in inventories",
+     "formula": "current year − prior year",
+     "current": "2,185.6",
+     "prior": "1,777.3",
+     "change": "+408.3",
+     "inputs": [
+      {
+       "name": "Inventories",
+       "period": "2025-09-28",
+       "display": "2,185.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+      },
+      {
+       "name": "Inventories",
+       "period": "2024-09-29",
+       "display": "1,777.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+      }
+     ],
+     "exact": {
+      "USD": "408300000.0",
+      "%": "408300/17773"
+     },
+     "findings": [
+      "0000829224-25-000114-t0025-r008:yoy"
+     ],
+     "rounding": null,
+     "growth": "+23.0%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Inventory growth minus revenue growth",
+     "formula": "inventory growth − revenue growth",
+     "current": "+23.0%",
+     "prior": "+2.8%",
+     "change": "+20.19 pp",
+     "inputs": [
+      {
+       "name": "Inventories",
+       "period": "2025-09-28",
+       "display": "2,185.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177"
+      },
+      {
+       "name": "Inventories",
+       "period": "2024-09-29",
+       "display": "1,777.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-178"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-09-28",
+       "display": "37,184.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-60"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-09-29",
+       "display": "36,176.2",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-61"
+      }
+     ],
+     "exact": {
+      "percentage points": "64894343000/3214798013"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give 20.2 pp; the unrounded amounts give 20.19 pp.",
+     "columns": [
+      "Inventory growth",
+      "Revenue growth",
+      "Gap"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in inventories. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.1",
+     "about": "inventories, FY2025 compared with FY2024",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000829224-25-000114-live-p0327",
+     "quotes": [
+      "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices."
+     ],
+     "section": "Item 7. MD&A → FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES → Cash Flows",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "operating_cash_flow_inventory_adjustment",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify period-end inventory balances for both reporting dates.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "SOL review",
+      "None of the supplied passages explicitly explains any part of the change in total ending inventory between September 29, 2024, and September 28, 2025."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_CA_001",
+   "question": "What were the main components of current assets at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current assets: USD 7,382.3 million in FY2025, USD 6,847.4 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current assets: USD +534.9 million (+7.8%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Cash and cash equivalents (43.6%), Inventories (29.6%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Cash and cash equivalents",
+     "printed_label": "Cash and cash equivalents",
+     "period": "2025-09-28",
+     "value": "3219800000.0",
+     "unit": "USD",
+     "display": "3,219.8",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-171",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r005:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Short-term investments",
+     "printed_label": "Short-term investments",
+     "period": "2025-09-28",
+     "value": "247200000.0",
+     "unit": "USD",
+     "display": "247.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-173",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r006:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "accounts_receivable",
+     "name": "Accounts receivable",
+     "printed_label": "Accounts receivable, net",
+     "period": "2025-09-28",
+     "value": "1277500000.0",
+     "unit": "USD",
+     "display": "1,277.5",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-175",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r007:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2025-09-28",
+     "value": "2185600000.0",
+     "unit": "USD",
+     "display": "2,185.6",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r008:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Prepaid expenses and other current assets",
+     "printed_label": "Prepaid expenses and other current assets",
+     "period": "2025-09-28",
+     "value": "452200000.0",
+     "unit": "USD",
+     "display": "452.2",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-179",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r009:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2025-09-28",
+     "value": "7382300000.0",
+     "unit": "USD",
+     "display": "7,382.3",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-181",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r010:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2024-09-29",
+     "value": "6847400000",
+     "unit": "USD",
+     "display": "6,847.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-182",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Cash and cash equivalents",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "Short-term investments",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "accounts_receivable",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "inventory",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "Prepaid expenses and other current assets",
+     "2024-09-29",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current assets",
+     "formula": "current year − prior year",
+     "current": "7,382.3",
+     "prior": "6,847.4",
+     "change": "+534.9",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-09-28",
+       "display": "7,382.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-181"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-09-29",
+       "display": "6,847.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-182"
+      }
+     ],
+     "exact": {
+      "USD": "534900000.0",
+      "%": "267450/34237"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+7.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.72x",
+     "prior": "0.75x",
+     "change": "−0.03x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-09-28",
+       "display": "7,382.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-181"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-09-29",
+       "display": "6,847.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-182"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-09-28",
+       "display": "10,210.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-213"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-09-29",
+       "display": "9,070.0",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-214"
+      }
+     ],
+     "exact": {
+      "x": "-73930799/2315208200"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": "Rounding: the rounded figures shown give 99.9%; the unrounded amounts give 100.0%.",
+     "rest_rounding": null,
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Cash and cash equivalents",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-171",
+       "current": "3,219.8",
+       "prior": "3,286.2",
+       "effect": "43.6%",
+       "sign": 1,
+       "printed": [
+        "3219.8",
+        "3286.2"
+       ],
+       "exact": "32198/73823"
+      },
+      {
+       "label": "Inventories",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-177",
+       "current": "2,185.6",
+       "prior": "1,777.3",
+       "effect": "29.6%",
+       "sign": 1,
+       "printed": [
+        "2185.6",
+        "1777.3"
+       ],
+       "exact": "21856/73823"
+      },
+      {
+       "label": "Accounts receivable, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-175",
+       "current": "1,277.5",
+       "prior": "1,213.8",
+       "effect": "17.3%",
+       "sign": 1,
+       "printed": [
+        "1277.5",
+        "1213.8"
+       ],
+       "exact": "12775/73823"
+      },
+      {
+       "label": "Prepaid expenses and other current assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-179",
+       "current": "452.2",
+       "prior": "313.1",
+       "effect": "6.1%",
+       "sign": 1,
+       "printed": [
+        "452.2",
+        "313.1"
+       ],
+       "exact": "4522/73823"
+      },
+      {
+       "label": "Short-term investments",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-173",
+       "current": "247.2",
+       "prior": "257.0",
+       "effect": "3.3%",
+       "sign": 1,
+       "printed": [
+        "247.2",
+        "257.0"
+       ],
+       "exact": "2472/73823"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "7,382.3",
+      "6,847.4"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current asset line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CL_001",
+   "question": "What were the main components of current liabilities at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current liabilities: USD 10,210.4 million in FY2025, USD 9,070.0 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in total current liabilities: USD +1,140.4 million (+12.6%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Accrued liabilities (23.1%), Accounts payable (18.1%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable",
+     "printed_label": "Accounts payable",
+     "period": "2025-09-28",
+     "value": "1852800000.0",
+     "unit": "USD",
+     "display": "1,852.8",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-201",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r022:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accrued liabilities",
+     "printed_label": "Accrued liabilities",
+     "period": "2025-09-28",
+     "value": "2359700000.0",
+     "unit": "USD",
+     "display": "2,359.7",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-203",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r023:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accrued payroll and benefits",
+     "printed_label": "Accrued payroll and benefits",
+     "period": "2025-09-28",
+     "value": "1093900000.0",
+     "unit": "USD",
+     "display": "1,093.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-205",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r024:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Current portion of operating lease liability",
+     "printed_label": "Current portion of operating lease liability",
+     "period": "2025-09-28",
+     "value": "1564500000.0",
+     "unit": "USD",
+     "display": "1,564.5",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-207",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r026:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Stored value card liability and current portion of deferred revenue",
+     "printed_label": "Stored value card liability and current portion of deferred revenue",
+     "period": "2025-09-28",
+     "value": "1840600000.0",
+     "unit": "USD",
+     "display": "1,840.6",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-209",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r027:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "current_long_term_debt",
+     "name": "Long-term debt, current portion",
+     "printed_label": "Current portion of long-term debt",
+     "period": "2025-09-28",
+     "value": "1498900000.0",
+     "unit": "USD",
+     "display": "1,498.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r029:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2025-09-28",
+     "value": "10210400000.0",
+     "unit": "USD",
+     "display": "10,210.4",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-213",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000829224-25-000114-t0025-r030:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2024-09-29",
+     "value": "9070000000",
+     "unit": "USD",
+     "display": "9,070.0",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-214",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Accounts payable",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "Accrued liabilities",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "Accrued payroll and benefits",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "Current portion of operating lease liability",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "Stored value card liability and current portion of deferred revenue",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "current_long_term_debt",
+     "2024-09-29",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current liabilities",
+     "formula": "current year − prior year",
+     "current": "10,210.4",
+     "prior": "9,070.0",
+     "change": "+1,140.4",
+     "inputs": [
+      {
+       "name": "Total current liabilities",
+       "period": "2025-09-28",
+       "display": "10,210.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-213"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-09-29",
+       "display": "9,070.0",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-214"
+      }
+     ],
+     "exact": {
+      "USD": "1140400000.0",
+      "%": "11404/907"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+12.6%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.72x",
+     "prior": "0.75x",
+     "change": "−0.03x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2025-09-28",
+       "display": "7,382.3",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-181"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2024-09-29",
+       "display": "6,847.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-182"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-09-28",
+       "display": "10,210.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-213"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2024-09-29",
+       "display": "9,070.0",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-214"
+      }
+     ],
+     "exact": {
+      "x": "-73930799/2315208200"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": "Rounding: the rounded figures shown give 99.9%; the unrounded amounts give 100.0%.",
+     "rest_rounding": null,
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Accrued liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-203",
+       "current": "2,359.7",
+       "prior": "2,194.7",
+       "effect": "23.1%",
+       "sign": 1,
+       "printed": [
+        "2359.7",
+        "2194.7"
+       ],
+       "exact": "23597/102104"
+      },
+      {
+       "label": "Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-201",
+       "current": "1,852.8",
+       "prior": "1,595.5",
+       "effect": "18.1%",
+       "sign": 1,
+       "printed": [
+        "1852.8",
+        "1595.5"
+       ],
+       "exact": "2316/12763"
+      },
+      {
+       "label": "Stored value card liability and current portion of deferred revenue",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-209",
+       "current": "1,840.6",
+       "prior": "1,781.2",
+       "effect": "18.0%",
+       "sign": 1,
+       "printed": [
+        "1840.6",
+        "1781.2"
+       ],
+       "exact": "9203/51052"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Current portion of operating lease liability",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-207",
+       "current": "1,564.5",
+       "prior": "1,463.1",
+       "effect": "15.3%",
+       "sign": 1,
+       "printed": [
+        "1564.5",
+        "1463.1"
+       ],
+       "exact": "15645/102104"
+      },
+      {
+       "label": "Current portion of long-term debt",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211",
+       "current": "1,498.9",
+       "prior": "1,248.9",
+       "effect": "14.7%",
+       "sign": 1,
+       "printed": [
+        "1498.9",
+        "1248.9"
+       ],
+       "exact": "14989/102104"
+      },
+      {
+       "label": "Accrued payroll and benefits",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-205",
+       "current": "1,093.9",
+       "prior": "786.6",
+       "effect": "10.7%",
+       "sign": 1,
+       "printed": [
+        "1093.9",
+        "786.6"
+       ],
+       "exact": "10939/102104"
+      }
+     ],
+     "rest_effect": "40.7%",
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "10,210.4",
+      "9,070.0"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current liability line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_INT_001",
+   "question": "How did management explain the change in interest expense during the period?",
+   "numbers": "verified",
+   "cause": "explained",
+   "summary": [
+    [
+     "fact",
+     "Interest expense: USD 542.6 million in FY2025, USD 562.0 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in interest expense: USD −19.4 million (−3.5%)."
+    ],
+    [
+     "explanation",
+     "Supported explanation, in the company's own words: “Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt.”"
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "interest_expense",
+     "name": "Interest expense",
+     "printed_label": "Interest expense",
+     "period": "2024-09-29",
+     "value": "562000000",
+     "unit": "USD",
+     "display": "562.0",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-97",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-97"
+    },
+    {
+     "category": "fact",
+     "metric": "interest_expense",
+     "name": "Interest expense",
+     "printed_label": "Interest expense",
+     "period": "2025-09-28",
+     "value": "542600000",
+     "unit": "USD",
+     "display": "542.6",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000829224-25-000114-f-96"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in interest expense",
+     "formula": "current year − prior year",
+     "current": "542.6",
+     "prior": "562.0",
+     "change": "−19.4",
+     "inputs": [
+      {
+       "name": "Interest expense",
+       "period": "2025-09-28",
+       "display": "542.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96"
+      },
+      {
+       "name": "Interest expense",
+       "period": "2024-09-29",
+       "display": "562.0",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-97"
+      }
+     ],
+     "exact": {
+      "USD": "-19400000",
+      "%": "-970/281"
+     },
+     "findings": [
+      "Q_INT_001:interest_expense_change",
+      "Q_INT_001:interest_expense_change_rate"
+     ],
+     "rounding": null,
+     "growth": "−3.5%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Interest coverage",
+     "formula": "operating income ÷ interest expense",
+     "current": "5.41x",
+     "prior": "9.62x",
+     "change": "−4.21x",
+     "inputs": [
+      {
+       "name": "Operating income",
+       "period": "2025-09-28",
+       "display": "2,936.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-90"
+      },
+      {
+       "name": "Operating income",
+       "period": "2024-09-29",
+       "display": "5,408.8",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-91"
+      },
+      {
+       "name": "Interest expense",
+       "period": "2025-09-28",
+       "display": "542.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-96"
+      },
+      {
+       "name": "Interest expense",
+       "period": "2024-09-29",
+       "display": "562.0",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-97"
+      }
+     ],
+     "exact": {
+      "x": "-16055571/3811765"
+     },
+     "findings": [],
+     "rounding": null
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0000829224-25-000114-live-p0292",
+     "quotes": [
+      "Interest expense decreased $19 million, primarily due to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+     ],
+     "section": "Item 7. MD&A → RESULTS OF OPERATIONS — FISCAL 2025 COMPARED TO FISCAL 2024",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "support": "supported",
+     "subject": "interest expense",
+     "periods": "FY2025 compared with FY2024"
+    }
+   ],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000829224-25-000114-live-p0292",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify interest expense values for both periods and calculate the dollar and year-over-year percentage change, using the approved statement concept and original consolidated income statement citations.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of the interest expense change and retain its stated drivers.",
+      "supported",
+      "Management attributes the $19 million decrease primarily to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "For fiscal 2025 compared with fiscal 2024, management said interest expense decreased $19 million, primarily because of savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+     ],
+     [
+      "SOL review",
+      "Management attributes the $19 million decrease primarily to savings from cross-currency interest rate hedging, partially offset by higher interest rates on refinanced long-term debt."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_OCF_001",
+   "question": "How did management explain the change in operating cash flow during the period?",
+   "numbers": "verified",
+   "cause": "explained",
+   "summary": [
+    [
+     "fact",
+     "Operating cash flow: USD 4,747.5 million in FY2025, USD 6,095.6 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Change in operating cash flow: USD −1,348.1 million (−22.1%)."
+    ],
+    [
+     "explanation",
+     "Supported explanation, in the company's own words: “Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing.”"
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Net cash provided by operating activities",
+     "period": "2025-09-28",
+     "value": "4747500000.0",
+     "unit": "USD",
+     "display": "4,747.5",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000829224-25-000114-t0026-r024:2025-09-28"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Net cash provided by operating activities",
+     "period": "2024-09-29",
+     "value": "6095600000.0",
+     "unit": "USD",
+     "display": "6,095.6",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000829224-25-000114-t0026-r024:2024-09-29"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating cash flow",
+     "formula": "current year − prior year",
+     "current": "4,747.5",
+     "prior": "6,095.6",
+     "change": "−1,348.1",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2025-09-28",
+       "display": "4,747.5",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2024-09-29",
+       "display": "6,095.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313"
+      }
+     ],
+     "exact": {
+      "USD": "-1348100000.0",
+      "%": "-337025/15239"
+     },
+     "findings": [
+      "0000829224-25-000114-t0026-r024:yoy"
+     ],
+     "rounding": null,
+     "growth": "−22.1%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Operating cash flow to net income",
+     "formula": "operating cash flow ÷ net income (parent company share)",
+     "current": "2.56x",
+     "prior": "1.62x",
+     "change": "+0.94x",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2025-09-28",
+       "display": "4,747.5",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-312"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2024-09-29",
+       "display": "6,095.6",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-313"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-09-28",
+       "display": "1,856.4",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-111"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-09-29",
+       "display": "3,760.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-112"
+      }
+     ],
+     "exact": {
+      "x": "16766669/17901884"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "statement": "flow",
+     "lines": [
+      {
+       "label": "Net earnings including noncontrolling interests",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-261",
+       "current": "1,856.7",
+       "prior": "3,762.3",
+       "effect": "−1,905.6",
+       "sign": 1,
+       "printed": [
+        "1856.7",
+        "3762.3"
+       ],
+       "exact": "-1.9056E+9"
+      },
+      {
+       "label": "Loss on disposal, impairment, and accelerated amortization of assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-285",
+       "current": "834.7",
+       "prior": "121.5",
+       "effect": "+713.2",
+       "sign": 1,
+       "printed": [
+        "834.7",
+        "121.5"
+       ],
+       "exact": "7.132E+8"
+      },
+      {
+       "label": "Inventories",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-294",
+       "current": "−408.4",
+       "prior": "42.8",
+       "effect": "−451.2",
+       "sign": 1,
+       "printed": [
+        "-408.4",
+        "42.8"
+       ],
+       "exact": "-4.512E+8"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Operating lease liability",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-306",
+       "current": "−1,576.7",
+       "prior": "−1,294.9",
+       "effect": "−281.8",
+       "sign": 1,
+       "printed": [
+        "-1576.7",
+        "-1294.9"
+       ],
+       "exact": "-2.818E+8"
+      },
+      {
+       "label": "Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-300",
+       "current": "261.0",
+       "prior": "28.0",
+       "effect": "+233.0",
+       "sign": 1,
+       "printed": [
+        "261.0",
+        "28.0"
+       ],
+       "exact": "2.330E+8"
+      },
+      {
+       "label": "Non-cash lease costs",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-282",
+       "current": "1,513.8",
+       "prior": "1,314.9",
+       "effect": "+198.9",
+       "sign": 1,
+       "printed": [
+        "1513.8",
+        "1314.9"
+       ],
+       "exact": "1.989E+8"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-264",
+       "current": "1,771.5",
+       "prior": "1,592.4",
+       "effect": "+179.1",
+       "sign": 1,
+       "printed": [
+        "1771.5",
+        "1592.4"
+       ],
+       "exact": "1.791E+8"
+      },
+      {
+       "label": "Income taxes payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-297",
+       "current": "103.8",
+       "prior": "−61.9",
+       "effect": "+165.7",
+       "sign": 1,
+       "printed": [
+        "103.8",
+        "-61.9"
+       ],
+       "exact": "1.657E+8"
+      },
+      {
+       "label": "Accounts receivable",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-291",
+       "current": "−89.7",
+       "prior": "18.4",
+       "effect": "−108.1",
+       "sign": 1,
+       "printed": [
+        "-89.7",
+        "18.4"
+       ],
+       "exact": "-1.081E+8"
+      },
+      {
+       "label": "Deferred income taxes, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-267",
+       "current": "−90.6",
+       "prior": "−13.8",
+       "effect": "−76.8",
+       "sign": 1,
+       "printed": [
+        "-90.6",
+        "-13.8"
+       ],
+       "exact": "-7.68E+7"
+      },
+      {
+       "label": "Deferred revenue",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-303",
+       "current": "−120.7",
+       "prior": "−72.2",
+       "effect": "−48.5",
+       "sign": 1,
+       "printed": [
+        "-120.7",
+        "-72.2"
+       ],
+       "exact": "-4.85E+7"
+      },
+      {
+       "label": "Other operating assets and liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-309",
+       "current": "336.3",
+       "prior": "291.0",
+       "effect": "+45.3",
+       "sign": 1,
+       "printed": [
+        "336.3",
+        "291.0"
+       ],
+       "exact": "4.53E+7"
+      },
+      {
+       "label": "Distributions received from equity method investees",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-273",
+       "current": "294.4",
+       "prior": "333.3",
+       "effect": "−38.9",
+       "sign": 1,
+       "printed": [
+        "294.4",
+        "333.3"
+       ],
+       "exact": "-3.89E+7"
+      },
+      {
+       "label": "Income earned from equity method investees, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-270",
+       "current": "−274.2",
+       "prior": "−306.4",
+       "effect": "+32.2",
+       "sign": 1,
+       "printed": [
+        "-274.2",
+        "-306.4"
+       ],
+       "exact": "3.22E+7"
+      },
+      {
+       "label": "Other",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-288",
+       "current": "17.3",
+       "prior": "31.9",
+       "effect": "−14.6",
+       "sign": 1,
+       "printed": [
+        "17.3",
+        "31.9"
+       ],
+       "exact": "-1.46E+7"
+      },
+      {
+       "label": "Stock-based compensation",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-279",
+       "current": "318.3",
+       "prior": "308.3",
+       "effect": "+10.0",
+       "sign": 1,
+       "printed": [
+        "318.3",
+        "308.3"
+       ],
+       "exact": "1.00E+7"
+      },
+      {
+       "label": "Gain on sale of assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-276",
+       "current": "0.0",
+       "prior": "0.0",
+       "effect": "+0.0",
+       "sign": 1,
+       "printed": [
+        "0",
+        "0"
+       ],
+       "exact": "0E+6"
+      }
+     ],
+     "rest_effect": "+295.5",
+     "total": "−1,348.1",
+     "exact_total": "-1348100000.0",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "4,747.5",
+      "6,095.6"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0000829224-25-000114-live-p0327",
+     "quotes": [
+      "Cash provided by operating activities was $4.7 billion for fiscal 2025, compared to $6.1 billion for fiscal 2024. The change was primarily due to the decrease in net earnings of $1.9 billion and a net increase of $451.2 million in inventories, which was primarily driven by green and roasted coffee, largely due to elevated coffee prices. These impacts were partially offset by a net increase of $713.2 million in loss on disposal, impairment, and accelerated amortization of assets primarily driven by restructuring costs as part of the “Back to Starbucks” strategy and a net increase in accounts payable, primarily due to payment timing."
+     ],
+     "section": "Item 7. MD&A → FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES → Cash Flows",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+     "verbatim": true,
+     "support": "supported",
+     "subject": "operating cash flow",
+     "periods": "FY2025 compared with FY2024"
+    }
+   ],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000829224-25-000114-live-p0327",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating cash flow values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+      "supported",
+      "The MD&A explains the change in the operating cash flow amount itself and identifies both the primary drivers and the offsets for the requested fiscal-year comparison."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management said operating cash flow declined in fiscal 2025 compared with fiscal 2024, primarily because net earnings decreased by $1.9 billion and inventories increased by $451.2 million, largely due to elevated coffee prices for green and roasted coffee. These impacts were partially offset by a $713.2 million increase in loss on disposal, impairment, and accelerated amortization of assets, primarily driven by restructuring costs under the “Back to Starbucks” strategy, and by increased accounts payable, primarily due to payment timing."
+     ],
+     [
+      "SOL review",
+      "The MD&A explains the change in the operating cash flow amount itself and identifies both the primary drivers and the offsets for the requested fiscal-year comparison."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_DEBT_001",
+   "question": "How did management explain the change in long-term debt during the period?",
+   "numbers": "partly",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Long-term debt, current portion: USD 1,498.9 million in FY2025, USD 1,248.9 million in FY2024."
+    ],
+    [
+     "fact",
+     "Long-term debt, non-current portion: USD 14,575.9 million in FY2025, USD 14,319.5 million in FY2024."
+    ],
+    [
+     "calculation",
+     "Long-term debt including the current portion: USD 16,074.8 million."
+    ],
+    [
+     "calculation",
+     "Change in long-term debt including the current portion: USD +506.4 million (+3.3%)."
+    ],
+    [
+     "gap",
+     "Amounts: unmatched difference. See item 4.1."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.2."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "current_long_term_debt",
+     "name": "Long-term debt, current portion",
+     "printed_label": "Current portion of long-term debt",
+     "period": "2025-09-28",
+     "value": "1498900000",
+     "unit": "USD",
+     "display": "1,498.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    },
+    {
+     "category": "fact",
+     "metric": "current_long_term_debt",
+     "name": "Long-term debt, current portion",
+     "printed_label": "Current portion of long-term debt",
+     "period": "2024-09-29",
+     "value": "1248900000",
+     "unit": "USD",
+     "display": "1,248.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-212",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    },
+    {
+     "category": "fact",
+     "metric": "noncurrent_long_term_debt",
+     "name": "Long-term debt, non-current portion",
+     "printed_label": "Long-term debt",
+     "period": "2025-09-28",
+     "value": "14575900000",
+     "unit": "USD",
+     "display": "14,575.9",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-215",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    },
+    {
+     "category": "fact",
+     "metric": "noncurrent_long_term_debt",
+     "name": "Long-term debt, non-current portion",
+     "printed_label": "Long-term debt",
+     "period": "2024-09-29",
+     "value": "14319500000",
+     "unit": "USD",
+     "display": "14,319.5",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-216",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Debt issued (cash)",
+     "printed_label": "Net proceeds from issuance of long-term debt",
+     "period": "2025-09-28",
+     "value": "1748500000",
+     "unit": "USD",
+     "display": "1,748.5",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-348",
+     "how": "Verified by the engine",
+     "statement": "flow"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Debt repaid (cash)",
+     "printed_label": "Repayments of long-term debt",
+     "period": "2025-09-28",
+     "value": "1250000000",
+     "unit": "USD",
+     "display": "1,250.0",
+     "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-351",
+     "how": "Verified by the engine",
+     "statement": "flow"
+    }
+   ],
+   "absent": [
+    [
+     "Debt issued (cash)",
+     "2024-09-29",
+     "Not requested",
+     null
+    ],
+    [
+     "Debt repaid (cash)",
+     "2024-09-29",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Long-term debt including the current portion",
+     "formula": "current portion + non-current portion",
+     "current": "16,074.8",
+     "prior": "15,568.4",
+     "change": "",
+     "inputs": [
+      {
+       "name": "Long-term debt, current portion",
+       "period": "2025-09-28",
+       "display": "1,498.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211"
+      },
+      {
+       "name": "Long-term debt, current portion",
+       "period": "2024-09-29",
+       "display": "1,248.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-212"
+      },
+      {
+       "name": "Long-term debt, non-current portion",
+       "period": "2025-09-28",
+       "display": "14,575.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-215"
+      },
+      {
+       "name": "Long-term debt, non-current portion",
+       "period": "2024-09-29",
+       "display": "14,319.5",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-216"
+      }
+     ],
+     "exact": {
+      "USD|2025-09-28": "16074800000",
+      "USD|2024-09-29": "15568400000"
+     },
+     "findings": [
+      "debt-prior",
+      "debt-current"
+     ],
+     "rounding": null,
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in long-term debt including the current portion",
+     "formula": "current year − prior year",
+     "current": "16,074.8",
+     "prior": "15,568.4",
+     "change": "+506.4",
+     "inputs": [
+      {
+       "name": "Long-term debt, current portion",
+       "period": "2025-09-28",
+       "display": "1,498.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211"
+      },
+      {
+       "name": "Long-term debt, current portion",
+       "period": "2024-09-29",
+       "display": "1,248.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-212"
+      },
+      {
+       "name": "Long-term debt, non-current portion",
+       "period": "2025-09-28",
+       "display": "14,575.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-215"
+      },
+      {
+       "name": "Long-term debt, non-current portion",
+       "period": "2024-09-29",
+       "display": "14,319.5",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-216"
+      }
+     ],
+     "exact": {
+      "USD": "506400000",
+      "%": "126600/38921"
+     },
+     "findings": [
+      "debt-change",
+      "debt-yoy"
+     ],
+     "rounding": null,
+     "growth": "+3.3%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in debt not matched by cash flows",
+     "formula": "change in debt − (debt issued − debt repaid)",
+     "current": "7.9",
+     "prior": "",
+     "change": "",
+     "inputs": [
+      {
+       "name": "Long-term debt, current portion",
+       "period": "2025-09-28",
+       "display": "1,498.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-211"
+      },
+      {
+       "name": "Long-term debt, current portion",
+       "period": "2024-09-29",
+       "display": "1,248.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-212"
+      },
+      {
+       "name": "Long-term debt, non-current portion",
+       "period": "2025-09-28",
+       "display": "14,575.9",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-215"
+      },
+      {
+       "name": "Long-term debt, non-current portion",
+       "period": "2024-09-29",
+       "display": "14,319.5",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-216"
+      },
+      {
+       "name": "Debt issued (cash)",
+       "period": "2025-09-28",
+       "display": "1,748.5",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-348"
+      },
+      {
+       "name": "Debt repaid (cash)",
+       "period": "2025-09-28",
+       "display": "1,250.0",
+       "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm#f-351"
+      }
+     ],
+     "exact": {
+      "residual": "7900000"
+     },
+     "findings": [],
+     "rounding": null,
+     "unit": "USD million"
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "number",
+     "reason": "unmatched_difference",
+     "label": "Unmatched difference",
+     "text": "USD 7.9 million of the change in debt is not matched by debt issued and repaid.",
+     "next": "Check non-cash changes in the debt note.",
+     "shown": [],
+     "periods": [
+      "2025-09-28"
+     ],
+     "low": false,
+     "no": "4.1",
+     "about": "FY2025",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in long-term debt. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.2",
+     "about": "long-term debt, FY2025 compared with FY2024",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Partial Reconciliation",
+    "candidates": 15,
+    "background": [
+     {
+      "id": "0000829224-25-000114-live-p0498",
+      "quotes": [
+       "During the third quarter of fiscal 2025, we replaced our $3.0 billion unsecured five-year revolving credit facility (the “2021 credit facility”) with a new $3.0 billion unsecured five-year revolving credit facility (the “2025 credit facility”)."
+      ],
+      "section": "Item 8. Financial Statements and Supplementary Data → NOTES TO CONSOLIDATED FINANCIAL STATEMENTS → Revolving Credit Facility",
+      "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "verbatim": true
+     },
+     {
+      "id": "0000829224-25-000114-live-p0329",
+      "quotes": [
+       "Cash used in financing activities was $2.3 billion for fiscal 2025, compared to $3.7 billion for fiscal 2024. The change was primarily due to no current year share repurchases of our common stock compared to the prior year."
+      ],
+      "section": "Item 7. MD&A → FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES → Cash Flows",
+      "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "verbatim": true
+     },
+     {
+      "id": "0000829224-25-000114-live-p0308",
+      "quotes": [
+       "No amounts were outstanding under our 2025 credit facility as of September 28, 2025, or our 2021 credit facility as of September 29, 2024."
+      ],
+      "section": "Item 7. MD&A → FINANCIAL CONDITION, LIQUIDITY, AND CAPITAL RESOURCES → Credit Facilities and Commercial Paper",
+      "link": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "verbatim": true
+     }
+    ],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify period-end long-term debt carrying balances, including current portion, for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify current-period long-term debt issuance proceeds and repayments with periods, units, and signs."
+     ],
+     [
+      "R3",
+      "Identify evidence that reconciles financing cash flows to carrying amount change; otherwise preserve the difference as unresolved.",
+      "partial",
+      "Preliminary residual USD 7900000. Carrying-value adjustments and financing scope require reconciliation."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  }
+ ]
+}

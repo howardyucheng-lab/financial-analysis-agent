@@ -1,0 +1,606 @@
+{
+  "target_financial_scope": "consolidated",
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000858877-26-000132-t0058-r004",
+            "0000858877-26-000132-t0058-r006",
+            "0000858877-26-000132-t0058-r007",
+            "0000858877-26-000132-t0058-r008",
+            "0000858877-26-000132-t0058-r009",
+            "0000858877-26-000132-t0058-r010",
+            "0000858877-26-000132-t0058-r012",
+            "0000858877-26-000132-t0058-r013",
+            "0000858877-26-000132-t0058-r014",
+            "0000858877-26-000132-t0058-r015",
+            "0000858877-26-000132-t0058-r016",
+            "0000858877-26-000132-t0058-r017",
+            "0000858877-26-000132-t0058-r018",
+            "0000858877-26-000132-t0058-r019",
+            "0000858877-26-000132-t0058-r020",
+            "0000858877-26-000132-t0058-r021"
+          ],
+          "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+        "llm_evaluation": {
+          "status": "supported",
+          "evidence_ids": [
+            "0000858877-26-000132-t0058-r004",
+            "0000858877-26-000132-t0058-r006",
+            "0000858877-26-000132-t0058-r007",
+            "0000858877-26-000132-t0058-r008",
+            "0000858877-26-000132-t0058-r009",
+            "0000858877-26-000132-t0058-r010",
+            "0000858877-26-000132-t0058-r012",
+            "0000858877-26-000132-t0058-r013",
+            "0000858877-26-000132-t0058-r014",
+            "0000858877-26-000132-t0058-r015",
+            "0000858877-26-000132-t0058-r016",
+            "0000858877-26-000132-t0058-r017",
+            "0000858877-26-000132-t0058-r018",
+            "0000858877-26-000132-t0058-r019",
+            "0000858877-26-000132-t0058-r020",
+            "0000858877-26-000132-t0058-r021"
+          ],
+          "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": true,
+    "unconfirmed": [],
+    "validation_issues": []
+  },
+  "financial_metrics": [
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r004",
+      "label": "Net income",
+      "value": "13267000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r004"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-253"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r006",
+      "label": "Depreciation, amortization, and other",
+      "value": "2540000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r006"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-256"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r007",
+      "label": "Share-based compensation expense",
+      "value": "3830000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r007"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-259"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r008",
+      "label": "Provision for receivables",
+      "value": "23000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r008"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-262"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r009",
+      "label": "Deferred income taxes",
+      "value": "226000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r009"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-265"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r010",
+      "label": "(Gains) losses on divestitures, investments and other, net",
+      "value": "-1358000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r010"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-268"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r012",
+      "label": "Accounts receivable",
+      "value": "-832000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r012"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-271"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r013",
+      "label": "Inventories",
+      "value": "-2541000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r013"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-274"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r014",
+      "label": "Financing receivables",
+      "value": "-1835000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r014"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-277"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r015",
+      "label": "Other assets",
+      "value": "-1032000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r015"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-280"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r016",
+      "label": "Accounts payable",
+      "value": "842000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r016"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-283"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r017",
+      "label": "Income taxes, net",
+      "value": "-2304000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r017"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-286"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r018",
+      "label": "Accrued compensation",
+      "value": "457000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r018"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-289"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r019",
+      "label": "Deferred revenue",
+      "value": "1125000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r019"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-292"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r020",
+      "label": "Other liabilities",
+      "value": "1769000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r020"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-295"
+      ]
+    },
+    {
+      "kind": "financial_metric",
+      "metric_id": "0000858877-26-000132-t0058-r021",
+      "label": "Net cash provided by operating activities",
+      "value": "14177000000",
+      "unit": "USD",
+      "period": "2026-07-25",
+      "period_start": "2025-07-27",
+      "accounting_basis": "consolidated cash flow reconciliation",
+      "evidence_ids": [
+        "0000858877-26-000132-t0058-r021"
+      ],
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "0000858877-26-000132-t0058-r004",
+      "text": "Net income: 13267000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-253"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r006",
+      "text": "Depreciation, amortization, and other: 2540000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-256"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r007",
+      "text": "Share-based compensation expense: 3830000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-259"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r008",
+      "text": "Provision for receivables: 23000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-262"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r009",
+      "text": "Deferred income taxes: 226000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-265"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r010",
+      "text": "(Gains) losses on divestitures, investments and other, net: -1358000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-268"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r012",
+      "text": "Accounts receivable: -832000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-271"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r013",
+      "text": "Inventories: -2541000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-274"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r014",
+      "text": "Financing receivables: -1835000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-277"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r015",
+      "text": "Other assets: -1032000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-280"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r016",
+      "text": "Accounts payable: 842000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-283"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r017",
+      "text": "Income taxes, net: -2304000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-286"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r018",
+      "text": "Accrued compensation: 457000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-289"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r019",
+      "text": "Deferred revenue: 1125000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-292"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r020",
+      "text": "Other liabilities: 1769000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-295"
+    },
+    {
+      "id": "0000858877-26-000132-t0058-r021",
+      "text": "Net cash provided by operating activities: 14177000000 USD",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298"
+    }
+  ],
+  "claims": [],
+  "information_gaps": [],
+  "reconciliation": {
+    "status": "verified",
+    "statement": "Consolidated statement of cash flows",
+    "period_start": "2025-07-27",
+    "period_end": "2026-07-25",
+    "rows": [
+      {
+        "label": "Net income",
+        "concept": "us-gaap:NetIncomeLoss",
+        "value": "13267000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r004",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-253"
+      },
+      {
+        "label": "Depreciation, amortization, and other",
+        "concept": "csco:DepreciationAmortizationAndOther",
+        "value": "2540000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r006",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-256"
+      },
+      {
+        "label": "Share-based compensation expense",
+        "concept": "us-gaap:ShareBasedCompensation",
+        "value": "3830000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r007",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-259"
+      },
+      {
+        "label": "Provision for receivables",
+        "concept": "csco:AccountsReceivableAndFinancingReceivableCreditLossExpenseReversal",
+        "value": "23000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r008",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-262"
+      },
+      {
+        "label": "Deferred income taxes",
+        "concept": "us-gaap:DeferredIncomeTaxesAndTaxCredits",
+        "value": "226000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r009",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-265"
+      },
+      {
+        "label": "(Gains) losses on divestitures, investments and other, net",
+        "concept": "us-gaap:GainLossOnInvestments",
+        "value": "-1358000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r010",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-268"
+      },
+      {
+        "label": "Accounts receivable",
+        "concept": "us-gaap:IncreaseDecreaseInAccountsReceivable",
+        "value": "-832000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r012",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-271"
+      },
+      {
+        "label": "Inventories",
+        "concept": "us-gaap:IncreaseDecreaseInInventories",
+        "value": "-2541000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r013",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-274"
+      },
+      {
+        "label": "Financing receivables",
+        "concept": "us-gaap:IncreaseDecreaseInFinanceReceivables",
+        "value": "-1835000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r014",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-277"
+      },
+      {
+        "label": "Other assets",
+        "concept": "us-gaap:IncreaseDecreaseInOtherOperatingAssets",
+        "value": "-1032000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r015",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-280"
+      },
+      {
+        "label": "Accounts payable",
+        "concept": "us-gaap:IncreaseDecreaseInAccountsPayable",
+        "value": "842000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r016",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-283"
+      },
+      {
+        "label": "Income taxes, net",
+        "concept": "us-gaap:IncreaseDecreaseInAccruedIncomeTaxesPayable",
+        "value": "-2304000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r017",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-286"
+      },
+      {
+        "label": "Accrued compensation",
+        "concept": "us-gaap:IncreaseDecreaseInEmployeeRelatedLiabilities",
+        "value": "457000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r018",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-289"
+      },
+      {
+        "label": "Deferred revenue",
+        "concept": "us-gaap:IncreaseDecreaseInContractWithCustomerLiability",
+        "value": "1125000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r019",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-292"
+      },
+      {
+        "label": "Other liabilities",
+        "concept": "us-gaap:IncreaseDecreaseInOtherOperatingLiabilities",
+        "value": "1769000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r020",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-295"
+      },
+      {
+        "label": "Net cash provided by operating activities",
+        "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "value": "14177000000",
+        "unit": "USD",
+        "period_start": "2025-07-27",
+        "period_end": "2026-07-25",
+        "context_id": "c-1",
+        "evidence_id": "0000858877-26-000132-t0058-r021",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298"
+      }
+    ],
+    "start_concept": {
+      "expected": "us-gaap:ProfitLoss",
+      "used": "us-gaap:NetIncomeLoss",
+      "income_statement_basis": "unknown",
+      "fallback_reason": "The cash flow statement has no ProfitLoss and no noncontrolling-interest fact; the income statement could not confirm whether a noncontrolling interest exists."
+    },
+    "sum_usd": "14177000000",
+    "reason": "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+  },
+  "status": "completed"
+}

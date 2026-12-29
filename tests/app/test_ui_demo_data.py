@@ -1,4 +1,4 @@
-"""AC3 and AC5: Cached Demo packaging (10 saved results, SBUX first and default),
+"""AC3 and AC5: Cached Demo packaging (3 results of V1.2, SBUX first, and 10 earlier ones),
 Held-out versions, offline passages,
 sensitive-content rules."""
 
@@ -19,6 +19,9 @@ build = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(build)
 
 EXPECTED = {
+    "SBUX-2d77e3b4": ("SBUX", "primary_demo", "2d77e3b4", "demo-v1.2"),
+    "CSCO-2d77e3b4": ("CSCO", "primary_demo", "2d77e3b4", "demo-v1.2"),
+    "NVDA-2d77e3b4": ("NVDA", "primary_demo", "2d77e3b4", "demo-v1.2"),
     "SBUX-382dd147": ("SBUX", "primary_demo", "382dd147", "demo-sbux"),
     "MSFT-382dd147": ("MSFT", "primary_demo", "382dd147", "demo-msft-nvda"),
     "NVDA-382dd147": ("NVDA", "primary_demo", "382dd147", "demo-msft-nvda"),
@@ -37,10 +40,39 @@ def catalog():
     return run_store.load_catalog()
 
 
-def test_ten_saved_results_eight_companies_sbux_first(catalog):
+def test_only_the_v12_results_are_listed_and_the_ten_earlier_ones_are_kept(catalog):
+    listed = [e["run_id"] for e in catalog if not e["archived"]]
+    assert listed == ["SBUX-2d77e3b4", "CSCO-2d77e3b4", "NVDA-2d77e3b4"]
+    for entry in catalog:  # the engine records the first model only when it was not gpt-5.4-mini
+        questions = (run_store.DEMO_DIR / entry["run_id"]).glob("Q_*.json")
+        models = {json.loads(f.read_text(encoding="utf-8")).get("first_model") for f in questions}
+        assert ("gpt-6-luna" in models) == (not entry["archived"]), entry["run_id"]
+        assert ("not a test on an unseen company" in entry["note"]) == (not entry["archived"])
+
+
+def test_v12_answers_are_the_ones_given_online(catalog):
+    """The four-category file is copied from the run. Computed again here, with the V1.2 switches
+    off, three answers of Cisco change to "Scope to be confirmed"."""
+    causes = {
+        e["run_id"]: {
+            q["question_id"]: q["cause"]
+            for q in run_store.load_demo(e["run_id"]).presentation["questions"]
+        }
+        for e in catalog
+        if not e["archived"]
+    }
+    cisco = causes["CSCO-2d77e3b4"]
+    assert (cisco["Q_OCF_001"], cisco["Q_INV_001"]) == ("explained", "explained")
+    assert cisco["Q_REV_001"] == "partly_explained"
+    assert list(causes["SBUX-2d77e3b4"].values()).count("explained") == 4
+    assert "explained" not in causes["NVDA-2d77e3b4"].values()
+
+
+def test_thirteen_saved_results_nine_companies_sbux_first(catalog):
     assert [e["run_id"] for e in catalog] == list(EXPECTED)
     assert {e["ticker"] for e in catalog} == {
         "SBUX",
+        "CSCO",
         "MSFT",
         "NVDA",
         "MDLZ",
@@ -57,7 +89,7 @@ def test_ten_saved_results_eight_companies_sbux_first(catalog):
 
 def test_every_result_is_its_own_folder_and_selector_entry(catalog):
     labels = [p.run_option_label(e) for e in catalog]
-    assert len(set(labels)) == 10
+    assert len(set(labels)) == 13
     for e in catalog:
         run = run_store.load_demo(e["run_id"])
         assert run.folder.name == e["run_id"] and run.ticker == e["ticker"]
@@ -76,7 +108,8 @@ def test_original_held_out_is_kept_not_replaced():
 def test_held_out_labels(catalog):
     for entry in catalog:
         lines = " ".join(p.provenance_lines(entry))
-        assert "382dd147" in lines or entry["role"] == "held_out_official"
+        engine = "382dd147" if entry["archived"] else "2d77e3b4"
+        assert engine in lines or entry["role"] == "held_out_official"
         if p.is_held_out(entry["role"]):
             assert "bb9bd377" in lines and "0/4" in lines
         else:
@@ -97,6 +130,7 @@ def test_packaged_files_match_catalog_hashes(catalog):
 def test_no_sec_html_or_company_facts_packaged():
     names = {f.name for f in run_store.DEMO_DIR.rglob("*") if f.is_file()}
     assert not [n for n in names if n.endswith(".html")]
+    assert not ({"SBUX.json", "CSCO.json", "NVDA.json", "MSFT.json"} & names)
     assert not ({"MDLZ.json", "UNP.json", "ORCL.json", "SHW.json", "VZ.json"} & names)
 
 

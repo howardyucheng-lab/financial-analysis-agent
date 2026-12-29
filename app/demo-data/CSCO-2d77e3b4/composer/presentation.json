@@ -1,0 +1,2457 @@
+{
+ "presentation_version": 2,
+ "rule_files": {
+  "run_s3_mvp.py": "66c6155303ccaf7099066ffc824985cf76253ac58e346903db29af9aade77612",
+  "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+  "s3_authorization_recheck.py": "e537a8e2340cebc1a86ebcfc2c4e0f6a410398b082566c2ddb7b2d6b47ff1f1e",
+  "s3_components/measure_check.py": "543e3471b9d92ba7138a501194d422996025aa36f8ff297ab97bbedc0f3fd793",
+  "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+  "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+  "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+  "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+  "s3_presentation.py": "1ec2dd816b27acc0b12a81251e887b120798777b0dc91b428b9a543d19ad7f19",
+  "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+ },
+ "ticker": "CSCO",
+ "filing": {
+  "ticker": "CSCO",
+  "accession": "0000858877-26-000132",
+  "filing_date": "2026-09-02",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm"
+ },
+ "current": "2026-07-25",
+ "prior": "2025-07-26",
+ "years": {
+  "2026-07-25": "FY2026",
+  "2025-07-26": "FY2025"
+ },
+ "tables_from_fallback": [],
+ "report_sha256": "f182cb7e0740aa26689f5c590c33fa8e902b8fd49187ed770a088e97b62d2a78",
+ "questions": [
+  {
+   "question_id": "Q_NET_001",
+   "question": "How did management explain the change in net income during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 13,267 million in FY2026, USD 10,180 million in FY2025."
+    ],
+    [
+     "calculation",
+     "Change in net income (parent company share): USD +3,087 million (+30.3%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: OPERATING INCOME (+3,608 USD million), Provision for income taxes (−1,822 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "NET INCOME",
+     "period": "2025-07-26",
+     "value": "10180000000",
+     "unit": "USD",
+     "display": "10,180",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-199",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000858877-26-000132-f-199"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "NET INCOME",
+     "period": "2026-07-25",
+     "value": "13267000000",
+     "unit": "USD",
+     "display": "13,267",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-198",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000858877-26-000132-f-198"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "13,267",
+     "prior": "10,180",
+     "change": "+3,087",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2026-07-25",
+       "display": "13,267",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-198"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-07-26",
+       "display": "10,180",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-199"
+      }
+     ],
+     "exact": {
+      "USD": "3087000000",
+      "%": "15435/509"
+     },
+     "findings": [
+      "Q_NET_001:net_income_attributable_to_parent_change",
+      "Q_NET_001:net_income_attributable_to_parent_change_rate"
+     ],
+     "rounding": null,
+     "growth": "+30.3%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "20.95%",
+     "prior": "17.97%",
+     "change": "+2.98 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2026-07-25",
+       "display": "13,267",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-198"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-07-26",
+       "display": "10,180",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-199"
+      },
+      {
+       "name": "Revenue",
+       "period": "2026-07-25",
+       "display": "63,325",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-144"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-07-26",
+       "display": "56,654",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-145"
+      }
+     ],
+     "exact": {
+      "percentage points": "213960236/71752291",
+      "%|2026-07-25": "53068/2533",
+      "%|2025-07-26": "509000/28327"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "OPERATING INCOME",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-177",
+       "current": "15,368",
+       "prior": "11,760",
+       "effect": "+3,608",
+       "sign": 1,
+       "printed": [
+        "15368",
+        "11760"
+       ],
+       "exact": "3.608E+9"
+      },
+      {
+       "label": "Provision for income taxes",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-195",
+       "current": "2,742",
+       "prior": "920",
+       "effect": "−1,822",
+       "sign": -1,
+       "printed": [
+        "2742",
+        "920"
+       ],
+       "exact": "-1.822E+9"
+      },
+      {
+       "label": "Other income (loss), net",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-186",
+       "current": "1,245",
+       "prior": "−68",
+       "effect": "+1,313",
+       "sign": 1,
+       "printed": [
+        "1245",
+        "-68"
+       ],
+       "exact": "1.313E+9"
+      },
+      {
+       "label": "Interest income",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-180",
+       "current": "866",
+       "prior": "1,001",
+       "effect": "−135",
+       "sign": 1,
+       "printed": [
+        "866",
+        "1001"
+       ],
+       "exact": "-1.35E+8"
+      },
+      {
+       "label": "Interest expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-183",
+       "current": "−1,470",
+       "prior": "−1,593",
+       "effect": "+123",
+       "sign": 1,
+       "printed": [
+        "-1470",
+        "-1593"
+       ],
+       "exact": "1.23E+8"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "+3,087",
+     "exact_total": "3087000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "13,267",
+      "10,180"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in net income. This does not mean that none exists.",
+     "next": "Start with the passages listed below.",
+     "low": false,
+     "no": "4.1",
+     "about": "net income, FY2026 compared with FY2025",
+     "see": "items 4.2 to 4.4"
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net income.",
+     "next": "Read the passage and check whether it explains the line “OPERATING INCOME”.",
+     "id": "0000858877-26-000132-live-p0289",
+     "quotes": [
+      "Operating income as a percentage of revenue increased by 3.5 percentage points primarily driven by revenue growth, partially offset by lower gross margin and higher operating expenses in fiscal 2026. Diluted earnings per share increased 31%, driven by revenue growth and operating margin improvement."
+     ],
+     "section": "CISCO SYSTEMS, INC. → Fiscal 2026 Compared with Fiscal 2025",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "names_line": "OPERATING INCOME",
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net income.",
+     "next": "Read the passage and check whether it explains the line “Other income (loss), net”.",
+     "id": "0000858877-26-000132-live-p0389",
+     "quotes": [
+      "The change in our other income (loss), net was primarily driven by higher unrealized gains on our non-marketable equity securities and lower losses on our available-for-sale debt investments, partially offset by lower gains on our marketable equity securities."
+     ],
+     "section": "CISCO SYSTEMS, INC. → MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS (Continued)",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "names_line": "Other income (loss), net",
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.3",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "not_passed",
+     "label": "Did not pass the checks",
+     "text": "This passage may be relevant, but it did not pass the later checks. It cannot be used to explain the change in net income.",
+     "next": "Read the passage and check its subject, period and completeness.",
+     "id": "0000858877-26-000132-live-p0295",
+     "quotes": [
+      "Diluted earnings per share increased by 52%, primarily driven by a revenue increase and the increase in our operating margin percentage."
+     ],
+     "section": "CISCO SYSTEMS, INC. → Fourth Quarter Snapshot",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": false,
+     "no": "4.4",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_OCF_001",
+   "question": "How did management explain the change in operating cash flow during the period?",
+   "numbers": "verified",
+   "cause": "explained",
+   "summary": [
+    [
+     "fact",
+     "Operating cash flow: USD 14,177 million in FY2026, USD 14,193 million in FY2025."
+    ],
+    [
+     "calculation",
+     "Change in operating cash flow: USD −16 million (−0.1%)."
+    ],
+    [
+     "explanation",
+     "Supported explanation, in the company's own words: “Our net cash provided by operating activities in fiscal 2026 was flat compared to fiscal 2025, primarily driven by higher cash collections offset by higher payments made to contract manufacturers and suppliers and our final U.S. transition tax payment of $2.3 billion associated with the one-time U.S. transition tax on accumulated earnings for foreign subsidiaries as a result of the Tax Act.”"
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Net cash provided by operating activities",
+     "period": "2026-07-25",
+     "value": "14177000000",
+     "unit": "USD",
+     "display": "14,177",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r021:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Net cash provided by operating activities",
+     "period": "2025-07-26",
+     "value": "14193000000",
+     "unit": "USD",
+     "display": "14,193",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-299",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r021:2025-07-26"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating cash flow",
+     "formula": "current year − prior year",
+     "current": "14,177",
+     "prior": "14,193",
+     "change": "−16",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2026-07-25",
+       "display": "14,177",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2025-07-26",
+       "display": "14,193",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-299"
+      }
+     ],
+     "exact": {
+      "USD": "-16000000",
+      "%": "-1600/14193"
+     },
+     "findings": [
+      "0000858877-26-000132-t0058-r021:yoy"
+     ],
+     "rounding": null,
+     "growth": "−0.1%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Operating cash flow to net income",
+     "formula": "operating cash flow ÷ net income (parent company share)",
+     "current": "1.07x",
+     "prior": "1.39x",
+     "change": "−0.33x",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2026-07-25",
+       "display": "14,177",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2025-07-26",
+       "display": "14,193",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-299"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2026-07-25",
+       "display": "13,267",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-198"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2025-07-26",
+       "display": "10,180",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-199"
+      }
+     ],
+     "exact": {
+      "x": "-43976671/135058060"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give −0.32x; the unrounded amounts give −0.33x."
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "statement": "flow",
+     "lines": [
+      {
+       "label": "Net income",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-253",
+       "current": "13,267",
+       "prior": "10,180",
+       "effect": "+3,087",
+       "sign": 1,
+       "printed": [
+        "13267",
+        "10180"
+       ],
+       "exact": "3.087E+9"
+      },
+      {
+       "label": "Inventories",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-274",
+       "current": "−2,541",
+       "prior": "209",
+       "effect": "−2,750",
+       "sign": 1,
+       "printed": [
+        "-2541",
+        "209"
+       ],
+       "exact": "-2.750E+9"
+      },
+      {
+       "label": "Financing receivables",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-277",
+       "current": "−1,835",
+       "prior": "214",
+       "effect": "−2,049",
+       "sign": 1,
+       "printed": [
+        "-1835",
+        "214"
+       ],
+       "exact": "-2.049E+9"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Other liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-295",
+       "current": "1,769",
+       "prior": "193",
+       "effect": "+1,576",
+       "sign": 1,
+       "printed": [
+        "1769",
+        "193"
+       ],
+       "exact": "1.576E+9"
+      },
+      {
+       "label": "Deferred income taxes",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-265",
+       "current": "226",
+       "prior": "−1,133",
+       "effect": "+1,359",
+       "sign": 1,
+       "printed": [
+        "226",
+        "-1133"
+       ],
+       "exact": "1.359E+9"
+      },
+      {
+       "label": "(Gains) losses on divestitures, investments and other, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-268",
+       "current": "−1,358",
+       "prior": "−38",
+       "effect": "−1,320",
+       "sign": 1,
+       "printed": [
+        "-1358",
+        "-38"
+       ],
+       "exact": "-1.320E+9"
+      },
+      {
+       "label": "Deferred revenue",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-292",
+       "current": "1,125",
+       "prior": "248",
+       "effect": "+877",
+       "sign": 1,
+       "printed": [
+        "1125",
+        "248"
+       ],
+       "exact": "8.77E+8"
+      },
+      {
+       "label": "Accounts receivable",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-271",
+       "current": "−832",
+       "prior": "−22",
+       "effect": "−810",
+       "sign": 1,
+       "printed": [
+        "-832",
+        "-22"
+       ],
+       "exact": "-8.10E+8"
+      },
+      {
+       "label": "Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-283",
+       "current": "842",
+       "prior": "257",
+       "effect": "+585",
+       "sign": 1,
+       "printed": [
+        "842",
+        "257"
+       ],
+       "exact": "5.85E+8"
+      },
+      {
+       "label": "Other assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-280",
+       "current": "−1,032",
+       "prior": "−499",
+       "effect": "−533",
+       "sign": 1,
+       "printed": [
+        "-1032",
+        "-499"
+       ],
+       "exact": "-5.33E+8"
+      },
+      {
+       "label": "Accrued compensation",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-289",
+       "current": "457",
+       "prior": "−53",
+       "effect": "+510",
+       "sign": 1,
+       "printed": [
+        "457",
+        "-53"
+       ],
+       "exact": "5.10E+8"
+      },
+      {
+       "label": "Income taxes, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-286",
+       "current": "−2,304",
+       "prior": "−1,839",
+       "effect": "−465",
+       "sign": 1,
+       "printed": [
+        "-2304",
+        "-1839"
+       ],
+       "exact": "-4.65E+8"
+      },
+      {
+       "label": "Depreciation, amortization, and other",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-256",
+       "current": "2,540",
+       "prior": "2,811",
+       "effect": "−271",
+       "sign": 1,
+       "printed": [
+        "2540",
+        "2811"
+       ],
+       "exact": "-2.71E+8"
+      },
+      {
+       "label": "Share-based compensation expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-259",
+       "current": "3,830",
+       "prior": "3,641",
+       "effect": "+189",
+       "sign": 1,
+       "printed": [
+        "3830",
+        "3641"
+       ],
+       "exact": "1.89E+8"
+      },
+      {
+       "label": "Provision for receivables",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-262",
+       "current": "23",
+       "prior": "24",
+       "effect": "−1",
+       "sign": 1,
+       "printed": [
+        "23",
+        "24"
+       ],
+       "exact": "-1E+6"
+      }
+     ],
+     "rest_effect": "+1,696",
+     "total": "−16",
+     "exact_total": "-16000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "14,177",
+      "14,193"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0000858877-26-000132-live-p0400",
+     "quotes": [
+      "Our net cash provided by operating activities in fiscal 2026 was flat compared to fiscal 2025, primarily driven by higher cash collections offset by higher payments made to contract manufacturers and suppliers and our final U.S. transition tax payment of $2.3 billion associated with the one-time U.S. transition tax on accumulated earnings for foreign subsidiaries as a result of the Tax Act."
+     ],
+     "section": "LIQUIDITY AND CAPITAL RESOURCES → Balance Sheet and Cash Flows",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "support": "supported",
+     "subject": "operating cash flow",
+     "periods": "FY2026 compared with FY2025"
+    }
+   ],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000858877-26-000132-live-p0400",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating cash flow values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+      "supported",
+      "Passage 1 provides management’s explanation for the requested measure and fiscal-year comparison, including the primary driver and both stated offsets."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management said net cash provided by operating activities was flat in fiscal 2026 compared with fiscal 2025, primarily because higher cash collections were offset by higher payments to contract manufacturers and suppliers and the final $2.3 billion U.S. transition tax payment."
+     ],
+     [
+      "SOL review",
+      "Passage 1 provides management’s explanation for the requested measure and fiscal-year comparison, including the primary driver and both stated offsets."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_OCF_003",
+   "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Operating cash flow: USD 14,177 million in FY2026."
+    ],
+    [
+     "calculation",
+     "Net income plus the listed items: USD 14,177 million."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Net income",
+     "printed_label": "Net income",
+     "period": "2026-07-25",
+     "value": "13267000000",
+     "unit": "USD",
+     "display": "13,267",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-253",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r004"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Depreciation, amortization, and other",
+     "printed_label": "Depreciation, amortization, and other",
+     "period": "2026-07-25",
+     "value": "2540000000",
+     "unit": "USD",
+     "display": "2,540",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-256",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r006"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Share-based compensation expense",
+     "printed_label": "Share-based compensation expense",
+     "period": "2026-07-25",
+     "value": "3830000000",
+     "unit": "USD",
+     "display": "3,830",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-259",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r007"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Provision for receivables",
+     "printed_label": "Provision for receivables",
+     "period": "2026-07-25",
+     "value": "23000000",
+     "unit": "USD",
+     "display": "23",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-262",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r008"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Deferred income taxes",
+     "printed_label": "Deferred income taxes",
+     "period": "2026-07-25",
+     "value": "226000000",
+     "unit": "USD",
+     "display": "226",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-265",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r009"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "(Gains) losses on divestitures, investments and other, net",
+     "printed_label": "(Gains) losses on divestitures, investments and other, net",
+     "period": "2026-07-25",
+     "value": "-1358000000",
+     "unit": "USD",
+     "display": "−1,358",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-268",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r010"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts receivable",
+     "printed_label": "Accounts receivable",
+     "period": "2026-07-25",
+     "value": "-832000000",
+     "unit": "USD",
+     "display": "−832",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-271",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r012"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2026-07-25",
+     "value": "-2541000000",
+     "unit": "USD",
+     "display": "−2,541",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-274",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r013"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Financing receivables",
+     "printed_label": "Financing receivables",
+     "period": "2026-07-25",
+     "value": "-1835000000",
+     "unit": "USD",
+     "display": "−1,835",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-277",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r014"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other assets",
+     "printed_label": "Other assets",
+     "period": "2026-07-25",
+     "value": "-1032000000",
+     "unit": "USD",
+     "display": "−1,032",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-280",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r015"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable",
+     "printed_label": "Accounts payable",
+     "period": "2026-07-25",
+     "value": "842000000",
+     "unit": "USD",
+     "display": "842",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-283",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r016"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Income taxes, net",
+     "printed_label": "Income taxes, net",
+     "period": "2026-07-25",
+     "value": "-2304000000",
+     "unit": "USD",
+     "display": "−2,304",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-286",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r017"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accrued compensation",
+     "printed_label": "Accrued compensation",
+     "period": "2026-07-25",
+     "value": "457000000",
+     "unit": "USD",
+     "display": "457",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-289",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r018"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Deferred revenue",
+     "printed_label": "Deferred revenue",
+     "period": "2026-07-25",
+     "value": "1125000000",
+     "unit": "USD",
+     "display": "1,125",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-292",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r019"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other liabilities",
+     "printed_label": "Other liabilities",
+     "period": "2026-07-25",
+     "value": "1769000000",
+     "unit": "USD",
+     "display": "1,769",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-295",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r020"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Net cash provided by operating activities",
+     "period": "2026-07-25",
+     "value": "14177000000",
+     "unit": "USD",
+     "display": "14,177",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0000858877-26-000132-t0058-r021"
+    }
+   ],
+   "absent": [
+    [
+     "Net income",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Depreciation, amortization, and other",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Share-based compensation expense",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Provision for receivables",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Deferred income taxes",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "(Gains) losses on divestitures, investments and other, net",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts receivable",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Inventories",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Financing receivables",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Other assets",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts payable",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Income taxes, net",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Accrued compensation",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Deferred revenue",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Other liabilities",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "operating_cash_flow",
+     "2025-07-26",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net income plus the listed items",
+     "formula": "Net income + 14 items",
+     "current": "14,177",
+     "prior": "",
+     "change": "",
+     "unit": "USD million",
+     "exact": {
+      "USD": "14177000000"
+     },
+     "findings": [],
+     "rounding": null,
+     "inputs": [
+      {
+       "name": "Net income",
+       "period": "2026-07-25",
+       "display": "13,267",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-253"
+      },
+      {
+       "name": "Depreciation, amortization, and other",
+       "period": "2026-07-25",
+       "display": "2,540",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-256"
+      },
+      {
+       "name": "Share-based compensation expense",
+       "period": "2026-07-25",
+       "display": "3,830",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-259"
+      },
+      {
+       "name": "Provision for receivables",
+       "period": "2026-07-25",
+       "display": "23",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-262"
+      },
+      {
+       "name": "Deferred income taxes",
+       "period": "2026-07-25",
+       "display": "226",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-265"
+      },
+      {
+       "name": "(Gains) losses on divestitures, investments and other, net",
+       "period": "2026-07-25",
+       "display": "−1,358",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-268"
+      },
+      {
+       "name": "Accounts receivable",
+       "period": "2026-07-25",
+       "display": "−832",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-271"
+      },
+      {
+       "name": "Inventories",
+       "period": "2026-07-25",
+       "display": "−2,541",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-274"
+      },
+      {
+       "name": "Financing receivables",
+       "period": "2026-07-25",
+       "display": "−1,835",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-277"
+      },
+      {
+       "name": "Other assets",
+       "period": "2026-07-25",
+       "display": "−1,032",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-280"
+      },
+      {
+       "name": "Accounts payable",
+       "period": "2026-07-25",
+       "display": "842",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-283"
+      },
+      {
+       "name": "Income taxes, net",
+       "period": "2026-07-25",
+       "display": "−2,304",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-286"
+      },
+      {
+       "name": "Accrued compensation",
+       "period": "2026-07-25",
+       "display": "457",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-289"
+      },
+      {
+       "name": "Deferred revenue",
+       "period": "2026-07-25",
+       "display": "1,125",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-292"
+      },
+      {
+       "name": "Other liabilities",
+       "period": "2026-07-25",
+       "display": "1,769",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-295"
+      },
+      {
+       "name": "Net cash provided by operating activities",
+       "period": "2026-07-25",
+       "display": "14,177",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-298"
+      }
+     ],
+     "note": "Equals Net cash provided by operating activities as printed."
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 0,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+      "supported",
+      "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+     ],
+     [
+      "R2",
+      "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+      "supported",
+      "Original consolidated statement rows, presentation signs, USD, annual context and sum verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_INV_001",
+   "question": "How did management explain the change in inventory balances during the period?",
+   "numbers": "verified",
+   "cause": "explained",
+   "summary": [
+    [
+     "fact",
+     "Inventories: USD 5,694 million in FY2026, USD 3,164 million in FY2025."
+    ],
+    [
+     "calculation",
+     "Change in inventories: USD +2,530 million (+80.0%)."
+    ],
+    [
+     "explanation",
+     "Supported explanation, in the company's own words: “Inventories were $5.7 billion as of July 25, 2026 compared with $3.2 billion as of July 26, 2025, reflecting increased demand for our Cisco Silicon One and the impact of higher memory prices.”"
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2026-07-25",
+     "value": "5694000000",
+     "unit": "USD",
+     "display": "5,694",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-62",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r008:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2025-07-26",
+     "value": "3164000000",
+     "unit": "USD",
+     "display": "3,164",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-63",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r008:2025-07-26"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in inventories",
+     "formula": "current year − prior year",
+     "current": "5,694",
+     "prior": "3,164",
+     "change": "+2,530",
+     "inputs": [
+      {
+       "name": "Inventories",
+       "period": "2026-07-25",
+       "display": "5,694",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-62"
+      },
+      {
+       "name": "Inventories",
+       "period": "2025-07-26",
+       "display": "3,164",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-63"
+      }
+     ],
+     "exact": {
+      "USD": "2530000000",
+      "%": "63250/791"
+     },
+     "findings": [
+      "0000858877-26-000132-t0055-r008:yoy"
+     ],
+     "rounding": null,
+     "growth": "+80.0%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Inventory growth minus revenue growth",
+     "formula": "inventory growth − revenue growth",
+     "current": "+80.0%",
+     "prior": "+11.8%",
+     "change": "+68.19 pp",
+     "inputs": [
+      {
+       "name": "Inventories",
+       "period": "2026-07-25",
+       "display": "5,694",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-62"
+      },
+      {
+       "name": "Inventories",
+       "period": "2025-07-26",
+       "display": "3,164",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-63"
+      },
+      {
+       "name": "Revenue",
+       "period": "2026-07-25",
+       "display": "63,325",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-144"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-07-26",
+       "display": "56,654",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-145"
+      }
+     ],
+     "exact": {
+      "percentage points": "1527844700/22406657"
+     },
+     "findings": [],
+     "rounding": "Rounding: the rounded figures shown give 68.2 pp; the unrounded amounts give 68.19 pp.",
+     "columns": [
+      "Inventory growth",
+      "Revenue growth",
+      "Gap"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0000858877-26-000132-live-p0310",
+     "quotes": [
+      "Inventories were $5.7 billion as of July 25, 2026 compared with $3.2 billion as of July 26, 2025, reflecting increased demand for our Cisco Silicon One and the impact of higher memory prices."
+     ],
+     "section": "CISCO SYSTEMS, INC. → MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS (Continued)",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "support": "supported",
+     "subject": "inventories",
+     "periods": "FY2026 compared with FY2025"
+    }
+   ],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000858877-26-000132-live-p0414",
+     "quotes": [
+      "The combined increase of 112% in our inventory and inventory purchase commitments as compared with the end of fiscal 2025 was primarily related to commitments with contract manufacturers and suppliers related to manufacturing Cisco Silicon One and other products to meet the demand from hyperscalers and other customers."
+     ],
+     "section": "CISCO SYSTEMS, INC. → MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS (Continued)",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "inventory_and_purchase_commitments_combined",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.1",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000858877-26-000132-live-p0415",
+     "quotes": [
+      "In recent periods, we have increased our levels of inventory and purchase commitments with contract manufacturers and suppliers primarily related to Cisco Silicon One. The increases during fiscal 2026 were primarily due to arrangements to secure supply and pricing for certain product components, including memory, and commitments with contract manufacturers to meet customer demand and help manage lead times."
+     ],
+     "section": "CISCO SYSTEMS, INC. → MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS (Continued)",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "inventory_and_purchase_commitment_levels",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000858877-26-000132-live-p0310",
+      "used",
+      "accepted (direct)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify period-end inventory balances for both reporting dates.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosure that directly explains the change in total ending inventory, with matching period and accounting scope.",
+      "supported",
+      "Passage 2 directly explains the increase in Cisco’s total ending inventory from fiscal 2025 to fiscal 2026."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management said Cisco's total ending inventory increased from $3.2 billion at July 26, 2025 to $5.7 billion at July 25, 2026, reflecting increased demand for Cisco Silicon One and the impact of higher memory prices."
+     ],
+     [
+      "SOL review",
+      "Passage 2 directly explains the increase in Cisco’s total ending inventory from fiscal 2025 to fiscal 2026."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_REV_001",
+   "question": "How did management explain the change in revenue during the period?",
+   "numbers": "verified",
+   "cause": "partly_explained",
+   "summary": [
+    [
+     "fact",
+     "Revenue: USD 63,325 million in FY2026, USD 56,654 million in FY2025."
+    ],
+    [
+     "calculation",
+     "Change in revenue: USD +6,671 million (+11.8%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Product (+6,687 USD million), Services (−16 USD million)."
+    ],
+    [
+     "explanation",
+     "Partial explanation, in the company's own words: “Total revenue in fiscal 2026 increased by 12% compared with fiscal 2025. Product revenue increased by 16% and services revenue was flat. Our total revenue reflected growth across each of our geographic segments.”"
+    ],
+    [
+     "gap",
+     "The explanation covers only part of the change. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total revenue",
+     "period": "2026-07-25",
+     "value": "63325000000",
+     "unit": "USD",
+     "display": "63,325",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-144",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000858877-26-000132-t0056-r006:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Total revenue",
+     "period": "2025-07-26",
+     "value": "56654000000",
+     "unit": "USD",
+     "display": "56,654",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-145",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0000858877-26-000132-t0056-r006:2025-07-26"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "63,325",
+     "prior": "56,654",
+     "change": "+6,671",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2026-07-25",
+       "display": "63,325",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-144"
+      },
+      {
+       "name": "Revenue",
+       "period": "2025-07-26",
+       "display": "56,654",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-145"
+      }
+     ],
+     "exact": {
+      "USD": "6671000000",
+      "%": "333550/28327"
+     },
+     "findings": [
+      "0000858877-26-000132-t0056-r006:yoy"
+     ],
+     "rounding": null,
+     "growth": "+11.8%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "revenue",
+     "name": "Revenue",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Product",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-138",
+       "current": "48,295",
+       "prior": "41,608",
+       "effect": "+6,687",
+       "sign": 1,
+       "printed": [
+        "48295",
+        "41608"
+       ],
+       "exact": "6.687E+9"
+      },
+      {
+       "label": "Services",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-141",
+       "current": "15,030",
+       "prior": "15,046",
+       "effect": "−16",
+       "sign": 1,
+       "printed": [
+        "15030",
+        "15046"
+       ],
+       "exact": "-1.6E+7"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "+6,671",
+     "exact_total": "6671000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "63,325",
+      "56,654"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0000858877-26-000132-live-p0331",
+     "quotes": [
+      "Total revenue in fiscal 2026 increased by 12% compared with fiscal 2025. Product revenue increased by 16% and services revenue was flat. Our total revenue reflected growth across each of our geographic segments."
+     ],
+     "section": "RESULTS OF OPERATIONS → Revenue",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "support": "partial",
+     "subject": "revenue",
+     "periods": "FY2026 compared with FY2025"
+    }
+   ],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "incomplete",
+     "label": "Explanation incomplete",
+     "text": "The explanation in block 3 does not cover the whole change in revenue.",
+     "next": "Check whether other reasons exist.",
+     "low": false,
+     "no": "4.1",
+     "about": "revenue, FY2026 compared with FY2025",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "no_reason",
+     "label": "No reason in this passage",
+     "text": "A model judged that this passage is about revenue but does not give a reason for the change. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000858877-26-000132-live-p0287",
+     "quotes": [
+      "In fiscal 2026, we delivered strong revenue growth and profitability in a continued positive demand environment. Total revenue was $63.3 billion, an increase of 12% compared with fiscal 2025. Within total revenue, product revenue increased by 16% and services revenue was flat."
+     ],
+     "section": "CISCO SYSTEMS, INC. → Fiscal 2026 Compared with Fiscal 2025",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0000858877-26-000132-live-p0294",
+     "quotes": [
+      "The increase in Networking reflected growth in AI infrastructure and data center switching."
+     ],
+     "section": "CISCO SYSTEMS, INC. → Fourth Quarter Snapshot",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "networking_product_revenue",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.3",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Partially Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0000858877-26-000132-live-p0331",
+      "used",
+      "accepted (partial)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify comparable consolidated revenue values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+      "partial",
+      "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management said consolidated revenue increased 12% in fiscal 2026 compared with fiscal 2025, with product revenue up 16%, services revenue flat, and growth across each geographic segment. The disclosure does not identify what drove geographic growth or material offsets."
+     ],
+     [
+      "Follow-up question from the model",
+      "The available management disclosure only partially explains the fiscal 2026 revenue change; specific drivers of geographic growth and material offsets are not confirmed."
+     ],
+     [
+      "SOL review",
+      "The filing links the fiscal 2026 increase in consolidated revenue to growth across all geographic segments, but the supplied passages do not explain the underlying full-year drivers or establish whether material offsets existed."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_CA_001",
+   "question": "What were the main components of current assets at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current assets: USD 38,665 million in FY2026, USD 34,986 million in FY2025."
+    ],
+    [
+     "calculation",
+     "Change in total current assets: USD +3,679 million (+10.5%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Investments (22.5%), Accounts receivable, net of allowance of $78 at July 25, 2026 and $69 at July 26, 2025 (19.3%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Cash and cash equivalents",
+     "printed_label": "Cash and cash equivalents",
+     "period": "2026-07-25",
+     "value": "7218000000",
+     "unit": "USD",
+     "display": "7,218",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-54",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r005:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Investments",
+     "printed_label": "Investments",
+     "period": "2026-07-25",
+     "value": "8700000000",
+     "unit": "USD",
+     "display": "8,700",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-56",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r006:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "accounts_receivable",
+     "name": "Accounts receivable",
+     "printed_label": "Accounts receivable, net of allowance of $78 at July 25, 2026 and $69 at July 26, 2025",
+     "period": "2026-07-25",
+     "value": "7470000000",
+     "unit": "USD",
+     "display": "7,470",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-60",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r007:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "inventory",
+     "name": "Inventories",
+     "printed_label": "Inventories",
+     "period": "2026-07-25",
+     "value": "5694000000",
+     "unit": "USD",
+     "display": "5,694",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-62",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r008:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Financing receivables, net",
+     "printed_label": "Financing receivables, net",
+     "period": "2026-07-25",
+     "value": "3392000000",
+     "unit": "USD",
+     "display": "3,392",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-64",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r009:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current assets",
+     "printed_label": "Other current assets",
+     "period": "2026-07-25",
+     "value": "6191000000",
+     "unit": "USD",
+     "display": "6,191",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-66",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r010:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2026-07-25",
+     "value": "38665000000",
+     "unit": "USD",
+     "display": "38,665",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-68",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r011:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "printed_label": "Total current assets",
+     "period": "2025-07-26",
+     "value": "34986000000",
+     "unit": "USD",
+     "display": "34,986",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-69",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Cash and cash equivalents",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Investments",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "accounts_receivable",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "inventory",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Financing receivables, net",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current assets",
+     "2025-07-26",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current assets",
+     "formula": "current year − prior year",
+     "current": "38,665",
+     "prior": "34,986",
+     "change": "+3,679",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2026-07-25",
+       "display": "38,665",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-68"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2025-07-26",
+       "display": "34,986",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-69"
+      }
+     ],
+     "exact": {
+      "USD": "3679000000",
+      "%": "183950/17493"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+10.5%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.93x",
+     "prior": "1.00x",
+     "change": "−0.07x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2026-07-25",
+       "display": "38,665",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-68"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2025-07-26",
+       "display": "34,986",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-69"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2026-07-25",
+       "display": "41,525",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-96"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-07-26",
+       "display": "35,064",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-97"
+      }
+     ],
+     "exact": {
+      "x": "-294073/4412220"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "current_assets",
+     "name": "Total current assets",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Investments",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-56",
+       "current": "8,700",
+       "prior": "7,764",
+       "effect": "22.5%",
+       "sign": 1,
+       "printed": [
+        "8700",
+        "7764"
+       ],
+       "exact": "1740/7733"
+      },
+      {
+       "label": "Accounts receivable, net of allowance of $78 at July 25, 2026 and $69 at July 26, 2025",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-60",
+       "current": "7,470",
+       "prior": "6,701",
+       "effect": "19.3%",
+       "sign": 1,
+       "printed": [
+        "7470",
+        "6701"
+       ],
+       "exact": "1494/7733"
+      },
+      {
+       "label": "Cash and cash equivalents",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-54",
+       "current": "7,218",
+       "prior": "8,346",
+       "effect": "18.7%",
+       "sign": 1,
+       "printed": [
+        "7218",
+        "8346"
+       ],
+       "exact": "7218/38665"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Other current assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-66",
+       "current": "6,191",
+       "prior": "5,950",
+       "effect": "16.0%",
+       "sign": 1,
+       "printed": [
+        "6191",
+        "5950"
+       ],
+       "exact": "6191/38665"
+      },
+      {
+       "label": "Inventories",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-62",
+       "current": "5,694",
+       "prior": "3,164",
+       "effect": "14.7%",
+       "sign": 1,
+       "printed": [
+        "5694",
+        "3164"
+       ],
+       "exact": "5694/38665"
+      },
+      {
+       "label": "Financing receivables, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-64",
+       "current": "3,392",
+       "prior": "3,061",
+       "effect": "8.8%",
+       "sign": 1,
+       "printed": [
+        "3392",
+        "3061"
+       ],
+       "exact": "3392/38665"
+      }
+     ],
+     "rest_effect": "39.5%",
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "38,665",
+      "34,986"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current asset line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_CL_001",
+   "question": "What were the main components of current liabilities at the reporting date?",
+   "numbers": "verified",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "fact",
+     "Total current liabilities: USD 41,525 million in FY2026, USD 35,064 million in FY2025."
+    ],
+    [
+     "calculation",
+     "Change in total current liabilities: USD +6,461 million (+18.4%)."
+    ],
+    [
+     "calculation",
+     "Largest lines: Deferred revenue (40.9%), Short-term debt (24.5%)."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Short-term debt",
+     "printed_label": "Short-term debt",
+     "period": "2026-07-25",
+     "value": "10161000000",
+     "unit": "USD",
+     "display": "10,161",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-84",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r021:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accounts payable",
+     "printed_label": "Accounts payable",
+     "period": "2026-07-25",
+     "value": "3366000000",
+     "unit": "USD",
+     "display": "3,366",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-86",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r022:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Income taxes payable",
+     "printed_label": "Income taxes payable",
+     "period": "2026-07-25",
+     "value": "190000000",
+     "unit": "USD",
+     "display": "190",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-88",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r023:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Accrued compensation",
+     "printed_label": "Accrued compensation",
+     "period": "2026-07-25",
+     "value": "4057000000",
+     "unit": "USD",
+     "display": "4,057",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-90",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r024:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Deferred revenue",
+     "printed_label": "Deferred revenue",
+     "period": "2026-07-25",
+     "value": "16988000000",
+     "unit": "USD",
+     "display": "16,988",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-92",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r025:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": null,
+     "name": "Other current liabilities",
+     "printed_label": "Other current liabilities",
+     "period": "2026-07-25",
+     "value": "6763000000",
+     "unit": "USD",
+     "display": "6,763",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-94",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r026:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2026-07-25",
+     "value": "41525000000",
+     "unit": "USD",
+     "display": "41,525",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-96",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0000858877-26-000132-t0055-r027:2026-07-25"
+    },
+    {
+     "category": "fact",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "printed_label": "Total current liabilities",
+     "period": "2025-07-26",
+     "value": "35064000000",
+     "unit": "USD",
+     "display": "35,064",
+     "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-97",
+     "how": "Verified by the engine",
+     "statement": "balance"
+    }
+   ],
+   "absent": [
+    [
+     "Short-term debt",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Accounts payable",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Income taxes payable",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Accrued compensation",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Deferred revenue",
+     "2025-07-26",
+     "Not requested",
+     null
+    ],
+    [
+     "Other current liabilities",
+     "2025-07-26",
+     "Not requested",
+     null
+    ]
+   ],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in total current liabilities",
+     "formula": "current year − prior year",
+     "current": "41,525",
+     "prior": "35,064",
+     "change": "+6,461",
+     "inputs": [
+      {
+       "name": "Total current liabilities",
+       "period": "2026-07-25",
+       "display": "41,525",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-96"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-07-26",
+       "display": "35,064",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-97"
+      }
+     ],
+     "exact": {
+      "USD": "6461000000",
+      "%": "161525/8766"
+     },
+     "findings": [],
+     "rounding": null,
+     "growth": "+18.4%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Current ratio",
+     "formula": "current assets ÷ current liabilities",
+     "current": "0.93x",
+     "prior": "1.00x",
+     "change": "−0.07x",
+     "inputs": [
+      {
+       "name": "Total current assets",
+       "period": "2026-07-25",
+       "display": "38,665",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-68"
+      },
+      {
+       "name": "Total current assets",
+       "period": "2025-07-26",
+       "display": "34,986",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-69"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2026-07-25",
+       "display": "41,525",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-96"
+      },
+      {
+       "name": "Total current liabilities",
+       "period": "2025-07-26",
+       "display": "35,064",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-97"
+      }
+     ],
+     "exact": {
+      "x": "-294073/4412220"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "level",
+     "rounding": null,
+     "rest_rounding": "Rounding: the rounded figures shown give 18.4%; the unrounded amounts give 18.3%.",
+     "metric": "current_liabilities",
+     "name": "Total current liabilities",
+     "statement": "balance",
+     "lines": [
+      {
+       "label": "Deferred revenue",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-92",
+       "current": "16,988",
+       "prior": "16,416",
+       "effect": "40.9%",
+       "sign": 1,
+       "printed": [
+        "16988",
+        "16416"
+       ],
+       "exact": "16988/41525"
+      },
+      {
+       "label": "Short-term debt",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-84",
+       "current": "10,161",
+       "prior": "5,232",
+       "effect": "24.5%",
+       "sign": 1,
+       "printed": [
+        "10161",
+        "5232"
+       ],
+       "exact": "10161/41525"
+      },
+      {
+       "label": "Other current liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-94",
+       "current": "6,763",
+       "prior": "5,420",
+       "effect": "16.3%",
+       "sign": 1,
+       "printed": [
+        "6763",
+        "5420"
+       ],
+       "exact": "6763/41525"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Accrued compensation",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-90",
+       "current": "4,057",
+       "prior": "3,611",
+       "effect": "9.8%",
+       "sign": 1,
+       "printed": [
+        "4057",
+        "3611"
+       ],
+       "exact": "4057/41525"
+      },
+      {
+       "label": "Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-86",
+       "current": "3,366",
+       "prior": "2,528",
+       "effect": "8.1%",
+       "sign": 1,
+       "printed": [
+        "3366",
+        "2528"
+       ],
+       "exact": "306/3775"
+      },
+      {
+       "label": "Income taxes payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm#f-88",
+       "current": "190",
+       "prior": "1,857",
+       "effect": "0.5%",
+       "sign": 1,
+       "printed": [
+        "190",
+        "1857"
+       ],
+       "exact": "38/8305"
+      }
+     ],
+     "rest_effect": "18.3%",
+     "total": "100.0%",
+     "exact_total": "1",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "41,525",
+      "35,064"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [],
+   "record": {
+    "report_status": "Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Identify current liability line items and values at the reporting date.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Confirm the evidence refers to the consolidated balance sheet and correct reporting date.",
+      "supported",
+      "Original consolidated balance-sheet rows and reporting date verified."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  }
+ ]
+}

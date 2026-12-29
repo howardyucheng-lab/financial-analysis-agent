@@ -1,0 +1,1566 @@
+{
+  "composer_version": 2,
+  "ticker": "NVDA",
+  "filing": {
+    "ticker": "NVDA",
+    "accession": "0001045810-24-000029",
+    "filing_date": "2024-02-21",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm"
+  },
+  "fiscal_metadata": {
+    "target": {
+      "fiscal_year": 2024,
+      "period_end": "2024-01-28",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2024",
+        "DocumentPeriodEndDate": "January 28 , 2024",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2023-01-30"
+      ]
+    },
+    "prior": {
+      "fiscal_year": 2023,
+      "period_end": "2023-01-29",
+      "fiscal_period": "FY",
+      "status": "verified",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm",
+      "source_fields": {
+        "DocumentFiscalYearFocus": "2023",
+        "DocumentPeriodEndDate": "January 29 , 2023",
+        "DocumentFiscalPeriodFocus": "FY"
+      },
+      "issue": null,
+      "verified_period_starts": [
+        "2022-01-31"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "淨利",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify net income values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-24-000029-f-92",
+              "0001045810-24-000029-f-91"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-f-92",
+          "label": "Net income attributable to parent",
+          "value": "4368000000",
+          "unit": "USD",
+          "period": "2023-01-29",
+          "period_start": "2022-01-31",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0001045810-24-000029-f-92"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-92"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-f-91",
+          "label": "Net income attributable to parent",
+          "value": "29760000000",
+          "unit": "USD",
+          "period": "2024-01-28",
+          "period_start": "2023-01-30",
+          "accounting_basis": "consolidated statement; net income attributable to parent",
+          "evidence_ids": [
+            "0001045810-24-000029-f-91"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change",
+          "label": "Net income attributable to parent change",
+          "value": "25392000000",
+          "unit": "USD",
+          "period": [
+            "2023-01-29",
+            "2024-01-28"
+          ],
+          "evidence_ids": [
+            "0001045810-24-000029-f-92",
+            "0001045810-24-000029-f-91"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-92",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-91"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_NET_001:net_income_attributable_to_parent_change_rate",
+          "label": "Net income attributable to parent change rate",
+          "value": "581.3186813186813186813186813",
+          "unit": "%",
+          "period": [
+            "2023-01-29",
+            "2024-01-28"
+          ],
+          "evidence_ids": [
+            "0001045810-24-000029-f-92",
+            "0001045810-24-000029-f-91"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-92",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-91"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [],
+      "evidence_cards": [
+        {
+          "id": "0001045810-24-000029-live-p0381",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "spans": [
+            "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "model_label": "LUNA",
+              "quote": "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue.",
+              "assessment": {
+                "relevance": "context",
+                "reason": "Explains gross-margin improvement, not net income change.",
+                "limitation": "No direct net-income discussion."
+              },
+              "model_item": {
+                "role": "context"
+              },
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_label": "LUNA",
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "unsupported",
+              "evidence_indices": [],
+              "reason": "No passage directly explains the change in net income while preserving its accounting scope."
+            }
+          ]
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Context Only"
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業現金流",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify operating cash flow values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-24-000029-t0024-r020"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0001045810-24-000029-live-p0429"
+            ],
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-t0024-r020:2024-01-28",
+          "label": "Net cash provided by operating activities",
+          "value": "28090000000",
+          "period": "2024-01-28",
+          "unit": "USD",
+          "period_start": "2023-01-30",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0001045810-24-000029-t0024-r020"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-336"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-t0024-r020:2023-01-29",
+          "label": "Net cash provided by operating activities",
+          "value": "5641000000",
+          "period": "2023-01-29",
+          "unit": "USD",
+          "period_start": "2022-01-31",
+          "accounting_basis": "flow",
+          "evidence_ids": [
+            "0001045810-24-000029-t0024-r020"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-337"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-t0024-r020:yoy",
+          "label": "Net cash provided by operating activities YoY",
+          "value": "397.9613543697925899663180287",
+          "unit": "%",
+          "period": [
+            "2023-01-29",
+            "2024-01-28"
+          ],
+          "evidence_ids": [
+            "0001045810-24-000029-t0024-r020"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-337",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-336"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "Management said operating cash flow increased in fiscal 2024 compared with fiscal 2023 due to growth in revenue.",
+            "evidence_ids": [
+              "0001045810-24-000029-live-p0429"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0001045810-24-000029-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "text": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+              "authorized_scope": [
+                {
+                  "index": 1,
+                  "basis": "net_cash_provided_by_operating_activities",
+                  "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+                  "period_matches": true,
+                  "support": "partial",
+                  "reason": "Management explicitly attributes the fiscal 2024 increase over fiscal 2023 to revenue growth. The adjacent disclosure about early customer payments describes accounts receivable without explicitly linking those payments to the operating cash flow change.",
+                  "limitation": "Scope: net_cash_provided_by_operating_activities",
+                  "financial_scope_check": "company_level_section"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "model_label": "LUNA",
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "operating_cash_flow_movement",
+            "role": "partial",
+            "source_quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+            "limitation": "Identifies the driver of the increase but states no offset."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Directly explains the operating cash flow increase and identifies revenue growth as the driver.",
+            "limitation": "Does not state an offset."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+          "model_item": {
+            "index": 1,
+            "basis": "net_cash_provided_by_operating_activities",
+            "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+            "period_matches": true,
+            "support": "partial",
+            "reason": "Management explicitly attributes the fiscal 2024 increase over fiscal 2023 to revenue growth. The adjacent disclosure about early customer payments describes accounts receivable without explicitly linking those payments to the operating cash flow change."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "spans": [
+            "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "model_label": "LUNA",
+              "id": "0001045810-24-000029-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Liquidity and Capital Resources"
+              ],
+              "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 1,
+                "source_basis": "operating_cash_flow_movement",
+                "role": "partial",
+                "source_quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+                "limitation": "Identifies the driver of the increase but states no offset."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Directly explains the operating cash flow increase and identifies revenue growth as the driver.",
+                "limitation": "Does not state an offset."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Liquidity and Capital Resources"
+              ],
+              "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+              "model_item": {
+                "index": 1,
+                "basis": "net_cash_provided_by_operating_activities",
+                "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+                "period_matches": true,
+                "support": "partial",
+                "reason": "Management explicitly attributes the fiscal 2024 increase over fiscal 2023 to revenue growth. The adjacent disclosure about early customer payments describes accounts receivable without explicitly linking those payments to the operating cash flow change."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001045810-24-000029-live-p0429",
+              "role": "partial",
+              "reason": "company_level_section",
+              "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Liquidity and Capital Resources"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "named_measure_check": {
+                "asked": "operating cash flow",
+                "named": "net_cash_provided_by_operating_activities",
+                "result": "MATCH",
+                "detail": null,
+                "rule_before": "company_level_section"
+              },
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        }
+      ],
+      "model_label": "LUNA",
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Management attributes the operating cash flow increase to revenue growth, but no offset is stated."
+            }
+          ]
+        },
+        "sol": {
+          "status": "partial",
+          "reason": "The filing identifies revenue growth as a driver of the increase in net cash provided by operating activities but does not state an offset for that change."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+            "status": "partial",
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [
+          "The available evidence assessment is partial: it does not fully confirm all stated drivers and offsets behind the change. The nearby disclosure about early customer payments is not explicitly linked to the operating cash flow change."
+        ],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Partially Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_OCF_003",
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營業現金流",
+      "retrieved_count": 0,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+          "llm_evaluation": {
+            "status": "not_evaluated",
+            "evidence_ids": [],
+            "reason": "Row 11 has an ambiguous rendered value."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+          "llm_evaluation": {
+            "status": "not_evaluated",
+            "evidence_ids": [],
+            "reason": "Row 11 has an ambiguous rendered value."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [],
+      "authorized_explanations": [],
+      "structured_reconciliation": {
+        "reconciliation": {
+          "status": "data_unavailable",
+          "reason": "Row 11 has an ambiguous rendered value."
+        }
+      },
+      "review_observations": [],
+      "evidence_cards": [],
+      "model_review": {},
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R1",
+            "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+            "status": "not_evaluated",
+            "reason": "Row 11 has an ambiguous rendered value.",
+            "python_issues": [],
+            "category": "data_unavailable"
+          },
+          {
+            "requirement_id": "R2",
+            "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+            "status": "not_evaluated",
+            "reason": "Row 11 has an ambiguous rendered value.",
+            "python_issues": [],
+            "category": "data_unavailable"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": null
+    },
+    {
+      "question_id": "Q_AR_001",
+      "question": "How did management explain the change in receivables during the period?",
+      "signal_ids": [
+        "receivables_outgrow_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "本題財務指標",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify the two period-end accounts receivable balances and their change.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-24-000029-f-138",
+              "0001045810-24-000029-f-137"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosure directly explaining the change in accounts receivable during the period.",
+          "llm_evaluation": {
+            "status": "partial",
+            "evidence_ids": [
+              "0001045810-24-000029-live-p0429"
+            ],
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-f-138",
+          "label": "Accounts receivable, net",
+          "value": "3827000000",
+          "unit": "USD",
+          "period": "2023-01-29",
+          "period_start": null,
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001045810-24-000029-f-138"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-138"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-f-137",
+          "label": "Accounts receivable, net",
+          "value": "9999000000",
+          "unit": "USD",
+          "period": "2024-01-28",
+          "period_start": null,
+          "accounting_basis": "consolidated statement",
+          "evidence_ids": [
+            "0001045810-24-000029-f-137"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-137"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_AR_001:accounts_receivable,_net_change",
+          "label": "Accounts receivable, net change",
+          "value": "6172000000",
+          "unit": "USD",
+          "period": [
+            "2023-01-29",
+            "2024-01-28"
+          ],
+          "evidence_ids": [
+            "0001045810-24-000029-f-138",
+            "0001045810-24-000029-f-137"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-138",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-137"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "Q_AR_001:accounts_receivable,_net_change_rate",
+          "label": "Accounts receivable, net change rate",
+          "value": "161.2751502482362163574601516",
+          "unit": "%",
+          "period": [
+            "2023-01-29",
+            "2024-01-28"
+          ],
+          "evidence_ids": [
+            "0001045810-24-000029-f-138",
+            "0001045810-24-000029-f-137"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-138",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-137"
+          ]
+        }
+      ],
+      "authorized_explanations": [
+        {
+          "claim": {
+            "kind": "reported",
+            "claim": "For fiscal 2024, management said the accounts receivable balance reflected $557 million from customer payments received ahead of their invoice due dates. The disclosure identifies a factor affecting the balance, but does not quantify its contribution to the year-over-year change.",
+            "evidence_ids": [
+              "0001045810-24-000029-live-p0429"
+            ]
+          },
+          "sources": [
+            {
+              "id": "0001045810-24-000029-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "text": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+              "authorized_scope": [
+                {
+                  "index": 1,
+                  "basis": "accounts_receivable_balance",
+                  "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+                  "period_matches": true,
+                  "support": "partial",
+                  "reason": "Management identifies $557 million in early customer payments as a factor affecting the fiscal 2024 receivables balance itself, but does not quantify its contribution to the year-over-year change.",
+                  "limitation": "Scope: accounts_receivable_balance",
+                  "financial_scope_check": "company_level_section"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "model_label": "LUNA",
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 1,
+            "source_basis": "ending_inventory",
+            "role": "partial",
+            "source_quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+            "limitation": "Describes the fiscal 2024 balance, not a period-to-period change."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Mentions the receivables balance and explains its fiscal 2024 composition.",
+            "limitation": "Does not compare receivables across periods or directly explain a change."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+          "model_item": {
+            "index": 1,
+            "basis": "accounts_receivable_balance",
+            "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+            "period_matches": true,
+            "support": "partial",
+            "reason": "Management identifies $557 million in early customer payments as a factor affecting the fiscal 2024 receivables balance itself, but does not quantify its contribution to the year-over-year change."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "spans": [
+            "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "model_label": "LUNA",
+              "id": "0001045810-24-000029-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Liquidity and Capital Resources"
+              ],
+              "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 1,
+                "source_basis": "ending_inventory",
+                "role": "partial",
+                "source_quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+                "limitation": "Describes the fiscal 2024 balance, not a period-to-period change."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Mentions the receivables balance and explains its fiscal 2024 composition.",
+                "limitation": "Does not compare receivables across periods or directly explain a change."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Liquidity and Capital Resources"
+              ],
+              "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+              "model_item": {
+                "index": 1,
+                "basis": "accounts_receivable_balance",
+                "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+                "period_matches": true,
+                "support": "partial",
+                "reason": "Management identifies $557 million in early customer payments as a factor affecting the fiscal 2024 receivables balance itself, but does not quantify its contribution to the year-over-year change."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            },
+            {
+              "id": "0001045810-24-000029-live-p0429",
+              "role": "partial",
+              "reason": "company_level_section",
+              "quote": "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.",
+              "section_path": [
+                "Item 7. MD&A",
+                "Liquidity and Capital Resources"
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "named_measure_check": {
+                "asked": "receivables",
+                "named": "accounts_receivable_balance",
+                "result": "MATCH",
+                "detail": null,
+                "rule_before": "company_level_section"
+              },
+              "stage": "scope_authorization"
+            }
+          ],
+          "state": "Authorized"
+        }
+      ],
+      "model_label": "LUNA",
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                1
+              ],
+              "reason": "Management states that the fiscal 2024 receivables balance included $557 million from early customer payments, but does not directly explain a change in receivables between periods."
+            }
+          ]
+        },
+        "sol": {
+          "status": "partial",
+          "reason": "The filing identifies one factor affecting the fiscal 2024 accounts receivable balance but does not fully explain how the balance changed from fiscal 2023."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosure directly explaining the change in accounts receivable during the period.",
+            "status": "partial",
+            "reason": "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [
+          "The available management disclosure is insufficient to fully explain the change in receivables during the period; no other authorized explanation for the change is provided."
+        ],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Partially Answered",
+      "evidence_status": "Authorized"
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "receivables_outgrow_revenue"
+      ],
+      "execution_status": "completed",
+      "target_scope": "consolidated",
+      "metric_label": "營收",
+      "retrieved_count": 15,
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Verify comparable consolidated revenue values for both periods.",
+          "llm_evaluation": {
+            "status": "supported",
+            "evidence_ids": [
+              "0001045810-24-000029-t0020-r004"
+            ],
+            "reason": "Verified original financial rows."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+          "llm_evaluation": {
+            "status": "unsupported",
+            "evidence_ids": [],
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+          },
+          "python_validation": {
+            "valid": true,
+            "issues": []
+          }
+        }
+      ],
+      "verified_findings": [
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-t0020-r004:2024-01-28",
+          "label": "Revenue",
+          "value": "60922000000",
+          "period": "2024-01-28",
+          "unit": "USD",
+          "period_start": "2023-01-30",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-24-000029-t0020-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-49"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-t0020-r004:2023-01-29",
+          "label": "Revenue",
+          "value": "26974000000",
+          "period": "2023-01-29",
+          "unit": "USD",
+          "period_start": "2022-01-31",
+          "accounting_basis": "income",
+          "evidence_ids": [
+            "0001045810-24-000029-t0020-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-50"
+          ]
+        },
+        {
+          "kind": "financial_metric",
+          "metric_id": "0001045810-24-000029-t0020-r004:yoy",
+          "label": "Revenue YoY",
+          "value": "125.8545265811522206569288945",
+          "unit": "%",
+          "period": [
+            "2023-01-29",
+            "2024-01-28"
+          ],
+          "evidence_ids": [
+            "0001045810-24-000029-t0020-r004"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-50",
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-49"
+          ]
+        }
+      ],
+      "authorized_explanations": [],
+      "structured_reconciliation": {},
+      "review_observations": [
+        {
+          "stage": "mini",
+          "model_label": "LUNA",
+          "id": "0001045810-24-000029-live-p0678",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 15. Exhibit and Financial Statement Schedules",
+            "Notes to the Consolidated Financial Statements"
+          ],
+          "quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 7,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+            "limitation": "Explains only the U.S. revenue increase, not the consolidated change or its magnitude."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Provides a cause for the increase in U.S. revenue, a component of consolidated revenue.",
+            "limitation": "Does not explain the overall consolidated revenue change or quantify this driver's contribution."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "model_label": "LUNA",
+          "id": "0001045810-24-000029-live-p0378",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 10,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+            "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains Gaming revenue growth through higher sell-in and growing demand.",
+            "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "mini",
+          "model_label": "LUNA",
+          "id": "0001045810-24-000029-live-p0380",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+          "model_item": {
+            "requirement_id": "R2",
+            "evidence_index": 13,
+            "source_basis": "net_sales",
+            "role": "partial",
+            "source_quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+            "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+          },
+          "assessment": {
+            "relevance": "highly_relevant",
+            "reason": "Explains Automotive revenue growth through growth in self-driving platforms.",
+            "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+          },
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0376",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "quote": "Revenue for fiscal year 2024 was $60.9 billion, up 126% from a year ago.",
+          "model_item": {
+            "index": 1,
+            "basis": "consolidated_net_revenue",
+            "quote": "Revenue for fiscal year 2024 was $60.9 billion, up 126% from a year ago.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Reports the consolidated revenue increase but does not explain it."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0381",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "quote": "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue.",
+          "model_item": {
+            "index": 4,
+            "basis": "consolidated_gross_margin",
+            "quote": "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The stated drivers explain the increase in gross margin, not the change in consolidated net revenue."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+          "model_item": {
+            "index": 5,
+            "basis": "operating_cash_flow",
+            "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "Revenue growth is cited as a cause of higher operating cash flow; the passage does not explain what caused revenue to grow."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0415",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "quote": "Our overall gross margin increased to 72.7% in fiscal year 2024 from 56.9% in fiscal year 2023. The year over year increase was primarily due to strong Data Center revenue growth of 217% and lower net inventory provisions as a percentage of revenue.",
+          "model_item": {
+            "index": 6,
+            "basis": "consolidated_gross_margin",
+            "quote": "Our overall gross margin increased to 72.7% in fiscal year 2024 from 56.9% in fiscal year 2023. The year over year increase was primarily due to strong Data Center revenue growth of 217% and lower net inventory provisions as a percentage of revenue.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The explanation is for the gross margin percentage, not the consolidated net revenue amount."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0678",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 15. Exhibit and Financial Statement Schedules",
+            "Notes to the Consolidated Financial Statements"
+          ],
+          "quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+          "model_item": {
+            "index": 7,
+            "basis": "us_revenue",
+            "quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The stated cause explains U.S. revenue growth and is not explicitly linked to the change in consolidated net revenue."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0378",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+          "model_item": {
+            "index": 10,
+            "basis": "gaming_revenue",
+            "quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The explanation applies to Gaming revenue, not to the change in consolidated net revenue."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        },
+        {
+          "stage": "sol",
+          "id": "0001045810-24-000029-live-p0380",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+          "model_item": {
+            "index": 13,
+            "basis": "automotive_revenue",
+            "quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+            "period_matches": true,
+            "support": "none",
+            "reason": "The explanation applies to Automotive revenue, not to the change in consolidated net revenue."
+          },
+          "assessment": {},
+          "verbatim_in_candidate": true
+        }
+      ],
+      "evidence_cards": [
+        {
+          "id": "0001045810-24-000029-live-p0678",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 15. Exhibit and Financial Statement Schedules",
+            "Notes to the Consolidated Financial Statements"
+          ],
+          "spans": [
+            "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "model_label": "LUNA",
+              "id": "0001045810-24-000029-live-p0678",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 15. Exhibit and Financial Statement Schedules",
+                "Notes to the Consolidated Financial Statements"
+              ],
+              "quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 7,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+                "limitation": "Explains only the U.S. revenue increase, not the consolidated change or its magnitude."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Provides a cause for the increase in U.S. revenue, a component of consolidated revenue.",
+                "limitation": "Does not explain the overall consolidated revenue change or quantify this driver's contribution."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0678",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 15. Exhibit and Financial Statement Schedules",
+                "Notes to the Consolidated Financial Statements"
+              ],
+              "quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+              "model_item": {
+                "index": 7,
+                "basis": "us_revenue",
+                "quote": "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The stated cause explains U.S. revenue growth and is not explicitly linked to the change in consolidated net revenue."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-24-000029-live-p0378",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "spans": [
+            "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "model_label": "LUNA",
+              "id": "0001045810-24-000029-live-p0378",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2024 Summary"
+              ],
+              "quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 10,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+                "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains Gaming revenue growth through higher sell-in and growing demand.",
+                "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0378",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2024 Summary"
+              ],
+              "quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+              "model_item": {
+                "index": 10,
+                "basis": "gaming_revenue",
+                "quote": "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The explanation applies to Gaming revenue, not to the change in consolidated net revenue."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-24-000029-live-p0380",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "spans": [
+            "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms."
+          ],
+          "records": [
+            {
+              "stage": "mini",
+              "model_label": "LUNA",
+              "id": "0001045810-24-000029-live-p0380",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2024 Summary"
+              ],
+              "quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+              "model_item": {
+                "requirement_id": "R2",
+                "evidence_index": 13,
+                "source_basis": "net_sales",
+                "role": "partial",
+                "source_quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+                "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+              },
+              "assessment": {
+                "relevance": "highly_relevant",
+                "reason": "Explains Automotive revenue growth through growth in self-driving platforms.",
+                "limitation": "Segment-specific; does not quantify its contribution to consolidated revenue change."
+              },
+              "verbatim_in_candidate": true
+            },
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0380",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2024 Summary"
+              ],
+              "quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+              "model_item": {
+                "index": 13,
+                "basis": "automotive_revenue",
+                "quote": "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The explanation applies to Automotive revenue, not to the change in consolidated net revenue."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Pending Review"
+        },
+        {
+          "id": "0001045810-24-000029-live-p0376",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "spans": [
+            "Revenue for fiscal year 2024 was $60.9 billion, up 126% from a year ago."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0376",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2024 Summary"
+              ],
+              "quote": "Revenue for fiscal year 2024 was $60.9 billion, up 126% from a year ago.",
+              "model_item": {
+                "index": 1,
+                "basis": "consolidated_net_revenue",
+                "quote": "Revenue for fiscal year 2024 was $60.9 billion, up 126% from a year ago.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Reports the consolidated revenue increase but does not explain it."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0001045810-24-000029-live-p0381",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Fiscal Year 2024 Summary"
+          ],
+          "spans": [
+            "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0381",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Fiscal Year 2024 Summary"
+              ],
+              "quote": "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue.",
+              "model_item": {
+                "index": 4,
+                "basis": "consolidated_gross_margin",
+                "quote": "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The stated drivers explain the increase in gross margin, not the change in consolidated net revenue."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0001045810-24-000029-live-p0429",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Liquidity and Capital Resources"
+          ],
+          "spans": [
+            "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0429",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Liquidity and Capital Resources"
+              ],
+              "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+              "model_item": {
+                "index": 5,
+                "basis": "operating_cash_flow",
+                "quote": "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "Revenue growth is cited as a cause of higher operating cash flow; the passage does not explain what caused revenue to grow."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        },
+        {
+          "id": "0001045810-24-000029-live-p0415",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "section_path": [
+            "Item 7. MD&A",
+            "Gross Profit and Gross Margin"
+          ],
+          "spans": [
+            "Our overall gross margin increased to 72.7% in fiscal year 2024 from 56.9% in fiscal year 2023. The year over year increase was primarily due to strong Data Center revenue growth of 217% and lower net inventory provisions as a percentage of revenue."
+          ],
+          "records": [
+            {
+              "stage": "sol",
+              "id": "0001045810-24-000029-live-p0415",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+              "section_path": [
+                "Item 7. MD&A",
+                "Gross Profit and Gross Margin"
+              ],
+              "quote": "Our overall gross margin increased to 72.7% in fiscal year 2024 from 56.9% in fiscal year 2023. The year over year increase was primarily due to strong Data Center revenue growth of 217% and lower net inventory provisions as a percentage of revenue.",
+              "model_item": {
+                "index": 6,
+                "basis": "consolidated_gross_margin",
+                "quote": "Our overall gross margin increased to 72.7% in fiscal year 2024 from 56.9% in fiscal year 2023. The year over year increase was primarily due to strong Data Center revenue growth of 217% and lower net inventory provisions as a percentage of revenue.",
+                "period_matches": true,
+                "support": "none",
+                "reason": "The explanation is for the gross margin percentage, not the consolidated net revenue amount."
+              },
+              "assessment": {},
+              "verbatim_in_candidate": true
+            }
+          ],
+          "state": "Context Only"
+        }
+      ],
+      "model_label": "LUNA",
+      "model_review": {
+        "mini": {
+          "requirement_evaluations": [
+            {
+              "requirement_id": "R2",
+              "status": "partial",
+              "evidence_indices": [
+                7,
+                10,
+                13
+              ],
+              "reason": "Disclosures explain growth in U.S. revenue and in Gaming and Automotive, but do not explain the overall consolidated revenue change or provide its material drivers and offsets."
+            }
+          ]
+        },
+        "sol": {
+          "status": "unresolved",
+          "reason": "The passages quantify the fiscal 2024 consolidated net revenue increase over fiscal 2023, but none explicitly explains any part of that increase. The causal disclosures address other measures or narrower revenue scopes, so the material drivers and offsets for the consolidated change remain unresolved."
+        }
+      },
+      "limitations_follow_up": {
+        "information_gaps": [
+          {
+            "requirement_id": "R2",
+            "description": "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "status": "unsupported",
+            "reason": "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+            "python_issues": [],
+            "category": "evidence_insufficient"
+          }
+        ],
+        "open_questions": [],
+        "execution_error": null,
+        "untraceable_saved_claims": []
+      },
+      "display_status": "Insufficient Evidence",
+      "evidence_status": "Pending Review"
+    }
+  ]
+}

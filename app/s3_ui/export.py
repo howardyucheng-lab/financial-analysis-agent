@@ -46,7 +46,7 @@ def _tag(service: ReviewService) -> str:
 def status_text(run, q: dict) -> str:
     four = cat.shown(run, q["question_id"])
     if four:
-        return f"Numbers: {cat.numbers_badge(four)[0]}; reason: {cat.cause_badge(four)[0]}"
+        return cat.OUTCOMES[cat.outcome(four)][0]
     return p.status_label(q.get("display_status"))[0]
 
 

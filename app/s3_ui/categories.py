@@ -38,6 +38,21 @@ CAUSE = {
     "not_examined": ("Not examined", "neutral"),
     "not_applicable": ("Not applicable", "neutral"),
 }
+# One status for one question, from the two above. Nothing is decided anew. Green: the system's
+# own checks passed; that does not prove the answer. Red is only for a check that failed.
+OUTCOMES = {  # key: label, tone (theme.css), icon (Material Symbols, bundled with Streamlit)
+    "found": ("Explanation found", "success", "check"),
+    "figures": ("Figures verified", "figures", "calculate"),
+    "partial": ("Partial explanation", "warning", "warning"),
+    "partly": ("Partly verified", "warning", "warning"),
+    "analyst": ("Analyst review needed", "analyst", "person_search"),
+    "failed": ("Check failed", "error", "close"),
+}
+OUTCOME_NOTE = (
+    "Green: the system's checks passed; this does not prove that the answer is right. Yellow: "
+    "only a part is explained or verified. Grey: no sufficient explanation was confirmed, so the "
+    "question is left to an analyst. Red: a check of the figures failed."
+)
 SUPPORT = {
     "supported": ("Supported explanation", ""),
     "partial": ("Partial explanation", " It covers only part of the change."),
@@ -145,6 +160,17 @@ def shown(run, question_id: str) -> dict | None:
 
 def numbers_badge(q: dict) -> tuple[str, str]:
     return NUMBERS[q["numbers"]]
+
+
+def outcome(q: dict) -> str:
+    """The key in OUTCOMES. Figures first: a reason for unverified figures is no answer."""
+    if q["numbers"] in ("review", "unavailable") or (q.get("record") or {}).get("execution_error"):
+        return "failed"
+    if q["numbers"] == "partly":
+        return "partly"
+    if q["cause"] == "not_applicable":  # the question asks for amounts only
+        return "figures" if q["numbers"] == "verified" else "analyst"
+    return {"explained": "found", "partly_explained": "partial"}.get(q["cause"], "analyst")
 
 
 def cause_badge(q: dict) -> tuple[str, str]:
@@ -531,7 +557,11 @@ def _md(items: list) -> list[str]:
 
 
 def to_markdown(run, q: dict) -> list[str]:
-    out = [f"Numbers: **{numbers_badge(q)[0]}** · Reason: **{cause_badge(q)[0]}**", ""]
+    status = (
+        f"Status: **{OUTCOMES[outcome(q)][0]}** · Numbers: **{numbers_badge(q)[0]}** · "
+        f"Reason: **{cause_badge(q)[0]}**"
+    )
+    out = [status, ""]
     out += [f"- **{CATEGORIES[k][1]}:** {_escape(text)}" for k, text in summary(q)] + [""]
     for block in document(run, q):
         number, _, title = CATEGORIES[block.category]
