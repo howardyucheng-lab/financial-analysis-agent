@@ -30,7 +30,7 @@ def companies(text):
     """Rows of the table of members: ticker, name, sector, CIK."""
     out = []
     for row in text.split("\n|-")[1:]:
-        cells = [re.sub(r"\{\{[^{}|]*\|([^{}|]*)[^{}]*\}\}", r"\1", re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", c)).strip() for c in re.split(r"\|\||\n\|", row.strip().lstrip("|"))]; cik = next((c for c in cells if re.fullmatch(r"0\d{9}", c)), None)
+        cells = [re.sub(r"\{\{[^{}|]*\|([^{}|]*)[^{}]*\}\}", r"\1", re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", c)).strip() for c in re.split(r"\n\|\|?|\|\|", row.strip().lstrip("|"))]; cik = next((c for c in cells if re.fullmatch(r"0\d{9}", c)), None)
         if cik: out.append({"ticker": cells[0], "name": cells[1], "sector": cells[2], "cik": int(cik)})
     return list({c["cik"]: c for c in reversed(out)}.values())[::-1]
 
