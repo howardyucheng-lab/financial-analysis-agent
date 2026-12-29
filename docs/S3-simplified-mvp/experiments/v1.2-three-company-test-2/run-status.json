@@ -1,0 +1,88 @@
+{
+ "cap_usd_per_company": 0.5,
+ "switches": {
+  "S3_STATEMENT_FALLBACK": "on",
+  "S3_REPORT_VIEW": "four",
+  "S3_SECOND_REVIEW": "on",
+  "S3_RETRIEVAL_F": "on",
+  "S3_MEASURE_CHECK": "on",
+  "S3_LUNA": "on"
+ },
+ "runs": [
+  {
+   "ticker": "PANW",
+   "exit_code": 0,
+   "seconds": 103.6,
+   "spent": {
+    "calls": 21,
+    "usd_at_the_gate_rates": 0.02568,
+    "highest_need_usd": 0.131906,
+    "not_settled": 0,
+    "by_model": {
+     "text-embedding-3-small": {
+      "calls": 14,
+      "usd": 0.001446
+     },
+     "gpt-6-luna": {
+      "calls": 6,
+      "usd": 0.004111
+     },
+     "gpt-6.2-sol": {
+      "calls": 1,
+      "usd": 0.02012
+     }
+    }
+   }
+  },
+  {
+   "ticker": "UNH",
+   "exit_code": 0,
+   "seconds": 118.1,
+   "spent": {
+    "calls": 22,
+    "usd_at_the_gate_rates": 0.08138,
+    "highest_need_usd": 0.192525,
+    "not_settled": 0,
+    "by_model": {
+     "text-embedding-3-small": {
+      "calls": 12,
+      "usd": 0.000928
+     },
+     "gpt-6-luna": {
+      "calls": 6,
+      "usd": 0.004264
+     },
+     "gpt-6.2-sol": {
+      "calls": 4,
+      "usd": 0.076185
+     }
+    }
+   }
+  },
+  {
+   "ticker": "STZ",
+   "exit_code": 0,
+   "seconds": 71.4,
+   "spent": {
+    "calls": 11,
+    "usd_at_the_gate_rates": 0.020659,
+    "highest_need_usd": 0.129517,
+    "not_settled": 0,
+    "by_model": {
+     "text-embedding-3-small": {
+      "calls": 8,
+      "usd": 0.001095
+     },
+     "gpt-6-luna": {
+      "calls": 2,
+      "usd": 0.001649
+     },
+     "gpt-6.2-sol": {
+      "calls": 1,
+      "usd": 0.017915
+     }
+    }
+   }
+  }
+ ]
+}

@@ -936,3 +936,50 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：付費執行一次，原文、模型回答和要求文字都已核對。
 - **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)、[執行後的標籤](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/labels-after-run.json)、[證據政策](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md)
 - **相關**：BC-60（證據授權）、BC-88、BC-89。
+
+### BC-98｜全公司營收的說明沒有進入前 15 段（UnitedHealth、Constellation Brands）【V1.2 檢索｜Open】
+
+- **現象**：題目問營收為什麼變動，系統回答「沒有找到足夠的說明」。財報其實寫得很清楚：
+  - UnitedHealth p0258：「The increases in revenues were primarily driven by growth in people served through Medicare Advantage …」
+  - Constellation Brands p0334：「Net sales decreased 10% largely due to (i) the loss of net sales as a result of the Wine and Spirits Divestitures …」
+- **影響**：第二次 3 家公司測試中，財報有正確說明的 4 題漏掉 2 題，兩題都是營收。沒有錯誤的說法；畫面寫明「這不代表財報沒有說明」。
+- **原因**：兩段都不在檢索的前 15 段，兩個模型都沒有看到。檢索只依文字相似度排序。進入前 15 段的有投資活動現金流、管理費用和營業利益的段落。**為什麼排名低還沒有確認**，確切名次也沒有計算（需要另外付費產生向量）。
+- **修正方向**：先用已保存的財報離線比較，例如增加名額，或用財報的章節結構找出「營收」小節。不針對單一公司加規則。需要另外核准。
+- **確認程度**：付費執行一次，候選段落和原文都已核對。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+- **相關**：BC-65、BC-87（Starbucks 營收段落也曾經沒有被檢索到）。
+
+### BC-99｜封面日期的另外兩種寫法，整家公司無法分析（Zimmer Biomet、Live Nation）【V1.2 資料匯入｜Open】
+
+- **現象**：
+  - Zimmer Biomet：日期的標記只有「December 31」，年份寫在標記外面，停在「Filing cover period mismatch」。
+  - Live Nation：同一個日期寫了兩次，「2025-12-31」和「December 31, 2025」，程式當成兩個不同的值，停在「Missing or ambiguous DocumentPeriodEndDate」。
+- **影響**：看過的 9 家中有 2 家因此無法分析。沒有錯誤的數字。Carnival 的日期標記也只有「November 30」，但它先被 BC-67 擋下。
+- **原因**：BC-66 的修正只增加「月/日/年」的寫法，沒有處理這兩種。
+- **修正方向**：先把每個值轉成日期再比較是否相同；缺少年份時用同一份封面的會計年度補上，並且仍然要和 SEC 紀錄的期末日相同。需要另外核准。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+- **相關**：BC-66、BC-67。
+
+### BC-100｜營收使用程式不認得的標籤，大部分題目消失（J.M. Smucker）【V1.2 資料匯入｜Open】
+
+- **現象**：損益表有「Net sales」9,050.9 百萬美元，標籤是 `RevenueFromContractWithCustomerIncludingAssessedTax`。系統沒有讀到營收，13 條規則中有 10 條無法判斷（至少 5 條是因為沒有營收），只剩流動資產和流動負債 2 題。
+- **影響**：沒有錯誤的數字，但公司等於沒有被分析。
+- **原因**：這個標籤不在對照表中。BC-95 的修正也沒有作用，因為它只處理「已經讀到一個營收，但和損益表不符」的情形。
+- **修正方向**：完全沒有讀到營收時，也可以使用已驗證的損益表營收列，條件和 BC-95 相同。需要另外核准。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+- **相關**：BC-95。
+
+### BC-101｜資產負債表分成兩頁、兩張表格，程式找不到（NiSource）【V1.2 報表辨識｜Open】
+
+- **現象**：資產在第 71 頁，負債和股東權益在第 72 頁，是兩張表格。程式找不到完整的資產負債表，流動資產、流動負債、應收帳款和債務都沒有讀到，最後 0 題。V1.2 的報表備援也回報「找不到」。
+- **影響**：沒有錯誤的數字，但公司沒有題目。利息費用也沒有讀到（BC-64）。
+- **修正方向**：兩張相連的表格標題都是資產負債表、期末日相同，而且總資產等於負債加權益時，才合併。需要另外核准。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)
+
+### BC-102｜成本項目和營收項目名稱相同，畫面沒有寫明是成本（Palo Alto Networks）【V1.2 畫面｜Open】
+
+- **現象**：營業利益率的說明寫「Subscription and support (−2.59 pp)」。這是訂閱與支援的**成本**，但損益表的營收也有同名的項目，畫面看不出是哪一個。
+- **影響**：數字正確，但讀者可能誤以為訂閱營收讓利潤率下降。營業利益題也有相同的情形（−797 百萬美元）。
+- **原因**：畫面只顯示該列的名稱，沒有帶上它所屬的「Cost of revenue」標題。
+- **修正方向**：同一張報表有相同名稱時，加上所屬的標題。只改畫面，不影響計算。
+- **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test-2/RESULTS.zh-TW.md)

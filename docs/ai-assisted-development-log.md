@@ -2966,3 +2966,16 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Cost: 32 calls, USD 0.552 (estimated 0.51; the answers were longer than assumed). No failed call.
 - Known limits: filings seen before, few answers per passage; the Royal Caribbean passage was refused with today's wording too (0 of 2), so it shows no improvement. Not an independent check.
 - Status: local commit approved; no push, no deployment.
+
+### AI-441: Second three-company test before V1.2: all five conditions passed, two revenue explanations missed (2026-12-29)
+
+- Approved by the Project Developer: download the next companies in the fixed order, lock the answers, one paid run per company with Luna and Sol, at most USD 0.50 each and USD 1.50 in total, no rerun, the same conditions as before although BC-97 is open. Not approved: push, merge, deployment.
+- Order of work: plan committed before the first download (59bcfee); 9 companies looked at, 3 usable (PANW, UNH, STZ); 48 figures typed from the statements and 12 questions answered by reading the filings, committed (7b0cc96); frozen (engine 2d77e3b4, app 6c5e13f0, prompts, models, switches; 87cc2d0); then the runs.
+- Expected: no wrong figure and no wrong passage. Actual: 3 of 3 runs finished, 48 of 48 figures right, 0 wrong passages, 0 numbers without a source, 0 changed quotes, USD 0.128. All five conditions passed.
+- Measures: companies prepared 6 of 9, usable for the test 3 of 9; evidence precision 2 of 2, recall 2 of 4; question precision 2 of 2, recall 2 of 4; correctly left open 8 of 8; both answers read against the filing, neither says more than its source. Time 71 to 118 s per company.
+- Missed: the revenue explanations of UNH (p0258) and STZ (p0334) were not among the 15 retrieved passages, so no model saw them (BC-98). The four passages listed as open before the run were not used, so there is nothing for the developer to decide.
+- Skipped: ZBH and LYV (two more cover date formats, BC-99), CCL (two registrants, BC-67), SJM (unmapped revenue tag, BC-100), NI (balance sheet in two tables, BC-101), SYK (no rule triggered).
+- The corrections of AI-439 were not used by the three companies. Checked apart with real downloads and no model: HLT 14 figures and 4 questions, NOC 18 and 0, HAS 19 and 7, SNPS 20 and 7. Every download worked at the first attempt, so the retry of BC-96 has still not met a real time-out.
+- Also found: a cost line is shown under the same name as a revenue line (BC-102).
+- Known limits: 12 questions, 4 with a right explanation; Claude wrote the program and the answers, so this is not an independent check; BC-97 did not occur, which does not show that it is solved.
+- Recommendation: publish V1.2 as a controlled demonstration with these limits stated, and do not change the engine before that. Status: approved by the Project Developer on 2026-12-29: local commit, push of the V1.2 branch and a pull request. Not approved: merge, deployment.
