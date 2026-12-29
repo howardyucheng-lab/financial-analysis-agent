@@ -516,6 +516,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **影響**：22 個值全部沒有輸出；中止前已有 14 列原表值通過驗證。
 - **確認程度**：已確認。
 - **相關案例**：BC-42（單一解析錯誤中止整家公司）、BC-63。
+- **補充（2026-12-29）**：Hilton 的**本期**封面日期寫成 `12/31/2025`，`verified_rows.py` 同樣不接受這個格式，整家公司中止。[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
 
 ### BC-67｜合併申報含兩個登記人，身分核對取到子公司（ED）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -870,3 +871,43 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：三家公司的列名、數字和程式的判斷都已離線確認。
 - **資料**：[標籤核對結果](../../../../S3-simplified-mvp/experiments/v1.2-basis-validation/LABEL-REVIEW.zh-TW.md)
 - **相關**：BC-46（淨利息被當成利息費用）、BC-64（利息費用的 SEC 標籤）、BC-90。
+
+### BC-93｜解釋營業利益率的段落，被用來回答營業利益的金額（3M）【V1.2 授權判斷｜等待專案開發者判斷】
+
+- **現象**：題目問 3M 的營業利益（4,822 → 4,629 百萬美元）為什麼變動。系統採用 p0202，說明重大訴訟費用增加是原因之一。這一段的主詞其實是營業利益**率**。
+- **原文**：「GAAP operating **margins** were affected by the YoY impact of special items. These primarily included an increase in net costs for significant litigation **impacting operating income** …」
+- **原因**：第二個模型從句子中間開始引用，引文裡沒有「營業利益率」，只剩「impacting operating income」。它把指標叫做「consolidated operating income」，名稱比對因此通過。它同時拒絕了只談營業利益率的 p0203，所以不是沒看懂差別，而是對這一句有不同的判斷。
+- **判斷有兩面**：依「比率和金額不能互換」的標準算錯，執行前鎖定的答案也這樣寫。但原文確實寫明這筆費用影響營業利益，方向也一致。
+- **影響**：3 家公司測試的上線條件 3 沒有通過，版本沒有上線。
+- **還沒解決**：可以研究的方向是要求引文包含說明對象的完整句子。還沒有測試，不保證有效。
+- **確認程度**：付費執行一次，原文和模型回答都已核對。[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **相關**：BC-84（Starbucks p0273，同一類問題）、BC-90。
+
+### BC-94｜程式的說明文字和名稱比對不一致，擋下正確的利息說明（Martin Marietta）【V1.2 授權判斷｜原因已確認，尚未修正】
+
+- **現象**：財報寫明利息費用增加是因為 2024 年 11 月發行 15 億美元債券。第二個模型判斷「直接說明」，系統卻沒有採用。
+- **原因**：給第二個模型的說明寫「interest expense as reported in the **income statement**」。它照著把指標叫做 `income_statement_interest_expense`。名稱比對不認得「income statement」，依規則判為無法確認，因此拒絕。說明和比對程式都是 Claude 在 2026-12-29 寫的。
+- **影響**：正確說明被漏掉，沒有產生錯誤答案。
+- **為什麼沒有先發現**：這段說明文字是付費小實驗之後才改的，離線測試只使用舊的模型回答，裡面沒有這個名稱。
+- **還沒解決**：可以讓比對程式接受「income statement」，或改寫說明文字。要先離線測試，並重新確認其他指標的說明文字是否也有同樣問題。
+- **確認程度**：已直接執行比對程式確認。其他寫法（`interest_expense`、`consolidated_interest_expense`）都會通過。
+- **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **相關**：BC-90、BC-92。
+
+### BC-95｜兩個營收標籤的金額不同，營收沒有採用，大部分題目消失（Hasbro）【V1.2 取數｜Open】
+
+- **現象**：損益表的「Net revenues」是 4,701.3 和 4,135.5 百萬美元，程式也有讀到並驗證。但營收沒有進入選題用的數字，營業利益率、淨利率等需要營收的警訊無法計算，系統只剩 2 題，而且都不詢問原因。
+- **原因**：SEC 資料中有兩個營收標籤。`Revenues` 是 5,365.9 和 4,745.9，來自部門附註的表格，包含部門之間的內部銷售（2025 年是 664.6）；`RevenueFromContractWithCustomerExcludingAssessedTax` 才是損益表的數字。系統先取 `Revenues`，和損益表核對不符，就不採用。
+- **影響**：沒有錯誤的數字，但使用者幾乎得不到分析。
+- **還沒解決**：損益表已經驗證的營收可以作為候選，但要先確認不會改變其他公司的結果。
+- **確認程度**：已核對 SEC 資料和財報表格。
+- **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **相關**：Oracle 的同類問題（當時兩個標籤的金額相同，已有自動處理；這次金額不同）。
+
+### BC-96｜下載 SEC 資料逾時，整家公司無法分析（Synopsys）【V1.2 下載｜Open】
+
+- **現象**：財報原文在 0.6 秒內下載完成，SEC 的公司資料（Company Facts）約 41 秒後逾時。程式仍繼續讀財報，最後停在「Company Facts unavailable for signal screening」。
+- **影響**：使用者看到的是「無法準備這份財報」，看不出只是暫時的網路問題，再試一次可能就會成功。
+- **還沒解決**：可以考慮重試，並把訊息寫清楚。
+- **確認程度**：下載紀錄顯示逾時。沒有重試，所以「再試就會成功」還沒有確認。
+- **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)

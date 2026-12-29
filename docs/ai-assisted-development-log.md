@@ -2917,3 +2917,16 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Frozen: runtime 0a14500e (replaces 78469ae0, which was never committed), app 157b38333544. Status: local, not committed; no paid call, no filing downloaded, no deployment.
 - Approved by the Project Developer afterwards: commit locally, download, and run the three-company test with at most USD 1.50 in total (before: USD 0.50). The spending gate allows at most USD 1.00 per ledger, so each company gets its own ledger with a cap of USD 0.50. One failed run does not stop the other two.
 - Known limits: OpenAI offers no dated version of Luna; Luna found slightly fewer related passages than Mini before (12.3 against 14.0 of 20); Luna was never run together with the other five switches.
+
+### AI-437: Three-company test run: one condition failed, the version stays offline (2026-12-29)
+
+- Approved by the Project Developer: local commit, download of the list and filings, one paid run per company with Luna and Sol, at most USD 1.50 in total. Not approved: push, merge, deployment.
+- Drawn by the fixed order: 3M, Martin Marietta, SLB. Five of the eight companies looked at were skipped before any model call: Hasbro and Biogen (fewer than two questions that ask for a reason), Synopsys (download of the SEC company data timed out), Vylor (two annual filings not found), Hilton (date format on the cover, BC-66).
+- Before the run Claude read the discussion sections, typed 54 figures from the statement tables (all equal to the engine) and locked the answers for 13 questions (commit 2e0a50a). Two passages were named in advance as open.
+- Expected: 0 wrong figures, 0 wrong explanations accepted, 0 numbers or quotes without a source. Actual: 3 of 3 runs finished, 0 of 54 figures wrong, 0 numbers or quotes without a source, USD 0.146, but **one accepted passage is wrong according to the locked answers** (3M p0202, a reason for the operating margin used for the amount of operating income, BC-93). A second accepted passage (Martin Marietta p0473) is one of the two open ones. Condition 3 failed; as planned, the work stops here and the standard is not changed. The developer decides on both passages.
+- By question: 3 have a right explanation in the filing, 2 answered, 1 missed; 10 have none, 8 answered so, 2 with the passages above.
+- Own mistake: the missed one (interest expense of Martin Marietta) was judged right by the second model and refused by the new name comparison, because the requirement text written by Claude says "income statement" and the comparison does not know these words (BC-94). The offline tests used old model answers and could not show it. Not fixed, because the engine is not changed after a test without approval.
+- New Bad Cases: BC-93 to BC-96; BC-66 seen again.
+- Different from the plan: the program that reads the company list was corrected after the plan commit (the order rule is the same); Synopsys was skipped because of a temporary network problem; the first two runs were scored read-only while the third was running.
+- Claude wrote the program, the answers and the judgement; this is not an independent check. Three companies say nothing about reliability on new companies.
+- Status: results in `docs/S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md`; local commit only.
