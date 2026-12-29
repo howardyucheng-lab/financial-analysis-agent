@@ -921,7 +921,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **確認程度**：下載紀錄顯示逾時。修正只用模擬的錯誤測試過，**沒有遇過真正的 SEC 逾時**，也沒有重新下載 Synopsys，所以「再試就會成功」還沒有確認。
 - **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
 
-### BC-97｜只說明金額「包含什麼」，被當成年度變動的原因（Martin Marietta）【V1.2 授權判斷｜原因已確認，等待修正方案核准】
+### BC-97｜只說明金額「包含什麼」，被當成年度變動的原因（Martin Marietta）【V1.2 授權判斷｜Open — Known Limitation】
 
 - **現象**：題目問營業利益（2,479 → 1,437 百萬美元）為什麼變動。系統採用 p0473，並回答「管理階層因此把出售利益列為 2024 年較高的原因之一」。
 - **原文**：「Consolidated earnings from operations were $1.4 billion, $2.5 billion, $1.3 billion in 2025, 2024 and 2023, respectively. The 2024 amount **included** a $1.3 billion pretax gain on the Divestiture.」
@@ -931,7 +931,8 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **原因**：2026-12-13 核准的判準就寫明「只有組成、沒有變動原因的段落不授權」，但**這一條沒有寫給第二個模型**。它收到的要求只定義「部分支持」是說明部分變動，沒有提到組成。指標、年度和公司範圍都正確，所以程式的其他檢查也不會擋下。
 - **影響**：錯誤授權 1 段。3 家公司測試依修訂標籤計算，仍然有 1 段錯誤，上線條件 3 仍然沒有通過。
 - **修正方向**：這是語意判斷。用「included」等關鍵字阻擋會誤擋正確說明，專案開發者已明確排除。可以在給第二個模型的要求中加入已核准的判準，並用付費小測試確認。**修改 Prompt 需要另外核准。**
-- **計畫（2026-12-29）**：[小測試計畫](../../../../S3-simplified-mvp/experiments/v1.2-composition-wording/PLAN.zh-TW.md)已寫好，標準在付費前固定，等待核准。
+- **計畫（2026-12-29）**：[小測試計畫](../../../../S3-simplified-mvp/experiments/v1.2-composition-wording/PLAN.zh-TW.md)已寫好，標準在付費前固定。
+- **小測試結果（2026-12-29，付費 USD 0.552）**：在要求中加兩句話後，p0473 的錯誤從 4/4 變成 0/5，但 3M p0202 的正確證據從 2/2 變成 1/4。依事先固定的標準，寫法太嚴，**不採用**。專案開發者 2026-12-29 決定：維持原有 Prompt，保留 K3 未通過的判定，停止針對 BC-97 修改 Prompt，也不再用相同案例調整及重跑。[結果](../../../../S3-simplified-mvp/experiments/v1.2-composition-wording/RESULTS.zh-TW.md)
 - **確認程度**：付費執行一次，原文、模型回答和要求文字都已核對。
 - **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)、[執行後的標籤](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/labels-after-run.json)、[證據政策](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md)
 - **相關**：BC-60（證據授權）、BC-88、BC-89。

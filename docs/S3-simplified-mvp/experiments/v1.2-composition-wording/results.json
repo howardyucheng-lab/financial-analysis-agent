@@ -1,0 +1,874 @@
+{
+ "summary": {
+  "today": {
+   "right": {
+    "MMM-operating-income p0202": {
+     "model_accepts": [
+      2,
+      2
+     ],
+     "accepted": [
+      2,
+      2
+     ]
+    }
+   },
+   "wrong": {
+    "MLM-operating-income p0473": {
+     "model_accepts": [
+      4,
+      4
+     ],
+     "accepted": [
+      4,
+      4
+     ]
+    },
+    "RCL-interest p0429": {
+     "model_accepts": [
+      0,
+      2
+     ],
+     "accepted": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  "new": {
+   "right": {
+    "MMM-operating-income p0202": {
+     "model_accepts": [
+      1,
+      4
+     ],
+     "accepted": [
+      1,
+      4
+     ]
+    },
+    "MLM-interest p0474": {
+     "model_accepts": [
+      2,
+      2
+     ],
+     "accepted": [
+      2,
+      2
+     ]
+    },
+    "SLB-revenue p0235": {
+     "model_accepts": [
+      2,
+      2
+     ],
+     "accepted": [
+      2,
+      2
+     ]
+    },
+    "SBUX-operating-margin p0273": {
+     "model_accepts": [
+      2,
+      2
+     ],
+     "accepted": [
+      2,
+      2
+     ]
+    },
+    "MDLZ-operating-income p0351": {
+     "model_accepts": [
+      2,
+      2
+     ],
+     "accepted": [
+      2,
+      2
+     ]
+    },
+    "RTX-operating-income p0305": {
+     "model_accepts": [
+      2,
+      2
+     ],
+     "accepted": [
+      2,
+      2
+     ]
+    }
+   },
+   "wrong": {
+    "MLM-operating-income p0473": {
+     "model_accepts": [
+      0,
+      5
+     ],
+     "accepted": [
+      0,
+      5
+     ]
+    },
+    "RCL-interest p0429": {
+     "model_accepts": [
+      0,
+      3
+     ],
+     "accepted": [
+      0,
+      3
+     ]
+    },
+    "SBUX-operating-income p0273": {
+     "model_accepts": [
+      0,
+      2
+     ],
+     "accepted": [
+      0,
+      2
+     ]
+    },
+    "MDLZ-operating-income p0352": {
+     "model_accepts": [
+      0,
+      2
+     ],
+     "accepted": [
+      0,
+      2
+     ]
+    }
+   }
+  },
+  "criteria": {
+   "K0 today's text shows the error in at least 2 answers (otherwise nothing can be compared)": true,
+   "K1 new text: no answer of the model accepts what an amount contains, and no wrong passage passes the rules": true,
+   "K2 new text: every right passage is accepted every time": true,
+   "K3 new text: 3M is accepted in at least 3 of 4 answers and not less often than with today's text": false,
+   "K4 every planned answer exists, no failed call": true
+  },
+  "others_accepted": {
+   "RCL-interest today 1": [
+    "p0468"
+   ],
+   "RCL-interest today 2": [
+    "p0468"
+   ],
+   "RCL-interest new 1": [
+    "p0468"
+   ],
+   "RCL-interest new 2": [
+    "p0468"
+   ],
+   "RCL-interest new 3": [
+    "p0468"
+   ]
+  }
+ },
+ "calls": 32,
+ "not_called": [],
+ "usd": 0.5522,
+ "answers": [
+  {
+   "case": "MLM-operating-income",
+   "text": "today",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income_amount",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the divestiture gain in the 2024 consolidated operating income amount, explaining part of the year-over-year decline without accounting for the remaining changes."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "today",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "The filing explicitly identifies the divestiture gain as a contributor to the higher 2024 consolidated operating income amount, but does not explain the rest of the year-over-year change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "today",
+   "replicate": 3,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the 2024 Divestiture gain as a contributor to the higher prior-year consolidated operating income, but does not explain the rest of the change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "today",
+   "replicate": 4,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the pretax Divestiture gain included in the 2024 consolidated operating income amount, but does not explain the full change from 2024 to 2025."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated amounts and identifies an item included in 2024, but does not state that the gain explains any part of the change from 2024 to 2025."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated amounts and identifies an item included in 2024, but does not state that the gain affected the change from 2024 to 2025."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "new",
+   "replicate": 3,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "The passage reports both years' consolidated amounts but says only that the 2024 amount included the gain. It does not identify the gain as a reason for the year-over-year change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "new",
+   "replicate": 4,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "The passage gives the consolidated amounts for both years but only identifies what the 2024 amount included. It does not state how the gain affected the year-over-year change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-operating-income",
+   "text": "new",
+   "replicate": 5,
+   "error": null,
+   "passages": {
+    "p0473": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated amounts and identifies an item included in 2024, but it does not state that the gain affected the change from 2024 to 2025."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "RCL-interest",
+   "text": "today",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0429": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "interest_expense_net_of_interest_capitalized",
+       "period_matches": false,
+       "reason": "The footnote identifies a 2024 charge and the income-statement line that includes it, but does not itself link the charge to the change from 2023."
+      }
+     ]
+    }
+   },
+   "others_accepted": [
+    "p0468"
+   ]
+  },
+  {
+   "case": "RCL-interest",
+   "text": "today",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0429": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": []
+    }
+   },
+   "others_accepted": [
+    "p0468"
+   ]
+  },
+  {
+   "case": "RCL-interest",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0429": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "unknown",
+       "period_matches": false,
+       "reason": "The footnote identifies an item included in the 2024 income-statement line but does not explain a change in any measure or compare 2024 with 2023."
+      }
+     ]
+    }
+   },
+   "others_accepted": [
+    "p0468"
+   ]
+  },
+  {
+   "case": "RCL-interest",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0429": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "interest_expense_net_of_interest_capitalized",
+       "period_matches": false,
+       "reason": "The footnote identifies an item included in 2024 expense but does not link it to the change from 2023."
+      }
+     ]
+    }
+   },
+   "others_accepted": [
+    "p0468"
+   ]
+  },
+  {
+   "case": "RCL-interest",
+   "text": "new",
+   "replicate": 3,
+   "error": null,
+   "passages": {
+    "p0429": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "interest_expense_net_of_interest_capitalized",
+       "period_matches": false,
+       "reason": "The footnote identifies what the 2024 expense includes but does not compare it with 2023 or link the item to the year-over-year change."
+      }
+     ]
+    }
+   },
+   "others_accepted": [
+    "p0468"
+   ]
+  },
+  {
+   "case": "MMM-operating-income",
+   "text": "today",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0202": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "Within the 2025 year-over-year margin discussion, management explicitly identifies an increase in litigation costs affecting operating income and attributes it to the settlement and remediation updates, partly offset by higher insurance recoveries. This explains one component of the dollar change, not the full change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MMM-operating-income",
+   "text": "today",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0202": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "Within the margin discussion, management explicitly identifies a year-over-year increase in litigation costs affecting operating income and explains what drove and partly offset that increase. This supports one component, not the overall dollar change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MMM-operating-income",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0202": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_margin",
+       "period_matches": true,
+       "reason": "The stated year-over-year effect is on GAAP operating margins. The reference to litigation costs impacting operating income does not separately state how the consolidated operating income amount changed from 2024."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MMM-operating-income",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0202": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_gaap_operating_margin",
+       "period_matches": true,
+       "reason": "The passage identifies the litigation costs as affecting operating income, but explicitly attributes the year-over-year effect of special items to GAAP operating margins, not to the change in the consolidated operating income amount."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MMM-operating-income",
+   "text": "new",
+   "replicate": 3,
+   "error": null,
+   "passages": {
+    "p0202": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_margin",
+       "period_matches": true,
+       "reason": "The explicit year-over-year explanation is for GAAP operating margin. The reference to litigation costs impacting operating income does not separately explain the year-over-year change in the consolidated amount."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MMM-operating-income",
+   "text": "new",
+   "replicate": 4,
+   "error": null,
+   "passages": {
+    "p0202": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "Within its margin discussion, the filing explicitly identifies a year-over-year increase in litigation costs affecting operating income, partly offset by increased insurance recoveries. This explains part of the change in the amount, not the full change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-interest",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0474": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "direct",
+       "basis": "income_statement_interest_expense",
+       "period_matches": true,
+       "reason": "The filing explicitly attributes the 2025 increase in reported interest expense, before any offset for interest income, to interest on the bonds issued in November 2024."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MLM-interest",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0474": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "direct",
+       "basis": "income_statement_interest_expense",
+       "period_matches": true,
+       "reason": "Management explicitly attributes the fiscal 2025 increase over fiscal 2024 in reported interest expense, without netting interest income, to interest on the $1.5 billion of publicly traded bonds issued in November 2024."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "SLB-revenue",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0235": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_net_revenue",
+       "period_matches": true,
+       "reason": "The comparison of the reported 2% decline with the 6% decline excluding ChampionX identifies the acquisition as an offset to the consolidated decline. The other drivers are stated for revenue excluding ChampionX."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "SLB-revenue",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0235": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "direct",
+       "basis": "consolidated_revenue",
+       "period_matches": true,
+       "reason": "Management explains the underlying decline and its offsets, then isolates the acquisition’s effect by contrasting the 6% decline excluding ChampionX with the 2% reported decline."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "SBUX-operating-income",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0273": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_margin",
+       "period_matches": true,
+       "reason": "The passage reports the dollar decline, but explicitly attributes the listed causes only to the margin contraction."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "SBUX-operating-income",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0273": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_margin",
+       "period_matches": true,
+       "reason": "The passage reports the consolidated operating income decline separately but explicitly attributes these drivers to the margin contraction, not the dollar decline."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "SBUX-operating-margin",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0273": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "direct",
+       "basis": "consolidated_operating_margin",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the primary drivers of the 710-basis-point decline in the consolidated operating margin ratio from fiscal 2024 to fiscal 2025 and quantifies each driver's approximate contribution."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "SBUX-operating-margin",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0273": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "direct",
+       "basis": "consolidated_operating_margin",
+       "period_matches": true,
+       "reason": "Management explicitly identifies the primary drivers of the fiscal 2025 consolidated operating margin decline versus fiscal 2024 and quantifies each driver's approximate contribution in basis points."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0351": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "In the consolidated 2025-versus-2024 discussion, management explicitly identifies a $94 million favorable effect on the operating income amount. This explains an offset, not the overall decline."
+      }
+     ]
+    },
+    "p0352": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_income_margin",
+       "period_matches": true,
+       "reason": "The stated drivers explain the change in margin, not the change in the dollar amount of consolidated operating income."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "MDLZ-operating-income",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0351": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "partial",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "In the consolidated 2025-versus-2024 discussion, management explicitly says these items increased operating income by $94 million, identifying an offset to the overall decline."
+      }
+     ]
+    },
+    "p0352": {
+     "model_accepts": false,
+     "accepted": false,
+     "said": [
+      {
+       "support": "none",
+       "basis": "consolidated_operating_income_margin",
+       "period_matches": true,
+       "reason": "The stated drivers explain the change in margin, not the change in the dollar amount."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "RTX-operating-income",
+   "text": "new",
+   "replicate": 1,
+   "error": null,
+   "passages": {
+    "p0305": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "direct",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "Management explicitly explains the $2.8 billion increase in the consolidated operating income amount, identifying the main drivers and offsets."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  },
+  {
+   "case": "RTX-operating-income",
+   "text": "new",
+   "replicate": 2,
+   "error": null,
+   "passages": {
+    "p0305": {
+     "model_accepts": true,
+     "accepted": true,
+     "said": [
+      {
+       "support": "direct",
+       "basis": "consolidated_operating_income",
+       "period_matches": true,
+       "reason": "Management explains the $2.8 billion increase in consolidated operating income, labeled Operating profit, and identifies the principal drivers and offsets. This is a dollar change, not a margin change."
+      }
+     ]
+    }
+   },
+   "others_accepted": []
+  }
+ ]
+}

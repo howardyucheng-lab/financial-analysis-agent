@@ -2955,3 +2955,14 @@ Entries are numbered in chronological order. Each entry uses this format:
 - BC-97: plan and program of a small paid test are ready (`v1.2-composition-wording/`, 32 calls of the second model, cap USD 0.60). Two sentences are added to the requirement, no keyword rule. Criteria fixed before any call. The free check passes and tells apart a wording that works, one without effect and one that refuses everything; estimated USD 0.51. No call was made.
 - Known limits: BC-96 was tested with simulated errors only; the prior-year label of Hilton was assumed in the replay, because its cover was not saved; the replay ends with the selection of the questions.
 - Frozen: runtime 2d77e3b4 (78 files, replaces 70a8b3a5), app 6c5e13f0. Status: local, not committed; no paid call, no download, no push, no deployment.
+
+### AI-440: BC-97 wording test: stops the error, but refuses right evidence, not adopted (2026-12-29)
+
+- Approved by the Project Developer: local commit of AI-439 and the plan (bae8c55), and one paid run of the small test with the second model only, at most USD 0.60.
+- Tested: two more sentences in the requirement (what an amount contains is no reason for its change; an item that the filing itself links to the change is one). Same inputs, system prompt, answer fields and rules. Criteria fixed and committed before the calls.
+- Expected: Martin Marietta p0473 refused, all right passages kept, 3M p0202 accepted in at least 3 of 4 answers. Actual: p0473 went from 4 of 4 accepted to 0 of 5, the five other right passages were kept (10 of 10), **3M p0202 went from 2 of 2 to 1 of 4**. Criterion K3 failed.
+- Decided by the fixed rule: too strict, not adopted, no second wording. The engine and the prompts are unchanged. Confirmed by the Project Developer: the result and the failed K3 stay as they are, BC-97 is "Open - Known Limitation", no further prompt work on BC-97 and no rerun with the same cases.
+- Why: the 3M passage speaks of the margin and of operating income together. With the new sentences the model asked for a direct link to the change and read the passage as an explanation of the margin only. The wording made it stricter in general, not only for "what an amount contains".
+- Cost: 32 calls, USD 0.552 (estimated 0.51; the answers were longer than assumed). No failed call.
+- Known limits: filings seen before, few answers per passage; the Royal Caribbean passage was refused with today's wording too (0 of 2), so it shows no improvement. Not an independent check.
+- Status: local commit approved; no push, no deployment.
