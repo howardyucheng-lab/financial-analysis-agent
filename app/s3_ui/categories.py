@@ -41,13 +41,13 @@ CAUSE = {
 # One status for one question, from the two above. Nothing is decided anew. Green: the system's
 # own checks passed; that does not prove the answer. Red is only for figures that
 # could not be verified, or a question that stopped with an error.
-OUTCOMES = {  # key: label, tone (theme.css), icon (Material Symbols, bundled with Streamlit)
-    "found": ("Explanation found", "success", "check"),
-    "figures": ("Figures verified", "figures", "calculate"),
-    "partial": ("Partial explanation", "warning", "warning"),
-    "partly": ("Partly verified", "warning", "warning"),
-    "analyst": ("No confirmed explanation", "analyst", "person_search"),
-    "unverified": ("Not verified", "error", "close"),
+OUTCOMES = {  # key: label, tone (theme.css)
+    "found": ("Explanation found", "success"),
+    "figures": ("Figures verified", "figures"),
+    "partial": ("Partial explanation", "warning"),
+    "partly": ("Partly verified", "warning"),
+    "analyst": ("No confirmed explanation", "analyst"),
+    "unverified": ("Not verified", "error"),
 }
 OUTCOME_NOTE = (
     "Green: the system's checks passed; this does not prove that the answer is right. Yellow: "

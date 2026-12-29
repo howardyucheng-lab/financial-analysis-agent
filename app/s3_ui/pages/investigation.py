@@ -34,6 +34,13 @@ from .review import decision_badge
 from .trace_view import render_human_evidence, render_trace
 
 NONE_ROW = "<tr><td colspan=3>None recorded</td></tr>"
+MARKDOWN_TONES = {  # a radio caption takes Markdown, not HTML; theme.css sets the exact colours
+    "success": ":green-badge",
+    "figures": ":green",
+    "warning": ":orange-badge",
+    "analyst": ":gray-badge",
+    "error": ":red-badge",
+}
 
 
 def selected_question(run: RunView) -> dict:
@@ -88,9 +95,9 @@ def _review_label(decisions: dict, qid: str) -> str:
 def _caption(run: RunView, q: dict, review: str) -> str:
     qid = q["question_id"]
     four = cat.shown(run, qid)
-    if four:  # Markdown, because a radio caption takes no HTML; theme.css colours it by its icon
-        label, _tone, icon = cat.OUTCOMES[cat.outcome(four)]
-        return f":gray-badge[:material/{icon}: {label}] {qid} · {review}"
+    if four:
+        label, tone = cat.OUTCOMES[cat.outcome(four)]
+        return f"{MARKDOWN_TONES[tone]}[{label}] {qid} · {review}"
     return f"{qid} · AI {p.status_label(q.get('display_status'))[0]} · {review}"
 
 

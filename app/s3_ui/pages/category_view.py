@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from .. import categories as cat
-from ..shell import esc, html_block, link
+from ..shell import badge, esc, html_block, link
 
 
 def _cell(c: cat.Cell) -> str:
@@ -80,11 +80,7 @@ def render_record(run, q: dict, passage: Callable[[str], str]) -> None:
 
 
 def outcome_badge(key: str) -> str:
-    label, tone, icon = cat.OUTCOMES[key]
-    return (
-        f'<span class="s3-badge {tone}"><span class="s3-ico" aria-hidden="true">{icon}</span>'
-        f"{esc(label)}</span>"
-    )
+    return badge(*cat.OUTCOMES[key])
 
 
 def status_badges(q: dict) -> str:

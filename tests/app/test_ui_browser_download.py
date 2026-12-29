@@ -181,3 +181,35 @@ def test_a_phone_visitor_sees_the_page_and_not_the_side_panel(server, browser, s
         page.get_by_label("Reviewer name").wait_for(state="visible", timeout=20000)
         assert panel.get_attribute("aria-expanded") == "true"
     page.close()
+
+
+@pytest.fixture
+def four_view(monkeypatch):
+    monkeypatch.setenv("S3_REPORT_VIEW", "four")
+
+
+def test_status_colours_in_the_question_list(four_view, server, browser):
+    """The list takes Markdown only, so theme.css finds a badge by the colour that Streamlit gives
+    it. A new Streamlit version may change that colour; then this test fails."""
+    url, _var = server
+    page = browser.new_page(viewport={"width": 1440, "height": 1150})
+    seen = {}
+    for run_id in ("SBUX-2d77e3b4", "NVDA-2d77e3b4"):
+        page.goto(f"{url}/investigation?mode=demo&run={run_id}")
+        page.wait_for_selector(".st-key-s3_qnav label[data-baseweb=radio]", timeout=60000)
+        _settle(page)
+        badges = page.locator(".st-key-s3_qnav [data-testid=stCaptionContainer] span")
+        seen |= dict(
+            badges.evaluate_all(
+                "els => els.map(e => { const s = getComputedStyle(e);"
+                " return [e.innerText, [s.color, s.backgroundColor]] })"
+            )
+        )
+    assert seen == {
+        "Explanation found": ["rgb(16, 124, 16)", "rgb(223, 246, 221)"],
+        "Figures verified": ["rgb(16, 124, 16)", "rgb(255, 255, 255)"],
+        "Partial explanation": ["rgb(131, 94, 9)", "rgb(255, 244, 206)"],
+        "Partly verified": ["rgb(131, 94, 9)", "rgb(255, 244, 206)"],
+        "No confirmed explanation": ["rgb(36, 36, 36)", "rgb(240, 240, 240)"],
+        "Not verified": ["rgb(196, 43, 28)", "rgb(253, 231, 233)"],
+    }

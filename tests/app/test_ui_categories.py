@@ -13,7 +13,7 @@ import pytest
 pytest.importorskip("streamlit")
 from bs4 import BeautifulSoup  # noqa: E402
 from s3_ui import categories as cat  # noqa: E402
-from s3_ui import export, report_md, review, run_store, theme  # noqa: E402
+from s3_ui import export, report_md, review, run_store  # noqa: E402
 from s3_ui.pages import category_view  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
@@ -353,7 +353,7 @@ def test_overview_counts_explanations_and_figures_apart(monkeypatch):
     at.run()
     assert not at.exception
     text = " ".join(m.value for m in at.markdown)
-    counts = dict(re.findall(r"</span>([\w ]+)</span></td><td class='s3-num'>(\d+)</td>", text))
+    counts = dict(re.findall(r">([\w ]+)</span></td><td class='s3-num'>(\d+)</td>", text))
     assert counts == {
         "Explanation found": "4",
         "Figures verified": "2",
@@ -371,8 +371,6 @@ def test_question_list_shows_the_status(monkeypatch):
     at.run()
     assert not at.exception
     captions = list(at.radio(key="question").proto.captions)
-    assert ":gray-badge[:material/close: Not verified] Q_OCF_003 · Not reviewed" in captions
+    assert ":red-badge[Not verified] Q_OCF_003 · Not reviewed" in captions
     assert sum("Partial explanation" in c for c in captions) == 2
-    css = theme.css()
-    for _label, _tone, icon in cat.OUTCOMES.values():  # each icon has its colour in the list
-        assert f'[aria-label="{icon} icon"]' in css
+    assert not [c for c in captions if ":material/" in c]  # words and colour, no small icons
