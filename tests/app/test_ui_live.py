@@ -215,6 +215,25 @@ def test_failed_and_budget_stopped_runs(mock_env, scenario, state, code):
     assert runner.active() is None
 
 
+def test_a_failed_sec_download_is_explained(mock_env):
+    """BC-96: the engine's own words are recognized; the reader learns that a later try can help."""
+    sys.path.insert(0, str(lr.ROOT / "scripts"))
+    import sec_download
+
+    def no_answer(*args, **kwargs):
+        raise TimeoutError("timed out")
+
+    mock_env.setattr(sec_download, "PAUSES", ())
+    with pytest.raises(sec_download.DownloadFailed) as failed:
+        sec_download.read("https://data.sec.gov/x", "agent", no_answer)
+    log = ["Traceback (most recent call last):", f"sec_download.DownloadFailed: {failed.value}"]
+    mock_env.setattr(lr.LiveRunner, "log_tail", lambda self, run_id, lines=20: log)
+    mock_env.setenv("S3_MOCK_SCENARIO", "fail")
+    runner = lr.LiveRunner(_cfg(), runtime="382dd147")
+    status = runner.wait(_run(runner))
+    assert status["state"] == "failed" and "start the analysis again later" in status["message"]
+
+
 def test_timeout_stops_the_whole_process_tree(mock_env):
     import time
 

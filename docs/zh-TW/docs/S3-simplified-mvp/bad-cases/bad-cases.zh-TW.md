@@ -510,13 +510,15 @@ ORCL 的 Company Facts 以 `Revenues` 與 `RevenueFromContractWithCustomerExclud
 
 BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.1-baseline/RESULTS.zh-TW.md)的 10 家診斷公司；BC-75 來自[架構審查](../../../../S3-simplified-mvp/V1.1-CROSS-COMPANY-ROBUSTNESS-REVIEW.zh-TW.md)。引擎 `382dd147` 未修改。修正方案與驗收條件見[修正計畫](../../../../S3-simplified-mvp/V1.1-REMEDIATION-PLAN.zh-TW.md)。缺失個數是引擎輸出的缺口，尚未經人工核定。
 
-### BC-66｜前期封面日期格式不支援，整家公司中止（NOC）【V1.1 Diagnostic｜Open｜未實作】
+### BC-66｜前期封面日期格式不支援，整家公司中止（NOC）【V1.1 Diagnostic｜已在本機修正，離線測試通過】
 
 - **現象與原因**：NOC 前期 10-K 的 `dei:DocumentPeriodEndDate` 寫成 `12/31/2024`（格式 `ixt:date-month-day-year`），`fiscal_metadata.cover` 只接受三種格式。前期財年標籤未驗證，訊號篩選直接中止。
 - **影響**：22 個值全部沒有輸出；中止前已有 14 列原表值通過驗證。
 - **確認程度**：已確認。
 - **相關案例**：BC-42（單一解析錯誤中止整家公司）、BC-63。
 - **補充（2026-12-29）**：Hilton 的**本期**封面日期寫成 `12/31/2025`，`verified_rows.py` 同樣不接受這個格式，整家公司中止。[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
+- **修正（2026-12-29，本機）**：封面日期接受「月/日/年」，解析報表的程式本身沒有改。讀出的日期仍然要和 SEC 登記的期末日相同；例如財報若把 4 月 3 日寫成 `03/04/2025`，會因日期不符而停止，不會用錯年度。NOC 由中止變成 18 個數字（沒有規則被觸發，所以 0 題），HLT 由中止變成 14 個數字、4 題。[結果](../../../../S3-simplified-mvp/experiments/v1.2-new-company-fixes/RESULTS.zh-TW.md)
+- **還沒確認**：HLT 的前期封面沒有保存，重放時假設前期財年標籤正確。修正後沒有付費執行過。
 
 ### BC-67｜合併申報含兩個登記人，身分核對取到子公司（ED）【V1.1 Diagnostic｜Open｜未實作】
 
@@ -900,22 +902,23 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
 - **相關**：BC-90、BC-92。
 
-### BC-95｜兩個營收標籤的金額不同，營收沒有採用，大部分題目消失（Hasbro）【V1.2 取數｜Open】
+### BC-95｜兩個營收標籤的金額不同，營收沒有採用，大部分題目消失（Hasbro）【V1.2 取數｜已在本機修正，離線測試通過】
 
 - **現象**：損益表的「Net revenues」是 4,701.3 和 4,135.5 百萬美元，程式也有讀到並驗證。但營收沒有進入選題用的數字，營業利益率、淨利率等需要營收的警訊無法計算，系統只剩 2 題，而且都不詢問原因。
 - **原因**：SEC 資料中有兩個營收標籤。`Revenues` 是 5,365.9 和 4,745.9，來自部門附註的表格，包含部門之間的內部銷售（2025 年是 664.6）；`RevenueFromContractWithCustomerExcludingAssessedTax` 才是損益表的數字。系統先取 `Revenues`，和損益表核對不符，就不採用。
 - **影響**：沒有錯誤的數字，但使用者幾乎得不到分析。
-- **還沒解決**：損益表已經驗證的營收可以作為候選，但要先確認不會改變其他公司的結果。
+- **修正（2026-12-29，本機）**：SEC 匯入的營收和損益表不符時，改用損益表上已驗證的營收總額。條件全部符合才採用：兩年都有、匯入的標籤不在這張損益表上、同一張表同一年沒有更大的金額、沒有人工決定過。任何一項不符就和以前一樣不採用。報告會記錄原本的金額和改用的理由。Hasbro 由 17 個數字、2 題變成 19 個數字、7 題。[結果](../../../../S3-simplified-mvp/experiments/v1.2-new-company-fixes/RESULTS.zh-TW.md)
+- **已知限制**：費用總額大於營收的公司（營業虧損）不會套用這個修正，營收仍然留白。這是刻意的保守做法。
 - **確認程度**：已核對 SEC 資料和財報表格。
 - **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
 - **相關**：Oracle 的同類問題（當時兩個標籤的金額相同，已有自動處理；這次金額不同）。
 
-### BC-96｜下載 SEC 資料逾時，整家公司無法分析（Synopsys）【V1.2 下載｜Open】
+### BC-96｜下載 SEC 資料逾時，整家公司無法分析（Synopsys）【V1.2 下載｜已在本機修正，只用模擬的錯誤測試過】
 
 - **現象**：財報原文在 0.6 秒內下載完成，SEC 的公司資料（Company Facts）約 41 秒後逾時。程式仍繼續讀財報，最後停在「Company Facts unavailable for signal screening」。
 - **影響**：使用者看到的是「無法準備這份財報」，看不出只是暫時的網路問題，再試一次可能就會成功。
-- **還沒解決**：可以考慮重試，並把訊息寫清楚。
-- **確認程度**：下載紀錄顯示逾時。沒有重試，所以「再試就會成功」還沒有確認。
+- **修正（2026-12-29，本機）**：逾時、斷線和暫時性的錯誤最多試 3 次，間隔 2 秒和 5 秒；找不到檔案之類的永久錯誤不重試。仍然失敗就立刻停止，畫面寫明是 SEC 網站沒有回應、可以稍後再試。[結果](../../../../S3-simplified-mvp/experiments/v1.2-new-company-fixes/RESULTS.zh-TW.md)
+- **確認程度**：下載紀錄顯示逾時。修正只用模擬的錯誤測試過，**沒有遇過真正的 SEC 逾時**，也沒有重新下載 Synopsys，所以「再試就會成功」還沒有確認。
 - **資料**：[結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)
 
 ### BC-97｜只說明金額「包含什麼」，被當成年度變動的原因（Martin Marietta）【V1.2 授權判斷｜原因已確認，等待修正方案核准】
@@ -928,6 +931,7 @@ BC-66～BC-74 來自[基準評估](../../../../S3-simplified-mvp/experiments/v1.
 - **原因**：2026-12-13 核准的判準就寫明「只有組成、沒有變動原因的段落不授權」，但**這一條沒有寫給第二個模型**。它收到的要求只定義「部分支持」是說明部分變動，沒有提到組成。指標、年度和公司範圍都正確，所以程式的其他檢查也不會擋下。
 - **影響**：錯誤授權 1 段。3 家公司測試依修訂標籤計算，仍然有 1 段錯誤，上線條件 3 仍然沒有通過。
 - **修正方向**：這是語意判斷。用「included」等關鍵字阻擋會誤擋正確說明，專案開發者已明確排除。可以在給第二個模型的要求中加入已核准的判準，並用付費小測試確認。**修改 Prompt 需要另外核准。**
+- **計畫（2026-12-29）**：[小測試計畫](../../../../S3-simplified-mvp/experiments/v1.2-composition-wording/PLAN.zh-TW.md)已寫好，標準在付費前固定，等待核准。
 - **確認程度**：付費執行一次，原文、模型回答和要求文字都已核對。
 - **資料**：[測試結果](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/RESULTS.zh-TW.md)、[執行後的標籤](../../../../S3-simplified-mvp/experiments/v1.2-three-company-test/labels-after-run.json)、[證據政策](../../../../S3-simplified-mvp/experiments/v1.2-evidence-standard/POLICY.zh-TW.md)
 - **相關**：BC-60（證據授權）、BC-88、BC-89。

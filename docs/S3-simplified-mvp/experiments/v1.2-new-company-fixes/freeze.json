@@ -1,0 +1,11 @@
+{
+  "status": "frozen",
+  "runtime_tree_sha256": "2d77e3b43ea0f27c19081c7c5f724e370e34752c16229721070edc91d8f545d5",
+  "replaces": "70a8b3a5bc0bfe93f4e24f17cc28a293a2fe78e1dd563750f113217eb69d1fc6",
+  "approval": "Project Developer, 2026-12-29: one more round before the new version goes online; correct BC-66, BC-95 and BC-96 locally. Not approved: paid calls, prompt changes, push, merge, deployment.",
+  "change": "BC-66: the cover date may be written 12/31/2025 (fiscal_metadata.py; the verbatim verified_rows.py is unchanged, only its date reader is replaced while the statements are read); the day is still compared with the SEC record. BC-95: if the imported revenue amount is not on the income statement, the verified total revenue row of that statement is used (s3_concept_discovery.py). BC-96: SEC downloads are tried up to three times and the reason of a failure is named (new sec_download.py, run_s3_mvp.py, run_s3_one_click.py). Prompts, answer fields, retrieval, authorization rules and the reading of the filing are unchanged.",
+  "switch": "None: the three corrections are always active. The six switches of V1.2 stay off by default.",
+  "hashing": "runtime file hashes are SHA-256 with CRLF normalized to LF",
+  "scope_of_evidence": "Offline only: unit tests and a replay of the first half of the engine on saved filings (replay.json). No paid run with this version. Not independently reviewed.",
+  "rollback": "Restore 70a8b3a5 by reverting this change (record: v1.2-bc94-wording/)."
+}

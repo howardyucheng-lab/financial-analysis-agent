@@ -1,10 +1,11 @@
 """AC1 and AC2: the engine runtime stays frozen, and the startup check catches any change.
 
-70a8b3a5 is d87ce72d (382dd147 plus the Layer 1 statement fallback) plus the four-category report
+2d77e3b4 is d87ce72d (382dd147 plus the Layer 1 statement fallback) plus the four-category report
 (75c5a225) plus the second-review condition (4b4bd462), the year judgement and retrieval F
 (32158384), the net margin report (8e00c622), the net margin requirement (af90c736, BC-88) and the
 comparison of measure names (BC-60/75/84/90/94) and Luna as the first model (AI-391); these are
-off by default. The revenue comparison by amount (03490359, BC-69) has no switch.
+off by default. The revenue comparison by amount (03490359, BC-69) and the three corrections for new
+companies (cover date, revenue of the income statement, SEC download: BC-66/95/96) have no switch.
 """
 
 import json
@@ -12,7 +13,7 @@ import shutil
 
 from s3_ui import runtime_check
 
-FROZEN = "70a8b3a5bc0bfe93f4e24f17cc28a293a2fe78e1dd563750f113217eb69d1fc6"
+FROZEN = "2d77e3b43ea0f27c19081c7c5f724e370e34752c16229721070edc91d8f545d5"
 
 
 def test_expected_runtime_is_the_frozen_release():
@@ -25,7 +26,7 @@ def test_repository_runtime_matches_freeze():
     result = runtime_check.check()
     assert result.ok, result.reason()
     assert result.actual == FROZEN
-    assert result.files == 77
+    assert result.files == 78
 
 
 def _copy_runtime(tmp_path):

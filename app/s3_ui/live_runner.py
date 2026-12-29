@@ -538,6 +538,11 @@ class LiveRunner:
                 state, message = "failed", "The engine finished without writing a report."
             else:
                 state, message = "failed", f"The engine stopped with exit code {code}."
+                if any("SEC download failed after" in x for x in self.log_tail(run_id, 80)):
+                    message = (
+                        "The SEC website did not answer after several attempts. This is usually "
+                        "temporary: please start the analysis again later."
+                    )
         data = json.loads((self.folder(run_id) / "status.json").read_text(encoding="utf-8"))
         self._finish(run_id, data, state, code, message)
         self._threads.pop(run_id, None)

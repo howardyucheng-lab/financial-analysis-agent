@@ -9,16 +9,17 @@ from dataclasses import asdict, replace
 from datetime import date
 from s3_debt import DEBT_MAPPING, discover_labels, approved_labels, financing, structured_financing, calculate
 from s3_scope import authorization_role, filing_scope_definitions, investigation_scope, ocf_direction
-from fiscal_metadata import cover, resolve, select_prior
+from fiscal_metadata import cover, numeric_cover_date, resolve, select_prior
 from s3_reconciliation import reconciliation, validate_facts
-from s3_concept_discovery import process as process_concept_candidates, approved_missing_facts, verified_revenue_fallback
+from s3_concept_discovery import process as process_concept_candidates, approved_missing_facts, verified_revenue_fallback, statement_revenue
+import sec_download
 from s3_r1_mapping import INPUTS as SIX_R1_INPUTS, build as build_six_r1
 from s3_delivery_report import generate as generate_report
 from pathlib import Path
 from types import SimpleNamespace
 from textwrap import wrap
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 
 import numpy as np
 from bs4 import BeautifulSoup
@@ -112,14 +113,13 @@ def fetch(args,out):
         start=time.perf_counter()
         item=stats[ext]={"url":url}
         try:
-            with urlopen(Request(url,headers={"User-Agent":contact}),timeout=40) as response:
-                data=response.read()
-                item.update(status=response.status,bytes=len(data))
+            status,data=sec_download.read(url,contact,urlopen,item)
+            item.update(status=status,bytes=len(data))
             (out/f"{args.ticker}.{ext}").write_bytes(data)
         except (HTTPError,OSError) as error:
             item["error"]=str(error)
-            if ext=="html":
-                raise
+            if ext=="html" or (args.questions is None and isinstance(error,sec_download.DownloadFailed)):
+                raise  # BC-96: the automatic selection needs both files, so say why at once
         finally:
             item["seconds"]=time.perf_counter()-start
             dump(out/"download.json",stats)
@@ -857,7 +857,8 @@ def company_validation(ctx):
     args=ctx.args
     out=ctx.out
     spec=(args.cik,args.accession,args.stem,args.filed,args.current,args.prior)
-    company=structured.run_company(out,args.ticker,spec)
+    with numeric_cover_date(structured):  # BC-66
+        company=structured.run_company(out,args.ticker,spec)
     company["requirements"]=structured.evaluate(company)
     company["income_statement_basis"]=income_statement_basis(  # BC-61; read first so BC-57 can use it
         BeautifulSoup((out/f"{args.ticker}.html").read_bytes(),"html.parser"),args.cik,[args.prior,args.current],structured)
@@ -874,9 +875,7 @@ def company_validation(ctx):
     prior_issue=None
     try:
         agent=os.getenv("SEC_USER_AGENT") or os.getenv("EDGAR_USER_AGENT")
-        req=Request(f"https://data.sec.gov/submissions/CIK{args.cik:010d}.json",headers={"User-Agent":agent})
-        with urlopen(req,timeout=40) as response:
-            submissions=json.load(response)
+        submissions=json.loads(sec_download.read(f"https://data.sec.gov/submissions/CIK{args.cik:010d}.json",agent,urlopen)[1])
         if int(submissions["cik"]) != args.cik:
             raise ValueError("SEC submissions CIK mismatch")
         candidates=select_prior(submissions,args.prior,args.filed)
@@ -884,8 +883,7 @@ def company_validation(ctx):
             raise ValueError("No previous annual filing in SEC recent submissions")
         candidate=candidates[0]
         prior_url=f"https://www.sec.gov/Archives/edgar/data/{args.cik}/{candidate['accessionNumber'].replace('-','')}/{candidate['primaryDocument']}"
-        with urlopen(Request(prior_url,headers={"User-Agent":agent}),timeout=40) as response:
-            prior_html=response.read()
+        prior_html=sec_download.read(prior_url,agent,urlopen)[1]
         previous=cover(prior_html,prior_url)
         (out/f"{args.ticker}-prior-10k.html").write_bytes(prior_html)
     except (ValueError, OSError, KeyError) as error:
@@ -921,7 +919,7 @@ def company_validation(ctx):
         imported=client_facts.annual_facts_partial(args.ticker,years,filed_on_or_before=args.filed)
         period_map={args.prior:args.fiscal_metadata["prior"],args.current:args.fiscal_metadata["target"]}
         if any(m["status"]!="verified" for m in period_map.values()):
-            raise ValueError("Signal screening requires verified fiscal year labels")
+            raise ValueError("; ".join(["Signal screening requires verified fiscal year labels",*(m["issue"] for m in period_map.values() if m.get("issue"))]))
         selected_facts=[]
         exclusions=[]
         for fact in imported.facts:
@@ -938,12 +936,15 @@ def company_validation(ctx):
         extra_facts, approved_issues=approved_missing_facts(legacy_mappings,selected_facts,facts_data,args.ticker,
             args.cik,args.accession,args.filed,period_map,company["filing"]["source_url"])
         selected_facts.extend(extra_facts)
+        imported_revenue=[fact for fact in selected_facts if fact.name=="revenue"]
         fallback_revenue=verified_revenue_fallback(company,selected_facts,period_map,listings["0"]["title"])
         selected_facts.extend(fallback_revenue)
         selected_facts, original_mismatches, discovered=process_concept_candidates(
             html,args.cik,selected_facts,structured,
             company["filing"]["source_url"],facts_data,legacy_mappings)
         recovered_revenue={(fact.name,fact.period_end) for fact in selected_facts if fallback_revenue and fact.name=="revenue"}
+        selected_facts,original_mismatches=statement_revenue(  # BC-95
+            html,args.cik,company,imported_revenue,selected_facts,original_mismatches,period_map,listings["0"]["title"],structured,mappings)
         label_candidates,label_issues=discover_labels(
             html,company,[key for key in missing_keys if key not in recovered_revenue],structured)
         selected_facts.extend(approved_labels(label_candidates,mappings,company,period_map,label_issues))

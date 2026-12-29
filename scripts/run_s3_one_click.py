@@ -7,14 +7,14 @@ import subprocess
 import sys
 from pathlib import Path
 from datetime import datetime
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 from dotenv import load_dotenv
+import sec_download
 
 ROOT = Path(__file__).resolve().parents[1]
 
 def get_json(url, agent):
-    with urlopen(Request(url, headers={"User-Agent": agent}), timeout=40) as response:
-        return json.load(response)
+    return json.loads(sec_download.read(url, agent, urlopen)[1])
 
 def find_filings(ticker, agent):
     companies = get_json("https://www.sec.gov/files/company_tickers.json", agent)
