@@ -117,7 +117,7 @@ The same margin passage was *not* accepted for the operating income question, be
 **First visit? (about five minutes, no sign-in, no model calls)**
 1. The demo opens on **SBUX** (Starbucks, FY2025), a saved result of V1.2.
 2. **Overview:** see which of the 13 signals were flagged, and how many questions have an explanation, have figures only, or are left to an analyst.
-3. **Investigation:** compare the operating margin question (*Explanation found*) with the operating income question (*Analyst review needed*).
+3. **Investigation:** compare the operating margin question (*Explanation found*) with the operating income question (*No confirmed explanation*).
 4. Open the **Evidence Decision Trace** tab to see why.
 
 | Step | Page | What the user accomplishes |
@@ -139,7 +139,7 @@ The app scales to zero when idle, so the first visit can take up to about a minu
 
 - The selector lists three results of V1.2, run online on 2026-12-29 (engine `2d77e3b4`, first review `gpt-6-luna`): **SBUX** (FY2025, shown first), **CSCO** (FY2026) and **NVDA** (FY2024). They were chosen after seeing their results, and SBUX is a development company, so they show how the product works; they are not evidence of accuracy on unseen companies.
 - The ten results of earlier versions (first review `gpt-5.4-mini`) are no longer listed. They are kept unchanged and open by link, including the original held-out results that failed: [SHW](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=SHW-bb9bd377), [VZ](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=VZ-bb9bd377).
-- Colours: green means that the system's own checks passed, not that the answer is proven right; yellow, only a part is explained or verified; grey, no sufficient explanation was confirmed; red, a check of the figures failed.
+- Colours: green means that the system's own checks passed, not that the answer is proven right; yellow, only a part is explained or verified; grey, no sufficient explanation was confirmed; red, the figures could not be verified.
 - Past Live runs are viewable by everyone, without operator names.
 
 </details>

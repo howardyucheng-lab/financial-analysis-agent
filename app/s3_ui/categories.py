@@ -39,19 +39,21 @@ CAUSE = {
     "not_applicable": ("Not applicable", "neutral"),
 }
 # One status for one question, from the two above. Nothing is decided anew. Green: the system's
-# own checks passed; that does not prove the answer. Red is only for a check that failed.
+# own checks passed; that does not prove the answer. Red is only for figures that
+# could not be verified, or a question that stopped with an error.
 OUTCOMES = {  # key: label, tone (theme.css), icon (Material Symbols, bundled with Streamlit)
     "found": ("Explanation found", "success", "check"),
     "figures": ("Figures verified", "figures", "calculate"),
     "partial": ("Partial explanation", "warning", "warning"),
     "partly": ("Partly verified", "warning", "warning"),
-    "analyst": ("Analyst review needed", "analyst", "person_search"),
-    "failed": ("Check failed", "error", "close"),
+    "analyst": ("No confirmed explanation", "analyst", "person_search"),
+    "unverified": ("Not verified", "error", "close"),
 }
 OUTCOME_NOTE = (
     "Green: the system's checks passed; this does not prove that the answer is right. Yellow: "
     "only a part is explained or verified. Grey: no sufficient explanation was confirmed, so the "
-    "question is left to an analyst. Red: a check of the figures failed."
+    "question is left to an analyst. Red: the figures could not be verified; check them in the "
+    "filing."
 )
 SUPPORT = {
     "supported": ("Supported explanation", ""),
@@ -165,7 +167,7 @@ def numbers_badge(q: dict) -> tuple[str, str]:
 def outcome(q: dict) -> str:
     """The key in OUTCOMES. Figures first: a reason for unverified figures is no answer."""
     if q["numbers"] in ("review", "unavailable") or (q.get("record") or {}).get("execution_error"):
-        return "failed"
+        return "unverified"
     if q["numbers"] == "partly":
         return "partly"
     if q["cause"] == "not_applicable":  # the question asks for amounts only

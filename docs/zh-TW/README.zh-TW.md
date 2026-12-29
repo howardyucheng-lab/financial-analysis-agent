@@ -117,7 +117,7 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 **第一次使用？（約五分鐘，不需登入，不呼叫模型）**
 1. Demo 開啟時顯示 **SBUX**（Starbucks，FY2025），是 V1.2 的已存結果。
 2. **Overview：** 看 13 個訊號中哪些被標記，以及有幾題找到說明、幾題只核對數字、幾題留給分析師。
-3. **Investigation：** 比較營業利益率那一題（*Explanation found*，找到說明）和營業利益那一題（*Analyst review needed*，需要分析師確認）。
+3. **Investigation：** 比較營業利益率那一題（*Explanation found*，找到說明）和營業利益那一題（*No confirmed explanation*，沒有確認到說明）。
 4. 打開 **Evidence Decision Trace** 分頁看原因。
 
 | 步驟 | 頁面 | 使用者可以完成什麼 |
@@ -139,7 +139,7 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 
 - 選單列出 3 筆 V1.2 的結果，都是 2026-12-29 在線上執行（引擎 `2d77e3b4`，第一次審查 `gpt-6-luna`）：**SBUX**（FY2025，排第一）、**CSCO**（FY2026）、**NVDA**（FY2024）。這三筆是看過結果後才選的，而且 SBUX 屬開發公司，所以只用來說明產品怎麼運作，不能當作對沒看過的公司的準確度證明。
 - 舊版的 10 筆結果（第一次審查 `gpt-5.4-mini`）不再列入選單，但原樣保留，可以用連結打開，包括沒有通過的原始 held-out 結果：[SHW](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=SHW-bb9bd377)、[VZ](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=VZ-bb9bd377)。
-- 顏色：綠色表示通過系統自己的檢查，不代表答案一定正確；黃色表示只說明或核對了一部分；灰色表示沒有確認到足夠的說明；紅色表示數字檢查沒有通過。
+- 顏色：綠色表示通過系統自己的檢查，不代表答案一定正確；黃色表示只說明或核對了一部分；灰色表示沒有確認到足夠的說明；紅色表示數字未能核對成功。
 - 過去的 Live 執行紀錄所有人都看得到，但不顯示操作者名稱。
 
 </details>

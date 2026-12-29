@@ -27,7 +27,7 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "616a710a66ca0198a1c9468f0289f9cec017bf8be11a09da9bd6926b0e61bce4",
+  "app_tree_sha256": "6dd9101e276a412b9d313f9074583d82fe25dcb4455b070fd4ff17fbd7b39c25",
   "file_count": 239,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
@@ -237,7 +237,7 @@
     "app/s3_ui/access.py": "d5a635a8fcb385f7e1003f536a0db79a99ada6f0292e3b24d8efe3e108941636",
     "app/s3_ui/answer.py": "72039173974939313de49c5c0c21e7010fbfa34284a722f0647f89f7ef540d72",
     "app/s3_ui/audit.py": "3f7ac1c2ceb76034a94f8d30cd40eda8b66296bb77904184e0d9d9c991ca4d92",
-    "app/s3_ui/categories.py": "797dc6f216062e62b9cb28574787cebb732062c9d4420ce84ad133f228143613",
+    "app/s3_ui/categories.py": "c3fb9f6a69b7c66f265a9a37863048d23a9935f521e84f67da4f035950edf37e",
     "app/s3_ui/charts.py": "acd96c3277fa55d55eca4aba179007f817a31701fa06d932d013a3ed3e89fd1f",
     "app/s3_ui/decision_trace.py": "46fbb309b9e556fa72cabefe2fba1b499ce3f5c20e4b1f07f22b25d9cd784bcc",
     "app/s3_ui/export.py": "5a673c7882e6ca954cf3e97c8a867fe9f1aa58a5b90202f7fce0d882a7b8cd16",
@@ -315,6 +315,11 @@
       "previous_app_tree_sha256_prefix": "04aa7b954ebe",
       "previous_version": "1.2",
       "reason": "Project developer, 2026-12-30: (1) the Cached Demo selector lists three V1.2 results (SBUX FY2025 default, CSCO FY2026, NVDA FY2024; first model gpt-6-luna), copied unchanged from the runs made online on 2026-12-29; the ten earlier results (gpt-5.4-mini) stay packaged and open by link, and the 'Archived' checkbox is removed; the Live selector and histories leave out runs made before V1.2. (2) One status per question with an icon and a colour: green passed, yellow partly, grey left to an analyst, red a failed check; explanations and figures-only answers are counted apart. (3) The decision trace names no model for a question that called none. Presentation and demo data only; core runtime unchanged."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "616a710a66ca",
+      "previous_version": "1.2",
+      "reason": "Project developer, 2026-12-30: status wording. Red says 'Not verified' instead of 'Check failed'; grey says 'No confirmed explanation' instead of 'Analyst review needed'. Text only; the rule, data and core runtime are unchanged."
     }
   ],
   "version": "1.0.3"
