@@ -2979,3 +2979,19 @@ Entries are numbered in chronological order. Each entry uses this format:
 - Also found: a cost line is shown under the same name as a revenue line (BC-102).
 - Known limits: 12 questions, 4 with a right explanation; Claude wrote the program and the answers, so this is not an independent check; BC-97 did not occur, which does not show that it is solved.
 - Recommendation: publish V1.2 as a controlled demonstration with these limits stated, and do not change the engine before that. Status: approved by the Project Developer on 2026-12-29: local commit, push of the V1.2 branch and a pull request. Not approved: merge, deployment.
+
+### AI-442: V1.2 merged, deployed to Azure and checked with one paid Starbucks run (2026-12-29)
+
+- Approved by the Project Developer, step by step: commit, push and pull request; merge and image build after the tests passed; deployment with the six switches on, and one Starbucks run of at most USD 0.80. The per-run limit of the site stayed at USD 0.50.
+- Pull request 2 merged as `8ddb6ce` after 6 of 6 checks passed; the content of `main` equals the tested commit `5cb46e4`. `deploy/docker-v1.0` moved to the same commit; Docker acceptance, image publishing and both CI workflows passed. These image tests run with the switches off.
+- Azure: image `1b897c9497ec` -> `8ddb6cef136c`, revision `s3-workbench--0000006`, six switches set to on. Unchanged: secrets, `/data` mount, probes, size, cost limits. No new resource. Rollback: previous image and removal of the six switches (not needed).
+- Checked online: Healthy, runtime 2d77e3b4 verified, four pages without an error, the nine earlier Live runs still listed, no error in the log lines read.
+- Run `live-SBUX-20261229T123005Z-3efa65` (FY2025, started from the page after the developer unlocked it): succeeded, 11 of 11 questions, 35 calls, USD 0.1124, 152 s.
+- Expected: same correct answers as the last local run, and the operating income question no longer uses the reasons given for the margin. Actual: as expected. Four questions show an explanation of the company (operating margin p0273, revenue p0279, interest expense p0292, operating cash flow p0327); the four quotes match the saved filing text word for word. Two questions ask for amounts only. Net margin, operating income, net income and inventory state that no sufficient explanation was identified; long-term debt leaves USD 7.9 million unmatched.
+- Read by Claude, not confirmed by the Project Developer. A development company and one run, so no evidence for new companies.
+- Known limit seen again: the filing names coffee prices as the reason for the inventory effect on cash flow; the inventory balance question does not use it, because it is another accounting basis.
+- An anonymous visitor can open the result; the operator name is not shown. The start page still shows the older Starbucks result of `382dd147` first.
+- Documents: README, its Chinese version and the architecture notes now name V1.2, its models and the second three-company test. LinkedIn text and first image (not in Git) updated to this run.
+- On the developer's request the READMEs also separate development data, the two tests on companies not seen before (one failed, one passed) and the online acceptance, name BC-97, the missed explanations and the companies that cannot be analysed as limits, say that finishing all questions is no measure of accuracy, and link straight to the V1.2 Starbucks result. No earlier record was changed or removed.
+- Asked for and only planned: showing the V1.2 result first on the start page.
+- Status: deployed. Commit, push, pull request and merge of these document changes approved on 2026-12-29, documents only. Not approved: further paid runs, another deployment, publishing the LinkedIn post.

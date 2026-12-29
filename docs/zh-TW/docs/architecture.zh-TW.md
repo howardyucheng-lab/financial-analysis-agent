@@ -1,8 +1,8 @@
 # Architecture / 系統架構
 
-## Current architecture: FINAI V1.0.3 / 目前架構
+## Current architecture: FINAI V1.2 / 目前架構
 
-This section describes the system in this repository (app V1.0.3). The Azure deployment runs V1.0.3 (deployed 2026-12-14). The sections after this one are earlier design notes, kept as history.
+This section describes the system in this repository (V1.2). The Azure deployment runs V1.2 with its six switches on (deployed 2026-12-29); in the code they are off by default. The sections after this one are earlier design notes, kept as history.
 
 | Layer | Location | Responsibility |
 | --- | --- | --- |
@@ -13,10 +13,10 @@ This section describes the system in this repository (app V1.0.3). The Azure dep
 | Workbench | `app/streamlit_app.py`, `app/s3_ui/` | Overview, Investigation, Review Center, Reports; Live runner; access control; audit trail. |
 | Deployment | `Dockerfile`, `deploy/`, `.github/workflows/` | Container image, Azure scripts, CI. |
 
-Question pipeline: SEC 10-K and Company Facts → verified financial rows and Python calculations → embedding retrieval (`text-embedding-3-small`, top 15) → requirement judgement by `gpt-5.4-mini`, with conditional review by `gpt-6.2-sol` → citation validation and authorization gates → final claims written by `gpt-5.4-mini` from authorized evidence only, citation-ID checked → deterministic report composer. Verified figures, authorized explanations and information gaps are stored separately.
+Question pipeline: SEC 10-K and Company Facts → verified financial rows and Python calculations → embedding retrieval (`text-embedding-3-small`, top 15) → requirement judgement by `gpt-6-luna` (`gpt-5.4-mini` when `S3_LUNA` is off), with a second review by `gpt-6.2-sol` (V1.2 online: before any passage is used as an explanation; earlier versions: only on flagged risks) → citation validation and authorization gates → final claims written by the same first model from authorized evidence only, citation-ID checked → deterministic report composer. Verified figures, authorized explanations and information gaps are stored separately.
 
 Frozen boundaries:
-- The engine is frozen at tree fingerprint `382dd147`, and the Workbench at app freeze `1b6e45d81e1d` (V1.0.3). CI checks both. The deployed image (`1b897c9497ec`) is built from that state; the previous V1.0.2 was app freeze `f025897932ec`.
+- The engine is frozen at tree fingerprint `2d77e3b4`, and the Workbench at app freeze `6c5e13f01c50` (V1.2). CI checks both. The deployed image (`8ddb6cef136c`) is built from that state; the previous V1.0.3 was engine `382dd147`, app freeze `1b6e45d81e1d`, image `1b897c9497ec`.
 - The Workbench reads engine outputs and starts Live runs through `app/s3_ui/live_entry.py`. It does not change calculations or authorization decisions.
 
 Runtime data lives under `S3_VAR_DIR` (`/data` on Azure Files): run artifacts, `reviews.sqlite`, `budget.sqlite`, and the hash-chained audit log. Diagrams: [README §5 and §9](../../../README.md#5-system-architecture).
