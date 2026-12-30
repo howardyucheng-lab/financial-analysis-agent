@@ -27,7 +27,7 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "720792a631e30672e635f8fe10b4585e316d4bc4cee4bdc7c8ec8c1a58bdc401",
+  "app_tree_sha256": "55028f1f4204e63fcb7e079f246a71b9af2d94fb3e9c0dcc020d314faff59250",
   "file_count": 239,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
@@ -229,8 +229,8 @@
     "app/demo-data/VZ-bb9bd377/ui-links.json": "2517ee0fb6687d004d66bc7425437bde4102b65ae9942f071af2955b08387cde",
     "app/demo-data/VZ-bb9bd377/workflow-trace.json": "2d1fd0f855f03f78e5951032507f6b848c36e55158cb8270897a539bf2037e0e",
     "app/demo-data/catalog.json": "f541bc1c94787d932a7d6160db506709f11554a2fcf327860dbfbdfb58d65db4",
-    "app/metadata/question-rationale.draft.json": "199f5d424cb66bb32f87e5f4717d24380c3c9fb7cd314ab5e6ac5f9b06829102",
-    "app/metadata/signal-display.draft.json": "dac0aca4719c8935cd74e1adc86551231f05f15b96527bbac3dc5b66ac689a47",
+    "app/metadata/question-rationale.draft.json": "0792888e7fb00cf89b943925597d3e62cf78163d008d392faeb8f8524151f07b",
+    "app/metadata/signal-display.draft.json": "4b945a2447c0548a4c892f0871c9f65d4ff0cc3fbc2cacb82ff87f85b99100cb",
     "app/requirements-app-dev.txt": "37b509dbd30eab843cc7baba03142886fe2bc2e7b8d87a11f2167a6b4a418f86",
     "app/requirements-app.txt": "cc134a15d80711d7f3a63557fbbc5a1ffc73ae75e651372d0758824b904d1dae",
     "app/s3_ui/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -256,16 +256,16 @@
     "app/s3_ui/pages/review.py": "3437cdf82ee056c9cf0b81a3ffec610550a2c16118ab8acda28022fcb1846692",
     "app/s3_ui/pages/trace_view.py": "fd1168a76a854e780f34b2e584f4a4312872d5eb2deaff5696c01abec05bf713",
     "app/s3_ui/passage_links.py": "f266d9737d1b11e68b08481d6a4daa76662a9fe629388a24d077933da01a56e3",
-    "app/s3_ui/presentation.py": "236873baf23ee44c6f939f7006078fd8b087ab668c35de24a4adfb8e054e1645",
+    "app/s3_ui/presentation.py": "5cea13fbc8ba48b5d38a6252a3726a2a7fe35d2159346e20dd29f121ed33ae76",
     "app/s3_ui/report_md.py": "65c24d300d9fa8c5fa51efd66899c7b371a563e751a9eb13458f7048040b095d",
     "app/s3_ui/review.py": "0cf443b05c385cda2e02ebf683a1aff5164058c1abf5da52bc848e97c4ffb01e",
     "app/s3_ui/run_store.py": "d8ff73d6974b6281a4348fa8ad8088e5244c0a2d96845351572915c666eb759c",
     "app/s3_ui/runtime_check.py": "6dd4c6818f8169f5ef08931c723e84293aa67a3def19ec2abc3d957062e414de",
     "app/s3_ui/sensitive.py": "8ed2e6a92cb297dab1c6d546150f00450b5df8ca70d5b8f0093816e40017bb81",
-    "app/s3_ui/shell.py": "1d34bf0d44089f2fb04b1fbe094ee833606bcdb14d18c0d2aa9a36124a3a9480",
-    "app/s3_ui/theme.css": "6222a7be7b4a5e8913d68c551e669d3e180634b247e15ce4746220933f7fa78a",
+    "app/s3_ui/shell.py": "aa0abf4a8a455d18d2532f1f056f64247dc0965606578106b32ffa81dd39cdcd",
+    "app/s3_ui/theme.css": "e9fc4b25f53f2c2c59371e7285202a40dcc4ecf7c20c15a794ae08d46ea0f803",
     "app/s3_ui/theme.py": "c85ad782a2df6b1f9a6a3872a6d87364bb4ea01ac222d5f79bf1e4fd4068377c",
-    "app/streamlit_app.py": "397dafedd5c2134bb525a65257dc951e376cbaffad4ca93e7233389a9199d273",
+    "app/streamlit_app.py": "e43bc016bce56757e7c28f581ff3011779a7aee010f0f3235950293dcc5b1cf5",
     "app/tools/build_demo_data.py": "6889f451502f17f93bc1e1024ef52a5e0a0e5ab4d154ceedcaf56c895af8485d",
     "app/tools/capture_screenshots.py": "77e5295ed0f291d42761f26b78abb2b9957e32781871689bd5c79ab97ac8d08d",
     "app/tools/start_live.ps1": "3550437204eec2dcb4a19410db6ce8e2707119706a71f5bc5b8867187094d1ee"
@@ -330,6 +330,11 @@
       "previous_app_tree_sha256_prefix": "b8eda306a5f6",
       "previous_version": "1.2",
       "reason": "Project developer, 2026-12-30: the run status file is written and read again for a short time when Windows refuses it because another thread has it open. The core runtime, data and spending limits are unchanged."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "720792a631e3",
+      "previous_version": "1.2",
+      "reason": "Project developer, 2026-12-30: one line about the author at the end of every page; the question rationales, category labels, signal labels, formulas and comparison words are reviewed, so the 'pending developer review' mark is removed; two wording changes (Q_INV_001, Q_CL_001). Presentation only; the rule, data and core runtime are unchanged."
     }
   ],
   "version": "1.0.3"
