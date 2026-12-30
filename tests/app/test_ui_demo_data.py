@@ -87,6 +87,15 @@ def test_thirteen_saved_results_nine_companies_sbux_first(catalog):
         assert e["source_experiment"] == f"{folder}/live-{ticker}"
 
 
+def test_the_container_check_expects_this_catalog(catalog):
+    """deploy/container_check.py runs only when an image is built, after the merge; compare here."""
+    path = ROOT / "deploy/container_check.py"
+    spec = importlib.util.spec_from_file_location("_container_check", path)
+    check = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check)
+    assert (check.DEFAULT_RUN, check.CATALOG_RUNS) == (catalog[0]["run_id"], len(catalog))
+
+
 def test_every_result_is_its_own_folder_and_selector_entry(catalog):
     labels = [p.run_option_label(e) for e in catalog]
     assert len(set(labels)) == 13
