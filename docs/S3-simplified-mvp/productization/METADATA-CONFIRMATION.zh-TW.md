@@ -4,6 +4,8 @@
 
 填寫方式：「確認」欄填 ✓（同意）或 ✗（需修改），✗ 請在「修改意見」寫出修改後的文字。全部確認後，Claude 會把兩份草稿的 `status` 改為已核准，畫面上的 Draft 標示就會移除。
 
+**2026-12-30 更新：** 專案開發者已確認 15 題說明、分析角度（lens）標籤、13 個訊號的名稱和公式，以及規則的比較用語（以另一份中英對照表確認），並修改兩處英文：`Q_INV_001` 的 `valuation` 改為 `inventory valuation`；`Q_CL_001` 的 `how it is funded` 改為 `to whom it is owed`。兩份檔案的 `status` 已改為 `reviewed_by_project_developer`，畫面上的 Draft 標示隨之移除。以下表格保留 2026-12-10 的原文，未修改。
+
 ## 1. 15 題 Investigation Rationale 與 Objective
 
 

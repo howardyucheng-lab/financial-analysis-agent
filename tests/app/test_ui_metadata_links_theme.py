@@ -35,6 +35,16 @@ RUN_IDS = [
 TICKERS = ["MDLZ", "UNP", "ORCL", "SHW", "VZ"]
 
 
+def test_the_display_texts_are_reviewed():
+    """A change of these texts needs a new review: set the status back to draft until then."""
+    for meta in (p.question_meta(), p.signal_meta()):
+        assert (meta["status"], meta["reviewed_on"]) == (
+            "reviewed_by_project_developer",
+            "2026-12-30",
+        )
+    assert not p.metadata_is_draft()
+
+
 def test_question_metadata_covers_15_questions():
     meta = p.question_meta()["questions"]
     assert set(meta) == QUESTIONS

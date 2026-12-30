@@ -415,6 +415,11 @@ def sidebar_status(ctx: Context) -> None:
             )
 
 
+def footer() -> None:
+    """Who made this, at the end of every page: the side panel is closed on a phone."""
+    html_block(f'<div class="s3-footer" role="contentinfo">{esc(p.PROJECT_NOTE)}</div>')
+
+
 def empty_state(ctx: Context) -> None:
     if ctx.error:
         st.error(f"The result could not be opened: {ctx.error}")
