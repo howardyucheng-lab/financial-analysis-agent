@@ -27,7 +27,7 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "63c3a1367d6b01d5c07649e23070f5210691da5a6aef4d4b33c8efc37bb71390",
+  "app_tree_sha256": "108e2ec53d3eba5daa192eda695e02e41c2ec3799e5d6a5410d8c3126448b26b",
   "file_count": 239,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
@@ -238,7 +238,7 @@
     "app/s3_ui/answer.py": "72039173974939313de49c5c0c21e7010fbfa34284a722f0647f89f7ef540d72",
     "app/s3_ui/audit.py": "3f7ac1c2ceb76034a94f8d30cd40eda8b66296bb77904184e0d9d9c991ca4d92",
     "app/s3_ui/categories.py": "84ef11e90779e3901af1984844d1dfb36395524d275486cca32e96724d3bd0b6",
-    "app/s3_ui/charts.py": "acd96c3277fa55d55eca4aba179007f817a31701fa06d932d013a3ed3e89fd1f",
+    "app/s3_ui/charts.py": "1cf03e9d201d44922d6745cdbfe96b70f67466f4cc9b08e31b025ed85a28798d",
     "app/s3_ui/decision_trace.py": "46fbb309b9e556fa72cabefe2fba1b499ce3f5c20e4b1f07f22b25d9cd784bcc",
     "app/s3_ui/export.py": "5a673c7882e6ca954cf3e97c8a867fe9f1aa58a5b90202f7fce0d882a7b8cd16",
     "app/s3_ui/filings.py": "7824900f6e370ea6877375445f14f77147eee894bd9e09cad9d96df5451156a9",
@@ -249,7 +249,7 @@
     "app/s3_ui/pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "app/s3_ui/pages/answer_view.py": "1a1c719b02a1e9ebd6ae5346ebfd7679d00d34c6c573d3a4ef7c4a63dcebc53d",
     "app/s3_ui/pages/category_view.py": "3639857a5d197fe0c38b5093a17c87cdbe975bd909323b0f250d0dafcc7281c4",
-    "app/s3_ui/pages/investigation.py": "103819a3843ec75624d3ce2662154d0faf84186d79185cd5ca2a2e0066df1bf4",
+    "app/s3_ui/pages/investigation.py": "db36d1725ecdcdbc1c0cdfd1e1be0483f94dd9b8dd92b58d824a478e2074b69b",
     "app/s3_ui/pages/live.py": "fc04e01b5e5c0ed4ba9ba486b67db5856abad5071d36aef6afda9e4e90b26898",
     "app/s3_ui/pages/overview.py": "5616634cdc411851de8034c290db9e6ae641c9c230b7cf18f09249249628b2c6",
     "app/s3_ui/pages/reports.py": "bef7a6d8a0a906d712cadd272a1cd29f54bc03c25caa40b7ff882326d69179f9",
@@ -345,6 +345,11 @@
       "previous_app_tree_sha256_prefix": "131923a2c433",
       "previous_version": "1.2",
       "reason": "Project developer, 2026-12-30: corrections before the post, found in the security review. A reviewer name that may not be stored (e.g. an e-mail address) gets a hint instead of an error page; a refused Live request no longer writes the typed ticker to the log. Together with .streamlit/config.toml (error details hidden, uploads limited to 1 MB). The core runtime, data and spending limits are unchanged."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "63c3a1367d6b",
+      "previous_version": "1.2",
+      "reason": "Project developer, 2026-12-30: signal charts stayed empty after a visitor moved from one question to another. Each chart now carries its own data, so a new chart is drawn. Presentation only; the figures, the rule, data and core runtime are unchanged."
     }
   ],
   "version": "1.0.3"

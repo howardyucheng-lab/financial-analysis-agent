@@ -141,3 +141,28 @@ def signal_chart(signal: dict, prior_label: str, target_label: str):
                 )
         return _bars(rows, "usd", zero_line=True)
     return None
+
+
+def inline_spec(chart) -> dict:
+    """The chart as a Vega-Lite spec that carries its own data.
+
+    With named data sets Streamlit changes the data of the chart that is already on the page. When a
+    visitor moves to another question that update can fail ("Unrecognized data set"), and every
+    later chart in that place stays empty. With the data inside the spec it draws a new chart.
+    """
+    spec = chart.to_dict()
+    sets = spec.pop("datasets", {})
+
+    def fill(node: dict) -> None:
+        name = (node.get("data") or {}).get("name")
+        if name in sets:
+            node["data"] = {"values": sets[name]}
+        for layer in node.get("layer", []):
+            fill(layer)
+
+    fill(spec)
+    shared = spec.pop("data", None)  # Streamlit takes data at the top of a spec out again
+    if shared:
+        for layer in spec["layer"]:
+            layer.setdefault("data", shared)
+    return spec
