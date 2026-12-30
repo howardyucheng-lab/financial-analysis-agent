@@ -29,6 +29,10 @@ DISCLAIMER = (
     "not "
     "confirmed financial risks. This tool does not make credit decisions."
 )
+PROJECT_NOTE = (
+    "Personal project by Yu-Hao Cheng. Not affiliated with the companies shown. Not investment "
+    "advice."
+)
 NON_GAAP_NOTE = (
     "Management explanations may quote non-GAAP measures (for example adjusted figures). The "
     "system does "

@@ -67,6 +67,7 @@ def test_main_script_runs():
     assert not at.exception, [e.value for e in at.exception]
     text = " ".join(m.value for m in at.markdown)
     assert html.escape(p.DISCLAIMER) in text
+    assert html.escape(p.PROJECT_NOTE) in at.markdown[-1].value  # the last line of the page
     assert at.session_state.run == "SBUX-2d77e3b4"  # SBUX V1.2 is the default Cached Demo
     options = at.selectbox[0].options
     assert [o.split(" ")[0] for o in options] == ["SBUX", "CSCO", "NVDA"]
@@ -104,6 +105,7 @@ def test_every_question_shows_saved_content(run_id):
     for q in run.questions:
         _at, text = _run("investigation", run_id, q["question_id"])
         assert html.escape(q["question"]) in text
+        assert "pending developer review" not in text
         for f in q["verified_findings"]:
             assert p.engine_value(f["value"], f["unit"])[0] in text
         for e in q["authorized_explanations"]:
