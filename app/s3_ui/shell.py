@@ -122,12 +122,21 @@ def current_user() -> identity.Identity | None:
         headers = dict(st.context.headers)
     except Exception:  # noqa: BLE001 - no request context (tests)
         headers = {}
-    return identity.provider().current(st.session_state.get("reviewer"), headers)
+    user = identity.provider().current(st.session_state.get("reviewer"), headers)
+    if user and not user.verified and review.reviewer_problems(user.display_name):
+        return None  # e.g. an e-mail address: the audit trail refuses it, so no workspace is opened
+    return user
 
 
 def _sync_reviewer() -> None:
     st.session_state.reviewer = st.session_state.reviewer_box
     st.session_state.pop("_audit_seen", None)
+
+
+NAME_REFUSED = (
+    "Please enter a name or initials (up to 80 characters), not an e-mail address or other "
+    "private data. Nothing was saved."
+)
 
 
 def reviewer_input() -> None:
@@ -143,6 +152,8 @@ def reviewer_input() -> None:
                 max_chars=80,
                 help=review.IDENTITY_NOTE,
             )
+            if (st.session_state.get("reviewer") or "").strip() and not current_user():
+                alert([NAME_REFUSED])
             st.caption("Self-entered, not verified. Each name has its own review workspace.")
             if access.mode():
                 st.caption(access.workspace_label(st.session_state))

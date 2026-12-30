@@ -27,7 +27,7 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "131923a2c433538b03f68a928cd2acb2431e3e8b84c17a6f2fc926c3122dbde1",
+  "app_tree_sha256": "63c3a1367d6b01d5c07649e23070f5210691da5a6aef4d4b33c8efc37bb71390",
   "file_count": 239,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
@@ -244,7 +244,7 @@
     "app/s3_ui/filings.py": "7824900f6e370ea6877375445f14f77147eee894bd9e09cad9d96df5451156a9",
     "app/s3_ui/identity.py": "a5687856e0bd4482f8b9a00f296a557d2b44bdd50176e1a2c36f7e067b2925d1",
     "app/s3_ui/live_entry.py": "6328004d7493fc8f82585be565e3cfb2ea6a35317af2a632979875f0773aa067",
-    "app/s3_ui/live_runner.py": "2199e1d50c2dde5ac38277b1ffe62a7ba12131302ed389f38d957795a8d454d7",
+    "app/s3_ui/live_runner.py": "66c45510ba9d63862044a0c4e5495321867108a0762b599a7410253bf5b092e8",
     "app/s3_ui/mock_engine.py": "1e1333cb7636e0be329a6c182f253384fffe8d621a016085531c49275ccdcfeb",
     "app/s3_ui/pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "app/s3_ui/pages/answer_view.py": "1a1c719b02a1e9ebd6ae5346ebfd7679d00d34c6c573d3a4ef7c4a63dcebc53d",
@@ -258,11 +258,11 @@
     "app/s3_ui/passage_links.py": "f266d9737d1b11e68b08481d6a4daa76662a9fe629388a24d077933da01a56e3",
     "app/s3_ui/presentation.py": "1149f6c9662ef7ae8fd1e2d0efb5c2328e9c527a2758faf9cd883a0b568ab737",
     "app/s3_ui/report_md.py": "65c24d300d9fa8c5fa51efd66899c7b371a563e751a9eb13458f7048040b095d",
-    "app/s3_ui/review.py": "0cf443b05c385cda2e02ebf683a1aff5164058c1abf5da52bc848e97c4ffb01e",
+    "app/s3_ui/review.py": "f12dceb1280acd8453a7c5ad9a8657e9f7d74e077804a4ff2d999902e8c1543a",
     "app/s3_ui/run_store.py": "d8ff73d6974b6281a4348fa8ad8088e5244c0a2d96845351572915c666eb759c",
     "app/s3_ui/runtime_check.py": "6dd4c6818f8169f5ef08931c723e84293aa67a3def19ec2abc3d957062e414de",
     "app/s3_ui/sensitive.py": "8ed2e6a92cb297dab1c6d546150f00450b5df8ca70d5b8f0093816e40017bb81",
-    "app/s3_ui/shell.py": "578a51ed996b91509d6e0e5d6a4924aad7e00cfd74750f05086c997985e5f13f",
+    "app/s3_ui/shell.py": "31eb533d934364f2776f1bffc3eb89dfaa82069c70cffb2ed3d70d4e01c3b2f0",
     "app/s3_ui/theme.css": "545f30c70dbe240fcfaa43d44a6cc93dd0b2b46e33dfda486a76fd3cb1a8d557",
     "app/s3_ui/theme.py": "c85ad782a2df6b1f9a6a3872a6d87364bb4ea01ac222d5f79bf1e4fd4068377c",
     "app/streamlit_app.py": "e43bc016bce56757e7c28f581ff3011779a7aee010f0f3235950293dcc5b1cf5",
@@ -340,6 +340,11 @@
       "previous_app_tree_sha256_prefix": "55028f1f4204",
       "previous_version": "1.2",
       "reason": "Project developer, 2026-12-30: the line about the author moves to the bottom of the side panel, where it is easier to see; it stays at the end of the page while the panel is closed (phones). Presentation only; the rule, data and core runtime are unchanged."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "131923a2c433",
+      "previous_version": "1.2",
+      "reason": "Project developer, 2026-12-30: corrections before the post, found in the security review. A reviewer name that may not be stored (e.g. an e-mail address) gets a hint instead of an error page; a refused Live request no longer writes the typed ticker to the log. Together with .streamlit/config.toml (error details hidden, uploads limited to 1 MB). The core runtime, data and spending limits are unchanged."
     }
   ],
   "version": "1.0.3"

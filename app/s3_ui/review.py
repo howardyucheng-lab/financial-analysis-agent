@@ -306,7 +306,7 @@ def _text_problems(field: str, text: str) -> list[str]:
     return problems
 
 
-def _reviewer_problems(reviewer: str) -> list[str]:
+def reviewer_problems(reviewer: str) -> list[str]:
     if not reviewer:
         return ["Enter the reviewer name."]
     if len(reviewer) > 80:
@@ -324,7 +324,7 @@ def validate_decision(
         problems.append(f"Notes are required for {DECISIONS[decision]}.")
     if has_candidates(question) and not candidates_acknowledged:
         problems.append("Confirm that you read why the candidate evidence was not authorized.")
-    problems += _reviewer_problems(reviewer)
+    problems += reviewer_problems(reviewer)
     problems += _text_problems("Notes", note)
     return problems
 
@@ -544,7 +544,7 @@ class ReviewService:
             problems.append("Choose Agree, Disagree or Needs follow-up.")
         if not text:
             problems.append("Write the note.")
-        problems += _reviewer_problems(reviewer) + _text_problems("Note", text)
+        problems += reviewer_problems(reviewer) + _text_problems("Note", text)
         if problems:
             raise ReviewError(problems)
         row = self.store.add_note(
@@ -604,7 +604,7 @@ class ReviewService:
             )
         if decision in NOTE_REQUIRED and not note:
             problems.append(f"Notes are required for {DECISIONS[decision]}.")
-        problems += _reviewer_problems(reviewer) + _text_problems("Notes", note)
+        problems += reviewer_problems(reviewer) + _text_problems("Notes", note)
         if problems:
             raise ReviewError(problems)
         row = self.store.add_report_decision(
