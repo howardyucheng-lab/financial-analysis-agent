@@ -67,7 +67,9 @@ def test_main_script_runs():
     assert not at.exception, [e.value for e in at.exception]
     text = " ".join(m.value for m in at.markdown)
     assert html.escape(p.DISCLAIMER) in text
-    assert html.escape(p.PROJECT_NOTE) in at.markdown[-1].value  # the last line of the page
+    # who made this: last in the side panel and last on the page (the style shows one of them)
+    assert html.escape(p.PROJECT_AUTHOR) in at.sidebar.markdown[-1].value
+    assert html.escape(p.PROJECT_NOTE) in at.main.markdown[-1].value
     assert at.session_state.run == "SBUX-2d77e3b4"  # SBUX V1.2 is the default Cached Demo
     options = at.selectbox[0].options
     assert [o.split(" ")[0] for o in options] == ["SBUX", "CSCO", "NVDA"]

@@ -176,6 +176,17 @@ def test_a_phone_visitor_sees_the_page_and_not_the_side_panel(server, browser, s
     assert page.title() == "FINAI · AI-Assisted Financial Screening"
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
 
+    # the author note is in the side panel, and at the end of the page while the panel is closed
+    side, end = page.locator(".s3-project"), page.locator(".s3-footer")
+    assert side.text_content().startswith("Personal project by Yu-Hao Cheng.")
+    assert end.text_content().startswith("Personal project by Yu-Hao Cheng.")
+    assert end.is_visible() is not panel_open
+    if panel_open:
+        assert side.is_visible()
+        panel.hover()  # the button to close the panel appears under the pointer
+        page.locator('[data-testid="stSidebarCollapseButton"] button').click()
+        end.wait_for(state="visible", timeout=20000)
+
     if not panel_open:  # the panel can still be opened by hand
         page.locator('[data-testid="stSidebarCollapsedControl"] button').click()
         page.get_by_label("Reviewer name").wait_for(state="visible", timeout=20000)
