@@ -156,7 +156,7 @@ def _rationale(run: RunView, question: dict) -> None:
             )
             chart = charts.signal_chart(signal, prior, target)
             if chart is not None:
-                st.altair_chart(chart, use_container_width=True)
+                st.vega_lite_chart(charts.inline_spec(chart), use_container_width=True)
             else:
                 html_block('<div class="s3-muted">Not available: no value to chart.</div>')
             rows = [
