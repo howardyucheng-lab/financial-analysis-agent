@@ -11,8 +11,11 @@ SEC HTML
 10-K, so the
 filing does not have to be in the repository.
 
-composer/presentation.json (the four-category view) is computed here from the same saved run; it
-only sorts and links what the run already holds, without a model call.
+composer/presentation.json (the four-category view): a V1.2 run saved its own, which is copied
+unchanged. It must not be computed again here: the engine rules it depends on have switches that
+were on online and are off here, and the answers would change. For an earlier run, which has none,
+it is computed here from the saved run; it only sorts and links what the run already holds, without
+a model call.
 
 Changes made while copying (nothing else is edited):
 - settings.json: the `output` field is removed (it holds the development machine's absolute path).
@@ -58,9 +61,44 @@ PRIMARY = (
     "2026-12-10, approved by the developer; saved unchanged."
 )
 RERUN_NOTE = "This re-run does not replace the official Held-out result; open the bb9bd377 run."
+V12 = (
+    "Run on the online version V1.2 (engine 2d77e3b4, first review gpt-6-luna, second review "
+    "gpt-6.2-sol) through the deployed Workbench Live entry, 2026-12-29 (UTC); saved unchanged."
+)
+CHOSEN = "Chosen for the demo after seeing its result, so it is not a test on an unseen company."
+# The selector lists the runs that are not archived. Every archived run was made before V1.2 with
+# gpt-5.4-mini as the first model (developer, 2026-12-30); each stays packaged and opens by link.
 RUNS = [
     {
+        "run_id": "SBUX-2d77e3b4",
+        "ticker": "SBUX",
+        "folder": "demo-v1.2",
+        "role": "primary_demo",
+        "version": "V1.2",
+        "equivalence": V12,
+        "note": f"Default Cached Demo. A development company. {CHOSEN}",
+    },
+    {
+        "run_id": "CSCO-2d77e3b4",
+        "ticker": "CSCO",
+        "folder": "demo-v1.2",
+        "role": "primary_demo",
+        "version": "V1.2",
+        "equivalence": V12,
+        "note": CHOSEN,
+    },
+    {
+        "run_id": "NVDA-2d77e3b4",
+        "ticker": "NVDA",
+        "folder": "demo-v1.2",
+        "role": "primary_demo",
+        "version": "V1.2",
+        "equivalence": V12,
+        "note": CHOSEN,
+    },
+    {
         "run_id": "SBUX-382dd147",
+        "archived": True,
         "ticker": "SBUX",
         "folder": "demo-sbux",
         "role": "primary_demo",
@@ -69,12 +107,13 @@ RUNS = [
             "engine), 2026-12-14, by the developer; saved unchanged."
         ),
         "note": (
-            "Default Cached Demo. FY2025 vs FY2024, chosen for the demo after seeing its result. "
-            "A development company, not a Held-out result."
+            "Default Cached Demo until V1.2. FY2025 vs FY2024, chosen for the demo after seeing "
+            "its result. A development company, not a Held-out result."
         ),
     },
     {
         "run_id": "MSFT-382dd147",
+        "archived": True,
         "ticker": "MSFT",
         "folder": "demo-msft-nvda",
         "role": "primary_demo",
@@ -82,6 +121,7 @@ RUNS = [
     },
     {
         "run_id": "NVDA-382dd147",
+        "archived": True,
         "ticker": "NVDA",
         "folder": "demo-msft-nvda",
         "role": "primary_demo",
@@ -89,6 +129,7 @@ RUNS = [
     },
     {
         "run_id": "MDLZ-da2f8ed9",
+        "archived": True,
         "ticker": "MDLZ",
         "folder": "bc62-mdlz-e2e-attempt2",
         "role": "development",
@@ -112,6 +153,7 @@ RUNS = [
     },
     {
         "run_id": "SHW-bb9bd377",
+        "archived": True,
         "ticker": "SHW",
         "folder": "final-e2e",
         "role": "held_out_official",
@@ -127,6 +169,7 @@ RUNS = [
     },
     {
         "run_id": "VZ-bb9bd377",
+        "archived": True,
         "ticker": "VZ",
         "folder": "final-e2e",
         "role": "held_out_official",
@@ -163,7 +206,7 @@ def source(spec: dict) -> Path:
     return EX / spec["folder"] / f"live-{spec['ticker']}"
 
 
-def package(spec: dict, presentation: dict) -> tuple[dict, dict[str, bytes]]:
+def package(spec: dict, presentation: bytes) -> tuple[dict, dict[str, bytes]]:
     folder = source(spec)
     summary = json.loads((EX / spec["folder"] / "summary.json").read_bytes())
     company_summary = summary["companies"][spec["ticker"]]
@@ -187,18 +230,21 @@ def package(spec: dict, presentation: dict) -> tuple[dict, dict[str, bytes]]:
         )
         + "\n"
     ).encode("utf-8")
-    files[s3_presentation.FILE] = s3_presentation.dumps(presentation).encode("utf-8")
+    files[s3_presentation.FILE] = presentation
     screening = json.loads(files["screening.json"])
     company = next(
         (f.get("company") for f in screening.get("selected_facts") or [] if f.get("company")),
         spec["ticker"],
     )
+    fiscal = json.loads(files["fiscal-metadata.json"])
     entry = {
         "ticker": spec["ticker"],
         "company": company,
         "run_id": spec["run_id"],
         "role": spec["role"],
         "archived": bool(spec.get("archived")),
+        "version": spec.get("version"),
+        "periods": f"FY{fiscal['target']['fiscal_year']} vs FY{fiscal['prior']['fiscal_year']}",
         "runtime": summary["runtime_tree_sha256"],
         "source_experiment": f"{spec['folder']}/live-{spec['ticker']}",
         "equivalence": spec.get("equivalence")
@@ -217,16 +263,24 @@ def package(spec: dict, presentation: dict) -> tuple[dict, dict[str, bytes]]:
 
 def build() -> tuple[dict, dict[str, dict[str, bytes]]]:
     entries, payload = [], {}
+    four = {
+        spec["run_id"]: (source(spec) / s3_presentation.FILE).read_bytes()
+        for spec in RUNS
+        if spec.get("version")
+    }
+    earlier = [spec for spec in RUNS if not spec.get("version")]
     with ProcessPoolExecutor(4) as pool:  # each run is checked again by the engine rules (seconds)
-        four = list(pool.map(s3_presentation.build, [source(spec) for spec in RUNS]))
-    for spec, presentation in zip(RUNS, four, strict=True):
-        entry, files = package(spec, presentation)
+        computed = pool.map(s3_presentation.build, [source(spec) for spec in earlier])
+        for spec, presentation in zip(earlier, computed, strict=True):
+            four[spec["run_id"]] = s3_presentation.dumps(presentation).encode("utf-8")
+    for spec in RUNS:
+        entry, files = package(spec, four[spec["run_id"]])
         entries.append(entry)
         payload[spec["run_id"]] = files
     catalog = {
         "version": 2,
         "purpose": "Cached Demo for the S3 Workbench: read-only saved results, no API calls.",
-        "frozen_runtime": "382dd147be40aea6b12dbafcf078cda55cb877286516a778385f50423bfba366",
+        "frozen_runtime": "2d77e3b43ea0f27c19081c7c5f724e370e34752c16229721070edc91d8f545d5",
         "excluded": "SEC HTML filings and Company Facts JSON are not packaged.",
         "runs": entries,
     }

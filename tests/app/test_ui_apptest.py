@@ -67,11 +67,21 @@ def test_main_script_runs():
     assert not at.exception, [e.value for e in at.exception]
     text = " ".join(m.value for m in at.markdown)
     assert html.escape(p.DISCLAIMER) in text
-    assert at.session_state.run == "SBUX-382dd147"  # SBUX is the default Cached Demo
-    assert at.selectbox[0].options[:2] == [
-        p.run_option_label(e) for e in run_store.load_catalog()[:2]
-    ]
-    assert at.selectbox[0].options[0].startswith("SBUX") and "MSFT" in at.selectbox[0].options[1]
+    assert at.session_state.run == "SBUX-2d77e3b4"  # SBUX V1.2 is the default Cached Demo
+    options = at.selectbox[0].options
+    assert [o.split(" ")[0] for o in options] == ["SBUX", "CSCO", "NVDA"]
+    assert all(o.endswith("· V1.2") for o in options)
+    assert not [c for c in at.checkbox if c.label == "Archived"]
+
+
+def test_a_link_still_opens_a_result_of_an_earlier_version():
+    at = AppTest.from_file(str(run_store.APP / "streamlit_app.py"), default_timeout=60)
+    at.query_params["run"] = "SHW-bb9bd377"  # the original Held-out result (0/4) is not hidden away
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.session_state.run == "SHW-bb9bd377"
+    assert len(at.selectbox[0].options) == 4
+    assert "Earlier version bb9bd377 · Held-out" in at.selectbox[0].options[3]
 
 
 @pytest.mark.parametrize("run_id", RUN_IDS)

@@ -7,6 +7,7 @@ import hashlib
 import json
 import sqlite3
 import sys
+import threading
 from contextlib import closing
 from pathlib import Path
 
@@ -310,7 +311,67 @@ def test_daily_budget_insufficient(mock_env):
 def test_estimate_is_separate_from_the_hard_limit():
     est = lr.estimate()
     assert est["min_usd"] < est["max_usd"] < _cfg().per_run_usd
-    assert "saved E2E runs" in est["basis"]
+    assert est["basis"].startswith("3 saved runs of the version now online")
+
+
+def test_the_lists_leave_out_runs_made_before_v12():
+    """Developer, 2026-12-30: no result of gpt-5.4-mini in a menu. Nothing is deleted, and a link
+    still opens one."""
+
+    def saved(runner, n, runtime, state="succeeded", engine="real", first_model=None):
+        run_id = f"live-T{n}-20260101T000000Z-00000{n}"
+        folder = runner.folder(run_id) / "output"
+        folder.mkdir(parents=True)
+        lr.write_json(
+            folder.parent / "status.json",
+            {"run_id": run_id, "state": state, "engine": engine, "runtime": runtime},
+        )
+        record = {"first_model": first_model} if first_model else {}
+        (folder / "Q_REV_001.json").write_text(json.dumps(record), encoding="utf-8")
+        return run_id
+
+    runner = lr.LiveRunner(_cfg(engine="real"), runtime="b" * 64)
+    now = saved(runner, 1, "b" * 64)
+    earlier_luna = saved(runner, 2, "a" * 64, first_model="gpt-6-luna")
+    mini = saved(runner, 3, "a" * 64)
+    failed = saved(runner, 4, "a" * 64, state="failed")
+    mock = saved(runner, 5, "b" * 64, engine="mock")
+    listed = [r["run_id"] for r in runner.listed_runs()]
+    assert sorted(listed) == [now, earlier_luna]
+    assert mini in [r["run_id"] for r in runner.listed_runs(mini)]
+    assert {mini, failed, mock} < {r["run_id"] for r in runner.public_runs()}
+    tester = lr.LiveRunner(_cfg(), runtime="b" * 64)  # where the mock engine is used, it is listed
+    assert mock in [r["run_id"] for r in tester.listed_runs()]
+
+
+def test_the_status_file_can_be_replaced_while_it_is_read(tmp_path):
+    """Windows refuses this for as long as the file is open; the final state was then lost."""
+    path = tmp_path / "status.json"
+    lr.write_json(path, {"state": "running"})
+    reader = path.open(encoding="utf-8")
+    threading.Timer(0.3, reader.close).start()
+    lr.write_json(path, {"state": "succeeded"})
+    assert lr.read_json(path) == {"state": "succeeded"}
+
+
+def test_a_refused_file_is_tried_again_but_not_for_ever(tmp_path, monkeypatch):
+    path = tmp_path / "status.json"
+    lr.write_json(path, {"state": "running"})
+    read_text, refusals = Path.read_text, [PermissionError(), PermissionError()]
+
+    def refused_twice(self, **kw):
+        if refusals:
+            raise refusals.pop()
+        return read_text(self, **kw)
+
+    monkeypatch.setattr(Path, "read_text", refused_twice)
+    assert lr.read_json(path) == {"state": "running"}
+
+    def refused():
+        raise PermissionError("locked")
+
+    with pytest.raises(PermissionError, match="locked"):
+        lr._retry(refused, 0.05)
 
 
 def test_interrupted_run_is_closed_after_a_server_restart(mock_env):

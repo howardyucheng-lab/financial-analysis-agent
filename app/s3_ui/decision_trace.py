@@ -224,6 +224,12 @@ def build(folder: Path, trace: dict, question: dict) -> QuestionTrace:
     first = "LUNA" if rec.get("first_model") == LUNA else "MINI"
     if first == "LUNA":
         stages[1].title, stages[1].actor = f"{first} Initial Assessment", f"AI · {LUNA}"
+    elif route in ROUTE_NOTE:  # answered from the statement's rows: name no model, none was called
+        first, stages[1].title, stages[1].actor = (
+            "First model",
+            "Initial Assessment",
+            "AI · not used",
+        )
     return QuestionTrace(qid, route, nodes, stages, evidence, True, first)
 
 

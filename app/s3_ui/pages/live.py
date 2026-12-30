@@ -321,7 +321,14 @@ def _period(status: dict) -> str:
 
 
 def _history(live: lr.LiveRunner) -> None:
-    runs = live.public_runs()
+    runs = live.listed_runs()
+    hidden = len(live.public_runs()) - len(runs)
+    note = (
+        f'<p class="s3-muted" style="margin:6px 0 0">{hidden} earlier run(s), made before the '
+        "version now online, are kept but not listed.</p>"
+        if hidden
+        else ""
+    )
     rows = "".join(
         f"<tr><td class='s3-mono'>{esc(r['run_id'])}</td><td>{esc(r['request']['ticker'])}</td>"
         f"<td>{badge(*lr.STATES[r['state']])}"
@@ -335,5 +342,6 @@ def _history(live: lr.LiveRunner) -> None:
         '<table class="s3-table"><thead><tr><th>Run</th><th>Ticker</th><th>State</th>'
         "<th>Filing</th>"
         '<th class="s3-num">USD committed</th></tr></thead>'
-        f"<tbody>{rows or '<tr><td colspan=5>No Live runs yet.</td></tr>'}</tbody></table></div>"
+        f"<tbody>{rows or '<tr><td colspan=5>No Live runs yet.</td></tr>'}</tbody></table>"
+        f"{note}</div>"
     )

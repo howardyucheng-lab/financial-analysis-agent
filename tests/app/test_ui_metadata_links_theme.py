@@ -100,7 +100,7 @@ def test_unlocatable_passage_links_to_filing_only():
 
 def test_saved_links_are_unique_in_saved_10k():
     root = run_store.APP.parent / "docs/S3-simplified-mvp/experiments"
-    checked = 0
+    checked, repeated = 0, []
     for entry in run_store.load_catalog():
         filing = root / entry["source_experiment"] / f"{entry['ticker']}.html"
         if not filing.is_file():
@@ -108,11 +108,15 @@ def test_saved_links_are_unique_in_saved_10k():
         raw = filing.read_text(encoding="utf-8", errors="replace")
         text, _ids = passage_links.filing_index(raw)
         for evidence_id, link in run_store.load_demo(entry["run_id"]).links.items():
-            assert link["located"], evidence_id
+            if not link["located"]:  # no unique place: the link opens the filing itself
+                repeated.append(evidence_id.rsplit("-", 1)[1])
+                assert link["url"].endswith(".htm")
+                continue
             assert text.count(link["prefix"]) == 1, evidence_id
             assert f'id="{link["anchor"]}"' in raw, evidence_id
             checked += 1
-    assert checked == 45  # 34 before SBUX (11) was added
+    assert repeated == ["p0498", "p0308"]  # Starbucks prints these two sentences twice
+    assert checked == 75  # 45 for the ten earlier results; V1.2: SBUX 13, CSCO 10, NVDA 7
 
 
 def test_palette_text_pairs_meet_aa():

@@ -113,7 +113,12 @@ def test_trace_builds_for_every_saved_question_with_six_stages():
     for _folder, _run, _q, t in _traces():
         seen += 1
         assert t.record_found
-        assert [s.title for s in t.stages] == [h[1] for h in dt.STAGE_HEADS]
+        luna = _folder.name.endswith("-2d77e3b4")  # V1.2: the first model is named as recorded
+        first = "LUNA " if luna else "MINI "
+        if t.route in dt.ROUTE_NOTE:  # no model was called, so none is named
+            first, t_first = "", t.stages[1]
+            assert (t_first.execution, t_first.actor) == ("not_applicable", "AI · not used")
+        assert [s.title for s in t.stages] == [h[1].replace("MINI ", first) for h in dt.STAGE_HEADS]
         for s in t.stages:
             assert s.execution in dt.EXECUTION
             assert s.outcome is None or s.outcome in dt.OUTCOMES
@@ -196,7 +201,7 @@ def test_investigation_page_shows_trace_and_disabled_human_evidence():
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_function(_investigation, args=("Q_OPM_001",), default_timeout=60)
-    at.session_state["demo_run"] = "MDLZ-da2f8ed9"
+    at.session_state["run"] = "MDLZ-da2f8ed9"
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     text = " ".join(m.value for m in at.markdown)

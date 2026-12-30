@@ -17,7 +17,7 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 
 **[線上 Demo：Starbucks，V1.2](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=live&live=live-SBUX-20261229T123005Z-3efa65&q=Q_OPM_001)** · [首頁](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/) · [架構](../architecture.md) · [評估](../S3-simplified-mvp/mvp-v1-deliverables/01-FINAL-SCORECARD.zh-TW.md) · [文件索引](../README.md) · [English](../../README.md)
 
-> **狀態：** 這是作品集性質的 MVP，不是正式的銀行或法遵系統，也不提供投資建議。線上 Demo 自 2026-12-29 起執行 V1.2。首頁內建的展示分析是較早版本產生的。
+> **狀態：** 這是作品集性質的 MVP，不是正式的銀行或法遵系統，也不提供投資建議。線上 Demo 自 2026-12-29 起執行 V1.2。選單中的 3 筆已存分析都是 V1.2 的結果。
 
 <p align="center">
   <img src="../S3-simplified-mvp/productization/screenshots/finai-v1.0.3/00-hero-investigation-MDLZ-Q_OPI_001-annotated.png" alt="FINAI Investigation 畫面：Mondelez 營業利益的已驗證數字、已授權證據與資訊缺口" width="760">
@@ -108,16 +108,16 @@ FINAI 結合規則式財務分析、檢索增強生成（RAG）與人工覆核�
 | **狀態** | 已回答，附原文段落連結 |
 | **覆核** | 專案開發者評為正確（AI 協助評分，未經獨立審閱） |
 
-同一段利益率說明在營業利益那一題**沒有**被接受，因為它說明的是另一個指標。兩個結果都可以在 Cached Demo 中打開。
+同一段利益率說明在營業利益那一題**沒有**被接受，因為它說明的是另一個指標。這是舊版的結果，已不在 Demo 選單中，但兩個答案仍可[用連結打開](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/investigation?mode=demo&run=MDLZ-da2f8ed9&q=Q_OPI_001)。
 
 ## 3. 產品導覽
 
 **線上 Demo：** https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/
 
 **第一次使用？（約五分鐘，不需登入，不呼叫模型）**
-1. Demo 開啟時顯示 **SBUX**（FY2025）。以下導覽請在頂端選單改選 **MDLZ**。
-2. **Overview：** 看 13 個訊號中哪些被標記。
-3. **Investigation：** 比較營業利益率那一題（已回答）和營業利益那一題（部分回答）。
+1. Demo 開啟時顯示 **SBUX**（Starbucks，FY2025），是 V1.2 的已存結果。
+2. **Overview：** 看 13 個訊號中哪些被標記，以及有幾題找到說明、幾題只核對數字、幾題留給分析師。
+3. **Investigation：** 比較營業利益率那一題（*Explanation found*，找到說明）和營業利益那一題（*No confirmed explanation*，沒有確認到說明）。
 4. 打開 **Evidence Decision Trace** 分頁看原因。
 
 | 步驟 | 頁面 | 使用者可以完成什麼 |
@@ -137,7 +137,9 @@ App 閒置時會縮減到零個容器，第一次開啟可能需要約一分鐘�
 <details>
 <summary>選單列出哪些已存分析，以及其他 Demo 細節</summary>
 
-- 線上 Demo 預設列出 SBUX（排第一）、MSFT、NVDA、MDLZ 和原始 held-out 結果（SHW、VZ）。SBUX 結果於 2026-12-14 以 `382dd147` 執行，是看過輸出後才排到第一；SBUX 屬開發公司，不能當作泛化能力的證明。其餘 4 筆（UNP、ORCL、SHW 與 VZ 重跑版）勾選 **Archived** 後出現。
+- 選單列出 3 筆 V1.2 的結果，都是 2026-12-29 在線上執行（引擎 `2d77e3b4`，第一次審查 `gpt-6-luna`）：**SBUX**（FY2025，排第一）、**CSCO**（FY2026）、**NVDA**（FY2024）。這三筆是看過結果後才選的，而且 SBUX 屬開發公司，所以只用來說明產品怎麼運作，不能當作對沒看過的公司的準確度證明。
+- 舊版的 10 筆結果（第一次審查 `gpt-5.4-mini`）不再列入選單，但原樣保留，可以用連結打開，包括沒有通過的原始 held-out 結果：[SHW](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=SHW-bb9bd377)、[VZ](https://s3-workbench.icystone-9425405e.japaneast.azurecontainerapps.io/?mode=demo&run=VZ-bb9bd377)。
+- 顏色：綠色表示通過系統自己的檢查，不代表答案一定正確；黃色表示只說明或核對了一部分；灰色表示沒有確認到足夠的說明；紅色表示數字未能核對成功。
 - 過去的 Live 執行紀錄所有人都看得到，但不顯示操作者名稱。
 
 </details>

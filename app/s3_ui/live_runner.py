@@ -38,6 +38,7 @@ import time
 from contextlib import closing
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 
 from . import access, run_store
@@ -109,10 +110,27 @@ def run_folder(run_id: str, base: Path | None = None) -> Path:
     return runs_dir(base) / run_id
 
 
+def _retry(action, seconds: float):
+    """Windows refuses to replace a file that another thread is reading, and to open one that is
+    being replaced. Both last for milliseconds, so try again; a lasting refusal is still raised."""
+    deadline = time.monotonic() + seconds
+    while True:
+        try:
+            return action()
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.01)
+
+
 def write_json(path: Path, data: dict) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
+    _retry(lambda: os.replace(tmp, path), 5)  # a lost final state would leave the run "running"
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(_retry(lambda: path.read_text(encoding="utf-8"), 1))
 
 
 def ledger_summary(path: Path) -> dict:
@@ -140,10 +158,10 @@ def estimate() -> dict:
     usd = sorted(
         e["summary"]["usd"]
         for e in run_store.load_catalog()
-        if (e.get("summary") or {}).get("usd") is not None
+        if (e.get("summary") or {}).get("usd") is not None and not e.get("archived")
     )
     return {
-        "basis": f"{len(usd)} saved E2E runs (Cached Demo catalog)",
+        "basis": f"{len(usd)} saved runs of the version now online (Cached Demo)",
         "min_usd": usd[0] if usd else None,
         "max_usd": usd[-1] if usd else None,
     }
@@ -320,7 +338,7 @@ class LiveRunner:
     # reading
     def status(self, run_id: str) -> dict:
         path = self.folder(run_id) / "status.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = read_json(path)
         if data["state"] == "running":
             data["ledger"] = ledger_summary(self.folder(run_id) / "ledger.sqlite")
             started = datetime.fromisoformat(data["started_at"])
@@ -345,6 +363,18 @@ class LiveRunner:
     # what the UI may show: every visitor sees Live history, but never who started a run
     def public_runs(self) -> list[dict]:
         return [public(r) for r in self.runs()]
+
+    def listed_runs(self, opened: str | None = None) -> list[dict]:
+        """The runs for the selector and the history: not the ones made before V1.2, whose first
+        model was gpt-5.4-mini. Those stay on disk and open by link (`opened` is then listed)."""
+        return [r for r in self.public_runs() if r["run_id"] == opened or self._current(r)]
+
+    def _current(self, status: dict) -> bool:
+        if status.get("engine") == "mock":  # a copied result; only where the mock engine is used
+            return self.cfg.engine == "mock"
+        if status["state"] == "running" or status.get("runtime") == self.runtime:
+            return True
+        return _first_model_recorded(str(self.folder(status["run_id"]) / "output"))
 
     def public_status(self, run_id: str) -> dict:
         return public(self.status(run_id))
@@ -543,14 +573,14 @@ class LiveRunner:
                         "The SEC website did not answer after several attempts. This is usually "
                         "temporary: please start the analysis again later."
                     )
-        data = json.loads((self.folder(run_id) / "status.json").read_text(encoding="utf-8"))
+        data = read_json(self.folder(run_id) / "status.json")
         self._finish(run_id, data, state, code, message)
         self._threads.pop(run_id, None)
 
     def _check_filing(self, run_id: str, output: Path, state: str, message):
         """A specified filing: confirm the engine analysed exactly the selected filing."""
         path = self.folder(run_id) / "status.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = read_json(path)
         plan = data["request"].get("filing")
         if not plan:
             return state, message
@@ -651,6 +681,13 @@ def public(status: dict | None) -> dict | None:
     if status is None:
         return None
     return {k: v for k, v in status.items() if k not in PRIVATE_FIELDS}
+
+
+@lru_cache(maxsize=512)  # a finished run does not change
+def _first_model_recorded(output: str) -> bool:
+    """True if a question names its first model. The engine saves it only when it was not Mini."""
+    files = Path(output).glob("Q_*.json")
+    return any('"first_model"' in f.read_text(encoding="utf-8", errors="ignore") for f in files)
 
 
 def live_entry(status: dict) -> dict:

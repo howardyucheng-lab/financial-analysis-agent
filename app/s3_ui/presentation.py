@@ -431,9 +431,11 @@ def is_held_out(role: str | None) -> bool:
 
 
 def run_option_label(entry: dict) -> str:
-    """Selector label: every saved result is listed on its own, including both Held-out versions."""
+    """Selector label: company and years; a result of an earlier version says so."""
+    if entry.get("version"):
+        return " · ".join(entry[k] for k in ("ticker", "company", "periods", "version"))
     return (
-        f"{entry['ticker']} · {entry['company']} · {entry['runtime'][:8]} · "
+        f"{entry['ticker']} · {entry['company']} · Earlier version {entry['runtime'][:8]} · "
         f"{role_label(entry.get('role'))}"
     )
 

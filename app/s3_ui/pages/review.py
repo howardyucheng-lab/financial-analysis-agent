@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from .. import categories as cat
 from .. import presentation as p
 from .. import review as rv
 from ..shell import (
@@ -24,9 +25,16 @@ from ..shell import (
     page_title,
     record_once,
 )
+from .category_view import status_badges
 
 MET = '<span class="s3-ok">✓ Met</span>'
 NOT_MET = '<span class="s3-no">✗ Not met</span>'
+
+
+def ai_status(run, q: dict) -> str:
+    """The status of a question as the Investigation page shows it."""
+    four = cat.shown(run, q["question_id"])
+    return status_badges(four) if four else badge(*p.status_label(q.get("display_status"))[:2])
 
 
 def decision_badge(row: dict | None) -> str:
@@ -148,12 +156,11 @@ def _queue(svc: rv.ReviewService) -> None:
     for q in svc.run.questions:
         qid = q["question_id"]
         d = decisions.get(qid)
-        label, tone, _ = p.status_label(q.get("display_status"))
         cands = len(p.split_cards(q)["candidates"])
         rows.append(
             f'<tr><td class="s3-mono">{esc(qid)}</td>'
             f"<td>{esc(p.question_title(qid, q.get('question')))}</td>"
-            f"<td>{badge(label, tone)}</td><td class='s3-num'>{cands}</td>"
+            f"<td>{ai_status(svc.run, q)}</td><td class='s3-num'>{cands}</td>"
             f"<td>{decision_badge(d)}</td><td>{esc(d['reviewer'] if d else '')}</td>"
             f"<td class='s3-num'>{sum(1 for n in notes if n['question_id'] == qid)}</td>"
             f"<td class='s3-mono'>{esc((d or {}).get('created_at', '')[:19])}</td></tr>"
@@ -168,7 +175,8 @@ def _queue(svc: rv.ReviewService) -> None:
 
 
 def _question_summary(svc: rv.ReviewService, q: dict) -> None:
-    label, tone, description = p.status_label(q.get("display_status"))
+    four = cat.shown(svc.run, q["question_id"])
+    description = "" if four else p.status_label(q.get("display_status"))[2]
     explanations = len(q.get("authorized_explanations") or [])
     cands = p.split_cards(q)["candidates"]
     reasons = "".join(
@@ -180,7 +188,7 @@ def _question_summary(svc: rv.ReviewService, q: dict) -> None:
     html_block(
         f'<div class="s3-panel">{layer("AI result (read-only)", "ai")}'
         f'<p style="margin:0 0 4px"><b>{esc(q["question_id"])}</b> {esc(q.get("question"))}</p>'
-        f'<p style="margin:0 0 4px">AI status {badge(label, tone)} '
+        f'<p style="margin:0 0 4px">AI status {ai_status(svc.run, q)} '
         f'<span class="s3-muted">{esc(description)}</span></p>'
         f'<p class="s3-muted" style="margin:0">Authorized explanations: {explanations} · '
         f"Unauthorized candidates: {len(cands)} · Information gaps: {len(p.gaps(q))}</p>"

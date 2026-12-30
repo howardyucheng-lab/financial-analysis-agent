@@ -7,7 +7,6 @@ from collections import Counter
 
 import streamlit as st
 
-from .. import categories as cat
 from .. import export, live_runner, run_store
 from .. import presentation as p
 from .. import review as rv
@@ -26,8 +25,7 @@ from ..shell import (
     record_once,
     runner,
 )
-from .category_view import status_badges
-from .review import decision_badge, need_reviewer
+from .review import ai_status, decision_badge, need_reviewer
 
 
 def _downloaded(svc: rv.ReviewService, kind: str, name: str, digest: str) -> None:
@@ -135,18 +133,13 @@ def _downloads(ctx: Context, svc: rv.ReviewService) -> None:
             st.caption("Available after a report decision in the Review Center.")
 
 
-def _ai_status(run: run_store.RunView, q: dict) -> str:
-    four = cat.shown(run, q["question_id"])
-    return status_badges(four) if four else badge(*p.status_label(q.get("display_status"))[:2])
-
-
 def _contents(svc: rv.ReviewService) -> None:
     decisions = svc.decisions()
     notes = svc.store.notes(svc.scope)
     rows = "".join(
         f"<tr><td class='s3-mono'>{esc(q['question_id'])}</td>"
         f"<td>{esc(p.question_title(q['question_id'], q.get('question')))}</td>"
-        f"<td>{_ai_status(svc.run, q)}</td>"
+        f"<td>{ai_status(svc.run, q)}</td>"
         f"<td>{decision_badge(decisions.get(q['question_id']))}</td>"
         f"<td>{esc((decisions.get(q['question_id']) or {}).get('reviewer', ''))}</td>"
         f"<td class='s3-num'>{sum(1 for n in notes if n['question_id'] == q['question_id'])}</td>"
@@ -162,10 +155,13 @@ def _contents(svc: rv.ReviewService) -> None:
 
 
 def _history(ctx: Context) -> None:
-    """Every result of the current source, with this reviewer's report state."""
+    """The results of the current source, with this reviewer's report state. A result of an earlier
+    version is listed only while it is open or if this reviewer has reviewed it."""
     rows = []
+    opened = ctx.run.run_id if ctx.run else None
     if ctx.mode == LIVE:
         items = []
+        listed = {r["run_id"] for r in runner().listed_runs(opened)}
         for status in runner().public_runs():
             entry = live_runner.live_entry(status)
             other = None
@@ -185,7 +181,9 @@ def _history(ctx: Context) -> None:
         )
     else:
         items = []
-        for entry in run_store.load_catalog():
+        catalog = run_store.load_catalog()
+        listed = {e["run_id"] for e in catalog if not e.get("archived")} | {opened}
+        for entry in catalog:
             try:
                 other = _demo(
                     entry["run_id"], str(run_store.DEMO_DIR), _report_sha(entry["run_id"])
@@ -196,14 +194,17 @@ def _history(ctx: Context) -> None:
         source, note = (
             "demo",
             (
-                "Every saved result is listed on its own, including both Held-out versions "
-                "(official bb9bd377 and the re-run on 1c7a5f6b). Live runs are listed in Live mode."
+                "Saved results of the version now online. Results of earlier versions are kept; "
+                "they open by link and are listed here once you have reviewed them. Live runs are "
+                "listed in Live mode."
             ),
         )
     for entry, other, state in items:
         svc = _service(other, ctx.runtime, ctx.user, source) if other else None
         review_state = svc.report_status() if svc else None
-        current = " (open)" if ctx.run and entry["run_id"] == ctx.run.run_id else ""
+        if entry["run_id"] not in listed and (not review_state or review_state.state == "draft"):
+            continue
+        current = " (open)" if entry["run_id"] == opened else ""
         rows.append(
             f"<tr><td class='s3-mono'>{esc(entry['run_id'])}{esc(current)}</td>"
             f"<td>{esc(entry['ticker'])}</td><td class='s3-mono'>{esc(entry['runtime'][:8])}</td>"

@@ -17,9 +17,10 @@ from s3_ui import shell  # noqa: E402
 from s3_ui.pages import investigation, overview, reports, review  # noqa: E402
 
 st.set_page_config(
-    page_title="FINAI · Financial Due Diligence Workbench",
+    page_title="FINAI · AI-Assisted Financial Screening",
     layout="wide",
-    initial_sidebar_state="expanded",
+    # open on a computer, closed on a phone, where it would cover the page
+    initial_sidebar_state="auto",
 )
 shell.inject_css()
 shell.reviewer_input()

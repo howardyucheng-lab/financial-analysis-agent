@@ -1,0 +1,84 @@
+{
+  "scope": {
+    "ticker": "CSCO",
+    "previous_year": 2025,
+    "current_year": 2026
+  },
+  "questions": [
+    {
+      "question_id": "Q_NET_001",
+      "question": "How did management explain the change in net income during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_OCF_001",
+      "question": "How did management explain the change in operating cash flow during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_OCF_003",
+      "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+      "signal_ids": [
+        "cash_conversion_deterioration",
+        "income_cash_flow_divergence"
+      ]
+    },
+    {
+      "question_id": "Q_INV_001",
+      "question": "How did management explain the change in inventory balances during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ]
+    },
+    {
+      "question_id": "Q_REV_001",
+      "question": "How did management explain the change in revenue during the period?",
+      "signal_ids": [
+        "inventory_outgrows_revenue"
+      ]
+    },
+    {
+      "question_id": "Q_CA_001",
+      "question": "What were the main components of current assets at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    },
+    {
+      "question_id": "Q_CL_001",
+      "question": "What were the main components of current liabilities at the reporting date?",
+      "signal_ids": [
+        "low_current_ratio"
+      ]
+    }
+  ],
+  "financial_observations": [],
+  "unavailable_signals": [
+    {
+      "signal_id": "low_interest_coverage",
+      "missing": [
+        "2026:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "interest_coverage_deterioration",
+      "missing": [
+        "2025:interest_expense",
+        "2026:interest_expense"
+      ]
+    },
+    {
+      "signal_id": "cash_flow_debt_deterioration",
+      "missing": [
+        "2025:current_long_term_debt",
+        "2026:current_long_term_debt"
+      ]
+    }
+  ]
+}

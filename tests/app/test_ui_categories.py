@@ -74,7 +74,7 @@ def markdown_text(text: str) -> str:
     text = re.sub(r"\]\(https?://[^)\s]+\)", " ", text)
     text = re.sub(r"^_(.+)_$", r"\1", text, flags=re.M)  # emphasis around a folded title
     text = re.sub(r"^\| (?:-+:? ?\| ?)+$", " ", text, flags=re.M).replace("<br>", " ")
-    lines = [x for x in text.split("\n") if not x.startswith("Numbers: **")]
+    lines = [x for x in text.split("\n") if not x.startswith("Status: **")]
     return "\n".join(lines).replace(
         "Technical record\n\n**Technical record.**", "Technical record Technical record.", 1
     )
@@ -310,3 +310,67 @@ def test_pages_render_with_both_views(monkeypatch, page, view):
     if page == "investigation":
         assert all((t in text) == (view == "four") for t in TITLES)
         assert ("Evidence assessment" in text) == (view == "classic")
+
+
+def _q(numbers, cause, error=None):
+    return {"numbers": numbers, "cause": cause, "record": {"execution_error": error}}
+
+
+@pytest.mark.parametrize(
+    "question,expected",
+    [
+        (_q("verified", "explained"), "found"),
+        (_q("verified", "partly_explained"), "partial"),
+        (_q("verified", "not_applicable"), "figures"),
+        (_q("partly", "not_applicable"), "partly"),
+        (_q("partly", "explained"), "partly"),  # figures only partly verified are never green
+        (_q("review", "explained"), "unverified"),
+        (_q("unavailable", "not_applicable"), "unverified"),
+        (_q("verified", "explained", "timeout"), "unverified"),
+        (_q("not_applicable", "not_applicable"), "analyst"),
+        *[
+            (_q("verified", cause), "analyst")
+            for cause in cat.CAUSE
+            if cause not in ("explained", "partly_explained", "not_applicable")
+        ],
+    ],
+)
+def test_one_status_per_question(question, expected):
+    """Developer, 2026-12-30: green only for what passed, red only for what could not be
+    verified; an open question is grey, because leaving it to an analyst is not an error."""
+    assert cat.outcome(question) == expected
+    tones = {k: v[1] for k, v in cat.OUTCOMES.items()}
+    assert tones["found"] == "success" and tones["figures"] == "figures"
+    assert tones["partial"] == tones["partly"] == "warning"
+    assert tones["analyst"] == "analyst" and tones["unverified"] == "error"
+
+
+def test_overview_counts_explanations_and_figures_apart(monkeypatch):
+    monkeypatch.setenv(cat.SWITCH, "four")
+    at = AppTest.from_function(_page, args=("overview",), default_timeout=60)
+    at.session_state["mode"] = "Cached Demo"
+    at.session_state["run"] = "SBUX-2d77e3b4"
+    at.run()
+    assert not at.exception
+    text = " ".join(m.value for m in at.markdown)
+    counts = dict(re.findall(r">([\w ]+)</span></td><td class='s3-num'>(\d+)</td>", text))
+    assert counts == {
+        "Explanation found": "4",
+        "Figures verified": "2",
+        "Partly verified": "1",
+        "No confirmed explanation": "4",
+    }
+    assert "does not prove that the answer is right" in text
+
+
+def test_question_list_shows_the_status(monkeypatch):
+    monkeypatch.setenv(cat.SWITCH, "four")
+    at = AppTest.from_function(_page, args=("investigation",), default_timeout=60)
+    at.session_state["mode"] = "Cached Demo"
+    at.session_state["run"] = "NVDA-2d77e3b4"
+    at.run()
+    assert not at.exception
+    captions = list(at.radio(key="question").proto.captions)
+    assert ":red-badge[Not verified] Q_OCF_003 · Not reviewed" in captions
+    assert sum("Partial explanation" in c for c in captions) == 2
+    assert not [c for c in captions if ":material/" in c]  # words and colour, no small icons

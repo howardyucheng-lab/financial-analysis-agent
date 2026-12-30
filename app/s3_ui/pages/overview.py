@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import streamlit as st
 
+from .. import categories as cat
 from .. import presentation as p
 from .. import run_store
 from ..shell import LIVE, Context, badge, empty_state, esc, html_block, layer, link, page_title
 from . import live
+from .category_view import outcome_badge
 
 
 def render(ctx: Context) -> None:
@@ -133,12 +135,15 @@ def _run_status(run: run_store.RunView, entry: dict, ctx: Context) -> None:
 
         status = ReportStatus("draft", None, [])
         review_line = "Enter a reviewer name in the sidebar to open your review workspace"
-    counts = run_store.question_status_counts(run)
-    items = "".join(
-        f"<tr><td>{badge(p.status_label(k)[0], p.status_label(k)[1])}</td><td "
-        f"class='s3-num'>{v}</td></tr>"
-        for k, v in counts.items()
-    )
+    four = [cat.shown(run, q["question_id"]) for q in run.questions]
+    if four and all(four):  # an explanation found and figures verified are counted apart
+        found = [cat.outcome(q) for q in four]
+        counts = [(outcome_badge(k), found.count(k)) for k in cat.OUTCOMES if k in found]
+        note = f'<p class="s3-muted" style="margin:6px 0 0">{esc(cat.OUTCOME_NOTE)}</p>'
+    else:
+        saved = run_store.question_status_counts(run)
+        counts, note = [(badge(*p.status_label(k)[:2]), n) for k, n in saved.items()], ""
+    items = "".join(f"<tr><td>{b}</td><td class='s3-num'>{n}</td></tr>" for b, n in counts)
     summary = entry.get("summary") or {}
     seconds = f"{summary['seconds']} s · " if summary.get("seconds") is not None else ""
     cost = (
@@ -159,7 +164,7 @@ def _run_status(run: run_store.RunView, entry: dict, ctx: Context) -> None:
         f'<tr><td>Cost of this run</td><td class="s3-mono">{esc(cost)}</td></tr>'
         "</tbody></table>"
         f'<div style="margin-top:8px">{layer("AI · Answer status by question", "ai")}'
-        f'<table class="s3-table"><tbody>{items}</tbody></table></div></div>'
+        f'<table class="s3-table"><tbody>{items}</tbody></table>{note}</div></div>'
     )
 
 

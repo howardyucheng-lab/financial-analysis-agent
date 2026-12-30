@@ -303,37 +303,29 @@ def _sync_params() -> None:
 def header(ctx: Context) -> None:
     catalog = run_store.load_catalog()
     names = {e["run_id"]: p.run_option_label(e) for e in catalog}
-    archived = {e["run_id"] for e in catalog if e.get("archived")}
-    # Archived results stay packaged and reachable; the selector hides them unless asked, or
-    # unless one is already open (for example from a link), which must stay selectable.
-    show_archived = (
-        bool(st.session_state.get("show_archived")) or st.session_state.get("run") in archived
-    )
-    run_ids = [e["run_id"] for e in catalog if show_archived or e["run_id"] not in archived]
+    # Results of earlier versions stay packaged and open by link. The selector lists one of them
+    # only while it is open.
+    opened = st.session_state.get("run")
+    run_ids = [e["run_id"] for e in catalog if not e.get("archived") or e["run_id"] == opened]
     bar = st.container(key="s3_topbar")
-    c1, c2, c3 = bar.columns([1.45, 4.3, 2.25], vertical_alignment="center", gap="small")
+    c1, c2, c3 = bar.columns([1.7, 4.05, 2.25], vertical_alignment="center", gap="small")
     with c1:
         html_block(
             '<div class="s3-brand"><span class="s3-brand-name">FINAI</span>'
-            '<span class="s3-brand-sub">Due Diligence Workbench</span></div>'
+            '<span class="s3-brand-sub">AI-Assisted Financial Screening</span></div>'
         )
     with c2:
         if ctx.mode == DEMO and run_ids:
-            pick, more = st.columns([5, 2], vertical_alignment="center", gap="small")
-            with pick:
-                st.selectbox(
-                    "Saved result (company · runtime · role)",
-                    run_ids,
-                    key="run",
-                    format_func=lambda t: names.get(t, t),
-                    on_change=_sync_params,
-                    label_visibility="collapsed",
-                )
-            if archived:
-                with more:
-                    st.checkbox("Archived", key="show_archived")
+            st.selectbox(
+                "Saved result (company · years · version)",
+                run_ids,
+                key="run",
+                format_func=lambda t: names.get(t, t),
+                on_change=_sync_params,
+                label_visibility="collapsed",
+            )
         elif ctx.mode == LIVE:
-            runs = runner().public_runs()
+            runs = runner().listed_runs(st.session_state.get("live_run"))
             options = [NEW_RUN] + [r["run_id"] for r in runs]
             labels = {r["run_id"]: live_option_label(r) for r in runs}
             labels[NEW_RUN] = "New Live analysis\u2026"

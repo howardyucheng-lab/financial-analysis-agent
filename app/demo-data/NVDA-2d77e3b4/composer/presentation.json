@@ -1,0 +1,1206 @@
+{
+ "presentation_version": 2,
+ "rule_files": {
+  "run_s3_mvp.py": "66c6155303ccaf7099066ffc824985cf76253ac58e346903db29af9aade77612",
+  "s3_accounting_basis.py": "19109e60e2c8144855735253673d61c23c55103ff9d1382bcaba5adac465f01a",
+  "s3_authorization_recheck.py": "e537a8e2340cebc1a86ebcfc2c4e0f6a410398b082566c2ddb7b2d6b47ff1f1e",
+  "s3_components/measure_check.py": "543e3471b9d92ba7138a501194d422996025aa36f8ff297ab97bbedc0f3fd793",
+  "s3_components/routing_rules.py": "fd94ebec6345bc72e6ae2c85874ecf02c856c7ceee4f97ab89cb3bc7891b4cdd",
+  "s3_components/verified_rows.py": "1a26c776659b2c22e88843ab36542dba1608938b827892c1ec323cb530d853c0",
+  "s3_context_expansion.py": "b434fb3128b3e80eb3f5120f43723ee00eabb6c7855e6250b823ce7670a10c66",
+  "s3_metric_alignment.py": "7f2283185e5d7b2a26ea94dc3aaf4e4850832b7a9525230a1852ba2d2b7cd213",
+  "s3_presentation.py": "1ec2dd816b27acc0b12a81251e887b120798777b0dc91b428b9a543d19ad7f19",
+  "s3_scope.py": "5e8983d3f1e6b6afd28592f29bbddc92b055ac74066956feb516230a867ea73c"
+ },
+ "ticker": "NVDA",
+ "filing": {
+  "ticker": "NVDA",
+  "accession": "0001045810-24-000029",
+  "filing_date": "2024-02-21",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm"
+ },
+ "current": "2024-01-28",
+ "prior": "2023-01-29",
+ "years": {
+  "2024-01-28": "FY2024",
+  "2023-01-29": "FY2023"
+ },
+ "tables_from_fallback": [],
+ "report_sha256": "3e7c276521fe2c21dcb8ec37166d2da67f4844227b9ad5e039ab31f09058ebb0",
+ "questions": [
+  {
+   "question_id": "Q_NET_001",
+   "question": "How did management explain the change in net income during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Net income (parent company share): USD 29,760 million in FY2024, USD 4,368 million in FY2023."
+    ],
+    [
+     "calculation",
+     "Change in net income (parent company share): USD +25,392 million (+581.3%)."
+    ],
+    [
+     "calculation",
+     "Largest arithmetic contributions: Operating income (+28,748 USD million), Income tax expense (benefit) (−4,245 USD million)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net income",
+     "period": "2023-01-29",
+     "value": "4368000000",
+     "unit": "USD",
+     "display": "4,368",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-92",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001045810-24-000029-f-92"
+    },
+    {
+     "category": "fact",
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "printed_label": "Net income",
+     "period": "2024-01-28",
+     "value": "29760000000",
+     "unit": "USD",
+     "display": "29,760",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-91",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001045810-24-000029-f-91"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in net income (parent company share)",
+     "formula": "current year − prior year",
+     "current": "29,760",
+     "prior": "4,368",
+     "change": "+25,392",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-01-28",
+       "display": "29,760",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-91"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2023-01-29",
+       "display": "4,368",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-92"
+      }
+     ],
+     "exact": {
+      "USD": "25392000000",
+      "%": "52900/91"
+     },
+     "findings": [
+      "Q_NET_001:net_income_attributable_to_parent_change",
+      "Q_NET_001:net_income_attributable_to_parent_change_rate"
+     ],
+     "rounding": null,
+     "growth": "+581.3%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Net margin",
+     "formula": "net income (parent company share) ÷ revenue",
+     "current": "48.85%",
+     "prior": "16.19%",
+     "change": "+32.66 pp",
+     "inputs": [
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-01-28",
+       "display": "29,760",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-91"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2023-01-29",
+       "display": "4,368",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-92"
+      },
+      {
+       "name": "Revenue",
+       "period": "2024-01-28",
+       "display": "60,922",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-49"
+      },
+      {
+       "name": "Revenue",
+       "period": "2023-01-29",
+       "display": "26,974",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-50"
+      }
+     ],
+     "exact": {
+      "percentage points": "13415973600/410827507",
+      "%|2024-01-28": "1488000/30461",
+      "%|2023-01-29": "218400/13487"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "net_income",
+     "name": "Net income (parent company share)",
+     "statement": "income",
+     "lines": [
+      {
+       "label": "Operating income",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-70",
+       "current": "32,972",
+       "prior": "4,224",
+       "effect": "+28,748",
+       "sign": 1,
+       "printed": [
+        "32972",
+        "4224"
+       ],
+       "exact": "2.8748E+10"
+      },
+      {
+       "label": "Income tax expense (benefit)",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-88",
+       "current": "4,058",
+       "prior": "−187",
+       "effect": "−4,245",
+       "sign": -1,
+       "printed": [
+        "4058",
+        "-187"
+       ],
+       "exact": "-4.245E+9"
+      },
+      {
+       "label": "Interest income",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-73",
+       "current": "866",
+       "prior": "267",
+       "effect": "+599",
+       "sign": 1,
+       "printed": [
+        "866",
+        "267"
+       ],
+       "exact": "5.99E+8"
+      },
+      {
+       "label": "Other, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-79",
+       "current": "237",
+       "prior": "−48",
+       "effect": "+285",
+       "sign": 1,
+       "printed": [
+        "237",
+        "-48"
+       ],
+       "exact": "2.85E+8"
+      },
+      {
+       "label": "Interest expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-76",
+       "current": "−257",
+       "prior": "−262",
+       "effect": "+5",
+       "sign": 1,
+       "printed": [
+        "-257",
+        "-262"
+       ],
+       "exact": "5E+6"
+      }
+     ],
+     "rest": [],
+     "rest_effect": null,
+     "total": "+25,392",
+     "exact_total": "25392000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "29,760",
+      "4,368"
+     ]
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in net income. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.1",
+     "about": "net income, FY2024 compared with FY2023",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [
+     {
+      "id": "0001045810-24-000029-live-p0381",
+      "quotes": [
+       "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue."
+      ],
+      "section": "Item 7. MD&A → Fiscal Year 2024 Summary",
+      "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+      "verbatim": true
+     }
+    ],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify net income values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation that directly addresses net income change and preserve accounting scope.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management explanation that directly addresses net income change and preserve accounting scope."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_OCF_001",
+   "question": "How did management explain the change in operating cash flow during the period?",
+   "numbers": "verified",
+   "cause": "partly_explained",
+   "summary": [
+    [
+     "fact",
+     "Operating cash flow: USD 28,090 million in FY2024, USD 5,641 million in FY2023."
+    ],
+    [
+     "calculation",
+     "Change in operating cash flow: USD +22,449 million (+398.0%)."
+    ],
+    [
+     "explanation",
+     "Partial explanation, in the company's own words: “Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue.”"
+    ],
+    [
+     "gap",
+     "The explanation covers only part of the change. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Net cash provided by operating activities",
+     "period": "2024-01-28",
+     "value": "28090000000",
+     "unit": "USD",
+     "display": "28,090",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-336",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0001045810-24-000029-t0024-r020:2024-01-28"
+    },
+    {
+     "category": "fact",
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "printed_label": "Net cash provided by operating activities",
+     "period": "2023-01-29",
+     "value": "5641000000",
+     "unit": "USD",
+     "display": "5,641",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-337",
+     "how": "Verified by the engine",
+     "statement": "flow",
+     "finding": "0001045810-24-000029-t0024-r020:2023-01-29"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in operating cash flow",
+     "formula": "current year − prior year",
+     "current": "28,090",
+     "prior": "5,641",
+     "change": "+22,449",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2024-01-28",
+       "display": "28,090",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-336"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2023-01-29",
+       "display": "5,641",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-337"
+      }
+     ],
+     "exact": {
+      "USD": "22449000000",
+      "%": "2244900/5641"
+     },
+     "findings": [
+      "0001045810-24-000029-t0024-r020:yoy"
+     ],
+     "rounding": null,
+     "growth": "+398.0%",
+     "unit": "USD million"
+    },
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Operating cash flow to net income",
+     "formula": "operating cash flow ÷ net income (parent company share)",
+     "current": "0.94x",
+     "prior": "1.29x",
+     "change": "−0.35x",
+     "inputs": [
+      {
+       "name": "Operating cash flow",
+       "period": "2024-01-28",
+       "display": "28,090",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-336"
+      },
+      {
+       "name": "Operating cash flow",
+       "period": "2023-01-29",
+       "display": "5,641",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-337"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2024-01-28",
+       "display": "29,760",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-91"
+      },
+      {
+       "name": "Net income (parent company share)",
+       "period": "2023-01-29",
+       "display": "4,368",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-92"
+      }
+     ],
+     "exact": {
+      "x": "-94123/270816"
+     },
+     "findings": [],
+     "rounding": null
+    },
+    {
+     "category": "calculation",
+     "kind": "split",
+     "mode": "amount",
+     "rounding": null,
+     "rest_rounding": null,
+     "metric": "operating_cash_flow",
+     "name": "Operating cash flow",
+     "statement": "flow",
+     "lines": [
+      {
+       "label": "Net income",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-297",
+       "current": "29,760",
+       "prior": "4,368",
+       "effect": "+25,392",
+       "sign": 1,
+       "printed": [
+        "29760",
+        "4368"
+       ],
+       "exact": "2.5392E+10"
+      },
+      {
+       "label": "Accounts receivable",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-318",
+       "current": "−6,172",
+       "prior": "822",
+       "effect": "−6,994",
+       "sign": 1,
+       "printed": [
+        "-6172",
+        "822"
+       ],
+       "exact": "-6.994E+9"
+      },
+      {
+       "label": "Inventories",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-321",
+       "current": "−98",
+       "prior": "−2,554",
+       "effect": "+2,456",
+       "sign": 1,
+       "printed": [
+        "-98",
+        "-2554"
+       ],
+       "exact": "2.456E+9"
+      }
+     ],
+     "rest": [
+      {
+       "label": "Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-327",
+       "current": "1,531",
+       "prior": "−551",
+       "effect": "+2,082",
+       "sign": 1,
+       "printed": [
+        "1531",
+        "-551"
+       ],
+       "exact": "2.082E+9"
+      },
+      {
+       "label": "Acquisition termination cost",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-313",
+       "current": "0",
+       "prior": "1,353",
+       "effect": "−1,353",
+       "sign": 1,
+       "printed": [
+        "0",
+        "1353"
+       ],
+       "exact": "-1.353E+9"
+      },
+      {
+       "label": "Stock-based compensation expense",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-300",
+       "current": "3,549",
+       "prior": "2,709",
+       "effect": "+840",
+       "sign": 1,
+       "printed": [
+        "3549",
+        "2709"
+       ],
+       "exact": "8.40E+8"
+      },
+      {
+       "label": "Accrued and other current liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-330",
+       "current": "2,025",
+       "prior": "1,341",
+       "effect": "+684",
+       "sign": 1,
+       "printed": [
+        "2025",
+        "1341"
+       ],
+       "exact": "6.84E+8"
+      },
+      {
+       "label": "Deferred income taxes",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-306",
+       "current": "−2,489",
+       "prior": "−2,164",
+       "effect": "−325",
+       "sign": 1,
+       "printed": [
+        "-2489",
+        "-2164"
+       ],
+       "exact": "-3.25E+8"
+      },
+      {
+       "label": "(Gains) losses on investments in non-affiliated entities, net",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-309",
+       "current": "−238",
+       "prior": "45",
+       "effect": "−283",
+       "sign": 1,
+       "printed": [
+        "-238",
+        "45"
+       ],
+       "exact": "-2.83E+8"
+      },
+      {
+       "label": "Other",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-315",
+       "current": "−278",
+       "prior": "−7",
+       "effect": "−271",
+       "sign": 1,
+       "printed": [
+        "-278",
+        "-7"
+       ],
+       "exact": "-2.71E+8"
+      },
+      {
+       "label": "Other long-term liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-333",
+       "current": "514",
+       "prior": "252",
+       "effect": "+262",
+       "sign": 1,
+       "printed": [
+        "514",
+        "252"
+       ],
+       "exact": "2.62E+8"
+      },
+      {
+       "label": "Depreciation and amortization",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-303",
+       "current": "1,508",
+       "prior": "1,544",
+       "effect": "−36",
+       "sign": 1,
+       "printed": [
+        "1508",
+        "1544"
+       ],
+       "exact": "-3.6E+7"
+      },
+      {
+       "label": "Prepaid expenses and other assets",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-324",
+       "current": "−1,522",
+       "prior": "−1,517",
+       "effect": "−5",
+       "sign": 1,
+       "printed": [
+        "-1522",
+        "-1517"
+       ],
+       "exact": "-5E+6"
+      }
+     ],
+     "rest_effect": "+1,595",
+     "total": "+22,449",
+     "exact_total": "22449000000",
+     "stops_at_a_subtotal": false,
+     "amounts": [
+      "28,090",
+      "5,641"
+     ]
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0001045810-24-000029-live-p0429",
+     "quotes": [
+      "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue."
+     ],
+     "section": "Item 7. MD&A → Liquidity and Capital Resources",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "support": "partial",
+     "subject": "operating cash flow",
+     "periods": "FY2024 compared with FY2023"
+    }
+   ],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "incomplete",
+     "label": "Explanation incomplete",
+     "text": "The explanation in block 3 does not cover the whole change in operating cash flow.",
+     "next": "Check whether other reasons exist.",
+     "low": false,
+     "no": "4.1",
+     "about": "operating cash flow, FY2024 compared with FY2023",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Partially Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0001045810-24-000029-live-p0429",
+      "used",
+      "accepted (partial)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify operating cash flow values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management explanation of operating cash flow change, including stated drivers and offsets.",
+      "partial",
+      "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "Management said operating cash flow increased in fiscal 2024 compared with fiscal 2023 due to growth in revenue."
+     ],
+     [
+      "Follow-up question from the model",
+      "The available evidence assessment is partial: it does not fully confirm all stated drivers and offsets behind the change. The nearby disclosure about early customer payments is not explicitly linked to the operating cash flow change."
+     ],
+     [
+      "SOL review",
+      "The filing identifies revenue growth as a driver of the increase in net cash provided by operating activities but does not state an offset for that change."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_OCF_003",
+   "question": "What were the principal reconciliation items between net income and operating cash flow during the period?",
+   "numbers": "unavailable",
+   "cause": "not_applicable",
+   "summary": [
+    [
+     "gap",
+     "Amounts: reconciliation not verified. See item 4.1."
+    ]
+   ],
+   "facts": [],
+   "absent": [],
+   "calculations": [],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "number",
+     "reason": "not_verified",
+     "label": "Reconciliation not verified",
+     "text": "The engine did not verify the reconciliation from net income to operating cash flow.",
+     "next": "Check the cash flow statement in the filing.",
+     "shown": [],
+     "periods": [
+      "2024-01-28"
+     ],
+     "low": false,
+     "no": "4.1",
+     "about": "FY2024",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 0,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+      "not_evaluated",
+      "Row 11 has an ambiguous rendered value."
+     ],
+     [
+      "R2",
+      "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+      "not_evaluated",
+      "Row 11 has an ambiguous rendered value."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": []
+   }
+  },
+  {
+   "question_id": "Q_AR_001",
+   "question": "How did management explain the change in receivables during the period?",
+   "numbers": "verified",
+   "cause": "partly_explained",
+   "summary": [
+    [
+     "fact",
+     "Accounts receivable: USD 9,999 million in FY2024, USD 3,827 million in FY2023."
+    ],
+    [
+     "calculation",
+     "Change in accounts receivable: USD +6,172 million (+161.3%)."
+    ],
+    [
+     "explanation",
+     "Partial explanation, in the company's own words: “Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date.”"
+    ],
+    [
+     "gap",
+     "The explanation covers only part of the change. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "accounts_receivable",
+     "name": "Accounts receivable",
+     "printed_label": "Accounts receivable, net",
+     "period": "2023-01-29",
+     "value": "3827000000",
+     "unit": "USD",
+     "display": "3,827",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-138",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001045810-24-000029-f-138"
+    },
+    {
+     "category": "fact",
+     "metric": "accounts_receivable",
+     "name": "Accounts receivable",
+     "printed_label": "Accounts receivable, net",
+     "period": "2024-01-28",
+     "value": "9999000000",
+     "unit": "USD",
+     "display": "9,999",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-137",
+     "how": "Verified by the engine",
+     "statement": "balance",
+     "finding": "0001045810-24-000029-f-137"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in accounts receivable",
+     "formula": "current year − prior year",
+     "current": "9,999",
+     "prior": "3,827",
+     "change": "+6,172",
+     "inputs": [
+      {
+       "name": "Accounts receivable",
+       "period": "2024-01-28",
+       "display": "9,999",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-137"
+      },
+      {
+       "name": "Accounts receivable",
+       "period": "2023-01-29",
+       "display": "3,827",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-138"
+      }
+     ],
+     "exact": {
+      "USD": "6172000000",
+      "%": "617200/3827"
+     },
+     "findings": [
+      "Q_AR_001:accounts_receivable,_net_change",
+      "Q_AR_001:accounts_receivable,_net_change_rate"
+     ],
+     "rounding": null,
+     "growth": "+161.3%",
+     "unit": "USD million"
+    }
+   ],
+   "explanations": [
+    {
+     "category": "explanation",
+     "id": "0001045810-24-000029-live-p0429",
+     "quotes": [
+      "Accounts receivable balance in fiscal year 2024 reflected $557 million from customer payments received ahead of the invoice due date."
+     ],
+     "section": "Item 7. MD&A → Liquidity and Capital Resources",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "support": "partial",
+     "subject": "receivables",
+     "periods": "FY2024 compared with FY2023"
+    }
+   ],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "incomplete",
+     "label": "Explanation incomplete",
+     "text": "The explanation in block 3 does not cover the whole change in receivables.",
+     "next": "Check whether other reasons exist.",
+     "low": false,
+     "no": "4.1",
+     "about": "receivables, FY2024 compared with FY2023",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Partially Answered",
+    "candidates": 15,
+    "background": [],
+    "recheck": [
+     [
+      "0001045810-24-000029-live-p0429",
+      "used",
+      "accepted (partial)"
+     ]
+    ],
+    "requirements": [
+     [
+      "R1",
+      "Verify the two period-end accounts receivable balances and their change.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosure directly explaining the change in accounts receivable during the period.",
+      "partial",
+      "Only evidence within its verified financial scope is authorized. The evidence retrieved so far is insufficient to fully confirm this requirement."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "Model wording of the explanation",
+      "For fiscal 2024, management said the accounts receivable balance reflected $557 million from customer payments received ahead of their invoice due dates. The disclosure identifies a factor affecting the balance, but does not quantify its contribution to the year-over-year change."
+     ],
+     [
+      "Follow-up question from the model",
+      "The available management disclosure is insufficient to fully explain the change in receivables during the period; no other authorized explanation for the change is provided."
+     ],
+     [
+      "SOL review",
+      "The filing identifies one factor affecting the fiscal 2024 accounts receivable balance but does not fully explain how the balance changed from fiscal 2023."
+     ]
+    ]
+   }
+  },
+  {
+   "question_id": "Q_REV_001",
+   "question": "How did management explain the change in revenue during the period?",
+   "numbers": "verified",
+   "cause": "not_identified",
+   "summary": [
+    [
+     "fact",
+     "Revenue: USD 60,922 million in FY2024, USD 26,974 million in FY2023."
+    ],
+    [
+     "calculation",
+     "Change in revenue: USD +33,948 million (+125.9%)."
+    ],
+    [
+     "gap",
+     "No sufficient explanation was identified. See item 4.1."
+    ]
+   ],
+   "facts": [
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Revenue",
+     "period": "2024-01-28",
+     "value": "60922000000",
+     "unit": "USD",
+     "display": "60,922",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-49",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001045810-24-000029-t0020-r004:2024-01-28"
+    },
+    {
+     "category": "fact",
+     "metric": "revenue",
+     "name": "Revenue",
+     "printed_label": "Revenue",
+     "period": "2023-01-29",
+     "value": "26974000000",
+     "unit": "USD",
+     "display": "26,974",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-50",
+     "how": "Verified by the engine",
+     "statement": "income",
+     "finding": "0001045810-24-000029-t0020-r004:2023-01-29"
+    }
+   ],
+   "absent": [],
+   "calculations": [
+    {
+     "category": "calculation",
+     "kind": "figure",
+     "name": "Change in revenue",
+     "formula": "current year − prior year",
+     "current": "60,922",
+     "prior": "26,974",
+     "change": "+33,948",
+     "inputs": [
+      {
+       "name": "Revenue",
+       "period": "2024-01-28",
+       "display": "60,922",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-49"
+      },
+      {
+       "name": "Revenue",
+       "period": "2023-01-29",
+       "display": "26,974",
+       "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm#f-50"
+      }
+     ],
+     "exact": {
+      "USD": "33948000000",
+      "%": "1697400/13487"
+     },
+     "findings": [
+      "0001045810-24-000029-t0020-r004:yoy"
+     ],
+     "rounding": null,
+     "growth": "+125.9%",
+     "unit": "USD million"
+    }
+   ],
+   "explanations": [],
+   "gaps": [
+    {
+     "category": "gap",
+     "kind": "cause",
+     "reason": "not_identified",
+     "label": "No sufficient explanation was identified",
+     "text": "The system checked 15 candidate passages. None was confirmed as an explanation of the change in revenue. This does not mean that none exists.",
+     "next": "Read the related parts of Management's Discussion and Analysis.",
+     "low": false,
+     "no": "4.1",
+     "about": "revenue, FY2024 compared with FY2023",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "no_reason",
+     "label": "No reason in this passage",
+     "text": "A model judged that this passage is about revenue but does not give a reason for the change. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001045810-24-000029-live-p0376",
+     "quotes": [
+      "Revenue for fiscal year 2024 was $60.9 billion, up 126% from a year ago."
+     ],
+     "section": "Item 7. MD&A → Fiscal Year 2024 Summary",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": null,
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.2",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001045810-24-000029-live-p0381",
+     "quotes": [
+      "Gross margin increased in fiscal year 2024, primarily driven by Data Center revenue growth and lower net inventory provisions as a percentage of revenue."
+     ],
+     "section": "Item 7. MD&A → Fiscal Year 2024 Summary",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_gross_margin",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.3",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001045810-24-000029-live-p0429",
+     "quotes": [
+      "Cash provided by operating activities increased in fiscal year 2024 compared to fiscal year 2023, due to growth in revenue."
+     ],
+     "section": "Item 7. MD&A → Liquidity and Capital Resources",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "operating_cash_flow",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.4",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001045810-24-000029-live-p0415",
+     "quotes": [
+      "Our overall gross margin increased to 72.7% in fiscal year 2024 from 56.9% in fiscal year 2023. The year over year increase was primarily due to strong Data Center revenue growth of 217% and lower net inventory provisions as a percentage of revenue."
+     ],
+     "section": "Item 7. MD&A → Gross Profit and Gross Margin",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "consolidated_gross_margin",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.5",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001045810-24-000029-live-p0678",
+     "quotes": [
+      "The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand."
+     ],
+     "section": "Item 15. Exhibit and Financial Statement Schedules → Notes to the Consolidated Financial Statements",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "us_revenue",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.6",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001045810-24-000029-live-p0378",
+     "quotes": [
+      "Gaming revenue for fiscal year 2024 was up 15%. The increase reflects higher sell-in to partners following the normalization of channel inventory levels and growing demand."
+     ],
+     "section": "Item 7. MD&A → Fiscal Year 2024 Summary",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "gaming_revenue",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.7",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "passage",
+     "reason": "other_subject",
+     "label": "About something else",
+     "text": "A model judged that this passage is about a different subject. That judgement is not verified.",
+     "next": "Background only. Low priority.",
+     "id": "0001045810-24-000029-live-p0380",
+     "quotes": [
+      "Automotive revenue for the fiscal year 2024 was up 21%. The increase primarily reflected growth in self-driving platforms."
+     ],
+     "section": "Item 7. MD&A → Fiscal Year 2024 Summary",
+     "link": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+     "verbatim": true,
+     "names_line": null,
+     "model_subject": "automotive_revenue",
+     "used_by_run": false,
+     "history": null,
+     "explains": null,
+     "low": true,
+     "no": "4.8",
+     "see": null
+    },
+    {
+     "category": "gap",
+     "kind": "calculation",
+     "reason": "lines_do_not_add_up",
+     "label": "No breakdown",
+     "text": "No breakdown of revenue is shown because no set of printed lines adds up exactly to the total.",
+     "next": "The notes to the statements may give details.",
+     "low": true,
+     "no": "4.9",
+     "see": null
+    }
+   ],
+   "record": {
+    "report_status": "Insufficient Evidence",
+    "candidates": 15,
+    "background": [],
+    "recheck": [],
+    "requirements": [
+     [
+      "R1",
+      "Verify comparable consolidated revenue values for both periods.",
+      "supported",
+      "Verified original financial rows."
+     ],
+     [
+      "R2",
+      "Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets.",
+      "unsupported",
+      "The evidence retrieved so far is insufficient to confirm this requirement. Identify management disclosures that explain the consolidated revenue change, including material drivers and offsets."
+     ]
+    ],
+    "execution_error": null,
+    "model_text": [
+     [
+      "SOL review",
+      "The passages quantify the fiscal 2024 consolidated net revenue increase over fiscal 2023, but none explicitly explains any part of that increase. The causal disclosures address other measures or narrower revenue scopes, so the material drivers and offsets for the consolidated change remain unresolved."
+     ]
+    ]
+   }
+  }
+ ]
+}

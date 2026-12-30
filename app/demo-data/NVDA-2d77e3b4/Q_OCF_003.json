@@ -1,0 +1,80 @@
+{
+  "target_financial_scope": "consolidated",
+  "registry": {
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+        "llm_evaluation": {
+          "status": "not_evaluated",
+          "evidence_ids": [],
+          "reason": "Row 11 has an ambiguous rendered value."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+        "llm_evaluation": {
+          "status": "not_evaluated",
+          "evidence_ids": [],
+          "reason": "Row 11 has an ambiguous rendered value."
+        },
+        "python_validation": {
+          "valid": true,
+          "issues": []
+        }
+      }
+    ],
+    "python_constraints": [],
+    "fully_answered": false,
+    "unconfirmed": [
+      {
+        "requirement_id": "R1",
+        "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+        "status": "not_evaluated",
+        "reason": "Row 11 has an ambiguous rendered value.",
+        "python_issues": [],
+        "category": "data_unavailable"
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+        "status": "not_evaluated",
+        "reason": "Row 11 has an ambiguous rendered value.",
+        "python_issues": [],
+        "category": "data_unavailable"
+      }
+    ],
+    "validation_issues": []
+  },
+  "financial_metrics": [],
+  "evidence": [],
+  "claims": [],
+  "information_gaps": [
+    {
+      "requirement_id": "R1",
+      "description": "Verify consolidated net income, reconciliation rows and operating cash flow for the reporting period.",
+      "status": "not_evaluated",
+      "reason": "Row 11 has an ambiguous rendered value.",
+      "python_issues": [],
+      "category": "data_unavailable"
+    },
+    {
+      "requirement_id": "R2",
+      "description": "Identify the original statement's reconciliation items and reconcile them to operating cash flow.",
+      "status": "not_evaluated",
+      "reason": "Row 11 has an ambiguous rendered value.",
+      "python_issues": [],
+      "category": "data_unavailable"
+    }
+  ],
+  "reconciliation": {
+    "status": "data_unavailable",
+    "reason": "Row 11 has an ambiguous rendered value."
+  },
+  "status": "completed"
+}
