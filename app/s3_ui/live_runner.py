@@ -472,10 +472,12 @@ class LiveRunner:
     ) -> str:
         problems = self.preflight(request, access_code, user_id, runtime_ok, unlocked)
         if problems:
+            # a refused ticker can be any typed text (an address, thousands of characters)
+            ticker = request.ticker if TICKER.fullmatch(request.ticker) else "(not valid)"
             self.audit.append(
                 "live.run_refused",
                 actor=operator,
-                details={"ticker": request.ticker, "reasons": problems[:6]},
+                details={"ticker": ticker, "reasons": problems[:6]},
             )
             raise LiveError(problems)
         stamp = now().strftime("%Y%m%dT%H%M%SZ")

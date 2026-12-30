@@ -15,3 +15,9 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "minimal"
+# Visitors see that something went wrong, not the code; the details are in the server log.
+showErrorDetails = "none"
+
+[server]
+# The site has no upload. Streamlit's own upload address accepts 200 MB unless it is limited.
+maxUploadSize = 1
