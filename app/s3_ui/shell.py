@@ -413,10 +413,13 @@ def sidebar_status(ctx: Context) -> None:
             st.caption(
                 "Question rationale and signal labels: draft metadata, pending developer review."
             )
+        html_block(
+            f'<div class="s3-project"><b>{esc(p.PROJECT_AUTHOR)}</b>{esc(p.PROJECT_LIMITS)}</div>'
+        )
 
 
 def footer() -> None:
-    """Who made this, at the end of every page: the side panel is closed on a phone."""
+    """The note of the side panel, at the end of the page while that panel is closed (phones)."""
     html_block(f'<div class="s3-footer" role="contentinfo">{esc(p.PROJECT_NOTE)}</div>')
 
 
