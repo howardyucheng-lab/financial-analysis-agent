@@ -21,7 +21,7 @@ from s3_ui import review as rv  # noqa: E402
 from s3_ui import run_store, runtime_check  # noqa: E402
 
 RUN, QID, REVIEWER = "MSFT-382dd147", "Q_INV_001", "Container Check"
-DEFAULT_RUN = "SBUX-382dd147"
+DEFAULT_RUN, CATALOG_RUNS = "SBUX-2d77e3b4", 13  # tests/app/test_ui_demo_data.py compares them
 EXCLUDED = ["docs/S3-simplified-mvp/experiments/demo-msft-nvda", "notebooks", "tests", ".env",
             "var", ".venv", ".venv-app", ".git", "app/tools"]  # fmt: skip
 
@@ -48,7 +48,7 @@ def image() -> dict:
     for page in ("investigation", "review", "reports"):
         sub = AppTest.from_function(_render, args=(page, str(ROOT)), default_timeout=60)
         sub.session_state["mode"] = "Cached Demo"
-        sub.session_state["run"] = "NVDA-382dd147"
+        sub.session_state["run"] = DEFAULT_RUN
         pages[page] = not sub.run().exception
     present = [p for p in EXCLUDED if (ROOT / p).exists()]
     return {
@@ -62,7 +62,7 @@ def image() -> dict:
         "openai_key_set": bool(os.environ.get("OPENAI_API_KEY")),
         "var_dir": str(rv.var_dir()),
         "ok": check.ok
-        and len(catalog) == 10
+        and len(catalog) == CATALOG_RUNS
         and not at.exception
         and not present
         and at.session_state.run == DEFAULT_RUN
