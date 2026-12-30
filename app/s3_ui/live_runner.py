@@ -110,10 +110,27 @@ def run_folder(run_id: str, base: Path | None = None) -> Path:
     return runs_dir(base) / run_id
 
 
+def _retry(action, seconds: float):
+    """Windows refuses to replace a file that another thread is reading, and to open one that is
+    being replaced. Both last for milliseconds, so try again; a lasting refusal is still raised."""
+    deadline = time.monotonic() + seconds
+    while True:
+        try:
+            return action()
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.01)
+
+
 def write_json(path: Path, data: dict) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
+    _retry(lambda: os.replace(tmp, path), 5)  # a lost final state would leave the run "running"
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(_retry(lambda: path.read_text(encoding="utf-8"), 1))
 
 
 def ledger_summary(path: Path) -> dict:
@@ -321,7 +338,7 @@ class LiveRunner:
     # reading
     def status(self, run_id: str) -> dict:
         path = self.folder(run_id) / "status.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = read_json(path)
         if data["state"] == "running":
             data["ledger"] = ledger_summary(self.folder(run_id) / "ledger.sqlite")
             started = datetime.fromisoformat(data["started_at"])
@@ -556,14 +573,14 @@ class LiveRunner:
                         "The SEC website did not answer after several attempts. This is usually "
                         "temporary: please start the analysis again later."
                     )
-        data = json.loads((self.folder(run_id) / "status.json").read_text(encoding="utf-8"))
+        data = read_json(self.folder(run_id) / "status.json")
         self._finish(run_id, data, state, code, message)
         self._threads.pop(run_id, None)
 
     def _check_filing(self, run_id: str, output: Path, state: str, message):
         """A specified filing: confirm the engine analysed exactly the selected filing."""
         path = self.folder(run_id) / "status.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = read_json(path)
         plan = data["request"].get("filing")
         if not plan:
             return state, message

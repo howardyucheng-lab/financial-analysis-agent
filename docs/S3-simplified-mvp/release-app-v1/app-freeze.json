@@ -27,7 +27,7 @@
     "Core engine changes C1-C3 (ui-refinement/direct-answer/RESULTS.zh-TW.md), pending decision",
     "Guide Mode (V2), Azure identity and deployment, Docker, CI/CD activation"
   ],
-  "app_tree_sha256": "b8eda306a5f6bf8f02c9cfc63b891649421a3b001f845830c0d599da377067b3",
+  "app_tree_sha256": "720792a631e30672e635f8fe10b4585e316d4bc4cee4bdc7c8ec8c1a58bdc401",
   "file_count": 239,
   "files_sha256": {
     "Start S3 Workbench (Live).cmd": "2a5f7b4dff061f3b2442a0f90d66bdf19754de93772dfe5a8f63daf20544cb35",
@@ -244,7 +244,7 @@
     "app/s3_ui/filings.py": "7824900f6e370ea6877375445f14f77147eee894bd9e09cad9d96df5451156a9",
     "app/s3_ui/identity.py": "a5687856e0bd4482f8b9a00f296a557d2b44bdd50176e1a2c36f7e067b2925d1",
     "app/s3_ui/live_entry.py": "6328004d7493fc8f82585be565e3cfb2ea6a35317af2a632979875f0773aa067",
-    "app/s3_ui/live_runner.py": "1aac43895fbc1935fcfd4edb11926aac5deb5fa35601bb8000911024407c29cb",
+    "app/s3_ui/live_runner.py": "2199e1d50c2dde5ac38277b1ffe62a7ba12131302ed389f38d957795a8d454d7",
     "app/s3_ui/mock_engine.py": "1e1333cb7636e0be329a6c182f253384fffe8d621a016085531c49275ccdcfeb",
     "app/s3_ui/pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "app/s3_ui/pages/answer_view.py": "1a1c719b02a1e9ebd6ae5346ebfd7679d00d34c6c573d3a4ef7c4a63dcebc53d",
@@ -325,6 +325,11 @@
       "previous_app_tree_sha256_prefix": "6dd9101e276a",
       "previous_version": "1.2",
       "reason": "Project developer, 2026-12-30: the status labels have no icon, only words and colour. Presentation only; the rule, data and core runtime are unchanged."
+    },
+    {
+      "previous_app_tree_sha256_prefix": "b8eda306a5f6",
+      "previous_version": "1.2",
+      "reason": "Project developer, 2026-12-30: the run status file is written and read again for a short time when Windows refuses it because another thread has it open. The core runtime, data and spending limits are unchanged."
     }
   ],
   "version": "1.0.3"

@@ -7,6 +7,7 @@ import hashlib
 import json
 import sqlite3
 import sys
+import threading
 from contextlib import closing
 from pathlib import Path
 
@@ -341,6 +342,36 @@ def test_the_lists_leave_out_runs_made_before_v12():
     assert {mini, failed, mock} < {r["run_id"] for r in runner.public_runs()}
     tester = lr.LiveRunner(_cfg(), runtime="b" * 64)  # where the mock engine is used, it is listed
     assert mock in [r["run_id"] for r in tester.listed_runs()]
+
+
+def test_the_status_file_can_be_replaced_while_it_is_read(tmp_path):
+    """Windows refuses this for as long as the file is open; the final state was then lost."""
+    path = tmp_path / "status.json"
+    lr.write_json(path, {"state": "running"})
+    reader = path.open(encoding="utf-8")
+    threading.Timer(0.3, reader.close).start()
+    lr.write_json(path, {"state": "succeeded"})
+    assert lr.read_json(path) == {"state": "succeeded"}
+
+
+def test_a_refused_file_is_tried_again_but_not_for_ever(tmp_path, monkeypatch):
+    path = tmp_path / "status.json"
+    lr.write_json(path, {"state": "running"})
+    read_text, refusals = Path.read_text, [PermissionError(), PermissionError()]
+
+    def refused_twice(self, **kw):
+        if refusals:
+            raise refusals.pop()
+        return read_text(self, **kw)
+
+    monkeypatch.setattr(Path, "read_text", refused_twice)
+    assert lr.read_json(path) == {"state": "running"}
+
+    def refused():
+        raise PermissionError("locked")
+
+    with pytest.raises(PermissionError, match="locked"):
+        lr._retry(refused, 0.05)
 
 
 def test_interrupted_run_is_closed_after_a_server_restart(mock_env):
